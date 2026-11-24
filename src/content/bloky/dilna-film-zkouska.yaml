@@ -1,0 +1,37 @@
+# Zkušební film o dvou záběrech jen pro rám Film.svelte (film-0, K1): sazba titulku, citátu nad titulkem,
+# zastavení se dvěma možnostmi a věty po filmu. Texty stojí na docs/podklady/film-0-hrusky.md (b, e, f).
+# V K2 ho nahradí film Augustinových hrušek (augustin-hrusky.yaml). Scéna: src/components/ostrovy/FilmZkouska.svelte.
+druh: film
+obdobi: 3
+nadtitulek: Pusť si film
+nazev: Hrušky ve dvou záběrech
+zdroje: [augustin-vyznani-ii, sep-augustine]
+zabery:
+  - titulek: "Augustin vzpomíná: je mu skoro šestnáct a s partou jde v noci otřást hrušeň."
+    obraz: "Noc a měsíc. Tři kluci dojdou pod hrušeň a dvě hrušky spadnou do trávy."
+    delka: 8
+  - titulek: "Augustin to napsal asi o třicet let později, už jako biskup."
+    obraz: "Dospělý muž u olejové lampy diktuje písaři s voskovou tabulkou. Na stěně stín hrušně."
+    delka: 8
+    citat:
+      bezOsoby: true
+      autor: Augustin
+      dilo: Vyznání
+      misto: "II, 9, 17"
+      cesky: "Když se řekne ‚Pojďme, udělejme to!‘, stydíme se nebýt nestoudní."
+      original: "sed cum dicitur, ‚eamus, faciamus‘, et pudet non esse impudentem."
+      preklad:
+        druh: vlastni
+        podle: "latinský text (The Latin Library) a anglický překlad J. G. Pilkingtona („we are ashamed not to be shameless“)"
+      zdroj: augustin-vyznani-ii
+zastaveni:
+  po: 1
+  otazka: Proč to udělali?
+  moznosti:
+    - text: Kvůli partě.
+      zpetna: "Tohle je i Augustinova nejsilnější odpověď: sám by na hrušky nešel a radost z toho dělala parta. Jenže parta je jen pár kluků, z nichž by sám nešel žádný. Kdo z nich to tedy chtěl?"
+    - text: Lákalo je, že se to nesmí.
+      zpetna: "To vysvětlí, proč nevadilo, že hrušky nestály za nic: lákal zákaz sám. Augustin ale o kus dál přizná, že sám by ho zakázané nelákalo dost. Zákaz potřeboval svědky."
+veta:
+  vyzva: Kdyby v té partě stál ještě jeden kluk a nechtěl jít, co by řekl, aby ho neměli za zbabělce?
+  popisek: Jeho věta

@@ -161,6 +161,23 @@ export function kontrolaOdkazu(d: Data, k: Kontext = {}): string[] {
   return chyby;
 }
 
+/**
+ * Film (film-0, src/content/bloky, druh film): zdroje filmu i pramen každého citátu v záběru existují v zdroje.yaml
+ * › prameny. Citát filmu nemá osobu (Augustin v datech zatím není) a nežije v zdroje.yaml › citaty.
+ */
+export function kontrolaFilmu(
+  id: string,
+  film: { zdroje: string[]; zabery: { citat?: { zdroj: string } }[] },
+  prameny: Set<string>,
+): string[] {
+  const chyby: string[] = [];
+  for (const z of film.zdroje) if (!prameny.has(z)) chyby.push(`Film „${id}“: pramen „${z}“ není v zdroje.yaml`);
+  film.zabery.forEach((z, i) => {
+    if (z.citat && !prameny.has(z.citat.zdroj)) chyby.push(`Film „${id}“, záběr ${i + 1}: pramen citátu „${z.citat.zdroj}“ není v zdroje.yaml`);
+  });
+  return chyby;
+}
+
 /** Všechny letopočty v datech (pro kontrolu roku nula). */
 function vsechnyRoky(d: Data): [string, number][] {
   const r: [string, number][] = [];

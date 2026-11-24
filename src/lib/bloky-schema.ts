@@ -4,6 +4,7 @@
 // Texty smějí obsahovat *kurzívu*; prázdný řádek dělí odstavce.
 import { z } from 'astro/zod';
 import { ID_SKRYTY, ID_ZADNOU } from './argument-id';
+import { CitatPole } from './schema';
 
 const idVzor = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const Id = z.string().regex(idVzor, 'id: malá písmena bez diakritiky, číslice a pomlčky');
@@ -542,7 +543,68 @@ export const BlokKdoBy = z
   })
   .strict();
 
-export const Blok = z.union([BlokVolba, BlokZmena, BlokSpor, BlokRoztrid, BlokArgument, BlokNavrat, BlokSerad, BlokKdoRekl, BlokTipni, BlokKde, BlokDoplnit, BlokPary, BlokPravy, BlokSlabe, BlokKdoBy]);
+/**
+ * Citát v záběru filmu (film-0): tvar Citat ze schema.ts pro autora, který v datech není (`bezOsoby: true`),
+ * bez id a oCem (citát filmu nežije v zdroje.yaml › citaty a do herny nepatří). Zdroj je id pramene.
+ */
+const CitatFilmu = CitatPole.omit({ id: true, oCem: true, osoba: true, tradice: true })
+  .extend({ bezOsoby: z.literal(true) })
+  .strict();
+
+/** Titulek záběru: na 390 px nejvýš dva řádky (docs/plany/film-0.md › 2. Scénář). */
+export const TITULEK_NEJVYS = 90;
+/** Film trvá do minuty (film-0 › Co platí). */
+export const FILM_NEJVYS_S = 60;
+
+const ZaberFilmu = z
+  .object({
+    /** titulek pod plátnem (u záběru s citátem stojí pod citátem) */
+    titulek: Text.max(TITULEK_NEJVYS, `Titulek záběru má nejvýš ${TITULEK_NEJVYS} znaků (dva řádky na 390 px).`),
+    /** popis obrazu pro čtečku (aria-label plátna) a pro Celý film slovy */
+    obraz: Text,
+    /** délka záběru v sekundách; titulek stojí aspoň 6 s (film-0 › 2. Scénář) */
+    delka: z.number().min(6).max(15),
+    citat: CitatFilmu.optional(),
+  })
+  .strict();
+
+/** Minutový film (film-0): záběry s titulky, nepovinné zastavení s volbou a věta po filmu do deníku. */
+export const BlokFilm = z
+  .object({
+    druh: z.literal('film'),
+    obdobi: Obdobi,
+    nadtitulek: Text.optional(),
+    /** název filmu nad plátnem; nadpis zápisů v deníku */
+    nazev: Text,
+    zdroje: z.array(Id).default([]),
+    kOvereni: z.array(Text).default([]),
+    dal: zaklad.dal,
+    zabery: z.array(ZaberFilmu).min(2).max(12),
+    /** film čeká za záběrem `po` (od 1) na volbu; záběry za ním se odemknou až po ní */
+    zastaveni: z
+      .object({
+        po: z.number().int().min(1),
+        otazka: Text,
+        /** zpětná vazba říká, co ta odpověď vysvětluje a co ne; žádná není špatně */
+        moznosti: z.array(z.object({ text: Text, zpetna: Text }).strict()).min(2).max(4),
+      })
+      .strict()
+      .optional(),
+    /** věta po filmu do deníku: výzva nad polem a popisek pole */
+    veta: z.object({ vyzva: Text, popisek: Text }).strict().optional(),
+  })
+  .strict()
+  .refine((b) => !b.zastaveni || b.zastaveni.po < b.zabery.length, {
+    message: 'Zastavení stojí před posledním záběrem (po < počet záběrů).',
+  })
+  .refine((b) => b.zabery.reduce((s, z) => s + z.delka, 0) <= FILM_NEJVYS_S, {
+    message: `Film trvá nejvýš ${FILM_NEJVYS_S} s.`,
+  })
+  .refine((b) => b.zabery.every((z) => !z.citat || b.zdroje.includes(z.citat.zdroj)), {
+    message: 'Pramen citátu v záběru patří i do zdroje filmu (Prameny stránky).',
+  });
+
+export const Blok = z.union([BlokVolba, BlokZmena, BlokSpor, BlokRoztrid, BlokArgument, BlokNavrat, BlokSerad, BlokKdoRekl, BlokTipni, BlokKde, BlokDoplnit, BlokPary, BlokPravy, BlokSlabe, BlokKdoBy, BlokFilm]);
 
 export type TBlokVolba = z.infer<typeof BlokVolba>;
 export type TBlokZmena = z.infer<typeof BlokZmena>;
@@ -559,4 +621,5 @@ export type TBlokPary = z.infer<typeof BlokPary>;
 export type TBlokPravy = z.infer<typeof BlokPravy>;
 export type TBlokSlabe = z.infer<typeof BlokSlabe>;
 export type TBlokKdoBy = z.infer<typeof BlokKdoBy>;
+export type TBlokFilm = z.infer<typeof BlokFilm>;
 export type TBlok = z.infer<typeof Blok>;

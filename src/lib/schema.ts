@@ -201,7 +201,8 @@ export const Pramen = z
   })
   .strict();
 
-export const Citat = z
+/** Pole citátu bez kontroly osoby; film-0 z nich skládá citát filmu (bloky-schema.ts › CitatFilmu). */
+export const CitatPole = z
   .object({
     id: Id,
     /**
@@ -233,7 +234,9 @@ export const Citat = z
       .strict(),
     zdroj: Id,
   })
-  .strict()
+  .strict();
+
+export const Citat = CitatPole
   .refine((c) => [c.osoba, c.tradice, c.bezOsoby].filter(Boolean).length === 1, {
     message: 'Citát má právě jedno z polí osoba, tradice a bezOsoby.',
   });
