@@ -322,17 +322,20 @@ test('Seřaď na ose a Kdo to řekl?: dotyk přes CDP na telefonu', async ({ bro
   expect(await page.evaluate(() => scrollY)).toBe(posunPred);
   await expect(blok.locator('.karta-osy[aria-pressed="true"]')).toHaveCount(0);
 
-  // Klepnutí na dvě karty je prohodí (po tažení student chvíli počká; viz pouceni, Linux a CDP).
-  await page.waitForTimeout(500);
-  const ted = await poradiNaSnure(blok);
-  await blok.locator('.karta-osy').nth(0).tap();
-  await expect(blok.locator('.karta-osy').nth(0)).toHaveAttribute('aria-pressed', 'true');
-  await blok.locator('.karta-osy').nth(4).tap();
-  expect(await poradiNaSnure(blok)).toEqual([ted[4], ted[1], ted[2], ted[3], ted[0]]);
+  // Klepnutí na dvě karty je prohodí. Na nové stránce: klepnutí krátce po dotykovém tažení na téže stránce
+  // Chromium na Linuxu za klepnutí nepovažuje (žádný click) a jak dlouho to trvá, záleží na rychlosti stroje.
+  const druha = await ctx.newPage();
+  await druha.goto(STRANKA);
+  const serad = await priprav(druha, SERAD, 'SeradNaOse');
+  const ted = await poradiNaSnure(serad);
+  await serad.locator('.karta-osy').nth(0).tap();
+  await expect(serad.locator('.karta-osy').nth(0)).toHaveAttribute('aria-pressed', 'true');
+  await serad.locator('.karta-osy').nth(4).tap();
+  expect(await poradiNaSnure(serad)).toEqual([ted[4], ted[1], ted[2], ted[3], ted[0]]);
 
   // Cíle aspoň 44 px v obou hrách.
-  const kdo = await priprav(page, KDO, 'KdoToRekl');
-  for (const b of [blok, kdo]) {
+  const kdo = await priprav(druha, KDO, 'KdoToRekl');
+  for (const b of [serad, kdo]) {
     const male = await b.evaluate((e) => [...e.querySelectorAll('button, a')]
       .filter((x) => { const r = x.getBoundingClientRect(); return r.width > 1 && (r.height < 44 || r.width < 44); })
       .map((x) => x.textContent?.trim().slice(0, 30)));
