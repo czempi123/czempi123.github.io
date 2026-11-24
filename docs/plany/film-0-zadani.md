@@ -1,8 +1,29 @@
-# Větev film-0: zadání kroků K1 až Uzavření
+# Větev film-0: zadání kroků P6 až Uzavření
 
 Celá zadání kroků po P6. Plán, stav a otázky jsou v `docs/plany/film-0.md`; každý krok si zadání dalšího kroku upraví podle toho, co zjistil, a zkopíruje ho do oddílu „Po …“ v plánu. Napsal krok Plán 24. 11. 2026.
 
-## Zadání K1
+## Zadání P6 (hotovo)
+
+Opus 5.5 · high s vyhledáváním, nový chat. Přesunuto z plánu při K1 (25. 11. 2026).
+
+```
+Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander), větev film-0 (git switch film-0). Krok P6 větve film-0: podklady k minutovému filmu Augustinovy hrušky. Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md (oddíl Prameny a formulace) a v docs/plany/film-0.md oddíly Co platí, 2. Scénář, 4. Co student udělá po filmu a Otázky pro autora. Načti skill atlas-overeni (a atlas-psani pro znění titulků). Vzor podkladového listu: jeden list z docs/podklady/ (stačí docs/podklady/celek-10.md, jen jeho stavba). Archiv nečti.
+
+Napiš podkladový list docs/podklady/film-0-hrusky.md. Ověř a zapiš se zdrojem:
+1. Český překlad Vyznání: které vydání (překladatel, nakladatel, rok), jestli je dohledatelný text knihy II, a místa II, 3, 6; II, 4, 9; II, 8, 16; II, 9, 17 v něm; latinský originál těch míst. Když dostupný český překlad nejde ověřit, napiš vlastní překlad z latiny podle anglického překladu (druh: vlastni, jako u citátů v src/data/zdroje.yaml) a zapiš to.
+2. Fakta scény: věk (šestnáct let), Thagaste, rok (asi 370), noc a hry na ulici, vinice a hrušeň, hrušky ani pěkné ani sladké, doma lepší, ochutnali málo, zbytek prasatům, parta (sám by to neudělal). U každého místo v díle.
+3. Kdy Augustin Vyznání psal (asi 397–400) a kolik let uplynulo od krádeže; jak to říct jedním titulkem.
+4. Co smí být v obraze, aby nebylo anachronické: římské provincie severní Afriky ve 4. století (dům, vinice, ohrada pro prasata, lampa pro záběr 8), bez tváří a bez vymyšlených výrazů.
+5. Znění osmi titulků podle tabulky Scénář (nejvýš dva řádky na 390 px, asi 90 znaků) a jeden citát pro záběr 8: Augustinova odpověď na „Proč to udělali?“ (II, 9, 17 sám bych to neudělal, nebo II, 4, 9 lákalo to zakázané); zdůvodni výběr podle atlas-psani › Citáty. Vypravěč neříká „vypráví se“, Augustin vypráví sám („Augustin vzpomíná“).
+6. Čtyři možnosti volby „Proč to udělali?“ a co každá z nich vysvětluje a nevysvětluje podle Augustinova vlastního rozboru v knize II (jako podklad pro zpětné vazby v T).
+7. Jestli scéna nese něco citlivého pro studenta (krádež v partě, stud) a jak to drží otázka po filmu (věta za kluka, který nechtěl jít).
+
+Augustina nepřidávej do src/data/lide.yaml a citát nepiš do zdroje.yaml › citaty (Otázky pro autora, bod 1). Vydání překladu smíš přidat do zdroje.yaml › prameny (pramen bez osoby), pokud bod 1 autor nezamítl; pusť pak npx vitest run a kontrolu dat. Nic nestahuj.
+
+Na konci: v docs/plany/film-0.md tabulka kroků (P6 hotovo, K1 na řadě), oddíl Po P6 (co se ve scénáři změnilo, nad čím jsi váhal, otázky jen na to, co smí rozhodnout jen autor; prázdná odpověď = souhlas) a celé zadání K1 z docs/plany/film-0-zadani.md upravené podle podkladů. Řádek film-0 v docs/plan-vetve.md. Commit ve větvi film-0, na GitHub nic. Nahraj docs/plany/film-0.md do Projektu Claude. Ve zprávě autorovi: co podklady našly, nad čím jsi váhal, otázky a celý prompt kroku K1 s modelem a úsilím. Zastav se.
+```
+
+## Zadání K1 (hotovo)
 
 Opus 5.5 · high (xhigh při zaseknutí), nový chat. Upraveno po P6 (24. 11. 2026).
 
@@ -22,20 +43,20 @@ Na konci: v docs/plany/film-0.md tabulka kroků (K1 hotovo, K2 na řadě), oddí
 
 ## Zadání K2
 
-Opus 5.5 · high (xhigh při zaseknutí), nový chat.
+Opus 5.5 · high (xhigh při zaseknutí), nový chat. Upraveno po K1: jména polí YAML, scéna jako snippet `scena(zaber, pohyb)` a výběr scény v `Film.astro`, testy podle K1, rozhodnutí o prvním obrazu.
 
 ```
-Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander), větev film-0. Krok K2 větve film-0: scéna Augustinových hrušek. Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md (oddíly Bloky a Technika), v docs/plany/film-0.md oddíly 1. Formát, 2. Scénář, 3. Ovládání, 4. Co student udělá po filmu, 5. Kde zkouška žije a poslední oddíl Po K1, a v docs/podklady/film-0-hrusky.md oddíly o titulcích, citátu, volbě a o tom, co smí být v obraze. Načti skilly atlas-komponenta a atlas-psani. Z kódu čti src/components/ostrovy/Film.svelte, src/lib/film.ts a jako vzor koláže src/components/ostrovy/Jeskyne.svelte (výstřižky, natržený list, src/lib/kresby.ts). Archiv nečti.
+Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander), větev film-0. Krok K2 větve film-0: scéna Augustinových hrušek. Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md (oddíly Bloky a Technika), v docs/plany/film-0.md oddíly 1. Formát, 2. Scénář, 3. Ovládání, 4. Co student udělá po filmu, 5. Kde zkouška žije a poslední oddíl Po K1, a v docs/podklady/film-0-hrusky.md oddíly d) Co smí být v obraze, e) Titulky a citát, f) Volba a Citáty. Načti skilly atlas-komponenta a atlas-psani. Z kódu čti src/components/ostrovy/Film.svelte (jen úvodní komentář a Props), src/lib/film.ts, src/components/bloky/Film.astro, src/components/ostrovy/FilmZkouska.svelte (vzor scény), src/content/bloky/dilna-film-zkouska.yaml (vzor YAML) a jako vzor koláže src/components/ostrovy/Jeskyne.svelte (výstřižky, natržený list, src/lib/kresby.ts). Archiv nečti.
 
-1. src/content/bloky/augustin-hrusky.yaml: osm záběrů s titulky, popisy obrazu a délkami podle Scénáře a podkladů, zastavení po záběru 7 se čtyřmi možnostmi a zpětnými vazbami (pracovní znění, doladí T), věta po filmu, citát záběru 8 s dílem, místem, překladem a pramenem.
-2. Scéna src/components/ostrovy/FilmHrusky.svelte: osm záběrů koláží (natržený list, výstřižky bez tváří, barvu období 3 nese jen hrušky), v každém záběru jeden krátký pohyb, jen transform a opacity, pohyb pod třídou běžícího filmu; zastavený záběr a omezený pohyb ukážou konec pohybu. Noc ve světlém i tmavém režimu jen z tónů k-svetlo, k-stin, k-tma. Na telefonu jednotka kresby asi pixel.
-3. Dílna: zkušební film z K1 nahraď filmem hrušek (yaml i scénu zkoušky smaž, testy přepiš), popis oddílu Film jednou větou, perex dílny oprav (dnes „sedm kreseb“, je jich třináct, a film chybí). Zápis v deníku jako u ostatních ukázek z dílny.
-4. Testy tests/e2e/film.spec.ts na film hrušek: všech osm záběrů s titulkem a popisem, záběr 8 až po volbě, Celý film slovy, omezený pohyb, Zastavit hned po Pustit ukáže konec pohybu, referenční snímek prvku (atlas-komponenta › Papír). Celé npm test na pozadí.
-5. Snímky: každý záběr na 390 a 1440 px ve světlém i tmavém režimu jako montáž (node scripts/snimky-montaz.mjs) do Claude outputs/; prohlédni je a oprav, co nesedí (ořez, přesah textu, nečitelné na 390 px).
+1. src/content/bloky/augustin-hrusky.yaml (druh film, obdobi 3, zdroje augustin-vyznani-ii a sep-augustine): osm záběrů s titulek (nejvýš 90 znaků), obraz (popis pro čtečku, odpovídá kresbě) a delka podle Scénáře a podkladů (6–15 s, celkem do 60 s; hlídá schéma BlokFilm), zastaveni po: 7 se čtyřmi možnostmi a zpětnými vazbami (pracovní znění, doladí T; žádná nesmí citovat ani soudit), veta (výzva a popisek), citát záběru 8 ve tvaru z dilna-film-zkouska.yaml (bezOsoby, dílo, místo, original, preklad, zdroj).
+2. Scéna src/components/ostrovy/FilmHrusky.svelte na rámu Film.svelte (snippet scena(zaber, pohyb) jako ve FilmZkouska.svelte): osm záběrů koláží (natržený list, výstřižky bez tváří, barvu období 3 nese jen hrušky), v každém záběru jeden krátký pohyb, jen transform a opacity, animace pod :global(.film--pohyb) s rozepsanými vlastnostmi; pauzu řeší rám. Bez pohybu (listování, omezený pohyb) kreslí záběr konec svého pohybu. Rozhodni, jestli klidný obraz před prvním Pustit film ukáže začátek záběru 1 místo konce (Po K1 › Nad čím jsem váhal) a zapiš proč. Noc ve světlém i tmavém režimu jen z tónů k-svetlo, k-stin, k-tma; smyčky (plamen) vypnout pod :root[data-klidny]. Na telefonu jednotka kresby asi pixel.
+3. src/components/bloky/Film.astro: import FilmHrusky a řádek pro augustin-hrusky, seznam SCENY. Dílna: zkušební film z K1 nahraď filmem hrušek (dilna-film-zkouska.yaml a FilmZkouska.svelte smaž, odkaz v Film.astro taky), popis oddílu Film jednou větou, perex dílny oprav (dnes „sedm kreseb“, je jich třináct, a film chybí). Zápis v deníku jako u ostatních ukázek z dílny.
+4. Testy tests/e2e/film.spec.ts přepiš na film hrušek (id augustin-hrusky; hydratace ostrovu FilmHrusky): všech osm záběrů s titulkem a obrazem, k zastavení se při omezeném pohybu dojde Projít film a šestkrát Další záběr, záběr 8 a jeho řádek v Celém filmu slovy až po volbě, omezený pohyb, Zastavit hned po Pustit ukáže konec pohybu, citát o dvou řádcích nad titulkem na 390 px, referenční snímek prvku (atlas-komponenta › Papír); testy z K1 na rám (klávesy jen ve filmu, odrolování, skrytá karta, cíle 44 px, deník a obnovení) ponech. tests/data/film.test.ts: schéma ověř na augustin-hrusky.yaml. Celé npm test na pozadí.
+5. Snímky: každý záběr na 390 a 1440 px ve světlém i tmavém režimu jako montáž (node scripts/snimky-montaz.mjs; jednotlivé záběry přes scripts/snimky-prvek.mjs s POHYB=1, nebo deníkem s volbou v DENIK) do Claude outputs/; prohlédni je a oprav, co nesedí (ořez, přesah textu, nečitelné na 390 px, výstřižek, který v noci zmizí).
 6. Měření videa (plán › 1. Formát): nahraj přehrání filmu Playwrightem jako WebM (recordVideo, okno 390 × 844 a 1440 × 900, světlý i tmavý režim) do Claude outputs/film-0-video/, do repozitáře ne. Zapiš do plánu velikosti souborů, délku a jak ostré jsou na 1440 px a jak čitelné titulky na 390 px, proti velikosti sestaveného ostrovu (dist/_astro, gzip).
-7. Do docs/plany/film-0.md podklad pro kritérium, bod 5: kolik řádků a kB je rám (Film.svelte, film.ts) a kolik scéna (FilmHrusky.svelte, yaml), a odhad, co by stál další film.
+7. Do docs/plany/film-0.md podklad pro kritérium, bod 5: kolik řádků a kB je rám (Film.svelte, film.ts, Film.astro, schéma) a kolik scéna (FilmHrusky.svelte, yaml), a odhad, co by stál další film.
 
-Na konci: tabulka kroků (K2 hotovo, T na řadě), oddíl Po K2 a zadání T z docs/plany/film-0-zadani.md upravené podle K2. Řádek film-0 v docs/plan-vetve.md. Commity ve větvi film-0, na GitHub nic. Nahraj docs/plany/film-0.md do Projektu Claude. Ve zprávě autorovi: odkaz na film v náhledu (http://localhost:4321/dilna/bloky/#…), montáž snímků, čísla videa proti scéně, nad čím jsi váhal, otázky jen na to, co smí rozhodnout jen on, a celý prompt T s modelem a úsilím. Zastav se.
+Na konci: tabulka kroků (K2 hotovo, T na řadě), oddíl Po K2 a zadání T z docs/plany/film-0-zadani.md upravené podle K2 (T ladí i popisky rámu: nadtitulek „Pusť si film“, „Tohle si myslím“, „Jeho věta“). Řádek film-0 v docs/plan-vetve.md. Restart náhledu npm run dev. Commity ve větvi film-0, na GitHub nic. Nahraj docs/plany/film-0.md do Projektu Claude. Ve zprávě autorovi: odkaz na film v náhledu (http://localhost:4321/dilna/bloky/#augustin-hrusky), montáž snímků, čísla videa proti scéně, nad čím jsi váhal, otázky jen na to, co smí rozhodnout jen on, a celý prompt T s modelem a úsilím. Zastav se.
 ```
 
 ## Zadání T

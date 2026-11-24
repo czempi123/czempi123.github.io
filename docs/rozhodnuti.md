@@ -4,6 +4,18 @@ Zásadní rozhodnutí projektu, nejnovější nahoře. Každé má datum, rozhod
 
 Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jsou v `docs/archiv/rozhodnuti-2026-09-29-az-2026-10-03.md`. Co z nich platí pořád, drží `CLAUDE.md`, `docs/styl.md`, `docs/design.md`, `docs/pouceni.md` a skilly.
 
+## 25. 11. 2026: Rám minutového filmu (film-0 K1)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Film je blok z YAML (`druh: film`, `BlokFilm`), rám `ostrovy/Film.svelte` dostane scénu snippetem `scena(zaber, pohyb)`; obal `bloky/Film.astro` vybírá ostrov scény podle id (`<Film id="…" />`) | Astro neumí hydratovat komponentu vybranou za běhu; jeden řádek v MDX zůstane a nový film přidá jen ostrov a řádek v obalu |
+| Citát filmu má tvar `Citat` bez `id` a `oCem`, vždy `bezOsoby: true`; pramen citátu musí být i ve `zdroje` filmu (schéma), existenci pramenů hlídá `kontrolaFilmu` v `src/lib/kontroly.ts` | Augustin zatím v datech není (plán › Otázky, bod 1); Prameny stránky se skládají ze `zdroje` bloku |
+| Otázka zastavení se ukáže, až k ní student dojde: přehráním záběru do konce, nebo tlačítkem Další záběr na tom záběru (přeskočí na otázku); ne už po načtení | Zkušební film má zastavení hned za prvním záběrem; „film stojí na záběru zastavení“ by otázku ukázal dřív, než student cokoli viděl |
+| Při omezeném pohybu je hlavní tlačítko Projít film / Další záběr (za Předchozím), Pustit ani K nejsou | Film nic nepřehrává (plán › 3); dvě tlačítka Další by stála vedle sebe |
+| Titulky všech odemčených záběrů leží v jedné buňce mřížky, vidět je jen aktuální | Výška pod plátnem drží nejdelší text, ovládání při listování neposkakuje pod prstem |
+| Rám nese i třídu `kresba` a stav `kresba--bezi` | Barvy koláže (`k-list`, `k-pp`, `k-stin`…) a pauza `k-hybe` z `global.css` platí pro film beze změny; rám navíc zastaví všechny animace v plátně |
+| Volba ve filmu se potvrzuje „Tohle si myslím“, ne „Tohle je můj tah“ | Otázka „Proč to udělali?“ je odhad, ne tah; průchod cest (`odpovez`) by navíc film zaměnil s Volbou |
+
 ## 22. 11. 2026: Vystřižené citáty (denik-v2 K4)
 
 | Rozhodnutí | Důvod |
