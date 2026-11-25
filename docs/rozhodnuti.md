@@ -4,6 +4,16 @@ Zásadní rozhodnutí projektu, nejnovější nahoře. Každé má datum, rozhod
 
 Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jsou v `docs/archiv/rozhodnuti-2026-09-29-az-2026-10-03.md`. Co z nich platí pořád, drží `CLAUDE.md`, `docs/styl.md`, `docs/design.md`, `docs/pouceni.md` a skilly.
 
+## 26. 11. 2026: Video Augustinových hrušek proti scéně v kódu (film-0, měření)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Do atlasu jde jen scéna v kódu (`FilmHrusky.svelte` na rámu `Film.svelte`); video jako soubor ne, ani jako doplněk vedle scény | Změřené video (Lemo-Opuscar, dřevoryt, dvě části) má 111 MB proti 6,5 kB gzip ostrovu, 17× víc než celé `public/`; titulky v obraze vyjdou na telefonu asi na 11 px; neumí tmavý režim, omezený pohyb ani čtečku; oprava textu je nový render. Podrobnosti v `docs/plany/film-0.md` › 1. Formát |
+| Video zůstává v `Claude outputs/film-0-video/` jako autorův materiál, ne v repozitáři ani na GitHub Pages | Soubory přes 50 MB by repozitář trvale zvětšily; autor si video může pustit ve třídě z vlastního počítače mimo atlas |
+| Zvuk filmu dál čeká (rozhodnutí 12. 11. 2026 platí) | Video ukázalo, kolik zvuk filmu dá (ticho na holém stromě, dopad poslední hrušky), ale atlas zvuk zatím nemá a otázka patří k Poslechni si |
+| Z videa si K2 smí vzít režii, ne vzhled: hrušeň jako tentýž strom ve 2, 4 a 7, kterému ubývá plodů, a jediná barevná hruška na zemi pod otázkou | Obojí funguje v koláži beze změny rámu a drží pravidlo „barvu období nese jedna věc“ |
+| Měření videa Playwrightem (`recordVideo`) v K2 odpadá | O souboru je rozhodnuto skutečným videem; K2 zapíše jen velikost sestaveného ostrovu |
+
 ## 25. 11. 2026: Rám minutového filmu (film-0 K1)
 
 | Rozhodnutí | Důvod |
