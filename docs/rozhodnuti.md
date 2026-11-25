@@ -4,6 +4,15 @@ Zásadní rozhodnutí projektu, nejnovější nahoře. Každé má datum, rozhod
 
 Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jsou v `docs/archiv/rozhodnuti-2026-09-29-az-2026-10-03.md`. Co z nich platí pořád, drží `CLAUDE.md`, `docs/styl.md`, `docs/design.md`, `docs/pouceni.md` a skilly.
 
+## 26. 11. 2026: Scéna Augustinových hrušek a vlastní video na YouTube (film-0 K2)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| **Autor:** vlastní video vyrobené pro atlas smí být na autorově kanálu YouTube a atlas ho smí nabídnout; mění se tím řádek „video jako soubor ne, ani jako doplněk“ z měření níž, ne pravidlo o souborech v repozitáři | Pravidlo „žádné cizí video“ míří na dlouhá cizí videa, ne na krátké filmy, které vzniknou pro atlas; YouTube unese velikost, kterou GitHub Pages neunesou |
+| Video je doplněk scény v kódu, ne náhrada: přehrávač se načte až po klepnutí (do té doby žádný požadavek na YouTube), z `youtube-nocookie.com`, část 2 až po volbě; návrh kroku V v `docs/plany/film-0.md` › Video na YouTube | Scéna nese tmavý režim, omezený pohyb, čtečku a volbu uprostřed; student bez klepnutí YouTube nepotká a soukromí zůstává jako dosud |
+| Klidný obraz před Pustit film a obraz po Zastavit ukazují konec pohybu záběru; Pokračovat pustí pohyb záběru znovu | Stejné pravidlo jako u kreseb (`docs/pouceni.md` › Technika): kdo zastaví hned, viděl by prázdnou ulici; omezený pohyb ukazuje totéž |
+| Hrušeň je jedna kresba pro záběry 2, 4, 7 a stín v 8; barvu období nese jen hruška, v záběru 8 žádná | Režie převzatá z videa: student pozná tentýž strom, kterému ubývá plodů, a pod otázkou zůstane jediná barevná věc |
+
 ## 26. 11. 2026: Video Augustinových hrušek proti scéně v kódu (film-0, měření)
 
 | Rozhodnutí | Důvod |

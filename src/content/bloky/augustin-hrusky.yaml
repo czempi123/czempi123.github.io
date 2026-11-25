@@ -1,0 +1,59 @@
+# Minutový film Augustinovy hrušky (film-0, K2): osm záběrů, zastavení s volbou po záběru 7, věta po filmu.
+# Texty stojí na docs/podklady/film-0-hrusky.md (d Co smí být v obraze, e Titulky a citát, f Volba); pracovní znění, doladí krok T.
+# Scéna: src/components/ostrovy/FilmHrusky.svelte. Použití v MDX: <Film id="augustin-hrusky" />
+druh: film
+obdobi: 3
+nadtitulek: Pusť si film
+nazev: Augustinovy hrušky
+zdroje: [augustin-vyznani-ii, sep-augustine]
+zabery:
+  - titulek: "Augustin vzpomíná: severní Afrika, kolem roku 370. Je mu skoro šestnáct."
+    obraz: "Noční ulice v Thagaste: nízké domy se zdmi bez oken do ulice, nad nimi měsíc. Pět kluků v krátkých tunikách jde zleva doprava."
+    delka: 6
+  - titulek: "S partou zůstává venku do hluboké noci, jako obvykle. U vinice roste hrušeň."
+    obraz: "Za nízkou vinicí na kůlech stojí hrušeň plná malých, obyčejných hrušek. Listí se zachvěje."
+    delka: 7
+  - titulek: "Hrušky nelákají vzhledem ani chutí. Lepších má Augustin doma dost."
+    obraz: "Na stole v domě stojí hliněná mísa plná hrušek."
+    delka: 6
+  - titulek: "Přesto jdou hrušeň otřást."
+    obraz: "Kluci pod hrušní třesou větvemi. Strom se kymácí a hrušky padají do trávy."
+    delka: 8
+  - titulek: "Odnesou celé náruče. Pár jich snědí."
+    obraz: "Kluci nesou plné náruče hrušek. Jeden do hrušky kousne a zahodí ji do trávy."
+    delka: 7
+  - titulek: "Zbytek hodí prasatům."
+    obraz: "Kamenná ohrada s prasaty. Hrušky letí přes zeď a dopadnou mezi prasata."
+    delka: 7
+  - titulek: "Proč to udělali?"
+    obraz: "Hrušeň zůstala holá a parta odchází. Spadne poslední hruška a zůstane ležet v trávě."
+    delka: 6
+  - titulek: "Augustin to napsal asi o třicet let později, už jako biskup."
+    obraz: "Dospělý muž sedí u olejové lampy a diktuje písaři, který drží voskovou tabulku. Na stěně za nimi je stín hrušně."
+    delka: 8
+    citat:
+      bezOsoby: true
+      autor: Augustin
+      dilo: Vyznání
+      misto: "II, 9, 17"
+      cesky: "Když se řekne ‚Pojďme, udělejme to!‘, stydíme se nebýt nestoudní."
+      original: "sed cum dicitur, ‚eamus, faciamus‘, et pudet non esse impudentem."
+      preklad:
+        druh: vlastni
+        podle: "latinský text (The Latin Library) a anglický překlad J. G. Pilkingtona („we are ashamed not to be shameless“)"
+      zdroj: augustin-vyznani-ii
+zastaveni:
+  po: 7
+  otazka: Proč to udělali?
+  moznosti:
+    - text: Měli hlad.
+      zpetna: "Hlad je nejsrozumitelnější důvod, proč člověk vezme cizí jídlo, a Augustin sám říká, že bez důvodu nevěříme nikomu. Jenže tihle kluci mají doma lepších hrušek dost, pár jich snědí a zbytek hodí prasatům. Co je tedy táhlo k hrušni, když ne žaludek?"
+    - text: Pro zábavu.
+      zpetna: "Noc venku byla jejich zvyk a Augustin přizná, že se smáli, jak majitele napálili. Smát se ale umí člověk i sám, a krást by sám nešel. Proč musela zábava vypadat zrovna takhle?"
+    - text: Kvůli partě.
+      zpetna: "Tohle je i Augustinova nejsilnější odpověď: sám by na hrušky nešel a radost z toho dělala parta. Jenže parta je jen pár kluků, z nichž by sám nešel žádný. Kdo z nich to tedy chtěl?"
+    - text: Lákalo je, že se to nesmí.
+      zpetna: "To vysvětlí, proč nevadilo, že hrušky nestály za nic: lákal zákaz sám. Augustin ale o kus dál přizná, že sám by ho zakázané nelákalo dost. Kdo tedy musel být u toho, aby zákaz lákal?"
+veta:
+  vyzva: Kdyby v té partě stál ještě jeden kluk a nechtěl jít, co by řekl, aby ho neměli za zbabělce?
+  popisek: Jeho věta

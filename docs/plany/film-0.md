@@ -8,7 +8,7 @@ Katalog aktivit (`docs/plany/po-auditu.md` › Katalog aktivit, řádek Obraz a 
 
 ## Co platí
 
-- **Žádné cizí video.** Vložené video (YouTube) odporuje pravidlu, že atlas nic nenačítá zvenku, a odkazy stárnou. Scéna je vlastní, v kódu, jako animace jeskyně (`src/components/ostrovy/Jeskyne.svelte`, blok `src/components/bloky/Jeskyne.astro`). Hotové video jako soubor zkouší tahle větev taky (oddíl Formát: měření v K2).
+- **Žádné cizí video.** Vložené video (YouTube) odporuje pravidlu, že atlas nic nenačítá zvenku, a odkazy stárnou. Scéna je vlastní, v kódu, jako animace jeskyně (`src/components/ostrovy/Jeskyne.svelte`, blok `src/components/bloky/Jeskyne.astro`). Hotové video jako soubor změřené 26. 11. 2026 do repozitáře nejde; vlastní video na autorově kanálu YouTube smí být doplňkem scény (rozhodnutí autora 26. 11. 2026, oddíl Video na YouTube).
 - **Bez zvuku.** Poslechni si je odložené na později (rozhodnutí 12. 11. 2026, `docs/rozhodnuti.md`); film nese titulky.
 - **Do minuty**, student ho spustí sám, může zastavit a vrátit se; žádné automatické přehrání. Omezený pohyb (`prefers-reduced-motion`), klávesnice a čtečka mají plnohodnotnou podobu (titulky jako text, popis obrazu).
 - **Zásada aktivit** (`docs/plany/po-auditu.md` › Zásada): film nesmí nechat studenta jen dívat se. Po něm přijde otázka nebo čin, který zůstane otevřený.
@@ -23,9 +23,10 @@ Katalog aktivit (`docs/plany/po-auditu.md` › Katalog aktivit, řádek Obraz a 
 | Plán | Plán větve: formát, scénář, ovládání, co po filmu, kde žije, kritérium, kroky | Opus 5.5 · high | hotovo 24. 11. 2026 |
 | P6 | Podklady: Vyznání II (hrušky), český překlad s místy, věk a místo, doba sepsání, co smí být v obraze; znění titulků a citátu (`atlas-overeni`, list `docs/podklady/film-0-hrusky.md`) | Opus 5.5 · high s vyhledáváním | hotovo 24. 11. 2026 (oddíl Po P6) |
 | K1 | Oprava testu `herna.spec.ts:302`; rám filmu `Film.svelte`, logika `src/lib/film.ts` s Vitestem, schéma bloku filmu, zkušební film o dvou záběrech v dílně (`atlas-komponenta`) | Opus 5.5 · high (xhigh při zaseknutí) | hotovo 25. 11. 2026 (oddíl Po K1) |
-| K2 | Scéna Augustinových hrušek (osm záběrů, koláž), zastavení s volbou a věta po filmu do deníku, Celý film slovy, oddíl Film v dílně, snímky; měření videa jako souboru (`atlas-komponenta`) | Opus 5.5 · high (xhigh při zaseknutí) | **na řadě** (Zadání K2) |
+| K2 | Scéna Augustinových hrušek (osm záběrů, koláž), zastavení s volbou a věta po filmu do deníku, Celý film slovy, oddíl Film v dílně, snímky; velikost ostrovu (`atlas-komponenta`) | Opus 5.5 · high (xhigh při zaseknutí) | hotovo 26. 11. 2026 (oddíl Po K2) |
 | Video | Mimo zadání: video téže scény nástrojem Lemo-Opuscar v `Claude outputs/film-0-video/`, měření proti scéně v kódu | Opus 5.5 · high | hotovo 26. 11. 2026 (oddíl Po videu) |
-| T | Texty: titulky proti podkladům, popisy obrazu, možnosti a zpětné vazby volby, výzva po filmu, popisek v dílně (`atlas-psani`) | Opus 5.5 · high | čeká |
+| T | Texty: titulky proti podkladům, popisy obrazu, možnosti a zpětné vazby volby, výzva po filmu, popisek v dílně, popisky rámu (`atlas-psani`) | Opus 5.5 · high | **na řadě** (Zadání T) |
+| V | Video se zvukem z vlastního kanálu YouTube jako doplněk scény: přehrávač až na klepnutí, část 2 až po volbě (oddíl Video na YouTube) | Opus 5.5 · high | čeká na autora: nahrát obě části na YouTube jako neveřejná videa |
 | R | Revize větve očima studenta, učitele, filozofa a uživatele čtečky; Zásada aktivit; podklady pro rozhodnutí autora (`atlas-revize`) | Opus 5.5 · high | čeká |
 | O | Opravy po revizi, celé `npm test`, otázky k rozhodnutí o filmech | Opus 5.5 · high | čeká |
 | Uzavření | Rozhodnutí autora podle kritéria, zápis do rozhodnutí, plánu středověku, katalogu aktivit a skillu `atlas-komponenta`; archiv plánu; sloučení a GitHub jen se schválením | Opus 5.5 · medium | čeká |
@@ -60,6 +61,8 @@ Porovnal jsem dvě cesty: animovanou scénu v kódu (Svelte + SVG, jako jeskyně
 | Tmavý režim | Jeden vzhled (černý tisk na papíře), s režimem se nemění | Přepne se sám |
 | Oprava textu | Nový render obou částí a mux: asi 5 minut na Macu, nový soubor | Řádek v YAML |
 | Co šlo | Atmosféra, kterou SVG koláž neunese: noc vyřezaná nožem, zvuk, hudba utne na holém stromě a v tichu spadne poslední hruška | — |
+
+**Ostrov filmu hrušek (K2, 26. 11. 2026):** `FilmHrusky` v `dist/_astro` má 26,3 kB, 9,3 kB gzip (rám i scéna osmi záběrů; zkušební ostrov dvou záběrů měl 6,5 kB gzip). Video je proti tomu asi 12 000× větší.
 
 **Závěr měření:** volba „scéna v kódu“ platí. Video je 17 000× větší než ostrov, neumí tmavý režim, omezený pohyb ani čtečku a nese zvuk, který atlas zatím nemá (Co platí). Rozhodnutí 26. 11. 2026 v `docs/rozhodnuti.md`. Měření Playwrightem (`recordVideo`) v K2 už není potřeba: dělal by čísla pro soubor, o kterém je rozhodnuto; K2 zapíše jen velikost sestaveného ostrovu `FilmHrusky`.
 
@@ -117,6 +120,7 @@ Po O si autor film pustí na telefonu i notebooku. Rozhodne podle pěti otázek;
 3. **Je volba po záběru 7 skutečná otázka?** Chtěl jsi vědět, co odpověděl Augustin, než se záběr 8 odemkl?
 4. **Funguje bez pohybu?** S omezeným pohybem a v Celém filmu slovy dostaneš totéž.
 5. **Je další film levný?** Revize R zapíše, kolik kódu je rám (znovu použitelný) a kolik scéna (jedinečná), a odhad, jestli další film vznikne v jednom kroku K.
+   *Podklad z K2:* rám je `Film.svelte` (560 řádků, 25,8 kB), `src/lib/film.ts` (131 řádků, 5,6 kB), `bloky/Film.astro` (17 řádků, 1,1 kB) a schéma `BlokFilm` (asi 32 řádků, 1,4 kB): dohromady asi 740 řádků a 34 kB zdroje, napsané jednou. Scéna hrušek je `FilmHrusky.svelte` (318 řádků, 19,2 kB) a `augustin-hrusky.yaml` (59 řádků, 3,7 kB). Sestavený ostrov má 9,3 kB gzip, z toho asi 5 kB rám. Další film je nová scéna asi o 300 řádcích, YAML a jeden řádek v `Film.astro`; K2 ji napsal v jednom kroku. Před ním ale stojí podklady (P6) a po něm texty (T), takže film stojí tři kroky, ne jeden.
 
 **Jak rozhodnout:** pět ano: film dostane každý celek. Otázky 1 až 3 ano, ale 4 nebo 5 ne: film jen tam, kde má celek scénu s pohybem a časem (Augustin, Boëthius ve vězení, Hus v Kostnici), ostatní celky dostanou Příběh v obrazech. Ne u otázky 1 nebo 2: film zůstane v dílně jako ukázka a minutový film z katalogu aktivit vypadne.
 
@@ -150,39 +154,7 @@ Přesunuto do `docs/plany/film-0-po-p6.md` (podklady, změny ve scénáři, volb
 
 ## Po K1
 
-Krok K1 25. 11. 2026. Zkušební film o dvou záběrech je v dílně: `http://localhost:4321/dilna/bloky/#dilna-film-zkouska`.
-
-**Co vzniklo:**
-
-- **Oprava testu** (samostatný commit): v `tests/e2e/herna.spec.ts` klepnutí na dvě karty Seřaď na ose a cíle 44 px jdou na novou stránku ve stejném kontextu telefonu, `waitForTimeout(500)` je pryč (vzor `herna-k2.spec.ts`). Na Macu prošlo 15 z 15, s `CI=1` taky. Skutečné ověření na GitHubu přijde s pushem po Uzavření.
-- **Logika** `src/lib/film.ts` s testy `tests/data/film.test.ts` (21): celková délka, začátek záběru, záběr podle času, co je odemčené, konec přehrávání (zastavení, nebo konec filmu), další a předchozí záběr, čekání na volbu, jeden krok přehrávání (`posunCasu`), délka slovy („asi minuta“, „16 sekund“), ukazatel, platný stav z deníku.
-- **Schéma** `BlokFilm` v `src/lib/bloky-schema.ts`: `nazev`, `nadtitulek`, `obdobi`, `zdroje`, `zabery[]` (`titulek` nejvýš 90 znaků, `obraz` pro čtečku, `delka` 6–15 s, nepovinný `citat`), nepovinné `zastaveni` (`po`, `otazka`, `moznosti[]` s `text` a `zpetna`) a `veta` (`vyzva`, `popisek`). Schéma hlídá i: zastavení před posledním záběrem, film nejvýš 60 s, pramen citátu je ve `zdroje` filmu. Citát má tvar `Citat` ze `schema.ts` bez `id` a `oCem`, vždy `bezOsoby: true` (ze `schema.ts` se proto exportují i holá pole `CitatPole`). `kontrolaFilmu` v `src/lib/kontroly.ts` hlídá prameny filmu i citátů proti `zdroje.yaml`; volá ji sestavení (`bloky/_kontrola.ts`) a test všech bloků.
-- **Rám** `src/components/ostrovy/Film.svelte`: list s páskou, plátno SVG se snippetem `scena(zaber, pohyb)`, pod ním citát s údajem a titulek, drážka s ovládáním (Pustit film · délka / Zastavit / Pokračovat / Pustit znovu, Předchozí a Další záběr, Od začátku, Začít znovu, Záběr N z M, tečky; zamčený záběr má čárkovanou tečku), zastavení s volbou („Tohle si myslím“, lístek se zpětnou vazbou, „Co kdybys zvolil jinak?“), věta po filmu, rozbalovací Celý film slovy. Šipky a K jen s fokusem ve filmu (ne v poli a ve volbě). Samo se zastaví při odrolování (IntersectionObserver) a skryté kartě. `aria-live` hlásí záběr, citát a titulek jen po Další, Předchozí a Od začátku, a otázku, když na ni film dojde. Deník: volba jako zápis `<id>`, věta jako `<id>-veta`, oba s nadpisem „název filmu: otázka“; stav bloku `{ volba, veta, konec }`.
-- **Blok** `src/components/bloky/Film.astro`, export v `bloky/index.ts`, v MDX `<Film id="…" />`; Prameny stránky znají i Film (`src/lib/prameny-stranky.ts`).
-- **Zkušební film** `src/content/bloky/dilna-film-zkouska.yaml` se scénou `src/components/ostrovy/FilmZkouska.svelte`: záběr 1 noc, měsíc, hrušeň, tři kluci přijdou a dvě hrušky spadnou; zastavení se dvěma možnostmi (Kvůli partě, Lákalo je, že se to nesmí); záběr 2 muž u lampy diktuje písaři, stín hrušně, citát II, 9, 17 nad titulkem „Augustin to napsal asi o třicet let později, už jako biskup.“; věta za kluka, který nechtěl jít. Oddíl Film v dílně za Kresbami.
-- **Testy** `tests/e2e/film.spec.ts` (8): na 390 a 1440 px ve světlém i tmavém režimu jen klávesnicí (Projít film → otázka s fokusem → volba → druhý záběr šipkou → věta → Celý film slovy), axe, cíle 44 px, deník, obnovení a Začít znovu; nic se nepřehraje bez stisku, Pustit, K a pauza, klávesy mimo film nic nedělají, odrolování a skrytá karta film zastaví, Další záběr na zastavení přeskočí na otázku a Pokračovat čeká na volbu; přehrávání dojede na zastavení samo a hlášení při něm mlčí; omezený pohyb listuje a záběr ukazuje konec pohybu; na 390 px citát nejvýš o dvou řádcích nad titulkem nejvýš o dvou řádcích a od horní hrany plátna po spodek ovládání se film vejde mezi hlavičku a spodní lištu.
-- **Snímky** v `Claude outputs/film-0-k1/`: začátek a konec filmu, obě šířky a oba režimy. **Dokumenty:** Film v `docs/design.md`, záznam v `docs/rozhodnuti.md` (25. 11. 2026).
-
-**Odchylky od plánu:**
-
-- **`id` není pole schématu.** Id bloku je jméno souboru YAML jako u všech bloků; pole navíc by schéma `strict` odmítlo.
-- **Pole `obraz`, ne „popis“.** Krátké a nesplete se s popisem pod kresbou.
-- **Omezený pohyb nemá vedle sebe dvě tlačítka Další.** Hlavní tlačítko je Projít film, pak Další záběr, a stojí za Předchozím záběrem; Pustit a klávesa K tam nejsou.
-- **Otázka zastavení se neukáže hned na záběru zastavení**, ale až k ní student dojde: záběr dohraje do konce, nebo na něm stiskne Další záběr (přeskočí na otázku). Jinak by u zkušebního filmu (zastavení za prvním záběrem) stála otázka pod filmem hned po načtení.
-- **Pauza zastaví všechny animace v plátně**, nejen `k-hybe`: rám to dělá sám, scéna nemusí nic hlídat.
-- **Průchod cest, `slova-cesta.mjs` a `snimky-cesta.mjs` jsem neměnil:** dílnu neprocházejí (berou jen `.krok__obsah section.blok`). Až film přijde do cesty 10 (celek 11, P8), potřebuje `odpovez` větev pro „Tohle si myslím“ a obě skripty totéž. Film nemá třídu `.blok`, takže je dnes nenajdou vůbec.
-- **Perex dílny** („sedm kreseb“, bez filmu) jsem nechal na K2, jak má v zadání.
-
-**Nad čím jsem váhal:**
-
-- *První obraz před Pustit film ukazuje konec pohybu záběru 1* (kluci už stojí pod stromem, dvě hrušky v trávě), protože bez pohybu kreslí scéna konec. Je to stejné pravidlo jako u kreseb a při omezeném pohybu nutné. Pro film hrušek by ale klidný obraz před prvním stiskem mohl ukázat začátek (prázdnou ulici). Šlo by to jedním parametrem snippetu navíc; nechávám na K2 podle toho, jak bude první záběr vypadat.
-- *Nadtitulek „Pusť si film“* jako výchozí; YAML ho může přepsat. T ho může změnit.
-- *„Tohle si myslím“* na potvrzení volby místo „Tohle je můj tah“: otázka je odhad, ne tah. Konečné slovo dá T.
-- *Plamen lampy v barvě období* ve zkušebním záběru 2: ve světlém režimu nebyl na stěně z listu vidět. V záběru bez hrušek je jediným nositelem barvy; ve filmu hrušek to K2 vyřeší vlastní scénou.
-- *Fokus při vypnutí tlačítka.* Když se tlačítko s fokusem vypne (Další záběr na posledním záběru, Pustit na zastavení), rám fokus přesune na první živé tlačítko v drážce, nebo na otázku zastavení; prohlížeč by ho jinak zahodil na začátek stránky.
-- *Zpětná vazba na lístku je natočená* jako ve Volbě (`.listek-paska`), i když má tři věty; pravidlo „text delší než dvě věty se nenatáčí“ se tak porušuje stejně jako u Volby. Nechávám na revizi R.
-
-**Otázky pro autora:** žádné nové.
+Přesunuto do `docs/plany/film-0-po-k1.md` (rám, logika, schéma, zkušební film, testy, odchylky).
 
 ## Po videu
 
@@ -197,22 +169,55 @@ Krok K1 25. 11. 2026. Zkušební film o dvou záběrech je v dílně: `http://lo
 
 **Otázky pro autora:** poznámky ke zhlédnutí videa zatím nepřišly (bod 3 zadání zůstal prázdný). Kdyby z nich plynulo něco pro scénu v kódu, zapíše se to do K2.
 
-## Zadání K2 (další krok)
+## Po K2
 
-Opus 5.5 · high (xhigh při zaseknutí), nový chat. Upraveno po K1: jména polí YAML, scéna jako snippet `scena(zaber, pohyb)` a výběr scény v `Film.astro`, testy podle K1, rozhodnutí o prvním obrazu.
+Krok K2 26. 11. 2026. Film je v dílně: `http://localhost:4321/dilna/bloky/#augustin-hrusky`. Snímky všech záběrů na 390 a 1440 px ve světlém i tmavém režimu: `Claude outputs/film-0-k2/` (montáže `Claude outputs/film-0-k2-390-svetly.jpg` a `-tmavy.jpg`), skript `scripts/snimky-film.mjs`.
+
+**Co vzniklo:**
+
+- **Obsah** `src/content/bloky/augustin-hrusky.yaml`: osm záběrů (6 + 7 + 6 + 8 + 7 + 7 + 6 + 8 = 55 s) s titulky z podkladů (e) a popisy obrazu, které odpovídají kresbě; zastavení po záběru 7 se čtyřmi možnostmi a pracovními zpětnými vazbami z podkladů (f), bez citátů a bez soudu; citát II, 9, 17 v záběru 8; věta po filmu z K1.
+- **Scéna** `src/components/ostrovy/FilmHrusky.svelte`: koláž ze tří tónů (nebe `k-tma`, domy, zeď, koruna a zem `k-stin`, měsíc a kluci v měsíčním světle `k-svetlo`), barvu období nese jen hruška. Kluci jsou výstřižky bez tváří (tunika, ruce, nohy, hlava). Pohyb jeden na záběr: kluci přejdou (1), koruna se zachvěje (2), žádný (3), strom se kymácí a devět hrušek spadne (4), kousnutá hruška odletí do trávy (5), tři hrušky přeletí zeď k prasatům (6), poslední hruška spadne (7), plamen lampy (8, smyčka, v Klidném režimu stojí).
+- **Režie z videa:** hrušeň je jeden snippet `strom` ve čtyřech záběrech: plná za vinicí (2), zblízka (4), holá na stejném místě jako ve 2 (7) a jako stín na zdi u lampy (8). Pod otázkou je jediná věc v barvě období: poslední hruška v trávě (test to hlídá).
+- **Blok a dílna:** `Film.astro` zná jen `augustin-hrusky`; zkušební film z K1 (`dilna-film-zkouska.yaml`, `FilmZkouska.svelte`) je smazaný. Oddíl Film v dílně má jednu větu popisu, perex dílny počítá třináct kreseb a film.
+- **Testy:** `tests/e2e/film.spec.ts` (9) na film hrušek: všech sedm záběrů před zastavením s titulkem a obrazem jen klávesnicí, k zastavení Projít film a šestkrát Další, záběr 8 a jeho řádek v Celém filmu slovy až po volbě, omezený pohyb (kluci došli, hrušky v trávě, poslední hruška jediná barevná), Zastavit hned po Pustit, přehrávání dojede na zastavení samo (od záběru 7), citát o dvou řádcích nad titulkem na 390 px; testy rámu z K1 zůstaly. `tests/data/film.test.ts` ověřuje schéma na `augustin-hrusky.yaml`. Referenční snímek `film-390-den` v `tests/e2e/snimky.spec.ts`.
+
+**Odchylky a rozhodnutí:**
+
+- **Klidný obraz před Pustit film ukazuje konec záběru 1** (kluci už stojí na ulici), ne prázdnou ulici. Je to totéž, co vidí student s omezeným pohybem, a prázdná ulice by popisu obrazu („pět kluků“) odporovala. Parametr snippetu navíc tak nebyl potřeba.
+- **Zastavit ukáže konec pohybu záběru**, ne zamrzlý okamžik (pravidlo kreseb, `docs/pouceni.md` › Technika): kdo zastaví hned po Pustit, viděl by prázdnou ulici. Pokračovat pustí pohyb záběru znovu od začátku. Řeší to scéna (`animation-name: none` pod `.film--pohyb:not(.kresba--bezi)`), rám se nezměnil. Plamen jen stojí.
+- **Záběr 8 je bez barvy období:** stín na zdi je stín holé hrušně, plamen je světlý s tenkým obrysem tužkou. Plamen v barvě období z K1 by porušil pravidlo, že barvu nese jen hruška.
+- **Stěna v interiérech je `k-svetlo`, ne `k-list`:** v tmavém režimu byl stín hrušně světlejší než zeď a Augustin na ní mizel.
+- **Kluci jsou světlé výstřižky** (měsíční světlo) jako ve zkušebním filmu z K1, ne černé: černý výstřižek na černém nebi by zmizel.
+- **Měření videa Playwrightem neproběhlo** (rozhodnutí 26. 11. 2026); velikost ostrovu je v oddílu 1. Formát.
+
+**Nad čím jsem váhal:**
+
+- *Kousnutí v záběru 5* je černý výkus na hrušce, který se objeví u úst a s hruškou odletí. Na telefonu je malý; čitelnost nese spíš titulek „Pár jich snědí“ a hruška v trávě.
+- *Kluci za zdí v záběru 6* jsou vidět jen od ramen nahoru. Odpovídá to podkladům (hází přes zeď), ale hod jako pohyb paže vidět není; letí jen hrušky.
+- *Pracovní zpětné vazby* mají všechny čtyři stejnou stavbu (co vysvětluje, Augustinova námitka, otázka). Doladí T.
+
+**Otázky pro autora:** žádné nové k filmu. K videu na YouTube viz další oddíl.
+
+## Video na YouTube
+
+Rozhodnutí autora 26. 11. 2026 (`docs/rozhodnuti.md`): vlastní video vyrobené pro atlas smí být na autorově kanálu YouTube; pravidlo „žádné cizí video“ míří na dlouhá cizí videa. Scéna v kódu zůstává hlavní podobou filmu (tmavý režim, omezený pohyb, čtečka, volba uprostřed); video se zvukem je doplněk. Návrh pro krok V:
+
+- **Dvě části, dvě neveřejná videa** (unlisted): část 1 končí otázkou, část 2 je citát. Atlas nabídne část 2 až po volbě, jako záběr 8. Před nahráním se video vyrenderuje znovu s texty po T (`Claude outputs/film-0-video/`, titulky ve `film.js`, `sh build.sh`); dnešní video má pracovní znění z P6.
+- **Data:** nepovinné pole `video` v `BlokFilm`: `{ cast1: <id YouTube>, cast2: <id YouTube> }`. Kontrola: id má 11 znaků z `[A-Za-z0-9_-]`.
+- **Přehrávač až na klepnutí:** pod plátnem tiché tlačítko „Pustit se zvukem“ s malou poznámkou „přehrávač YouTube“. Do klepnutí stránka na YouTube nic nepošle (ani náhledový obrázek; žádný `i.ytimg.com`). Po klepnutí se na místo tlačítka vloží `iframe` z `https://www.youtube-nocookie.com/embed/<id>?rel=0&playsinline=1` (16:9, `title` s názvem filmu, `allow="autoplay; encrypted-media; picture-in-picture"`, `loading="lazy"`), přehraje se až stiskem v přehrávači. Tlačítko části 2 se ukáže až po volbě.
+- **Testy:** bez klepnutí žádný požadavek na domény YouTube (`page.on('request')`); po klepnutí `iframe` s `youtube-nocookie.com`; část 2 až po volbě; axe; 390 a 1440 px, oba režimy. Síť YouTube se v testu zablokuje (`page.route`), test ověří jen adresu.
+- **Co rozhoduje autor:** nastavení videa na YouTube (neveřejné, komentáře vypnuté, „není určeno dětem“ pro publikum 15–19 let je jeho volba), název a popis videa.
+
+## Zadání T (další krok)
+
+Opus 5.5 · high, nový chat. Upraveno po K2: popisky rámu, video na YouTube až po T.
 
 ```
-Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander), větev film-0. Krok K2 větve film-0: scéna Augustinových hrušek. Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md (oddíly Bloky a Technika), v docs/plany/film-0.md oddíly 1. Formát, 2. Scénář, 3. Ovládání, 4. Co student udělá po filmu, 5. Kde zkouška žije a poslední oddíl Po K1, a v docs/podklady/film-0-hrusky.md oddíly d) Co smí být v obraze, e) Titulky a citát, f) Volba a Citáty. Načti skilly atlas-komponenta a atlas-psani. Z kódu čti src/components/ostrovy/Film.svelte (jen úvodní komentář a Props), src/lib/film.ts, src/components/bloky/Film.astro, src/components/ostrovy/FilmZkouska.svelte (vzor scény), src/content/bloky/dilna-film-zkouska.yaml (vzor YAML) a jako vzor koláže src/components/ostrovy/Jeskyne.svelte (výstřižky, natržený list, src/lib/kresby.ts). Archiv nečti.
+Na Macu (/Users/vojtechczempka/Atlas), větev film-0. Krok T větve film-0: texty filmu Augustinovy hrušky. Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md (oddíly Prameny a formulace, Bloky, Student, kterého se téma bolestně týká), v docs/plany/film-0.md oddíly 2. Scénář, 4. Co student udělá po filmu, Po K2 a Video na YouTube, celý docs/podklady/film-0-hrusky.md a src/content/bloky/augustin-hrusky.yaml. Načti skill atlas-psani (celý postup při psaní). Archiv nečti.
 
-1. src/content/bloky/augustin-hrusky.yaml (druh film, obdobi 3, zdroje augustin-vyznani-ii a sep-augustine): osm záběrů s titulek (nejvýš 90 znaků), obraz (popis pro čtečku, odpovídá kresbě) a delka podle Scénáře a podkladů (6–15 s, celkem do 60 s; hlídá schéma BlokFilm), zastaveni po: 7 se čtyřmi možnostmi a zpětnými vazbami (pracovní znění, doladí T; žádná nesmí citovat ani soudit), veta (výzva a popisek), citát záběru 8 ve tvaru z dilna-film-zkouska.yaml (bezOsoby, dílo, místo, original, preklad, zdroj).
-2. Scéna src/components/ostrovy/FilmHrusky.svelte na rámu Film.svelte (snippet scena(zaber, pohyb) jako ve FilmZkouska.svelte): osm záběrů koláží (natržený list, výstřižky bez tváří, barvu období 3 nese jen hrušky), v každém záběru jeden krátký pohyb, jen transform a opacity, animace pod :global(.film--pohyb) s rozepsanými vlastnostmi; pauzu řeší rám. Bez pohybu (listování, omezený pohyb) kreslí záběr konec svého pohybu. Rozhodni, jestli klidný obraz před prvním Pustit film ukáže začátek záběru 1 místo konce (Po K1 › Nad čím jsem váhal) a zapiš proč. Noc ve světlém i tmavém režimu jen z tónů k-svetlo, k-stin, k-tma; smyčky (plamen) vypnout pod :root[data-klidny]. Na telefonu jednotka kresby asi pixel.
-3. src/components/bloky/Film.astro: import FilmHrusky a řádek pro augustin-hrusky, seznam SCENY. Dílna: zkušební film z K1 nahraď filmem hrušek (dilna-film-zkouska.yaml a FilmZkouska.svelte smaž, odkaz v Film.astro taky), popis oddílu Film jednou větou, perex dílny oprav (dnes „sedm kreseb“, je jich třináct, a film chybí). Zápis v deníku jako u ostatních ukázek z dílny.
-4. Testy tests/e2e/film.spec.ts přepiš na film hrušek (id augustin-hrusky; hydratace ostrovu FilmHrusky): všech osm záběrů s titulkem a obrazem, k zastavení se při omezeném pohybu dojde Projít film a šestkrát Další záběr, záběr 8 a jeho řádek v Celém filmu slovy až po volbě, omezený pohyb, Zastavit hned po Pustit ukáže konec pohybu, citát o dvou řádcích nad titulkem na 390 px, referenční snímek prvku (atlas-komponenta › Papír); testy z K1 na rám (klávesy jen ve filmu, odrolování, skrytá karta, cíle 44 px, deník a obnovení) ponech. tests/data/film.test.ts: schéma ověř na augustin-hrusky.yaml. Celé npm test na pozadí.
-5. Snímky: každý záběr na 390 a 1440 px ve světlém i tmavém režimu jako montáž (node scripts/snimky-montaz.mjs; jednotlivé záběry přes scripts/snimky-prvek.mjs s POHYB=1, nebo deníkem s volbou v DENIK) do Claude outputs/; prohlédni je a oprav, co nesedí (ořez, přesah textu, nečitelné na 390 px, výstřižek, který v noci zmizí).
-6. Velikost sestaveného ostrovu FilmHrusky (dist/_astro, raw a gzip) zapiš do plánu › 1. Formát vedle změřeného videa. Video se znovu neměří (rozhodnutí 26. 11. 2026). Z videa si vezmi režii, ne vzhled: hrušeň ve 2, 4 a 7 je tentýž strom, kterému ubývá plodů, a pod otázkou zůstane jediná barevná hruška na zemi (kontaktní list Claude outputs/film-0-video/kontakt.jpg).
-7. Do docs/plany/film-0.md podklad pro kritérium, bod 5: kolik řádků a kB je rám (Film.svelte, film.ts, Film.astro, schéma) a kolik scéna (FilmHrusky.svelte, yaml), a odhad, co by stál další film.
+Projdi a napiš načisto: osm titulků (každé tvrzení proti podkladům, citát doslova z ověřeného převodu, žádná vymyšlená myšlenka ani výrok Augustina), popisy obrazu pro čtečku (co je vidět v kresbě FilmHrusky.svelte, ne co si máme myslet; podívej se na snímky v Claude outputs/film-0-k2/), otázku zastavení a čtyři možnosti, zpětnou vazbu ke každé možnosti (první věta řekne, co ta odpověď umí, poslední se ptá dál; žádná není špatně a Augustinova není správná; čtyři vazby nesmí mít stejnou stavbu), výzvu a popisek věty po filmu (za kluka, který nechtěl jít, ne zpověď), nadtitulek a název filmu, popisky rámu Film.svelte („Pusť si film“, „Tohle si myslím“, „Jeho věta“, „Celý film slovy“, „Tady se film zastaví“), popis oddílu Film a perex dílny. Čti zpětné vazby očima studenta, který sám v partě něco udělal, a očima věřícího i nevěřícího (Vyznání jsou modlitba k Bohu; ve filmu to nezazní jako kázání ani jako posměch). Titulky změř na 390 px (nejvýš dva řádky) snímkem (node scripts/snimky-film.mjs po npx astro build a npx astro preview --port 4323). Než změníš větu, najdi ji v tests/ a test uprav v témže commitu. Konečné titulky a citát přepiš i do videa: CAPS1 a CAPS2 v Claude outputs/film-0-video/film.js (zalomení do dvou řádků), video nerenderuj. Celé npm test na pozadí.
 
-Na konci: tabulka kroků (K2 hotovo, T na řadě), oddíl Po K2 a zadání T z docs/plany/film-0-zadani.md upravené podle K2 (T ladí i popisky rámu: nadtitulek „Pusť si film“, „Tohle si myslím“, „Jeho věta“). Řádek film-0 v docs/plan-vetve.md. Restart náhledu npm run dev. Commity ve větvi film-0, na GitHub nic. Nahraj docs/plany/film-0.md do Projektu Claude. Ve zprávě autorovi: odkaz na film v náhledu (http://localhost:4321/dilna/bloky/#augustin-hrusky), montáž snímků, čísla videa proti scéně, nad čím jsi váhal, otázky jen na to, co smí rozhodnout jen on, a celý prompt T s modelem a úsilím. Zastav se.
+Na konci: tabulka kroků (T hotovo, V čeká na autora, R na řadě), oddíl Po T a zadání R z docs/plany/film-0-zadani.md upravené podle K2 a T (R projde i návrh Video na YouTube). Řádek film-0 v docs/plan-vetve.md. Commit ve větvi film-0, na GitHub nic. Plán drž pod 35 kB a nahraj ho do Projektu Claude. Ve zprávě autorovi: co se v textech změnilo, nad čím jsi váhal, otázky jen na to, co smí rozhodnout jen on, a celý prompt R s modelem a úsilím. Zastav se.
 ```
 
 ## Co zůstává na později

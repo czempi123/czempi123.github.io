@@ -117,40 +117,44 @@ describe('film: texty a stav', () => {
 
 // ─── Schéma bloku filmu a kontrola pramenů ─────────────────────────────────────
 
-const zkouska = parse(readFileSync(new URL('../../src/content/bloky/dilna-film-zkouska.yaml', import.meta.url), 'utf8'));
+const filmHrusky = parse(readFileSync(new URL('../../src/content/bloky/augustin-hrusky.yaml', import.meta.url), 'utf8'));
 const prameny = new Set((parse(readFileSync(new URL('../../src/data/zdroje.yaml', import.meta.url), 'utf8')) as { prameny: { id: string }[] }).prameny.map((p) => p.id));
 
 describe('film: schéma bloku', () => {
-  it('zkušební film projde schématem i kontrolou pramenů', () => {
-    const f = BlokFilm.parse(zkouska);
-    expect(f.zabery).toHaveLength(2);
-    expect(kontrolaFilmu('zkouska', f, prameny)).toEqual([]);
+  it('film Augustinovy hrušky projde schématem i kontrolou pramenů', () => {
+    const f = BlokFilm.parse(filmHrusky);
+    expect(f.zabery).toHaveLength(8);
+    expect(f.zabery.reduce((s, z) => s + z.delka, 0)).toBe(55);
+    expect(f.zastaveni?.po).toBe(7);
+    expect(f.zastaveni?.moznosti).toHaveLength(4);
+    expect(f.zabery.slice(0, 7).every((z) => !z.citat)).toBe(true);
+    expect(kontrolaFilmu('augustin-hrusky', f, prameny)).toEqual([]);
   });
   it('titulek nejvýš 90 znaků', () => {
-    const z = structuredClone(zkouska);
+    const z = structuredClone(filmHrusky);
     z.zabery[0].titulek = 'x'.repeat(TITULEK_NEJVYS + 1);
     expect(BlokFilm.safeParse(z).success).toBe(false);
   });
   it('citát filmu je bez osoby, bez id a oCem', () => {
     for (const navic of [{ osoba: 'sokrates' }, { id: 'neco' }, { oCem: 'o čem' }]) {
-      const z = structuredClone(zkouska);
-      Object.assign(z.zabery[1].citat, navic);
+      const z = structuredClone(filmHrusky);
+      Object.assign(z.zabery[7].citat, navic);
       expect(BlokFilm.safeParse(z).success).toBe(false);
     }
-    const bez = structuredClone(zkouska);
-    delete bez.zabery[1].citat.bezOsoby;
+    const bez = structuredClone(filmHrusky);
+    delete bez.zabery[7].citat.bezOsoby;
     expect(BlokFilm.safeParse(bez).success).toBe(false);
   });
   it('zastavení stojí před posledním záběrem a film trvá do minuty', () => {
-    const z = structuredClone(zkouska);
-    z.zastaveni.po = 2;
+    const z = structuredClone(filmHrusky);
+    z.zastaveni.po = 8;
     expect(BlokFilm.safeParse(z).success).toBe(false);
-    const dlouhy = structuredClone(zkouska);
-    dlouhy.zabery = Array.from({ length: 5 }, () => ({ ...zkouska.zabery[0], delka: 13 }));
+    const dlouhy = structuredClone(filmHrusky);
+    dlouhy.zabery[0].delka = 12;
     expect(BlokFilm.safeParse(dlouhy).success).toBe(false);
   });
   it('pramen citátu patří i do zdroje filmu', () => {
-    const z = structuredClone(zkouska);
+    const z = structuredClone(filmHrusky);
     z.zdroje = ['sep-augustine'];
     expect(BlokFilm.safeParse(z).success).toBe(false);
   });

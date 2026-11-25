@@ -12,7 +12,7 @@
   // klávesy (šipky, K) jen s fokusem ve filmu. Obsah: src/content/bloky/<id>.yaml (druh film, BlokFilm).
   // Deník: volba jako zápis <id>, věta jako zápis <id>-veta (nadpis „název: otázka“), stav bloku { volba, veta, konec }.
   // Po obnovení stránky film začne od záběru 1, volba a věta zůstanou a záběry za zastavením jsou odemčené.
-  // Použití v MDX: <Film id="dilna-film-zkouska" />  (blok src/components/bloky/Film.astro vybere scénu podle id)
+  // Použití v MDX: <Film id="augustin-hrusky" />  (blok src/components/bloky/Film.astro vybere scénu podle id)
   import { onMount, tick, type Snippet } from 'svelte';
   import { omezenyPohyb } from '../../lib/pohyb';
   import { nezlomitelne } from '../../lib/sazba.js';
