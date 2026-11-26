@@ -4,6 +4,16 @@ Zásadní rozhodnutí projektu, nejnovější nahoře. Každé má datum, rozhod
 
 Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jsou v `docs/archiv/rozhodnuti-2026-09-29-az-2026-10-03.md`. Co z nich platí pořád, drží `CLAUDE.md`, `docs/styl.md`, `docs/design.md`, `docs/pouceni.md` a skilly.
 
+## 26. 11. 2026: Blok Video místo scény v kódu (film-0, po R)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| **Autor:** prvek tvoří dvě vlastní videa z kanálu YouTube: nejdřív část 1, pak prostor na zamyšlení s otázkou „Proč to udělali?“, pak část 2 jako rozuzlení. Scéna v kódu (`Film.svelte`, `FilmHrusky.svelte`), čtyři možnosti se zpětnou vazbou a věta za kluka se nepoužijí | Autor po revizi R: „To, co máš nyní nepoužijeme. Max to proč to udělali můžeme použít jako odrazový můstek.“ Mění záznam „scéna v kódu zůstává hlavní podobou“ (26. 11. 2026, K2) |
+| Přehrávač až po klepnutí na vlastní náhled, do té doby žádný požadavek na YouTube, Google ani `ytimg.com`; `youtube-nocookie.com`, celá obrazovka povolená; část 2 až po odhadu studenta | Soukromí a pravidlo, že atlas nic nenačítá zvenku bez činu studenta; revize R, nálezy 2 až 5 |
+| Pod každou částí Video slovy (co je vidět, titulky, citát s údajem) | Video neumí čtečku, tmavý režim ani omezený pohyb a ve škole může být YouTube blokovaný; přepis nese totéž textem |
+| Blok Video slouží i filmům osobností (jedna část bez prostoru na zamyšlení) | Přehrávač měl postavit krok V; staví ho K3 pro oba plány |
+| Krok O a V se ruší, místo nich K3 a krátká revize R2 | Nálezy 1 a 8 až 10 se týkaly scény, nálezy 2 až 5 přešly do K3 |
+
 ## 26. 11. 2026: Scéna Augustinových hrušek a vlastní video na YouTube (film-0 K2)
 
 | Rozhodnutí | Důvod |
