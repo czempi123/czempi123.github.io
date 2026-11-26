@@ -59,34 +59,35 @@ Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander), větev film-0. Krok K2
 Na konci: tabulka kroků (K2 hotovo, T na řadě), oddíl Po K2 a zadání T z docs/plany/film-0-zadani.md upravené podle K2 (T ladí i popisky rámu: nadtitulek „Pusť si film“, „Tohle si myslím“, „Jeho věta“). Řádek film-0 v docs/plan-vetve.md. Restart náhledu npm run dev. Commity ve větvi film-0, na GitHub nic. Nahraj docs/plany/film-0.md do Projektu Claude. Ve zprávě autorovi: odkaz na film v náhledu (http://localhost:4321/dilna/bloky/#augustin-hrusky), montáž snímků, čísla videa proti scéně, nad čím jsi váhal, otázky jen na to, co smí rozhodnout jen on, a celý prompt T s modelem a úsilím. Zastav se.
 ```
 
-## Zadání T
+## Zadání T (hotovo)
 
-Opus 5.5 · high, nový chat.
+Opus 5.5 · high, nový chat. Znění upravené po K2, provedeno 26. 11. 2026 (oddíl Po T).
 
 ```
-Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander), větev film-0. Krok T větve film-0: texty filmu Augustinovy hrušky. Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md (oddíly Prameny a formulace, Bloky, Student, kterého se téma bolestně týká), v docs/plany/film-0.md oddíly 2. Scénář, 4. Co student udělá po filmu a poslední oddíl Po K2, celý docs/podklady/film-0-hrusky.md a src/content/bloky/augustin-hrusky.yaml. Načti skill atlas-psani (celý postup při psaní). Archiv nečti.
+Na Macu (/Users/vojtechczempka/Atlas), větev film-0. Krok T větve film-0: texty filmu Augustinovy hrušky. Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md (oddíly Prameny a formulace, Bloky, Student, kterého se téma bolestně týká), v docs/plany/film-0.md oddíly 2. Scénář, 4. Co student udělá po filmu, Po K2 a Video na YouTube, celý docs/podklady/film-0-hrusky.md a src/content/bloky/augustin-hrusky.yaml. Načti skill atlas-psani (celý postup při psaní). Archiv nečti.
 
-Projdi a napiš načisto: osm titulků (každé tvrzení proti podkladům, citát doslova z ověřeného překladu, žádná vymyšlená myšlenka ani výrok Augustina), popisy obrazu pro čtečku (co je vidět, ne co si máme myslet), otázku zastavení a čtyři možnosti, zpětnou vazbu ke každé možnosti (první věta řekne, co ta odpověď umí, poslední se ptá dál; žádná není špatně a Augustinova není správná), výzvu a popisek věty po filmu (za kluka, který nechtěl jít, ne zpověď), nadtitulek a název filmu, popis oddílu Film a perex dílny. Čti zpětné vazby očima studenta, který sám v partě něco udělal, a očima věřícího i nevěřícího (Vyznání jsou modlitba k Bohu; ve filmu to nezazní jako kázání ani jako posměch). Titulky změř na 390 px (nejvýš dva řádky) snímkem. Než změníš větu, najdi ji v tests/ a test uprav v témže commitu. Celé npm test na pozadí.
+Projdi a napiš načisto: osm titulků (každé tvrzení proti podkladům, citát doslova z ověřeného převodu, žádná vymyšlená myšlenka ani výrok Augustina), popisy obrazu pro čtečku (co je vidět v kresbě FilmHrusky.svelte, ne co si máme myslet; podívej se na snímky v Claude outputs/film-0-k2/), otázku zastavení a čtyři možnosti, zpětnou vazbu ke každé možnosti (první věta řekne, co ta odpověď umí, poslední se ptá dál; žádná není špatně a Augustinova není správná; čtyři vazby nesmí mít stejnou stavbu), výzvu a popisek věty po filmu (za kluka, který nechtěl jít, ne zpověď), nadtitulek a název filmu, popisky rámu Film.svelte („Pusť si film“, „Tohle si myslím“, „Jeho věta“, „Celý film slovy“, „Tady se film zastaví“), popis oddílu Film a perex dílny. Čti zpětné vazby očima studenta, který sám v partě něco udělal, a očima věřícího i nevěřícího (Vyznání jsou modlitba k Bohu; ve filmu to nezazní jako kázání ani jako posměch). Titulky změř na 390 px (nejvýš dva řádky) snímkem (node scripts/snimky-film.mjs po npx astro build a npx astro preview --port 4323). Než změníš větu, najdi ji v tests/ a test uprav v témže commitu. Konečné titulky a citát přepiš i do videa: CAPS1 a CAPS2 v Claude outputs/film-0-video/film.js (zalomení do dvou řádků), video nerenderuj. Celé npm test na pozadí.
 
-Na konci: tabulka kroků (T hotovo, R na řadě), oddíl Po T a zadání R z docs/plany/film-0-zadani.md upravené podle T. Řádek film-0 v docs/plan-vetve.md. Commit ve větvi film-0, na GitHub nic. Nahraj docs/plany/film-0.md do Projektu Claude. Ve zprávě autorovi: co se v textech změnilo, nad čím jsi váhal, otázky jen na to, co smí rozhodnout jen on, a celý prompt R s modelem a úsilím. Zastav se.
+Na konci: tabulka kroků (T hotovo, V čeká na autora, R na řadě), oddíl Po T a zadání R z docs/plany/film-0-zadani.md upravené podle K2 a T (R projde i návrh Video na YouTube). Řádek film-0 v docs/plan-vetve.md. Commit ve větvi film-0, na GitHub nic. Plán drž pod 35 kB a nahraj ho do Projektu Claude. Ve zprávě autorovi: co se v textech změnilo, nad čím jsi váhal, otázky jen na to, co smí rozhodnout jen on, a celý prompt R s modelem a úsilím. Zastav se.
 ```
 
 ## Zadání R
 
-Opus 5.5 · high, nový chat.
+Opus 5.5 · high, nový chat. Upraveno po K2 a T.
 
 ```
-Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander), větev film-0. Krok R větve film-0: revize zkoušky filmu. Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md (oddíly Bloky a Technika), celý docs/plany/film-0.md a v docs/plany/po-auditu.md oddíl Zásada. Načti skilly atlas-revize, atlas-komponenta a atlas-psani. Podklady čti jen tam, kde ověřuješ titulek nebo citát. Archiv nečti.
+Na Macu (/Users/vojtechczempka/Atlas), větev film-0. Krok R větve film-0: revize zkoušky filmu. Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md (oddíly Bloky, Student, kterého se téma bolestně týká, a Technika), celý docs/plany/film-0.md, docs/plany/film-0-po-k1.md a film-0-po-k2.md a v docs/plany/po-auditu.md oddíl Zásada. Načti skilly atlas-revize, atlas-komponenta a atlas-psani. Podklady (docs/podklady/film-0-hrusky.md) čti jen tam, kde ověřuješ titulek, popis obrazu, zpětnou vazbu nebo citát. Archiv nečti.
 
-Projdi film v dílně (npm run build, náhled) a větev (git diff main...film-0):
-1. Student (16 let, telefon v autobuse): pustí film? Dokouká ho? Chce vědět odpověď, než se záběr 8 odemkne? Je věta po filmu něco, co chce napsat?
+Projdi film v dílně (npx astro build, npx astro preview --port 4323, /dilna/bloky/#augustin-hrusky) a větev (git diff main...film-0):
+1. Student (16 let, telefon v autobuse): pustí film? Dokouká ho? Chce znát odpověď, než se záběr 8 odemkne? Je věta po filmu něco, co chce napsat? Zpětné vazby čti i očima studenta, který sám v partě něco udělal, a očima věřícího i nevěřícího.
 2. Zásada aktivit: čtyři otázky, každá s důvodem.
-3. Filozof a historik: titulky a citát proti podkladům, nic vymyšleného, Augustinova odpověď v nejsilnější verzi.
-4. Uživatel čtečky a klávesnice: projdi film jen klávesnicí a s omezeným pohybem; Celý film slovy, aria-live, fokus pod pevnou lištou (scripts/kontrola-fokus.mjs na dílně).
-5. Technika: 390 a 1440 px ve světlém i tmavém režimu a v Klidném režimu, snímky jako montáž do Claude outputs/, velikost ostrovu v dist, žádný přenos ze zvenku, test herna.spec.ts na Macu i s CI=1, celé npm test.
-6. Podklad pro kritérium (plán › 6. Kritérium): odpověz za sebe na otázky 2 až 5 s důvodem a zapiš čísla rámu a scény z Po K2; otázku 1 nech autorovi.
+3. Filozof a historik: titulky, popisy obrazu, zpětné vazby a citát proti podkladům (oddíly b, e, f), nic vymyšleného, Augustinova odpověď v nejsilnější verzi, žádná možnost jako správná a nic, co by Augustin řekl o ostatních klucích.
+4. Uživatel čtečky a klávesnice: film jen klávesnicí a s omezeným pohybem; popisy obrazu proti kresbě (snímky Claude outputs/film-0-t/), Celý film slovy, aria-live, fokus pod pevnou lištou (scripts/kontrola-fokus.mjs na dílně).
+5. Technika: 390 a 1440 px ve světlém i tmavém režimu a v Klidném režimu (node scripts/snimky-film.mjs, montáž do Claude outputs/), velikost ostrovu v dist, žádný přenos ze zvenku, test herna.spec.ts na Macu i s CI=1, celé npm test na pozadí.
+6. Návrh Video na YouTube (oddíl v plánu, krok V, kód se nepíše): drží Co platí, soukromí (před klepnutím žádný požadavek na YouTube, youtube-nocookie), přístupnost (titulky ve videu, title iframe, klávesnice, tmavý režim), Zásadu aktivit (část 2 až po volbě) a pravidlo, že scéna v kódu zůstává hlavní podobou? Co má V testovat navíc? Nálezy k návrhu zapiš jako nálezy.
+7. Podklad pro kritérium (oddíl 6. Kritérium): odpověz za sebe na otázky 2 až 5 s důvodem a zapiš čísla rámu a scény z Po K2; otázku 1 nech autorovi.
 
-Nálezy zapiš podle atlas-revize do docs/revize/film-0-<datum>.md s dopadem a návrhem opravy; drobnosti oprav rovnou. Na konci: tabulka kroků (R hotovo, O na řadě), oddíl Po R (verdikt, nálezy, otázky pro autora jen na to, co smí rozhodnout jen on; prázdná odpověď = souhlas) a zadání O z docs/plany/film-0-zadani.md upravené podle nálezů. Řádek film-0 v docs/plan-vetve.md. Commit ve větvi film-0, na GitHub nic. Nahraj docs/plany/film-0.md do Projektu Claude. Ve zprávě autorovi: verdikt, nálezy podle dopadu, nad čím jsi váhal, otázky a celý prompt O s modelem a úsilím. Zastav se.
+Nálezy zapiš podle atlas-revize do docs/revize/film-0-<datum>.md s dopadem a návrhem opravy; drobnosti oprav rovnou (větu najdi v tests/ a test uprav v témže commitu; změněný titulek nebo citát přepiš i do CAPS1/CAPS2 v Claude outputs/film-0-video/film.js, video nerenderuj). Na konci: tabulka kroků (R hotovo, O na řadě, V čeká na autora), oddíl Po R (verdikt, nálezy, otázky pro autora jen na to, co smí rozhodnout jen on; prázdná odpověď = souhlas) a zadání O z docs/plany/film-0-zadani.md upravené podle nálezů. Řádek film-0 v docs/plan-vetve.md. Commit ve větvi film-0, na GitHub nic. Plán drž pod 35 kB a nahraj ho do Projektu Claude. Ve zprávě autorovi: verdikt, nálezy podle dopadu, nad čím jsi váhal, otázky jen na to, co smí rozhodnout jen on, a celý prompt O s modelem a úsilím. Zastav se.
 ```
 
 ## Zadání O
