@@ -71,7 +71,7 @@ Projdi a napiš načisto: osm titulků (každé tvrzení proti podkladům, citá
 Na konci: tabulka kroků (T hotovo, V čeká na autora, R na řadě), oddíl Po T a zadání R z docs/plany/film-0-zadani.md upravené podle K2 a T (R projde i návrh Video na YouTube). Řádek film-0 v docs/plan-vetve.md. Commit ve větvi film-0, na GitHub nic. Plán drž pod 35 kB a nahraj ho do Projektu Claude. Ve zprávě autorovi: co se v textech změnilo, nad čím jsi váhal, otázky jen na to, co smí rozhodnout jen on, a celý prompt R s modelem a úsilím. Zastav se.
 ```
 
-## Zadání R
+## Zadání R (hotovo)
 
 Opus 5.5 · high, nový chat. Upraveno po K2 a T.
 
@@ -92,14 +92,18 @@ Nálezy zapiš podle atlas-revize do docs/revize/film-0-<datum>.md s dopadem a n
 
 ## Zadání O
 
-Opus 5.5 · high, nový chat.
+Opus 5.5 · high, nový chat. Upraveno po R (nálezy v `docs/revize/film-0-2026-11-26.md`).
 
 ```
-Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander), větev film-0. Krok O větve film-0: opravy po revizi. Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md (oddíly Bloky a Technika), v docs/plany/film-0.md tabulku kroků, oddíl 6. Kritérium a oddíl Po R s mými odpověďmi (prázdná odpověď = souhlas s doporučením) a revizi docs/revize/film-0-*.md. Načti skilly atlas-komponenta a atlas-psani. Archiv nečti.
+Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander), větev film-0. Krok O větve film-0: opravy po revizi. Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md (oddíly Bloky a Technika), v docs/plany/film-0.md tabulku kroků, oddíly 3. Ovládání, 6. Kritérium, Video na YouTube a Po R s mými odpověďmi (prázdná odpověď = souhlas s doporučením) a revizi docs/revize/film-0-2026-11-26.md. Načti skilly atlas-komponenta a atlas-psani. Podklady čti jen tam, kde měníš text. Archiv nečti.
 
-Oprav všechny nálezy podle odpovědí; u každého commit nebo skupina commitů s číslem nálezu. Co jsi při opravě zjistil a má se příště hlídat, zapiš do docs/pouceni.md (do oddílu, kam patří, s „(film-0, O)“). Celé npm test na pozadí, snímky změněných míst do Claude outputs/, restart náhledu.
+1. Nález 1 (Film.svelte): pod zpětnou vazbou hlavní tlačítko „Co na to Augustin?“ (přejde na záběr za zastavením, posune plátno do okna, fokus na plátno nebo hlavní tlačítko, při povoleném pohybu záběr pustí, při omezeném ukáže; po obnovení stránky nestojí) a věta po filmu hned pod ovládáním, nad zastavením. Rám je společný pro další filmy: popisek tlačítka ber z YAML (nepovinné pole zastavení, výchozí „Pokračovat ve filmu“), pro hrušky „Co na to Augustin?“.
+2. Nález 8: při přehrávání hlásit aria-live (polite) jen titulek nového záběru; uprav komentář v hlavičce Film.svelte a oddíl 3. Ovládání v plánu.
+3. Nález 9 a 10 (FilmHrusky.svelte, augustin-hrusky.yaml): vinice z kůlů s révou v záběru 2, stolička v záběru 8, záběr 2 na 6 s, v záběru 3 se jedna hruška v míse překulí. Popisy obrazu uprav jen tam, kde kresba přibude (záběr 3: „Jedna hruška se v míse překulí.“). Titulky se nemění; video nerenderuj.
+4. Nálezy 2 až 5 (kód se nepíše): přepiš oddíl Video na YouTube v plánu podle nálezů (iframe na místo plátna, otázka hned po klepnutí na část 1, část 2 až po volbě, fullscreen, fokus, autoplay po klepnutí, Začít znovu, výjimka pro CLAUDE.md a docs/design.md, seznam testů z nálezu 5, id videí a moje odpovědi o nastavení na YouTube) a napiš zadání V do docs/plany/film-0-zadani.md (Opus 5.5 · high).
+Každý nález commit nebo skupina commitů s číslem nálezu; větu, kterou měníš, najdi nejdřív v tests/ a test uprav v témže commitu. Testy k nálezům 1, 8 a 10 podle revize. Co jsi při opravě zjistil a má se příště hlídat, zapiš do docs/pouceni.md (do oddílu, kam patří, s „(film-0, O)“). Celé npm test na pozadí, snímky změněných míst (node scripts/snimky-film.mjs s VEN=Claude outputs/film-0-o, montáž) a restart náhledu.
 
-Pak připrav autorovi zkoušku: v docs/plany/film-0.md oddíl Po O s návodem na jednu obrazovku (adresa filmu v náhledu i na telefonu přes síť, co zkusit: pustit, zastavit, vrátit záběr, volba, věta, omezený pohyb v nastavení macOS nebo iOS, Celý film slovy, VoiceOver jen pokud chce) a pod ním pět otázek kritéria s řádkem Odpověď. Tabulka kroků (O hotovo, na řadě zkouška autora a Uzavření) a zadání Uzavření z docs/plany/film-0-zadani.md upravené podle O. Řádek film-0 v docs/plan-vetve.md. Commit ve větvi film-0, na GitHub nic. Nahraj docs/plany/film-0.md do Projektu Claude. Ve zprávě autorovi: co se opravilo, návod na zkoušku, pět otázek kritéria a celý prompt Uzavření s modelem a úsilím. Zastav se.
+Pak připrav autorovi zkoušku: v docs/plany/film-0.md oddíl Po O s návodem na jednu obrazovku (adresa filmu v náhledu i na telefonu přes síť, co zkusit: pustit, zastavit, vrátit záběr, volba, Co na to Augustin?, věta, omezený pohyb v nastavení macOS nebo iOS, Celý film slovy, VoiceOver jen pokud chce) a pod ním pět otázek kritéria s řádkem Odpověď; k otázkám 2 až 5 připiš jednou větou odpověď revize. Tabulka kroků (O hotovo, na řadě zkouška autora; V podle mých odpovědí v Po R; Uzavření po V nebo bez něj, rozhodne autor). Zadání Uzavření v docs/plany/film-0-zadani.md uprav podle O a V. Řádek film-0 v docs/plan-vetve.md. Plán drž pod 35 kB. Commit ve větvi film-0, na GitHub nic. Nahraj docs/plany/film-0.md do Projektu Claude. Ve zprávě autorovi: co se opravilo, návod na zkoušku, pět otázek kritéria a celý prompt dalšího kroku (V, nebo Uzavření) s modelem a úsilím. Zastav se.
 ```
 
 ## Zadání Uzavření

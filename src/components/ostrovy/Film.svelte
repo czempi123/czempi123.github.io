@@ -431,7 +431,8 @@
             {/if}
             <p>{nezlomitelne(z.titulek)}</p>
             {#if i === indexZastaveni && blok.zastaveni}
-              <p class="film__slovy-zastaveni">Tady se film zastaví a ptá se: {@html radek(blok.zastaveni.otazka)}</p>
+              <!-- Když titulek záběru sám je otázkou zastavení, druhé „ptá se: …“ by ji jen zopakovalo. -->
+              <p class="film__slovy-zastaveni">{#if z.titulek.trim() === blok.zastaveni.otazka.trim()}{nezlomitelne('Tady se film zastaví a čeká na tvou odpověď.')}{:else}Tady se film zastaví a ptá se: {@html radek(blok.zastaveni.otazka)}{/if}</p>
             {/if}
           </li>
         {/if}

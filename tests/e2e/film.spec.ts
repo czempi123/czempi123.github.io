@@ -131,7 +131,8 @@ for (const { sirka, vyska } of SIRKY) {
       await page.keyboard.press('Enter');
       await expect(film.locator('.film__slovy')).toContainText('olejové lampy');
       await expect(film.locator('.film__slovy .film__udaj')).toHaveText(/Augustin, Vyznání II, 9, 17/);
-      await expect(film.locator('.film__slovy')).toContainText('Tady se film zastaví');
+      // Záběr 7 má otázku jako titulek: řádek zastavení ji neopakuje (film-0, R).
+      await expect(film.locator('.film__slovy-zastaveni')).toHaveText('Tady se film zastaví a čeká na tvou odpověď.');
 
       await axe(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
