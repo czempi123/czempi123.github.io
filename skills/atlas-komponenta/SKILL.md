@@ -14,9 +14,9 @@ Komponenta je hotová, když ji autor vloží do MDX jedním řádkem, student j
 3. **Logiku odděl do `src/lib/`** jako čisté funkce bez DOM a Astra (vyhodnocení, převody, formátování). Ty dostanou jednotkové testy ve Vitestu.
 4. **Postav ostrov** podle `references/vzor-komponenty.md`: Svelte 5 (runes), jen tokeny, barva období přes třídu `obdobi-N`, fokus jen při klávesnici, dotykové cíle aspoň 44 px, pohyb vypnutý při omezeném pohybu.
 5. **Vyzkoušej v prohlížeči** na 390 a 1440 px, světlý i tmavý režim, jen klávesnicí, a jednou se zpomaleným procesorem, pokud komponenta reaguje na tažení nebo psaní. Snímky si prohlédni; obrázek v testu nestačí, musíš ho vidět.
-6. **Napiš testy** podle `references/kontrolni-seznam.md` a spusť celé `npm test` (ne jen nové testy).
+6. **Před testy** projdi každý nový nebo změněný `.svelte` ostrov skillem `svelte` (svelte-code-writer, autofixer), pokud je k dispozici. Nálezy z háčku `impeccable` oprav, nebo je zdůvodni v předávce. Kde se `impeccable` rozchází s tímto skillem nebo s design tokeny, platí atlas. Pak **napiš testy** podle `references/kontrolni-seznam.md` a spusť celé `npm test` (ne jen nové testy).
 7. **Zapiš** API a ukázku použití do úvodního komentáře souboru komponenty, do `docs/design.md` (oddíl Komponenty) jen řádek, co komponenta dělá a kde je, zásadní volbu do `docs/rozhodnuti.md`. Commituj česky po ucelených krocích ve vlastní větvi.
-8. **Předej** snímky obou šířek v obou režimech, seznam odchylek od `docs/design.md` s důvodem a co zůstalo na později.
+8. **Předej** snímky obou šířek v obou režimech, seznam odchylek od `docs/design.md` s důvodem, neopravené nálezy `impeccable` s důvodem a co zůstalo na později.
 
 ## Zásady
 
