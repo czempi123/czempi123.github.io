@@ -48,6 +48,7 @@ Co se v hotových celcích nepovedlo a nemá se opakovat. Výtah ze záznamů re
 - Lístek Atlas by vybral a spojenec ve škrtu nesou člověka, kterého student na té stránce potkal, a jeho důvod, ne životopis („sám byl bohatý“; herna-v1, R).
 - Hra s pravou větou stojí jen tam, kde student toho člověka už potkal: po dvou „neřekl to“ by u neznámého rozhodoval vzor, ne úvaha (Marcus v cestě 1; herna-v1, R).
 - Autor, který ve Sporu mluví za jednu stranu, patří do dat aspoň jako medailonek s atributem (Plútarchos): prázdnou minci vedle plné autor 9. 10. 2026 odmítl. Strana jen s `oznaceni` zůstává pro nouzi; cizí mince by tvrdila, že mluví někdo jiný.
+- Zpětná vazba, která cituje to, co přijde až v další části (pokračování videa), se ukáže až po otevření té části: uložený odhad nestačí, student by rozuzlení četl dřív, než ho viděl (film-0, K3).
 
 ## Celek
 
@@ -210,3 +211,8 @@ Co se v hotových celcích nepovedlo a nemá se opakovat. Výtah ze záznamů re
 - `--update-snapshots` přepíše jen snímek, který neprošel tolerancí: když se změní jen kousek (schovaný prvek), starý snímek zůstane i s chybou. Po záměrné změně obnovuj referenční snímek s `--update-snapshots=all` a prohlédni ho (denik-v2, K3).
 - Snímek prvku vyššího než okno (`locator.screenshot`, `toHaveScreenshot` na prvku) ukázal uprostřed odkaz Přeskočit na obsah (pevně vůči oknu), i když fokus neměl: ve snímcích prvků ho schovávej spolu s lištami (`.preskocit`; denik-v2, K3).
 - Událost `toggle` u `<details>` přijde jako samostatná úloha, ne hned se stiskem: test, který kapitolu zavře a hned obnoví stránku, předběhne uložení stavu (`denik-kapitoly.spec.ts:101` padal od K1 občas, po K4 pokaždé). Před `reload()` počkej, až je stav v úložišti (`expect.poll`) (denik-v2, K4).
+- `ontoggle` u `<details>` s `bind:open`: obsluha může běžet dřív, než Svelte přepíše svázaný stav. Co se má stát po otevření, čti z `e.currentTarget.open` (Video slovy otevíralo prostor na zamyšlení až napodruhé; film-0, K3).
+- Tlačítka `.blok__tl--hlavni`, `--vedlejsi` a `.vystouple` mají v `::before` a `::after` vrstvy stínu: plocha na klepnutí se přes ně roztáhnout nedá. Klepnutí do náhledu videa dělá obal s `onclick` a klávesnice má tlačítko pod ním (film-0, K3).
+- Obsah zavřeného `<details>` se nevytiskne a `emulateMedia({ media: 'print' })` nespustí `beforeprint`: přepis videa tiskne pravidlo `::details-content { content-visibility: visible; }` v `@media print` a test to ověří (film-0, K3).
+- Líně načítaný obrázek ve snímku prvku: `snimky.spec.ts › pripravit` čeká, až jsou obrázky v prvku celé, jinak by rám vyšel prázdný podle rychlosti stroje (film-0, K3).
+- Snímek s jemným zrnem (dřevoryt) se v 1280 × 720 vejde do 120 kB jen s kvalitou JPEG kolem 16 až 25 (`sips -s formatOptions`); rozmazání před kompresí ušetřilo málo a změnilo kresbu (film-0, K3).

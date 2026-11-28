@@ -4,6 +4,17 @@ Zásadní rozhodnutí projektu, nejnovější nahoře. Každé má datum, rozhod
 
 Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jsou v `docs/archiv/rozhodnuti-2026-09-29-az-2026-10-03.md`. Co z nich platí pořád, drží `CLAUDE.md`, `docs/styl.md`, `docs/design.md`, `docs/pouceni.md` a skilly.
 
+## 28. 11. 2026: Blok Video postavený (film-0 K3)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| **Autor (28. 11. 2026):** videa zůstávají veřejná a se svými názvy; mezi částmi čtyři tipy klepnutím a pole „Nebo vlastními slovy“; kód scény smazaný, zůstává pod značkou `film-0-scena` (61ba74f) | Odpovědi 1 až 4 v `docs/plany/film-0.md` › Blok Video |
+| Odhad (tip, vlastní slova, nebo obojí) je jeden zápis v deníku (`augustin-hrusky`, druh `video`); stav bloku `{ tip, odhad, videl2 }` | Plán počítal s `{ tip, odhad }`; `videl2` drží zpětnou vazbu a citát pod částí 2 i po obnovení, když už je student viděl |
+| Zpětná vazba tipu a Augustinova věta se pod částí 2 ukážou až po jejím otevření (klepnutí na přehrávač nebo Pokračování slovy), ne hned po uložení odhadu | Zpětná vazba cituje rozuzlení; „Nic neodkrývej dřív, než se student rozhodne“ (`atlas-komponenta`) platí i pro to, co ještě neviděl |
+| Odhad se upravuje pod částí 2 (Upravit odhad); prostor na zamyšlení nad částí 2 po uložení zmizí | Jedno místo na psaní; dvě pole se stejným obsahem nad sebou by se rozcházela |
+| Náhledy jsou vlastní snímky z videí v `public/video/` zapsané jako obrázky v `zdroje.yaml › obrazky` (autor, licence CC BY-NC-SA 4.0 jako obsah atlasu, odkaz na video) a patří do Pramenů stránky; blok Video bere jeho prameny i náhledy i na profilu | Obrázky jen s licencí zapsanou u obrázku (`CLAUDE.md`); filmy osobností budou na profilech |
+| Kvalita JPEG náhledů 25 a 16 (sips): zrno dřevorytu je jemné a při vyšší kvalitě se do 120 kB nevešlo | Limit 120 kB ze zadání; v 1280 × 720 je rozdíl vidět jen při zvětšení |
+
 ## 26. 11. 2026: Blok Video místo scény v kódu (film-0, po R)
 
 | Rozhodnutí | Důvod |

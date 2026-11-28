@@ -1,0 +1,60 @@
+// Snímky bloku Video (film-0, K3) v dílně: před klepnutím, s otevřeným prostorem na zamyšlení, s odhadem
+// (po části 2, se zpětnou vazbou) a po obnovení; 390 a 1440 px, světlý a tmavý režim. Síť YouTube je zablokovaná:
+// přehrávač ukáže tmavou zástupnou plochu. Potřebuje běžící náhled sestaveného webu:
+//   npx astro preview --port 4323 --ignore-lock
+//   node scripts/snimky-video.mjs [výstupní složka] [adresa]
+import { chromium } from '@playwright/test';
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const ven = process.argv[2] ?? 'Claude outputs/film-0-k3';
+const zaklad = process.argv[3] ?? 'http://localhost:4323';
+const ID = 'augustin-hrusky';
+const CIZI = /(^|\.)(youtube\.com|youtube-nocookie\.com|ytimg\.com|googlevideo\.com|google\.com|doubleclick\.net)$/;
+mkdirSync(ven, { recursive: true });
+
+const browser = await chromium.launch();
+for (const sirka of [390, 1440]) {
+  for (const rezim of ['light', 'dark']) {
+    const page = await browser.newPage({ viewport: { width: sirka, height: sirka < 700 ? 844 : 900 }, colorScheme: rezim, reducedMotion: 'reduce' });
+    await page.route((u) => CIZI.test(u.hostname), (r) => r.fulfill({
+      status: 200,
+      contentType: 'text/html',
+      body: '<!doctype html><meta charset="utf-8"><body style="margin:0;height:100vh;display:grid;place-items:center;background:#111;color:#ddd;font:16px sans-serif">Přehrávač YouTube</body>',
+    }));
+    const blok = page.locator(`[id="${ID}"]`);
+    const priprav = async () => {
+      await page.evaluate(() => document.fonts.ready);
+      await page.addStyleTag({ content: 'header.hlavicka, nav.lista, .preskocit { visibility: hidden !important; }' });
+      await blok.evaluate((e) => e.scrollIntoView({ block: 'start', behavior: 'instant' }));
+      await page.locator('astro-island[component-url*="/Video."]:not([ssr])').waitFor({ state: 'attached' });
+      await blok.evaluate((el) => Promise.all([...el.querySelectorAll('img')].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; })))));
+    };
+    const snimek = async (stav) => {
+      await page.waitForTimeout(350);
+      const r = await blok.evaluate((e) => {
+        const b = e.getBoundingClientRect();
+        return { x: Math.max(0, b.x + scrollX - 16), y: b.y + scrollY - 20, width: Math.min(b.width + 32, innerWidth), height: b.height + 36 };
+      });
+      const soubor = join(ven, `${stav}-${sirka}-${rezim === 'light' ? 'den' : 'noc'}.png`);
+      await page.screenshot({ path: soubor, fullPage: true, clip: r, animations: 'disabled' });
+      console.log(soubor);
+    };
+    await page.goto(`${zaklad}/dilna/bloky/`);
+    await page.evaluate(() => localStorage.removeItem('atlas-denik'));
+    await page.reload();
+    await priprav();
+    await snimek('1-pred');
+    await blok.locator('[data-cast="cast-1"] .video__spustit').click();
+    await blok.getByRole('button', { name: 'Kvůli partě.', exact: true }).click();
+    await snimek('2-prostor');
+    await blok.getByRole('button', { name: 'Uložit odhad' }).click();
+    await blok.locator('[data-cast="cast-2"] .video__spustit').click();
+    await snimek('3-odhad');
+    await page.reload();
+    await priprav();
+    await snimek('4-obnoveni');
+    await page.close();
+  }
+}
+await browser.close();

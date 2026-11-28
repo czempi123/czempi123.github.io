@@ -247,6 +247,10 @@
         <p class="t-popisek video__odhad-titulek">Tvůj odhad</p>
         {#if stav.tip !== null}<p class="blok__ruka video__muj">{@html radek(tipy[stav.tip].text)}</p>{/if}
         {#if stav.odhad}<p class="blok__ruka video__muj">{stav.odhad}</p>{/if}
+        <div class="video__ulozeno">
+          <p class="blok__ulozeno">Odhad je uložený v deníku.</p>
+          <button type="button" class="blok__tl blok__tl--tiche video__upravit" bind:this={upravitTl} onclick={upravit}>Upravit odhad</button>
+        </div>
         {#if o.zpetna}
           {#if c2.citat}
             <blockquote class="video__citat video__citat--vedle" data-cast="citat">
@@ -276,10 +280,6 @@
             {/if}
           {/if}
         {/if}
-        <p class="blok__ulozeno">Odhad je uložený v deníku.</p>
-        <div class="blok__akce video__upravit">
-          <button type="button" class="blok__tl blok__tl--tiche" bind:this={upravitTl} onclick={upravit}>Upravit odhad</button>
-        </div>
       {/if}
     </div>
   {/if}
@@ -422,13 +422,15 @@
   .video__jinak ul { margin: var(--s-3) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s-4); }
   .video__jinak li { padding-left: var(--s-4); border-left: 2px solid var(--linka); }
   .video__jinak li > :last-child { margin-bottom: 0; }
-  .video__upravit { margin-top: var(--s-1); }
+  /* Uloženo a Upravit odhad v jednom řádku pod odpovědí; na telefonu se zalomí pod sebe. */
+  .video__ulozeno { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-4); }
+  .video__ulozeno .blok__ulozeno { margin: 0; }
   .video__znovu { margin-top: var(--s-4); }
 
   /* Tisk: žádný přehrávač ani tlačítka; náhled a přepis odemčených částí. */
   @media print {
     .video { box-shadow: none; }
-    .video__prehravac, .video__play, .video__spustit-radek, .video__radek, .video__znovu, .video__upravit, .video__paska { display: none !important; }
+    .video__prehravac, .video__play, .video__spustit-radek, .video__radek, .video__znovu, .video__upravit, .video__ulozeno, .video__paska { display: none !important; }
     .video__slovy::details-content { content-visibility: visible; }
     .video__slovy summary { text-decoration: none; }
   }

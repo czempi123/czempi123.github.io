@@ -145,7 +145,7 @@ for (const { sirka, vyska } of SIRKY) {
       await expect(tip(blok, 'Kvůli partě.')).toHaveAttribute('aria-pressed', 'true');
       await odhad(blok).getByLabel('Nebo vlastními slovy').fill('Nechtěl zůstat stranou.');
       await odhad(blok).getByRole('button', { name: 'Uložit odhad' }).click();
-      expect(await fokusJe(page, '.video__upravit button')).toBe(true);
+      expect(await fokusJe(page, 'button.video__upravit')).toBe(true);
       await expect(odhad(blok).locator('.video__muj')).toHaveText(['Kvůli partě.', 'Nechtěl zůstat stranou.']);
       expect(await zapis(page)).toEqual(expect.objectContaining({ odpoved: 'Kvůli partě. Nechtěl zůstat stranou.' }));
       expect(((await denik(page)).zapisy as { id: string }[]).filter((z) => z.id === ID)).toHaveLength(1);

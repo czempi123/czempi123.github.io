@@ -30,11 +30,11 @@ Katalog aktivit (`docs/plany/po-auditu.md` › Katalog aktivit, řádek Obraz a 
 | V | Video se zvukem jako doplněk scény | Opus 5.5 · high | nahrazeno krokem K3 (obrat 26. 11. 2026) |
 | R | Revize větve očima studenta, učitele, filozofa a uživatele čtečky; Zásada aktivit; návrh Video na YouTube; podklady pro rozhodnutí autora (`atlas-revize`) | Opus 5.5 · high | hotovo 26. 11. 2026 (oddíl Po R) |
 | O | Opravy po revizi | Opus 5.5 · high | zrušeno: nálezy 1 a 8 až 10 se týkaly scény, 2 až 5 přešly do K3 |
-| K3 | Blok Video: dvě videa z YouTube s prostorem na zamyšlení, Video slovy, náhledy, odstranění scény, texty, testy (`atlas-komponenta`, `atlas-psani`) | Opus 5.5 · high (xhigh při zaseknutí) | **na řadě** (Zadání K3); odpovědi autora z 28. 11. 2026 jsou v oddílu Blok Video |
-| R2 | Krátká revize bloku Video a kritérium znovu (`atlas-revize`) | Opus 5.5 · high | čeká |
+| K3 | Blok Video: dvě videa z YouTube s prostorem na zamyšlení, Video slovy, náhledy, odstranění scény, texty, testy (`atlas-komponenta`, `atlas-psani`) | Opus 5.5 · high (xhigh při zaseknutí) | hotovo 28. 11. 2026 (oddíl Po K3) |
+| R2 | Krátká revize bloku Video: student, Zásada aktivit, přepis proti videu, čtečka a klávesnice, soukromí, kritérium 2 až 5 znovu (`atlas-revize`) | Opus 5.5 · high | **na řadě** (Zadání R2) |
 | Uzavření | Rozhodnutí autora podle kritéria, zápis do rozhodnutí, plánu středověku, katalogu aktivit a skillu `atlas-komponenta`; archiv plánu; sloučení a GitHub jen se schválením | Opus 5.5 · medium | čeká |
 
-Mezi R2 a Uzavřením si autor film v dílně sám pustí na telefonu i notebooku (a pokud chce, s VoiceOverem) a odpoví na kritérium (oddíl 6).
+Mezi R2 a Uzavřením si autor blok Video v dílně sám pustí na telefonu i notebooku (a pokud chce, s VoiceOverem) a odpoví na kritérium (oddíl 6).
 
 ## 1. Formát
 
@@ -200,23 +200,27 @@ Přesunuto do `docs/plany/film-0-po-t.md` (texty načisto, co se změnilo, nad �
 
 Přesunuto do `docs/plany/film-0-po-r.md` (verdikt po opravách, deset nálezů, odpovědi revize na kritérium). Revize: `docs/revize/film-0-2026-11-26.md` s dodatkem k obratu.
 
-## Zadání K3 (další krok)
+## Po K3
 
-Opus 5.5 · high (xhigh při zaseknutí), nový chat v Projektu (Desktop Commander na Macu). Odpovědi autora z 28. 11. 2026 jsou zapsané v oddílu Blok Video. Celé znění i v `docs/plany/film-0-zadani.md`.
+Přesunuto do `docs/plany/film-0-po-k3.md` (co vzniklo, odchylky od oddílu Blok Video, nad čím K3 váhal). V dílně: `http://localhost:4321/dilna/bloky/#augustin-hrusky`; snímky `Claude outputs/film-0-k3/`.
+
+## Zadání R2 (další krok)
+
+Opus 5.5 · high, nový chat v Projektu (Desktop Commander na Macu). Celé znění i v `docs/plany/film-0-zadani.md`.
 
 ```
-Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander), větev film-0. Krok K3 větve film-0: blok Video (dvě videa z YouTube s prostorem na zamyšlení mezi nimi) místo scény v kódu. Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md (oddíly Bloky a Technika), v docs/plany/film-0.md tabulku kroků a oddíl Blok Video s mými odpověďmi (prázdná odpověď = souhlas s doporučením), v docs/revize/film-0-2026-11-26.md dodatek a nálezy 2 až 5 a v docs/podklady/film-0-hrusky.md oddíly e a g. Načti skilly atlas-komponenta a atlas-psani. Z videa čti jen Claude outputs/film-0-video/film.js (CAPS1, CAPS2), TREATMENT.md a kontakt.jpg (co je v záběrech vidět). Archiv nečti.
+Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander), větev film-0. Krok R2 větve film-0: krátká revize bloku Video (dvě videa z YouTube s prostorem na zamyšlení). Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md (oddíly Bloky, Student, kterého se téma bolestně týká, a Technika), v docs/plany/film-0.md tabulku kroků a oddíly Blok Video a 6. Kritérium, docs/plany/film-0-po-k3.md, v docs/plany/po-auditu.md oddíl Zásada a v docs/revize/film-0-2026-11-26.md dodatek a nálezy 2 až 5. Načti skilly atlas-revize, atlas-komponenta a atlas-psani. Podklady (docs/podklady/film-0-hrusky.md) čti jen tam, kde ověřuješ titulek, popis obrazu, zpětnou vazbu nebo citát. Z videa čti jen Claude outputs/film-0-video/film.js (CAPS1, CAPS2) a kontakt.jpg. Archiv nečti.
 
-1. Nejdřív git tag film-0-scena na commitu 61ba74f (lokálně), ať jde scéna kdykoli vrátit. Podle odpovědi 4 pak odstraň scénu: Film.svelte, FilmHrusky.svelte, src/lib/film.ts, bloky/Film.astro, schéma BlokFilm a kontrolu filmu, tests/e2e/film.spec.ts, tests/data/film.test.ts, snímek film-390-den ve snimky.spec.ts a scripts/snimky-film.mjs; druh 'film' v src/lib/denik.ts nahraď 'video' a uprav regex v src/lib/prameny-stranky.ts a řádky v docs/design.md. Mazání v repozitáři smíš jen podle mé odpovědi 4. Id bloku augustin-hrusky zůstává, YAML přepiš na druh video; čtyři možnosti se zpětnou vazbou přesuň do mezi.tipy.
-2. Logika src/lib/video.ts bez DOM (adresa přehrávače z id, kontrola id, co je odemčené podle stavu, platný stav z deníku) s Vitestem; schéma druhu video podle oddílu Blok Video a kontrola pramenů citátu a zdrojů jako dřív u filmu.
-3. Ostrov src/components/ostrovy/Video.svelte a blok src/components/bloky/Video.astro (<Video id="…" />) podle oddílu Blok Video: vlastní náhled, přehrávač až po klepnutí (youtube-nocookie, rel=0, playsinline=1, autoplay=1, title, allow s fullscreen, allowfullscreen, fokus na přehrávač), prostor na zamyšlení po klepnutí na část 1 nebo po otevření Video slovy části 1 (otázka, čtyři tipy jako přepínače s aria-pressed a pole Nebo vlastními slovy), tip nebo vlastní slova do deníku odemknou část 2 (fokus na její tlačítko), Tvůj odhad pod částí 2 (u tipu jeho zpětná vazba, upravit jde tip i slova), Video slovy u každé části (část 2 až po odhadu), Začít znovu, stav po obnovení, tisk bez přehrávače. Blok s jednou částí bez mezi musí fungovat taky (filmy osobností). Jen tokeny a třídy papíru, cíle 44 px, 390 a 1440 px, oba režimy, Klidný režim.
-4. Náhledy: vlastní snímky z videa (Claude outputs/film-0-video/poster.jpg, stills nebo snímek z mp4) zmenšené na 1280 × 720 JPEG do public/video/ (každý do 120 kB, sips na Macu); u obrázku zapiš, že je vlastní (autor, video pro atlas). Nic z YouTube.
-5. Texty podle atlas-psani: nadtitulek, výzva u odhadu, popisek pole a tipy se zpětnými vazbami (otázka „Proč to udělali?“ zůstává; zpětné vazby z T zkontroluj, že po části 2 navazují na rozuzlení a nehodnotí souhlas), řádek u přehrávače (YouTube, se zvukem, na telefonu celá obrazovka), Video slovy obou částí: titulky slovo od slova z CAPS1 a CAPS2 včetně úvodní karty „Vyznání, kniha II“, co je vidět podle videa (dřevoryt, ne stará scéna), citát II, 9, 17 s údajem. Popis oddílu Film v dílně a perex dílny uprav podle nového bloku.
-6. Testy tests/e2e/video.spec.ts podle nálezu 5 revize: bez klepnutí žádný požadavek na youtube.com, youtube-nocookie.com, ytimg.com, googlevideo.com, google.com a doubleclick.net (i po obnovení s uloženým odhadem); adresa a atributy přehrávače; fokus; prostor na zamyšlení po klepnutí i po Video slovy; část 2 a její přepis až po tipu i po vlastních slovech; zpětná vazba tipu až pod částí 2; Začít znovu; obnovení; deník; blok s jednou částí (Vitest schématu nebo testovací YAML); axe, 390 a 1440 px, oba režimy, Klidný režim, tisk; síť YouTube v testu blokuj (page.route). Referenční snímek bloku ve snimky.spec.ts.
-7. CLAUDE.md › Technika: výjimka „vlastní video na YouTube (youtube-nocookie.com) až po klepnutí studenta“; docs/design.md › Komponenty řádek bloku Video; v docs/rozhodnuti.md doplň, co K3 rozhodl; poučení do docs/pouceni.md s „(film-0, K3)“.
-8. Celé npm test na pozadí, snímky bloku před klepnutím, s otevřeným prostorem na zamyšlení, s odhadem a po obnovení na 390 a 1440 px v obou režimech do Claude outputs/film-0-k3/ (montáž), prohlédni je; restart náhledu npm run dev.
+Projdi blok v dílně (npx astro build, npx astro preview --port 4323 --ignore-lock, /dilna/bloky/#augustin-hrusky) a změny K3 (git diff b279e6b..film-0):
+1. Student (16 let, telefon v autobuse): pustí video? Chce tipnout dřív, než se odemkne pokračování? Čte zpětnou vazbu po části 2 a táhne ho otázka na jejím konci? Zpětné vazby a výzvu čti i očima studenta, kterého parta do něčeho dotlačila, a očima věřícího i nevěřícího; zní „Proč by se člověk styděl zůstat slušný?“ jako otázka, nebo jako výčitka?
+2. Zásada aktivit (docs/plany/po-auditu.md › Zásada): čtyři otázky, každá s důvodem. Nenechá blok studenta jen dívat se?
+3. Přepis proti videu: Video slovy obou částí slovo od slova proti CAPS1 a CAPS2 (i „Vyznání, kniha II“), co je vidět proti kontakt.jpg a videu (dřevoryt), citát a údaj proti podkladům (oddíl e); zpětné vazby proti podkladům (oddíl f), nic, co Augustin neřekl.
+4. Čtečka a klávesnice: blok jen klávesnicí (tlačítko, tipy mezerníkem, pole, Uložit odhad, fokus na přehrávač a na tlačítko části 2, Upravit odhad, Začít znovu), aria-pressed, aria-live, title přehrávače, fokus pod pevnou lištou (scripts/kontrola-fokus.mjs na dílně), tisk.
+5. Soukromí: bez klepnutí žádný požadavek na youtube.com, youtube-nocookie.com, ytimg.com, googlevideo.com, google.com a doubleclick.net (i po obnovení s uloženým odhadem); náhledy z public/video/ s licencí v Pramenech; co může přehrávač s rel=0 nabídnout na konci veřejné části 1.
+6. Technika: 390 a 1440 px ve světlém i tmavém režimu a v Klidném režimu (node scripts/snimky-video.mjs Claude outputs/film-0-r2, montáž), velikost ostrovu Video v dist (gzip), celé npm test na pozadí.
+7. Kritérium (oddíl 6) znovu pro blok Video: odpověz za sebe na otázky 2 až 5 s důvodem; otázku 1 nech mně.
 
-Na konci: v docs/plany/film-0.md tabulka kroků (K3 hotovo, R2 na řadě), oddíl Po K3 (co vzniklo, odchylky, nad čím jsi váhal, adresa v dílně) a zadání R2 (krátká revize bloku Video: student, Zásada aktivit, přepis proti videu, čtečka a klávesnice, soukromí, kritérium 2 až 5 znovu; Opus 5.5 · high) v docs/plany/film-0-zadani.md i v plánu. Řádek film-0 v docs/plan-vetve.md. Plán drž pod 35 kB. Commity ve větvi film-0, na GitHub nic. Nahraj docs/plany/film-0.md do Projektu Claude. Ve zprávě autorovi: co vzniklo, kde to v dílně najde, snímky, nad čím jsi váhal, otázky jen na to, co smí rozhodnout jen on, a celý prompt R2 s modelem a úsilím. Zastav se.
+Nálezy zapiš podle atlas-revize do docs/revize/film-0-r2-<datum>.md s dopadem a návrhem opravy; drobnosti oprav rovnou (větu najdi v tests/ a test uprav v témže commitu). Na konci: tabulka kroků (R2 hotovo, Uzavření na řadě), oddíl Po R2 (verdikt, nálezy, odpovědi na kritérium, otázky pro mě jen na to, co smím rozhodnout jen já; prázdná odpověď = souhlas) a zadání Uzavření v docs/plany/film-0-zadani.md i v plánu upravené podle R2. Řádek film-0 v docs/plan-vetve.md. Commit ve větvi film-0, na GitHub nic. Plán drž pod 35 kB a nahraj ho do Projektu Claude. Ve zprávě: verdikt, nálezy podle dopadu, nad čím jsi váhal, otázky jen na to, co smím rozhodnout jen já, a celý prompt Uzavření s modelem a úsilím. Zastav se.
 ```
 
 ## Co zůstává na později
