@@ -9,11 +9,11 @@ Tučně jsou hotové. Formáty se staví jednou a plní se z dat nebo z YAML; hr
 | Co cvičí | Aktivity |
 | --- | --- |
 | Rozhodnutí a důvod | **Volba, Změň jednu věc, Spor, Kdo je na tvé straně**; Porota (vyslechneš žalobu a obhajobu, hlasuješ, pak uvidíš, jak to dopadlo: Sókratés, Hus, Galilei, Eichmann); Obhaj opak (dostaneš stranu, se kterou nesouhlasíš, a vybereš její dva nejsilnější důvody) |
-| Vybavení z paměti | Kdo to řekl?; Kdo by to řekl? (dnešní věta, který filozof by ji podepsal); Doplň citát; Co ti zůstalo? (kvíz na konci období s vysvětlením, bez bodů); kartičky v deníku s rozestupem |
-| Odhad a překvapení | **Kdo žil dřív?**; Tipni si (posuvník: kolik let je dělí, kolik lidí v pokusu poslechlo; pak odhalení) |
-| Čas | **Dva životy, osa hlasů**; Seřaď na ose (pět karet do pořadí) |
-| Prostor | **Přehrát život**; Kde to bylo? (klepni do slepé mapy); Cesta knihy (táhni Aristotela z Athén přes Bagdád a Córdobu do Paříže) |
-| Stavba myšlenky | **Slož argument, Roztřiď**; Najdi slabé místo (klepni na premisu, kterou odmítáš, a uvidíš, kdo ji odmítl taky); Páry (pojem a situace, ne pojem a definice); Pravý, nebo podvržený? (citát z internetu: řekl to, nebo ne) |
+| Vybavení z paměti | **Kdo to řekl?**; **Kdo by to řekl?** (dnešní věta, který filozof by ji podepsal); **Doplň citát**; **Co ti zůstalo?** (kvíz na konci období s vysvětlením, bez bodů); **kartičky v deníku s rozestupem** |
+| Odhad a překvapení | **Kdo žil dřív?**; **Tipni si** (posuvník: kolik let je dělí, kolik lidí v pokusu poslechlo; pak odhalení) |
+| Čas | **Dva životy, osa hlasů**; **Seřaď na ose** (pět karet do pořadí) |
+| Prostor | **Přehrát život**; **Kde to bylo?** (klepni do slepé mapy); Cesta knihy (táhni Aristotela z Athén přes Bagdád a Córdobu do Paříže) |
+| Stavba myšlenky | **Slož argument, Roztřiď**; **Najdi slabé místo** (klepni na premisu, kterou odmítáš, a uvidíš, kdo ji odmítl taky); **Páry** (pojem a situace, ne pojem a definice); **Pravý, nebo podvržený?** (citát z internetu: řekl to, nebo ne) |
 | Čtení pramene | **Odkryj**; Úryvek s otázkou (označ větu); Dialog (rozhovor, který se větví) |
 | Obraz a pohyb | **třináct kreseb**, **minutový film** (blok Video: vlastní video z YouTube o dvou částech, mezi nimi prostor na zamyšlení s tipy a vlastními slovy, pod každou částí Video slovy; dostane ho každý celek, rozhodnutí 28. 11. 2026); Příběh v obrazech (čtyři až šest panelů koláže, student sám listuje) |
 | Sluch | Poslechni si (příběh nebo báseň nahlas, s přepisem) |
