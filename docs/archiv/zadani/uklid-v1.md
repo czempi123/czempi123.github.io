@@ -18,3 +18,20 @@ Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander). Krok S1 větve uklid-v
 
 Pak se zastav a napiš mi, co se přesunulo kam, kde jsi váhal, otázky (jestli nějaké jsou) a celý prompt kroku S2 s modelem a úsilím.
 ```
+
+## Zadání S2 (provedeno 28. 11. 2026)
+
+Model **Fable 5.2 · high**, v novém chatu projektu Atlas filozofie s Desktop Commanderem na Macu.
+
+```text
+Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander). Krok S2 větve uklid-v1: skilly atlas-obdobi a atlas-revize do 8 kB s referencemi; kontrola kurikula, rozpis aktivit, film v každém celku, tvar plánu celku a krátké plány větví.
+
+0. git switch uklid-v1 a git status (čisté kromě nesledovaných Claude outputs/ a „Atlas myšlení — kritika, architektura a plán vývoje.md“). Přečti CLAUDE.md a v docs/plany/uklid-v1.md oddíly Co platí, S2 a Po S1 i s otázkou 10 (prázdná odpověď znamená souhlas s doporučením). Celé čti jen skills/atlas-obdobi/SKILL.md, skills/atlas-obdobi/references/kontrola-planu.md a skills/atlas-revize/SKILL.md; ze skills/atlas-cesta jen SKILL.md a references/aktivity.md; v docs/plany/kurikulum.md jen Kontrola kurikula a Co se mění v plánu; v docs/plany/stredovek.md jen Po auditu; v docs/rozhodnuti.md jen záznam o filmu v každém celku z 28. 11. 2026. docs/pouceni.md, ostatní skilly a archiv nečti. Skilly ber z repozitáře, ne z účtu.
+1. atlas-obdobi podle plánu (S2): oddíly doslova do skills/atlas-obdobi/references/obsah-obdobi.md; kontrola-kurikula.md doslova z docs/plany/kurikulum.md › Kontrola kurikula (zdroj tam zůstává); nová rozpis-aktivit.md (povinná část plánu období, vzor stredovek.md › Po auditu, katalog odkazem na skills/atlas-cesta/references/aktivity.md); kontrola-planu.md dostane otázky na rozpis aktivit a film. Do Tvaru plánu a Kdy je plán hotový: film v každém celku jako krok V mezi P6 a P8, tvar plánu celku podle kurikula a krátké plány větví. SKILL.md odkazuje cestou v repozitáři a říká, kdy kterou referenci číst; odkaz na Stránku velké otázky vede na skills/atlas-cesta/references/stranky.md. wc -c SKILL.md nejvýš 8000. Commit.
+2. atlas-revize podle plánu: Kontrolní seznam revize doslova do skills/atlas-revize/references/kontrolni-seznam.md; Postup dostane tři kontroly s odkazem (sedm otázek kontroly kurikula, pravidla pestrosti, film celku: dvě části, prostor na zamyšlení, Video slovy). Odkaz na Ať text nezní jako stroj vede na skills/atlas-psani/references/jako-stroj.md. wc -c nejvýš 8000. Commit.
+3. Když otázka 10 zůstala prázdná, ztučni v skills/atlas-cesta/references/aktivity.md hotové formáty podle Po S1, vlastním commitem.
+4. Kontrola: wc -c obou SKILL.md; každá cesta v repozitáři zmíněná ve skillech atlas-obdobi, atlas-revize a atlas-cesta a v jejich references vede na existující soubor (i skills/atlas-obdobi/references/kontrola-kurikula.md z atlas-cesta); node scripts/pravidla.mjs --porovnej docs/revize/uklid-v1-pravidla-pred.tsv nehlásí nic kromě sedmi řádků z Po S1 a toho, co zapíšeš do Po S2 se zdůvodněním; git diff main --stat -- src public je prázdný. npm test pouštět netřeba.
+5. Do plánu Po S2 (co se přesunulo kam, velikosti před a po, nad čím jsi váhal, co by šlo jinak) a plné zadání S3 s modelem a úsilím; provedené zadání S2 přesuň za S1 do docs/archiv/zadani/uklid-v1.md, plán drž pod 35 kB; Po S1 v plánu nech, R ho potřebuje. Stav v docs/plan-vetve.md. Commit česky. V Projektu Claude nahraj docs/plany/uklid-v1.md a docs/plan-vetve.md. Na GitHub nic, do účtu nic.
+
+Pak se zastav a napiš mi, co se přesunulo kam, kde jsi váhal, otázky (jestli nějaké jsou) a celý prompt kroku S3 s modelem a úsilím.
+```
