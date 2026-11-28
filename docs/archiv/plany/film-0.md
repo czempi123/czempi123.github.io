@@ -170,6 +170,20 @@ Krok Uzavření 28. 11. 2026 (Opus 5.5 · high), ve větvi `film-0`; odpovědi v
 - **Zapsáno:** `docs/plany/po-auditu.md` (Katalog aktivit, Větve, Video a zvuk), `docs/plany/stredovek.md` (řádek celku 11, odrážka Film u celku 11, rozpis aktivit s návrhy scén 12 až 15, zadání Z; oddíl Obsah období přesunut do `docs/plany/stredovek-obsah.md` kvůli 35 kB), skill `atlas-komponenta` › Video (`skills/` a návrh do účtu), `docs/pouceni.md`.
 - **Otevřené:** část 2 (`QkHUZwcoXDY`) přepnout v YouTube Studiu na Neveřejné (autor); slovo „schvaluji“ ke sloučení a GitHubu.
 
+## Zadání dalšího kroku: plán větve uklid-v1
+
+Fable 5.2 · high, nový chat v Projektu (Desktop Commander na Macu).
+
+```
+Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander). Krok Plán větve uklid-v1 (fáze 3 po auditu: úklid skillů a plánů před celkem 11). Nejdřív git status a git branch --show-current: když je film-0 sloučená do main, pracuj z main; když sloučená není (chybí moje „schvaluji“), zastav se a zeptej se, jestli plán psát z film-0, nebo nejdřív sloučit. Přečti CLAUDE.md, v docs/pouceni.md jen nadpisy oddílů s počty řádků (soubor se bude dělit), v docs/plan-vetve.md řádek uklid-v1 a Další větve v pořadí, v docs/plany/po-auditu.md oddíly Fáze 3: úklid, Katalog aktivit, Pravidla pestrosti a Kurikulum (14. 11. 2026), v docs/plany/kurikulum.md jen sedm otázek kontroly kurikula a tvar plánu celku, a skill atlas-obdobi › Tvar plánu. Archiv nečti.
+
+1. Změř, co se má uklidit: velikost každého skills/*/SKILL.md a jeho references/ (wc -c), docs/pouceni.md po oddílech, plány v docs/plany/ (které jsou nad 35 kB nebo mají dlouhé oddíly Po …) a rozdíl mezi skills/ a skilly v účtu Claude (atlas-zkouska v repozitáři chybí, atlas-komponenta má v repozitáři body navíc).
+2. Napiš plán docs/plany/uklid-v1.md v tvaru plánu větve: Proč; Co platí (SKILL.md do 8 kB, zbytek do references/ s odkazem; nic se neztratí, jen přesune; pravidla z docs/pouceni.md jdou do skillu, kam patří; texty pro studenty se nemění; soubory pro Projekt pod 35 kB); Kroky s modelem a úsilím, u každého co přesně se přesouvá a kam: S1 atlas-cesta a atlas-psani (katalog aktivit a pravidla pestrosti jako reference, rytmus vět), S2 atlas-obdobi a atlas-revize (rozpis aktivit jako povinná část plánu období, film v každém celku s krokem na video mezi P6 a P8 podle docs/rozhodnuti.md 28. 11. 2026, sedm otázek kontroly kurikula), S3 ostatní skilly do 8 kB, P docs/pouceni.md na tři části, D plány a CLAUDE.md, R kontrola, že se žádné pravidlo neztratilo (seznam pravidel před a po), Uzavření se sloučením a návrhy skillů do účtu nástrojem propose_skills; dál Nad čím jsem váhal, Co rozhodnout (prázdná odpověď znamená souhlas), Co zůstává na později a plné zadání prvního kroku s modelem a úsilím.
+3. git switch -c uklid-v1 z main (nebo podle odpovědi v kroku 0), nový řádek a stav v docs/plan-vetve.md, commit česky. V Projektu Claude nahraj docs/plany/uklid-v1.md a docs/plan-vetve.md. Na GitHub nic.
+
+Zastav se a ve zprávě napiš, co plán navrhuje, kde jsi váhal, otázky pro mě a celý prompt prvního kroku s modelem a úsilím.
+```
+
 ## Co zůstává na později
 
 - Zvuk (Poslechni si): odložený, autor ho možná namluví sám (rozhodnutí 12. 11. 2026).
