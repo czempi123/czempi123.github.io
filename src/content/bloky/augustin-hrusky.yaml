@@ -1,37 +1,43 @@
-# Minutový film Augustinovy hrušky (film-0, K2): osm záběrů, zastavení s volbou po záběru 7, věta po filmu.
-# Texty stojí na docs/podklady/film-0-hrusky.md (d Co smí být v obraze, e Titulky a citát, f Volba); načisto v kroku T (26. 11. 2026).
-# Titulky a citát jsou i ve videu: Claude outputs/film-0-video/film.js (CAPS1, CAPS2). Změna tady = změna tam.
-# Scéna: src/components/ostrovy/FilmHrusky.svelte. Použití v MDX: <Film id="augustin-hrusky" />
-druh: film
+# Video Augustinovy hrušky (film-0, K3; docs/plany/film-0.md › Blok Video): dvě vlastní videa z YouTube a mezi nimi
+# prostor na zamyšlení. Texty stojí na docs/podklady/film-0-hrusky.md (e Titulky a citát, f Volba, g Citlivá místa).
+# Video slovy přepisuje titulky ve videích slovo od slova: Claude outputs/film-0-video/film.js (CAPS1, CAPS2); co je
+# vidět, podle videa (dřevoryt). Změna titulku ve videu = změna tady. Náhledy: zdroje.yaml › obrazky (vlastní snímky).
+# Použití v MDX: <Video id="augustin-hrusky" />
+druh: video
 obdobi: 3
-nadtitulek: Pusť si film
+nadtitulek: Film o dvou částech
 nazev: Augustinovy hrušky
 zdroje: [augustin-vyznani-ii, sep-augustine]
-zabery:
-  - titulek: "Augustin vzpomíná: severní Afrika, kolem roku 370. Je mu skoro šestnáct."
-    obraz: "Noční ulice malého města Thagaste: nízké domy se zdmi bez oken, jen s dveřmi, nad nimi měsíc. Pět kluků v krátkých tunikách jde zleva doprava."
-    delka: 6
-  - titulek: "S partou zůstává venku do hluboké noci, jako obvykle. U vinice roste hrušeň."
-    obraz: "Noc, měsíc. Za nízkou vinicí stojí hrušeň plná malých, obyčejných hrušek. Koruna se zachvěje."
-    delka: 7
-  - titulek: "Hrušky nelákají vzhledem ani chutí. Lepších má Augustin doma dost."
-    obraz: "Na stole v domě stojí hliněná mísa plná hrušek."
-    delka: 6
-  - titulek: "Přesto jdou hrušeň otřást."
-    obraz: "Tři kluci pod hrušní třesou větvemi. Strom se kymácí a hrušky padají do trávy."
-    delka: 8
-  - titulek: "Odnesou celé náruče. Pár jich snědí."
-    obraz: "Tři kluci nesou plné náruče hrušek. Prostřední do jedné kousne a zahodí ji do trávy."
-    delka: 7
-  - titulek: "Zbytek hodí prasatům."
-    obraz: "Kamenná ohrada s prasaty. Za její zdí jsou vidět jen hlavy tří kluků. Přes zeď přiletí hrušky a dopadnou mezi prasata."
-    delka: 7
-  - titulek: "Proč to udělali?"
-    obraz: "Tatáž hrušeň, už bez jediné hrušky. Parta odchází, malá u pravého okraje. Spadne poslední hruška a zůstane ležet v trávě."
-    delka: 6
-  - titulek: "Augustin to napsal asi o třicet let později, už jako biskup."
-    obraz: "U stolu ve světle olejové lampy sedí dospělý muž a diktuje písaři, který sedí naproti s voskovou tabulkou na kolenou. Na stěně za nimi je stín hrušně."
-    delka: 8
+casti:
+  - youtube: pf2Y8Qu4nx8
+    delka: 55.5
+    titulek: Augustinovy hrušky, část 1
+    nahled: augustin-hrusky-1
+    slovy:
+      - obraz: "Černobílý dřevoryt, barevné jsou jen hrušky. Do černé desky se vyřezává název Augustinovy hrušky a pod ním modrá hruška."
+        titulek: "Vyznání, kniha II"
+      - obraz: "Noční ulice: nízké domy se zdmi bez oken, nad nimi měsíc. Pět kluků jde zleva doprava."
+        titulek: "Augustin vzpomíná: severní Afrika, kolem roku 370. Je mu skoro šestnáct."
+      - obraz: "Za nízkou vinicí stojí pod měsícem hrušeň plná modrých hrušek. Listí se zachvěje."
+        titulek: "S partou zůstává venku do hluboké noci, jako obvykle. U vinice roste hrušeň."
+      - obraz: "V domě stojí hliněná mísa plná hrušek."
+        titulek: "Hrušky nelákají vzhledem ani chutí. Lepších má Augustin doma dost."
+      - obraz: "Tři kluci pod hrušní třesou větvemi. Hrušky padají do trávy."
+        titulek: "Přesto jdou hrušeň otřást."
+      - obraz: "Kluci nesou plné náruče hrušek. Jeden hrušku ochutná a zahodí ji obloukem pryč."
+        titulek: "Odnesou celé náruče. Pár jich snědí."
+      - obraz: "Kluci stojí za kamennou zdí a házejí hrušky přes ni mezi prasata."
+        titulek: "Zbytek hodí prasatům."
+      - obraz: "Tatáž hrušeň, už skoro bez hrušek. Parta odchází doprava a zmizí. Spadne poslední hruška a zůstane ležet v trávě."
+        titulek: "Proč to udělali?"
+  - youtube: QkHUZwcoXDY
+    delka: 16.5
+    titulek: Augustinovy hrušky, část 2
+    nahled: augustin-hrusky-2
+    slovy:
+      - obraz: "Místnost ve světle olejové lampy. Dospělý muž diktuje se zvednutou rukou, naproti sedí písař s voskovou tabulkou. Na zdi za nimi je černý stín hrušně s modrými hruškami."
+        citat: true
+        titulek: "Augustin to napsal asi o třicet let později, už jako biskup."
     citat:
       bezOsoby: true
       autor: Augustin
@@ -43,18 +49,16 @@ zabery:
         druh: vlastni
         podle: "latinský text (The Latin Library) a anglický překlad J. G. Pilkingtona („we are ashamed not to be shameless“)"
       zdroj: augustin-vyznani-ii
-zastaveni:
-  po: 7
+mezi:
   otazka: Proč to udělali?
-  moznosti:
+  vyzva: Augustin si tu otázku po letech položil taky. Než si pustíš jeho odpověď, zkus vlastní.
+  popisek: Nebo vlastními slovy
+  tipy:
     - text: Měli hlad.
-      zpetna: "Hlad je nejsrozumitelnější důvod, proč vzít cizí jídlo, a Augustin sám píše, že u každého činu hledáme nějaký důvod. Tady ale nesedí. Lepší hrušky má Augustin doma, pár jich kluci ochutnají a zbytek skončí u prasat. Co je tedy v noci táhlo ke stromu, když ne žaludek?"
+      zpetna: "Hlad je nejsrozumitelnější důvod, proč vzít cizí jídlo. Tady ale nesedí: lepší hrušky má Augustin doma, pár jich kluci ochutnají a zbytek skončí u prasat. Augustin proto hledá jinde a najde stud před ostatními, když někdo řekne „Pojďme!“. Proč by se člověk styděl zůstat slušný?"
     - text: Pro zábavu.
-      zpetna: "Zábava u toho opravdu byla: Augustin vzpomíná, jak se smáli, že napálili lidi, kteří by to od nich nečekali. Smát se ale umí člověk i sám, kdežto krást by Augustin sám nešel. Proč se legrace té noci neobešla bez cizí škody?"
+      zpetna: "Zábava u toho opravdu byla: Augustin vzpomíná, jak se smáli, že napálili lidi, kteří by to od nich nečekali. Smát se ale umí člověk i sám, kdežto krást by Augustin sám nešel. Proto ve své větě nemluví o legraci, ale o studu před partou. Proč se ta noc neobešla bez cizí škody?"
     - text: Kvůli partě.
-      zpetna: "S partou člověk udělá, co by sám neudělal, a Augustin to o sobě opakuje znovu a znovu: sám by na hrušky nešel, vůbec ne sám. Jemu samému to ale nestačí. Takové přátelství nazve až moc nepřátelským a přizná, že ten zamotaný uzel nerozplete. Parta jsou přece jednotliví kluci, tak kdo z nich to vlastně chtěl?"
+      zpetna: "S partou člověk udělá, co by sám neudělal, a Augustin to o sobě opakuje znovu a znovu: sám by na hrušky nešel, vůbec ne sám. Ve své větě k tomu přidá stud, který přijde, když někdo řekne „Pojďme!“. Takové přátelství ale nazve až moc nepřátelským a přizná, že ten zamotaný uzel nerozplete. Parta jsou přece jednotliví kluci, tak kdo z nich to vlastně chtěl?"
     - text: Lákalo je, že se to nesmí.
-      zpetna: "Tahle odpověď vysvětlí, proč nevadilo, že hrušky nestály za nic: lákal zákaz sám. Augustin ji zkouší taky a přirovná se k zajatci, který aspoň lstí napodobí svobodu, jakou nemá. O kus dál ale přizná, že sám by ho zakázané nelákalo vůbec. Lákalo by zakázané, kdyby u toho nikdo nebyl?"
-veta:
-  vyzva: Kdyby v té partě stál ještě jeden kluk a nechtěl jít, co by řekl, aby ho neměli za zbabělce?
-  popisek: Jeho věta
+      zpetna: "Tahle odpověď vysvětlí, proč nevadilo, že hrušky nestály za nic: lákal zákaz sám. Augustin ji zkouší taky a přirovná se k zajatci, který aspoň lstí napodobí svobodu, jakou nemá. O kus dál ale přizná, že sám by ho zakázané nelákalo vůbec, a jeho věta míří na partu. Lákalo by zakázané, kdyby u toho nikdo nebyl?"

@@ -162,18 +162,23 @@ export function kontrolaOdkazu(d: Data, k: Kontext = {}): string[] {
 }
 
 /**
- * Film (film-0, src/content/bloky, druh film): zdroje filmu i pramen každého citátu v záběru existují v zdroje.yaml
- * › prameny. Citát filmu nemá osobu (Augustin v datech zatím není) a nežije v zdroje.yaml › citaty.
+ * Video (film-0, K3, src/content/bloky, druh video): zdroje videa i pramen citátu každé části existují v zdroje.yaml
+ * › prameny a náhled každé části je obrázek v zdroje.yaml › obrazky se souborem v public/video/ (vlastní snímek
+ * s licencí, nic z YouTube). Citát videa nemá osobu (Augustin v datech zatím není) a nežije v zdroje.yaml › citaty.
  */
-export function kontrolaFilmu(
+export function kontrolaVidea(
   id: string,
-  film: { zdroje: string[]; zabery: { citat?: { zdroj: string } }[] },
+  video: { zdroje: string[]; casti: { nahled: string; citat?: { zdroj: string } }[] },
   prameny: Set<string>,
+  obrazky: Map<string, { soubor: string }>,
 ): string[] {
   const chyby: string[] = [];
-  for (const z of film.zdroje) if (!prameny.has(z)) chyby.push(`Film „${id}“: pramen „${z}“ není v zdroje.yaml`);
-  film.zabery.forEach((z, i) => {
-    if (z.citat && !prameny.has(z.citat.zdroj)) chyby.push(`Film „${id}“, záběr ${i + 1}: pramen citátu „${z.citat.zdroj}“ není v zdroje.yaml`);
+  for (const z of video.zdroje) if (!prameny.has(z)) chyby.push(`Video „${id}“: pramen „${z}“ není v zdroje.yaml`);
+  video.casti.forEach((c, i) => {
+    if (c.citat && !prameny.has(c.citat.zdroj)) chyby.push(`Video „${id}“, část ${i + 1}: pramen citátu „${c.citat.zdroj}“ není v zdroje.yaml`);
+    const o = obrazky.get(c.nahled);
+    if (!o) chyby.push(`Video „${id}“, část ${i + 1}: náhled „${c.nahled}“ není v zdroje.yaml › obrazky`);
+    else if (!o.soubor.startsWith('video/')) chyby.push(`Video „${id}“, část ${i + 1}: náhled „${c.nahled}“ má soubor mimo public/video/`);
   });
   return chyby;
 }

@@ -40,9 +40,12 @@ const obrazekOsoby = osoba.obrazek ? data.zdroje.obrazky.find((o) => o.id === os
 const naStrance = new Set(osoby.map((o) => o.id));
 const vztahy = data.vztahy.filter((v) => naStrance.has(v.od) || naStrance.has(v.k));
 const citatyNaStrance = [fm.citat, ...[...(zaznam.body ?? '').matchAll(/<Citat id="([^"]+)"/g)].map((m) => m[1])].filter(Boolean) as string[];
-// Prameny bloků z YAML (Volba, Změň jednu věc, Spor a od kroku T větve herna-v1 i Doplň citát) vložených do textu.
-const blokyNaStrance = [...(zaznam.body ?? '').matchAll(/<(?:Volba|ZmenJednuVec|Spor|DoplnCitat) id="([^"]+)"/g)].map((m) => m[1]);
-const zdrojeBloku = (await Promise.all(blokyNaStrance.map((id) => getEntry('bloky', id)))).flatMap((b) => b?.data.zdroje ?? []);
+// Prameny bloků z YAML (Volba, Změň jednu věc, Spor, od kroku T větve herna-v1 i Doplň citát a od film-0 K3 Video,
+// filmy osobností) vložených do textu.
+const blokyNaStrance = [...(zaznam.body ?? '').matchAll(/<(?:Volba|ZmenJednuVec|Spor|DoplnCitat|Video) id="([^"]+)"/g)].map((m) => m[1]);
+const zaznamyBloku = await Promise.all(blokyNaStrance.map((id) => getEntry('bloky', id)));
+const zdrojeBloku = zaznamyBloku.flatMap((b) => b?.data.zdroje ?? []);
+const nahledyVidea = zaznamyBloku.flatMap((b) => (b?.data.druh === 'video' ? b.data.casti.map((c) => c.nahled) : []));
 const prameny = [
   ...zdrojeBloku,
   ...osoby.flatMap((o) => [...o.zdroje, ...o.mista.map((m) => m.zdroj), ...(o.atribut ? [o.atribut.zdroj] : [])]),
@@ -51,10 +54,11 @@ const prameny = [
 ];
 // Atributy pod deskou: u společného profilu jeden obraz a pod ním atribut každé osoby.
 const atributy = osoby.filter((o) => o.atribut);
-// Obrázky na stránce: portrét na desce a obrazy scén v blocích Příběh; licence každého patří do Pramenů.
+// Obrázky na stránce: portrét na desce, obrazy scén v blocích Příběh a náhledy videa; licence každého patří do Pramenů.
 const obrazkyNaStrance = [
   ...(osoba.obrazek ? [osoba.obrazek] : []),
   ...[...(zaznam.body ?? '').matchAll(/<Pribeh [^>]*obrazek="([^"]+)"/g)].map((m) => m[1]),
+  ...nahledyVidea,
 ];
 const dev = import.meta.env.DEV;
 ---

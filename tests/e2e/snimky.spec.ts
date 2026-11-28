@@ -27,8 +27,8 @@ const OBRAZOVKY: Obrazovka[] = [
   { nazev: 'denik-kapitoly-390-noc', adresa: '/denik/', sirka: 390, rezim: 'dark', denik: true, prvek: '.kapitoly' },
   { nazev: 'pojem-390-den', adresa: '/pojem/ctnost/', sirka: 390, rezim: 'light' },
   { nazev: 'kresba-1440-noc', adresa: '/cesta/je-to-co-vidim-cela-skutecnost/1/', sirka: 1440, rezim: 'dark', prvek: '.kresba' },
-  // Film (film-0, K2): záběr 1 Augustinových hrušek jako klidný obraz v dílně.
-  { nazev: 'film-390-den', adresa: '/dilna/bloky/', sirka: 390, rezim: 'light', prvek: '#augustin-hrusky' },
+  // Video (film-0, K3): Augustinovy hrušky před klepnutím, s vlastním náhledem (nic z YouTube).
+  { nazev: 'video-390-den', adresa: '/dilna/bloky/', sirka: 390, rezim: 'light', prvek: '#augustin-hrusky' },
   // Hra herny (herna-v1, O): Seřaď na ose s napovědami na šňůře, svisle na telefonu a v čtenářském sloupci.
   { nazev: 'hra-serad-390-den', adresa: '/obdobi/pocatky-a-klasicke-recko/', sirka: 390, rezim: 'light', prvek: '#obdobi1-serad' },
   { nazev: 'hra-serad-1440-noc', adresa: '/obdobi/pocatky-a-klasicke-recko/', sirka: 1440, rezim: 'dark', prvek: '#obdobi1-serad' },
@@ -51,6 +51,8 @@ async function pripravit(page: Page, o: Obrazovka) {
     // (pevně vůči oknu) se ve snímku prvku vyššího než okno objevil uprostřed (denik-v2, K3), i když fokus neměl.
     await page.addStyleTag({ content: 'header.hlavicka, nav.lista, .cesta-lista, .preskocit { visibility: hidden !important; }' });
     await page.locator(o.prvek).first().scrollIntoViewIfNeeded();
+    // Obrázky v prvku (náhled videa) se načítají líně: snímek počká, až jsou celé.
+    await page.locator(o.prvek).first().evaluate((el) => Promise.all([...el.querySelectorAll('img')].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; })))));
   }
   await page.waitForTimeout(400);
 }

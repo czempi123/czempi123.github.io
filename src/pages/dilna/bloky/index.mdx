@@ -1,9 +1,9 @@
 ---
 layout: ../../../layouts/Dilna.astro
 titulek: Bloky
-perex: Všech devět bloků, hry, hra na stránce osoby, trasy mini mapy, graf, třináct kreseb s pohybem a minutový film na jednom místě. Ve skutečném atlasu je najdeš v cestách „Kdy mám dobrý důvod věřit?“ a „Kolik je dost?“ a u Sókrata. Návrat nabízí deník pár dní po dokončení cesty.
+perex: Všech devět bloků, hry, hra na stránce osoby, trasy mini mapy, graf, třináct kreseb s pohybem a film o dvou částech na jednom místě. Ve skutečném atlasu je najdeš v cestách „Kdy mám dobrý důvod věřit?“ a „Kolik je dost?“ a u Sókrata. Návrat nabízí deník pár dní po dokončení cesty.
 ---
-import { Pribeh, Volba, Odkryj, Roztrid, ZmenJednuVec, Spor, KdoZilDriv, SlozArgument, SeradNaOse, KdoToRekl, TipniSi, KdeToBylo, DoplnCitat, Pary, PravyNeboPodvrzeny, NajdiSlabeMisto, KdoByToRekl, DoHodiny, Navrat, Jeskyne, JeskyneVen, Saty, StejnyVitr, DvePulky, KolikJeDost, ZdvojCtverec, KdeJeStred, Zrcadlo, Lod, TretiCara, PresypaciHodiny, Maska, Film } from '../../../components/bloky';
+import { Pribeh, Volba, Odkryj, Roztrid, ZmenJednuVec, Spor, KdoZilDriv, SlozArgument, SeradNaOse, KdoToRekl, TipniSi, KdeToBylo, DoplnCitat, Pary, PravyNeboPodvrzeny, NajdiSlabeMisto, KdoByToRekl, DoHodiny, Navrat, Jeskyne, JeskyneVen, Saty, StejnyVitr, DvePulky, KolikJeDost, ZdvojCtverec, KdeJeStred, Zrcadlo, Lod, TretiCara, PresypaciHodiny, Maska, Video } from '../../../components/bloky';
 import GrafKrivek from '../../../components/ui/GrafKrivek.astro';
 import HraOsoby from '../../../components/osobnost/HraOsoby.astro';
 import MiniMapa from '../../../components/osobnost/MiniMapa.astro';
@@ -248,7 +248,7 @@ U většiny lidí nálada s příjmem roste dál. Asi u pětiny lidí, těch nej
 <section class="ukazka" aria-labelledby="h-film">
 <h2 class="t-h2" id="h-film">Film</h2>
 
-<p class="ukazka__popis">Augustinovy hrušky jako minutový film bez zvuku, s titulky. Student ho pustí sám a kdykoli zastaví. Před posledním záběrem odpoví, proč to kluci udělali, a teprve potom uvidí Augustinovu větu.</p>
+<p class="ukazka__popis">Augustinovy hrušky ve dvou videích se zvukem z kanálu atlasu na YouTube. Student pustí první část a zkusí odhadnout, proč to kluci udělali: klepne na tip, nebo napíše vlastní. Teprve potom se odemkne pokračování s Augustinovou větou. Přehrávač se načte až po klepnutí, do té doby stránka nic na YouTube neposílá.</p>
 
-<Film id="augustin-hrusky" />
+<Video id="augustin-hrusky" />
 </section>

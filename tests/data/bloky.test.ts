@@ -16,7 +16,7 @@ import {
   chybyBloku,
 } from '../../src/lib/bloky';
 import { Blok, BlokVolba, BlokZmena, BlokSpor, BlokRoztrid } from '../../src/lib/bloky-schema';
-import { kontrolaFilmu } from '../../src/lib/kontroly';
+import { kontrolaVidea } from '../../src/lib/kontroly';
 import { zAstro, type OsobaMapy } from '../../src/lib/cas-mapy';
 
 const N = ' ';
@@ -429,17 +429,18 @@ const lide = parse(readFileSync(new URL('../../src/data/lide.yaml', import.meta.
 const zdroje = parse(readFileSync(new URL('../../src/data/zdroje.yaml', import.meta.url), 'utf8')) as { prameny: { id: string }[] };
 const osoby = new Set(lide.map((o) => o.id));
 const prameny = new Set(zdroje.prameny.map((p) => p.id));
+const obrazky = new Map((zdroje as unknown as { obrazky: { id: string; soubor: string }[] }).obrazky.map((o) => [o.id, o]));
 
 describe('obsah bloků (src/content/bloky)', () => {
   it('složka má ukázky všech druhů', () => {
     const druhy = new Set(soubory.map((s) => parse(readFileSync(new URL(s, slozka), 'utf8')).druh));
-    expect([...druhy].sort()).toEqual(['argument', 'doplnit', 'film', 'kde', 'kdo-by', 'kdo-rekl', 'navrat', 'pary', 'pravy', 'roztrid', 'serad', 'slabe', 'spor', 'tipni', 'volba', 'zmena']);
+    expect([...druhy].sort()).toEqual(['argument', 'doplnit', 'kde', 'kdo-by', 'kdo-rekl', 'navrat', 'pary', 'pravy', 'roztrid', 'serad', 'slabe', 'spor', 'tipni', 'video', 'volba', 'zmena']);
   });
   for (const s of soubory) {
     it(`${s}: schéma a odkazy na data`, () => {
       const blok = Blok.parse(parse(readFileSync(new URL(s, slozka), 'utf8')));
       expect(chybyBloku(s, blok, osoby, prameny)).toEqual([]);
-      if (blok.druh === 'film') expect(kontrolaFilmu(s, blok, prameny)).toEqual([]);
+      if (blok.druh === 'video') expect(kontrolaVidea(s, blok, prameny, obrazky)).toEqual([]);
     });
   }
   it('kontrola odhalí neznámou osobu i pramen', () => {

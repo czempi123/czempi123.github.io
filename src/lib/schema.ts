@@ -201,7 +201,7 @@ export const Pramen = z
   })
   .strict();
 
-/** Pole citátu bez kontroly osoby; film-0 z nich skládá citát filmu (bloky-schema.ts › CitatFilmu). */
+/** Pole citátu bez kontroly osoby; film-0 z nich skládá citát videa (bloky-schema.ts › CitatVidea). */
 export const CitatPole = z
   .object({
     id: Id,

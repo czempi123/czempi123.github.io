@@ -4903,6 +4903,21 @@ obrazky:
     licence: "Public Domain (Open Access, CC0)"
     url: "https://www.metmuseum.org/art/collection/search/239512"
 
+  # Film-0, K3 (28. 11. 2026): náhledy bloku Video jsou vlastní snímky z autorových videí pro atlas (Claude outputs/film-0-video,
+  # část 1 ve 13,85 s, část 2 v 0,8 s), zmenšené na 1280 × 720 (sips). Nic z YouTube; url vede na video na autorově kanálu.
+  - id: augustin-hrusky-1
+    soubor: video/augustin-hrusky-1.jpg
+    popisek: "Snímek z videa Augustinovy hrušky, část 1: hrušeň za vinicí, dřevoryt."
+    autor: "Vojtěch Czempka, vlastní video pro Atlas myšlení, 2026"
+    licence: "CC BY-NC-SA 4.0"
+    url: "https://www.youtube.com/watch?v=pf2Y8Qu4nx8"
+  - id: augustin-hrusky-2
+    soubor: video/augustin-hrusky-2.jpg
+    popisek: "Snímek z videa Augustinovy hrušky, část 2: diktát u lampy, dřevoryt."
+    autor: "Vojtěch Czempka, vlastní video pro Atlas myšlení, 2026"
+    licence: "CC BY-NC-SA 4.0"
+    url: "https://www.youtube.com/watch?v=QkHUZwcoXDY"
+
 # Věty, které kolují pod jménem antických filozofů (formát Pravý, nebo podvržený?; herna-v1, P6, 17. 11. 2026).
 # osoba = komu větu připisuje internet; verdikt = řekl to, nebo ne; druh = pravy (skutečný citát), prepsany
 # (myšlenka je jeho, slova ne), obraceny (napsal opak), cizi (řekl to někdo jiný), neznamy (původ neznáme).
