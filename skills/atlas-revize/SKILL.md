@@ -63,6 +63,7 @@ Sedm perspektiv. U každé otázky hledej konkrétní místo, kde odpověď zní
 - Má v celku svého myslitele i student, který s filozofem cesty nesouhlasí? Je to jiný myslitel, nebo jen přiznání filozofa cesty („to přiznal sám“), které námitku promění v souhlas s ním?
 - Nemá poslední slovo těsně před hlasováním některý z filozofů? Nezmenšuje odpověď hlasu to, čím se myslitel liší od ostatních?
 - Má každá strana Sporu odpověď na nejsilnější námitku druhé a není její postoj krajnější než její citát?
+- Projdi každý Slož argument a Spor skillem `argument-analyst`, pokud je k dispozici, jinak týž rozbor udělej sám: sedí standardní podoba a skrytý předpoklad s pramenem, je platnost oddělená od pravdivosti premis a nenazývá zpětná vazba klamem premisu, která je jen sporná?
 - Nevkládá text historické osobě do úst větu, kterou nenajdeme v prameni? Nepřipisuje jí spojovací věta záměr, otázku nebo protivníka, které neměla („Proti Epiktétovi tu otázku položil už Aristotelés“; „na námitku odpovídal příběhem“, když k námitce ten příběh vztahujeme až my)?
 - Jsou pojmy vysvětlené lidsky a jednotně napříč atlasem?
 
@@ -104,6 +105,7 @@ Sedm perspektiv. U každé otázky hledej konkrétní místo, kde odpověď zní
 - Dá se odpověď studenta posoudit podle důvodu, ne podle shody s modelem?
 - Navazuje celek na předchozí a připravuje další (vazby na mapu, osobnosti, otázky)?
 - Jsou výsledky celku (nejvýš tři) v průchodu opravdu procvičené a v návratu ověřené?
+- Má výzva Zkus to žít blízký i vzdálený přenos a otázku, co se přeneslo (`atlas-osobnost` › Zkus to žít; skill `transfer-bridge`, pokud je k dispozici)?
 
 ### 5. Rozhraní
 
@@ -117,6 +119,7 @@ Sedm perspektiv. U každé otázky hledej konkrétní místo, kde odpověď zní
 - Zůstávají odpovědi uložené a dá se začít znovu?
 - Vedou všechny odkazy na hotový obsah? Žádné slepé uličky ani „připravujeme“. Nabídne hotová cesta další cestu?
 - Nevidí student číslo cesty z katalogu (nadtitulek, karta, Kam dál, drobečky)?
+- Prošly stránky s novým rozhraním `impeccable critique` v režimu Read, pokud je k dispozici? Nález, který odporuje `atlas-komponenta` nebo design tokenům, se nezapisuje.
 - Prošly automatické kontroly (`npm run build`, `npm test`)?
 
 ### 6. Stránky z dat a náboženství

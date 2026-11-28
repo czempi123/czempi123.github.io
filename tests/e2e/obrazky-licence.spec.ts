@@ -18,8 +18,22 @@ function html(slozka: string): string[] {
 
 const dekoduj = (t: string) => t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
+/**
+ * Náhledy dalších částí bloku Video (film-0, K3): část 2 se vykreslí až po odhadu studenta, takže v sestaveném HTML
+ * není; licenci u ní ukazuje přepis části a hlídá ji tests/e2e/video.spec.ts.
+ */
+function nahledyPozdejsichCasti(): Set<string> {
+  const slozka = join(KOREN, 'src/content/bloky');
+  return new Set(readdirSync(slozka).filter((f) => f.endsWith('.yaml')).flatMap((f) => {
+    const b = parse(readFileSync(join(slozka, f), 'utf8')) as { druh: string; casti?: { nahled: string }[] };
+    return b.druh === 'video' ? (b.casti ?? []).slice(1).map((c) => c.nahled) : [];
+  }));
+}
+
 test('stránka s obrázkem ukazuje jeho licenci a odkaz na zdroj', () => {
-  const obrazky: { soubor: string; licence: string; url: string }[] = parse(readFileSync(join(KOREN, 'src/data/zdroje.yaml'), 'utf8')).obrazky;
+  const pozdejsi = nahledyPozdejsichCasti();
+  const obrazky: { id: string; soubor: string; licence: string; url: string }[] = parse(readFileSync(join(KOREN, 'src/data/zdroje.yaml'), 'utf8')).obrazky
+    .filter((o: { id: string }) => !pozdejsi.has(o.id));
   const chyby: string[] = [];
   let vyskytu = 0;
   for (const s of html(DIST)) {

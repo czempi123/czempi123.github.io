@@ -4,6 +4,18 @@ Zásadní rozhodnutí projektu, nejnovější nahoře. Každé má datum, rozhod
 
 Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jsou v `docs/archiv/rozhodnuti-2026-09-29-az-2026-10-03.md`. Co z nich platí pořád, drží `CLAUDE.md`, `docs/styl.md`, `docs/design.md`, `docs/pouceni.md` a skilly.
 
+## 28. 11. 2026: Filmy po zkoušce film-0 (Uzavření)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| **Autor 28. 11. 2026 před plánem `uklid-v1`: „schvaluji“.** `film-0` je sloučená do `main` (lokálně; push na GitHub čeká na pokyn autora). Konflikty sloučení se `sokrates-opravy` byly jen v `docs/plan-vetve.md` a v tomto souboru: zůstaly záznamy obou větví | Sloučení smí rozhodnout jen autor (`CLAUDE.md` › Git) |
+| **Odpovědi autora v Po R2 (28. 11. 2026) zůstaly prázdné.** Otázka 1 kritéria (pustit znovu, ukázat kamarádovi) se proto bere z revize R2 (Zásada aktivit, bod 4: „spíš ano“); otázka 2 je souhlas s doporučením (část 2 `QkHUZwcoXDY` přepne autor v YouTube Studiu na Neveřejné); u otázky 3 nestojí „schvaluji“, takže `film-0` čeká na sloučení | Pravidlo plánu: prázdná odpověď znamená souhlas s doporučením, u otázky 1 rozhodnutí podle revize; sloučení a GitHub jen se slovem autora (`CLAUDE.md` › Git) |
+| **Kritérium (oddíl 6 plánu `film-0`): pět ano.** 1 spíš ano (revize), 2 ano, 3 ano po opravě konce videa, 4 ano, 5 ano. **Minutový film dostane každý celek**, jako hotový formát blok Video | Video nese ticho, pohyb a pauzu mezi částmi, které text nenese; prostor na zamyšlení je skutečná otázka; Video slovy dává totéž bez videa; další film nepotřebuje kód (revize `docs/revize/film-0-r2-2026-11-28.md`) |
+| Podoba filmu v celku: **dvě části s prostorem na zamyšlení** (scéna do zvratu, otázka, tipy a vlastní slova, rozuzlení). Jedna část bez prostoru jen u filmů osobností na profilech (`docs/plany/filmy-osobnosti.md`) | Zásada aktivit: film nesmí nechat studenta jen dívat se; čin mezi částmi je to, co z filmu dělá aktivitu |
+| Scénu filmu každého celku vybírá autor z návrhů a scénář píše s Claudem; teprve pak se video zadá (pravidlo filmů osobností z 26. 11. 2026). Návrhy scén celků 12 až 15 jsou v `docs/plany/stredovek.md` › Rozpis aktivit; podklady celku (P6) je smějí změnit | Styl filmu má odpovídat energii scény, ne jednotné sérii (autor, 26. 11. 2026) |
+| Pokračování (část 2) každého filmu patří na kanál jako neveřejné; blok zavře přehrávač, když video dohraje (zprávy přehrávače, `src/lib/video.ts`) | Veřejné pokračování nabídne YouTube na konci části 1 mezi „Dalšími videi“ (revize R2, nález 1) |
+| **Kdyby autor u otázky 1 odpověděl ne**, platí třetí větev kritéria: blok Video zůstane v dílně jako ukázka a minutový film z katalogu aktivit vypadne. Zapíše se jako nový záznam | Otázka 1 je podle plánu nejdůležitější a smí ji rozhodnout jen autor |
+
 ## 28. 11. 2026: Uzavření větve sokrates-opravy
 
 | Rozhodnutí | Důvod |
@@ -11,6 +23,58 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 | Odkryj s prázdným polem má vedlejší tlačítko „Odklopit bez odpovědi“; po prvním znaku je hlavní tlačítko s původním textem. Platí pro všechny bloky Odkryj | Autor schválil návrh z kroku O; revize ho četla jako pokyn bez výčitky |
 | Kdo žil dřív? stojí na všech devíti portrétech nad Dobou a lidmi, i na Senekově stránce hned pod řádkem s Linkou bezpečí | Autor: nechat podle doporučení; stejné místo na všech portrétech |
 | `NejdrivSam.svelte` zůstává v repozitáři, i když ho nic nepoužívá | Autor: nechat; smazání smí rozhodnout jen on |
+
+## 28. 11. 2026: Blok Video postavený (film-0 K3)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| **Autor (28. 11. 2026):** videa zůstávají veřejná a se svými názvy; mezi částmi čtyři tipy klepnutím a pole „Nebo vlastními slovy“; kód scény smazaný, zůstává pod značkou `film-0-scena` (61ba74f) | Odpovědi 1 až 4 v `docs/plany/film-0.md` › Blok Video |
+| Odhad (tip, vlastní slova, nebo obojí) je jeden zápis v deníku (`augustin-hrusky`, druh `video`); stav bloku `{ tip, odhad, videl2 }` | Plán počítal s `{ tip, odhad }`; `videl2` drží zpětnou vazbu a citát pod částí 2 i po obnovení, když už je student viděl |
+| Zpětná vazba tipu a Augustinova věta se pod částí 2 ukážou až po jejím otevření (klepnutí na přehrávač nebo Pokračování slovy), ne hned po uložení odhadu | Zpětná vazba cituje rozuzlení; „Nic neodkrývej dřív, než se student rozhodne“ (`atlas-komponenta`) platí i pro to, co ještě neviděl |
+| Odhad se upravuje pod částí 2 (Upravit odhad); prostor na zamyšlení nad částí 2 po uložení zmizí | Jedno místo na psaní; dvě pole se stejným obsahem nad sebou by se rozcházela |
+| Náhledy jsou vlastní snímky z videí v `public/video/` zapsané jako obrázky v `zdroje.yaml › obrazky` (autor, licence CC BY-NC-SA 4.0 jako obsah atlasu, odkaz na video) a patří do Pramenů stránky; licence stojí i na konci přepisu každé části, protože dílna Prameny nemá; blok Video bere prameny i náhledy i na profilu | Obrázky jen s licencí zapsanou u obrázku (`CLAUDE.md`); filmy osobností budou na profilech |
+| Kvalita JPEG náhledů 25 a 16 (sips): zrno dřevorytu je jemné a při vyšší kvalitě se do 120 kB nevešlo | Limit 120 kB ze zadání; v 1280 × 720 je rozdíl vidět jen při zvětšení |
+
+## 26. 11. 2026: Blok Video místo scény v kódu (film-0, po R)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| **Autor:** prvek tvoří dvě vlastní videa z kanálu YouTube: nejdřív část 1, pak prostor na zamyšlení s otázkou „Proč to udělali?“, pak část 2 jako rozuzlení. Scéna v kódu (`Film.svelte`, `FilmHrusky.svelte`), čtyři možnosti se zpětnou vazbou a věta za kluka se nepoužijí | Autor po revizi R: „To, co máš nyní nepoužijeme. Max to proč to udělali můžeme použít jako odrazový můstek.“ Mění záznam „scéna v kódu zůstává hlavní podobou“ (26. 11. 2026, K2) |
+| Přehrávač až po klepnutí na vlastní náhled, do té doby žádný požadavek na YouTube, Google ani `ytimg.com`; `youtube-nocookie.com`, celá obrazovka povolená; část 2 až po odhadu studenta | Soukromí a pravidlo, že atlas nic nenačítá zvenku bez činu studenta; revize R, nálezy 2 až 5 |
+| Pod každou částí Video slovy (co je vidět, titulky, citát s údajem) | Video neumí čtečku, tmavý režim ani omezený pohyb a ve škole může být YouTube blokovaný; přepis nese totéž textem |
+| Blok Video slouží i filmům osobností (jedna část bez prostoru na zamyšlení) | Přehrávač měl postavit krok V; staví ho K3 pro oba plány |
+| Krok O a V se ruší, místo nich K3 a krátká revize R2 | Nálezy 1 a 8 až 10 se týkaly scény, nálezy 2 až 5 přešly do K3 |
+
+## 26. 11. 2026: Scéna Augustinových hrušek a vlastní video na YouTube (film-0 K2)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| **Autor:** vlastní video vyrobené pro atlas smí být na autorově kanálu YouTube a atlas ho smí nabídnout; mění se tím řádek „video jako soubor ne, ani jako doplněk“ z měření níž, ne pravidlo o souborech v repozitáři | Pravidlo „žádné cizí video“ míří na dlouhá cizí videa, ne na krátké filmy, které vzniknou pro atlas; YouTube unese velikost, kterou GitHub Pages neunesou |
+| Video je doplněk scény v kódu, ne náhrada: přehrávač se načte až po klepnutí (do té doby žádný požadavek na YouTube), z `youtube-nocookie.com`, část 2 až po volbě; návrh kroku V v `docs/plany/film-0.md` › Video na YouTube | Scéna nese tmavý režim, omezený pohyb, čtečku a volbu uprostřed; student bez klepnutí YouTube nepotká a soukromí zůstává jako dosud |
+| Klidný obraz před Pustit film a obraz po Zastavit ukazují konec pohybu záběru; Pokračovat pustí pohyb záběru znovu | Stejné pravidlo jako u kreseb (`docs/pouceni.md` › Technika): kdo zastaví hned, viděl by prázdnou ulici; omezený pohyb ukazuje totéž |
+| Hrušeň je jedna kresba pro záběry 2, 4, 7 a stín v 8; barvu období nese jen hruška, v záběru 8 žádná | Režie převzatá z videa: student pozná tentýž strom, kterému ubývá plodů, a pod otázkou zůstane jediná barevná věc |
+
+## 26. 11. 2026: Video Augustinových hrušek proti scéně v kódu (film-0, měření)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Do atlasu jde jen scéna v kódu (`FilmHrusky.svelte` na rámu `Film.svelte`); video jako soubor ne, ani jako doplněk vedle scény | Změřené video (Lemo-Opuscar, dřevoryt, dvě části) má 111 MB proti 6,5 kB gzip ostrovu, 17× víc než celé `public/`; titulky v obraze vyjdou na telefonu asi na 11 px; neumí tmavý režim, omezený pohyb ani čtečku; oprava textu je nový render. Podrobnosti v `docs/plany/film-0.md` › 1. Formát |
+| Video zůstává v `Claude outputs/film-0-video/` jako autorův materiál, ne v repozitáři ani na GitHub Pages | Soubory přes 50 MB by repozitář trvale zvětšily; autor si video může pustit ve třídě z vlastního počítače mimo atlas |
+| Zvuk filmu dál čeká (rozhodnutí 12. 11. 2026 platí) | Video ukázalo, kolik zvuk filmu dá (ticho na holém stromě, dopad poslední hrušky), ale atlas zvuk zatím nemá a otázka patří k Poslechni si |
+| Z videa si K2 smí vzít režii, ne vzhled: hrušeň jako tentýž strom ve 2, 4 a 7, kterému ubývá plodů, a jediná barevná hruška na zemi pod otázkou | Obojí funguje v koláži beze změny rámu a drží pravidlo „barvu období nese jedna věc“ |
+| Měření videa Playwrightem (`recordVideo`) v K2 odpadá | O souboru je rozhodnuto skutečným videem; K2 zapíše jen velikost sestaveného ostrovu |
+
+## 25. 11. 2026: Rám minutového filmu (film-0 K1)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Film je blok z YAML (`druh: film`, `BlokFilm`), rám `ostrovy/Film.svelte` dostane scénu snippetem `scena(zaber, pohyb)`; obal `bloky/Film.astro` vybírá ostrov scény podle id (`<Film id="…" />`) | Astro neumí hydratovat komponentu vybranou za běhu; jeden řádek v MDX zůstane a nový film přidá jen ostrov a řádek v obalu |
+| Citát filmu má tvar `Citat` bez `id` a `oCem`, vždy `bezOsoby: true`; pramen citátu musí být i ve `zdroje` filmu (schéma), existenci pramenů hlídá `kontrolaFilmu` v `src/lib/kontroly.ts` | Augustin zatím v datech není (plán › Otázky, bod 1); Prameny stránky se skládají ze `zdroje` bloku |
+| Otázka zastavení se ukáže, až k ní student dojde: přehráním záběru do konce, nebo tlačítkem Další záběr na tom záběru (přeskočí na otázku); ne už po načtení | Zkušební film má zastavení hned za prvním záběrem; „film stojí na záběru zastavení“ by otázku ukázal dřív, než student cokoli viděl |
+| Při omezeném pohybu je hlavní tlačítko Projít film / Další záběr (za Předchozím), Pustit ani K nejsou | Film nic nepřehrává (plán › 3); dvě tlačítka Další by stála vedle sebe |
+| Titulky všech odemčených záběrů leží v jedné buňce mřížky, vidět je jen aktuální | Výška pod plátnem drží nejdelší text, ovládání při listování neposkakuje pod prstem |
+| Rám nese i třídu `kresba` a stav `kresba--bezi` | Barvy koláže (`k-list`, `k-pp`, `k-stin`…) a pauza `k-hybe` z `global.css` platí pro film beze změny; rám navíc zastaví všechny animace v plátně |
+| Volba ve filmu se potvrzuje „Tohle si myslím“, ne „Tohle je můj tah“ | Otázka „Proč to udělali?“ je odhad, ne tah; průchod cest (`odpovez`) by navíc film zaměnil s Volbou |
 
 ## 22. 11. 2026: Vystřižené citáty (denik-v2 K4)
 

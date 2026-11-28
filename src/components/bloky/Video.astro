@@ -1,0 +1,20 @@
+---
+// Blok Video (film-0, K3): jedno nebo dvě vlastní videa z YouTube, u dvou s prostorem na zamyšlení mezi nimi.
+// Obsah je v src/content/bloky/<id>.yaml (druh: video), ostrov src/components/ostrovy/Video.svelte, logika src/lib/video.ts.
+// Náhled každé části je obrázek ze zdroje.yaml › obrazky (soubor v public/video/); kontrolu dělá nactiBlok (kontrolaVidea).
+// Použití v MDX: <Video id="augustin-hrusky" />  (volitelně dal={{ href, text }})
+import VideoOstrov from '../ostrovy/Video.svelte';
+import { nactiBlok, odkazNaBlok, proOstrov, kamDal } from './_kontrola';
+import { data } from '../../lib/data';
+import type { Dal } from '../ostrovy/bloky-typy';
+
+interface Props { id: string; dal?: Dal }
+const { id, dal } = Astro.props;
+const blok = await nactiBlok(id, 'video', Astro.url.pathname);
+const dalsi = await kamDal(Astro.url.pathname, dal ?? blok.dal);
+const nahledy = blok.casti.map((c) => {
+  const o = data.zdroje.obrazky.find((x) => x.id === c.nahled)!;
+  return { src: `/${o.soubor}`, autor: o.autor, licence: o.licence, url: o.url };
+});
+---
+<VideoOstrov client:visible id={id} blok={proOstrov(blok)} nahledy={nahledy} odkaz={odkazNaBlok(Astro.url.pathname, id)} dal={dalsi} />

@@ -74,7 +74,7 @@ Ke každému celku jedna myšlenka, kterou student pohne a uvidí ji líp než z
 - Každá cesta období má celek, otázku a pohyblivou myšlenku; aspoň jedna má jinou stavbu a nový blok je naplánovaný před ní; etika nejvýš třetina cest.
 - Stránka období, směry se stránkou, pokusy, tradice a Tvoje <období> mají krok nejpozději v celku, který je poprvé potřebuje.
 - Výřez, kotvy, místa s časem a hlasy na ose mají krok v datech se zdrojem.
-- Na konci stojí souhrnná revize období (P11, Fable 5.1 · high), úprava skillů (P13) a jedna skutečná hodina nebo průchody se studenty.
+- Na konci stojí souhrnná revize období (P11, Fable 5.1 · high), úprava skillů (P13) a jedna skutečná hodina nebo průchody se studenty. P13 zobecňuje opakované chyby ze záznamu task-observer (`skill-observations/`), pokud je k dispozici, ne z paměti sezení.
 - Plán prošel `references/kontrola-planu.md` a každý otevřený bod je otázkou pro autora.
 
 ## Tvar plánu

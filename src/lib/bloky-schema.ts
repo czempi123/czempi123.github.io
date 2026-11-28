@@ -4,6 +4,8 @@
 // Texty smějí obsahovat *kurzívu*; prázdný řádek dělí odstavce.
 import { z } from 'astro/zod';
 import { ID_SKRYTY, ID_ZADNOU } from './argument-id';
+import { CitatPole } from './schema';
+import { ID_VIDEA } from './video';
 
 const idVzor = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const Id = z.string().regex(idVzor, 'id: malá písmena bez diakritiky, číslice a pomlčky');
@@ -542,7 +544,81 @@ export const BlokKdoBy = z
   })
   .strict();
 
-export const Blok = z.union([BlokVolba, BlokZmena, BlokSpor, BlokRoztrid, BlokArgument, BlokNavrat, BlokSerad, BlokKdoRekl, BlokTipni, BlokKde, BlokDoplnit, BlokPary, BlokPravy, BlokSlabe, BlokKdoBy]);
+/**
+ * Citát v části videa (film-0, K3): tvar Citat ze schema.ts pro autora, který v datech není (`bezOsoby: true`),
+ * bez id a oCem (citát videa nežije v zdroje.yaml › citaty a do herny nepatří). Zdroj je id pramene.
+ */
+const CitatVidea = CitatPole.omit({ id: true, oCem: true, osoba: true, tradice: true })
+  .extend({ bezOsoby: z.literal(true) })
+  .strict();
+
+/** Jeden záběr videa slovy: co je vidět, titulek ve videu slovo od slova a jestli v záběru stojí citát části. */
+const ZaberSlovy = z
+  .object({
+    /** co je v záběru vidět (pro čtečku, tisk a školu bez YouTube) */
+    obraz: Text,
+    /** titulek ve videu, přesně jak v něm stojí (řádky spojené mezerou); záběr bez titulku ho nemá */
+    titulek: Text.optional(),
+    /** v záběru stojí citát části (`citat`): ve Video slovy přijde mezi obraz a titulek */
+    citat: z.literal(true).optional(),
+  })
+  .strict();
+
+/** Část bloku Video: jedno vlastní video na YouTube s náhledem a přepisem. */
+const CastVidea = z
+  .object({
+    youtube: z.string().regex(ID_VIDEA, 'youtube: id videa má 11 znaků z A–Z, a–z, 0–9, _ a -.'),
+    /** délka v sekundách (na tlačítku: „asi minuta“, „17 sekund“) */
+    delka: z.number().positive().max(900),
+    /** popisek přehrávače pro čtečku (atribut title), nezávislý na názvu na YouTube */
+    titulek: Text,
+    /** náhled: id obrázku v zdroje.yaml › obrazky se souborem v public/video/ (vlastní snímek, nic z YouTube) */
+    nahled: Id,
+    slovy: z.array(ZaberSlovy).min(1),
+    citat: CitatVidea.optional(),
+  })
+  .strict()
+  .refine((c) => c.slovy.filter((z) => z.citat).length === (c.citat ? 1 : 0), {
+    message: 'Citát části stojí právě v jednom záběru slovy (citat: true), a jen když ho část má.',
+  });
+
+/**
+ * Video (film-0, K3; docs/archiv/plany/film-0.md › Blok Video): jedna nebo dvě části z YouTube. U dvou částí stojí mezi nimi
+ * prostor na zamyšlení (`mezi`): otázka, tipy klepnutím a pole; tip nebo vlastní slova odemknou část 2.
+ */
+export const BlokVideo = z
+  .object({
+    druh: z.literal('video'),
+    obdobi: Obdobi,
+    nadtitulek: Text.optional(),
+    /** název nad videem; nadpis zápisu v deníku */
+    nazev: Text,
+    zdroje: z.array(Id).default([]),
+    kOvereni: z.array(Text).default([]),
+    dal: zaklad.dal,
+    casti: z.array(CastVidea).min(1).max(2),
+    mezi: z
+      .object({
+        otazka: Text,
+        /** věta pod otázkou: proč tipnout dřív, než přijde pokračování */
+        vyzva: Text,
+        /** tipy klepnutím; zpětná vazba se ukáže až pod částí 2, protože navazuje na rozuzlení */
+        tipy: z.array(z.object({ text: Text, zpetna: Text }).strict()).max(4).default([]),
+        /** popisek pole pro vlastní slova */
+        popisek: Text,
+      })
+      .strict()
+      .optional(),
+  })
+  .strict()
+  .refine((b) => (b.casti.length === 2) === !!b.mezi, {
+    message: 'Dvě části mají mezi sebou prostor na zamyšlení (mezi); jedna část ho nemá.',
+  })
+  .refine((b) => b.casti.every((c) => !c.citat || b.zdroje.includes(c.citat.zdroj)), {
+    message: 'Pramen citátu v části patří i do zdroje videa (Prameny stránky).',
+  });
+
+export const Blok = z.union([BlokVolba, BlokZmena, BlokSpor, BlokRoztrid, BlokArgument, BlokNavrat, BlokSerad, BlokKdoRekl, BlokTipni, BlokKde, BlokDoplnit, BlokPary, BlokPravy, BlokSlabe, BlokKdoBy, BlokVideo]);
 
 export type TBlokVolba = z.infer<typeof BlokVolba>;
 export type TBlokZmena = z.infer<typeof BlokZmena>;
@@ -559,4 +635,5 @@ export type TBlokPary = z.infer<typeof BlokPary>;
 export type TBlokPravy = z.infer<typeof BlokPravy>;
 export type TBlokSlabe = z.infer<typeof BlokSlabe>;
 export type TBlokKdoBy = z.infer<typeof BlokKdoBy>;
+export type TBlokVideo = z.infer<typeof BlokVideo>;
 export type TBlok = z.infer<typeof Blok>;

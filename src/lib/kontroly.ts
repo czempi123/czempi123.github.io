@@ -161,6 +161,28 @@ export function kontrolaOdkazu(d: Data, k: Kontext = {}): string[] {
   return chyby;
 }
 
+/**
+ * Video (film-0, K3, src/content/bloky, druh video): zdroje videa i pramen citátu každé části existují v zdroje.yaml
+ * › prameny a náhled každé části je obrázek v zdroje.yaml › obrazky se souborem v public/video/ (vlastní snímek
+ * s licencí, nic z YouTube). Citát videa nemá osobu (Augustin v datech zatím není) a nežije v zdroje.yaml › citaty.
+ */
+export function kontrolaVidea(
+  id: string,
+  video: { zdroje: string[]; casti: { nahled: string; citat?: { zdroj: string } }[] },
+  prameny: Set<string>,
+  obrazky: Map<string, { soubor: string }>,
+): string[] {
+  const chyby: string[] = [];
+  for (const z of video.zdroje) if (!prameny.has(z)) chyby.push(`Video „${id}“: pramen „${z}“ není v zdroje.yaml`);
+  video.casti.forEach((c, i) => {
+    if (c.citat && !prameny.has(c.citat.zdroj)) chyby.push(`Video „${id}“, část ${i + 1}: pramen citátu „${c.citat.zdroj}“ není v zdroje.yaml`);
+    const o = obrazky.get(c.nahled);
+    if (!o) chyby.push(`Video „${id}“, část ${i + 1}: náhled „${c.nahled}“ není v zdroje.yaml › obrazky`);
+    else if (!o.soubor.startsWith('video/')) chyby.push(`Video „${id}“, část ${i + 1}: náhled „${c.nahled}“ má soubor mimo public/video/`);
+  });
+  return chyby;
+}
+
 /** Všechny letopočty v datech (pro kontrolu roku nula). */
 function vsechnyRoky(d: Data): [string, number][] {
   const r: [string, number][] = [];

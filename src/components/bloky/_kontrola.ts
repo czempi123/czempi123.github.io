@@ -6,12 +6,14 @@ import { puvodCitatu } from '../../lib/herna/citaty';
 import { zivot } from '../../lib/casy';
 import { stredRazitka } from '../../lib/razitko';
 import { chybyBloku } from '../../lib/bloky';
+import { kontrolaVidea } from '../../lib/kontroly';
 import type { TBlok } from '../../lib/bloky-schema';
 import { dalsiKrok, krokZAdresy } from '../../lib/cesty';
 import type { ClovekBloku, Dal, HlasHerny } from '../ostrovy/bloky-typy';
 
 const osoby = new Set(data.lide.map((o) => o.id));
 const prameny = new Set(data.zdroje.prameny.map((p) => p.id));
+const obrazky = new Map(data.zdroje.obrazky.map((o) => [o.id, o]));
 
 /** Načte blok podle id a zastaví sestavení, když nesedí druh, data, nebo čeká na ověření mimo dílnu. */
 export async function nactiBlok<D extends TBlok['druh']>(id: string, druh: D, stranka: string): Promise<Extract<TBlok, { druh: D }>> {
@@ -19,7 +21,7 @@ export async function nactiBlok<D extends TBlok['druh']>(id: string, druh: D, st
   if (!zaznam) throw new Error(`Blok „${id}“ není v src/content/bloky/${id}.yaml`);
   const blok = zaznam.data as TBlok;
   if (blok.druh !== druh) throw new Error(`Blok „${id}“ je druhu „${blok.druh}“, ne „${druh}“.`);
-  const chyby = chybyBloku(id, blok, osoby, prameny);
+  const chyby = [...chybyBloku(id, blok, osoby, prameny), ...(blok.druh === 'video' ? kontrolaVidea(id, blok, prameny, obrazky) : [])];
   if (chyby.length) throw new Error(chyby.join('\n'));
   if (blok.kOvereni.length && !stranka.startsWith('/dilna/')) {
     throw new Error(`Blok „${id}“ čeká na ověření (${blok.kOvereni.join('; ')}) a smí být jen v dílně, ne na ${stranka}.`);

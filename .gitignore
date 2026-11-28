@@ -6,3 +6,7 @@ dist/
 .env
 test-results/
 playwright-report/
+
+# task-observer: záznam pozorování a návrhy změn skillů (repo je veřejné)
+skill-observations/
+skill-updates/

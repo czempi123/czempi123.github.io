@@ -50,7 +50,7 @@ Tučně jsou hotové. Formáty se staví jednou a plní se z dat nebo z YAML; hr
 | Prostor | **Přehrát život**; Kde to bylo? (klepni do slepé mapy); Cesta knihy (táhni Aristotela z Athén přes Bagdád a Córdobu do Paříže) |
 | Stavba myšlenky | **Slož argument, Roztřiď**; Najdi slabé místo (klepni na premisu, kterou odmítáš, a uvidíš, kdo ji odmítl taky); Páry (pojem a situace, ne pojem a definice); Pravý, nebo podvržený? (citát z internetu: řekl to, nebo ne) |
 | Čtení pramene | **Odkryj**; Úryvek s otázkou (označ větu); Dialog (rozhovor, který se větví) |
-| Obraz a pohyb | **třináct kreseb**; Příběh v obrazech (čtyři až šest panelů koláže, student sám listuje); minutový film (animovaná scéna s titulky) |
+| Obraz a pohyb | **třináct kreseb**, **minutový film** (blok Video: vlastní video z YouTube o dvou částech, mezi nimi prostor na zamyšlení s tipy a vlastními slovy, pod každou částí Video slovy; dostane ho každý celek, rozhodnutí 28. 11. 2026); Příběh v obrazech (čtyři až šest panelů koláže, student sám listuje) |
 | Sluch | Poslechni si (příběh nebo báseň nahlas, s přepisem) |
 | Zkušenost | **Zkus to žít, Stoický týden, Návrat**; Zeptej se tří lidí; minuta s časovačem (pohled shora, Létající člověk se zavřenýma očima) |
 | Tvorba | Napiš s formou (ceník, heslo, zákon pro partu, dopis filozofovi); Totéž znovu (stejné třídění před výkladem a po něm) |
@@ -92,9 +92,9 @@ Platí od celku 11; do skillů je zapíše `uklid-v1`. Kopie je v `docs/plany/st
 | `herna-v1` | Formáty z dat: Kdo to řekl? a Kdo by to řekl?, Tipni si, Seřaď na ose, Kde to bylo?, Doplň citát, Páry, Pravý, nebo podvržený?, Najdi slabé místo; střídání malých aktivit na stránkách osob; na mapě Výpravy a Přehrát období | každý formát jednou v dílně a na jednom místě antiky jako přídavek; hotový text se nepřepisuje |
 | `denik-v2` | Co ti zůstalo? pro antiku, kartičky s rozestupem, vystřižené citáty | Tvoje antika |
 | v celcích | Dialog, Úryvek s otázkou, Porota, Příběh v obrazech a hračky (Poslechni si až se zvukem, viz odpověď 4) | vzniknou v celku, který je první potřebuje |
-| `film-0` (zkouška) | Jedna animovaná scéna do minuty s titulky (Augustinovy hrušky) | rozhodne, jestli film dostane každý celek; zvuk se řeší později (odpověď 4) |
+| `film-0` (zkouška) | Jedna animovaná scéna do minuty s titulky (Augustinovy hrušky); po obratu 26. 11. 2026 blok Video se dvěma vlastními videi z YouTube | hotovo 28. 11. 2026: film dostane každý celek (`docs/rozhodnuti.md`); zvuk se řeší později (odpověď 4) |
 
-**Video a zvuk.** Vložené cizí video (YouTube) odporuje pravidlu, že atlas nic nenačítá zvenku, a odkazy stárnou. Proto vlastní krátké animované scény v kódu (jako jeskyně). Zvuk (Poslechni si) je odložený na později; autor ho možná namluví sám, rozhodne se až pak. Hotové video jako soubor zkusí `film-0`; jak dobře vyjde, předem nevím.
+**Video a zvuk.** Vložené cizí video odporuje pravidlu, že atlas nic nenačítá zvenku, a odkazy stárnou. `film-0` proto začala scénou v kódu; autor ji 26. 11. 2026 nahradil vlastními videi na kanálu atlasu, která se načtou až po klepnutí studenta (výjimka v `CLAUDE.md` › Technika, blok Video). Zvuk (Poslechni si) je odložený na později; autor ho možná namluví sám, rozhodne se až pak.
 
 ## Fáze 3: úklid
 

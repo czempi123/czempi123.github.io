@@ -14,9 +14,9 @@ Komponenta je hotová, když ji autor vloží do MDX jedním řádkem, student j
 3. **Logiku odděl do `src/lib/`** jako čisté funkce bez DOM a Astra (vyhodnocení, převody, formátování). Ty dostanou jednotkové testy ve Vitestu.
 4. **Postav ostrov** podle `references/vzor-komponenty.md`: Svelte 5 (runes), jen tokeny, barva období přes třídu `obdobi-N`, fokus jen při klávesnici, dotykové cíle aspoň 44 px, pohyb vypnutý při omezeném pohybu.
 5. **Vyzkoušej v prohlížeči** na 390 a 1440 px, světlý i tmavý režim, jen klávesnicí, a jednou se zpomaleným procesorem, pokud komponenta reaguje na tažení nebo psaní. Snímky si prohlédni; obrázek v testu nestačí, musíš ho vidět.
-6. **Napiš testy** podle `references/kontrolni-seznam.md` a spusť celé `npm test` (ne jen nové testy).
+6. **Před testy** projdi každý nový nebo změněný `.svelte` ostrov skillem `svelte` (svelte-code-writer, autofixer), pokud je k dispozici. Nálezy z háčku `impeccable` oprav, nebo je zdůvodni v předávce. Kde se `impeccable` rozchází s tímto skillem nebo s design tokeny, platí atlas. Pak **napiš testy** podle `references/kontrolni-seznam.md` a spusť celé `npm test` (ne jen nové testy).
 7. **Zapiš** API a ukázku použití do úvodního komentáře souboru komponenty, do `docs/design.md` (oddíl Komponenty) jen řádek, co komponenta dělá a kde je, zásadní volbu do `docs/rozhodnuti.md`. Commituj česky po ucelených krocích ve vlastní větvi.
-8. **Předej** snímky obou šířek v obou režimech, seznam odchylek od `docs/design.md` s důvodem a co zůstalo na později.
+8. **Předej** snímky obou šířek v obou režimech, seznam odchylek od `docs/design.md` s důvodem, neopravené nálezy `impeccable` s důvodem a co zůstalo na později.
 
 ## Zásady
 
@@ -89,6 +89,19 @@ Tokeny a přechody v `docs/design.md` › Pohyb. Pro komponentu platí:
 - **„Asi“ z dat se nesmí ztratit cestou přes logiku.** Když funkce bere z dat jen místo a roli (`kdeVRoce`), další vrstva už neví, že rok byl přibližný, a karta pak tvrdí přesný rok tam, kde mini mapa o kus výš píše „asi“. Příznak `priblizne` nes až k textu (`Poloha.priblizne`, `Zastavka.asiRok`) a test ověří tentýž rok na obou místech, kde se ukazuje.
 - **Ostrov s `display: contents` se do okna posouvá přes prvního potomka.** `astro-island` nemá box, takže `scrollIntoView` na něm nic neudělá a `client:visible` se nespustí. A stránka má `scroll-behavior: smooth`: v testu posouvej s `behavior: 'instant'`. Obojí drží `pripravitStranku` a `projedStranku` v `tests/e2e/strany.ts`; nový test cesty je použije, nepíše vlastní smyčku.
 - **Nový druh bloku, nebo nové tlačítko v kroku bloku, musí znát i to, co cestu prochází samo:** `tests/e2e/pruchod.spec.ts` (`odpovez`), `scripts/slova-cesta.mjs` a `scripts/snimky-cesta.mjs`. Slož argument na nich spadl při prvním použití v cestě a znovu, když přibylo „Ukázat chybějící větu“.
+
+## Video
+
+Blok Video (větev `film-0`): vlastní video z kanálu atlasu na YouTube, ostrov `src/components/ostrovy/Video.svelte`, logika bez DOM v `src/lib/video.ts` (Vitest `tests/data/video.test.ts`), schéma `BlokVideo` v `src/lib/bloky-schema.ts`, e2e `tests/e2e/video.spec.ts`, snímky `node scripts/snimky-video.mjs <složka> [--klidny]`. Je to jediná výjimka z pravidla „nic zvenku za běhu“ (`CLAUDE.md` › Technika).
+
+- **YAML bloku** (`src/content/bloky/<id>.yaml`, druh `video`): `casti` (1 až 2; `youtube` id, `delka` v s, `titulek` pro přehrávač, `nahled`, `slovy[]` s `obraz`, `titulek` a `citat: true`, nepovinný `citat`) a u dvou částí `mezi` (`otazka`, `vyzva`, `tipy` 0 až 4 s `text` a `zpetna`, `popisek` pole). V MDX jeden řádek `<Video id="…" />`. Jedna část bez `mezi` je film osobnosti na profilu.
+- **Přehrávač až po klepnutí.** Do té doby vlastní náhled z `public/video/` a hlavní tlačítko „Pustit video · asi minuta“; stránka nepošle nic na YouTube, Google ani `ytimg.com` (test se zablokovanou sítí). Pak `iframe` z `youtube-nocookie.com` s `rel=0&playsinline=1&autoplay=1`, `title` z YAML, `allow` s `fullscreen` a fokus na přehrávač. Klidný režim ani omezený pohyb ho neskryjí: nic se nepřehraje samo.
+- **Konec videa ze zpráv přehrávače, bez skriptu YouTube:** adresa s `enablejsapi=1&origin=<původ stránky>`, po `load` iframu `{"event":"listening","id":n,"channel":"widget"}` (opakovat, dokud neodpoví), zprávy jen z `https://www.youtube-nocookie.com` a jen od vlastního `iframe.contentWindow`. `onStateChange` 0 nebo `infoDelivery` s `playerState: 0` po přehrávání přehrávač zavře (náhled, „Pustit znovu · …“) a dá fokus tam, kde student pokračuje. Bez zpráv zůstane přehrávač, jak je. V testu falešný přehrávač z `page.route`; jednou ověř i skutečným (`node scripts/video-konec.mjs` proti náhledu na portu 4323).
+- **Prostor na zamyšlení** mezi částmi: otevře ho klepnutí na část 1 nebo přepis; tipy jako přepínače (`aria-pressed`) a pole vlastními slovy; odhad uloží zápis do deníku a odemkne část 2. Zpětná vazba tipu, která cituje rozuzlení, až po otevření části 2. Kdo psal vlastními slovy, dostane pod citátem „Co na to říkají tipy?“ se všemi zpětnými vazbami: nikdo nesmí skončit bez otázky.
+- **Video slovy** pod každou částí: co je vidět a titulky slovo od slova, citát s údajem. Nese čtečku, tisk a školu s blokovaným YouTube; otevření přepisu části 1 otevře prostor na zamyšlení stejně jako video.
+- **Náhledy s licencí:** snímek z videa (`ffmpeg`, pak `sips` do 120 kB) jako obrázek v `zdroje.yaml › obrazky` s autorem, licencí a odkazem na video; licence stojí i na konci přepisu, protože dílna Prameny nemá.
+- **Na kanálu:** část 1 smí být veřejná, pokračování vždy neveřejné, bez koncové obrazovky a karet; veřejné pokračování nabídne YouTube mezi „Dalšími videi“ i při pauze, kam kód nedosáhne. Titulky jsou ve videu vypálené; řádek pod přehrávačem to řekne.
+- **Co stojí další film:** žádný kód. Podklady (P6), scénář (scénu vybírá autor), video, nahrání, dva náhledy a jeden YAML bloku se dvěma řádky v `zdroje.yaml`.
 
 ## Stránky skládané z dat
 

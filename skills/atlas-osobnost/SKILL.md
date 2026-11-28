@@ -91,6 +91,8 @@ Možnosti ve Volbě jsou skutečné tahy, každá se zpětnou vazbou, která ře
 
 Jedna výzva na týden, kterou jde opravdu udělat ve škole nebo s kamarády a která v praxi procvičí myšlenku stránky. Tři až čtyři věty: co udělat, jak, co si na konci zapsat. Žádné body ani série.
 
+Výzvu postav podle skillu `transfer-bridge`, pokud je k dispozici; bez něj podle těchto tří částí. Věty výzvy nesou blízký přenos (myšlenku vyzkoušet v situaci podobné té ze stránky), vzdálený přenos (tutéž myšlenku tam, kde ji student nečeká) a třetí otázku, co se přeneslo („Co z toho fungovalo i tam?“). Odpověď na ni napíše student sám; výzva ji neprozradí, a kdyby ji stránka nabízela, tak až po jeho pokusu. Student čte jazyk atlasu („Zkus to i…“), nikdy učitelské termíny jako přenos nebo transfer.
+
 Výzva, která cvičí něco unést, přehodnotit nebo přijmout (stoici), nesmí mířit na člověka, který studentovi ubližuje. Příklady ber z věcí, které štvou (povinnost, prohra, něčí zlozvyk), a jednou větou řekni, že křivdu, se kterou se dá něco dělat, si student nevybírá: ta potřebuje někoho, komu o ní řekne.
 
 > **Řekni to za druhého.** Až se s někým neshodneš, nezačínej svým názorem. Nejdřív zopakuj ten jeho, a tak dobře, aby řekl: přesně tak. Teprve pak odpověz. Na konci týdne si zapiš, jestli to něco změnilo.
