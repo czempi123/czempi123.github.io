@@ -2,13 +2,16 @@
 // (po části 2, se zpětnou vazbou) a po obnovení; 390 a 1440 px, světlý a tmavý režim. Síť YouTube je zablokovaná:
 // přehrávač ukáže tmavou zástupnou plochu. Potřebuje běžící náhled sestaveného webu:
 //   npx astro preview --port 4323 --ignore-lock
-//   node scripts/snimky-video.mjs [výstupní složka] [adresa]
+//   node scripts/snimky-video.mjs [výstupní složka] [adresa] [--klidny]
+// S --klidny zapne Klidný režim (atlas-klidny) a ke jménům snímků přidá -klidny (film-0, R2).
 import { chromium } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ven = process.argv[2] ?? 'Claude outputs/film-0-k3';
-const zaklad = process.argv[3] ?? 'http://localhost:4323';
+const argumenty = process.argv.slice(2).filter((a) => a !== '--klidny');
+const klidny = process.argv.includes('--klidny');
+const ven = argumenty[0] ?? 'Claude outputs/film-0-k3';
+const zaklad = argumenty[1] ?? 'http://localhost:4323';
 const ID = 'augustin-hrusky';
 const CIZI = /(^|\.)(youtube\.com|youtube-nocookie\.com|ytimg\.com|googlevideo\.com|google\.com|doubleclick\.net)$/;
 mkdirSync(ven, { recursive: true });
@@ -36,12 +39,16 @@ for (const sirka of [390, 1440]) {
         const b = e.getBoundingClientRect();
         return { x: Math.max(0, b.x + scrollX - 16), y: b.y + scrollY - 20, width: Math.min(b.width + 32, innerWidth), height: b.height + 36 };
       });
-      const soubor = join(ven, `${stav}-${sirka}-${rezim === 'light' ? 'den' : 'noc'}.png`);
+      const soubor = join(ven, `${stav}-${sirka}-${rezim === 'light' ? 'den' : 'noc'}${klidny ? '-klidny' : ''}.png`);
       await page.screenshot({ path: soubor, fullPage: true, clip: r, animations: 'disabled' });
       console.log(soubor);
     };
     await page.goto(`${zaklad}/dilna/bloky/`);
-    await page.evaluate(() => localStorage.removeItem('atlas-denik'));
+    await page.evaluate((k) => {
+      localStorage.removeItem('atlas-denik');
+      if (k) localStorage.setItem('atlas-klidny', '1');
+      else localStorage.removeItem('atlas-klidny');
+    }, klidny);
     await page.reload();
     await priprav();
     await snimek('1-pred');

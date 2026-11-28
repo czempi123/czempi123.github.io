@@ -49,6 +49,8 @@ Co se v hotových celcích nepovedlo a nemá se opakovat. Výtah ze záznamů re
 - Hra s pravou větou stojí jen tam, kde student toho člověka už potkal: po dvou „neřekl to“ by u neznámého rozhodoval vzor, ne úvaha (Marcus v cestě 1; herna-v1, R).
 - Autor, který ve Sporu mluví za jednu stranu, patří do dat aspoň jako medailonek s atributem (Plútarchos): prázdnou minci vedle plné autor 9. 10. 2026 odmítl. Strana jen s `oznaceni` zůstává pro nouzi; cizí mince by tvrdila, že mluví někdo jiný.
 - Zpětná vazba, která cituje to, co přijde až v další části (pokračování videa), se ukáže až po otevření té části: uložený odhad nestačí, student by rozuzlení četl dřív, než ho viděl (film-0, K3).
+- Kdo místo klepnutí na možnost napíše vlastní slova, nesmí skončit bez otázky: když jeho slova nehodnotíme, dostane aspoň zpětné vazby možností, se kterými je porovná. Jinak dostane víc ten, kdo jen klepl (film-0, R2).
+- Řádek, který před přehráním varuje před zvukem, řekne i to, jestli slova nese obraz: „má zvuk“ čte student v autobuse bez sluchátek jako „teď ne“ (film-0, R2).
 
 ## Celek
 
@@ -217,3 +219,4 @@ Co se v hotových celcích nepovedlo a nemá se opakovat. Výtah ze záznamů re
 - Líně načítaný obrázek ve snímku prvku: `snimky.spec.ts › pripravit` čeká, až jsou obrázky v prvku celé, jinak by rám vyšel prázdný podle rychlosti stroje (film-0, K3).
 - Snímek s jemným zrnem (dřevoryt) se v 1280 × 720 vejde do 120 kB jen s kvalitou JPEG kolem 16 až 25 (`sips -s formatOptions`); rozmazání před kompresí ušetřilo málo a změnilo kresbu (film-0, K3).
 - Obrázek, který blok ukazuje i na stránce bez Pramenů (dílna), nese licenci u sebe: `tests/e2e/obrazky-licence.spec.ts` čte celý `dist/` a náhled videa bez licence na dílně spadl až v celém `npm test`. Náhled části 2, která se vykreslí až po odhadu, v sestaveném HTML není: test ho vynechává a licenci u něj hlídá `video.spec.ts` (film-0, K3).
+- Veřejné video na YouTube s `rel=0` nabídne na konci přehrávače „Další videa“ z kanálu, tedy i pokračování, které má student vidět až po odhadu. Konec pozná stránka bez skriptu YouTube: `enablejsapi=1` a `origin` v adrese, rodič pošle přehrávači `{"event":"listening"}` a čte `onStateChange` nebo `infoDelivery` s `playerState: 0`; zprávy ber jen z `youtube-nocookie.com` a od vlastního iframu (ověřeno se skutečným přehrávačem, `Claude outputs/film-0-r2/konec-api.mjs`). Pokračování patří na kanál jako neveřejné (film-0, R2).

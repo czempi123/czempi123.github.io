@@ -109,7 +109,7 @@ Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander), větev film-0. Krok K3
 Na konci: v docs/plany/film-0.md tabulka kroků (K3 hotovo, R2 na řadě), oddíl Po K3 (co vzniklo, odchylky, nad čím jsi váhal, adresa v dílně) a zadání R2 (krátká revize bloku Video: student, Zásada aktivit, přepis proti videu, čtečka a klávesnice, soukromí, kritérium 2 až 5 znovu; Opus 5.5 · high) v docs/plany/film-0-zadani.md i v plánu. Řádek film-0 v docs/plan-vetve.md. Plán drž pod 35 kB. Commity ve větvi film-0, na GitHub nic. Nahraj docs/plany/film-0.md do Projektu Claude. Ve zprávě autorovi: co vzniklo, kde to v dílně najde, snímky, nad čím jsi váhal, otázky jen na to, co smí rozhodnout jen on, a celý prompt R2 s modelem a úsilím. Zastav se.
 ```
 
-## Zadání R2
+## Zadání R2 (hotovo)
 
 Opus 5.5 · high, nový chat v Projektu (Desktop Commander na Macu). Totéž znění je v plánu `docs/plany/film-0.md`.
 
@@ -146,18 +146,19 @@ Pak připrav autorovi zkoušku: v docs/plany/film-0.md oddíl Po O s návodem na
 
 ## Zadání Uzavření
 
-Opus 5.5 · medium, nový chat.
+Opus 5.5 · high, nový chat (upraveno podle R2 28. 11. 2026: opravy nálezů 1 a 2, odpovědi autora v Po R2).
 
 ```
-Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander), větev film-0. Krok Uzavření větve film-0. Přečti CLAUDE.md a v docs/plany/film-0.md tabulku kroků, oddíly Blok Video, 5. Kde zkouška žije, 6. Kritérium a Po R2 s mými odpověďmi na pět otázek kritéria. Archiv nečti.
+Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander), větev film-0. Krok Uzavření větve film-0. Přečti CLAUDE.md, v docs/pouceni.md oddíl Technika (jen body s „film-0“), v docs/plany/film-0.md tabulku kroků, oddíly Blok Video, 5. Kde zkouška žije, 6. Kritérium a Po R2 s mými odpověďmi a v docs/revize/film-0-r2-2026-11-28.md nálezy 1 a 2. Načti skill atlas-komponenta. Archiv nečti.
 
-1. Rozhodnutí: podle pravidla v oddílu 6 (pět ano / jen kde je scéna / jen dílna) zapiš rozhodnutí o filmech do docs/rozhodnuti.md s datem a mými odpověďmi. Když některá odpověď chybí, rozhodni podle doporučení revize a napiš to.
-2. Podle rozhodnutí: v docs/plany/po-auditu.md › Katalog aktivit řádek Obraz a pohyb (minutový film tučně jako hotový formát, nebo s poznámkou, kde se používá, nebo vypustit); v docs/plany/stredovek.md řádek celku 11 a rozpis aktivit (blok Video hrušek v prvním kroku cesty 10 jako <Video id="augustin-hrusky" />, podklady docs/podklady/film-0-hrusky.md převezme P6 celku 11, citát přejde do zdroje.yaml s osobou augustin) a u celků 12 až 15 film podle rozhodnutí.
-3. Skill atlas-komponenta: krátký oddíl Video (blok Video.svelte, YAML bloku, přehrávač až po klepnutí, prostor na zamyšlení, Video slovy, náhledy s licencí, co stojí další film) do souboru skills/atlas-komponenta/ a stejné znění do skillu v účtu Claude navrhni nástrojem propose_skills (jen změny jako edits).
-4. Poučení z větve, která ještě nejsou v docs/pouceni.md, tam zapiš.
-5. Plán docs/plany/film-0.md a docs/plany/film-0-zadani.md přesuň do docs/archiv/plany/; v docs/plan-vetve.md řádek film-0 (hotovo, odkaz do archivu) a Další větve v pořadí (na řadě uklid-v1).
-6. Celé npm test na pozadí; když je zelené a autor napsal „schvaluji“ (Otázky pro autora, bod 3), slouč film-0 do main (git switch main, git merge --no-ff film-0), pusť znovu npm test a pošli main na GitHub (push dělej sám); po pushi zkontroluj, že kontroly na GitHubu prošly, hlavně tests/e2e/herna.spec.ts. Bez „schvaluji“ se zastav před sloučením.
-7. Nahraj docs/plan-vetve.md a změněné plány do Projektu Claude a smaž z Projektu docs/plany/film-0.md (je v archivu).
+1. Opravy po R2 (atlas-komponenta). Nález 1a: adresa přehrávače s enablejsapi=1 a origin stránky; po načtení přehrávače mu pošli {"event":"listening","id":1,"channel":"widget"}; zprávy ber jen z https://www.youtube-nocookie.com a jen od vlastního iframe.contentWindow; při stavu 0 (onStateChange 0 nebo infoDelivery s playerState 0) přehrávač zavři (náhled a „Pustit znovu · …“), u části 1 dej fokus skupině s otázkou, u části 2 na Tvůj odhad; když zprávy nepřijdou, zůstane dnešní chování. Ověřovací skript se skutečným přehrávačem je v Claude outputs/film-0-r2/konec-api.mjs. Nález 2: bez tipu ukaž po otevření části 2 pod citátem rozbalení „Co na to říkají tipy?“ se všemi čtyřmi zpětnými vazbami. Logiku zpráv do src/lib/video.ts s Vitestem; do tests/e2e/video.spec.ts: falešný přehrávač z page.route pošle onStateChange 0 → iframe zmizí a fokus je na otázce; zpráva z cizího původu nic nezavře; průchod jen s vlastními slovy. Snímky node scripts/snimky-video.mjs "Claude outputs/film-0-uzavreni" (i s --klidny), prohlédni je. Oprava 1a platí, ať jsem o části 2 na YouTube odpověděl jakkoli.
+2. Rozhodnutí: podle pravidla v oddílu 6 (pět ano / jen kde je scéna / jen dílna) zapiš rozhodnutí o filmech do docs/rozhodnuti.md s datem a mými odpověďmi. Když některá odpověď chybí, rozhodni podle odpovědí revize (Po R2) a napiš to.
+3. Podle rozhodnutí: v docs/plany/po-auditu.md › Katalog aktivit řádek Obraz a pohyb (minutový film jako hotový formát: blok Video, dvě části s prostorem na zamyšlení, nebo s poznámkou, kde se používá, nebo vypustit); v docs/plany/stredovek.md řádek celku 11 a rozpis aktivit (blok Video hrušek v prvním kroku cesty 10 jako <Video id="augustin-hrusky" />, podklady docs/podklady/film-0-hrusky.md převezme P6 celku 11, citát přejde do zdroje.yaml s osobou augustin) a u celků 12 až 15 film podle rozhodnutí.
+4. Skill atlas-komponenta: krátký oddíl Video (Video.svelte a src/lib/video.ts, YAML bloku, přehrávač až po klepnutí, konec videa přes zprávy přehrávače, prostor na zamyšlení, Video slovy, náhledy s licencí, další video na kanálu jako neveřejné, co stojí další film) do skills/atlas-komponenta/ a stejné znění do skillu v účtu Claude navrhni nástrojem propose_skills (jen změny jako edits).
+5. Poučení z větve, která ještě nejsou v docs/pouceni.md, tam zapiš.
+6. Plán docs/plany/film-0.md, docs/plany/film-0-zadani.md a oddělené oddíly docs/plany/film-0-po-*.md a docs/plany/film-0-scena.md přesuň do docs/archiv/plany/; v docs/plan-vetve.md řádek film-0 (hotovo, odkaz do archivu) a Další větve v pořadí (na řadě uklid-v1).
+7. Celé npm test na pozadí; když je zelené a v Po R2 u otázky 3 stojí „schvaluji“, slouč film-0 do main (git switch main, git merge --no-ff film-0), pusť znovu npm test a pošli main na GitHub (push dělej sám); po pushi zkontroluj, že kontroly na GitHubu prošly, hlavně tests/e2e/video.spec.ts a tests/e2e/herna.spec.ts. Bez „schvaluji“ se zastav před sloučením.
+8. Nahraj docs/plan-vetve.md a změněné plány do Projektu Claude a smaž z Projektu docs/plany/film-0.md (je v archivu).
 
-Ve zprávě autorovi: rozhodnutí o filmech, co se kde změnilo, stav GitHubu a celý prompt dalšího kroku (uklid-v1, plán větve; Fable 5.2 · high) s modelem a úsilím. Zastav se.
+Ve zprávě autorovi: co opravy změnily (se snímky), rozhodnutí o filmech, co se kde změnilo, stav GitHubu a celý prompt dalšího kroku (uklid-v1, plán větve; Fable 5.2 · high) s modelem a úsilím. Zastav se.
 ```

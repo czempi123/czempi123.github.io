@@ -34,8 +34,8 @@
   }
   let { id, blok, nahledy, odkaz, dal }: Props = $props();
 
-  /** Řádek pod každou částí: kam klepnutí vede a jak číst titulky na telefonu. */
-  const RADEK = 'Video běží na YouTube a má zvuk. Na telefonu ho pusť na celou obrazovku, jinak jsou titulky malé.';
+  /** Řádek pod každou částí: kam klepnutí vede, že slova nese obraz (jde pustit i potichu) a jak číst titulky na telefonu (R2). */
+  const RADEK = 'Video běží na YouTube a hraje se zvukem, slova jsou v titulcích přímo v obraze. Na telefonu ho pusť na celou obrazovku, jinak jsou titulky malé.';
 
   const casti = $derived(blok.casti);
   const tipy = $derived(blok.mezi?.tipy ?? []);
