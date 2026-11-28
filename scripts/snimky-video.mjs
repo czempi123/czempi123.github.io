@@ -1,5 +1,6 @@
 // Snímky bloku Video (film-0, K3) v dílně: před klepnutím, s otevřeným prostorem na zamyšlení, s odhadem
-// (po části 2, se zpětnou vazbou) a po obnovení; 390 a 1440 px, světlý a tmavý režim. Síť YouTube je zablokovaná:
+// (po části 2, se zpětnou vazbou), po obnovení, po konci části 1 (falešný přehrávač ohlásí konec, Uzavření)
+// a jen s vlastními slovy (Co na to říkají tipy?); 390 a 1440 px, světlý a tmavý režim. Síť YouTube je zablokovaná:
 // přehrávač ukáže tmavou zástupnou plochu. Potřebuje běžící náhled sestaveného webu:
 //   npx astro preview --port 4323 --ignore-lock
 //   node scripts/snimky-video.mjs [výstupní složka] [adresa] [--klidny]
@@ -61,6 +62,30 @@ for (const sirka of [390, 1440]) {
     await page.reload();
     await priprav();
     await snimek('4-obnoveni');
+
+    // 5-konec (Uzavření film-0): falešný přehrávač na „listening“ odpoví, hraje a po 300 ms ohlásí konec;
+    // blok ho zavře, ukáže náhled s „Pustit znovu“ a fokus dá otázce.
+    await page.route('https://www.youtube-nocookie.com/embed/**', (r) => r.fulfill({
+      status: 200,
+      contentType: 'text/html',
+      body: `<!doctype html><meta charset="utf-8"><body style="margin:0;height:100vh;display:grid;place-items:center;background:#111;color:#ddd;font:16px sans-serif">Přehrávač YouTube<script>
+        addEventListener('message', function (e) { var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+          if (!d || d.event !== 'listening' || window.__p) return; window.__p = 1;
+          var p = function (o) { o.id = d.id; o.channel = 'widget'; parent.postMessage(JSON.stringify(o), '*'); };
+          p({ event: 'onStateChange', info: 1 }); setTimeout(function () { p({ event: 'onStateChange', info: 0 }); }, 300); });
+      </script></body>`,
+    }));
+    await blok.getByRole('button', { name: 'Začít znovu' }).click();
+    await blok.locator('[data-cast="cast-1"] .video__spustit').click();
+    await blok.locator('[data-cast="cast-1"] iframe').waitFor({ state: 'detached' });
+    await snimek('5-konec');
+
+    // 6-slova: jen vlastní slova; po otevření části 2 (přepisem) rozbalené „Co na to říkají tipy?“ (nález 2 revize R2).
+    await blok.getByLabel('Nebo vlastními slovy').fill('Chtěli se předvést před ostatními.');
+    await blok.getByRole('button', { name: 'Uložit odhad' }).click();
+    await blok.locator('[data-cast="slovy-2"] summary').click();
+    await blok.locator('[data-cast="tipy-vsechny"] summary').click();
+    await snimek('6-slova');
     await page.close();
   }
 }

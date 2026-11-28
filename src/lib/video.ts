@@ -15,13 +15,67 @@ export function jeIdVidea(id: unknown): id is string {
   return typeof id === 'string' && ID_VIDEA.test(id);
 }
 
+/** Původ přehrávače: zprávy odjinud blok nebere (Uzavření film-0, nález 1 revize R2). */
+export const PUVOD_PREHRAVACE = 'https://www.youtube-nocookie.com';
+
+/** Původ stránky pro parametr origin: jen http(s)://hostitel[:port], jinak nic (parametr se vynechá). */
+const PUVOD_STRANKY = /^https?:\/\/[A-Za-z0-9.-]+(:\d{1,5})?$/;
+
 /**
  * Adresa přehrávače: youtube-nocookie.com, bez doporučení cizích kanálů (rel=0), na telefonu v řádku stránky
  * (playsinline=1) a rovnou hraje (autoplay=1), aby student nemusel klepat dvakrát. Neplatné id zastaví sestavení.
+ * S původem stránky přidá enablejsapi=1 a origin: přehrávač pak stránce posílá zprávy o stavu (konec videa)
+ * bez skriptu YouTube na stránce (Uzavření film-0, nález 1a revize R2).
  */
-export function adresaPrehravace(id: string): string {
+export function adresaPrehravace(id: string, puvod?: string): string {
   if (!jeIdVidea(id)) throw new Error(`Id videa „${id}“ není platné id YouTube (11 znaků).`);
-  return `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&autoplay=1`;
+  const zaklad = `${PUVOD_PREHRAVACE}/embed/${id}?rel=0&playsinline=1&autoplay=1`;
+  return puvod && PUVOD_STRANKY.test(puvod) ? `${zaklad}&enablejsapi=1&origin=${encodeURIComponent(puvod)}` : zaklad;
+}
+
+/** Zpráva, kterou stránka po načtení přehrávače pošle, aby jí začal posílat stav (protokol widgetu YouTube). */
+export const zpravaPoslouchej = (id: number) => JSON.stringify({ event: 'listening', id, channel: 'widget' });
+
+/**
+ * Stav přehrávače ze zprávy: onStateChange s číslem, nebo infoDelivery / initialDelivery s info.playerState.
+ * -1 nespuštěno, 0 konec, 1 hraje, 2 pauza, 3 načítá, 5 připraveno. Jiná nebo poškozená zpráva vrátí undefined.
+ */
+export function stavZeZpravy(data: unknown): number | undefined {
+  let d: unknown = data;
+  if (typeof d === 'string') {
+    try {
+      d = JSON.parse(d);
+    } catch {
+      return undefined;
+    }
+  }
+  if (!d || typeof d !== 'object') return undefined;
+  const o = d as { event?: unknown; info?: unknown };
+  if (o.event === 'onStateChange') return typeof o.info === 'number' && Number.isInteger(o.info) ? o.info : undefined;
+  if ((o.event === 'infoDelivery' || o.event === 'initialDelivery') && o.info && typeof o.info === 'object') {
+    const s = (o.info as { playerState?: unknown }).playerState;
+    return typeof s === 'number' && Number.isInteger(s) ? s : undefined;
+  }
+  return undefined;
+}
+
+/** Zpráva pro blok: přišla z přehrávače youtube-nocookie.com a od vlastního okna iframu (ne od jiného iframu ani stránky). */
+export function jeZpravaPrehravace(puvod: string, odkud: unknown, okno: unknown): boolean {
+  return puvod === PUVOD_PREHRAVACE && okno != null && odkud === okno;
+}
+
+/**
+ * Sledování jedné části: konec platí, až když video předtím hrálo (1) nebo se načítalo (3). Úvodní stav
+ * v initialDelivery ani stará nula po přetočení přehrávač nezavře.
+ */
+export interface SledovaniVidea {
+  hralo: boolean;
+}
+export function poZprave(s: SledovaniVidea, stav: number | undefined): { sledovani: SledovaniVidea; konec: boolean } {
+  if (stav === undefined) return { sledovani: s, konec: false };
+  if (stav === 1 || stav === 3) return { sledovani: { hralo: true }, konec: false };
+  if (stav === 0 && s.hralo) return { sledovani: { hralo: false }, konec: true };
+  return { sledovani: s, konec: false };
 }
 
 /** Délka na tlačítku: „asi minuta“ (45 až 80 s), „17 sekund“, „asi 3 minuty“. */

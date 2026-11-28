@@ -54,6 +54,9 @@ const prostor = (blok: Locator) => blok.locator('[data-cast="prostor"]');
 const odhad = (blok: Locator) => blok.locator('[data-cast="odhad"]');
 const tip = (blok: Locator, text: string) => blok.getByRole('button', { name: text, exact: true });
 const fokusJe = (page: Page, sel: string) => page.evaluate((s) => !!document.activeElement?.matches(s), sel);
+/** Adresa přehrávače s enablejsapi=1 a origin stránky (Uzavření film-0, nález 1a revize R2). */
+const adresa = async (page: Page, id: string) =>
+  `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&autoplay=1&enablejsapi=1&origin=${encodeURIComponent(await page.evaluate(() => location.origin))}`;
 
 for (const { sirka, vyska } of SIRKY) {
   for (const rezim of REZIMY) {
@@ -84,7 +87,7 @@ for (const { sirka, vyska } of SIRKY) {
       await cast(blok, 1).locator('.video__spustit').focus();
       await page.keyboard.press('Enter');
       const iframe = cast(blok, 1).locator('iframe.video__prehravac');
-      await expect(iframe).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/pf2Y8Qu4nx8?rel=0&playsinline=1&autoplay=1');
+      await expect(iframe).toHaveAttribute('src', await adresa(page, 'pf2Y8Qu4nx8'));
       await expect(iframe).toHaveAttribute('title', 'Augustinovy hrušky, část 1');
       await expect(iframe).toHaveAttribute('allow', /(^|; )fullscreen(;|$)/);
       await expect(iframe).toHaveAttribute('allow', /(^|; )autoplay(;|$)/);
@@ -130,7 +133,7 @@ for (const { sirka, vyska } of SIRKY) {
       // Část 2: přehrávač, pod ním citát a zpětná vazba tipu.
       await page.keyboard.press('Enter');
       const iframe2 = cast(blok, 2).locator('iframe.video__prehravac');
-      await expect(iframe2).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/QkHUZwcoXDY?rel=0&playsinline=1&autoplay=1');
+      await expect(iframe2).toHaveAttribute('src', await adresa(page, 'QkHUZwcoXDY'));
       await expect(iframe2).toHaveAttribute('title', 'Augustinovy hrušky, část 2');
       expect(await fokusJe(page, '[data-cast="cast-2"] iframe')).toBe(true);
       await expect(odhad(blok).locator('[data-cast="citat"]')).toContainText('stydíme se nebýt nestoudní');
@@ -206,6 +209,7 @@ test('Video slovy otevře prostor, vlastní slova odemknou část 2, bez zpětn�
   await expect(cast(blok, 2)).toHaveCount(1);
   expect(await zapis(page)).toEqual(expect.objectContaining({ odpoved: 'Chtěli se předvést.' }));
   await expect(odhad(blok).locator('[data-cast="citat"]')).toHaveCount(0);
+  await expect(blok.locator('[data-cast="tipy-vsechny"]')).toHaveCount(0);
 
   // Přepis části 2: obraz, citát s údajem, titulek; vedle vlastních slov citát, zpětná vazba žádná.
   await cast(blok, 2).locator('summary', { hasText: 'Pokračování slovy' }).click();
@@ -218,6 +222,15 @@ test('Video slovy otevře prostor, vlastní slova odemknou část 2, bez zpětn�
   await expect(cast(blok, 2).locator('.video__zdroj a')).toHaveText('CC BY-NC-SA 4.0');
   await expect(odhad(blok).locator('[data-cast="citat"]')).toBeVisible();
   await expect(odhad(blok).locator('[data-cast="zpetna"]')).toHaveCount(0);
+  // Bez tipu (nález 2 revize R2): pod citátem rozbalení se všemi čtyřmi tipy a jejich zpětnými vazbami.
+  const vsechny = odhad(blok).locator('[data-cast="tipy-vsechny"]');
+  await expect(vsechny.locator('summary')).toHaveText('Co na to říkají tipy?');
+  await expect(vsechny.locator('li')).toHaveCount(4);
+  await expect(vsechny.locator('li').first()).toBeHidden();
+  await vsechny.locator('summary').click();
+  await expect(vsechny.locator('li .blok__zpetna-titulek')).toHaveText(['Měli hlad.', 'Pro zábavu.', 'Kvůli partě.', 'Lákalo je, že se to nesmí.']);
+  await expect(vsechny).toContainText('S partou člověk udělá, co by sám neudělal');
+  expect(await male(blok)).toEqual([]);
   await axe(page);
   await page.waitForTimeout(300);
   expect(hoste).toEqual([]);
@@ -273,4 +286,88 @@ test('tisk: bez přehrávače a tlačítek, s náhledem a přepisem odemčených
   await expect(cast(blok, 1).locator('.video__slovy li').first()).toBeVisible();
   await expect(cast(blok, 2).locator('.video__slovy li').first()).toBeVisible();
   await expect(odhad(blok).locator('[data-cast="zpetna"]')).toContainText('Zábava u toho opravdu byla');
+});
+
+/**
+ * Falešný přehrávač (page.route na youtube-nocookie.com/embed/): na {"event":"listening"} od rodiče odpoví jako
+ * widget YouTube (initialDelivery -1, onStateChange 1) a po `konec` ms pošle onStateChange 0; bez `konec` jen hraje.
+ * Adresa /embed/cizi… je jiný iframe téhož původu, který rodiči sám pošle konec (nesmí nic zavřít).
+ */
+async function falesnyPrehravac(page: Page, konec?: number) {
+  const hoste = await hlidejSit(page);
+  const skript = `addEventListener('message', function (e) {
+    var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+    if (!d || d.event !== 'listening' || window.__poslano) return;
+    window.__poslano = true;
+    var p = function (o) { o.id = d.id; o.channel = 'widget'; parent.postMessage(JSON.stringify(o), '*'); };
+    p({ event: 'initialDelivery', info: { playerState: -1 } });
+    setTimeout(function () { p({ event: 'onStateChange', info: 1 }); }, 50);
+    ${konec === undefined ? '' : `setTimeout(function () { p({ event: 'onStateChange', info: 0 }); p({ event: 'infoDelivery', info: { playerState: 0 } }); }, ${konec});`}
+  });`;
+  const cizi = `parent.postMessage(JSON.stringify({ event: 'onStateChange', info: 1, id: 1, channel: 'widget' }), '*');
+    parent.postMessage(JSON.stringify({ event: 'onStateChange', info: 0, id: 1, channel: 'widget' }), '*');`;
+  await page.route('https://www.youtube-nocookie.com/embed/**', (r) => r.fulfill({
+    status: 200,
+    contentType: 'text/html',
+    body: `<!doctype html><title>Přehrávač</title><script>${/\/embed\/cizi/.test(r.request().url()) ? cizi : skript}</script>`,
+  }));
+  return hoste;
+}
+
+test('konec videa: přehrávač se zavře, fokus na otázku, po části 2 na Tvůj odhad; Pustit znovu', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const hoste = await falesnyPrehravac(page, 300);
+  await page.goto(STRANKA);
+  const blok = await priprav(page);
+
+  await cast(blok, 1).locator('.video__spustit').click();
+  await expect(cast(blok, 1).locator('iframe')).toHaveCount(1);
+  // Přehrávač ohlásí konec: iframe zmizí, náhled zůstane, fokus je na skupině s otázkou.
+  await expect(cast(blok, 1).locator('iframe')).toHaveCount(0);
+  await expect(cast(blok, 1).locator('img.video__nahled')).toBeVisible();
+  await expect(cast(blok, 1).locator('.video__spustit')).toHaveText('Pustit znovu · asi minuta');
+  await expect.poll(() => fokusJe(page, '[data-cast="prostor"] .video__formular')).toBe(true);
+  await expect(prostor(blok).locator('.video__otazka')).toHaveText('Proč to udělali?');
+
+  // Pustit znovu vloží přehrávač znovu a ten po konci zase zavře.
+  await cast(blok, 1).locator('.video__spustit').click();
+  await expect(cast(blok, 1).locator('iframe')).toHaveCount(1);
+  await expect(cast(blok, 1).locator('iframe')).toHaveCount(0);
+
+  await tip(blok, 'Pro zábavu.').click();
+  await prostor(blok).getByRole('button', { name: 'Uložit odhad' }).click();
+  await expect(cast(blok, 2).locator('.video__spustit')).toHaveText('Pustit pokračování · 17 sekund');
+  await cast(blok, 2).locator('.video__spustit').click();
+  await expect(cast(blok, 2).locator('iframe')).toHaveCount(1);
+  await expect(cast(blok, 2).locator('iframe')).toHaveCount(0);
+  await expect(cast(blok, 2).locator('.video__spustit')).toHaveText('Pustit znovu · 17 sekund');
+  await expect.poll(() => fokusJe(page, '[data-cast="odhad"] .video__muj-odhad')).toBe(true);
+  await expect(odhad(blok).locator('[data-cast="zpetna"]')).toContainText('Zábava u toho opravdu byla');
+  await axe(page);
+  expect(hoste.filter((h) => !h.endsWith('youtube-nocookie.com'))).toEqual([]);
+});
+
+test('zpráva z cizího původu ani z cizího iframu přehrávač nezavře', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await falesnyPrehravac(page);
+  await page.goto(STRANKA);
+  const blok = await priprav(page);
+  await cast(blok, 1).locator('.video__spustit').click();
+  const iframe = cast(blok, 1).locator('iframe');
+  await expect(iframe).toHaveCount(1);
+  // Přehrávač odpověděl a hraje (onStateChange 1); konec pošle stránka sama (jiný původ) a jiný iframe youtube-nocookie.com.
+  await page.waitForTimeout(400);
+  await page.evaluate(() => {
+    window.postMessage(JSON.stringify({ event: 'onStateChange', info: 0, id: 1, channel: 'widget' }), '*');
+    window.postMessage(JSON.stringify({ event: 'infoDelivery', info: { playerState: 0 }, id: 1, channel: 'widget' }), '*');
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/cizi0000000';
+    f.hidden = true;
+    document.body.append(f);
+  });
+  await page.waitForTimeout(800);
+  await expect(iframe).toHaveCount(1);
+  expect(await fokusJe(page, 'iframe.video__prehravac')).toBe(true);
 });

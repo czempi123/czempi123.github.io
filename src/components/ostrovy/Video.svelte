@@ -7,6 +7,11 @@
   // slova uloží odhad do deníku a odemknou část 2 (fokus na její tlačítko). Pod částí 2 stojí Tvůj odhad; po otevření
   // části 2 k němu přibude citát části a zpětná vazba tipu (navazuje na rozuzlení). Odhad jde upravit, Začít znovu
   // smaže stav, zápis i přehrávače. Nic se nepřehraje samo, proto přehrávač Klidný režim ani omezený pohyb neskryjí.
+  // Konec videa (Uzavření film-0, nález 1 revize R2): adresa s enablejsapi=1 a origin, po načtení iframu stránka
+  // pošle přehrávači {"event":"listening"} (opakuje, dokud neodpoví) a bere zprávy jen z youtube-nocookie.com a jen
+  // od vlastního iframe.contentWindow. Stav 0 po přehrávání přehrávač zavře (náhled a „Pustit znovu · …“), aby
+  // YouTube nenabídl pokračování mezi Dalšími videi; fokus jde u části 1 na otázku, u části 2 na Tvůj odhad.
+  // Když zprávy nepřijdou (blokované, změna u YouTube), přehrávač zůstane jako dřív. Bez skriptu YouTube na stránce.
   // Tisk: bez přehrávače a tlačítek, s náhledem a otevřeným přepisem toho, co je odemčené.
   // Deník: zápis <id> (druh video, nadpis „název: otázka“), stav bloku { tip, odhad, videl2 } (src/lib/video.ts).
   // Blok s jednou částí bez `mezi` (filmy osobností) nic neukládá: náhled, přehrávač, Video slovy, Kam dál.
@@ -17,7 +22,8 @@
   import { ulozZapis, smazZapis, stavBloku, ulozStavBloku, smazStavBloku } from '../../lib/denik';
   import {
     ALLOW_PREHRAVACE, adresaPrehravace, delkaVidea, platnyStavVidea, odemceno, odpovedOdhadu, nadpisZapisu, maOdhad,
-    PRAZDNY_STAV, type StavVidea,
+    PRAZDNY_STAV, PUVOD_PREHRAVACE, zpravaPoslouchej, stavZeZpravy, jeZpravaPrehravace, poZprave,
+    type StavVidea, type SledovaniVidea,
   } from '../../lib/video';
   import type { TBlokVideo } from '../../lib/bloky-schema';
   import BlokDal from './BlokDal.svelte';
@@ -58,14 +64,66 @@
   let prehravace = $state<(HTMLIFrameElement | undefined)[]>([]);
   let spoustece = $state<(HTMLButtonElement | undefined)[]>([]);
   let formularPrvek = $state<HTMLElement>();
+  let odhadPrvek = $state<HTMLElement>();
   let upravitTl = $state<HTMLButtonElement>();
+
+  /** původ stránky pro parametr origin přehrávače (až v prohlížeči) */
+  let puvod = $state('');
+  /** část jednou dohrála a přehrávač se zavřel: tlačítko zní „Pustit znovu“ */
+  let dohrano = $state([false, false]);
+  /** sledování stavu přehrávačů (mimo vykreslení) a opakované „listening“, dokud přehrávač neodpoví */
+  const sledovani: SledovaniVidea[] = [{ hralo: false }, { hralo: false }];
+  const odpovedel = [false, false];
+  const casovace: (ReturnType<typeof setInterval> | undefined)[] = [undefined, undefined];
 
   const o = $derived(odemceno(casti.length, stav, otevreno1));
   const lzeUlozit = $derived(vyber !== null || slova.trim() !== '');
   const hotovo = $derived(casti.length === 1 ? hraje[0] || slovy[0] : o.zpetna);
   const muzeZnovu = $derived(maOdhad(stav) || hraje[0] || hraje[1] || otevreno1);
   const udaj = (c: { autor: string; dilo: string; misto: string }) => nezlomitelne(`${c.autor}, ${c.dilo} ${c.misto}`);
-  const popisekSpusteni = (i: number) => `${i === 0 ? 'Pustit video' : 'Pustit pokračování'} · ${delkaVidea(casti[i].delka)}`;
+  const popisekSpusteni = (i: number) =>
+    `${dohrano[i] ? 'Pustit znovu' : i === 0 ? 'Pustit video' : 'Pustit pokračování'} · ${delkaVidea(casti[i].delka)}`;
+
+  // ─── Zprávy přehrávače ──────────────────────────────────────────────────────
+  function prestanPoslouchat(i: number) {
+    if (casovace[i] !== undefined) clearInterval(casovace[i]);
+    casovace[i] = undefined;
+  }
+
+  /** iframe se načetl: požádej přehrávač o zprávy; opakuj, dokud neodpoví (nejvýš asi 6 s) */
+  function poslouchej(i: number) {
+    prestanPoslouchat(i);
+    odpovedel[i] = false;
+    sledovani[i] = { hralo: false };
+    let pokusy = 0;
+    const posli = () => {
+      const okno = prehravace[i]?.contentWindow;
+      if (!okno || odpovedel[i] || ++pokusy > 12) return prestanPoslouchat(i);
+      okno.postMessage(zpravaPoslouchej(i + 1), PUVOD_PREHRAVACE);
+    };
+    posli();
+    casovace[i] = setInterval(posli, 500);
+  }
+
+  /** část dohrála: zavři přehrávač a dej fokus tam, kde student pokračuje */
+  async function dohral(i: number) {
+    prestanPoslouchat(i);
+    hraje[i] = false;
+    dohrano[i] = true;
+    await tick();
+    if (i === 0) (formularPrvek ?? spoustece[0])?.focus();
+    else (odhadPrvek ?? formularPrvek ?? spoustece[1])?.focus();
+  }
+
+  function zprava(e: MessageEvent) {
+    for (let i = 0; i < 2; i++) {
+      if (!hraje[i] || !jeZpravaPrehravace(e.origin, e.source, prehravace[i]?.contentWindow)) continue;
+      odpovedel[i] = true;
+      const r = poZprave(sledovani[i], stavZeZpravy(e.data));
+      sledovani[i] = r.sledovani;
+      if (r.konec) dohral(i);
+    }
+  }
 
   // ─── Deník ──────────────────────────────────────────────────────────────────
   const meta = () => ({ odkaz, otazka: blok.nazev, druh: 'video' as const, hotovo: true });
@@ -125,7 +183,10 @@
   }
 
   async function znovu() {
+    prestanPoslouchat(0);
+    prestanPoslouchat(1);
     hraje = [false, false];
+    dohrano = [false, false];
     slovy = [false, false];
     otevreno1 = false;
     stav = { ...PRAZDNY_STAV };
@@ -141,13 +202,21 @@
   }
 
   onMount(() => {
-    if (!blok.mezi) return;
-    const s = platnyStavVidea(stavBloku(id), tipy.length);
-    if (s) {
-      stav = s;
-      vyber = s.tip;
-      slova = s.odhad;
+    puvod = location.origin;
+    window.addEventListener('message', zprava);
+    if (blok.mezi) {
+      const s = platnyStavVidea(stavBloku(id), tipy.length);
+      if (s) {
+        stav = s;
+        vyber = s.tip;
+        slova = s.odhad;
+      }
     }
+    return () => {
+      window.removeEventListener('message', zprava);
+      prestanPoslouchat(0);
+      prestanPoslouchat(1);
+    };
   });
 </script>
 
@@ -163,8 +232,9 @@
           <iframe
             class="video__prehravac"
             bind:this={prehravace[i]}
-            src={adresaPrehravace(c.youtube)}
+            src={adresaPrehravace(c.youtube, puvod)}
             title={c.titulek}
+            onload={() => poslouchej(i)}
             allow={ALLOW_PREHRAVACE}
             allowfullscreen
             referrerpolicy="strict-origin-when-cross-origin"
@@ -247,9 +317,12 @@
       {#if upravuji}
         {@render formular()}
       {:else}
-        <p class="t-popisek video__odhad-titulek">Tvůj odhad</p>
-        {#if stav.tip !== null}<p class="blok__ruka video__muj">{@html radek(tipy[stav.tip].text)}</p>{/if}
-        {#if stav.odhad}<p class="blok__ruka video__muj">{stav.odhad}</p>{/if}
+        <!-- Skupina Tvůj odhad dostane fokus, když část 2 dohraje (přehrávač se zavře). -->
+        <div class="video__muj-odhad" role="group" aria-labelledby="{id}-tvuj" tabindex="-1" bind:this={odhadPrvek}>
+          <p class="t-popisek video__odhad-titulek" id="{id}-tvuj">Tvůj odhad</p>
+          {#if stav.tip !== null}<p class="blok__ruka video__muj">{@html radek(tipy[stav.tip].text)}</p>{/if}
+          {#if stav.odhad}<p class="blok__ruka video__muj">{stav.odhad}</p>{/if}
+        </div>
         <div class="video__ulozeno">
           <p class="blok__ulozeno">Odhad je uložený v deníku.</p>
           <button type="button" class="blok__tl blok__tl--tiche video__upravit" bind:this={upravitTl} onclick={upravit}>Upravit odhad</button>
@@ -281,6 +354,19 @@
                 </ul>
               </details>
             {/if}
+          {:else if tipy.length}
+            <!-- Jen vlastní slova (nález 2 revize R2): zpětnou vazbu nedostanou, ale otázky tipů, se kterými je student porovná. -->
+            <details class="video__jinak" data-cast="tipy-vsechny">
+              <summary>Co na to říkají tipy?</summary>
+              <ul>
+                {#each tipy as t, i (i)}
+                  <li>
+                    <p class="blok__zpetna-titulek">{@html radek(t.text)}</p>
+                    {#each odstavce(t.zpetna) as p, j (j)}<p>{@html p}</p>{/each}
+                  </li>
+                {/each}
+              </ul>
+            </details>
           {/if}
         {/if}
       {/if}
@@ -419,6 +505,8 @@
   /* Tvůj odhad pod částí 2: odpověď perem, citát části a lístek se zpětnou vazbou tipu. */
   .video__odhad { margin-top: var(--s-4); }
   .video__odhad-titulek { margin: 0 0 var(--s-1); color: var(--ink-2); }
+  .video__muj-odhad { outline: none; }
+  .video__muj-odhad:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .video__muj { margin: 0 0 var(--s-2); }
   .video__citat--vedle { margin: var(--s-4) 0 var(--s-3); }
   .video__vazba { font-size: calc(var(--meritko) * 18px); line-height: 1.5; }

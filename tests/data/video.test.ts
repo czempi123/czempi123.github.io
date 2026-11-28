@@ -5,7 +5,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { parse } from 'yaml';
 import {
   ALLOW_PREHRAVACE, jeIdVidea, adresaPrehravace, delkaVidea, platnyStavVidea, maOdhad, odemceno, odpovedOdhadu,
-  nadpisZapisu, PRAZDNY_STAV,
+  nadpisZapisu, PRAZDNY_STAV, PUVOD_PREHRAVACE, zpravaPoslouchej, stavZeZpravy, jeZpravaPrehravace, poZprave,
 } from '../../src/lib/video';
 import { BlokVideo } from '../../src/lib/bloky-schema';
 import { kontrolaVidea } from '../../src/lib/kontroly';
@@ -40,6 +40,54 @@ describe('přehrávač', () => {
   it('adresa: youtube-nocookie.com, rel=0, playsinline=1, autoplay=1', () => {
     expect(adresaPrehravace('pf2Y8Qu4nx8')).toBe('https://www.youtube-nocookie.com/embed/pf2Y8Qu4nx8?rel=0&playsinline=1&autoplay=1');
     expect(() => adresaPrehravace('x"><script>')).toThrow();
+  });
+  it('adresa s původem stránky: enablejsapi=1 a origin; podivný původ se vynechá', () => {
+    expect(adresaPrehravace('pf2Y8Qu4nx8', 'https://czempi123.github.io')).toBe(
+      'https://www.youtube-nocookie.com/embed/pf2Y8Qu4nx8?rel=0&playsinline=1&autoplay=1&enablejsapi=1&origin=https%3A%2F%2Fczempi123.github.io',
+    );
+    expect(adresaPrehravace('pf2Y8Qu4nx8', 'http://localhost:4321')).toContain('&origin=http%3A%2F%2Flocalhost%3A4321');
+    expect(adresaPrehravace('pf2Y8Qu4nx8', 'null')).toBe('https://www.youtube-nocookie.com/embed/pf2Y8Qu4nx8?rel=0&playsinline=1&autoplay=1');
+    expect(adresaPrehravace('pf2Y8Qu4nx8', 'https://a.cz/"><x')).not.toContain('enablejsapi');
+  });
+});
+
+describe('zprávy přehrávače', () => {
+  it('poslouchej: protokol widgetu', () => {
+    expect(JSON.parse(zpravaPoslouchej(1))).toEqual({ event: 'listening', id: 1, channel: 'widget' });
+  });
+  it('stav ze zprávy: onStateChange, infoDelivery, initialDelivery; jiné nic', () => {
+    expect(stavZeZpravy('{"event":"onStateChange","info":0,"id":1,"channel":"widget"}')).toBe(0);
+    expect(stavZeZpravy({ event: 'onStateChange', info: 1 })).toBe(1);
+    expect(stavZeZpravy('{"event":"infoDelivery","info":{"playerState":0,"currentTime":55.5}}')).toBe(0);
+    expect(stavZeZpravy('{"event":"initialDelivery","info":{"playerState":-1}}')).toBe(-1);
+    expect(stavZeZpravy('{"event":"infoDelivery","info":{"currentTime":3}}')).toBeUndefined();
+    expect(stavZeZpravy('{"event":"onReady","info":null}')).toBeUndefined();
+    expect(stavZeZpravy('{"event":"onStateChange","info":"0"}')).toBeUndefined();
+    expect(stavZeZpravy('ne json')).toBeUndefined();
+    expect(stavZeZpravy(null)).toBeUndefined();
+    expect(stavZeZpravy(0)).toBeUndefined();
+  });
+  it('zpráva pro blok jen z youtube-nocookie.com a od vlastního okna', () => {
+    const okno = {};
+    expect(jeZpravaPrehravace(PUVOD_PREHRAVACE, okno, okno)).toBe(true);
+    expect(jeZpravaPrehravace('https://www.youtube.com', okno, okno)).toBe(false);
+    expect(jeZpravaPrehravace('http://localhost:4321', okno, okno)).toBe(false);
+    expect(jeZpravaPrehravace(PUVOD_PREHRAVACE, {}, okno)).toBe(false);
+    expect(jeZpravaPrehravace(PUVOD_PREHRAVACE, undefined, undefined)).toBe(false);
+    expect(jeZpravaPrehravace(PUVOD_PREHRAVACE, null, null)).toBe(false);
+  });
+  it('konec až po přehrávání; úvodní nula ani pauza nezavře', () => {
+    let s = { hralo: false };
+    expect(poZprave(s, 0).konec).toBe(false);
+    expect(poZprave(s, -1).konec).toBe(false);
+    s = poZprave(s, 3).sledovani;
+    s = poZprave(s, 1).sledovani;
+    expect(poZprave(s, 2)).toEqual({ sledovani: { hralo: true }, konec: false });
+    expect(poZprave(s, undefined)).toEqual({ sledovani: { hralo: true }, konec: false });
+    const k = poZprave(s, 0);
+    expect(k.konec).toBe(true);
+    // další nula (infoDelivery po onStateChange) už podruhé nezavírá
+    expect(poZprave(k.sledovani, 0).konec).toBe(false);
   });
   it('allow povolí celou obrazovku a autoplay', () => {
     expect(ALLOW_PREHRAVACE.split('; ')).toEqual(expect.arrayContaining(['autoplay', 'fullscreen', 'encrypted-media', 'picture-in-picture']));
