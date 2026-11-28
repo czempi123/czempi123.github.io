@@ -4,6 +4,17 @@ Zásadní rozhodnutí projektu, nejnovější nahoře. Každé má datum, rozhod
 
 Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jsou v `docs/archiv/rozhodnuti-2026-09-29-az-2026-10-03.md`. Co z nich platí pořád, drží `CLAUDE.md`, `docs/styl.md`, `docs/design.md`, `docs/pouceni.md` a skilly.
 
+## 28. 11. 2026: Filmy po zkoušce film-0 (Uzavření)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| **Odpovědi autora v Po R2 (28. 11. 2026) zůstaly prázdné.** Otázka 1 kritéria (pustit znovu, ukázat kamarádovi) se proto bere z revize R2 (Zásada aktivit, bod 4: „spíš ano“); otázka 2 je souhlas s doporučením (část 2 `QkHUZwcoXDY` přepne autor v YouTube Studiu na Neveřejné); u otázky 3 nestojí „schvaluji“, takže `film-0` čeká na sloučení | Pravidlo plánu: prázdná odpověď znamená souhlas s doporučením, u otázky 1 rozhodnutí podle revize; sloučení a GitHub jen se slovem autora (`CLAUDE.md` › Git) |
+| **Kritérium (oddíl 6 plánu `film-0`): pět ano.** 1 spíš ano (revize), 2 ano, 3 ano po opravě konce videa, 4 ano, 5 ano. **Minutový film dostane každý celek**, jako hotový formát blok Video | Video nese ticho, pohyb a pauzu mezi částmi, které text nenese; prostor na zamyšlení je skutečná otázka; Video slovy dává totéž bez videa; další film nepotřebuje kód (revize `docs/revize/film-0-r2-2026-11-28.md`) |
+| Podoba filmu v celku: **dvě části s prostorem na zamyšlení** (scéna do zvratu, otázka, tipy a vlastní slova, rozuzlení). Jedna část bez prostoru jen u filmů osobností na profilech (`docs/plany/filmy-osobnosti.md`) | Zásada aktivit: film nesmí nechat studenta jen dívat se; čin mezi částmi je to, co z filmu dělá aktivitu |
+| Scénu filmu každého celku vybírá autor z návrhů a scénář píše s Claudem; teprve pak se video zadá (pravidlo filmů osobností z 26. 11. 2026). Návrhy scén celků 12 až 15 jsou v `docs/plany/stredovek.md` › Rozpis aktivit; podklady celku (P6) je smějí změnit | Styl filmu má odpovídat energii scény, ne jednotné sérii (autor, 26. 11. 2026) |
+| Pokračování (část 2) každého filmu patří na kanál jako neveřejné; blok zavře přehrávač, když video dohraje (zprávy přehrávače, `src/lib/video.ts`) | Veřejné pokračování nabídne YouTube na konci části 1 mezi „Dalšími videi“ (revize R2, nález 1) |
+| **Kdyby autor u otázky 1 odpověděl ne**, platí třetí větev kritéria: blok Video zůstane v dílně jako ukázka a minutový film z katalogu aktivit vypadne. Zapíše se jako nový záznam | Otázka 1 je podle plánu nejdůležitější a smí ji rozhodnout jen autor |
+
 ## 28. 11. 2026: Blok Video postavený (film-0 K3)
 
 | Rozhodnutí | Důvod |

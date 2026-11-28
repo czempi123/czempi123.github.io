@@ -1,4 +1,4 @@
-// Logika bloku Video (větev film-0, K3; docs/plany/film-0.md › Blok Video) bez DOM: adresa přehrávače, kontrola id,
+// Logika bloku Video (větev film-0, K3; docs/archiv/plany/film-0.md › Blok Video) bez DOM: adresa přehrávače, kontrola id,
 // co je odemčené podle stavu, platný stav z deníku a text zápisu. Ostrov: src/components/ostrovy/Video.svelte.
 // Přehrávač je výjimka z pravidla „nic zvenku za běhu“ (CLAUDE.md › Technika): vlastní video na YouTube
 // (youtube-nocookie.com) se načte až po klepnutí studenta.

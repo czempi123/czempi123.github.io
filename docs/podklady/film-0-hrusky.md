@@ -1,6 +1,6 @@
 # Podklady: Augustinovy hrušky (film-0)
 
-Ověřeno 24. 11. 2026 (P6 větve `film-0`). Celek: zkušební minutový film v dílně (`docs/plany/film-0.md`); později první krok cesty 10 „Proč dělám, co nechci?“ v celku 11 (`docs/plany/stredovek.md`). Studentský text tu nevzniká, jen pracovní znění titulků, citátu a možností volby (oddíly e a f), které dopíše krok T. Augustin do `lide.yaml` nepřibude a citát nejde do `zdroje.yaml` › `citaty` (Otázky pro autora, bod 1: prázdná odpověď = souhlas); film nese citát ve vlastním YAML s dílem, místem a překladem.
+Ověřeno 24. 11. 2026 (P6 větve `film-0`). Celek: zkušební minutový film v dílně (`docs/archiv/plany/film-0.md`); později první krok cesty 10 „Proč dělám, co nechci?“ v celku 11 (`docs/plany/stredovek.md`). Studentský text tu nevzniká, jen pracovní znění titulků, citátu a možností volby (oddíly e a f), které dopíše krok T. Augustin do `lide.yaml` nepřibude a citát nejde do `zdroje.yaml` › `citaty` (Otázky pro autora, bod 1: prázdná odpověď = souhlas); film nese citát ve vlastním YAML s dílem, místem a překladem.
 
 **Jak se ověřovalo.** Knihu II jsem četl celou latinsky (The Latin Library, `augustine/conf2.shtml`; číslování kniha, kapitola, odstavec, tedy II, 4, 9 = `2.4.9`) a anglicky v překladu J. G. Pilkingtona (Nicene and Post-Nicene Fathers I/1, 1887, revidováno pro New Advent, `fathers/110102.htm`). Puseyho překlad na Projektu Gutenberg byl ten den v údržbě. Životopis a datace: SEP „Augustine of Hippo“ (Christian Tornau, rev. 26. 4. 2024), četl jsem text hesla. Texty jsem stahoval jen do `/tmp` na Macu, do repozitáře nic.
 
@@ -110,7 +110,7 @@ Znění: *pudet* je neosobní („je stud“); první osoba množného čísla d
 
 ## f) Volba „Proč to udělali?“: čtyři možnosti
 
-Augustin rozebírá jen sebe; film se ptá na partu. Zpětná vazba proto mluví o tom, co Augustin zjistil o sobě. Žádná možnost není špatně a jeho odpověď není „správná“ (`docs/plany/film-0.md` › 4).
+Augustin rozebírá jen sebe; film se ptá na partu. Zpětná vazba proto mluví o tom, co Augustin zjistil o sobě. Žádná možnost není špatně a jeho odpověď není „správná“ (`docs/archiv/plany/film-0.md` › 4).
 
 | Možnost (pracovní) | Co vysvětluje | Co nevysvětluje, podle Augustina | Místo |
 | --- | --- | --- | --- |

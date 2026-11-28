@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Blok Video (větev film-0, K3; docs/plany/film-0.md › Blok Video): jedno nebo dvě vlastní videa z YouTube.
+  // Blok Video (větev film-0, K3; docs/archiv/plany/film-0.md › Blok Video): jedno nebo dvě vlastní videa z YouTube.
   // Každá část má vlastní náhled (snímek z videa v public/video/, nic z YouTube) a hlavní tlačítko. Přehrávač
   // (youtube-nocookie.com, rel=0, playsinline=1, autoplay=1) se vloží až po klepnutí a dostane fokus; do té doby
   // stránka nepošle nic na YouTube ani Google. U dvou částí se po klepnutí na část 1 nebo po otevření Video slovy

@@ -583,7 +583,7 @@ const CastVidea = z
   });
 
 /**
- * Video (film-0, K3; docs/plany/film-0.md › Blok Video): jedna nebo dvě části z YouTube. U dvou částí stojí mezi nimi
+ * Video (film-0, K3; docs/archiv/plany/film-0.md › Blok Video): jedna nebo dvě části z YouTube. U dvou částí stojí mezi nimi
  * prostor na zamyšlení (`mezi`): otázka, tipy klepnutím a pole; tip nebo vlastní slova odemknou část 2.
  */
 export const BlokVideo = z

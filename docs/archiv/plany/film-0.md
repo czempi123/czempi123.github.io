@@ -32,7 +32,7 @@ Katalog aktivit (`docs/plany/po-auditu.md` › Katalog aktivit, řádek Obraz a 
 | O | Opravy po revizi | Opus 5.5 · high | zrušeno: nálezy 1 a 8 až 10 se týkaly scény, 2 až 5 přešly do K3 |
 | K3 | Blok Video: dvě videa z YouTube s prostorem na zamyšlení, Video slovy, náhledy, odstranění scény, texty, testy (`atlas-komponenta`, `atlas-psani`) | Opus 5.5 · high (xhigh při zaseknutí) | hotovo 28. 11. 2026 (oddíl Po K3) |
 | R2 | Krátká revize bloku Video: student, Zásada aktivit, přepis proti videu, čtečka a klávesnice, soukromí, kritérium 2 až 5 znovu (`atlas-revize`) | Opus 5.5 · high | hotovo 28. 11. 2026 (oddíl Po R2) |
-| Uzavření | Opravy po R2 (konec videa, tipy u vlastních slov); rozhodnutí autora podle kritéria, zápis do rozhodnutí, plánu středověku, katalogu aktivit a skillu `atlas-komponenta`; archiv plánu; sloučení a GitHub jen se schválením | Opus 5.5 · high (kvůli opravám v kódu) | **na řadě** (Zadání Uzavření) |
+| Uzavření | Opravy po R2 (konec videa, tipy u vlastních slov); rozhodnutí autora podle kritéria, zápis do rozhodnutí, plánu středověku, katalogu aktivit a skillu `atlas-komponenta`; archiv plánu; sloučení a GitHub jen se schválením | Opus 5.5 · high (kvůli opravám v kódu) | hotovo 28. 11. 2026 (oddíl Po Uzavření); sloučení čeká na „schvaluji“ |
 
 Mezi R2 a Uzavřením si autor blok Video v dílně sám pustí na telefonu i notebooku (a pokud chce, s VoiceOverem) a odpoví na kritérium (oddíl 6).
 
@@ -161,8 +161,17 @@ Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander), větev film-0. Krok Uz
 Ve zprávě autorovi: co opravy změnily (se snímky), rozhodnutí o filmech, co se kde změnilo, stav GitHubu a celý prompt dalšího kroku (uklid-v1, plán větve; Fable 5.2 · high) s modelem a úsilím. Zastav se.
 ```
 
+## Po Uzavření
+
+Krok Uzavření 28. 11. 2026 (Opus 5.5 · high), ve větvi `film-0`; odpovědi v Po R2 prázdné.
+
+- **Opravy:** konec videa ze zpráv přehrávače (`src/lib/video.ts`: `adresaPrehravace(id, puvod)`, `zpravaPoslouchej`, `stavZeZpravy`, `jeZpravaPrehravace`, `poZprave`): po dohrání se přehrávač zavře, tlačítko zní „Pustit znovu · …“, fokus jde u části 1 na otázku, u části 2 na Tvůj odhad. Ověřeno falešným přehrávačem ve `video.spec.ts` i skutečným (`node scripts/video-konec.mjs`: zavřel se 6 s po přetočení na 50 s). Bez tipu pod citátem „Co na to říkají tipy?“ se čtyřmi zpětnými vazbami. Snímky `Claude outputs/film-0-uzavreni/` (stavy 5-konec a 6-slova přibyly do `scripts/snimky-video.mjs`).
+- **Rozhodnutí** (`docs/rozhodnuti.md`, 28. 11. 2026): pět ano (otázka 1 z revize, „spíš ano“), film dostane každý celek jako blok Video o dvou částech; scénu vybírá autor. Kdyby autor u otázky 1 řekl ne, platí „jen dílna“.
+- **Zapsáno:** `docs/plany/po-auditu.md` (Katalog aktivit, Větve, Video a zvuk), `docs/plany/stredovek.md` (řádek celku 11, odrážka Film u celku 11, rozpis aktivit s návrhy scén 12 až 15, zadání Z; oddíl Obsah období přesunut do `docs/plany/stredovek-obsah.md` kvůli 35 kB), skill `atlas-komponenta` › Video (`skills/` a návrh do účtu), `docs/pouceni.md`.
+- **Otevřené:** část 2 (`QkHUZwcoXDY`) přepnout v YouTube Studiu na Neveřejné (autor); slovo „schvaluji“ ke sloučení a GitHubu.
+
 ## Co zůstává na později
 
 - Zvuk (Poslechni si): odložený, autor ho možná namluví sám (rozhodnutí 12. 11. 2026).
-- Film v celku 11 (cesta 10) a rozhodnutí o filmech v dalších celcích: po Uzavření podle kritéria.
+- Film v celku 11 (cesta 10): zapsaný v `docs/plany/stredovek.md`; filmy celků 12 až 15 podle rozhodnutí 28. 11. 2026.
 - VoiceOver s autorem: jako u herna-v1 a denik-v2, při první příležitosti s autorem u Macu.

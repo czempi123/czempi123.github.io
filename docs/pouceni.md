@@ -51,6 +51,8 @@ Co se v hotových celcích nepovedlo a nemá se opakovat. Výtah ze záznamů re
 - Zpětná vazba, která cituje to, co přijde až v další části (pokračování videa), se ukáže až po otevření té části: uložený odhad nestačí, student by rozuzlení četl dřív, než ho viděl (film-0, K3).
 - Kdo místo klepnutí na možnost napíše vlastní slova, nesmí skončit bez otázky: když jeho slova nehodnotíme, dostane aspoň zpětné vazby možností, se kterými je porovná. Jinak dostane víc ten, kdo jen klepl (film-0, R2).
 - Řádek, který před přehráním varuje před zvukem, řekne i to, jestli slova nese obraz: „má zvuk“ čte student v autobuse bez sluchátek jako „teď ne“ (film-0, R2).
+- Nové médium (film, zvuk) ukaž autorovi nejdřív jako vzorek obou podob, které připadají v úvahu, a až pak stav rám: `film-0` postavil scénu v kódu ve dvou krocích (K1, K2) a autor po revizi zvolil vlastní video na YouTube; scéna zůstala jen pod značkou `film-0-scena` (film-0, Uzavření).
+- Kritérium, jehož nejdůležitější otázku smí odpovědět jen autor (chtěl bys to pustit znovu?), připomeň autorovi před krokem, který podle něj rozhoduje. Když odpověď chybí, rozhodnutí zapiš i s tím, co platí, když autor později odpoví jinak (film-0, Uzavření).
 
 ## Celek
 
@@ -220,3 +222,5 @@ Co se v hotových celcích nepovedlo a nemá se opakovat. Výtah ze záznamů re
 - Snímek s jemným zrnem (dřevoryt) se v 1280 × 720 vejde do 120 kB jen s kvalitou JPEG kolem 16 až 25 (`sips -s formatOptions`); rozmazání před kompresí ušetřilo málo a změnilo kresbu (film-0, K3).
 - Obrázek, který blok ukazuje i na stránce bez Pramenů (dílna), nese licenci u sebe: `tests/e2e/obrazky-licence.spec.ts` čte celý `dist/` a náhled videa bez licence na dílně spadl až v celém `npm test`. Náhled části 2, která se vykreslí až po odhadu, v sestaveném HTML není: test ho vynechává a licenci u něj hlídá `video.spec.ts` (film-0, K3).
 - Veřejné video na YouTube s `rel=0` nabídne na konci přehrávače „Další videa“ z kanálu, tedy i pokračování, které má student vidět až po odhadu. Konec pozná stránka bez skriptu YouTube: `enablejsapi=1` a `origin` v adrese, rodič pošle přehrávači `{"event":"listening"}` a čte `onStateChange` nebo `infoDelivery` s `playerState: 0`; zprávy ber jen z `youtube-nocookie.com` a od vlastního iframu (ověřeno se skutečným přehrávačem, `Claude outputs/film-0-r2/konec-api.mjs`). Pokračování patří na kanál jako neveřejné (film-0, R2).
+- Falešný přehrávač z `page.route` na `https://www.youtube-nocookie.com/embed/**` má původ té adresy: kontrolu `e.origin` i `e.source` jde testovat bez sítě. Konec ověř i cizím iframem téhož původu, který rodiči pošle `onStateChange` 0 sám; blok ho nesmí poslechnout (film-0, Uzavření).
+- Konec videa ze zpráv přehrávače ber jen jednou a jen po přehrávání (stav 1 nebo 3): po `onStateChange` 0 chodí i `infoDelivery` s `playerState: 0` a úvodní `initialDelivery` nese stav, který nic neznamená. Logika je v `src/lib/video.ts › poZprave` (film-0, Uzavření).
