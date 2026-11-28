@@ -193,6 +193,9 @@ test('Video slovy otevře prostor, vlastní slova odemknou část 2, bez zpětn�
   await expect(li.first()).toContainText('Vyznání, kniha II');
   await expect(li.nth(1)).toContainText('Augustin vzpomíná: severní Afrika, kolem roku 370. Je mu skoro šestnáct.');
   await expect(li.last().locator('.video__slovy-titulek')).toHaveText('Proč to udělali?');
+  // Licence náhledu u obrázku, odkaz vede na video (odkaz nic nenačítá).
+  await expect(cast(blok, 1).locator('.video__zdroj a')).toHaveAttribute('href', 'https://www.youtube.com/watch?v=pf2Y8Qu4nx8');
+  await expect(cast(blok, 1).locator('.video__zdroj')).toContainText('CC BY-NC-SA 4.0');
   await expect(blok).not.toContainText('biskup');
   await expect(prostor(blok).locator('.video__otazka')).toHaveText('Proč to udělali?');
   await expect(blok.getByText('Pokračování slovy')).toHaveCount(0);
@@ -211,6 +214,8 @@ test('Video slovy otevře prostor, vlastní slova odemknou část 2, bez zpětn�
   await expect(li2).toContainText('„Když se řekne ‚Pojďme, udělejme to!‘, stydíme se nebýt nestoudní.“');
   await expect(li2).toContainText('Augustin, Vyznání II, 9, 17');
   await expect(li2).toContainText('Augustin to napsal asi o třicet let později, už jako biskup.');
+  await expect(cast(blok, 2).locator('.video__zdroj a')).toHaveAttribute('href', 'https://www.youtube.com/watch?v=QkHUZwcoXDY');
+  await expect(cast(blok, 2).locator('.video__zdroj a')).toHaveText('CC BY-NC-SA 4.0');
   await expect(odhad(blok).locator('[data-cast="citat"]')).toBeVisible();
   await expect(odhad(blok).locator('[data-cast="zpetna"]')).toHaveCount(0);
   await axe(page);

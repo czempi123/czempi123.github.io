@@ -12,6 +12,9 @@ interface Props { id: string; dal?: Dal }
 const { id, dal } = Astro.props;
 const blok = await nactiBlok(id, 'video', Astro.url.pathname);
 const dalsi = await kamDal(Astro.url.pathname, dal ?? blok.dal);
-const nahledy = blok.casti.map((c) => `/${data.zdroje.obrazky.find((o) => o.id === c.nahled)!.soubor}`);
+const nahledy = blok.casti.map((c) => {
+  const o = data.zdroje.obrazky.find((x) => x.id === c.nahled)!;
+  return { src: `/${o.soubor}`, autor: o.autor, licence: o.licence, url: o.url };
+});
 ---
 <VideoOstrov client:visible id={id} blok={proOstrov(blok)} nahledy={nahledy} odkaz={odkazNaBlok(Astro.url.pathname, id)} dal={dalsi} />

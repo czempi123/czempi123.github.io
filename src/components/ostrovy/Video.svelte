@@ -23,11 +23,12 @@
   import BlokDal from './BlokDal.svelte';
   import type { Dal } from './bloky-typy';
 
+  interface Nahled { src: string; autor: string; licence: string; url: string }
   interface Props {
     id: string;
     blok: Omit<TBlokVideo, 'zdroje' | 'kOvereni' | 'dal'>;
-    /** adresy náhledů podle částí (soubory obrázků ze zdroje.yaml › obrazky) */
-    nahledy: string[];
+    /** náhledy podle částí: adresa souboru, autor, licence a odkaz na video (zdroje.yaml › obrazky) */
+    nahledy: Nahled[];
     odkaz: string;
     dal?: Dal;
   }
@@ -157,7 +158,7 @@
     <div class="video__obal">
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
       <div class="video__ram" class:video__ram--nahled={!hraje[i]} onclick={() => !hraje[i] && pustit(i)}>
-        <img class="video__nahled" src={nahledy[i]} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+        <img class="video__nahled" src={nahledy[i].src} alt="" width="1280" height="720" loading="lazy" decoding="async" />
         {#if hraje[i]}
           <iframe
             class="video__prehravac"
@@ -195,6 +196,8 @@
           </li>
         {/each}
       </ol>
+      <!-- Licence náhledu stojí u obrázku (CLAUDE.md › Obsah a zdroje; tests/e2e/obrazky-licence.spec.ts) a odkaz vede na video. -->
+      <p class="video__zdroj">{nezlomitelne(`${nahledy[i].autor}.`)} Licence <a href={nahledy[i].url} rel="noopener">{nahledy[i].licence}</a>.</p>
     </details>
   </div>
 {/snippet}
@@ -377,6 +380,8 @@
   .video__slovy li > * { margin: 0 0 var(--s-1); }
   .video__slovy-obraz { font-style: italic; color: var(--ink-2); }
   .video__slovy-titulek { font-family: var(--font-sans); font-weight: 500; color: var(--ink); }
+  .video__zdroj { margin: var(--s-3) 0 0; font-family: var(--font-sans); font-size: var(--fs-popisek); color: var(--ink-2); }
+  .video__zdroj a { text-decoration-color: var(--tuzka); text-underline-offset: 0.18em; }
   .video__citat { margin: 0 0 var(--s-2); padding: 0 0 0 var(--s-3); border-left: 2px solid var(--p, var(--linka)); }
   .video__citat p { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: calc(var(--meritko) * 18px); line-height: 1.4; color: var(--ink); }
   .video__udaj { margin-top: 2px; font-family: var(--font-sans); font-size: var(--fs-popisek); color: var(--ink-2); }
