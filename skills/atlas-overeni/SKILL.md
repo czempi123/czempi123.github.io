@@ -43,3 +43,6 @@ Každé tvrzení, které se objeví ve studentském textu, má v podkladovém li
 ## Reference
 
 - `skills/atlas-overeni/references/pasti-overeni.md`: kde ověření v hotových celcích selhalo a jak stáhnout hesla SEP, IEP, Britannicy a Persea. Čti v kroku 2 a znovu před každým záporným tvrzením o autorovi nebo o zlomku.
+- `skills/atlas-overeni/references/zdroje.md`: zdroje podle spolehlivosti (primární texty, referenční díla, mapy, obrázky, rozcestníky). Čti v kroku 2.
+- `skills/atlas-overeni/references/podvrzene-citaty.md`: známé podvržené nebo zkreslené citáty a co použít místo nich. Čti v kroku 4 u každého citátu, který koluje v rozšířené podobě.
+- `skills/atlas-overeni/references/podkladovy-list.md`: šablona podkladového listu. Čti v kroku 6.
