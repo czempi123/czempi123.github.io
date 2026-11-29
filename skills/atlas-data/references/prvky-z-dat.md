@@ -14,6 +14,8 @@ Proto drž roky (s `priblizne`, kde jsou přibližné), místa s rolí a `od`/`d
 **Nový vztah nebo nová stránka změní dvojice.** Nový `ucitel` nebo `vliv-textem` přepíše výchozí dvojici Dvou životů. Nový profil nebo vztah může změnit druhého člověka Kdo žil dřív? na jednom i na několika medailoncích (kvůli stropu tří se přidělení posune), a s ním id bloku (`kdo-<osoba>-<druhý>-poradi`) a zastavení v hodinách, které si učitelé uložili se starým id. Po každé změně vztahů nebo stránek si proto dvojice vypiš (`VYPIS=1 npx vitest run tests/data/dvojice.test.ts`) a porovnej je s posledním výpisem v plánu větve, pusť `tests/e2e/dva-zivoty.spec.ts` (drží konkrétní dvojice) a po `npm run build` `node scripts/hodiny-katalog.mjs`. Změněná id zapiš do plánu větve.
 
 Narazíš-li při vyplňování na dvojici, u které by takový prvek něco naučil (žili současně a nepotkali se, dělí je staletí a přesto na sebe navazují), zapiš ji do podkladů vlny jako námět. Měřítko: student něco udělá a uvidí myšlenku, kterou by z textu pochopil hůř; ozdoba ani hra na body ne. Nové prvky staví `atlas-komponenta`.
+- Odkrytí hry z dat řekne, o čem věta je (`oCem` u citátu), ne jen vztah: rub „Theofrastos se učil u Aristotela“ učil hádat podle stránky, ne podle myšlenky (herna-v1, R).
+- Hra z dat bez vztahu (Tipni si z dlouhého života, Sókratova věta o soudci u Parmenida) je kvíz o letech nebo o jménu: výsledek výběru si u každé stránky přečti jako stránku, ne jako počty druhů (herna-v1, R).
 
 ## Místa pro Přehrát život
 

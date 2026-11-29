@@ -25,3 +25,4 @@ Bloky v kroku nabídnou „Kam dál“ na další krok samy; `client:visible` an
 - Zastánci v posledním kroku patří i odpovědím z ostatních Voleb cesty, ne jen z první: kdo ve čtvrtém kroku zvolil „obě“ nebo „žádná“, jinak odejde s pocitem, že odpověděl špatně.
 - Filozofové cesty v datech (`filozofove`) jsou ti z katalogu. Strana Sporu, která má vlastní portrét, mezi ně nepatří jen proto, že ve Sporu mluví: její hlavička by novou cestu řadila před tu, která je opravdu její.
 - Id ze zadání ověř v datech: `dl-vi-71` je citát, pramen k němu je `dl-vi-69`. Do `zdroje` bloku patří pramen, jinak spadne sestavení.
+- Nová cesta a nový hlas mění stránky, které nikdo neotevřel: vstupy v hlavičkách všech jejích filozofů a hlasů, karty v Lidech, počet cest na Domů, počet kreseb v dílně. Celé testy pusť hned po přidání, ne až na konci. Filozof cesty bez vlastní stránky (Lucretius) nesmí na přehledu cesty dostat odkaz.

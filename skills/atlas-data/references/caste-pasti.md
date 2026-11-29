@@ -12,3 +12,11 @@ Chyby, které se při vyplňování dat osob opakovaly, a jak se jim vyhnout.
 - **YAML:** text s dvojtečkou nebo uvozovkami dej do uvozovek (`proc: "Svobodu vysvětloval na válci: …"`); jednořádkové záznamy `{ … }` drž v tom tvaru, v jakém jsou.
 - **Vzdálené místo** (Kition na Kypru) zvětší výřez mini mapy a zmenší ostatní popisky. Je to v pořádku, jen to zkontroluj na snímku.
 - Medailonek dostane jen to, co nese pramen z `zdroje`: když pramen osobě žádné místo nedává (Lucretius v SEP), medailonek nevznikne a místo se neodhaduje.
+- Poznámka u vztahu je studentský text: neodporuje popisku typu vztahu („znal ho z textů · … od Kratyla“) a neodkazuje na místa v díle.
+- Text u desky (atribut, popisek) čte student dřív než první kapitolu: nesmí stát na slově, které stránka teprve vyloží (ctnost).
+- Když se změní atribut nebo výklad osobnosti, přečti i `kdo` a `proc` v `lide.yaml`. Ukazuje je karta v Mapě a čase a stará věta tam přežije („ctnost je střed mezi dvěma krajnostmi“).
+- Delší atribut je na telefonu o řádek víc: nové znění atributu přeměř testem hlavičky (odstavec nad lištou) dřív, než ho přijmeš jako hotové.
+- Co má stránka ukázat (třeba „vypráví se“ u tradovaného vztahu), ověř ve vykreslené stránce, ne v kartě Mapy a času: karta příznak čte, řádky Doby a lidí ne.
+- Slovo, které k vztahu přidává komponenta („ · vypráví se“ u tradovaného vztahu), nepiš i do poznámky v datech: na stránce se zdvojí („vypráví se · vypráví se, že…“). Poznámka tradovaného vztahu začíná rovnou dějem (medailonky, O).
+- Rozdíl dvou přibližných letopočtů z pramene není údaj z pramene: „o deset let mladší“ z hlaviček „c. 620“ a „c. 610“ pramen netvrdí.
+- Test, který tvrdí, že konkrétní člověk odkaz nebo stránku nemá („Zénón z Kitia odkaz nemá“), spadne, jakmile mu data stránku dají. Kde jde o pravidlo, vybírej člověka bez stránky z dat (`medailonek` a kolekce `osobnosti`); kde jde o konkrétní stránku, uprav test v témže commitu jako data (medailonky, M0).

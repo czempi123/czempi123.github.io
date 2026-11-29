@@ -24,6 +24,7 @@ Komponenta je hotová, když ji autor vloží do MDX jedním řádkem, student j
 - `skills/atlas-komponenta/references/papir-a-pohyb.md`: třídy a tokeny papíru, pravidlo střídmosti a kdy a jak se smí hýbat. Čti v kroku 1 a drž se jí v kroku 4.
 - `skills/atlas-komponenta/references/vzor-komponenty.md`: kostra ostrovu. Čti v kroku 4.
 - `skills/atlas-komponenta/references/caste-pasti.md`: chyby, na kterých stavba už jednou spadla. Projdi ji před krokem 4 a znovu, když v kroku 5 nebo 6 něco nefunguje, jak má.
+- `skills/atlas-komponenta/references/pasti-ostrovu.md`: pasti ostrovů, skriptů stránky a her z dat. Čti před krokem 4, když ostrov skládá text nebo hru z dat, čeká na snímek nebo mění stránku po hydrataci.
 - `skills/atlas-komponenta/references/kontrolni-seznam.md`: co testovat. Čti v kroku 6.
 - `skills/atlas-komponenta/references/video.md`: blok Video a co potřebuje další film. Čti, když se staví nebo mění blok Video nebo přibývá film.
 - `skills/atlas-komponenta/references/stranky-z-dat.md`: stránky období, směru, pokusu, úvodu a tradice a přehled období v deníku. Čti, když se mění některá z nich nebo přibývá nová.

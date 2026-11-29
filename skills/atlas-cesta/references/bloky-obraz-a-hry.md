@@ -23,3 +23,8 @@ Jak psát studii s grafem, kresbu s pohybem, Kdo žil dřív? a hry herny.
   - *Kdo by to řekl?* (`kdo-by`): dnešní věta, koho by atlas vybral a kdo by ji odmítl, studentova volba se nehodnotí. Ze stránky otázky řádkem `hra: jak-zit-kdo-by` ve frontmatteru.
   - Stránka období a otázky nemá text pod oddíly v MDX: hra stojí ve frontmatteru (`hra: <id>`) a šablona ji dá pod Lidé a směry, resp. pod Proč to tak viděli (`HraStranky.astro`). V profilu dává malou hru z dat `<HraOsoby osoba="…" />` nad `<DobaALide>`; `bez="kde"` vyloučí druh, jehož příběh vypráví kapitola výš.
   - Hra v posledním kroku stojí před Závěrem cesty, s Kam dál na pravidlo: krok je hotový, až když je odehraná.
+- Když se schovává odpověď, hledej ji i v samotném bloku: razítka v hlavičce Kdo žil dřív? nesla po obvodu roky obou lidí, takže přesun hry nad Dobu a lidi nestačil. Roky na razítkách se ukážou až s odhalením (sokrates-opravy, R).
+- Hra, která se ptá, kdo koho učil, dá ty vztahy na kartu od začátku: napověda až po chybě nutila opisovat roky z oddílu nad hrou (Seřaď na ose, herna-v1, R).
+- Situaci v Párech čti proti vysvětlení sousedních pojmů a hlasům téže stránky: slast „nic tě nebolí a ničeho se nebojíš“ byla i klidem a správná úvaha dostala „zkus to jinak“ (herna-v1, R).
+- Hlas ve hře čti očima studenta, kterému se druzí smějí: „mladé, kteří se stydí, chválíme“ bez věty, že jde o stud za vlastní špatný čin, zní jako „máš se stydět“ (herna-v1, R).
+- Lístek Atlas by vybral a spojenec ve škrtu nesou člověka, kterého student na té stránce potkal, a jeho důvod, ne životopis („sám byl bohatý“; herna-v1, R).
