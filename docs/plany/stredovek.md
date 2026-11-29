@@ -10,8 +10,8 @@ Plán 3. období, Středověk (400–1450), podle `docs/architektura.md` a skill
 | --- | --- | --- | --- |
 | `design-v2` | Úprava designu před středověkem: styl scrapbooku s prvky neumorfismu, krátké vysvětlení pojmu po najetí na slovo (`docs/archiv/plany/design-v2.md`) | Opus 5.5 · high se skilly `frontend-design` a `atlas-komponenta`; ladí se společně s autorem | běží: D1 až K3 hotové 7. až 9. 11. 2026; po auditu přibyly D5, K3 dodatek, K4a a K4b, K7a a K7b (12. 11. 2026) |
 | `herna-v1`, `denik-v2`, `film-0`, `uklid-v1` | Po auditu (oddíl Po auditu): knihovna nových aktivit, deník se sbírkou a kvízem, zkouška filmu (zvuk později), úklid skillů a plánů s pravidly pestrosti | podle `docs/plan.md` › Plány větví | hotové: `herna-v1`, `denik-v2`, `film-0` 28. 11. 2026 (blok Video; film dostane každý celek, `docs/rozhodnuti.md` 28. 11. 2026), `uklid-v1` 29. 11. 2026 |
-| Z | Odpovědi k tomuto plánu, větev a plán celku 11 se zadáním P6 | Opus 5.5 · medium | odpovědi 1 a 3 až 9 zapsané 29. 11. 2026 (oddíl Po odpovědích); **čeká na odpověď 2** (nové osoby), pak větev a plán celku 11 |
-| `celek-11` | „Proč dělám, co nechci?“: portrét Augustina, cesta 10, stránka období Středověk, křesťanství, blok Úryvek s otázkou; blok Video Augustinovy hrušky z `film-0` v prvním kroku cesty 10 (`<Video id="augustin-hrusky" />`; P6 převezme `docs/podklady/film-0-hrusky.md`, citát přejde do `zdroje.yaml` s osobou `augustin`) | P6 Opus 5.5 · high s vyhledáváním (`atlas-overeni`), P6N Opus 5.5 · high, K Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta`, P7 Opus 5.5 · high (`atlas-osobnost`, `atlas-psani`), P8 Opus 5.5 · high (`atlas-cesta`, `atlas-psani`), R a O Opus 5.5 · high (`atlas-revize`), Uzavření Opus 5.5 · medium | čeká |
+| Z | Odpovědi k tomuto plánu, větev a plán celku 11 se zadáním P6 | Opus 5.5 · medium | hotovo 29. 11. 2026: odpovědi zapsané (oddíl Po odpovědích), větev a plán `celek-11` |
+| `celek-11` | „Proč dělám, co nechci?“: portrét Augustina, cesta 10, stránka období Středověk, křesťanství, blok Úryvek s otázkou; blok Video Augustinovy hrušky z `film-0` v prvním kroku cesty 10 (`<Video id="augustin-hrusky" />`; P6 převezme `docs/podklady/film-0-hrusky.md`, citát přejde do `zdroje.yaml` s osobou `augustin`) | P6 Opus 5.5 · high s vyhledáváním (`atlas-overeni`), P6N Opus 5.5 · high, K Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta`, P7 Opus 5.5 · high (`atlas-osobnost`, `atlas-psani`), P8 Opus 5.5 · high (`atlas-cesta`, `atlas-psani`), R a O Opus 5.5 · high (`atlas-revize`), Uzavření Opus 5.5 · medium | plán `docs/plany/celek-11.md` 29. 11. 2026, na řadě P6 |
 | `celek-12` | „Kde je štěstí, když o všechno přijdu?“: profily Boëthia a Hildegardy z Bingenu, cesta 12, stránka otázky 10, blok Dialog, kresba Kolo Štěstěny | jako celek 11 | čeká |
 | `antika-dluh` | Co antika dluží architektuře: devět profilů a pokusy Achilleus a želva a Karneadova deska | P6 Sonnet 5.5 · high s vyhledáváním, P7 Opus 5.5 · medium, K Opus 5.5 · high, R a O Opus 5.5 · high | čeká (mezi celky 12 a 13, odpověď 1) |
 | `celek-13` | „Může rozum dokázat Boha?“: profily Anselma z Canterbury a Viléma Ockhama, portrét Tomáše Akvinského, cesta 9, stránka otázky 9 | jako celek 11 | čeká |
@@ -76,7 +76,7 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 2 ne.
    Odpověď:
 
 2. **Nové osoby v datech: smím přidat 21 lidí z Kostry osobností středověku** (oddíl 2), každého až v celku, který ho potřebuje? Doporučuji ano, nikoho mimo Kostru. Lao-c’ a Čuang-c’ pro `jinde-asie` přijdou jako otázka v plánu té větve. **Tady prázdná odpověď souhlas není.**
-   Odpověď:
+   Odpověď: Ano, všech 21 (na dotaz v kroku Z, 29. 11. 2026).
 
 3. **Nová cesta 36 „Co když si víra a rozum odporují?“ (otázka 7) jako celek 14?** Averroes před chalífou, spor na dálku Averroa s al-Ghazálím, Maimonides o věčnosti světa. Doporučuji ano. Když ne: Averroes a Maimonides jdou do celku 13 jako profily k otázce 9, islám, falsafa a létající člověk taky, a celek 14 odpadne.
    Odpověď:
@@ -146,11 +146,12 @@ Každá aktivita navíc projde čtyřmi otázkami (autor, 12. 11. 2026): odnese 
 
 ## Po odpovědích (29. 11. 2026)
 
-Odpovědi v Co rozhodnout zůstaly v repozitáři i v Projektu prázdné. U bodů 1 a 3 až 9 to znamená souhlas s doporučením, u bodu 2 ne (zápis v `docs/rozhodnuti.md`, 29. 11. 2026).
+Odpovědi 1 a 3 až 9 zůstaly v repozitáři i v Projektu prázdné, to znamená souhlas s doporučením. Na bod 2 autor odpověděl na dotaz v kroku Z: ano, všech 21 (zápis v `docs/rozhodnuti.md`, 29. 11. 2026).
 
 - **Platí jako v plánu:** dluh antiky souběžně (1), cesta 36 jako celek 14 (3), stránka otázky 10 v celku 12 (4), pořadí celků 11 až 15 (5), výřez se schválí v K2 celku 11 a telefon pro východ v celku 14 (6), stránku dostanou islámská filozofie a scholastika (7), spory podle bodu 9. Tabulka kroků, oddíl Obsah období (`docs/plany/stredovek-obsah.md`) ani pořadí se proto nemění.
 - **Architektura:** cesta 36 přibyla do `docs/architektura.md` (Shrnutí, Katalog cest, Mapa otázek a období, Rozsah); Kostra osobností se nemění, al-Ghazálí a al-Fárábí v ní jsou jako medailonky.
-- **Bod 2 čeká na autora.** Bez souhlasu s novými osobami nemá celek 11 Augustina v datech, a tedy ani portrét, Přehrát život, hlasy ani citát bloku Video v `zdroje.yaml`. Větev `celek-11` a její plán vzniknou až po odpovědi (zadání Z, kroky 2 až 4).
+- **Nové osoby (2):** 21 lidí z Kostry přichází do dat po celcích podle oddílu 2 obsahu; Augustin v celku 11. Na hlavičky, `otazka.spec.ts` a katalog hodin myslí oddíl 8 (celé `npm test` po přidání).
+- **Celek 11** má větev `celek-11` a plán `docs/plany/celek-11.md` (29. 11. 2026); další krok je jeho P6.
 
 ## Zadání Z: odpovědi, větev a plán celku 11
 
