@@ -91,3 +91,31 @@ Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander). Krok D větve uklid-v1
 
 Pak se zastav a napiš mi, co se změnilo, kde jsi váhal, otázky (jestli nějaké jsou) a celý prompt kroku R s modelem a úsilím.
 ```
+
+## Zadání R (provedeno 29. 11. 2026)
+
+Model **Fable 5.2 · high**, v novém chatu projektu Atlas filozofie s Desktop Commanderem na Macu, aby kontrola nehodnotila vlastní práci (D psal Opus 5.5).
+
+```text
+Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander). Krok R větve uklid-v1: kontrola úklidu skillů a plánů. Nic nepiš nově, jen ověř, drobnosti oprav a zbytek zapiš jako nálezy. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit); archiv jen v místech jmenovaných níž.
+
+0. git switch uklid-v1 a git status (nesledované jen Claude outputs/ a „Atlas myšlení — kritika, architektura a plán vývoje.md“). Přečti CLAUDE.md, docs/pouceni.md (rozcestník) a v docs/plany/uklid-v1.md oddíly Co platí, R, Po S1 a Po D. Po P je v docs/archiv/plany/uklid-v1-po-P.md, tabulka domovů pravidel z poučení v docs/revize/uklid-v1-P-domovy.md, Po S2 a Po S3 v docs/archiv/plany/uklid-v1-po-S2.md a uklid-v1-po-S3.md. Záznam revize piš do docs/revize/uklid-v1-<datum>.md.
+
+1. Pravidla před a po: node scripts/pravidla.mjs --porovnej docs/revize/uklid-v1-pravidla-pred.tsv hlásí 41 řádků. Každý musí mít zdůvodnění v Po S1, Po S2, Po S3, Po P nebo Po D. U každého ověř, že nové znění drží totéž (najdi ho grepem a porovnej s řádkem ze seznamu před); kde ne, je to nález. Do záznamu tabulka: řádek ze seznamu před, kde je teď, verdikt (drží / drží se ztrátou / chybí). Pak počty pravidel před a po po souborech (skripty smíš napsat do Claude outputs/uklid-R/).
+
+2. Jiným zněním: v docs/revize/uklid-v1-P-domovy.md je 71 dvojic „jiným zněním“ (pravidlo v části poučení a jeho domov ve skillu, co znění ve skillu chybí). Projdi všechny: drží domov jádro pravidla? Kde skillu chybí podstatná půlka (ne jen příklad), je to nález s návrhem doplnění. Kde jsou dvě znění téhož ve skillu (Po P, Nad čím jsem váhal 3), navrhni sloučení se záznamem; slučuj jen tam, kde je to jednoznačné, a zapiš to do Po R.
+
+3. Velikosti a odkazy: npx vitest run tests/data/skilly.test.ts zelený; wc -c skills/*/SKILL.md nejvýš 8 000 B; každá reference začíná větou, co v ní je (projdi první tři řádky každé, ne celé). Ověř, že test opravdu chytá chybu: dočasně přidej do jednoho SKILL.md odkaz skills/atlas-cesta/references/neni.md, pusť test, vrať změnu (git diff prázdný).
+
+4. Jediné domovy: katalog aktivit a pravidla pestrosti jen v skills/atlas-cesta/references/aktivity.md (docs/plany/po-auditu.md a docs/plany/stredovek.md › Po auditu jen odkazují), kontrola kurikula v skills/atlas-obdobi/references/kontrola-kurikula.md a shodně v docs/plany/kurikulum.md › Kontrola kurikula (porovnej sedm otázek doslova). Oddíl Graphify (skills/atlas-komponenta/references/graphify.md) a skills/atlas-zkouska jsou v repozitáři.
+
+5. Zkouška čtení: představ si nové sezení se skillem atlas-cesta a zadáním „krok P8 celku 11: cesta 10 o Augustinovi podle rozpisu aktivit v docs/plany/stredovek.md“. Přečti jen skills/atlas-cesta/SKILL.md a zapiš, kterou referenci by sezení otevřelo v kterém kroku a jestli k ní SKILL.md říká kdy. Chybí-li něco, co krok potřebuje (pravidla pestrosti, citlivé téma, film jako krok V, kontrola kurikula), je to nález. Totéž krátce pro atlas-osobnost (portrét Augustina jako zpověď) a atlas-komponenta (nový blok Porota).
+
+6. Tabulka účet × repozitář pro Uzavření: pro každý z devíti skillů jedna řádka: verze v účtu (z popisu skillu v seznamu skillů v tomto sezení: název a popis; SKILL.md z účtu nečti celé), verze v repozitáři (velikost, počet referencí), co návrh propose_skills v účtu změní (nový skill / úprava celým zněním SKILL.md) a že references karta nenese, zůstávají v repozitáři. Pořadí návrhů po třech do Uzavření.
+
+7. Kontroly: git diff main --stat -- src public prázdný; každá cesta v repozitáři v souborech změněných ve větvi existuje (skript; staré cesty v záznamech rozhodnutí a soubory, které teprve vzniknou, vypiš zvlášť); soubory pro Projekt pod 35 kB (wc -c). npm test celé jednou, na pozadí s výstupem do souboru; tests/e2e/herna-k4.spec.ts:230 (Přehrát období) v D jednou selhal pod zátěží a samostatně prošel, když selže znovu, je to nález pro větev mimo úklid.
+
+8. Záznam revize: verdikt (připraveno ke schválení / po opravách / zpět), nálezy podle dopadu s návrhem opravy, co jsi opravil rovnou (jen drobnosti: překlep v odkazu, chybějící úvodní věta reference). Do plánu Po R (verdikt, co se změnilo, nad čím jsi váhal, otázky na autora s doporučením a prázdnou odpovědí) a plné zadání dalšího kroku s modelem a úsilím: O (opravy), pokud jsou nálezy, jinak Uzavření (Opus 5.5 · medium, jen v chatu: otázka na schválení, sloučení, návrhy devíti skillů nástrojem propose_skills po třech, archiv plánu a zadání). Zadání R do docs/archiv/zadani/uklid-v1.md, Po D do docs/archiv/plany/uklid-v1-po-D.md s řádkem odkazu; plán pod 35 kB. Stav v docs/plan-vetve.md. Commit česky. Do Projektu Claude (Projects › project_write) docs/plany/uklid-v1.md a docs/plan-vetve.md, pokud se změnily. Na GitHub nic, do účtu nic.
+
+Pak se zastav a napiš mi verdikt, nálezy, kde jsi váhal, otázky (jestli nějaké jsou) a celý prompt dalšího kroku s modelem a úsilím.
+```
