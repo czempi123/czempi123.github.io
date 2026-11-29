@@ -97,3 +97,89 @@ Stránka potřebuje jen oblouk: z hrstky Ježíšových žáků se za tři sta l
 | d2 | Hus předběhl luterskou reformaci o celé století | výklad | Britannica „Jan Hus“ (výpis: „anticipated the Lutheran Reformation by a full century“) | „O sto let později začal v Německu Martin Luther hnutí, ze kterého vzešly protestantské církve.“ Rok 1517 do textu nedávám: v P6N jsem ho v referenčním díle neotevřel (ověří období 4) |
 
 **Dvě věty pro stránku:** „Na Západě se církev rozdělila ještě jednou. Roku 1415 upálili v Kostnici Jana Husa, který odmítl odvolat své učení, a o sto let později začal v Německu Martin Luther hnutí, ze kterého vzešly protestantské církve.“ Na Husa neodkazovat (celek 15), Luthera nejmenovat dál.
+
+## e) Citáty z textů tradice · hotovo
+
+Všechny verše jsem četl v ČEP (obohu.cz, styl CEP) v celé kapitole, ne jen v řádku. ČEP je publikovaný překlad (`preklad.druh: publikovany`, jako u judaismu); citát drží krátký. Jediný vlastní převod je Tacitus.
+
+| # | Znění v atlasu | Kde | Překlad | Na co odpovídá |
+| --- | --- | --- | --- | --- |
+| e1 | „Naplnil se čas a přiblížilo se království Boží. Čiňte pokání a věřte evangeliu.“ | Evangelium podle Marka 1, 15 | ČEP | O čem Ježíš kázal? |
+| e2 | „První je toto: ‚Slyš, Izraeli, Hospodin, Bůh náš, jest jediný pán; miluj Hospodina, Boha svého, z celého svého srdce, z celé své duše, z celé své mysli a z celé své síly!‘ Druhé je toto: ‚Miluj svého bližního jako sám sebe!‘ Většího přikázání nad tato dvě není.“ | Marek 12, 29–31 | ČEP | Které přikázání je první? Ježíš odpovídá Šema (Dt 6, 4–5) a Lv 19, 18: most ke stránce judaismu, kde Šema stojí (`dt-6-4`) |
+| e3 | „Kdo z těch tří, myslíš, byl bližním tomu, který upadl mezi lupiče?“ Zákoník odpověděl: „Ten, který mu prokázal milosrdenství.“ Ježíš mu řekl: „Jdi a jednej také tak.“ | Evangelium podle Lukáše 10, 36–37 | ČEP | Kdo je můj bližní? (L 10, 29 stačí v textu převyprávět) |
+| e4 | „Milujte své nepřátele a modlete se za ty, kdo vás pronásledují.“ | Evangelium podle Matouše 5, 44 | ČEP | Kam až láska k bližnímu sahá? |
+| e5 | „Na počátku bylo Slovo, to Slovo bylo u Boha, to Slovo bylo Bůh.“ | Evangelium podle Jana 1, 1 | ČEP | Víra a filozofie: řecky „Slovo“ je *logos*, slovo Hérakleita a stoiků |
+| e6 | „Jakmile uslyšeli o vzkříšení z mrtvých, jedni se mu začali smát a druzí řekli: ‚Rádi si tě poslechneme, ale až někdy jindy.‘“ | Skutky apoštolů 17, 32 | ČEP | Jak Athéňané přijali Pavla (rozuzlení scény po Volbě) |
+| e7 | „Ten, od něhož mají jméno, Kristus, byl za vlády Tiberia popraven místodržitelem Pontiem Pilátem.“ | Tacitus, Letopisy XV, 44 | vlastní převod z latiny (Fisher, The Latin Library) | Co o Ježíšovi ví někdo, kdo jeho víru nesdílel? |
+
+**Neversované, jen v textu:** Sk 17, 16–23 a 34 (scéna; převyprávět, oltář „Neznámému bohu“ smí v uvozovkách jako nápis); Sk 17, 28 (Pavel cituje „vaše básníky“: „Vždyť jsme jeho děti“; básníka jmenovat netřeba; že jde o Arata, Phainomena 5, jsem neověřoval); 1 K 15, 3–5 (nejstarší písemné vyznání vzkříšení; jen jako fakt, že Pavel o něm píše).
+
+**Podvržené a zkreslené:** „V tomto znamení zvítězíš“ (b5) je tradovaná věta z Eusebia, ne citát z evangelia: do bloku Citát ne. „Kristus“ v Tacitovi je jméno, které Tacitus bere za vlastní jméno; v převodu ho nechávám.
+
+**Návrh do `zdroje.yaml`** (citáty za judaismem; pramen `cep` dostane do poznámky čtená místa NZ):
+
+```yaml
+  # Celek 11, P6N (29. 11. 2026): křesťanství. Bible v ČEP (obohu.cz), Tacitus ve vlastním převodu
+  # (docs/podklady/krestanstvi.md › e).
+  - id: mk-1-15
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Evangelium podle Marka
+    misto: "1, 15"
+    cesky: "Naplnil se čas a přiblížilo se království Boží. Čiňte pokání a věřte evangeliu."
+    preklad: { druh: publikovany, prekladatel: "Český ekumenický překlad", podle: "vydání 2001" }
+    zdroj: cep
+  - id: mk-12-29-31
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Evangelium podle Marka
+    misto: "12, 29–31"
+    cesky: "První je toto: ‚Slyš, Izraeli, Hospodin, Bůh náš, jest jediný pán; miluj Hospodina, Boha svého, z celého svého srdce, z celé své duše, z celé své mysli a z celé své síly!‘ Druhé je toto: ‚Miluj svého bližního jako sám sebe!‘ Většího přikázání nad tato dvě není."
+    preklad: { druh: publikovany, prekladatel: "Český ekumenický překlad", podle: "vydání 2001" }
+    zdroj: cep
+  - id: l-10-36-37
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Evangelium podle Lukáše
+    misto: "10, 36–37"
+    cesky: "„Kdo z těch tří, myslíš, byl bližním tomu, který upadl mezi lupiče?“ Zákoník odpověděl: „Ten, který mu prokázal milosrdenství.“ Ježíš mu řekl: „Jdi a jednej také tak.“"
+    preklad: { druh: publikovany, prekladatel: "Český ekumenický překlad", podle: "vydání 2001" }
+    zdroj: cep
+  - id: mt-5-44
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Evangelium podle Matouše
+    misto: "5, 44"
+    cesky: "Milujte své nepřátele a modlete se za ty, kdo vás pronásledují."
+    preklad: { druh: publikovany, prekladatel: "Český ekumenický překlad", podle: "vydání 2001" }
+    zdroj: cep
+  - id: j-1-1
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Evangelium podle Jana
+    misto: "1, 1"
+    cesky: "Na počátku bylo Slovo, to Slovo bylo u Boha, to Slovo bylo Bůh."
+    preklad: { druh: publikovany, prekladatel: "Český ekumenický překlad", podle: "vydání 2001" }
+    zdroj: cep
+  - id: sk-17-32
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Skutky apoštolů
+    misto: "17, 32"
+    cesky: "Jakmile uslyšeli o vzkříšení z mrtvých, jedni se mu začali smát a druzí řekli: ‚Rádi si tě poslechneme, ale až někdy jindy.‘"
+    preklad: { druh: publikovany, prekladatel: "Český ekumenický překlad", podle: "vydání 2001" }
+    zdroj: cep
+  - id: tacitus-annales-15-44
+    bezOsoby: true
+    autor: Tacitus
+    dilo: Letopisy
+    misto: "XV, 44"
+    cesky: "Ten, od něhož mají jméno, Kristus, byl za vlády Tiberia popraven místodržitelem Pontiem Pilátem."
+    original: "auctor nominis eius Christus Tibero imperitante per procuratorem Pontium Pilatum supplicio adfectus erat"
+    preklad: { druh: vlastni, podle: "latinský text C. D. Fishera (The Latin Library)" }
+    zdroj: tacitus-annales-krestane
+```
+
+```yaml
+  - { id: tacitus-annales-krestane, druh: pramen, nazev: "Letopisy XV, 44", autor: Tacitus, dilo: "Annales, lat. C. D. Fisher (The Latin Library)", url: "https://www.thelatinlibrary.com/tacitus/tac.ann15.shtml", overeno: 2026-11-29, poznamka: "Četl jsem celou kapitolu latinsky. Po požáru Říma svedl Nero vinu na ty, kterým lid říkal Chrestiani; původce jména Christus byl za Tiberia popraven prokurátorem Pontiem Pilátem; ‚exitiabilis superstitio‘ se šířila v Judeji i v Římě; kruté popravy (do studentského textu ne)." }
+```
