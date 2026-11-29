@@ -606,3 +606,82 @@ Zdroj: SEP „Śaṅkara“ (N. Dalal, 4. 10. 2021, WebFetch): „flourished dur
 ```
 
 Prameny k otázkám doby (SEP Boethius, Anselm, Ibn Rushd; Britannica Hildegard a Hus) zapíše P8 až s textem, který je opravdu použije.
+
+## i) Návrh cesty 10 · hotovo
+
+**Pointa (pracovní):** Když dělám, co nechci, nemusí to být slabost ani hloupost: vůle se umí rozdělit, parta jí pomáhá a zvyk ji drží. Kdo tomu rozumí, má větu, se kterou se dá odejít.
+
+**Úvod a závěr se píšou naposledy** (P8) a porovnají se s cestou 5 (stejná otázka 4) a s hotovými cestami antiky. Závěr se ptá na první tah cesty: odhad „Proč to udělali?“ z videa.
+
+### Osnova: osm kroků
+
+| Krok | Název (pracovní) | Co student dělá | Bloky | Pramen |
+| --- | --- | --- | --- | --- |
+| 1 | Hrušky, které nikdo nechtěl | Pustí si první část videa, tipne si, proč to udělali (nebo vlastními slovy), pustí si druhou část | `<Video id="augustin-hrusky" />` | film-0, oddíl a |
+| 2 | Kde se opraví | Čte, co Augustin napsal o třicet let později, a najde větu, kde opraví sám sebe | Úryvek s otázkou (úryvek 1) | II, 8, 16 – II, 9, 17 |
+| 3 | Kdo si troufne? | Případ u benzinky: co by ho táhlo nejvíc (tytéž čtyři důvody jako u videa); pak otázka na vlastní selhání bez pole na psaní | Volba; Volba (citlivá, bez deníku) | oddíl g |
+| 4 | Ještě chvilku | Augustin v Miláně ví, co chce, a odkládá; student najde větu, která vysvětlí proč; **hračka Řetěz** (otázka k) | Úryvek s otázkou (úryvek 2); kresba Řetěz | VIII, 5, 10–12 |
+| 5 | Ruka poslechne, vůle ne | Spor Augustin × Epiktétos; krátce zahrada a „Vezmi, čti“ s odkazem do portrétu | Spor | VIII, 8–9 a 12; Rozpravy I, 1, 23 a I, 28, 6; O svobodné vůli III, 3, 7 |
+| 6 | V aréně | Zkouška Sporu na příběhu: Augustinova přítele kamarádi dotáhnou na gladiátory: „tělo tam dotáhnout můžete, mysl ne“. Než se dozví konec, tipne, kdo by kterou dnešní větu podepsal; pak konec příběhu | Příběh; Kdo by to řekl? (Augustin, nebo Epiktétos); Odkryj | VI, 8, 13; oddíl e |
+| 7 | Sám, nebo s nimi? | Nový případ (propiska v 10:15) a čtyři změny jedné okolnosti | Změň jednu věc | oddíl g |
+| 8 | Věta na odchod | Kdo stál s ním u odpovědí kroků 3 a 7; napíše větu, kterou řekne partě, když nechce jít; Zkus to žít; Do hodiny | Kdo je na tvé straně; Závěr cesty; Do hodiny | oddíl g |
+
+Návrat: tři případy z oddílu g (Ještě jedno video, Komentáře, Výmluva doma), za tři dny v deníku.
+
+- **První čin do 120 slov** (pravidlo 7): krok 1 je video; úvod nad ním nejvýš dvě věty.
+- **Názvy kroků** se neopakují s cestou 5 (Noha, Tři koše, Dvě půlky, Otrok a císař, Záleží na tom, co mě potká?, Snímek z chatu, Kamenná tvář, Tvoje pravidlo). **První blok** cesty 5 je Příběh s citátem, cesty 10 Video.
+- **Scéna „Vezmi, čti“ patří portrétu:** krok 5 ji vypráví dvěma až třemi větami a odkáže na kapitolu 5 portrétu.
+- **Anekdoty v `src/content`:** Augustin se zatím objevuje jen v bloku videa (`grep -rl augustin src/content`); Alypius v aréně, lež v přístavu ani žebrák nikde nejsou.
+- **Nový případ a zastánci jsou dva kroky** (7 a 8); zastánci i pro Volbu kroku 3.
+- **Citlivé místo:** krok 3, Volba bez pole na psaní (oddíl g).
+- **Testy po novém hlasu:** P8 pustí celé `npm test` hned po přidání hlasů na otázky 4 a 8.
+
+### Citáty celku: nejvýš dvakrát
+
+| Citát | Kde |
+| --- | --- |
+| II, 9, 17 „Pojďme, udělejme to!“ | video; portrét, kapitola 1 |
+| VIII, 5, 10 řetěz („ne cizím železem“) | úryvek 2 (krok 4); Spor (krok 5) |
+| VIII, 9, 21 „Mysl rozkáže tělu…“ | Spor; portrét, kapitola 5 |
+| VIII, 12, 28 „Proč ne hned?“ | portrét, kapitola 5; krok 5 (zkratka scény), nebo jen portrét |
+| VIII, 11, 25 „Víc ve mně zmohlo horší…“ | hlas na otázce 4 |
+| XIV, 28 dvě lásky | portrét, kapitola 8; hlas na otázce 8 |
+| Rozpravy I, 1, 23 | Spor (v portrétu Epiktéta je, ale ten není v celku) |
+| Rozpravy I, 28, 6 | Spor |
+| O svobodné vůli III, 3, 7 | Spor; portrét, kapitola 5 (volitelně) |
+
+### Rozpis aktivit a pravidla pestrosti (`skills/atlas-cesta/references/aktivity.md`)
+
+Rozpis z plánu celku (Úryvek s otázkou, Parta, Přehrát život, Kdo by to řekl?, Video) zůstává; P6 přidává Spor, Změň jednu věc, Kdo je na tvé straně a hračku Řetěz. Přehrát život patří portrétu (hlavička), ne cestě.
+
+| Pravidlo | Jak ho cesta drží |
+| --- | --- |
+| 1 Aspoň čtyři druhy aktivit, aspoň jedna hračka, formát nejvýš dvakrát | čtení pramene (Úryvek ×2), rozhodnutí (Volba ×2, Spor, Změň jednu věc), vybavení (Kdo by to řekl?), obraz a pohyb (Video), zkušenost (Návrat, Zkus to žít), tvorba (věta na odchod). **Hračka:** Řetěz; bez ní pravidlo neplatí (otázka k) |
+| 2 Jiná kostra než předchozí cesta | cesta 33 (celek 10) má v krocích 6 až 8 Spor, Změň jednu věc a Kdo je na tvé straně. Proto je Spor v cestě 10 už v kroku 5 a mezi něj a nový případ vstupuje aréna s Kdo by to řekl?; poslední krok s Kdo je na tvé straně mají všechny cesty od celku 9 (pravidlo 10). Začátek (Video, Úryvek) cesta 33 nemá |
+| 3 Období přinese aspoň dva nové formáty | Úryvek s otázkou a Video v cestě (dosud jen v dílně) |
+| 5 Čte, rozhoduje, hýbe, vybavuje si | úryvky; Volby a Spor; Řetěz a Změň jednu věc; Kdo by to řekl? |
+| 6 Vytvoř, spočítej o sobě, zažij, hádej a zjisti | věta na odchod; Zkus to žít (počítá svá „ještě chvilku“); Zeptej se tří lidí; tip mezi částmi videa |
+| 7 První čin do 120 slov, první obrazovka scéna nebo otázka | video |
+| 8 Hra před polem na psaní | jediné pole na psaní je věta na odchod (tvorba s formou); citlivá otázka pole nemá |
+| 9 Závěr pokaždé jiný | věta na odchod (dopis kamarádovi, pravidlo, rada už byly; věta pro partu ne) |
+| 10 Poslední krok jedna obrazovka | krok 8: odpovědi, kdo stál s ním, věta na odchod jako lístek do deníku |
+| 12 Totéž znovu po výkladu | krok 3 vrací čtyři důvody z videa; závěr se ptá znovu „Proč to udělali?“ |
+
+Každá aktivita projde čtyřmi otázkami autora (odnese si něco, přemýšlí sám, zůstává otevřená, chtěl by ji udělat). Nejslabší je krok 2: hledání věty může působit jako školní úkol. Drží ho to, že student hledá místo, kde se autor sám opraví, a zpětná vazba u každé věty říká proč.
+
+### Závěrečné pravidlo, Zkus to žít, Do hodiny
+
+- **Věta na odchod** (závěr): „Napiš jednu větu, kterou řekneš, až parta řekne ‚Pojďme!‘ a ty nechceš.“ Zpětná vazba: dobrá věta na odchod nikoho neurazí, nic nevysvětluje a nechá dveře otevřené i ostatním (navazuje na otázku z filmu). Pod tím znovu „Proč to udělali?“ a studentova první odpověď z kroku 1 vedle sebe (dřív a teď).
+- **Zkus to žít:** jeden den si všímej každého „ještě chvilku“ a „hned“: kolikrát to řekneš a co pak uděláš. (Vlastní čísla; VIII, 5, 12.)
+- **Zeptej se tří lidí** (doma nebo ve třídě): „Udělal jsi někdy s partou něco, co bys sám neudělal?“ Nejde o přiznání, ale o to, jestli to znají i ostatní. (Kurikulum: „S někým“.)
+- **Do hodiny:** ve dvojici nad případem z kroku 7: „Udělal bys to sám?“; jeden obhajuje „upustím ji taky“, druhý „napíšu, že do toho nejdu“, pak se prohodí. Otázka pro třídu po videu: „Proč to udělali?“ hlasováním, bez jmen.
+
+### Sedm otázek kontroly kurikula (`docs/plany/kurikulum.md` › Kontrola kurikula)
+
+1. **Co si student odnese do života?** „Když jdu s partou, můžu chtít, co bych sám nechtěl. Když to vím a mám připravenou větu, dá se odejít.“
+2. **Kompetence:** sociální a personální (vlastní úsudek proti tlaku party: kroky 3, 7, 8); komunikativní (najít v textu větu, která odpovídá, a obhájit volbu: kroky 2 a 4); k řešení problémů (je vůle v mé moci? Spor, krok 5, a jeho zkouška v aréně, krok 6).
+3. **S někým:** Do hodiny ve dvojici; Zeptej se tří lidí; otázka pro třídu po videu.
+4. **Ví na začátku, k čemu to je, a na konci posoudí, kam došel?** Úvod řekne, o čem cesta je (P8). Na konci stojí jeho první odhad z videa vedle věty na odchod.
+5. **Jádro (hodina):** video, úryvek 1, Parta (kroky 1 až 3). **Rozšíření:** Řetěz, aréna, Spor, nový případ, portrét.
+6. **Výstup RVP G** (tabulka v `docs/architektura.md`, kurikulum › Středověk): „posuzuje lidské jednání z hlediska etických norem a svědomí jednotlivce“ (celá cesta); „rozliší hlavní filozofické směry … porovná řešení základních filozofických otázek v jednotlivých etapách“ (Spor stoika s Augustinem přes tři sta let); stránka křesťanství slouží výstupu „rozlišuje významné náboženské systémy“.
+7. **Práce se zdrojem:** úryvky mají nad sebou, kdo píše, kdy a komu: biskup o třicet let později, v řeči k Bohu. Krok 2 učí všimnout si, že autor sám sebe opravuje; Spor ukazuje, že Augustin Epiktéta znal jen z cizí knihy.
