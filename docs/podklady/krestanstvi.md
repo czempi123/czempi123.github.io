@@ -216,3 +216,17 @@ Všechny verše jsem četl v ČEP (obohu.cz, styl CEP) v celé kapitole, ne jen 
 | f3 | Augustin ovlivnil Boëthia, Anselma i Tomáše | výklad | plán celku, Proč teď; vztahy ověří jejich celky | do stránky teď ne (nikdo z nich ještě nemá stránku); obecně „Celý latinský středověk ho četl“ jen se zdrojem z P7 |
 
 **Vazba na plán:** plán celku mluví o „vazbě Augustin (pole `tradice`)“. Navrhuji místo toho pole `nabozenstvi` výš; stránka křesťanství dostane frontmatter `tradice` **bez hodnoty** (pole je volitelné), aby na ni nevedly všechny západní medailonky.
+
+## g) Čtení očima věřícího i nevěřícího · hotovo
+
+Platí osm mezí z `docs/podklady/nabozenstvi-uvod.md` › a (Jak mluvit o víře). Pro křesťanství navíc, protože je to víra, ve které vyrostla většina Evropy a ke které se někdo ve třídě hlásí a někdo ji odmítá:
+
+1. **Vzkříšení: nikdy fakt, nikdy omyl.** Stránka říká, co je doložené (žáci byli přesvědčení, a 1 K 15 o tom píše), a co je víra (vstal). Ani „ve skutečnosti“, ani „údajně“. Rozdíl nese aktivita (Roztřiď), ne výhrada v textu.
+2. **Ježíš není „jen“ učitel morálky ani „jen“ postava víry.** Věta „Ježíš byl velký mravní učitel“ je postoj (C. S. Lewis i liberální teologie se o ni přou); stránka ji nepíše. Píše, co učil (e1–e4), a co v něm vidí křesťané (a9).
+3. **Evangelia popisovat jako texty tradice**, ne jako kroniku ani jako legendu: „Evangelia nepsali kronikáři, ale věřící“ (a12) je obojí pravda a nikoho neuráží.
+4. **Žádné „vítězství“ křesťanství.** Oblouk od pronásledovaných k víře předepsané všem (b) je otázka pro studenta („Je to pro víru dobrá zpráva?“), ne happy end. Pronásledovaní v roce 303 i nucení v roce 380 jsou lidé, ne čísla.
+5. **Rozkol 1054 bez viníka.** Obě církve samy řekly, že klatby mířily na osoby a že litují urážek na obou stranách (deklarace 1965). Stránka nestraní Římu ani Konstantinopoli a neříká, která církev je „ta původní“. Katolíci a pravoslavní: oba názvy jsou vlastní jména, ne hodnocení.
+6. **Reformace dvěma větami bez hodnocení** (d). Hus je v Česku národní postava; jeho upálení je fakt, ne příležitost k výčitce církvi. Celek 15 to rozvine.
+7. **Smích na Areopagu je obsah, ne posměch.** Scéna dává hlas i těm, kdo se smáli, a těm, kdo řekli „až někdy jindy“; Volba nabízí i odmítnutí jako poctivou možnost se zpětnou vazbou bez výtky.
+8. **Student, kterého se téma bolestně týká:** student, kterého spolužáci kvůli víře zesměšňují; student z rodiny, kde se o víře mlčí nebo kde je povinná; student z jiné víry. Žádný příklad nepředpokládá, že čtenář věří, ani že nevěří. Pronásledování (Nero, 303) bez popisu poprav.
+9. **Co stránka nesmí tvrdit za nikoho:** že Bůh existuje nebo neexistuje; že Ježíš vstal nebo nevstal; že křesťanství je pravdivější, starší, lepší nebo horší než jiná víra; že bez víry nebo s vírou je člověk morálnější; že vědci „dokázali“ něco o víře. O pravdivosti rozhoduje otázka 9 Je Bůh? (stránka v celku 13), ne stránka tradice.
