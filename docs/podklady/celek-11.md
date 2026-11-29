@@ -700,6 +700,47 @@ Nic jsem nestáhl. Údaje z API Wikimedia Commons (`imageinfo`, `extmetadata`, 2
 | Maqamat hariri.jpg | knihovna se čtenáři, iluminace al-Wásitího z Hariríových Maqám, 1237 (BnF, Arabe 5847) | Jahjá al-Wásití; Bibliothèque nationale de France | public domain | 974 × 989, 446 kB | https://commons.wikimedia.org/wiki/File:Maqamat_hariri.jpg | **stránka období, scéna z Bagdádu** (Britannica obrázek u hesla Bayt al-Hikmah používá jako „učenci v abbásovské knihovně“) |
 
 - **Proč freska z Lateránu:** je nejstarší, Augustin na ní čte (otevřená kniha, „Vezmi, čti“) a nemá svatozář ani biskupskou nádheru, která by z portrétu „zpovědi“ udělala oslavu. Nevýhoda: malé rozlišení (777 px na výšku 1143) a hrubší kvalita; na desce portrétu (hlavička na šířku na telefonu) bude potřeba `vyrez`. Botticelli je ostřejší a slavnější, ale je to renesanční obraz světce, o tisíc let mladší.
-- **Popisek fresky (návrh):** „Nejstarší známý obraz Augustina, freska z Lateránu v Římě, 6. století.“ Na fresce je nápis; přečíst jsem ho na snímku v tomhle rozlišení nedokázal. Že jde o Augustina, říká popis na Commons; P7 to před napsáním popisku ověří ještě v jednom pramenu (muzeum, monografie).
+- **Popisek fresky (návrh):** „Nejstarší známý obraz Augustina, freska z Lateránu v Římě, 6. století.“ Nápis na fresce jsem nečetl (obrázek jsem si neotevřel, jen údaje z API). Že jde o Augustina, říká popis na Commons; P7 to před napsáním popisku ověří ještě v jednom pramenu (muzeum, monografie).
 - **Iluminace z Maqám** je z roku 1237 a z jiného místa, než je scéna (Bagdád 9. století). Popisek to musí říct: „Knihovna v arabské knize ze 13. století.“ Neukazuje Dům moudrosti.
 - **Křesťanství:** obraz navrhne P6N podle podkladů stránky (šablona judaismu má vlastní volbu obrazu).
+
+## k) Otevřené otázky pro autora · hotovo
+
+Prázdná odpověď znamená souhlas s doporučením. **U bodu 12 (stahování obrázků) ne.** Nové osoby nenavrhuji: Monika, Alypius, Ambrož, Pelagius a Porfyrios zůstávají jen v textu.
+
+1. **Spor Augustin × Epiktétos jako spor dvou odpovědí, ne jako jejich polemika** (oddíl e). Boží obec IX, 4 dokládá, že Augustin Epiktétovo učení znal, ale v tom místě s ním souhlasí; obrat přinesou až Vyznání VIII proti jeho vlastní starší větě z O svobodné vůli III, 3, 7. Ve vztazích nic. Doporučuji ano.
+   Odpověď:
+2. **Scéna stránky Středověk:** otec a syn, křesťanský lékař a jeho syn, překládají v Bagdádu Aristotela přes syrštinu do arabštiny; Dům moudrosti jen jako knihovna chalífů (oddíl h). Plánované „překladatelé v Domě moudrosti“ podle SEP neobstojí. Doporučuji ano.
+   Odpověď:
+3. **Cassiciacum do dat nedávat** (poloha nejistá, na mapě splyne s Milánem); v portrétu „venkovský statek nedaleko Milána“. Doporučuji ano.
+   Odpověď:
+4. **Smrt Moniky v Ostii rokem 387** podle Vyznání IX, 11, 28 (SEP má 388). Doporučuji 387.
+   Odpověď:
+5. **Hračka Řetěz v kroku 4** (kresba s pohybem: chtění, touha, zvyk, nutnost; každé „ještě chvilku“ přidá článek a jedno klepnutí řetěz nepřetrhne; jde zastavit). Bez ní cesta nesplní pravidlo pestrosti 1 (aspoň jedna hračka); plán celku kresbu nechtěl. Doporučuji ano a postavit ji v K1 vedle Úryvku s otázkou (stejný skill `atlas-komponenta`); kresbu uvidíš dřív, než se popíše jako hotová.
+   Odpověď:
+6. **Žena, kterou Augustin poslal zpět do Afriky** (VI, 15, 25): dvě věty v kapitole 4 portrétu, bez jména (Augustin ho neuvádí). Patří k poctivosti zpovědi i k otázce celku. Doporučuji ano.
+   Odpověď:
+7. **Chlubení se před vrstevníky** (II, 3, 7, „předstíral jsem, že jsem udělal, co jsem neudělal“) v kapitole 1 obecně, bez sexuální souvislosti, ve které to Augustin píše. Doporučuji ano.
+   Odpověď:
+8. **Citlivá Volba v kroku 3 se neukládá do deníku** a nikde se nesčítá; K1 přidá Volbě tuto možnost, když ji nemá. Doporučuji ano.
+   Odpověď:
+9. **Kotva prvních univerzit od roku 1088** (tradiční rok Boloně; Britannica jen „konec 11. století“, K2 rok doloží z webu boloňské univerzity, jinak `od: 1100`). Doporučuji 1088 s dokladem.
+   Odpověď:
+10. **Křížové výpravy 1095–1291** (od výzvy v Clermontu, jak má Britannica), ne 1096. Doporučuji 1095.
+    Odpověď:
+11. **Vlastní převody** všech citátů a úryvků, jako ve filmu (publikovaný český překlad jsem neměl v ruce). Doporučuji ano; kdybys chtěl publikovaný, P7 by potřeboval výtisk (Šubrt 2019 nebo vydání 2015).
+    Odpověď:
+12. **Stáhnout dva obrázky** (oba public domain, Wikimedia Commons): fresku Augustina z Lateránu, 6. století, 777 × 1143 px, 457 kB, pro portrét; iluminaci knihovny z Hariríových Maqám (BnF, 1237), 974 × 989 px, 446 kB, pro stránku období. Druhá volba pro portrét: Botticelli (WGA, 725 × 1165 px, 166 kB). **Prázdná odpověď tady souhlas není.**
+    Odpověď:
+13. **Atribut Augustina „nepokojné srdce“** (ikona `heart`) podle první stránky Vyznání (I, 1, 1). Doporučuji ano.
+    Odpověď:
+14. **Hlas na otázce 8 s citátem o dvou láskách** (Boží obec XIV, 28, první věta); druhá věta téhož místa (kdo vede, radí, ostatní poslouchají) nese odpověď na případ. Doporučuji první větu jako citát a druhou v odpovědi.
+    Odpověď:
+
+## Pro skill atlas-overeni
+
+- **Číslování Vyznání a Boží obce na The Latin Library:** Vyznání mají odstavce `kniha.kapitola.odstavec` na samostatném řádku (`8.9.21`); Boží obec má kapitoly v hranatých závorkách (`[XXVIII]`) bez odstavců. Na augustinus.it jsou texty ve framech: obsah je v `<dílo>_<kniha>_libro.htm` (kódování windows-1252).
+- **Gellius na The Latin Library** pod `gellius/gellius19.shtml` není (stránka „Pagina amissa“); Attické noci jsou v PerseusDL (`phi1254`).
+- **„Dům moudrosti“ jako překladatelská akademie** je populární obraz, který SEP (D'Ancona) a Gutas odmítají; ověřovat u každé scény z Bagdádu.
+- **SEP Augustine píše „In 383 he moved to Milan“ a „Ostia, 388“:** obojí je zkratka nebo jiná chronologie; Vyznání samy dávají Řím 383–384 a Ostii v Augustinově 33. roce (387). U Augustina kontrolovat SEP proti Vyznáním.
+- **Possidius 28:** Augustin se utěšoval větou „jednoho mudrce“ za pustošení Afriky, ne „s Plótínovým slovem na rtech“ při smrti, jak to zkracuje SEP.
