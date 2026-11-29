@@ -106,7 +106,7 @@ Všechny verše jsem četl v ČEP (obohu.cz, styl CEP) v celé kapitole, ne jen 
 | --- | --- | --- | --- | --- |
 | e1 | „Naplnil se čas a přiblížilo se království Boží. Čiňte pokání a věřte evangeliu.“ | Evangelium podle Marka 1, 15 | ČEP | O čem Ježíš kázal? |
 | e2 | „První je toto: ‚Slyš, Izraeli, Hospodin, Bůh náš, jest jediný pán; miluj Hospodina, Boha svého, z celého svého srdce, z celé své duše, z celé své mysli a z celé své síly!‘ Druhé je toto: ‚Miluj svého bližního jako sám sebe!‘ Většího přikázání nad tato dvě není.“ | Marek 12, 29–31 | ČEP | Které přikázání je první? Ježíš odpovídá Šema (Dt 6, 4–5) a Lv 19, 18: most ke stránce judaismu, kde Šema stojí (`dt-6-4`) |
-| e3 | „Kdo z těch tří, myslíš, byl bližním tomu, který upadl mezi lupiče?“ Zákoník odpověděl: „Ten, který mu prokázal milosrdenství.“ Ježíš mu řekl: „Jdi a jednej také tak.“ | Evangelium podle Lukáše 10, 36–37 | ČEP | Kdo je můj bližní? (L 10, 29 stačí v textu převyprávět) |
+| e3 | „Kdo z těch tří, myslíš, byl bližním tomu, který upadl mezi lupiče?“ | Evangelium podle Lukáše 10, 36 (v. 37 převyprávět: citát, který začíná přímou řečí, vysází blok s dvojitými uvozovkami) | ČEP | Kdo je můj bližní? (L 10, 29 stačí v textu převyprávět) |
 | e4 | „Milujte své nepřátele a modlete se za ty, kdo vás pronásledují.“ | Evangelium podle Matouše 5, 44 | ČEP | Kam až láska k bližnímu sahá? |
 | e5 | „Na počátku bylo Slovo, to Slovo bylo u Boha, to Slovo bylo Bůh.“ | Evangelium podle Jana 1, 1 | ČEP | Víra a filozofie: řecky „Slovo“ je *logos*, slovo Hérakleita a stoiků |
 | e6 | „Jakmile uslyšeli o vzkříšení z mrtvých, jedni se mu začali smát a druzí řekli: ‚Rádi si tě poslechneme, ale až někdy jindy.‘“ | Skutky apoštolů 17, 32 | ČEP | Jak Athéňané přijali Pavla (rozuzlení scény po Volbě) |
@@ -137,12 +137,12 @@ Všechny verše jsem četl v ČEP (obohu.cz, styl CEP) v celé kapitole, ne jen 
     cesky: "První je toto: ‚Slyš, Izraeli, Hospodin, Bůh náš, jest jediný pán; miluj Hospodina, Boha svého, z celého svého srdce, z celé své duše, z celé své mysli a z celé své síly!‘ Druhé je toto: ‚Miluj svého bližního jako sám sebe!‘ Většího přikázání nad tato dvě není."
     preklad: { druh: publikovany, prekladatel: "Český ekumenický překlad", podle: "vydání 2001" }
     zdroj: cep
-  - id: l-10-36-37
+  - id: l-10-36
     tradice: krestanstvi
     autor: Nový zákon
     dilo: Evangelium podle Lukáše
-    misto: "10, 36–37"
-    cesky: "„Kdo z těch tří, myslíš, byl bližním tomu, který upadl mezi lupiče?“ Zákoník odpověděl: „Ten, který mu prokázal milosrdenství.“ Ježíš mu řekl: „Jdi a jednej také tak.“"
+    misto: "10, 36"
+    cesky: "Kdo z těch tří, myslíš, byl bližním tomu, který upadl mezi lupiče?"
     preklad: { druh: publikovany, prekladatel: "Český ekumenický překlad", podle: "vydání 2001" }
     zdroj: cep
   - id: mt-5-44

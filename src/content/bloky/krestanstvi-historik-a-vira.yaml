@@ -1,0 +1,53 @@
+# Roztřiď · stránka Křesťanství (/nabozenstvi/krestanstvi/), oddíl Ježíš z Nazaretu.
+# Podklad: docs/podklady/krestanstvi.md › a (a1, a3–a9, a13) a g1, g9; otázka 3 v oddílu i. Jádro: karta „Jeho žáci byli
+# přesvědčení…“ patří historikovi, karta „Ježíš vstal z mrtvých“ ne. Zpětná vazba bez výtky v obou koších; stránka
+# nerozhoduje, jestli vstal, a neříká, že věřit je méně než vědět (ani naopak).
+druh: roztrid
+obdobi: 2
+nadtitulek: Kde končí historik
+otazka: Co z toho může zjistit historik a co je věc víry?
+kose:
+  - id: historik
+    nazev: Doloží historik
+    popis: Dá se to zjistit z pramenů, ať člověk věří, nebo ne.
+  - id: vira
+    nazev: Věc víry
+    popis: Prameny to nerozhodnou. Člověk tomu věří, nebo nevěří.
+karty:
+  - id: nazaret
+    text: Ježíš pocházel z Nazaretu v Galileji.
+    kdyz:
+      historik: Tady se evangelia i historici shodnou. Odkud člověk pochází, se dá doložit, ať mu věříš, nebo ne. Jenže Ježíš sám nic nenapsal. Odkud to historik ví?
+      vira: Že někdo odněkud pochází, se dá zjistit, i když nevěříš ničemu z toho, co učil. Tady se evangelia shodují s historiky. Co by se muselo stát, aby se z toho stala věc víry?
+  - id: kazal
+    text: Ježíš kázal o Božím království.
+    kdyz:
+      historik: Stojí to v nejstarším evangeliu a historik ho čte jako každý jiný starý text, opatrně a s otázkou, kdo ho psal a proč. Čím se takové čtení liší od víry?
+      vira: Že kázal a o čem, zapsala evangelia a historik je čte jako jiné staré texty. Věc víry je, jestli to Boží království opravdu přichází. Vidíš, že ta karta skrývá dvě věci?
+  - id: poprava
+    text: Ježíše dal popravit Pontius Pilát.
+    kdyz:
+      historik: Tohle zapsal i římský historik Tacitus, který křesťany neměl rád. Když totéž řekne přítel i nepřítel, má historik pevnou půdu. Proč je pro něj nepřítel tak cenný svědek?
+      vira: Pro křesťana je ta smrt součást víry, protože věří, že Ježíš zemřel za hříchy lidí. Samotnou popravu ale zapsal i Tacitus, který s křesťany nesouhlasil. Dá se oddělit, co se stalo, od toho, co to znamená?
+  - id: presvedceni
+    text: Jeho žáci byli přesvědčení, že vstal z mrtvých.
+    kdyz:
+      historik: Historik nemusí věřit, že Ježíš vstal, aby doložil, že tomu věřili jeho žáci. Pavel o tom píše v dopise a vyjmenovává, komu se vzkříšený ukázal. Vidíš rozdíl mezi touhle kartou a tou, která říká, že vstal?
+      vira: Podívej se na první slova. Karta netvrdí, že vstal, ale že tomu žáci věřili, a jejich přesvědčení stojí v pramenech, třeba v Pavlově dopise. Dá se doložit, čemu lidé věřili, i když nevíme, jestli měli pravdu?
+  - id: vstal
+    text: Ježíš vstal z mrtvých.
+    kdyz:
+      historik: Historik doloží, co lidé viděli, zapsali a čemu věřili. Jestli se mrtvý vrátil k životu, z pramenů nevyčte. Kde podle tebe končí to, co se dá zjistit?
+      vira: Tady se cesty dělí. Křesťan tomu věří, jiný to odmítne, a oba čtou tytéž prameny. Co by muselo existovat, aby to rozhodl historik?
+  - id: syn
+    text: Ježíš je Boží Syn.
+    kdyz:
+      historik: Jakým pramenem by to šlo doložit? Historik zjistí, že to o Ježíšovi říkali jeho žáci, ne jestli to je pravda. Jak by musela karta znít, aby patřila sem?
+      vira: Tohle žádný dokument nerozhodne. Pro křesťany je to jádro víry, jiní to odmítají a oba mají tytéž prameny. O co se tedy vlastně přou?
+srovnani:
+  nadpis: Kde končí historik
+  text: |-
+    Historik má evangelia, Pavlovy dopisy a pár zpráv od lidí, kteří křesťany neměli rádi, jako byl Tacitus. Z nich doloží, že Ježíš z Nazaretu kázal, že ho dal popravit Pilát a že jeho žáci byli přesvědčení, že vstal.
+
+    Jestli opravdu vstal a jestli je Boží Syn, prameny nerozhodnou. Tady začíná víra. A platí to oběma směry: ani věta *nevstal* není zjištění historika.
+zdroje: [britannica-jesus, tacitus-annales-krestane, cep]

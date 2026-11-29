@@ -103,6 +103,10 @@ Co se v textu pro studenty nepovedlo: shrnutí pramenů a formulace, stavba celk
   → `skills/atlas-overeni/references/pasti-overeni.md`
 - U studie s několika pokusy ověř, ze kterého pokusu číslo je a kdo v něm byl: vzorek celé studie (web televizního pořadu) není vzorek pokusu s lístky (Amazon Mechanical Turk).
   → `skills/atlas-overeni/references/pasti-overeni.md`
+- U sporné události z dějin církve hledej i společný dokument obou stran, který říká, kdo koho a proč: Britannica u rozkolu 1054 píše o vzájemné exkomunikaci papeže a patriarchy, ale papež byl mrtvý a patriarcha vyloučil legáty (deklarace 1965 na vatican.va; celek 11, P6N).
+  → `skills/atlas-overeni/references/pasti-overeni.md`
+- Bibli v ČEP stáhni z Macu `curl` z `obohu.cz/bible/index.php?styl=CEP&k=<kniha>&kap=<kapitola>` (Mk, L, J, Sk, 1K) a čti celou kapitolu; citát, který začíná přímou řečí, vysází blok Citát s dvojitými uvozovkami („„Kdo…“), proto ho ukroj na verš bez úvodní uvozovky (celek 11, P6N).
+  → `skills/atlas-overeni/references/pasti-overeni.md`
 - Návrat nemá prameny ani čísla: studie, ze které si případ půjčuje otázku, patří do listu pro učitele.
   → `skills/atlas-cesta/references/bloky-konec.md`
 - Filozofové cesty v datech (`filozofove`) jsou ti z katalogu. Strana Sporu, která má vlastní portrét, mezi ně nepatří jen proto, že ve Sporu mluví: její hlavička by novou cestu řadila před tu, která je opravdu její.

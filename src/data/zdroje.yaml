@@ -393,7 +393,18 @@ prameny:
   - { id: cicero-tusculanae-iii, druh: pramen, nazev: "Tuskulské hovory III, 28–35", autor: Cicero, dilo: "Tusculanae disputationes (The Latin Library)", url: "https://www.thelatinlibrary.com/cicero/tusc3.shtml", overeno: 2026-10-25, poznamka: "Kyrénaikové: zármutek působí hlavně nečekané (28); praemeditatio futurorum malorum zmírňuje příchod zla (29); Epikúros podle Cicerona: předem promyšlená zla nejsou lehčí, kdo na zlo pořád myslí, tomu se stává věčným, a když nepřijde, trápil se nadarmo (32); lék je odvrátit mysl od trápení a obrátit ji k radostem (33); Cicero proti: zapomenout neumíme (34–35). Výroky otců o smrtelných synech (28 a 30) do studentského textu ne." }
 
   # Náboženství (větev antika-doplnky, P6N; docs/podklady/nabozenstvi-uvod.md › Návrh dat). Zapsáno v K1 kvůli schématu citátu bez osoby.
-  - { id: cep, druh: pramen, nazev: "Bible. Český ekumenický překlad", dilo: "Česká biblická společnost, vydání 2001 (obohu.cz)", url: "https://www.obohu.cz/bible/index.php?styl=CEP", overeno: 2026-11-01, poznamka: "Čteno: Ex 19,4–6; Lv 19,18; Dt 6,4–9; Dt 30,15–19; Ž 29; Ž 137,1–6; Jr 29,4–9; Mi 6,8." }
+  - { id: cep, druh: pramen, nazev: "Bible. Český ekumenický překlad", dilo: "Česká biblická společnost, vydání 2001 (obohu.cz)", url: "https://www.obohu.cz/bible/index.php?styl=CEP", overeno: 2026-11-01, poznamka: "Čteno: Ex 19,4–6; Lv 19,18; Dt 6,4–9; Dt 30,15–19; Ž 29; Ž 137,1–6; Jr 29,4–9; Mi 6,8. Celek 11, P6N (29. 11. 2026), celé kapitoly: Mk 1, 12 a 15; Mt 5; L 10; J 1; Sk 17; 1 K 15." }
+  # Celek 11, P6N (29. 11. 2026): křesťanství (docs/podklady/krestanstvi.md).
+  - { id: tacitus-annales-krestane, druh: pramen, nazev: "Letopisy XV, 44", autor: Tacitus, dilo: "Annales, lat. C. D. Fisher (The Latin Library)", url: "https://www.thelatinlibrary.com/tacitus/tac.ann15.shtml", overeno: 2026-11-29, poznamka: "Četl jsem celou kapitolu latinsky. Po požáru Říma svedl Nero vinu na ty, kterým lid říkal Chrestiani; původce jména Christus byl za Tiberia popraven prokurátorem Pontiem Pilátem; ‚exitiabilis superstitio‘ se šířila v Judeji i v Římě; kruté popravy (do studentského textu ne)." }
+  - { id: britannica-jesus, druh: encyklopedie, nazev: "Jesus", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Jesus", overeno: 2026-11-29, poznamka: "Přes WebFetch. Narozen asi 6–4 př. n. l., zemřel asi 30 n. l.; Galilejec z Nazaretu (Betlém podle Matouše a Lukáše); pokřtěn Janem Křtitelem, potulný kazatel a léčitel; o Pesachu kolem roku 30 v Jeruzalémě zatčen, souzen a popraven; žáci nabyli přesvědčení, že vstal z mrtvých; většina křesťanů ho má za vtěleného Boha." }
+  - { id: britannica-gospel, druh: encyklopedie, nazev: "Gospel (New Testament)", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/Gospel-New-Testament", overeno: 2026-11-29, poznamka: "Přes WebFetch. Evangelia psána po Pavlových listech, z pohledu po vzkříšení; autorství podle tradice; teologické předpoklady pisatelů a situace adresátů je utvářely." }
+  - { id: britannica-mark, druh: encyklopedie, nazev: "Gospel According to Mark", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/Gospel-According-to-Mark", overeno: 2026-11-29, poznamka: "Přes WebFetch. Nejkratší a nejstarší ze čtyř evangelií, nejspíš z desetiletí před zničením Jeruzaléma roku 70." }
+  - { id: britannica-edict-milan, druh: encyklopedie, nazev: "Edict of Milan", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/Edict-of-Milan", overeno: 2026-11-29, poznamka: "Přes WebFetch. Konstantin a Licinius, 313: trvalá tolerance křesťanství, svoboda uctívat jakéhokoli boha, vrácení zabaveného majetku; státním náboženstvím křesťanství neučinil." }
+  - { id: britannica-konstantin-udalosti, druh: encyklopedie, nazev: "Major Events in the Life of Constantine I", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/list/major-events-in-the-life-of-constantine-i", overeno: 2026-11-29, poznamka: "Jen výpis vyhledávání (WebFetch hesla Constantine I nepustil). 28. 10. 312 Milvijský most, Eusebios o znamení s nápisem ‚V tomto znamení zvítězíš‘; 325 koncil v Nikaii kvůli ariánství; 11. 5. 330 vysvěcení Konstantinopole." }
+  - { id: britannica-theodosius, druh: encyklopedie, nazev: "Theodosius I", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Theodosius-I", overeno: 2026-11-29, poznamka: "Přes WebFetch. Edikt z 28. 2. 380: katolíky jsou jen ti, kdo věří v soupodstatnost Otce, Syna a Ducha svatého; vyznání závazné pro všechny poddané, silou ho však neprosazoval." }
+  - { id: britannica-humbert, druh: encyklopedie, nazev: "Humbert of Silva Candida", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Humbert-of-Silva-Candida", overeno: 2026-11-29, poznamka: "Přes WebFetch. 16. 7. 1054 nechal na oltáři Hagie Sofie bulu, která exkomunikovala patriarchu Michaela jako heretika; odpověď patriarchy heslo neuvádí." }
+  - { id: vatican-1965, druh: pramen, nazev: "Společná katolicko-pravoslavná deklarace (7. 12. 1965)", autor: "Pavel VI. a Athenagoras I.", dilo: "The Holy See (vatican.va), anglicky a francouzsky", url: "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html", overeno: 2026-11-29, poznamka: "Četl jsem celý text. Bod 2: roku 1054 vyslovili legáti Římského stolce pod vedením kardinála Humberta exkomunikaci patriarchy Michaela Kerullaria a dvou dalších; legáti pak propadli podobnému výroku patriarchy a synody Konstantinopole. Bod 3: klatby mířily na osoby, ne na církve, a neměly přerušit společenství. Bod 4B: odstraňují je z paměti a ze středu církve. Bod 5: tím rozdíly nekončí." }
+  - { id: britannica-hus, druh: encyklopedie, nazev: "Jan Hus", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Jan-Hus", overeno: 2026-11-29, poznamka: "Jen výpis vyhledávání. Odmítl odvolat, 6. 7. 1415 v Kostnici odsouzen a upálen; luterskou reformaci předešel o celé století." }
   - { id: sep-concept-religion, druh: encyklopedie, nazev: "The Concept of Religion", autor: "Kevin Schilbrack", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/concept-religion/", overeno: 2026-11-01, poznamka: "1. vyd. 28. 3. 2022. Religio jako svědomitost; Tylor 1871 (víra v duchovní bytosti); substantivní a funkční definice (Durkheim, Tillich); funkční pojetí zahrnuje nacionalismus i fandění, univerzalita je produkt definice; rodová podobnost (Wittgenstein § 68), pět znaků, Smart (sedm rozměrů), Alston; námitka, že náboženství není věc." }
   - { id: sep-plato-ethics, druh: encyklopedie, nazev: "Plato's Ethics: An Overview", autor: "Dorothea Frede, Mi-Kyoung Lee", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/plato-ethics/", overeno: 2026-11-15, poznamka: "Pojmy (design-v2, P): Sókratovo zkoušení otázkami (elenchos) a nepřátelství, které vyvolalo; důkaz v Prótagorovi, že rozum nepřemůže vášeň, se od Aristotela čte jako popření akrasie; tři části duše v Ústavě 434d–441c (logistikon, thumoeides, epithumétikon)." }
   - { id: sep-aristotle-psychology, druh: encyklopedie, nazev: "Aristotle's Psychology", autor: "Christopher Shields", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/aristotle-psychology/", overeno: 2026-11-15, poznamka: "Pojmy (design-v2, P): duše jako první skutečnost přirozeného ústrojného těla (De anima II 1, 412a–b), týká se i rostlin." }
@@ -4338,6 +4349,85 @@ citaty:
       druh: vlastni
       podle: "hebrejský text (Torat Emet) a anglický překlad J. Kulpa (Sefaria)"
     zdroj: sefaria-avot
+  # Celek 11, P6N (29. 11. 2026): křesťanství. Bible v ČEP (obohu.cz, čteno v celých kapitolách), Tacitus ve vlastním
+  # převodu z latiny (docs/podklady/krestanstvi.md › e).
+  - id: mk-1-15
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Evangelium podle Marka
+    misto: "1, 15"
+    cesky: "Naplnil se čas a přiblížilo se království Boží. Čiňte pokání a věřte evangeliu."
+    preklad:
+      druh: publikovany
+      prekladatel: "Český ekumenický překlad"
+      podle: "vydání 2001"
+    zdroj: cep
+  - id: mk-12-29-31
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Evangelium podle Marka
+    misto: "12, 29–31"
+    cesky: "První je toto: ‚Slyš, Izraeli, Hospodin, Bůh náš, jest jediný pán; miluj Hospodina, Boha svého, z celého svého srdce, z celé své duše, z celé své mysli a z celé své síly!‘ Druhé je toto: ‚Miluj svého bližního jako sám sebe!‘ Většího přikázání nad tato dvě není."
+    preklad:
+      druh: publikovany
+      prekladatel: "Český ekumenický překlad"
+      podle: "vydání 2001"
+    zdroj: cep
+  - id: l-10-36
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Evangelium podle Lukáše
+    misto: "10, 36"
+    cesky: "Kdo z těch tří, myslíš, byl bližním tomu, který upadl mezi lupiče?"
+    preklad:
+      druh: publikovany
+      prekladatel: "Český ekumenický překlad"
+      podle: "vydání 2001"
+    zdroj: cep
+  - id: mt-5-44
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Evangelium podle Matouše
+    misto: "5, 44"
+    cesky: "Milujte své nepřátele a modlete se za ty, kdo vás pronásledují."
+    preklad:
+      druh: publikovany
+      prekladatel: "Český ekumenický překlad"
+      podle: "vydání 2001"
+    zdroj: cep
+  - id: j-1-1
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Evangelium podle Jana
+    misto: "1, 1"
+    cesky: "Na počátku bylo Slovo, to Slovo bylo u Boha, to Slovo bylo Bůh."
+    preklad:
+      druh: publikovany
+      prekladatel: "Český ekumenický překlad"
+      podle: "vydání 2001"
+    zdroj: cep
+  - id: sk-17-32
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Skutky apoštolů
+    misto: "17, 32"
+    cesky: "Jakmile uslyšeli o vzkříšení z mrtvých, jedni se mu začali smát a druzí řekli: ‚Rádi si tě poslechneme, ale až někdy jindy.‘"
+    preklad:
+      druh: publikovany
+      prekladatel: "Český ekumenický překlad"
+      podle: "vydání 2001"
+    zdroj: cep
+  - id: tacitus-annales-15-44
+    bezOsoby: true
+    autor: Tacitus
+    dilo: Letopisy
+    misto: "XV, 44"
+    cesky: "Ten, od něhož mají jméno, Kristus, byl za vlády Tiberia popraven místodržitelem Pontiem Pilátem."
+    original: "auctor nominis eius Christus Tibero imperitante per procuratorem Pontium Pilatum supplicio adfectus erat"
+    preklad:
+      druh: vlastni
+      podle: "latinský text C. D. Fishera (The Latin Library)"
+    zdroj: tacitus-annales-krestane
   # Větev antika-doplnky, krok T1 (1. 11. 2026): Co je filozofie?, období 1, směry, pokusy a otázky 2 a 8.
   - id: metafyzika-983b
     osoba: aristoteles

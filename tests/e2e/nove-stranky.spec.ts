@@ -18,6 +18,8 @@ const STRANKY = [
   { adresa: '/argumentacni-klamy/', h1: 'Argumentační klamy a manipulace.', oddily: ['Triky na lidi', 'Triky s myšlenkou', 'Věta s cizím jménem', 'Proč?'] },
   { adresa: '/nabozenstvi/', h1: 'Co je náboženství?', oddily: ['Posvátné, mýtus, rituál, společenství', 'Jak náboženství zkoumá věda', 'Tradice'] },
   { adresa: '/nabozenstvi/judaismus/', h1: 'Judaismus.', oddily: ['Tóra a smlouva', 'Exil a rozptýlení', 'Rabínská tradice', 'Víra a filozofie', 'Kde a kdy'] },
+  // Celek 11, P6N: křesťanství ze šablony tradice (scéna Areopag, Volba, Roztřiď, pět oddílů, mapka).
+  { adresa: '/nabozenstvi/krestanstvi/', h1: 'Křesťanství.', oddily: ['Ježíš z Nazaretu', 'Kdo je můj bližní?', 'Od hrstky k říši', 'Jedna církev, nebo dvě?', 'Víra a filozofie', 'Kde a kdy'] },
   // Pojmy (design-v2, krok P): stránka pojmu se všemi oddíly a seznam pojmů bez Pramenů (prameny má každý pojem).
   { adresa: '/pojem/ctnost/', h1: 'Ctnost.', oddily: ['Odkud je slovo', 'U koho co', 'Ze života', 'Kde v atlasu stojí'] },
   { adresa: '/pojmy/', h1: 'Slova, která unesou víc.', oddily: [], bezPramenu: true },

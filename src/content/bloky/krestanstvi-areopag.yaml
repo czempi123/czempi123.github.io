@@ -1,0 +1,33 @@
+# Volba s důvodem · stránka Křesťanství (/nabozenstvi/krestanstvi/), hned za scénou Pavel na Areopagu.
+# Podklad: Sk 17, 16–34 v ČEP (docs/podklady/krestanstvi.md › Nejsilnější příběhy 1, e6 a g7): smích, „až někdy jindy“,
+# několik lidí se přidá; 1 K 15, 3–8 (ukázal se lidem, z nichž většina ještě žije). Každá možnost je poctivá,
+# odmítnutí i víra; zpětná vazba hodnotí důvod, ne to, jestli student věří. Co Athéňané udělali, řekne text pod blokem.
+druh: volba
+obdobi: 2
+nadtitulek: Tvůj tah
+scena: >-
+  Stojíš na Areopagu mezi Athéňany. Ten cizinec mluví dobře a zná i vaše básníky.
+  Teď ale řekl, že Bůh vzkřísil člověka z mrtvých.
+otazka: Co uděláš?
+moznosti:
+  - text: Zasměju se. Mrtví nevstávají.
+    tah: odmítnout to hned
+    zpetna: >-
+      Držíš se toho, co vidí každý: kdo umřel, ten se nevrátí. Epikúros by ti přikývl, podle něj smrtí všechno končí.
+      Pavel ale netvrdil, že se to děje běžně. Tvrdil, že se to stalo jednou. Stačí zkušenost k tomu, abys vyloučil něco, co se mělo stát jen jednou?
+  - text: Řeknu mu, že si ho poslechnu jindy.
+    tah: odložit to
+    zpetna: >-
+      Nechceš se smát, ani hned přikývnout. To je poctivé, pokud to „jindy“ opravdu přijde.
+      Ten cizinec ale zítra může být v jiném městě. Co by ti musel říct, abys ho chtěl slyšet ještě dnes?
+  - text: Zeptám se, proč tomu věří a kdo to viděl.
+    tah: chtít důvody
+    zpetna: >-
+      Ptáš se, na čem to stojí, jako se na athénském náměstí kdysi ptal Sókratés. Pavel by ti odpověděl, že se vzkříšený ukázal mnoha lidem a většina z nich ještě žije.
+      Je svědectví druhých dost dobrý důvod věřit něčemu, co sám neuvidíš?
+  - text: Přidám se k němu.
+    tah: uvěřit
+    zpetna: >-
+      Něco v tom, co říká, tě zasáhlo víc než smích kolem. Podle Skutků to tak udělalo několik lidí, mezi nimi jeden muž z Areopagu a jedna žena.
+      Co tě přesvědčilo: jeho důvody, nebo to, jak o tom mluví? A záleží na tom?
+zdroje: [cep]
