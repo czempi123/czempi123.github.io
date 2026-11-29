@@ -20,6 +20,7 @@ Co se píše (tón, tykání, konvence, prameny), drží `CLAUDE.md` a `docs/sty
 - `skills/atlas-psani/references/uvody.md`: přehled cesty a ostatní úvody s ukázkami a zakázanými otevírkami. Čti, když píšeš nebo reviduješ úvod, první větu kroku nebo zpětnou vazbu.
 - `skills/atlas-psani/references/citaty-a-pribeh.md`: citát jako odpověď na otázku, zkouška zakrytím a fakta vpletená do děje. Čti, když text má citát nebo životopisné údaje.
 - `skills/atlas-psani/references/jako-stroj.md`: znaky strojového textu a co znakem není. Čti při třetím čtení podle Postupu při psaní a při revizi hlasu.
+- `skills/atlas-psani/references/prameny.md`: věrnost prameni ve shrnutí a spojovací větě. Čti, když text shrnuje pramen, dialog nebo studii.
 
 ## Co dělá dobrou knihu
 

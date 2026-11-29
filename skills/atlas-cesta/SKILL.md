@@ -20,6 +20,7 @@ V cestě hlídej hlavně dvě věci, které se v ní opakují deset kroků za se
 5. **Napiš soubory** (návod v `docs/design.md` › Cesta a › Bloky):
    - přehled, kroky, bloky v YAML, závěr, zastánci odpovědí, Návrat a krok se dvěma bloky: `skills/atlas-cesta/references/soubory.md`, než založíš první soubor;
    - text kroků (pramen, citáty, jména, „Kde jsme“, citlivá místa, sazba): `skills/atlas-cesta/references/jak-psat.md`, před prvním krokem;
+   - cesta o smrti, nemoci, křivdě, strachu nebo víře: `skills/atlas-cesta/references/citlive-tema.md`, před prvním krokem a znovu u první obrazovky každého kroku;
    - blok, který právě píšeš: `skills/atlas-cesta/references/bloky-uvazovani.md` (Volba, Odkryj, Změň jednu věc, Spor, Roztřiď, Slož argument), `skills/atlas-cesta/references/bloky-obraz-a-hry.md` (studie a graf, kresba s pohybem, Kdo žil dřív?, hry herny) nebo `skills/atlas-cesta/references/bloky-konec.md` (Zkus to žít, Do hodiny, sebehodnocení, Návrat);
    - stránka velké otázky nebo myšlenkového pokusu: `skills/atlas-cesta/references/stranky.md`.
 6. **Vstupy do cesty:** karta a Kam dál u filozofa cesty, odkaz u velké otázky, na Domů jen jedna doporučená cesta; kam kartu nedávat a kdy použít `nenabizet`, je v `skills/atlas-cesta/references/soubory.md` › Vstupy do cesty.

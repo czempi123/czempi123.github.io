@@ -11,3 +11,4 @@ Chyby, které se při vyplňování dat osob opakovaly, a jak se jim vyhnout.
 - **Poznámka u vztahu jako věta.** Píše se malým písmenem bez tečky a sedí na obou stránkách (u polemiky otázka, o kterou šlo: „je člověk měřítkem všech věcí?“).
 - **YAML:** text s dvojtečkou nebo uvozovkami dej do uvozovek (`proc: "Svobodu vysvětloval na válci: …"`); jednořádkové záznamy `{ … }` drž v tom tvaru, v jakém jsou.
 - **Vzdálené místo** (Kition na Kypru) zvětší výřez mini mapy a zmenší ostatní popisky. Je to v pořádku, jen to zkontroluj na snímku.
+- Medailonek dostane jen to, co nese pramen z `zdroje`: když pramen osobě žádné místo nedává (Lucretius v SEP), medailonek nevznikne a místo se neodhaduje.

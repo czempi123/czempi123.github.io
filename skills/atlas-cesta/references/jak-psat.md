@@ -22,3 +22,5 @@ Pravidla pro text kroků cesty: jak uvést pramen, kdy smí výklad, citáty a p
 - **„Asi“ z podkladů se nesmí ztratit.** „Asi tři sta svitků“ není „přes tři sta“ a „asi pětina“ není „pětina“. Platí i pro popis grafu a pro doporučenou formulaci v podkladovém listu: porovnej ji se sloupcem Tvrzení.
 - **Zájmeno po dvou osobách.** Když věta před „on“ jmenuje dva lidi, napiš jméno.
 - **Sazba.** Nezlomitelnou mezeru za jednopísmenné předložky a spojky nepiš, doplní ji sestavení. Mezi slovo a číslo, které k němu patří („z kroku 6“), napiš `&nbsp;`.
+- Opakování počítej podle klíčových slov každého místa z pramenů (předem, nutné, důkaz, předčasně) napříč kroky i bloky včetně „Co by na to řekli“ a srovnání: shrnutí, které parafrázuje už použitou větu, je další výskyt (celek 10, O: revize přehlédla dvě trojice z Dopisu 98).
+- Délka se kvůli délce nekrátí: zvídavý student si přečte víc (rozhodnutí autora).

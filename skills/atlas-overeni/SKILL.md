@@ -39,3 +39,7 @@ Tady se odvádí všechna pramenná práce, aby studentský text mohl vyprávět
 ## Kdy je hotovo
 
 Každé tvrzení, které se objeví ve studentském textu, má v podkladovém listu typ, zdroj s místem a doporučenou formulaci; každý citát má dílo, místo a překlad; otevřené otázky jsou vypsané pro autora.
+
+## Reference
+
+- `skills/atlas-overeni/references/pasti-overeni.md`: kde ověření v hotových celcích selhalo a jak stáhnout hesla SEP, IEP, Britannicy a Persea. Čti v kroku 2 a znovu před každým záporným tvrzením o autorovi nebo o zlomku.

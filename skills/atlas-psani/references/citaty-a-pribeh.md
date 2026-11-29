@@ -21,6 +21,7 @@ Citát není ozdoba ani doklad, že jsme četli prameny. Je to chvíle, kdy do t
 > ✓ Marcus Aurelius měl nejvíc moci na světě, a přesto počítal s tím, že ho dnes zase někdo rozzlobí. Co si v takové chvíli říká císař? Do zápisníku si napsal, co si má připomenout hned ráno: „…“ Na koho z tvého zítřka by ta věta platila?
 
 Proč: první verze je sbírka, kde každý citát čeká jen na další. Ve druhé citát odpovídá na otázku, kterou si student právě položil, a text se hned vrací k jeho dni.
+- Citát, který končí obrazem, jemuž se celek vyhýbá (spánek a klid v celku o smrti), dostane v datech kratší podobu s vlastním id; komponenta Citát zkracovat neumí a ruční opis by obešel data.
 
 ## Příběh a informace dohromady
 
