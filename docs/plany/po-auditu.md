@@ -39,23 +39,7 @@ Recenze antiky (`docs/revize/recenze-obsahu-2026-11-12.md`) ukázala, že body 1
 
 ### Katalog aktivit
 
-Tučně jsou hotové. Formáty se staví jednou a plní se z dat nebo z YAML; hračky jsou jedinečné a patří jedné myšlence.
-
-| Co cvičí | Aktivity |
-| --- | --- |
-| Rozhodnutí a důvod | **Volba, Změň jednu věc, Spor, Kdo je na tvé straně**; Porota (vyslechneš žalobu a obhajobu, hlasuješ, pak uvidíš, jak to dopadlo: Sókratés, Hus, Galilei, Eichmann); Obhaj opak (dostaneš stranu, se kterou nesouhlasíš, a vybereš její dva nejsilnější důvody) |
-| Vybavení z paměti | Kdo to řekl?; Kdo by to řekl? (dnešní věta, který filozof by ji podepsal); Doplň citát; Co ti zůstalo? (kvíz na konci období s vysvětlením, bez bodů); kartičky v deníku s rozestupem |
-| Odhad a překvapení | **Kdo žil dřív?**; Tipni si (posuvník: kolik let je dělí, kolik lidí v pokusu poslechlo; pak odhalení) |
-| Čas | **Dva životy, osa hlasů**; Seřaď na ose (pět karet do pořadí) |
-| Prostor | **Přehrát život**; Kde to bylo? (klepni do slepé mapy); Cesta knihy (táhni Aristotela z Athén přes Bagdád a Córdobu do Paříže) |
-| Stavba myšlenky | **Slož argument, Roztřiď**; Najdi slabé místo (klepni na premisu, kterou odmítáš, a uvidíš, kdo ji odmítl taky); Páry (pojem a situace, ne pojem a definice); Pravý, nebo podvržený? (citát z internetu: řekl to, nebo ne) |
-| Čtení pramene | **Odkryj**; Úryvek s otázkou (označ větu); Dialog (rozhovor, který se větví) |
-| Obraz a pohyb | **třináct kreseb**, **minutový film** (blok Video: vlastní video z YouTube o dvou částech, mezi nimi prostor na zamyšlení s tipy a vlastními slovy, pod každou částí Video slovy; dostane ho každý celek, rozhodnutí 28. 11. 2026); Příběh v obrazech (čtyři až šest panelů koláže, student sám listuje) |
-| Sluch | Poslechni si (příběh nebo báseň nahlas, s přepisem) |
-| Zkušenost | **Zkus to žít, Stoický týden, Návrat**; Zeptej se tří lidí; minuta s časovačem (pohled shora, Létající člověk se zavřenýma očima) |
-| Tvorba | Napiš s formou (ceník, heslo, zákon pro partu, dopis filozofovi); Totéž znovu (stejné třídění před výkladem a po něm) |
-| Vlastní čísla | **Spočítej si den**; další počítadla z vlastního života (kolik z toho, co víš, jsi viděl sám) |
-| Sbírání | deník jako zápisník (fáze 1, K6) |
+Katalog (tučně hotové aktivity) má od úklidu jediný domov v `skills/atlas-cesta/references/aktivity.md` › Katalog aktivit (`uklid-v1`, 29. 11. 2026).
 
 ### Hračky podle období (výhled)
 
@@ -68,22 +52,7 @@ Tučně jsou hotové. Formáty se staví jednou a plní se z dat nebo z YAML; hr
 
 ### Pravidla pestrosti
 
-Platí od celku 11; do skillů je zapíše `uklid-v1`. Kopie je v `docs/plany/stredovek.md` › Po auditu.
-
-1. Cesta má aspoň čtyři různé druhy aktivit a aspoň jednu hračku. Žádný formát víc než dvakrát.
-2. Dvě cesty po sobě nemají stejnou kostru; Spor už není povinný v každé.
-3. Každé období přinese aspoň dva formáty, které předchozí nemělo.
-4. Stránka osoby nemá vždy totéž: malou aktivitu z dat vybírá atlas podle toho, co je u člověka zajímavé (překvapivý současník: Kdo žil dřív?; daleká cesta: Kde to bylo?; slavná věta: Kdo to řekl?), a sousední stránky se liší.
-5. V každé cestě student aspoň jednou čte, rozhoduje, něčím hýbe a něco si vybavuje.
-6. V každé cestě je aspoň jedna aktivita z každé čtveřice: vytvoř, spočítej o sobě, zažij, hádej a zjisti.
-7. První čin přijde do 120 slov a první obrazovka je scéna nebo otázka na studenta. Kde je scéna daleko (úředník, královský dvůr), začíná cesta studentem.
-8. Než vznikne pole na psaní, zkusí se z nápadu udělat hra: hádat, skládat, hledat chybu, tvořit s formou (ceník, heslo, dopis, zákon).
-9. Závěr cesty má pokaždé jinou formu (pravidlo, rada kamarádovi, dopis, „dřív a teď“, otázka, kterou si odnáším, místo na škále); vždy otevřený a do deníku.
-10. Poslední krok je jedna obrazovka: studentovy odpovědi a kdo stál s ním, jako lístek do deníku. Ostatní zastánci jsou na rozkliknutí.
-11. Portrét má formu podle života (zpověď, dopisy, námitka a odpověď, rozhovor), ne jednu kostru; aspoň jedna hračka na portrét.
-12. Aspoň jednou v cestě totéž znovu po výkladu, aby student viděl vlastní posun; kde to jde, příběh na pokračování přes všechny kroky.
-13. Každý typ stránky (i směr, tradice, období) má místo k činu aspoň jednou za 250 slov.
-14. Důvod jít dál, který není povinnost: sbírka v deníku, vstupy na pět minut (pokusy) viditelné z Domů, volba, kudy cestou jít.
+Platí od celku 11. Čtrnáct pravidel má od úklidu jediný domov v `skills/atlas-cesta/references/aktivity.md` › Pravidla pestrosti (`uklid-v1`, 29. 11. 2026); čísla pravidel, na která odkazují plány, zůstala stejná.
 
 ### Větve
 
@@ -98,7 +67,7 @@ Platí od celku 11; do skillů je zapíše `uklid-v1`. Kopie je v `docs/plany/st
 
 ## Fáze 3: úklid
 
-Jako ve verzi 1: skilly do 8 kB s referencemi, `pouceni.md` na tři části, krátké plány větví, katalog modelů (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5; v `docs/plan.md` opravený už v A0). Navíc: katalog aktivit a pravidla pestrosti jako reference skillu `atlas-cesta`, rozpis aktivit jako povinná část plánu období ve skillu `atlas-obdobi`, pravidlo rytmu vět v `atlas-psani` (audit, nález 5). Model: Fable 5.2 · high.
+**Hotovo (uklid-v1)**, 29. 11. 2026; stav popisuje `docs/plan.md` › Sada skillů a CLAUDE.md. Jako ve verzi 1: skilly do 8 kB s referencemi, `pouceni.md` na tři části, krátké plány větví, katalog modelů (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5; v `docs/plan.md` opravený už v A0). Navíc: katalog aktivit a pravidla pestrosti jako reference skillu `atlas-cesta`, rozpis aktivit jako povinná část plánu období ve skillu `atlas-obdobi`, pravidlo rytmu vět v `atlas-psani` (audit, nález 5). Model: Fable 5.2 · high.
 
 ## Fáze 4: středověk s rozpisem aktivit
 
