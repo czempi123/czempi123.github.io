@@ -505,7 +505,7 @@ Všechny jsou vymyšlené, uvedené „Představ si…“, bez jmen a bez skute�
 3. *Nikdo by nepoznal, kdo propisku upustil a kdo ne.* (Jde o strach z poznámky, nebo o to, co si o tom myslíš? Epiktétos.)
 4. *Ten, kdo to navrhl, ti před měsícem pomohl, když ses nemohl bránit.* (Věrnost partě proti tomu, co chceš sám.)
 
-Změň jednu věc už v cestě 5 je (krok 6); tady je v sedmém kroku, ne první blok, a s jinou otázkou. Pravidlo „první bloky se neopakují“ to nečeší; „žádný formát víc než dvakrát“ drží (oddíl i).
+Změň jednu věc už v cestě 5 je (krok 6); tady je v sedmém kroku, ne první blok, a s jinou otázkou. Pravidlo „první bloky se neopakují“ se ho netýká; „žádný formát víc než dvakrát“ drží (oddíl i).
 
 ### Zastánci (krok 8, samostatný krok)
 
@@ -528,3 +528,81 @@ Nejsilnější věta celku pro tenhle krok (pracovně): ten, kdo první napíše
 3. **Výmluva doma.** Kamarádi jedou na koncert do jiného města. Rodiče by tě nepustili, a tak navrhnou, ať doma řekneš, že spíš u jednoho z nich. (Augustin a lež matce v přístavu, V, 8, 15; portrét, kapitola 3.)
 
 Každý případ má jinou stránku otázky: 1 je vůle sama se sebou, 2 je parta a škoda někomu jinému, 3 je parta a lež někomu blízkému. Případ 2 se dotýká studenta, kterému se něco takového stalo; zpětná vazba Návratu proto mluví o tom, kdo píše, ne o tom, jak se cítí ona.
+
+## h) Stránka období Středověk · hotovo
+
+### Scéna: překladatelé v Bagdádu (oprava proti plánu)
+
+**Plán chtěl „překladatele v bagdádském Domě moudrosti“. To neobstojí.** SEP „Greek Sources in Arabic and Islamic Philosophy“ (C. D'Ancona, rev. 23. 3. 2026, četl nástroj WebFetch) píše, že dvorní knihovnu nelze pokládat za instituční středisko překladů z řečtiny do arabštiny; mezi první skupinou překladatelů a dvorem byl ale úzký vztah. Britannica „Bayt al-Hikmah“ (WebFetch) mluví o královské knihovně abbásovských chalífů v Bagdádu, kde pracovali opisovači a knihaři; vrchol měla za al-Ma'múna (813–833). Že v ní sídlila překladatelská akademie, je obraz z populárních knih (D. Gutas, *Greek Thought, Arabic Culture*, 1998, ho vyvrací; Gutase znám jen z citací, např. historyofinformation.com).
+
+**Doporučená scéna (doložená, bez jmen):** V Bagdádu 9. století pracuje otec se synem, křesťanský lékař a jeho syn. Nad Aristotelovou knihou O vyjadřování se dělí o práci: otec ji převádí z řečtiny do syrštiny, syn ze syrštiny do arabštiny. Za překlady platí chalífové a velmoži; jejich knihovna, Dům moudrosti, má vlastní opisovače a knihaře.
+
+| # | Tvrzení | Typ | Zdroj | Formulace |
+| --- | --- | --- | --- | --- |
+| 1 | Hunajn ibn Isháq (zemř. 873), nestoriánský křesťan, lékař a učenec; jeho syn Isháq ibn Hunajn (zemř. 911) s ním spolupracoval na lékařství i překladech | doložený fakt | SEP D'Ancona („the Nestorian Christian physician and scientist Hunayn ibn Ishaq (d. 873)“) | „křesťanský lékař a jeho syn“ (bez jmen) |
+| 2 | Hunajn přeložil O vyjadřování do syrštiny, Isháq pořídil arabský překlad | doložený fakt | SEP D'Ancona | jak výš |
+| 3 | Syrské překlady vznikaly hlavně v abbásovském Bagdádu | doložený fakt | SEP D'Ancona („mostly in the ʿAbbasid capital of Baghdad“) | „v Bagdádu“ |
+| 4 | Dům moudrosti je královská knihovna chalífů, s opisovači a knihaři; vrchol za al-Ma'múna 813–833 | doložený fakt | Britannica „Bayt al-Hikmah“ | „jejich knihovna, Dům moudrosti“ |
+| 5 | Kontext překladů vytvořil al-Ma'mún svým výkladem islámu a role chalífy | výklad | SEP D'Ancona | jen pro perex, ne pro scénu |
+
+Scéna neopakuje žádný portrét (Avicenna a Averroes přijdou s celkem 14 a Aristotelova „Cesta knihy“ je hra celku 14, ne scéna). Obraz: oddíl j.
+
+### Kotvy (`udalosti.yaml`, `druh: kotva`, K2)
+
+```yaml
+# Období 3 (celek 11, P6: docs/podklady/celek-11.md › h)
+- { id: vypleneni-rima, nazev: Gótové vyplení Řím, od: 410, obdobi: [2, 3], misto: rim, druh: kotva, zdroj: britannica-sack-of-rome }
+- { id: korunovace-karla, nazev: Korunovace Karla Velikého císařem, od: 800, obdobi: [3], misto: rim, druh: kotva, zdroj: britannica-leo-iii }
+- { id: dum-moudrosti, nazev: Dům moudrosti v Bagdádu, od: 813, do: 833, obdobi: [3], druh: kotva, zdroj: britannica-bayt-al-hikmah }
+- { id: velke-schizma, nazev: Rozkol mezi západní a východní církví, od: 1054, obdobi: [3], druh: kotva, zdroj: britannica-schism-1054 }
+- { id: krizove-vypravy, nazev: Křížové výpravy, od: 1095, do: 1291, obdobi: [3], druh: kotva, zdroj: britannica-crusades }
+- { id: prvni-univerzity, nazev: "První univerzity: Bologna, Paříž, Oxford", od: 1088, do: 1200, obdobi: [3], druh: kotva, zdroj: britannica-university }
+- { id: cerna-smrt, nazev: Černá smrt v Evropě, od: 1347, do: 1351, obdobi: [3], druh: kotva, zdroj: britannica-black-death }
+```
+
+| Kotva | Co pramen říká | Poznámka |
+| --- | --- | --- |
+| 410 | Vizigóti Alaricha vstoupili do Říma 24. 8. 410 a tři dny plenili; Boží obec, započatá 413, dala události velkou část jejího symbolického významu (Britannica „Sack of Rome 410“) | Augustin sám: Retractationes II, 43, 1. Okno období 2 sahá do roku 550 a období 3 začíná rokem 400 (`obdobi.yaml`), proto `[2, 3]` jako u sesazení posledního západořímského císaře |
+| 800 | Lev III. korunoval Karla císařem 25. 12. 800 v bazilice svatého Petra v Římě (Britannica „Saint Leo III“) | |
+| 813–833 | vrchol knihovny za al-Ma'múna (Britannica „Bayt al-Hikmah“) | plán měl „9. století“; kotva potřebuje rok, rozpětí vlády al-Ma'múna je doložené. Název „Dům moudrosti v Bagdádu“, ne „překladatelská akademie“ |
+| 1054 | papež Lev IX. a patriarcha Michael Kerullarios se vzájemně exkomunikovali; událost uspíšila konečné rozdělení (Britannica „Schism of 1054“) | Podle běžného výkladu (neověřeno, Britannica to v textu, který WebFetch vrátil, neuvádí) vyhlásili exkomunikaci papežovi legáti v Konstantinopoli. Do názvu kotvy stačí „Rozkol“; podrobnost patří stránce křesťanství (P6N ověří) |
+| 1095–1291 | „between 1095, when the First Crusade was launched, and 1291“; koncil v Clermontu svolal Urban II. 18. 11. 1095; 1291 vyhnání latinských křesťanů ze Sýrie (Britannica „Crusades“) | plán měl 1096 (odchod vojsk); pramen dává 1095. Doporučuji 1095, drží se zdroje. Pád Akkonu Britannica v textu nejmenuje |
+| 1088–1200 | Bologna „late in the 11th century“, Paříž 1150–1170, Oxford „well established by the end of the 12th century“ (Britannica „University“) | 1088 je tradiční rok Boloně, Britannica ho v textu nedává: doporučuji `od: 1088` jen s poznámkou v YAML, nebo `od: 1100` (konec 11. století). Rozhodnutí v oddílu k |
+| 1347–1351 | „between 1347 and 1351“ (Britannica „Black Death“) | podíl mrtvých Britannica v tom textu neuvádí; do názvu ne |
+
+### Věty k otázkám doby (pracovní; P8 je dopíše)
+
+Ověřené pro tento celek jsou jen věty o Augustinovi. Ostatní stojí na hesle, které jsem otevřel dnes (zdroj v závorce); P6 celků 12 až 15 je mohou zpřesnit, P8 je smí použít v tomhle znění.
+
+- **4 Jsem svobodný?** V zahradě v Miláně zjistil Augustin, že vůle neposlouchá ani sama sebe: chtěl, a nemohl. Středověk se pak přel, kolik člověk zmůže sám a kolik mu musí dát Bůh. (Vyznání VIII; SEP Augustine. Odkaz na cestu 10.)
+- **3 Má život smysl?** Boëthius čekal ve vězení na popravu a napsal rozhovor s Filozofií o tom, co člověku zůstane, když přijde o všechno. Středověk tu knihu četl ve školách a překládal do skoro všech svých jazyků. (SEP „Boethius“, J. Marenbon, rev. 14. 10. 2026: vězení, poprava asi 526, překlady skoro do všech středověkých jazyků, školní četba od 9. do 12. století.)
+- **10 Proč nás něco dojímá?** Hildegarda z Bingenu měla vidění od dětství a ke svým básním skládala hudbu. (Britannica „Saint Hildegard“: vidění od dětství, hudba ke všem 77 básním sbírky Symphonia.) Druhá věta (Boëthius a hudba) až s celkem 12: SEP Boethius o De institutione musica nic neříká.
+- **9 Je Bůh?** Anselm z Canterbury hledal jediný důkaz, který by k ničemu dalšímu nepotřeboval a přesvědčil i blázna, který „v srdci říká: Bůh není“. (SEP „Saint Anselm“, T. Williams, rev. 16. 7. 2023.) Tomáš a jeho pět cest až s celkem 13.
+- **7 Jak poznám, co je pravda?** Když se Aristotelés vrátil do Evropy přes arabské překlady, musel středověk odpovědět, co dělat, když rozum říká něco jiného než víra. Averroes z Córdoby tvrdil, že pravda pravdě neodporuje. (SEP „Ibn Rushd“, R. Pasnau, rev. 20. 8. 2025: „truth does not oppose truth“, Rozhodující pojednání.) Pozor na rozšířenou „dvojí pravdu“: SEP Averroovi takovou nauku nepřipisuje, mluví o latinských averroistech.
+- **2 Co je správné a co dlužím druhým?** Jan Hus byl v Kostnici odsouzen za kacířství a 6. 7. 1415 upálen. (Britannica „Jan Hus“.) Že odmítl odvolat, Britannica v textu, který jsem měl, neříká; ověří P6 celku 15, do té doby věta jen s tím, co je výš.
+
+### Mezitím jinde: Šankara
+
+V Indii učil v 8. století Šankara, že naše nejhlubší já, átman, je totéž co brahman, jediná skutečnost všeho. Svět, který vidíme, podle něj není přelud, ale ani druhá skutečnost vedle ní: je tím, jak se ta jediná jeví.
+
+Zdroj: SEP „Śaṅkara“ (N. Dalal, 4. 10. 2021, WebFetch): „flourished during the eighth century CE“ (jiné návrhy 788–820, 700–750); átman je čisté vědomí, numericky totožné s brahmanem; svět je „objective but less-than-real appearance“, ne druhá skutečnost. Plán chce dvě věty bez odkazu; Šankara v datech není a nepřibude.
+
+### Mapa a čas na stránce
+
+`mapa: { rok: 386, osoba: augustin }` (Milán v roce zahrady; Augustin je jediný člověk období v datech). Po celku 14 zvážit Córdobu s Averroem (plán celku, Co zůstává na později).
+
+### Nové prameny (`zdroje.yaml`, K2)
+
+```yaml
+  - { id: britannica-sack-of-rome, druh: encyklopedie, nazev: "Sack of Rome (410)", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/event/Sack-of-Rome-410", overeno: 2026-11-29, poznamka: "Přes WebFetch. Alarichovi Vizigóti vstoupili do Říma 24. 8. 410, tři dny plenili; Augustinova Boží obec (od 413) dala události symbolický význam." }
+  - { id: britannica-leo-iii, druh: encyklopedie, nazev: "Saint Leo III", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Saint-Leo-III", overeno: 2026-11-29, poznamka: "Přes WebFetch. Korunoval Karla Velikého císařem 25. 12. 800 v bazilice svatého Petra." }
+  - { id: britannica-bayt-al-hikmah, druh: encyklopedie, nazev: "Bayt al-Hikmah", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/place/Bayt-al-Hikmah", overeno: 2026-11-29, poznamka: "Přes WebFetch. Královská knihovna abbásovských chalífů v Bagdádu, opisovači a knihaři; vrchol za al-Ma'múna (813–833), s knihovnou spojen al-Chwárizmí." }
+  - { id: britannica-schism-1054, druh: encyklopedie, nazev: "Schism of 1054", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/event/Schism-of-1054", overeno: 2026-11-29, poznamka: "Přes WebFetch. Vzájemná exkomunikace papeže Lva IX. a patriarchy Michaela Kerullaria, uspíšila konečné rozdělení; den neuvádí." }
+  - { id: britannica-crusades, druh: encyklopedie, nazev: "Crusades", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/event/Crusades", overeno: 2026-11-29, poznamka: "Přes WebFetch. Koncil v Clermontu 18. 11. 1095; mezi 1095 a 1291 mnoho výprav; 1291 vyhnání latinských křesťanů ze Sýrie; Jeruzalém dobyt v červenci 1099." }
+  - { id: britannica-university, druh: encyklopedie, nazev: "University", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/university", overeno: 2026-11-29, poznamka: "Přes WebFetch. Bologna koncem 11. století, první pravá univerzita na Západě; Paříž 1150–1170; Oxford ustálený do konce 12. století." }
+  - { id: britannica-black-death, druh: encyklopedie, nazev: "Black Death", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/event/Black-Death", overeno: 2026-11-29, poznamka: "Přes WebFetch. Pandemie v Evropě 1347–1351, poměrně víc obětí než kterákoli známá epidemie nebo válka do té doby." }
+  - { id: sep-arabic-greek, druh: encyklopedie, nazev: "Greek Sources in Arabic and Islamic Philosophy", autor: "Cristina D'Ancona", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/arabic-islamic-greek/", overeno: 2026-11-29, poznamka: "Rev. 23. 3. 2026, přes WebFetch. Dvorní knihovna nebyla institučním střediskem překladů; Hunajn ibn Isháq (zemř. 873), nestoriánský křesťan a lékař, se synem Isháqem (zemř. 911); O vyjadřování: otec do syrštiny, syn do arabštiny; syrské překlady hlavně v Bagdádu." }
+  - { id: sep-shankara, druh: encyklopedie, nazev: "Śaṅkara", autor: "Neil Dalal", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/shankara/", overeno: 2026-11-29, poznamka: "4. 10. 2021, přes WebFetch. Působil v 8. století; átman je čisté vědomí, totožné s brahmanem; svět je skutečný jev, ale méně než skutečnost, ne druhá skutečnost." }
+```
+
+Prameny k otázkám doby (SEP Boethius, Anselm, Ibn Rushd; Britannica Hildegard a Hus) zapíše P8 až s textem, který je opravdu použije.
