@@ -39,3 +39,52 @@ Ověřeno 29. 11. 2026 v kroku P6N celku 11 „Proč dělám, co nechci?“. Str
 
 - `mk-1-15`: „Naplnil se čas a přiblížilo se království Boží. Čiňte pokání a věřte evangeliu.“ (Mk 1, 15, ČEP)
 - `tacitus-annales-15-44`: vlastní převod, `bezOsoby: true`, `autor: Tacitus` (Tacitus v `lide.yaml` není a nepřibude): „Ten, od něhož mají jméno, Kristus, byl za vlády Tiberia popraven místodržitelem Pontiem Pilátem.“ Latinsky: „auctor nominis eius Christus Tibero imperitante per procuratorem Pontium Pilatum supplicio adfectus erat“. Pozn.: Tacitus píše „procurator“; Pilátův přesný úřední titul jsem neověřoval, proto do převodu i do textu „místodržitel“.
+
+## b) Církev a její šíření do 4. století · hotovo
+
+Stránka potřebuje jen oblouk: z hrstky Ježíšových žáků se za tři sta let stane víra, kterou císař předepíše všem. Konstantin a Theodosius jsou dva body toho oblouku, ne kapitola.
+
+| # | Tvrzení | Typ | Zdroj a místo | Doporučená formulace pro studenty |
+| --- | --- | --- | --- | --- |
+| b1 | Pavel nesl víru mezi ne-Židy po městech Středomoří | doložený fakt | Britannica „Christianity“, oddíl o misiích (výpis vyhledávání: „The apostle Paul became the missionary to the Gentile world“); Sk 17 | „Pavel ji nesl po městech říše i k lidem, kteří nebyli Židé.“ Tarsus a Pavlův život jsem neověřoval: do textu ne |
+| b2 | Nejstarší křesťanské texty jsou Pavlovy dopisy; evangelia jsou mladší | doložený fakt | Britannica „Gospel“ | „Nejstarší křesťanské texty nejsou evangelia, ale Pavlovy dopisy obcím ve městech říše.“ |
+| b3 | Roku 64 Nero svedl požár Říma na křesťany a dal je krutě popravit | pramen | Tacitus, Letopisy XV, 44 („abolendo rumori Nero subdidit reos…“) | „Když roku 64 hořel Řím, svedl to císař Nero na křesťany.“ Způsoby poprav do textu ne |
+| b4 | Pronásledování nebylo stálé; celoříšská přišla za Decia (249–251) a za Diokleciána od 303, Galerius v něm pokračoval do 311 | doložený fakt | Britannica „Christianity“, oddíl o vztahu k římské vládě (výpis: systematické pronásledování, Galerius do 311); Decius podle výpisu vyhledávání (World History Encyclopedia), neověřeno v referenčním díle | „Pronásledování přicházela ve vlnách. Poslední a nejtvrdší začala roku 303.“ Decia do textu nedávat |
+| b5 | 28. 10. 312 porazil Konstantin u Milvijského mostu Maxentia; Eusebios vypráví o znamení na nebi s nápisem „V tomto znamení zvítězíš“ | doložený fakt; znamení tradované | Britannica „Major events in the life of Constantine I“ | „Roku 312 zvítězil Konstantin u Milvijského mostu. Vypráví se, že předtím uviděl na nebi kříž a slova: V tomto znamení zvítězíš.“ Eusebios říká „křesťanský symbol“; „kříž“ je zjednodušení, doporučuji „křesťanské znamení“ |
+| b6 | 313 Konstantin a Licinius: tolerance křesťanství, svoboda uctívat jakéhokoli boha, vrácení zabaveného majetku; **ne** státní náboženství | doložený fakt | Britannica „Edict of Milan“ | „Roku 313 dovolili dva císaři křesťanům i všem ostatním uctívat, koho chtějí.“ |
+| b7 | 325 Konstantin svolal koncil do Nikaie kvůli sporu o to, jestli je Ježíš Bůh (Areios), a koncil sepsal vyznání víry | doložený fakt | Britannica „Major events…“ (325, ariánství); souhrn Britannica „Constantine I“ | „Roku 325 svolal biskupy do Nikaie, aby rozhodli, kým Ježíš je.“ |
+| b8 | 11. 5. 330 Konstantin vysvětil Konstantinopol jako nové hlavní město | doložený fakt | Britannica „Major events…“ | „Roku 330 založil na místě Byzantia nové hlavní město, Konstantinopol.“ Souhrn Britannicy má u přejmenování rok 324 (rozhodnutí), vysvěcení 330: do textu a do `mista` rok 330 |
+| b9 | Konstantina pokřtili až na smrtelném loži 337 | tradovaný / doložený | výpis vyhledávání (Wikipedie s odkazy); Britannica jsem neotevřel | do textu nedávat |
+| b10 | 28. 2. 380 Theodosius vydal edikt: katolíkem je jen ten, kdo vyznává víru z Nikaie, a vyznání má zavazovat všechny poddané; podle Britanniky ho přitom silou neprosazoval | doložený fakt | Britannica „Theodosius I“ | „Roku 380 nařídil císař Theodosius všem poddaným jednu víru.“ Zákazy pohanských kultů 391–392 jsem neověřil (Britannica je v textu nemá): do textu ne |
+| b11 | Augustin (354–430) vyrostl už v křesťanské říši: matka Monika křesťanka, sám pokřtěn 387 v Miláně, biskup v Hippo; po vyplenění Říma 410 psal Boží obec | doložený fakt | `docs/podklady/celek-11.md` › b, c, h (SEP Augustine, Vyznání IX, Britannica Sack of Rome) | „Augustin se narodil roku 354, kdy už byli křesťané císaři.“ Pozor: Konstantinovi synové; Julián (361–363) byl pohan. Doporučuji „kdy už byla křesťanská víra víra císařů“ nepsat a říct jen, že vyrostl v říši, kde se křesťané už nebáli |
+
+**Oblouk do jedné věty (návrh pro odstavec):** „Ještě roku 303 je císař dával popravovat. O deset let později jim jiný císař dovolil svobodně se scházet a roku 380 předepsal jejich víru všem.“ Ověřeno b4, b6, b10.
+
+**Co stránka neříká:** že Konstantin udělal z křesťanství státní náboženství (b6: ne), že se pohané „obrátili“ najednou, počty mučedníků.
+
+## c) Rozkol 1054 · hotovo
+
+**Otázka zadání:** kdo koho exkomunikoval a byli to papežovi legáti po smrti Lva IX.? **Ano.** Podrobně:
+
+| # | Tvrzení | Typ | Zdroj a místo | Doporučená formulace |
+| --- | --- | --- | --- | --- |
+| c1 | Papež Lev IX. poslal do Konstantinopole tři legáty: kardinála Humberta, kancléře Fridricha Lotrinského a arcibiskupa Petra z Amalfi | doložený fakt | Catholic Encyclopedia (1911), „Michael Caerularius“; Wikipedie (rozcestník) totéž | jména do textu ne; „papežovi vyslanci“ |
+| c2 | Lev IX. zemřel 19. 4. 1054 v Římě, když legáti byli v Konstantinopoli | doložený fakt | Britannica „Saint Leo IX“ (výpis vyhledávání: „died April 19, 1054, Rome“); Wikipedie „Michael I Cerularius“ (zprávu dostali brzy po příjezdu) | „Papež, který je poslal, mezitím zemřel.“ |
+| c3 | 16. 7. 1054 při bohoslužbě položili legáti v Hagii Sofii na oltář bulu, která exkomunikovala patriarchu Michaela Kerullaria a jeho stoupence | doložený fakt | Britannica „Humbert of Silva Candida“ (16. 7. 1054, oltář Hagie Sofie, exkomunikace patriarchy jako heretika); Church History (Cambridge), článek „Rethinking the Schism of 1054“ (výpis: bula proti Kerullariovi a jeho stoupencům na hlavním oltáři); Catholic Encyclopedia | „Roku 1054 položili papežovi vyslanci v Hagii Sofii na oltář listinu, která patriarchu vylučovala z církve.“ |
+| c4 | Platnost buly: legát jedná z moci papeže; po jeho smrti jeho pověření sporné | výklad | Wikipedie „Humbert“ (výpis: „unaware that Pope Leo had died“ — rozporné s c2); spor o platnost jsem v referenčním díle nečetl | do textu jen fakt, že papež byl mrtvý; o platnosti nic. Zda Humbert o smrti věděl, prameny podle výpisů líčí různě: do textu ne |
+| c5 | Patriarcha se synodou (21 biskupů) pak dal do klatby listinu i její autory, tedy legáty; 20. 7. 1054 | doložený fakt | deklarace 7. 12. 1965 („legates who then became the object of a similar sentence pronounced by the patriarch and the Synod of Constantinople“); datum 20. 7. podle A. A. Vasiljeva, Dějiny Byzantské říše, kap. VI (výpis vyhledávání, digitální knihovna UW–Madison) | „Patriarcha odpověděl stejně: vyloučil je.“ Den do textu ne |
+| c6 | Vzájemně se tedy **nevyloučili papež a patriarcha**, ale legáti patriarchu a patriarcha legáty | doložený fakt | deklarace 1965 (bod 2) | Britannica „Schism of 1054“ (oddíl h podkladů celku 11) píše o vzájemné exkomunikaci papeže a patriarchy. To je zkratka: papež byl mrtvý a patriarcha papeže nevyloučil |
+| c7 | Klatby mířily na osoby, ne na církve, a neměly přerušit společenství Říma a Konstantinopole | doložený fakt (výklad obou církví) | deklarace 1965, bod 3 | „Nikdo z nich tehdy nechtěl rozdělit církev.“ |
+| c8 | Ke skutečnému rozdělení vedly pozdější události a nedostatek porozumění a důvěry | doložený fakt (výklad obou církví) | deklarace 1965, bod 4C; Britannica „Schism of 1054“ (událost rozdělení uspíšila) | „Rozdělení přišlo pomalu a rok 1054 se stal jeho symbolem.“ Křížové výpravy (vyplenění Konstantinopole 1204) jsem pro tento celek neověřoval: do textu ne |
+| c9 | 7. 12. 1965 papež Pavel VI. a patriarcha Athenagoras „odstranili z paměti“ exkomunikace roku 1054; samo to rozdíly neodstraňuje | doložený fakt | deklarace 1965, body 4B a 5 | „Roku 1965 papež a patriarcha klatby z roku 1054 společně vzali zpět. Jedna církev z toho znovu nevznikla.“ |
+
+**Věta pro kotvu `velke-schizma`** (`udalosti.yaml`, K2): název zůstává „Rozkol mezi západní a východní církví“, `od: 1054`, `zdroj: vatican-1965` (místo nebo vedle `britannica-schism-1054`). Pokud kotva nese popisek: „Papežovi vyslanci v Konstantinopoli vyloučili z církve patriarchu a on je. Z hádky vyrostlo rozdělení na katolíky a pravoslavné.“ `misto` doporučuji `konstantinopol` (nové místo, oddíl i, otázka 4); když nepřibude, bez místa.
+
+**Věty pro stránku (návrh):** „V létě roku 1054 vešli papežovi vyslanci v Konstantinopoli do chrámu Hagia Sofia a položili na oltář listinu, která vylučovala patriarchu z církve. Papež, který je poslal, byl tou dobou tři měsíce mrtvý. Patriarcha se svými biskupy odpověděl stejně a vyloučil je.“
+
+**Pramen do `zdroje.yaml`:**
+
+```yaml
+  - { id: vatican-1965, druh: pramen, nazev: "Společná katolicko-pravoslavná deklarace (7. 12. 1965)", autor: "Pavel VI. a Athenagoras I.", dilo: "The Holy See (vatican.va), anglicky a francouzsky", url: "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html", overeno: 2026-11-29, poznamka: "Četl jsem celý text. Bod 2: roku 1054 vyslovili legáti Římského stolce pod vedením kardinála Humberta exkomunikaci patriarchy Michaela Kerullaria a dvou dalších; legáti pak propadli podobnému výroku patriarchy a synody Konstantinopole. Bod 3: klatby mířily na osoby, ne na církve, a neměly přerušit společenství. Bod 4B: odstraňují je z paměti a ze středu církve. Bod 5: tím rozdíly nekončí." }
+  - { id: britannica-humbert, druh: encyklopedie, nazev: "Humbert of Silva Candida", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Humbert-of-Silva-Candida", overeno: 2026-11-29, poznamka: "Přes WebFetch. 16. 7. 1054 nechal na oltáři Hagie Sofie bulu, která exkomunikovala patriarchu Michaela jako heretika; odpověď patriarchy heslo neuvádí." }
+```
