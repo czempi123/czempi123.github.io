@@ -280,3 +280,25 @@ Souřadnice přibližné (historické jádro u Hagie Sofie), Pleiady jsem nedohl
   - { id: britannica-theodosius, druh: encyklopedie, nazev: "Theodosius I", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Theodosius-I", overeno: 2026-11-29, poznamka: "Přes WebFetch. Edikt z 28. 2. 380: katolíky jsou jen ti, kdo věří v soupodstatnost Otce, Syna a Ducha svatého; vyznání závazné pro všechny poddané, silou ho však neprosazoval." }
   - { id: britannica-hus, druh: encyklopedie, nazev: "Jan Hus", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Jan-Hus", overeno: 2026-11-29, poznamka: "Jen výpis vyhledávání. Odmítl odvolat, 6. 7. 1415 v Kostnici odsouzen a upálen; luterskou reformaci předešel o celé století. Celek 15 heslo otevře celé." }
 ```
+
+## i) Otevřené otázky pro autora · hotovo
+
+Prázdná odpověď znamená souhlas s doporučením. **U otázky 2 (stažení obrázku) ne.** Nové osoby P6N nenavrhuje.
+
+1. **Vazba lidí na tradici novým polem `nabozenstvi` u osoby** (oddíl f): Augustin `tradice: zapadni` a `nabozenstvi: [krestanstvi]`; stránka tradice vypíše své lidi sama komponentou `LideTradice` a portrét i medailonek na ni povedou z Kam dál. Postaví P7 spolu s Augustinem. Doporučuji ano.
+   Odpověď:
+2. **Stáhnout Raffaelův karton Pavel káže v Athénách** (Commons, public domain, 1536 × 1182 px, 1,3 MB, Royal Collection) pro scénu Areopag; zmenšit na šířku 1200 px. Do té doby je Příběh bez obrázku. **Prázdná odpověď tady souhlas není.**
+   Odpověď:
+3. **Roztřiď „To doloží historik / To je věc víry“** v oddílu o Ježíšovi, s kartou „Jeho žáci byli přesvědčení, že vstal z mrtvých“, která patří historikovi (rozdíl mezi „věřili, že“ a „je to tak“). Zpětná vazba bez správného koše jako na stránce Co je náboženství?, jen s vysvětlením. Doporučuji ano.
+   Odpověď:
+4. **Kotva `velke-schizma` se zdrojem `vatican-1965` a místem `konstantinopol`** (K2); popisek v oddílu c. Britannica zkracuje na „papež a patriarcha“, deklarace obou církví říká přesně, kdo koho vyloučil. Doporučuji ano.
+   Odpověď:
+5. **Barva stránky středověku:** `obdobi: [3, 2]` (stránka patří k náboženství doby celku 11, scéna je z období 2). Judaismus má `[2]`. Doporučuji `[3, 2]`.
+   Odpověď:
+6. **Scéna Pavel na Areopagu** (Sk 17) místo jiných kandidátů: dopis Plinia Mladšího Trajánovi o křesťanech v Bithýnii (nekřesťanský pohled zvenku, ale úřednická scéna) nebo Konstantin u Milvijského mostu (tradovaný zázrak, válka). Areopag má epikurejce a stoiky, které student zná, a sám nese čtení věřícího i nevěřícího. Doporučuji Areopag.
+   Odpověď:
+
+## Pro skill atlas-overeni
+
+- Britannica u rozkolu 1054 píše „vzájemná exkomunikace papeže a patriarchy“; papež byl tou dobou mrtvý a patriarcha vyloučil legáty. U sporné události z dějin církve hledej i společný dokument obou stran (tady deklarace 1965 na vatican.va), který říká, kdo koho a proč; referenční heslo bývá zkratka.
+- WebFetch Britanniky padá na hesla o Konstantinovi a Konstantinopoli (client_error), seznam „Major events in the life of …“ a souhrn hesla projdou aspoň ve výpisu vyhledávání. Bible v ČEP jde z Macu přes `curl` na `obohu.cz/bible/index.php?styl=CEP&k=<kniha>&kap=<kapitola>` (kniha zkratkou bez mezery: Mk, L, J, Sk, 1K); text kapitoly začíná číslem verše, komentáře stránky za ním odřízni.
