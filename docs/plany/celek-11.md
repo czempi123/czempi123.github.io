@@ -9,10 +9,10 @@ Celek 11 otevírá středověk. Staví cestu 10 z katalogu (`docs/architektura.m
 | Krok | Co | Model | Stav |
 | --- | --- | --- | --- |
 | P6 | Podklady: převzetí `docs/podklady/film-0-hrusky.md`, Augustinova data, místa a vztahy, příběhy a citáty, úryvky z Vyznání pro Úryvek s otázkou, Spor s Epiktétem, současný případ, scéna a kotvy stránky období, návrh cesty a portrétu | Opus 5.5 · high s vyhledáváním, skill `atlas-overeni` | hotovo 29. 11. 2026 (`docs/podklady/celek-11.md`) |
-| P6N | Křesťanství: podklady a text stránky `/nabozenstvi/krestanstvi/` ze šablony tradice (Ježíš, církev, rozdělení 1054, výhled k reformaci; vazba Augustin) | Opus 5.5 · high s vyhledáváním, skilly `atlas-overeni` a `atlas-psani` | čeká |
+| P6N | Křesťanství: podklady a text stránky `/nabozenstvi/krestanstvi/` ze šablony tradice (Ježíš, církev, rozdělení 1054, výhled k reformaci; vazba Augustin) | Opus 5.5 · high s vyhledáváním, skilly `atlas-overeni` a `atlas-psani` | hotovo 29. 11. 2026 (`docs/podklady/krestanstvi.md`, `src/content/nabozenstvi/krestanstvi.mdx`) |
 | K1 | Blok Úryvek s otázkou: student v úryvku označí větu, která odpovídá na otázku, a dostane zpětnou vazbu s důvodem (požadavky: podklady, oddíl d); podle odpovědi 5 po P6 i kresba Řetěz pro krok 4 cesty; Volba bez ukládání do deníku (odpověď 8); ukázka v dílně, testy, snímky 390 a 1440 px ve světlém i tmavém režimu | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | čeká |
 | K2 | Stránka období 3 ze šablony období (`src/pages/obdobi/[obdobi].astro`), kotvy do `udalosti.yaml` ze zdrojů P6, výřez `stav: schvaleny` po snímku mapy na 390 a 1440 px, Kam dál z Helenismu a Říma bez čárkování | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-data` | čeká |
-| P7 | Augustin do dat (`lide.yaml`, místa s rolí a časem, vztahy, citát bloku Video do `zdroje.yaml`), portrét jako zpověď, Přehrát život Augustina | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | čeká |
+| P7 | Augustin do dat (`lide.yaml`, místa s rolí a časem, vztahy, citát bloku Video do `zdroje.yaml`), portrét jako zpověď, Přehrát život Augustina; pole `nabozenstvi` u osoby a komponenta `LideTradice` na stránce tradice (podklady křesťanství, oddíl f; Co rozhodnout po P6N, bod 1) | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | čeká |
 | P8 | Cesta 10 s blokem Video v prvním kroku, Úryvkem s otázkou, Sporem a Návratem; hlasy Augustina na otázkách 4 a 8; texty stránky období (scéna, perex, otázky doby, Mezitím jinde); list pro učitele | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | čeká |
 | R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; kontrola kurikula a pravidel pestrosti | Opus 5.5 · high se skillem `atlas-revize` | čeká |
 | O | Opravy po revizi, poučení do referencí skillů, celé `npm test` | Opus 5.5 · high | čeká |
@@ -73,7 +73,7 @@ Forma podle života (pravidlo pestrosti 11): **zpověď**. Kapitoly vede Augusti
 
 ### Křesťanství (P6N)
 
-Šablona tradice jako judaismus: Ježíš, církev, rozdělení 1054 a výhled k reformaci; vazba Augustin (pole `tradice`), další lidé přibudou s celky. Čtení očima věřícího i nevěřícího.
+Šablona tradice jako judaismus: Ježíš, církev, rozdělení 1054 a výhled k reformaci; vazba Augustin (pole `tradice`), další lidé přibudou s celky. Čtení očima věřícího i nevěřícího. *Po P6N: stránka stojí (scéna Pavel na Areopagu, Volba, Roztřiď historik a víra, pět oddílů). Lidi k ní nepřipojí pole `tradice` (to je civilizace), ale nové pole `nabozenstvi` u osoby v P7 (Po P6N).*
 
 ### Rozpis aktivit (plán období › Rozpis aktivit, kostra čtení)
 
@@ -171,20 +171,54 @@ Prázdná odpověď znamená souhlas s doporučením. **U bodu 12 (stahování o
 14. **Hlas na otázce 8:** citát o dvou láskách (Boží obec XIV, 28), v odpovědi druhá věta téhož místa (kdo vede, radí, ostatní poslouchají). Doporučuji ano.
     Odpověď:
 
-## Zadání P6N: křesťanství
+## Po P6N
 
-V novém chatu v Projektu Atlas filozofie s Desktop Commanderem. **Opus 5.5 · high** s vyhledáváním, skilly `atlas-overeni` a `atlas-psani`. Krok přežije přerušení: list se píše a commituje po oddílech a stejné zadání pak pokračuje tam, kde práce skončila. Odpovědi na Co rozhodnout po P6 se P6N týkají jen nepřímo (bod 2 a 12); krok může běžet, i když jsou prázdné.
+Podklady jsou v `docs/podklady/krestanstvi.md` (oddíly a až i, všechny hotové), stránka v `src/content/nabozenstvi/krestanstvi.mdx` s bloky `krestanstvi-areopag` (Volba) a `krestanstvi-historik-a-vira` (Roztřiď). Sám jsem četl ČEP v celých kapitolách (Mk 1, 12, 15; Mt 5; L 10; J 1; Sk 17; 1 K 15), Tacita XV, 44 a Vyznání VII, 9 latinsky a společnou deklaraci z roku 1965; Britannicu přes WebFetch nebo jen ve výpisu (co je odkud, říká list). Co jsem zvažoval:
+
+- **Rozkol 1054 obstojí, ale jinak, než ho zkracuje Britannica.** Vyslanci papeže Lva IX. položili 16. 7. 1054 klatbu na oltář Hagie Sofie, když byl papež od 19. 4. mrtvý; patriarcha se synodou pak vyloučil vyslance, ne papeže. Že klatby mířily na osoby, ne na církve, říkají obě církve samy (deklarace 7. 12. 1965). Kotva `velke-schizma` proto dostane zdroj `vatican-1965` (otázka 4).
+- **Scéna:** Pavel na Areopagu (Sk 17) místo Plinia nebo Milvijského mostu. Student zná epikurejce i stoiky a scéna sama nese čtení věřícího i nevěřícího: smích, „až někdy jindy“, pár lidí se přidá. Rozuzlení řekne citát Sk 17, 32 až po Volbě (otázka 6).
+- **Lidé na stránce tradice:** pole `tradice` u osoby je civilizace (`zapadni`) a nese ho i herna; stránka křesťanství ho proto ve frontmatteru nemá, jinak by na ni z Kam dál vedla každá západní osoba. Navrhuji nové pole `nabozenstvi` u osoby a komponentu `LideTradice`, která stránce tradice vypíše její lidi z dat; vydrží Boëthia, Anselma, Tomáše, Abelárda, Hildegardu i Husa a Maimonides do něj v celku 14 dostane `[judaismus]`. Postaví ho P7 s Augustinem (otázka 1). Do té doby stránka jmenuje Augustina jen v textu (Boží obec, knihy platoniků z Vyznání VII, 9, 13–14) a na portrét neodkazuje.
+- **Aktivity:** Volba po scéně a Roztřiď „Doloží historik / Věc víry“ v oddílu o Ježíšovi; jádrem je karta „Jeho žáci byli přesvědčení, že vstal“, která patří historikovi (otázka 3). Dál nesou místo k činu otázky studentovi jako na stránce judaismu, zhruba po 150 až 200 slovech. Úsek od Roztřiď do konce má ale asi 650 slov bez dalšího bloku; R zváží třetí blok, třeba Volbu v rozkolu („Co uděláš jako patriarcha?“).
+- **Citát z Lukáše** jsem zkrátil na verš 36: blok Citát dává kolem textu uvozovky a citát, který začíná přímou řečí, vyšel s dvojitými („„Kdo…“). Verš 37 text převypráví nepřímou řečí. Poučení je v `skills/atlas-overeni/references/pasti-overeni.md`.
+- **Barva stránky** `obdobi: [3, 2]`: stránka patří k náboženství doby středověku, scéna (Příběh `obdobi={2}`) je z období 2 (otázka 5).
+- **Konstantinopol** jsem přidal do `mista.yaml` (místo, ne osoba): stránka ji potřebuje na mapce a K2 pro kotvu 1054. Souřadnice přibližné, Pleiady nedohledané.
+- **Co jsem do textu nedal, protože jsem to neověřil:** rok 1517 u Luthera (jen „o sto let později“), Decia, Pavla z Tarsu, Konstantinův křest, zákazy pohanských kultů 391–392 a Pilátův úřední titul (v textu „místodržitel“).
+- **Obraz:** Raffaelův karton Pavel káže v Athénách (Commons, public domain). Nestažený; Příběh má zatím ornament (otázka 2).
+- **Testy a snímky:** stránka je v `tests/e2e/nove-stranky.spec.ts` (nadpis, šest oddílů, bez posouvání do strany, axe na 390 a 1440 px ve světlém i tmavém režimu); snímky celé stránky jsem prošel. Celé `npm test` prošlo před posledním commitem.
+
+## Co rozhodnout po P6N
+
+Prázdná odpověď znamená souhlas s doporučením. **U bodu 2 (stažení obrázku) ne.** Nové osoby P6N nenavrhuje. Podrobnosti jsou v `docs/podklady/krestanstvi.md` › i. Body 5, 8 a 12 z Co rozhodnout po P6 platí dál (bod 12, obrázky Augustina, čeká na tvou odpověď).
+
+1. **Pole `nabozenstvi` u osoby a komponenta `LideTradice`** (Augustin `tradice: zapadni`, `nabozenstvi: [krestanstvi]`), postaví P7. Doporučuji ano.
+   Odpověď:
+2. **Stáhnout Raffaelův karton Pavel káže v Athénách** (Commons, public domain, 1536 × 1182 px, 1,3 MB, Royal Collection), zmenšit na šířku 1200 px a dát ho do scény. **Prázdná odpověď tady souhlas není.**
+   Odpověď:
+3. **Roztřiď „Doloží historik / Věc víry“** s kartou o přesvědčení žáků. Doporučuji ano.
+   Odpověď:
+4. **Kotva `velke-schizma` se zdrojem `vatican-1965` a místem `konstantinopol`** (K2). Doporučuji ano.
+   Odpověď:
+5. **Barva stránky křesťanství `[3, 2]`** (středověk). Doporučuji ano.
+   Odpověď:
+6. **Scéna Pavel na Areopagu.** Doporučuji ano.
+   Odpověď:
+
+## Zadání K1: blok Úryvek s otázkou, kresba Řetěz, Volba bez ukládání
+
+V novém chatu v Projektu Atlas filozofie s Desktop Commanderem. **Opus 5.5 · high** (xhigh, když se komponenta zasekne), skill `atlas-komponenta`. Patří do chatu s Desktop Commanderem, ne do Claude Code v cloudu: testy a snímky běží na Macu.
 
 ```text
-Pracuješ v repozitáři atlas na mém Macu (/Users/vojtechczempka/Atlas). Terminál máš přes Desktop Commander: pracuj přímo v repozitáři, ne v kopii. Krok P6N celku 11 „Proč dělám, co nechci?“: podklady a text stránky křesťanství /nabozenstvi/krestanstvi/ ze šablony tradice. Plán celku je docs/plany/celek-11.md (Obsah větve › Křesťanství, Po P6, Co rozhodnout po P6 s mými odpověďmi), postup ve skillech atlas-overeni (podklady) a atlas-psani (text). Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit); archiv nečti.
+Pracuješ v repozitáři atlas na mém Macu (/Users/vojtechczempka/Atlas). Terminál máš přes Desktop Commander: pracuj přímo v repozitáři, ne v kopii. Krok K1 celku 11 „Proč dělám, co nechci?“: nový blok Úryvek s otázkou, kresba Řetěz a Volba bez ukládání do deníku. Plán celku je docs/plany/celek-11.md (tabulka kroků, Po P6N, Co rozhodnout po P6 a po P6N s mými odpověďmi), postup ve skillu atlas-komponenta. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit); archiv nečti.
 
-0. git switch celek-11, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md a v plánu celku tabulku kroků, Po P6 a Co rozhodnout po P6 (prázdná odpověď = souhlas s doporučením, u stahování obrázků ne). Z docs/podklady/celek-11.md čti jen oddíly b (pole tradice u Augustina), h (rozkol 1054) a j (obrázky); nadpisy vypíše grep -n '^## '. Když docs/podklady/krestanstvi.md už existuje, pokračuješ po přerušení: oddíly mají v nadpisu stav (hotovo / rozpracováno); pokračuj prvním, který není hotový, a hotové znovu neověřuj.
+0. git switch celek-11, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md a v plánu celku tabulku kroků, Po P6N a obě Co rozhodnout (prázdná odpověď = souhlas s doporučením, u stahování obrázků ne). Z docs/podklady/celek-11.md čti jen oddíl d (tři úryvky a Co musí blok umět) a v oddílu i řádky kroků 3 a 4; nadpisy vypíše grep -n '^## '.
 
-1. Vzor: src/content/nabozenstvi/judaismus.mdx (šablona tradice) a z docs/podklady/nabozenstvi-uvod.md jen oddíl o judaismu. Zjisti, jak stránka tradice bere lidi a citáty (pole tradice u citátu, lidé na stránce) a jak k ní připojit Augustina, když pole tradice v lide.yaml znamená civilizaci (zapadni), ne náboženství. Navrhni řešení, které vydrží i Boëthia, Anselma, Tomáše, Abelárda, Hildegardu a Husa z dalších celků.
+1. Blok Úryvek s otázkou (komponenta v src/components/bloky/, ostrov ve Svelte, schéma v src/lib/bloky-schema.ts) podle podkladů › d › Co musí blok umět: věty jako tlačítka v toku odstavce, řádek kdo, kdy a komu nad úryvkem, jedna i víc odpovídajících vět se zpětnou vazbou s důvodem u každé věty, „Proč zrovna tahle?“ jako volba z důvodů (ne pole na psaní), na konci zvýraznění odpovídajících vět a věta Co z toho plyne, do deníku jen první označená věta. Jako vzor stačí jeden hotový blok s daty v YAML (Volba nebo Roztřiď). Tři úryvky z podkladů › d ulož jako src/content/bloky/augustin-uryvek-*.yaml; převody jsou vlastní (odpověď 11 po P6), zpětné vazby pracovní (P8 je dopíše skillem atlas-psani). Commit.
 
-2. Podkladový list docs/podklady/krestanstvi.md podle šablony skillu atlas-overeni, po oddílech a s commitem (česky) po každém: a) Ježíš z Nazaretu: co je historicky doložené a co je víra (evangelia jako text tradice; SEP, Britannica nebo jiné referenční dílo), b) církev a její šíření do 4. století, Konstantin a Theodosius jen tolik, kolik stránka potřebuje, c) rozkol 1054: ověř, kdo koho exkomunikoval a jestli to byli papežovi legáti po smrti Lva IX., a navrhni větu pro kotvu velke-schizma i pro stránku, d) výhled k reformaci jednou až dvěma větami (Hus je celek 15, Luther období 4), e) citáty z textů tradice: krátký verš z evangelia v publikovaném českém překladu s názvem překladu, nebo vlastní převod výslovně označený, f) Augustin a lidé středověku, kteří na stránku přibudou s celky 12 až 15, g) čtení očima věřícího i nevěřícího (co stránka nesmí tvrdit za nikoho), h) obraz pro stránku se zdrojem a licencí (nic nestahuj), i) otevřené otázky pro mě, každá s doporučením a řádkem „Odpověď:“ (prázdná odpověď znamená souhlas; u stahování obrázků a nových osob ne).
+2. Kresba Řetěz pro krok 4 cesty (odpověď 5 po P6): chtění, touha, zvyk, nutnost jako články, které se k sobě přidávají (Vyznání VIII, 5, 10; podklady › d, úryvek 2). Kresba s pohybem jde zastavit a po zastavení i s prefers-reduced-motion ukáže konečný stav. Vzor jedné hotové kresby (TretiCara nebo KdeJeStred) a její zápis v dílně. Commit.
 
-3. Text stránky src/content/nabozenstvi/krestanstvi.mdx ze šablony tradice se skillem atlas-psani: scéna, perex, odstavce, místo k činu aspoň jednou za 250 slov (skills/atlas-cesta/references/aktivity.md, pravidlo pestrosti 13); na portrét Augustina odkaž, jen když odkaz nepovede na stránku, která ještě neexistuje. Pak npm run build, PW_BEZ_BUILDU=1 npx playwright test s testy stránek náboženství, snímky stránky na 390 a 1440 px ve světlém i tmavém režimu (node scripts/snimky-listy.mjs) a projdi je. Restartuj náhled (npx astro dev stop, pak nohup npm run dev > /tmp/atlas-dev.log 2>&1 &). Celé npm test jednou před posledním commitem, na pozadí s výstupem do souboru.
+3. Volba bez ukládání (odpověď 8 po P6): přepínač v datech Volby (třeba ukladat: false), který vypne zápis do deníku i jakékoli sčítání; citlivá Volba kroku 3 ho použije v P8. Commit.
 
-4. Do plánu celku zapiš stav P6N, oddíl „Po P6N“ (co jsi zvažoval), „Co rozhodnout po P6N“ a zadání K1 (blok Úryvek s otázkou podle docs/podklady/celek-11.md › d a podle odpovědí 5 a 8 po P6 i kresba Řetěz a Volba bez ukládání do deníku; Opus 5.5 · high, xhigh při zaseknutí, skill atlas-komponenta). Zadání P6N přesuň do docs/archiv/zadani/celek-11.md. Plán celku nahraj do Projektu Claude (docs/plany/celek-11.md). Nic neposílej na GitHub a nic nesluč. Pak se zastav a krátce mi napiš, co jsi udělal a co je potřeba rozhodnout; přilož hotový prompt dalšího kroku.
+4. Ukázka všech tří v dílně (src/pages/dilna/bloky/index.mdx), testy v Playwrightu (klávesnice, axe, deník: Úryvek zapíše první označenou větu, Volba s ukladat: false nezapíše nic), snímky prvků na 390 a 1440 px ve světlém i tmavém režimu (node scripts/snimky-prvek.mjs) a projdi je. npm run build, dotčené testy s PW_BEZ_BUILDU=1, restart náhledu (npx astro dev stop, pak nohup npm run dev > /tmp/atlas-dev.log 2>&1 &). Celé npm test jednou před posledním commitem, na pozadí s výstupem do souboru. Commit.
+
+5. Do plánu celku zapiš stav K1, oddíl „Po K1“ (co jsi zvažoval), „Co rozhodnout po K1“ a zadání K2 (stránka období 3 ze šablony období, kotvy do udalosti.yaml podle docs/podklady/celek-11.md › h a docs/podklady/krestanstvi.md › c, kotva velke-schizma podle odpovědi 4 po P6N, výřez stav: schvaleny po snímku mapy na 390 a 1440 px, Kam dál z Helenismu a Říma; Opus 5.5 · high, skilly atlas-komponenta a atlas-data). Zadání K1 přesuň do docs/archiv/zadani/celek-11.md. Plán celku nahraj do Projektu Claude (docs/plany/celek-11.md). Nic neposílej na GitHub a nic nesluč. Pak se zastav a krátce mi napiš, co jsi udělal a co je potřeba rozhodnout; přilož hotový prompt dalšího kroku.
 ```
