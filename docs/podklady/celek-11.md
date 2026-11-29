@@ -461,3 +461,70 @@ Třída vybírá cíl výletu: jedni chtějí hlasovat, druzí ať rozhodne, kdo
 ```
 
 Testy: nový hlas mění `otazka.spec.ts`, hlavičky profilů (Augustin: cesta a tři otázky; otázka 10 až v celku 12) a katalog hodin; celé `npm test` hned po přidání (plán období, oddíl 8).
+
+## g) Současné případy · hotovo
+
+Všechny jsou vymyšlené, uvedené „Představ si…“, bez jmen a bez skutečných osob. Pracovní znění; P8 je dopíše skillem `atlas-psani`. Co v nich hlídat:
+
+- **Neopakovat cestu 5:** její krok 6 „Snímek z chatu“ je o urážce ve skupinovém chatu, kterou dostaneš ty. Tady jde o to, co děláš s ostatními, ne co ti někdo udělá; urážka ani snímek obrazovky se neobjeví.
+- **Neopakovat cestu 7:** její krok 6 „Třetí čára“ vypráví Aschův pokus o úsudku pod tlakem skupiny (`asch-1951`, `asch-1956`, `franzen-mader-2023`). Cesta 10 ho znovu nevypráví; jde o čin, ne o úsudek. Odkaz jednou větou smí (zastánci v kroku 8), pokus ne.
+- **Krádež nesmí vypadat jako legrace ani jako zločin s poučkou.** Augustin svou krádež soudí přísněji, než by kdo čekal; zpětná vazba ji neomlouvá ani nemoralizuje (podklady filmu, oddíl g).
+
+### Parta (krok 3): totéž znovu po hruškách
+
+> Představ si: pátek, devět večer. Jdete v pěti z tréninku kolem benzinky. Jeden se zastaví: „Kdo si troufne? Jedno pití, nikdo si toho nevšimne.“ Peníze máte všichni a pít se ti vlastně nechce. Ostatní se smějí a dívají se na tebe.
+
+**Volba:** Co by tě v tu chvíli táhlo nejvíc? Čtyři možnosti jsou záměrně tytéž jako u videa (hlad → „Chci to pití“, zábava → „Bude legrace“, parta → „Nechci, aby si mysleli, že jsem srab“, zákaz → „Láká mě, že se to nesmí“). Zpětná vazba porovná odpověď s tou, kterou student dal u hrušek (deník, první tah cesty), a s Augustinovým rozborem z úryvku 1: „Augustin by tu partu poznal. Pití nikdo nechce, peníze máte; zbývá to, co on našel u sebe…“ Tím je splněné pravidlo pestrosti 12 (totéž znovu po výkladu).
+
+**Zastánci** této Volby (pro krok 8, pravidlo plánu období): „Nechci vypadat jako srab“: Augustin (II, 9, 17, stud nebýt nestoudný); „Bude legrace“: Augustin taky, s výhradou, že smát se dá i sám (II, 9, 17); „Láká, že se to nesmí“: Augustin to zkouší a sám omezí (II, 6, 14 a II, 9, 17); „Chci to pití“: nikdo z filozofů celku, a právě to je na tom zajímavé.
+
+### Citlivé místo: otázka na vlastní selhání (krok 3, Volba bez pole na psaní)
+
+**Otázka:** Stalo se ti někdy, že jsi s partou udělal něco, co bys sám neudělal?
+
+| Možnost | Zpětná vazba (pracovní) |
+| --- | --- |
+| Ano, a dodnes mě to mrzí. | Augustin o svých hruškách psal ještě po třiceti letech. To, že tě to mrzí, je ta část tebe, která by sama nešla. Ta se ti bude hodit příště. |
+| Ano, ale nic vážného. | Hrušky taky nebyly nic vážného, a Augustin se k nim přesto vracel. Nešlo mu o hrušky, ale o to, co v něm ta noc otevřela. |
+| Ne, nebo si na nic nevzpomínám. | Možná ti to jde líp než Augustinovi. Až příště někdo řekne „Pojďme!“, zkus si všimnout, co se v tobě v tu chvíli děje. |
+| Tohle si nechám pro sebe. | V pořádku. Na tuhle otázku nemusíš odpovídat nikomu, ani sobě nahlas. |
+
+- **Bez pole na psaní** (plán celku, pravidlo pro citlivé místo). P8 ověří, jestli Volba umí odpověď **neukládat do deníku**; pokud ne, doporučuji tuhle jednu Volbu z deníku vyjmout (K1 to přidá jako volbu bloku). Odpověď se nikde nesčítá a nezobrazuje dalším (učitel ji v hodině nevidí).
+- Zpětná vazba nehodnotí; nikde „to je špatně“. Kontakt na pomoc ani poznámku k citlivosti nepřidávám (rozhodnutí autora z celků 6 a 7: kontakt jen jako okrajová informace a ne u každého citlivého místa). Student, na kterém si parta „zábavu“ vybila, otázku nedostane jako výčitku: ptá se na to, co dělal, ne co se mu stalo.
+
+### Nový případ (krok 7, Změň jednu věc)
+
+> Představ si: tvou třídu tenhle týden supluje mladá učitelka, na škole je první týden. Ve třídní skupině se objeví zpráva: „V 10:15 všichni zároveň upustíme propisku. Když se přidají všichni, nikdo nic nedostane.“ Pod ní během minuty přibude dvacet palců nahoru.
+
+**Volba:** Co uděláš v 10:15? „Upustím ji taky.“ / „Neupustím, ale nic neřeknu.“ / „Napíšu do skupiny, že do toho nejdu.“ / „Řeknu jí předem, co se chystá.“
+
+**Změň jednu věc** (tlačítka, každé mění jednu okolnost a student zkusí, jestli se jeho odpověď změní):
+
+1. *Napsal to jen jeden a nikdo další se nepřidal.* (Je to pořád totéž, když chybí parta? Augustin: sám by to neudělal.)
+2. *Ta učitelka ti minulý týden pomohla s přihláškou na soutěž.* (Mění se to, když škodu dostane někdo, koho znáš?)
+3. *Nikdo by nepoznal, kdo propisku upustil a kdo ne.* (Jde o strach z poznámky, nebo o to, co si o tom myslíš? Epiktétos.)
+4. *Ten, kdo to navrhl, ti před měsícem pomohl, když ses nemohl bránit.* (Věrnost partě proti tomu, co chceš sám.)
+
+Změň jednu věc už v cestě 5 je (krok 6); tady je v sedmém kroku, ne první blok, a s jinou otázkou. Pravidlo „první bloky se neopakují“ to nečeší; „žádný formát víc než dvakrát“ drží (oddíl i).
+
+### Zastánci (krok 8, samostatný krok)
+
+Lidé v datech, kteří by stáli u odpovědí nového případu (Kdo je na tvé straně, pracovně; P8 vybere tři až čtyři a dopíše věty):
+
+| Odpověď | Kdo by stál s tebou | Proč (pracovně, se zdrojem) |
+| --- | --- | --- |
+| Upustím ji taky. | Augustin, jako šestnáctiletý | „Když se řekne ‚Pojďme!‘, stydíme se nebýt nestoudní.“ (II, 9, 17; video) |
+| Neupustím, ale nic neřeknu. | Epiktétos | k čemu přitakáš, je tvoje; co si myslí skupina, ne (Rukojeť 1, Rozpravy I, 1, 23) |
+| Napíšu, že do toho nejdu. | Kratés a Hipparchia | žít podle toho, co uznáš sám, ne podle zvyku (cesta 7) |
+| Řeknu jí předem. | Augustin, jako biskup | sám se za takovou „hru“ styděl po třiceti letech (II, 9, 17: „lačnost po cizí škodě“) |
+| (k Volbě kroku 3) | Aristotelés | kdo jednou ustoupí, ustupuje snáz (Etika III, 5, 1114a; `etika-1114a` je v datech) |
+
+Nejsilnější věta celku pro tenhle krok (pracovně): ten, kdo první napíše „já ne“, dává ostatním větu, se kterou se dá odejít a neztratit tvář. To je přímá odpověď na otázku z filmu (věta za kluka, který nechtěl jít).
+
+### Tři případy pro Návrat (za tři dny v deníku)
+
+1. **Ještě jedno video.** Slíbil sis, že dnes konečně začneš s prací do semináře. Je půl jedenácté a říkáš si: ještě jedno video a jdu na to. (Rozdělená vůle bez party, VIII, 5, 12: „Hned. Už hned. Ještě chvilku.“)
+2. **Komentáře.** Spolužačka dá na síť video ze svého tanečního vystoupení. Kamarádi pod ním začnou psát posměšné komentáře; každý přidá jen jeden smajlík. (Parta na síti; komentář tu píšeš ty, nedostáváš ho.)
+3. **Výmluva doma.** Kamarádi jedou na koncert do jiného města. Rodiče by tě nepustili, a tak navrhnou, ať doma řekneš, že spíš u jednoho z nich. (Augustin a lež matce v přístavu, V, 8, 15; portrét, kapitola 3.)
+
+Každý případ má jinou stránku otázky: 1 je vůle sama se sebou, 2 je parta a škoda někomu jinému, 3 je parta a lež někomu blízkému. Případ 2 se dotýká studenta, kterému se něco takového stalo; zpětná vazba Návratu proto mluví o tom, kdo píše, ne o tom, jak se cítí ona.
