@@ -10,7 +10,7 @@ Atlas pokryje filozofii od Thaléta po dnešek v **osmi obdobích** a propojí j
 | --- | --- | --- |
 | Období | 8 | 20. století je rozdělené na dvě období, je nejhustší a nejbližší studentům |
 | Velké otázky | 10 | Hlavní vstup do atlasu vedle mapy a osobností |
-| Cesty | 35 + 1 | Tři existují v prototypu; cesty 33–35 přibyly po schválení (stoicismus, náboženství) |
+| Cesty | 36 + 1 | Tři existují v prototypu; cesty 33–35 přibyly po schválení (stoicismus, náboženství), cesta 36 s plánem středověku (víra a rozum) |
 | Myšlenkové pokusy | asi 20 | Samostatné stránky, vhodné i na začátek hodiny |
 | Portréty | 27 | Plný příběh v kapitolách, 3–5 na období |
 | Profily | 62 | Příběh, 1–2 myšlenky, úryvek |
