@@ -11,7 +11,7 @@ Období jsou podklady, stránky, cesty a revize v osmi až deseti větvích za �
 
 ## Postup
 
-1. **Přečti** `CLAUDE.md`, `docs/styl.md`, `docs/pouceni.md` a `skills/atlas-obdobi/references/kontrola-planu.md`. V `docs/architektura.md` jen řádek období v Osm období a v Kostře osobností, cesty období z Katalogu cest a z Mapy otázek a období, zastavení období v Průřezových liniích, tradice období v Náboženství světa a řádek fáze v Pořadí výroby. Hotové stránky nečti; co atlas má, vypiš z repozitáře (`kontrola-planu.md` › Jak spočítat, co atlas má).
+1. **Přečti** `CLAUDE.md`, `docs/styl.md`, rozcestník `docs/pouceni.md` a `skills/atlas-obdobi/references/kontrola-planu.md`. V `docs/architektura.md` jen řádek období v Osm období a v Kostře osobností, cesty období z Katalogu cest a z Mapy otázek a období, zastavení období v Průřezových liniích, tradice období v Náboženství světa a řádek fáze v Pořadí výroby. Hotové stránky nečti; co atlas má, vypiš z repozitáře (`kontrola-planu.md` › Jak spočítat, co atlas má).
    **Dluh předchozího období.** Porovnej předchozí období s jeho řádky v Kostře osobností, Náboženství světa, Myšlenkových pokusech a Pořadí výroby (výpis stránek, ne čtení). Co chybí, vypiš v plánu jako první otázku pro autora: dodělat před prvním celkem, souběžně, nebo později. Pro antiku je dluh v `kontrola-planu.md` › Co antika proti architektuře ještě nemá.
 2. **Lidé a hloubky**, pak **otázky doby, cesty a celky**. Kroky 2 až 6 rozvádí `skills/atlas-obdobi/references/obsah-obdobi.md`; přečti ji před tímto krokem.
 3. **Mapa, čas a data:** výřez, kotvy, místa s časem, hlasy na ose.

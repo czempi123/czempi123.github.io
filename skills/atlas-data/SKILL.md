@@ -9,7 +9,7 @@ Data jsou páteř atlasu: z nich se skládá Mapa a čas, Lidé a směry, Doba a
 
 ## Postup
 
-1. **Přečti** `CLAUDE.md`, `docs/styl.md`, `docs/pouceni.md` a zadání kroku v plánu větve. Pusť `node scripts/medailonky-inventura.mjs` a otevři `Claude outputs/medailonky/inventura.md`: u každé osoby vlny vidíš, co chybí (Chybí) a na co dát pozor (Poznámky).
+1. **Přečti** `CLAUDE.md`, `docs/styl.md`, rozcestník `docs/pouceni.md` a zadání kroku v plánu větve. Pusť `node scripts/medailonky-inventura.mjs` a otevři `Claude outputs/medailonky/inventura.md`: u každé osoby vlny vidíš, co chybí (Chybí) a na co dát pozor (Poznámky).
 2. **U každé osoby vlny** si otevři její záznam v `src/data/lide.yaml`, její vztahy (`grep -n '<id>' src/data/vztahy.yaml`) a prameny z jejího pole `zdroje` v `src/data/zdroje.yaml`. Pole `poznamka` u pramene často říká, co v něm stojí; pokud ne, pramen otevři (WebFetch).
 3. **Doplň chybějící údaje** podle `skills/atlas-data/references/schema-a-priklady.md`, v tomto pořadí: roky → místa s rolí → směr → vztahy → věty kdo a proč (podle `skills/atlas-data/references/kdo-a-proc.md`) → atribut, jen když ho prameny nesou a ikona už existuje. Každý nový údaj dostane pramen, který jsi skutečně četl. Než změníš vztah nebo místo, přečti `skills/atlas-data/references/prvky-z-dat.md`: co se z nich skládá samo a co pak zkontrolovat.
 4. **Nový pramen** zapiš do `zdroje.yaml › prameny` s datem `overeno` (dnešní den) a do `poznamka` stručně napiš, co z něj bereš (roky, místa, vztah). Nový pramen patří i do pole `zdroje` osoby.
