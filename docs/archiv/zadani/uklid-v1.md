@@ -54,3 +54,20 @@ Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander). Krok S3 větve uklid-v
 
 Pak se zastav a napiš mi, co se přesunulo kam, kde jsi váhal, otázky (jestli nějaké jsou) a celý prompt kroku P s modelem a úsilím.
 ```
+
+## Zadání P (provedeno 29. 11. 2026)
+
+Model **Fable 5.2 · high**, v novém chatu projektu Atlas filozofie s Desktop Commanderem na Macu.
+
+```text
+Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander). Krok P větve uklid-v1: docs/pouceni.md na rozcestník a tři části, každé pravidlo i ve skillu, který ho uplatňuje.
+
+0. git switch uklid-v1 a git status (nesledované jen Claude outputs/ a „Atlas myšlení — kritika, architektura a plán vývoje.md“). Přečti CLAUDE.md a v docs/plany/uklid-v1.md oddíly Co platí, P a Po S3. Celý přečti docs/pouceni.md. Ve skills/ čti jen oddíly, se kterými pravidlo porovnáváš (nejdřív grep). Archiv a skilly v účtu nečti.
+1. Rozděl docs/pouceni.md doslova podle plánu (P) na docs/pouceni/obsah.md, bloky-a-data.md a technika.md. Každá část začne nadpisem a větou, co v ní je a ke kterému kroku se čte. docs/pouceni.md zůstane jako rozcestník do 2 000 B. Commit.
+2. Každé pravidlo porovnej se skillem, kam patří. Domov je reference (ls skills/*/references), ne SKILL.md: bloky mají od S1 tři soubory v atlas-cesta, technika caste-pasti.md, kontrolni-seznam.md nebo papir-a-pohyb.md v atlas-komponenta. Kde skill pravidlo nemá, přepiš ho do reference doslova; kde ho má jiným zněním, nepřepisuj a dvojici zapiš do Po P. Pravidlo v části dostane na konci značku domova cestou v repozitáři; pravidlo dvou skillů má domov v tom, který ho uplatní dřív. Reference nad 12 kB rozděl podle oddílů a ve SKILL.md řekni, kdy kterou číst. Commit po částech.
+3. Odkazy na docs/pouceni.md ve skills/ a v CLAUDE.md přesměruj na novou část. Odkazy v docs/ mimo archiv jen vypiš do Po P pro krok D. Commit.
+4. Kontrola: wc -c skills/*/SKILL.md (všech devět nejvýš 8000) a docs/pouceni.md (nejvýš 2000); každá cesta v repozitáři v dotčených souborech existuje (skriptem); node scripts/pravidla.mjs --porovnej docs/revize/uklid-v1-pravidla-pred.tsv hlásí jen 28 řádků z Po S1 až Po S3 a to, co zapíšeš do Po P se zdůvodněním; git diff main --stat -- src public je prázdný. npm test netřeba.
+5. Do plánu Po P (co kam šlo, počty pravidel po částech: přepsané, už ve skillu, s jiným zněním; velikosti, váhání, co jinak, odkazy pro D) a plné zadání D s modelem a úsilím. Zadání P za S3 do docs/archiv/zadani/uklid-v1.md, Po S3 do docs/archiv/plany/uklid-v1-po-S3.md s řádkem odkazu v plánu; Po S1 zůstává pro R; plán pod 35 kB. Stav v docs/plan-vetve.md. Commit česky. Do Projektu Claude docs/plany/uklid-v1.md a docs/plan-vetve.md. Na GitHub nic, do účtu nic.
+
+Pak se zastav a napiš mi, co se přesunulo kam, kde jsi váhal, otázky (jestli nějaké jsou) a celý prompt kroku D s modelem a úsilím.
+```
