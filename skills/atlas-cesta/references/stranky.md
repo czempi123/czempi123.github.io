@@ -29,5 +29,5 @@ Stránka `/pokus/<slug>/` (`docs/design.md` › Stránky období, směru, pokusu
 - **Scéna** vypráví pokus jinými slovy než stránka, odkud pokus je; pramen pokusu jde do `pramen` („Platón, Ústava II“) a filozofové pokusu do `osoby`.
 - **Blok nebo kresba z jiné stránky se vkládá se stejným id** (`platon-gyguv-prsten`, `zrcadlo-casu`): jeden stav, jeden zápis v deníku. Volba předem dostane vlastní Kam dál na blok pod sebou a původní stránka odkaz na pokus.
 - **Hlasy** (`hlasy`) jako u velké otázky, jen bez odpovědi na případ: `myslenka` 2–4 věty a citát toho, kdo mluví. Každá možnost Volby předem má mezi hlasy zastánce. Spojovací věta nesmí znít jako souhlas, když jde o jinou odpověď („Epikúros by se o duši nepřel“ → „Epikúros by odpověděl jinak, bez řádu v duši“).
-- **Pokus z citlivé cesty** (Zrcadlo času z cesty o smrti) si nese její pravidla pro studenta, kterého se téma bolestně týká (`docs/pouceni.md`), i `RadekPomoci`.
+- **Pokus z citlivé cesty** (Zrcadlo času z cesty o smrti) si nese její pravidla pro studenta, kterého se téma bolestně týká (`skills/atlas-cesta/references/citlive-tema.md`), i `RadekPomoci`.
 - Pokus, který rozlišuje druhy odpovědí (Proč hřmí? na stránce Co je filozofie?), dá odpovědi za filozofii důvod, se kterým se dá přít; popis bez důvodu vypadá jako slabší věda.

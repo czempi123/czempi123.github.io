@@ -10,7 +10,7 @@ Citát není ozdoba ani doklad, že jsme četli prameny. Je to chvíle, kdy do t
 - **Uvozovací věta dá citátu situaci:** komu to filozof psal, kdy, na co odpovídal, proč to říká právě teď. „Seneca napsal:“ a „Jak říká Epiktétos:“ jsou prázdné. Vzor z cesty 5: „V zápisníku, který si psal jen pro sebe, za ni děkuje svému učiteli:“
 - **Po citátu se vrať k případu.** Co ta věta dělá s naším problémem, nebo otázka studentovi. Citát nevysvětluj parafrází („Tím chtěl říct, že…“): když potřebuje výklad, je špatně vybraný nebo příliš dlouhý.
 - **Neohlašuj citát dopředu.** Když text větu filozofa převypráví a hned ji odcituje, student čte totéž dvakrát.
-- **Jeden citát na jeden myšlenkový krok.** Dva za sebou jen jako dva hlasy proti sobě, nebo jako dvě věty, které se mají porovnat (otrok a císař). Tři za sebou nikdy; čtyři student přeskakuje (`docs/pouceni.md`).
+- **Jeden citát na jeden myšlenkový krok.** Dva za sebou jen jako dva hlasy proti sobě, nebo jako dvě věty, které se mají porovnat (otrok a císař). Tři za sebou nikdy; čtyři student přeskakuje (`docs/pouceni/obsah.md`).
 - **Ukroj citát na větu, která nese pointu.** Kratší podoba dostane v `zdroje.yaml` vlastní id; ručně se citát nezkracuje.
 - **Citát nekončí odstavec jako tečka za kázáním** („A jak řekl Seneca: …“). Když je poslední, má po sobě otázku nebo další krok děje.
 - **Hlas proti má stejnou váhu.** Citát, který filozofovi odporuje, dostane stejně dobrou uvozovací větu a stejně dobré místo.
