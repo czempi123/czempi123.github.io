@@ -140,22 +140,7 @@ Portréty mají formu podle života (pravidlo 11): Augustin jako zpověď, Abel�
 
 ### Pravidla pestrosti
 
-Platí od celku 11. Do skillů (`atlas-cesta`, `atlas-obdobi`, `atlas-psani`) je zapíše `uklid-v1`; do té doby je zadání každého celku připomene odkazem sem.
-
-1. Cesta má aspoň čtyři různé druhy aktivit a aspoň jednu hračku. Žádný formát víc než dvakrát.
-2. Dvě cesty po sobě nemají stejnou kostru; Spor už není povinný v každé.
-3. Každé období přinese aspoň dva formáty, které předchozí nemělo.
-4. Stránka osoby nemá vždy totéž: malou aktivitu z dat vybírá atlas podle toho, co je u člověka zajímavé (překvapivý současník: Kdo žil dřív?; daleká cesta: Kde to bylo?; slavná věta: Kdo to řekl?), a sousední stránky se liší.
-5. V každé cestě student aspoň jednou čte, rozhoduje, něčím hýbe a něco si vybavuje.
-6. V každé cestě je aspoň jedna aktivita z každé čtveřice: vytvoř, spočítej o sobě, zažij, hádej a zjisti.
-7. První čin přijde do 120 slov a první obrazovka je scéna nebo otázka na studenta. Kde je scéna daleko (úředník, královský dvůr), začíná cesta studentem.
-8. Než vznikne pole na psaní, zkusí se z nápadu udělat hra: hádat, skládat, hledat chybu, tvořit s formou (ceník, heslo, dopis, zákon).
-9. Závěr cesty má pokaždé jinou formu (pravidlo, rada kamarádovi, dopis, „dřív a teď“, otázka, kterou si odnáším, místo na škále); vždy otevřený a do deníku.
-10. Poslední krok je jedna obrazovka: studentovy odpovědi a kdo stál s ním, jako lístek do deníku. Ostatní zastánci jsou na rozkliknutí.
-11. Portrét má formu podle života (zpověď, dopisy, námitka a odpověď, rozhovor), ne jednu kostru; aspoň jedna hračka na portrét.
-12. Aspoň jednou v cestě totéž znovu po výkladu, aby student viděl vlastní posun; kde to jde, příběh na pokračování přes všechny kroky.
-13. Každý typ stránky (i směr, tradice, období) má místo k činu aspoň jednou za 250 slov.
-14. Důvod jít dál, který není povinnost: sbírka v deníku, vstupy na pět minut (pokusy) viditelné z Domů, volba, kudy cestou jít.
+Platí od celku 11. Čtrnáct pravidel má jediný domov v `skills/atlas-cesta/references/aktivity.md` › Pravidla pestrosti (`uklid-v1`, 29. 11. 2026); čísla v rozpisu výš na ně odkazují.
 
 Každá aktivita navíc projde čtyřmi otázkami (autor, 12. 11. 2026): odnese si student něco, přemýšlí sám, zůstává otevřená, chtěl by ji udělat, i kdyby nemusel.
 
@@ -166,7 +151,7 @@ Opus 5.5 · medium. Pusť v novém chatu v Projektu Atlas filozofie, až vyplní
 ```text
 Pracuješ v repozitáři atlas na mém Macu (/Users/vojtechczempka/Atlas). Terminál máš přes Desktop Commander: pracuj přímo v repozitáři, ne v kopii. Úkol: krok Z plánu středověku, tedy zápis mých odpovědí, větev a plán celku 11. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti, kromě místa jmenovaného v kroku 2.
 
-0. git switch main, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md, v plánu období docs/plany/stredovek.md tabulku kroků, rozpis aktivit (oddíl Po auditu), z docs/plany/stredovek-obsah.md oddíly 2, 3 a 5 až 8, Co rozhodnout před prvním krokem s mými odpověďmi a toto zadání. Když odpovědi v repozitáři nejsou, vezmi je z Projektu Claude (docs/plany/stredovek.md). U bodu 2 (nové osoby) prázdná odpověď souhlas není: když chybí, zapiš ostatní odpovědi, zastav se a zeptej se.
+0. git switch main, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md (část z docs/pouceni/ jen ke kroku bez skillu), v plánu období docs/plany/stredovek.md tabulku kroků, rozpis aktivit (oddíl Po auditu), z docs/plany/stredovek-obsah.md oddíly 2, 3 a 5 až 8, Co rozhodnout před prvním krokem s mými odpověďmi a toto zadání. Když odpovědi v repozitáři nejsou, vezmi je z Projektu Claude (docs/plany/stredovek.md). U bodu 2 (nové osoby) prázdná odpověď souhlas není: když chybí, zapiš ostatní odpovědi, zastav se a zeptej se.
 
 1. Odpovědi: zapiš rozhodnutí do docs/rozhodnuti.md (nový záznam nahoru, datum, krátce, co platí a co se mění proti architektuře). Do plánu období přidej oddíl Po odpovědích a podle odpovědí uprav tabulku kroků, obsah a pořadí. Když odpověď mění katalog cest nebo kostru osobností (bod 3), uprav docs/architektura.md jen v dotčených řádcích. V docs/plan.md uprav řádek plánu středověku v Plánech větví, řádek P12 v katalogu promptů a odstavec Další větve v pořadí. Commit v main.
 
