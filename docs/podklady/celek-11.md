@@ -144,3 +144,83 @@ Souřadnice jsou `reprPoint` z Pleiad (JSON, 29. 11. 2026), zaokrouhlené na tř
 ```
 
 Poznámku k `augustin-vyznani` sestaví P7 z míst, která portrét a cesta opravdu použijí (seznam je v oddílech c a d). Další nové prameny (Boží obec, O svobodné vůli, Retractationes, Possidius, Epiktétos I, 28, kotvy období) jsou u oddílů, kde je beru.
+
+## c) Příběhy a citáty pro portrét · hotovo
+
+Vyznání jsou vlastní vzpomínka sepsaná o deset až třicet let později a oslovená Bohu. Vše, co z nich bereme, je **doložený text**: portrét vypráví „Augustin vzpomíná“, „píše“, ne „vypráví se“. Tradované jsou jen zprávy jiných (Possidius, Monika přes Augustina) a ty jsou u příběhu označené. Převody jsou vlastní z latiny (O'Donnell, The Latin Library) s Pilkingtonovým anglickým překladem po ruce; Boží obec podle latinského textu na The Latin Library (vyd. Dombart a Kalb), Retractationes podle augustinus.it.
+
+### Nejsilnější příběhy
+
+1. **Kniha, která změnila, co cítil.** V devatenácti narazí student rétoriky v Kartágu na Ciceronův Hortensius, výzvu k filozofii. Nezaujme ho styl, ale to, co kniha říká, a chce najednou moudrost víc než kariéru. — doložený text — Vyznání III, 4, 7–8.
+2. **Lež matce v přístavu.** Monika ho nechce pustit do Říma. Předstírá, že jen nechce opustit přítele, dokud nezačne foukat vítr; matku přemluví, aby přenocovala v kapli svatého Cypriána u lodi, a v noci odpluje. — doložený text — V, 8, 15.
+3. **Biskup, který četl potichu.** Augustin chodí za Ambrožem v Miláně a vídá ho číst: oči jdou po stránkách, hlas mlčí. Sedí a nechtějí ho rušit. — doložený text — VI, 3, 3.
+4. **Opilý žebrák.** Cestou na proslov, ve kterém má chválit císaře a hodně lhát (*quibus plura mentirer*), potká v milánské ulici žebráka, který se směje. Ten je šťastný za pár drobných, Augustin je plný úzkosti. — doložený text — VI, 6, 9.
+5. **Zahrada a „Vezmi, čti“.** V zahradě domu v Miláně se Augustin přetahuje sám se sebou, pláče pod fíkovníkem a ptá se „Proč ne hned?“. Ze sousedního domu slyší dětský hlas zpívat „Vezmi, čti“, otevře Pavlovy listy a přečte první místo, na které padne oko. — doložený text — VIII, 8, 19 až VIII, 12, 29. Scéna patří portrétu; cesta ji vypráví krátce s odkazem (plán období, oddíl 8).
+6. **Okno v Ostii.** Matka a syn stojí sami u okna nad zahradou, mluví o tom, co je víc než všechno, co vidí, a na chvíli se toho „dotknou celým úderem srdce“. Do pěti dní Monika onemocní horečkou a devátý den nemoci zemře. — doložený text — IX, 10, 23 až IX, 11, 28.
+7. **Pád Říma.** Roku 410 vtrhnou do Říma Gótové. Pohané viní křesťanského Boha a Augustin začne psát Boží obec. — doložený text — Retractationes II, 43, 1; Britannica.
+8. **Konec v obleženém Hippu.** Když Vandalové pustoší Afriku, utěšuje se podle Possidia větou jednoho mudrce, že velký není ten, kdo má za velkou věc, že padá dřevo a kamení a umírají smrtelní. Umírá ve třetím měsíci obléhání. — tradovaný (zpráva přítele a životopisce) — Possidius 28 a 29; SEP větu určuje jako Plótínovu (Enneady I, 4, 7). Possidius Plótína nejmenuje (*cuiusdam sapientis sententia*); SEP píše, že prý zemřel „s Plótínovým slovem na rtech“, Possidius tu větu ale klade do doby pustošení, ne do chvíle smrti. Doporučená formulace: „Possidius, jeho přítel, vypráví, že se v těch dnech utěšoval větou jednoho mudrce: …“
+
+### Citáty
+
+| # | Id (návrh) | Znění v atlasu (vlastní převod) | Místo | Latinsky | Kapitola |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `vyznani-ii-3-7` | „Předstíral jsem, že jsem udělal, co jsem neudělal, abych nevypadal tím ubožejší, čím jsem byl nevinnější.“ | II, 3, 7 | fingebam me fecisse quod non feceram, ne viderer abiectior quo eram innocentior | 1 |
+| 2 | `vyznani-ii-9-17` | „Když se řekne ‚Pojďme, udělejme to!‘, stydíme se nebýt nestoudní.“ | II, 9, 17 | (oddíl a) | 1 (druhé a poslední užití v celku) |
+| 3 | `vyznani-iii-4-7` | „Ta kniha změnila, co jsem cítil.“ | III, 4, 7 | ille vero liber mutavit affectum meum | 2 |
+| 4 | `vyznani-iii-4-8` | „Láska k moudrosti má řecké jméno: filozofie.“ | III, 4, 8 | amor autem sapientiae nomen graecum habet philosophiam | 2 |
+| 5 | `vyznani-iii-6-10` | „Říkali ‚pravda, pravda‘, pořád mi ji říkali, a nikde v nich nebyla.“ | III, 6, 10 | et dicebant, ‚veritas et veritas‘, et multum eam dicebant mihi, et nusquam erat in eis | 3 |
+| 6 | `vyznani-v-8-15` | „A lhal jsem matce, a jaké matce!“ | V, 8, 15 | et mentitus sum matri, et illi matri | 3 |
+| 7 | `vyznani-v-14-24` | „Když jsem otvíral srdce tomu, jak krásně mluví, vcházelo do něj spolu s tím i to, jak pravdivě mluví, pomalu, krok za krokem.“ | V, 14, 24 | dum cor aperirem ad excipiendum quam diserte diceret, pariter intrabat et quam vere diceret, gradatim quidem | 4 |
+| 8 | `vyznani-vi-6-9` | „On se radoval a já byl plný úzkosti, on byl bez starosti a já se třásl.“ | VI, 6, 9 | et certe ille laetabatur, ego anxius eram, securus ille, ego trepidus | 4 |
+| 9 | `vyznani-viii-11-27` | „Ten spor v mém srdci byl jen spor mě samého proti mně samému.“ | VIII, 11, 27 | ista controversia in corde meo non nisi de me ipso adversus me ipsum | 5 |
+| 10 | `vyznani-viii-12-28` | „Jak dlouho ještě? Zítra a zase zítra? Proč ne hned?“ | VIII, 12, 28 | quamdiu, quamdiu, ‚cras et cras‘? quare non modo? | 5 |
+| 11 | `vyznani-viii-12-29` | „Vezmi, čti! Vezmi, čti!“ | VIII, 12, 29 | tolle lege, tolle lege | 5 |
+| 12 | `vyznani-ix-10-24` | „A zatímco jsme o ní mluvili a toužili po ní, dotkli jsme se jí na okamžik celým úderem srdce.“ | IX, 10, 24 | et dum loquimur et inhiamus illi, attingimus eam modice toto ictu cordis | 6 |
+| 13 | `vyznani-ix-11-28` | „Nic není daleko od Boha.“ | IX, 11, 28 | nihil longe est deo | 6 (slova Moniky; věta před citátem to řekne) |
+| 14 | `vyznani-xi-14-17` | „Co je tedy čas? Když se mě nikdo neptá, vím to. Když to chci vysvětlit tomu, kdo se ptá, nevím.“ | XI, 14, 17 | quid est ergo tempus? si nemo ex me quaerat, scio; si quaerenti explicare velim, nescio. | 7 |
+| 15 | `vyznani-x-27-38` | „Pozdě jsem tě miloval, kráso tak dávná a tak nová, pozdě jsem tě miloval!“ | X, 27, 38 | sero te amavi, pulchritudo tam antiqua et tam nova, sero te amavi! | 5 nebo 8 (záloha) |
+| 16 | `bozi-obec-xiv-28` | „Dvě lásky tedy vytvořily dvě obce: pozemskou láska k sobě až k pohrdání Bohem, nebeskou láska k Bohu až k pohrdání sebou.“ | Boží obec XIV, 28 | Fecerunt itaque civitates duas amores duo, terrenam scilicet amor sui usque ad contemptum Dei, caelestem vero amor Dei usque ad contemptum sui. | 8 a hlas na otázce 8 (dvě užití) |
+| 17 | `vyznani-i-1-1` | „Stvořil jsi nás pro sebe a naše srdce je nepokojné, dokud nespočine v tobě.“ | I, 1, 1 | fecisti nos ad te et inquietum est cor nostrum donec requiescat in te | úvod portrétu nebo atribut (oddíl b) |
+
+Poznámky k převodům:
+
+- **3:** *affectus* není „názor“, ale to, co člověk cítí a kam ho to táhne; Pilkington „altered my affection“. Hned za tím III, 4, 7: nepřesvědčil ho způsob řeči, ale co kniha říká (*neque mihi locutio sed quod loquebatur persuaserat*); portrét to může podat parafrází.
+- **5:** manichejci, kterým Augustin patřil devět let (IV, 1, 1: od devatenáctého do osmadvacátého roku života). Do textu stačí „sekta, která o sobě tvrdila, že zná pravdu o světle a tmě“: SEP ji popisuje jako dualistické náboženství perského původu, v severní Africe varianta křesťanství, stát ji stíhal jako herezi.
+- **7:** *diserte* je „výmluvně“; „krásně“ zní studentovi přirozeněji a neztrácí protiklad s „pravdivě“.
+- **8:** žebrák byl „už, myslím, opilý“ (*iam, credo, saturum*); Augustin šel přednést chvalořeč na císaře, ve které „měl lhát víc“ (*quibus plura mentirer*). Obojí patří do scény, ne do citátu.
+- **10:** *modo* je „hned, teď“; „zítra a zase zítra“ drží zdvojené *cras et cras*. Navazuje na VIII, 5, 12 („Hned. Už hned. Ještě chvilku.“), které bere cesta (oddíl d).
+- **11:** v dobovém českém překladu „Vezmi, čti! Vezmi, čti!“ (výstava augustiniánů); podle VIII, 12, 29 hlas „jako hocha nebo dívky, nevím“ ze sousedního domu. Místo z Pavla (Římanům 13, 13–14) portrét necituje: mluví o obžerství, opilství, smilstvu a sváru; stačí „jedna věta o tom, jak přestat žít pro to, co chce tělo“.
+- **12:** mluví se o moudrosti, ze které je všechno, co bylo i bude. Portrét to nevykládá teologicky; scéna stojí na oknu, na rozhovoru a na tom, že to trvalo jen chvíli.
+- **13:** slova Moniky přátelům, když se jí ptali, jestli se nebojí zemřít tak daleko od domova; Augustin u toho nebyl, „slyšel to potom“. Věta před citátem: „Přátelům, kteří se jí ptali, jestli se nebojí zemřít daleko od domova, prý odpověděla:“ Tvar v datech: `osoba: augustin` jako u slov Helvidia Priska v Epiktétovi (věta před citátem řekne, kdo mluví).
+- **16:** *civitas* je „obec“ i „město“; český název díla „O Boží obci“ (J. Nováková, Vyšehrad 1950) drží „obec“. Druhá polovina XIV, 28 dává hlasu na otázce 8 konkrétní věc (oddíl f).
+- **17:** „pro sebe“, nebo „k sobě“ (*ad te*): starší český překlad má „pro sebe“ (výstava augustiniánů); „k sobě“ víc drží směr pohybu. Doporučuji „pro sebe“, zní přirozeně.
+
+### Návrh kapitol portrétu (zpověď)
+
+Forma podle života (pravidlo pestrosti 11): každou kapitolu otevře otázka, kterou si Augustin ve Vyznáních klade sám, a odpověď nesou jeho věty. Portrét neříká „Augustin si myslel“, ale „Augustin píše“. Rámec: biskup kolem čtyřiceti pěti let (396–400) se ohlíží za vlastním mládím; tak to dělá i video, takže portrét a cesta mají stejný úhel.
+
+| Kapitola | Otázka (pracovní nadpis) | Místo a rok | Příběh | Citáty | Hračka nebo čin |
+| --- | --- | --- | --- | --- | --- |
+| úvod | Kdo píše o vlastních hříších? | Hippo, asi 397 | Biskup diktuje knihu, ve které se přizná ke všemu, za co se stydí | 17 | — |
+| 1 | Proč jsem to udělal? | Thagaste, kolem 370 | Hrušky krátce (odkaz na video v cestě), chlubení se před vrstevníky | 1, 2 | Kdo žil dřív? nebo Přehrát život (hlavička) |
+| 2 | Co mi ta kniha udělala? | Kartágo, 373 | Hortensius | 3, 4 | — |
+| 3 | Kde je pravda? | Kartágo, Řím, 373–384 | Devět let u manichejců; Monika pláče a biskup jí řekne, ať nechá syna být; lež v přístavu | 5, 6 | Volba: „Komu bys v tu chvíli věřil?“ (pracovní) |
+| 4 | Jak to ten biskup dělá? | Milán, 384–386 | Ambrož mluví a čte potichu; opilý žebrák; žena, kterou poslal zpět do Afriky | 7, 8 | — |
+| 5 | Proč ne hned? | zahrada v Miláně, léto 386 | Celá scéna „Vezmi, čti“ | 9, 10, 11 | **hračka** (oddíl i, otázka k) |
+| 6 | Co je víc než tohle všechno? | Ostia, 387 | Okno, rozhovor, smrt Moniky | 12, 13 | — |
+| 7 | Co je čas? | Hippo, kniha XI | Otázka, kterou zná každý, a nikdo ji neumí vysvětlit | 14 | odkaz na cestu 34 |
+| 8 | Co zbude, když padne Řím? | Hippo, 410–430 | Gótové v Římě, Boží obec, obléhání Hippa, Possidiova zpráva | 16 | Zkus to žít |
+
+- **Ke kapitole 3:** Monika se podle III, 12, 21 obrátila na jednoho biskupa, ať se synem promluví. Odmítl: „Nech ho tam. Jen se za něj modli. Sám čtením přijde na to, jaký je to blud.“ A když nepřestávala plakat: „Jdi, ať žiješ: není možné, aby syn těchto slz zahynul.“ To vypráví Augustin podle toho, co mu matka „často připomínala“; je to přímá řeč z pramene, ne vymyšlená. Kdo byl ten biskup, Augustin neříká.
+- **Ke kapitole 4:** ženu, se kterou žil asi čtrnáct let a měl syna Adeodata (SEP; Vyznání IV, 2, 2 a VI, 15, 25), poslal v Miláně zpět do Afriky, aby se mohl výhodně oženit. Ona slíbila, že jiného muže mít nebude; on si za dva roky čekání našel jinou. Píše, že srdce, které k ní přilnulo, měl „rozseknuté a zraněné, krvácelo“ (*cor … concisum et vulneratum mihi erat et trahebat sanguinem*). Patří to k poctivosti zpovědi a k otázce celku (chci a nechci), proto doporučuji dvě věty v kapitole 4; jméno ženy Augustin neuvádí, my také ne (otázka k).
+- **Ke kapitole 6:** smrt matky je citlivé místo pro studenta, který někoho ztratil (celek 12 to řeší na první obrazovce). Kapitola zůstává u okna a u Moničiných slov; Augustinův pláč po pohřbu (IX, 12, 29–33) nepotřebuje.
+- **Rozsah:** portrét má osm kapitol a úvod; P7 smí 3 a 4 spojit, když text přeroste. Kapitola 5 je nejdelší a nese hračku.
+- **Tentýž citát nejvýš dvakrát v celku:** 2 (video a kapitola 1), 16 (kapitola 8 a hlas na otázce 8), 10 a VIII, 5, 10 (portrét a cesta, oddíl d). Přehled je v oddílu i.
+
+### Nové prameny (`zdroje.yaml`, P7)
+
+```yaml
+  - { id: augustin-bozi-obec, druh: pramen, nazev: "Boží obec IX, 4; XIV, 9 a 28; XIX, 4", autor: Augustin, dilo: "De civitate Dei, latinsky (The Latin Library)", url: "https://www.thelatinlibrary.com/augustine/civ14.shtml", overeno: 2026-11-29, poznamka: "IX, 4: Gelliův příběh o stoikovi v bouři a Epiktétova kniha; dojmy nejsou v naší moci, souhlas ano; spor stoiků s platoniky je spíš o slovech. XIV, 9: apatheia patří až k životu bez hříchu. XIV, 28: dvě lásky vytvořily dvě obce; v nebeské si lidé slouží v lásce, ti, kdo vedou, radou, ti, kdo jsou vedeni, poslušností. XIX, 4: stoikové chtějí být blažení sami ze sebe (místo o sebevraždě moudrého do studentského textu ne)." }
+  - { id: augustin-retractationes, druh: pramen, nazev: "Revize II, 43", autor: Augustin, dilo: "Retractationes, latinsky (augustinus.it)", url: "https://www.augustinus.it/latino/ritrattazioni/index2.htm", overeno: 2026-11-29, poznamka: "II, 43, 1: Řím vyvrácen vpádem Gótů pod králem Alarichem; ctitelé mnoha bohů to přičítali křesťanství, proto začal psát Boží obec; dílo ho drželo několik let a má 22 knih." }
+  - { id: possidius-vita, druh: pramen, nazev: "Život Augustinův 28–29", autor: Possidius, dilo: "Sancti Augustini vita, lat. a angl. H. T. Weiskotten (Princeton 1919), Internet Archive", url: "https://archive.org/details/sanctiaugustiniv00possrich", overeno: 2026-11-29, poznamka: "Čten latinský text v OCR. 28: Vandalové pustoší Afriku, utěšoval se větou jednoho mudrce: nebude velký, kdo má za velkou věc, že padá dřevo a kamení a umírají smrtelní (Plótína Possidius nejmenuje); Hippo obléháno skoro čtrnáct měsíců. 29: ve třetím měsíci obléhání onemocněl horečkou." }
+```
