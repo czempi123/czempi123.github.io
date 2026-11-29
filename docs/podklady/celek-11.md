@@ -224,3 +224,104 @@ Forma podle života (pravidlo pestrosti 11): každou kapitolu otevře otázka, k
   - { id: augustin-retractationes, druh: pramen, nazev: "Revize II, 43", autor: Augustin, dilo: "Retractationes, latinsky (augustinus.it)", url: "https://www.augustinus.it/latino/ritrattazioni/index2.htm", overeno: 2026-11-29, poznamka: "II, 43, 1: Řím vyvrácen vpádem Gótů pod králem Alarichem; ctitelé mnoha bohů to přičítali křesťanství, proto začal psát Boží obec; dílo ho drželo několik let a má 22 knih." }
   - { id: possidius-vita, druh: pramen, nazev: "Život Augustinův 28–29", autor: Possidius, dilo: "Sancti Augustini vita, lat. a angl. H. T. Weiskotten (Princeton 1919), Internet Archive", url: "https://archive.org/details/sanctiaugustiniv00possrich", overeno: 2026-11-29, poznamka: "Čten latinský text v OCR. 28: Vandalové pustoší Afriku, utěšoval se větou jednoho mudrce: nebude velký, kdo má za velkou věc, že padá dřevo a kamení a umírají smrtelní (Plótína Possidius nejmenuje); Hippo obléháno skoro čtrnáct měsíců. 29: ve třetím měsíci obléhání onemocněl horečkou." }
 ```
+
+## d) Úryvky pro blok Úryvek s otázkou · hotovo
+
+Tři úryvky, všechny vlastní převod z latiny (O'Donnell, The Latin Library) s Pilkingtonem po ruce. Věty jsou očíslované tak, jak je blok nabídne k označení; „…“ značí vynechané místo. Nad úryvkem stojí, kdo píše, kdy a komu (otázka 7 kontroly kurikula). **Do cesty jdou úryvky 1 a 2**; úryvek 3 nese Augustinovu stranu Sporu (oddíl e) a v cestě je jako text, ne jako třetí Úryvek s otázkou (pravidlo pestrosti 1: formát nejvýš dvakrát).
+
+### Úryvek 1: Kde se Augustin opraví (Vyznání II, 8, 16 – II, 9, 17)
+
+*Nad úryvkem:* Píše biskup Augustin kolem roku 397, asi třicet let po té noci s hruškami. Mluví k Bohu.
+
+1. Na té krádeži jsem miloval krádež samu, nic jiného.
+2. A přece sám bych to neudělal, tak si pamatuji svou tehdejší mysl, sám bych to vůbec neudělal.
+3. Miloval jsem tedy i společnost těch, s nimiž jsem to udělal. …
+4. Kdybych tehdy miloval ty hrušky, které jsem ukradl, a chtěl si je užít, mohl jsem je vzít i sám. …
+5. Radost ale nebyla v hruškách, byla v činu samém, a dělala ji parta, která to dělala se mnou. …
+6. Smáli jsme se, jako by nás lechtalo u srdce, že jsme napálili ty, kdo by to od nás nečekali.
+7. Proč mě tedy těšilo něco, co bych sám nedělal? Snad proto, že se nikdo nesměje rád sám?
+8. Smích člověka občas přepadne i o samotě; ale já bych to sám neudělal, vůbec ne sám.
+
+| Věta | Latinsky (začátek) | Místo |
+| --- | --- | --- |
+| 1 | in illo furto in quo ipsum furtum amavi, nihil aliud | II, 8, 16 |
+| 2 | et tamen solus id non fecissem (sic recordor animum tunc meum) | II, 8, 16 |
+| 3 | ergo amavi ibi etiam consortium eorum cum quibus id feci | II, 8, 16 |
+| 4 | quia si tunc amarem poma illa quae furatus sum et eis frui cuperem, possem etiam solus | II, 8, 16 |
+| 5 | sed quoniam in illis pomis voluptas mihi non erat, ea erat in ipso facinore quam faciebat consortium simul peccantium | II, 8, 16 |
+| 6 | risus erat quasi titillato corde, quod fallebamus eos qui haec a nobis fieri non putabant | II, 9, 17 |
+| 7 | cur ergo eo me delectabat quo id non faciebam solus? an quia etiam nemo facile solus ridet? | II, 9, 17 |
+| 8 | sed tamen etiam solos … vincit risus aliquando … at ego illud solus non facerem, non facerem omnino solus | II, 9, 17 |
+
+**Otázka (pracovní):** Augustin nejdřív napíše, že na krádeži miloval jen krádež samu. Ve které větě zjistí, že to nebyla celá pravda?
+
+**Odpovídají věty 3 a 5** (3 je oprava sama, „tedy“; 5 řekne, kde ta radost byla). Věta 8 odpovídá taky: vyřadí smích jako vysvětlení. Zpětná vazba (pracovní, P8 dopíše skillem `atlas-psani`):
+
+- **1:** Tohle je právě to tvrzení, které Augustin o dvě věty dál opraví. Najdeš místo, kde to udělá?
+- **2:** Tady se to láme: sám by to neudělal. Jaký závěr z toho vyvodí hned v další větě?
+- **3:** Ano. „Tedy“ je oprava: nemiloval jen krádež, ale i ty, s nimiž kradl. Co by se změnilo, kdyby u toho nebyli?
+- **4:** Tahle věta vyřadí hrušky: kdyby šlo o ně, stačil by sám. Ještě ale neříká, co tedy bylo místo nich.
+- **5:** Ano. Radost nebyla v hruškách, ale v činu, a ten dělala parta. Jen parta jsou zase jednotliví kluci; Augustin se o kus dál přizná, že ten uzel nerozplete (II, 10, 18).
+- **6:** Smích u toho byl a Augustin ho zkouší jako vysvětlení. Hned ho ale sám vyvrátí. Kde?
+- **7:** Tady se Augustin ptá, neodpovídá. Odpověď přijde v další větě.
+- **8:** I tohle sedí: smát se umí člověk i sám, krást by sám nešel. Smích tedy vysvětlením není; zbývá parta.
+
+### Úryvek 2: Řetěz (Vyznání VIII, 5, 10–12)
+
+*Nad úryvkem:* Milán, léto 386. Augustinovi je jednatřicet a ví, jak chce žít. Píše o tom asi o deset let později a mluví k Bohu.
+
+1. Toužil jsem po tom, ale byl jsem spoutaný, ne cizím železem, ale vlastní železnou vůlí.
+2. Ze zvrácené vůle vznikla touha; když se touze slouží, vznikne zvyk; a když se zvyku nikdo nebrání, vznikne nutnost.
+3. Tak spolu bojovaly dvě mé vůle, jedna stará a druhá nová, a jak se svářily, trhaly mi duši. …
+4. Už jsem neměl ani tu výmluvu, že pravdu neznám: tu už jsem znal jistě. …
+5. Věděl jsem jistě, že je lepší vydat se tvé lásce než podlehnout vlastní touze; jenže to první se mi líbilo a přesvědčovalo mě, to druhé mě lákalo a drželo.
+6. Neměl jsem co odpovědět, jen líná a ospalá slova: „Hned. Už hned. Ještě chvilku.“
+7. Jenže „hned a hned“ nemělo konce a „ještě chvilku“ se táhlo dlouho.
+
+| Věta | Latinsky (začátek) | Místo |
+| --- | --- | --- |
+| 1 | cui rei ego suspirabam, ligatus non ferro alieno sed mea ferrea voluntate | VIII, 5, 10 |
+| 2 | quippe ex voluntate perversa facta est libido, et dum servitur libidini, facta est consuetudo, et dum consuetudini non resistitur, facta est necessitas | VIII, 5, 10 |
+| 3 | ita duae voluntates meae, una vetus, alia nova … confligebant inter se atque discordando dissipabant animam meam | VIII, 5, 10 |
+| 4 | et non erat iam illa excusatio … quia incerta mihi esset perceptio veritatis: iam enim et ipsa certa erat | VIII, 5, 11 |
+| 5 | ita certum habebam esse melius tuae caritati me dedere quam meae cupiditati cedere, sed illud placebat et vincebat, hoc libebat et vinciebat | VIII, 5, 12 |
+| 6 | nisi tantum verba lenta et somnolenta: ‚modo‘, ‚ecce modo‘, ‚sine paululum‘ | VIII, 5, 12 |
+| 7 | sed ‚modo et modo‘ non habebat modum et ‚sine paululum‘ in longum ibat | VIII, 5, 12 |
+
+Ve větě 3 je vynechané „illa carnalis, illa spiritalis“ (jedna tělesná, druhá duchovní); věta 2 vynechává předchozí „velle meum tenebat inimicus“ (mé chtění držel nepřítel, tj. ďábel), které by v úryvku potřebovalo vysvětlení. Ve větě 5 „tvé lásce“ (*tuae caritati*): Vyznání mluví k Bohu, nadpis úryvku to řekne.
+
+**Otázka (pracovní):** Augustin už ví, co chce, a přesto to odkládá. Kterou větou vysvětluje proč?
+
+**Odpovídá věta 2** (řetěz: chtění, touha, zvyk, nutnost), **věta 1** taky (řetěz je jeho vlastní vůle). Zpětná vazba:
+
+- **1:** Ano, a je to zvláštní obraz: pouta nejsou cizí, je to jeho vlastní vůle. Jak se ale z vůle stane řetěz? To vysvětlí věta hned za ní.
+- **2:** Ano. Každý článek drží ten další: co člověk chce, z toho je touha, ze služby touze zvyk, a zvyk, kterému se nikdo nebrání, už jen táhne. Proto jedno rozhodnutí nestačí.
+- **3:** Tahle věta popisuje boj, ne jeho příčinu. Proč stará vůle vyhrává, když nová ví víc?
+- **4:** Tady Augustin vyřadí jednu odpověď: nevědomost. Sókratés učil, že kdo ví, co je dobré, ten to udělá. Augustin ví, a neudělá. Co tedy chybí, když ne vědění?
+- **5:** Blízko: to horší ho drží, protože ho láká. Proč ale láká víc než to, co uznává za lepší? Hledej v první polovině úryvku.
+- **6 a 7:** Takhle zní odkládání zevnitř a znáš ho i z vlastního večera. Popisuje ho ale, nevysvětluje.
+
+### Úryvek 3: Ruka poslechne, vůle ne (Vyznání VIII, 8, 20 – VIII, 9, 21)
+
+Pro Augustinovu stranu Sporu (oddíl e) a pro kapitolu 5 portrétu. Kdyby autor chtěl Úryvek s otázkou místo Úryvku 1 nebo 2, otázka zní „Proč mysl neposlechne sama sebe, když ruka poslechne hned?“ a odpovídá věta 6.
+
+1. Když jsem si rval vlasy, bil se do čela nebo sepjal prsty kolem kolena, udělal jsem to, protože jsem chtěl.
+2. A nedělal jsem to, co jsem chtěl nesrovnatelně víc a co bych mohl udělat hned, jakmile bych to chtěl.
+3. Tady totiž chtít už znamenalo udělat; a přece se to nestalo. …
+4. Odkud ta podivnost? Mysl rozkáže tělu, a to hned poslechne; mysl rozkáže sama sobě, a vzpírá se.
+5. Rozkáže, aby chtěla, není to nikdo jiný než ona sama, a přece to neudělá. …
+6. Nechce však celá, a proto celá nerozkazuje.
+7. Chtít zčásti a zčásti nechtít tedy není nic podivného, je to nemoc mysli.
+
+Latinsky: 1 „si vulsi capillum, si percussi frontem, si consertis digitis amplexatus sum genu, quia volui, feci“ (VIII, 8, 20); 2 „et non faciebam quod et incomparabili affectu amplius mihi placebat, et mox ut vellem possem“ (VIII, 8, 20); 3 „ibi enim facultas ea, quae voluntas, et ipsum velle iam facere erat; et tamen non fiebat“ (VIII, 8, 20); 4 „unde hoc monstrum? … imperat animus corpori, et paretur statim; imperat animus sibi, et resistitur“ (VIII, 9, 21); 5 „imperat animus ut velit animus, nec alter est nec facit tamen“; 6 „sed non ex toto vult: non ergo ex toto imperat“; 7 „non igitur monstrum partim velle, partim nolle, sed aegritudo animi est“ (vše VIII, 9, 21). *Monstrum* je „zázrak, zrůdnost, podivná věc“; „podivnost“ drží, že se Augustin diví, ne děsí.
+
+### Co musí blok umět, aby šel postavit v K1
+
+- **Text složený z vět**, každá je tlačítko v toku odstavce (ne seznam); na 390 px se zalamuje jako text, na klávesnici Tab jde po větách a Enter nebo mezerník větu označí. Výpustka „…“ stojí mezi větami jako text, nedá se označit.
+- **Nad úryvkem řádek „kdo, kdy, komu“** (malým písmem) a pod ním místo v díle; po odkrytí se u každé věty ukáže její místo (II, 8, 16).
+- **Jedna i víc správných vět:** u každé věty vlastní zpětná vazba s důvodem, i u nesprávných (žádné „špatně“). Odpovídající věty jsou dvě nebo tři; student může označit kteroukoli a zkusit znovu, žádné body.
+- **Po první volbě** blok nabídne „Proč zrovna tahle?“ jako volbu ze dvou až tří důvodů (ne pole na psaní; pravidlo pestrosti 8). Důvody jsou volitelné; když je student přeskočí, zpětná vazba se ukáže stejně.
+- **Na konci** se zvýrazní všechny odpovídající věty a jedna věta „Co z toho plyne“ (pracovně „Augustin ten uzel nerozplete“, P8).
+- **Data v YAML** (`src/content/bloky/<id>.yaml`): `uvod` (kdo, kdy, komu), `otazka`, `vety[]` s `text`, `misto`, `odpovida: true|false`, `zpetna`; `duvody[]` volitelně; `zdroj` (id pramene) a `preklad` (vlastní převod, podle čeho). V MDX jeden řádek `<Uryvek id="…" />`.
+- **Deník:** zapíše se, kterou větu student označil první (pro Návrat a „dřív a teď“), ne text zpětné vazby.
+- Blok neukazuje latinu; je jen v podkladech a v YAML jako `original` pro učitele (P8 rozhodne, jestli ji ukázat v listu pro učitele).
