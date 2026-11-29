@@ -71,3 +71,23 @@ Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander). Krok P větve uklid-v1
 
 Pak se zastav a napiš mi, co se přesunulo kam, kde jsi váhal, otázky (jestli nějaké jsou) a celý prompt kroku D s modelem a úsilím.
 ```
+
+## Zadání D (provedeno 29. 11. 2026)
+
+Model **Opus 5.5 · medium**, v novém chatu projektu Atlas filozofie s Desktop Commanderem na Macu (filmy osobností jsou jen v Projektu, ten Claude Code nevidí).
+
+```text
+Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander). Krok D větve uklid-v1: CLAUDE.md, plány a docs/plan.md › Sada skillů po úklidu, filmy osobností do repozitáře, starší rozhodnutí do archivu, test skillů ve Vitestu.
+
+0. git switch uklid-v1 a git status (nesledované jen Claude outputs/ a „Atlas myšlení — kritika, architektura a plán vývoje.md“). Přečti CLAUDE.md, docs/pouceni.md (rozcestník) a v docs/plany/uklid-v1.md oddíly Co platí, D a Po P i s odpověďmi na otázky 11 až 13. Části poučení, docs/revize/uklid-v1-P-domovy.md, archiv a skilly v účtu nečti; ve skills/ a v plánech jen oddíly, které měníš (nejdřív grep).
+1. CLAUDE.md: v Co číst „Vždy“ jen rozcestník docs/pouceni.md, části jen ke kroku bez skillu; úvodní odstavec a „Archiv nečti“ tomu přizpůsob. Workflow a skilly: devět skillů včetně atlas-zkouska; references ve skills/<skill>/references/ a odkaz na ně cestou v repozitáři; změna skillu je změna ve skills/ a při Uzavření větve návrh do účtu nástrojem propose_skills; nové poučení rovnou do reference skillu a do části jednou větou se značkou domova. Řádky „Přečti … docs/pouceni.md“ v skills/atlas-cesta, atlas-data a atlas-obdobi (SKILL.md, krok 1) uprav, jen když to každý SKILL.md unese do 8 000 B; jinak je nech. Commit.
+2. docs/plan.md › Sada skillů a CLAUDE.md: stav po úklidu (devět skillů a jejich velikost, references, poučení na rozcestník a tři části, test skillů); plán pod 35 kB. Commit.
+3. docs/plany/po-auditu.md: oddíly Katalog aktivit a Pravidla pestrosti nahraď odkazem na skills/atlas-cesta/references/aktivity.md, Fáze 3 dostane „hotovo (uklid-v1)“. docs/plany/stredovek.md › Po auditu: kopii pravidel pestrosti nahraď odkazem, rozpis aktivit zůstává; v zadání Z (řádek 169) čte docs/pouceni.md jako rozcestník. docs/plany/kurikulum.md › Kontrola kurikula zůstává, připiš odkaz na skills/atlas-obdobi/references/kontrola-kurikula.md. Přesměruj odkazy z Po P (docs/plany/stredovek-obsah.md:102, docs/plan-vetve.md:69); záznamy v docs/podklady/, docs/revize/ a docs/rozhodnuti.md se nemění. Podle odpovědí 11 až 13 v Po P: odkaz v zdroje.md › Perseus na pasti-overeni.md, --update-snapshots=all v papir-a-pohyb.md, zdroje.md rozdělený podle oddílů s řádkem v SKILL.md atlas-overeni. Commit po souborech.
+4. Z Projektu Claude (Projects › project_read) docs/plany/filmy-osobnosti.md a filmy-osobnosti-scenare.md do repozitáře beze změny (porovnej velikost); v docs/plan-vetve.md řádek, kde je hledat. Commit.
+5. docs/rozhodnuti.md: záznamy před 12. 11. 2026 doslova do docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md (hlavička jako u docs/archiv/rozhodnuti-2026-09-29-az-2026-10-03.md, jen její první řádky), v úvodu rozhodnuti.md odkaz jako u záznamů 29. 9. až 3. 10. Skriptem ověř, že každý řádek původního souboru je v jednom z obou souborů a pořadí sedí. Commit.
+6. Test tests/data/skilly.test.ts (Vitest): každý skills/*/SKILL.md má nejvýš 8 000 B; každý odkaz skills/…/references/….md ve skills/, v docs/pouceni.md a v docs/pouceni/ vede na existující soubor; každá reference má odkaz ze svého SKILL.md. Pusť npx vitest run tests/data/skilly.test.ts. Commit.
+7. Kontrola: node scripts/pravidla.mjs --porovnej docs/revize/uklid-v1-pravidla-pred.tsv hlásí jen 31 řádků z Po S1 až Po P a to, co zapíšeš do Po D se zdůvodněním (řádky CLAUDE.md, odkazy a odpověď 12); každá cesta v repozitáři v dotčených souborech existuje (skriptem); git diff main --stat -- src public je prázdný; soubory pro Projekt pod 35 kB (wc -c). npm test celé jednou, na pozadí s výstupem do souboru.
+8. Do plánu Po D (co se změnilo kde, velikosti, výjimky z porovnání, váhání, co jinak) a plné zadání R s modelem a úsilím (Fable 5.2 · high, nový chat, aby kontrola nehodnotila vlastní práci; R dostane cesty k Po S1, Po P a docs/revize/uklid-v1-P-domovy.md). Zadání D za P do docs/archiv/zadani/uklid-v1.md, Po P do docs/archiv/plany/uklid-v1-po-P.md s řádkem odkazu v plánu; Po S1 zůstává pro R; plán pod 35 kB. Stav v docs/plan-vetve.md. Commit česky. Do Projektu Claude ty z docs/plany/uklid-v1.md, docs/plan-vetve.md, docs/plan.md, docs/plany/kurikulum.md, docs/plany/stredovek.md a docs/plany/stredovek-obsah.md, které se změnily. Na GitHub nic, do účtu nic.
+
+Pak se zastav a napiš mi, co se změnilo, kde jsi váhal, otázky (jestli nějaké jsou) a celý prompt kroku R s modelem a úsilím.
+```
