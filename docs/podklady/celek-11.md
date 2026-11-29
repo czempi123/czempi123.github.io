@@ -685,3 +685,21 @@ Každá aktivita projde čtyřmi otázkami autora (odnese si něco, přemýšlí
 5. **Jádro (hodina):** video, úryvek 1, Parta (kroky 1 až 3). **Rozšíření:** Řetěz, aréna, Spor, nový případ, portrét.
 6. **Výstup RVP G** (tabulka v `docs/architektura.md`, kurikulum › Středověk): „posuzuje lidské jednání z hlediska etických norem a svědomí jednotlivce“ (celá cesta); „rozliší hlavní filozofické směry … porovná řešení základních filozofických otázek v jednotlivých etapách“ (Spor stoika s Augustinem přes tři sta let); stránka křesťanství slouží výstupu „rozlišuje významné náboženské systémy“.
 7. **Práce se zdrojem:** úryvky mají nad sebou, kdo píše, kdy a komu: biskup o třicet let později, v řeči k Bohu. Krok 2 učí všimnout si, že autor sám sebe opravuje; Spor ukazuje, že Augustin Epiktéta znal jen z cizí knihy.
+
+## j) Obrázky · hotovo
+
+Nic jsem nestáhl. Údaje z API Wikimedia Commons (`imageinfo`, `extmetadata`, 29. 11. 2026). Stahuje se až s výslovným souhlasem autora (otázka k).
+
+| Soubor (Commons) | Co zobrazuje | Autor / instituce | Licence | Velikost | Odkaz | Pro |
+| --- | --- | --- | --- | --- | --- | --- |
+| Rome, Lateran, Capella Sancta Sanctorum, Fresco of Augustine.jpg | **nejstarší dochované zobrazení Augustina**: muž v tóze sedí nad otevřenou knihou, freska asi 550–600 | neznámý autor; Lateránský palác v Římě (podle popisu na Commons kaple Sancta Sanctorum) | public domain | 777 × 1143, 457 kB | https://commons.wikimedia.org/wiki/File:Rome,_Lateran,_Capella_Sancta_Sanctorum,_Fresco_of_Augustine.jpg | **portrét (doporučuji)** |
+| … (cropped).jpg | výřez téže fresky | totéž; výřez Karmakolle | public domain | 625 × 780, 443 kB | https://commons.wikimedia.org/wiki/File:Rome,_Lateran,_Capella_Sancta_Sanctorum,_Fresco_of_Augustine_(cropped).jpg | záloha (menší) |
+| Sandro Botticelli - St Augustine - WGA02709.jpg | Botticelli, Svatý Augustin ve studovně, asi 1480, freska v kostele Ognissanti ve Florencii | Sandro Botticelli; Web Gallery of Art | public domain (PD-Art) | 725 × 1165, 166 kB | https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_St_Augustine_-_WGA02709.jpg | portrét, druhá volba |
+| Sandro botticelli, sant'agostino nello studio, 1480 circa, … 01.jpg | totéž, nová fotografie ve vysokém rozlišení | fotografie Sailko | **CC BY 3.0** (fotografie; dílo PD) | 2562 × 3918, 6,0 MB | https://commons.wikimedia.org/wiki/File:Sandro_botticelli,_sant%27agostino_nello_studio,_1480_circa,_dall%27ex-coro_dei_frati_umiliati,_01.jpg | jen kdyby WGA nestačila; nutné uvést autora fotografie |
+| Vittore carpaccio, visione di sant'agostino 01.jpg | Carpaccio, Vidění svatého Augustina, 1502 (Benátky, Scuola di San Giorgio degli Schiavoni) | Vittore Carpaccio; Web Gallery of Art | public domain | 1059 × 700, 209 kB | https://commons.wikimedia.org/wiki/File:Vittore_carpaccio,_visione_di_sant%27agostino_01.jpg | ne: na obraze je pes a studovna humanisty, scéna z legendy, ne z Vyznání |
+| Maqamat hariri.jpg | knihovna se čtenáři, iluminace al-Wásitího z Hariríových Maqám, 1237 (BnF, Arabe 5847) | Jahjá al-Wásití; Bibliothèque nationale de France | public domain | 974 × 989, 446 kB | https://commons.wikimedia.org/wiki/File:Maqamat_hariri.jpg | **stránka období, scéna z Bagdádu** (Britannica obrázek u hesla Bayt al-Hikmah používá jako „učenci v abbásovské knihovně“) |
+
+- **Proč freska z Lateránu:** je nejstarší, Augustin na ní čte (otevřená kniha, „Vezmi, čti“) a nemá svatozář ani biskupskou nádheru, která by z portrétu „zpovědi“ udělala oslavu. Nevýhoda: malé rozlišení (777 px na výšku 1143) a hrubší kvalita; na desce portrétu (hlavička na šířku na telefonu) bude potřeba `vyrez`. Botticelli je ostřejší a slavnější, ale je to renesanční obraz světce, o tisíc let mladší.
+- **Popisek fresky (návrh):** „Nejstarší známý obraz Augustina, freska z Lateránu v Římě, 6. století.“ Na fresce je nápis; přečíst jsem ho na snímku v tomhle rozlišení nedokázal. Že jde o Augustina, říká popis na Commons; P7 to před napsáním popisku ověří ještě v jednom pramenu (muzeum, monografie).
+- **Iluminace z Maqám** je z roku 1237 a z jiného místa, než je scéna (Bagdád 9. století). Popisek to musí říct: „Knihovna v arabské knize ze 13. století.“ Neukazuje Dům moudrosti.
+- **Křesťanství:** obraz navrhne P6N podle podkladů stránky (šablona judaismu má vlastní volbu obrazu).
