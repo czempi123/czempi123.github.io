@@ -230,3 +230,53 @@ Platí osm mezí z `docs/podklady/nabozenstvi-uvod.md` › a (Jak mluvit o víř
 7. **Smích na Areopagu je obsah, ne posměch.** Scéna dává hlas i těm, kdo se smáli, a těm, kdo řekli „až někdy jindy“; Volba nabízí i odmítnutí jako poctivou možnost se zpětnou vazbou bez výtky.
 8. **Student, kterého se téma bolestně týká:** student, kterého spolužáci kvůli víře zesměšňují; student z rodiny, kde se o víře mlčí nebo kde je povinná; student z jiné víry. Žádný příklad nepředpokládá, že čtenář věří, ani že nevěří. Pronásledování (Nero, 303) bez popisu poprav.
 9. **Co stránka nesmí tvrdit za nikoho:** že Bůh existuje nebo neexistuje; že Ježíš vstal nebo nevstal; že křesťanství je pravdivější, starší, lepší nebo horší než jiná víra; že bez víry nebo s vírou je člověk morálnější; že vědci „dokázali“ něco o víře. O pravdivosti rozhoduje otázka 9 Je Bůh? (stránka v celku 13), ne stránka tradice.
+
+## h) Obraz pro stránku · hotovo
+
+Nic jsem nestáhl. Údaje z API Wikimedia Commons (`imageinfo`, `extmetadata`, 29. 11. 2026). Stahuje se až s výslovným souhlasem autora (oddíl i, otázka 2).
+
+| Soubor (Commons) | Co zobrazuje | Autor / instituce | Licence | Velikost | Odkaz | Pro |
+| --- | --- | --- | --- | --- | --- | --- |
+| V&A - Raphael, St Paul Preaching in Athens (1515).jpg | **Pavel káže v Athénách**: karton k tapiserii pro Sixtinskou kapli; Pavel na stupních se zdviženýma rukama, kolem posluchači, kteří se dívají, přou a odvracejí | Raffael; Royal Collection (podle Commons; karton je dlouhodobě vystaven ve V&A v Londýně) | public domain | 1536 × 1182, 1,3 MB | https://commons.wikimedia.org/wiki/File:V%26A_-_Raphael,_St_Paul_Preaching_in_Athens_(1515).jpg | **scéna Areopag (doporučuji)** |
+| Raphael - St Paul Preaching at Athens c.1515-6.jpg | totéž, jiná reprodukce | Raffael; zdroj rct.uk | public domain | 2250 × 1741, 1,5 MB | https://commons.wikimedia.org/wiki/File:Raphael_-_St_Paul_Preaching_at_Athens_c.1515-6.jpg | záloha (větší) |
+| Good Shepherd Catacomb of Priscilla.jpg | Dobrý pastýř, malba v Priscilliných katakombách v Římě, 2. polovina 3. století, jako tabule z knihy J. Wilperta (1903) | Joseph Wilpert (reprodukce) | public domain | 355 × 361, 36 kB | https://commons.wikimedia.org/wiki/File:Good_Shepherd_Catacomb_of_Priscilla.jpg | ne: příliš malé; jen kdyby stránka chtěla obraz k době pronásledování |
+
+- **Proč Raffael:** obraz je o tom, o čem scéna: jeden člověk mluví a dav se rozpadá na ty, kdo naslouchají, pochybují a odcházejí. Student se na něm může hledat (Volba „Co uděláš?“). Nevýhoda: renesance, o 1500 let mladší než scéna. Popisek to řekne: „Pavel káže v Athénách. Raffaelův návrh tapiserie, 1515.“
+- **Popisek a štítek do `zdroje.yaml`** (až po stažení, soubor `obrazky/pavel-atheny-raffael.jpg`, zmenšit na šířku 1200 px jako ostatní):
+
+```yaml
+  - id: pavel-atheny-raffael
+    soubor: obrazky/pavel-atheny-raffael.jpg
+    popisek: "Pavel káže v Athénách. Raffaelův návrh tapiserie, 1515."
+    autor: "Raffael (reprodukce: Wikimedia Commons)"
+    instituce: "Royal Collection, vystaveno ve Victoria and Albert Museum v Londýně"
+    licence: "Public Domain"
+    url: "https://commons.wikimedia.org/wiki/File:V%26A_-_Raphael,_St_Paul_Preaching_in_Athens_(1515).jpg"
+```
+
+Instituci podle Commons; inventární číslo jsem v Royal Collection neověřoval. Do stažení stojí blok Příběh bez obrázku (prop `obrazek` chybí).
+
+### Místa pro mapku Kde a kdy (`mista` ve frontmatteru)
+
+| Místo | Role | Kdy | Zdroj | Poznámka |
+| --- | --- | --- | --- | --- |
+| `jeruzalem` | vznik | bez roku | `britannica-jesus` | Galilea není bod; Nazaret v `mista.yaml` není a nepřidávám (blízko Jeruzaléma by se popisky křížily, test mapky) |
+| `rim` | centrum | bez roku | `tacitus-annales-krestane` | obec v Římě doložená k roku 64 |
+| `konstantinopol` | centrum | od 330 | `britannica-konstantin-udalosti` | **nové místo** (oddíl i, otázka 4) |
+
+```yaml
+# mista.yaml, oddíl „Malá Asie a Černé moře“ (vedle Chalkédónu)
+- { id: konstantinopol, nazev: Konstantinopol, kde: "v Konstantinopoli", dobovy: Byzantion, dnes: "Istanbul, Turecko", souradnice: [28.98, 41.01] }
+```
+
+Souřadnice přibližné (historické jádro u Hagie Sofie), Pleiady jsem nedohledal (zapsat do `docs/podklady/k-overeni.md`). Athény na mapce ne: role `vznik`, `centrum`, `exil`, `diaspora` Areopagu nesedí.
+
+```yaml
+  - { id: britannica-jesus, druh: encyklopedie, nazev: "Jesus", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Jesus", overeno: 2026-11-29, poznamka: "Přes WebFetch. Narozen asi 6–4 př. n. l., zemřel asi 30 n. l.; Galilejec z Nazaretu (Betlém podle Matouše a Lukáše); pokřtěn Janem Křtitelem, potulný kazatel a léčitel; o Pesachu kolem roku 30 v Jeruzalémě zatčen, souzen a popraven; žáci nabyli přesvědčení, že vstal z mrtvých; většina křesťanů ho má za vtěleného Boha." }
+  - { id: britannica-gospel, druh: encyklopedie, nazev: "Gospel (New Testament)", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/Gospel-New-Testament", overeno: 2026-11-29, poznamka: "Přes WebFetch. Evangelia psána po Pavlových listech, z pohledu po vzkříšení; autorství podle tradice; teologické předpoklady pisatelů a situace adresátů je utvářely." }
+  - { id: britannica-mark, druh: encyklopedie, nazev: "Gospel According to Mark", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/Gospel-According-to-Mark", overeno: 2026-11-29, poznamka: "Přes WebFetch. Nejkratší a nejstarší ze čtyř evangelií, nejspíš z desetiletí před zničením Jeruzaléma roku 70." }
+  - { id: britannica-edict-milan, druh: encyklopedie, nazev: "Edict of Milan", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/Edict-of-Milan", overeno: 2026-11-29, poznamka: "Přes WebFetch. Konstantin a Licinius, 313: trvalá tolerance křesťanství, svoboda uctívat jakéhokoli boha, vrácení zabaveného majetku; státním náboženstvím křesťanství neučinil." }
+  - { id: britannica-konstantin-udalosti, druh: encyklopedie, nazev: "Major Events in the Life of Constantine I", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/list/major-events-in-the-life-of-constantine-i", overeno: 2026-11-29, poznamka: "Jen výpis vyhledávání (WebFetch hesla Constantine I nepustil). 28. 10. 312 Milvijský most, Eusebios o znamení s nápisem ‚V tomto znamení zvítězíš‘; 325 koncil v Nikaii kvůli ariánství; 11. 5. 330 vysvěcení Konstantinopole." }
+  - { id: britannica-theodosius, druh: encyklopedie, nazev: "Theodosius I", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Theodosius-I", overeno: 2026-11-29, poznamka: "Přes WebFetch. Edikt z 28. 2. 380: katolíky jsou jen ti, kdo věří v soupodstatnost Otce, Syna a Ducha svatého; vyznání závazné pro všechny poddané, silou ho však neprosazoval." }
+  - { id: britannica-hus, druh: encyklopedie, nazev: "Jan Hus", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Jan-Hus", overeno: 2026-11-29, poznamka: "Jen výpis vyhledávání. Odmítl odvolat, 6. 7. 1415 v Kostnici odsouzen a upálen; luterskou reformaci předešel o celé století. Celek 15 heslo otevře celé." }
+```
