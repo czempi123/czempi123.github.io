@@ -85,7 +85,7 @@ Zvláštní zadání pro kurikulum nejsou. Úkoly jsou zapsané v plánech větv
 
 ## Kontrola kurikula
 
-Pro každý nový celek a ve fázi 5 pro hotové. Sedm otázek, první rozhoduje.
+Pro každý nový celek a ve fázi 5 pro hotové. Sedm otázek, první rozhoduje. Skilly ji čtou z `skills/atlas-obdobi/references/kontrola-kurikula.md`; tady zůstává schválený zdroj, a když se změní, změní se i tam.
 
 1. Co si student odnese do života? Jednou větou, kterou by řekl za měsíc.
 2. Které dvě nebo tři kompetence celek opravdu cvičí a kterou aktivitou? Ne všech sedm.
