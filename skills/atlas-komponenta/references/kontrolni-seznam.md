@@ -1,5 +1,7 @@
 # Kontrolní seznam komponenty
 
+Co u nové nebo změněné komponenty otestovat ve Vitestu a v Playwrightu a co projít, než řekneš „hotovo“.
+
 ## Jednotkové testy (Vitest, `tests/data/`)
 
 - Každá čistá funkce v `src/lib/`: běžný případ, hranice, prázdný vstup.

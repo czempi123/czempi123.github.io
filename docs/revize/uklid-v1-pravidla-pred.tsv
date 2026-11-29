@@ -1,0 +1,1105 @@
+soubor	radek	otisk	zacatek
+skills/atlas-cesta/SKILL.md	14	6c9eb53d501c5cdd	**Přečti** `CLAUDE.md`, `docs/styl.md`, skill `atlas-psani`, `docs/pouceni.md` (
+skills/atlas-cesta/SKILL.md	15	df3edc7c869d2aa3	**Podklady nejdřív.** Každé historické tvrzení, citát a příběh musí být v podkla
+skills/atlas-cesta/SKILL.md	16	302ae7bacfe13404	**Navrhni si osnovu** (6–8 kroků). Autorovi ji předem neposílej: kde váháš, zvol
+skills/atlas-cesta/SKILL.md	18	037741c1946c1d2d	| Krok | Úkol studenta | Blok |
+skills/atlas-cesta/SKILL.md	20	fc2cb2b747002e33	| Scéna | Čte skutečný příběh, ze kterého vyroste otázka | Příběh |
+skills/atlas-cesta/SKILL.md	21	e67dcc5738cd2aa3	| Vlastní tah | Rozhodne a připíše proč | Volba s důvodem |
+skills/atlas-cesta/SKILL.md	22	c5dec67fdfe50c12	| Setkání | Vidí, co udělal filozof a proč | Příběh s citátem |
+skills/atlas-cesta/SKILL.md	23	f653eaa3bc7d5cf5	| Vlastní pokus | Napíše odpověď, pak srovná s modelovými | Odkryj |
+skills/atlas-cesta/SKILL.md	24	0b327e66834fecc6	| Třídění | Roztřídí karty do košů podle filozofova rozlišení, smí přidat vlastn
+skills/atlas-cesta/SKILL.md	25	c9ccfe375e829409	| Náraz | Postaví se mezi dva filozofy, přečte nejsilnější argumenty obou | Spor
+skills/atlas-cesta/SKILL.md	26	e4fada45784cdfc0	| Nový případ | Rozhodne v dnešní situaci a mění jednu podmínku | Změň jednu věc
+skills/atlas-cesta/SKILL.md	27	1044953713cf79a9	| Souvislosti | Kdo kdy žil, s kým se mohl potkat | Kdo žil dřív? |
+skills/atlas-cesta/SKILL.md	28	90c1b5149ca03e9d	| Tvoje pravidlo | Vrátí se ke svému prvnímu tahu a zapíše si vlastní pravidlo; 
+skills/atlas-cesta/SKILL.md	33	8fde0ce358f387bc	**Napiš soubory** (návod v `docs/design.md` › Cesta a › Bloky):
+skills/atlas-cesta/SKILL.md	34	4bd26a9d1caa9a6f	přehled `src/content/cesty/<slug>.mdx` (frontmatter `cislo`, `nazev`, `obdobi`, 
+skills/atlas-cesta/SKILL.md	35	05c0b768a117a18d	kroky `src/content/cesty/<slug>/<n>-<nazev>.mdx` (frontmatter `cesta`, `krok`, `
+skills/atlas-cesta/SKILL.md	36	240e68bd05282566	obsah Volby, Roztřiď, Změň jednu věc, Sporu a Slož argument do `src/content/blok
+skills/atlas-cesta/SKILL.md	39	87030e3d23ab79b6	**Závěr:** poslední krok končí mimo čtenářský sloupec řádkem `<ZaverCesty id="<c
+skills/atlas-cesta/SKILL.md	40	4e2e752546569162	**Závěrečný odstavec** před `ZaverCesty` píšeš naposledy a porovnáš ho se závěry
+skills/atlas-cesta/SKILL.md	41	fe37482a793d6020	**Kdo je na tvé straně** (zastánci odpovědí, vlastní krok za novým případem): me
+skills/atlas-cesta/SKILL.md	42	87c2438e2733011d	*Kódy odpovědí:* Volba písmena karet A–D, Spor id osoby strany (bez osoby `stran
+skills/atlas-cesta/SKILL.md	43	4fe37f2decdf1026	*Úvodní věta oddílu* (mimo `Strana`) se čte nad sbalenou i rozbalenou částí. „I 
+skills/atlas-cesta/SKILL.md	44	d6269eb1116249cb	*Každý odstavec odpovědi stojí sám, protože může být první:* žádné „taky“, „třet
+skills/atlas-cesta/SKILL.md	45	8eb7992fe6a7044c	*Odpověď bez zastánce se nevymýšlí.* Když za odpověď v podkladech nikdo nemluví 
+skills/atlas-cesta/SKILL.md	46	d2e83c034808fcb6	*Oddíl k víc tématům jedné Volby smí být víckrát:* cesta 8 má k Volbě z prvního 
+skills/atlas-cesta/SKILL.md	47	bc8d141cf6bd96f4	Do přípravy hodiny nepřibývá nic a čas na štítku se nemění: blok text jen přeskl
+skills/atlas-cesta/SKILL.md	48	4bb11252a77b5aab	**Návrat:** ke každé cestě napiš jeden případ do `src/content/bloky/<cesta>-navr
+skills/atlas-cesta/SKILL.md	49	94f7a532a7557bde	**Krok se dvěma bloky** (odhad a čtení pokusu): první blok dostane vlastní Kam d
+skills/atlas-cesta/SKILL.md	50	685cde0d62c4bc6d	**Vstupy do cesty:** karta `<CestaKarta slug="…" />` u filozofa cesty a odkaz v 
+skills/atlas-cesta/SKILL.md	51	a2da674a2fd1db2b	**Ověř** `npm test` celé, projdi cestu v prohlížeči na 390 a 1440 px ve světlém 
+skills/atlas-cesta/SKILL.md	52	785c3a1055146bc4	**Zapiš** stav do plánu větve (`docs/plany/<větev>.md`), do `docs/rozhodnuti.md`
+skills/atlas-cesta/SKILL.md	56	f3034858b1ac0e1a	**Druh pramene řekni jednou větou na začátku scény:** „Platón vypráví…“ (scéna z
+skills/atlas-cesta/SKILL.md	57	263789fe55c65a38	**Pointa má přednost před sporem badatelů.** Historická tvrzení (kdo, kdy, kde, 
+skills/atlas-cesta/SKILL.md	58	08f1bc1dffcc9d01	**Shrnutí drží rozdíly z pramene.** Když pramen líčí několik skupin nebo kroků, 
+skills/atlas-cesta/SKILL.md	59	6a5e4c0ebc364633	**Text drží souvislost i bez bloků.** Na co navazuje další odstavec (protipříkla
+skills/atlas-cesta/SKILL.md	60	18d1c1443d679ba5	**Citát odpovídá na otázku kroku.** Stojí za větou, která ji položila, má uvozov
+skills/atlas-cesta/SKILL.md	61	e6e1c77eea3b3c30	**Přímá řeč skutečných osob jen jako citát** ze `zdroje.yaml` přes `<Citat id="…
+skills/atlas-cesta/SKILL.md	62	3328e38eb6f59399	**Jména a podrobnosti střídmě** (`docs/styl.md`, pravidlo 6). Jménem nazvi jen t
+skills/atlas-cesta/SKILL.md	63	95bdf637d5322a4a	**„Kde jsme“** orientuje studenta, který zná jen dosavadní kroky: místo a chvíli
+skills/atlas-cesta/SKILL.md	64	46e346e581bd3e29	**Myšlenka má přednost před ozdobou.** Když podklad nabízí další krok argumentu 
+skills/atlas-cesta/SKILL.md	65	d8187e5b00a55586	**Krok neříká dopředu, co řekne další.** Když text slíbí „dozvíš se za chvíli“, 
+skills/atlas-cesta/SKILL.md	66	34aadae24c7536a0	**Spojovací věta není historické tvrzení zadarmo.** „Proti Epiktétovi tu otázku 
+skills/atlas-cesta/SKILL.md	67	5a044549a989122a	**Neopakuj, co student v celku už četl.** Cesta musí stát sama, takže smí vypráv
+skills/atlas-cesta/SKILL.md	68	8a44dfc736e85410	**Hlas i proti filozofovi cesty.** Cesta o tom, jak žít (peníze, věci, úspěch), 
+skills/atlas-cesta/SKILL.md	69	664f053b98f2f694	**Počty z jiných stránek do textu nepiš** („odpovídají tam i tři další“): zastar
+skills/atlas-cesta/SKILL.md	70	ed2a6389b46ca294	**Pravidlo filozofa není pravidlo atlasu.** „Smíš“, „musíš“ a „stačí ti“ piš s „
+skills/atlas-cesta/SKILL.md	71	d12c2e027c06441d	**Student, kterému někdo ubližuje.** Cestu o tom, co má člověk unést, přijmout n
+skills/atlas-cesta/SKILL.md	72	a6c59f37952e7020	**Poslední slovo před otázkou.** Citát filozofa těsně před hlasováním zní jako o
+skills/atlas-cesta/SKILL.md	73	e900f68618da468e	**„Asi“ z podkladů se nesmí ztratit.** „Asi tři sta svitků“ není „přes tři sta“ 
+skills/atlas-cesta/SKILL.md	74	aa4bd689a05b01ae	**Zájmeno po dvou osobách.** Když věta před „on“ jmenuje dva lidi, napiš jméno.
+skills/atlas-cesta/SKILL.md	75	6cc02054e1e22288	**Sazba.** Nezlomitelnou mezeru za jednopísmenné předložky a spojky nepiš, dopln
+skills/atlas-cesta/SKILL.md	79	cc506341e9778b59	**Otázka** je jedna věta ve druhé osobě: „Co uděláš?“, „Utečeš?“, „Změní se tvá 
+skills/atlas-cesta/SKILL.md	80	067cd78f01d3025f	**Možnosti ve Volbě** (2–4) jsou skutečné tahy, které by šestnáctiletý člověk ud
+skills/atlas-cesta/SKILL.md	81	2568b9af56c4178f	**Volba bez pole „Proč“:** otázka na vlastní selhání nebo bolestnou chvíli („Co 
+skills/atlas-cesta/SKILL.md	82	2c3257981da0547f	**Tah** (`tah:`) je krátké sloveso: „zeptat se znovu“, „hledat protipříklad“.
+skills/atlas-cesta/SKILL.md	83	0891245876f3d76a	**„Co udělal …“** jen s doloženým faktem. Verze „stejně jako ty“ i „jinou cestou
+skills/atlas-cesta/SKILL.md	84	e585cb708c69349f	**Modelové odpovědi v Odkryj** (2–3) jsou různě silné odpovědi, jaké by napsal s
+skills/atlas-cesta/SKILL.md	85	004411909577b16e	**Změň jednu věc** mění vždy jen jednu podmínku. Zpětná vazba `posun` a `stejne`
+skills/atlas-cesta/SKILL.md	86	f79d4598b09871c0	**Rozbor argumentu před Sporem a Slož argument:** než napíšeš karty, projdi argu
+skills/atlas-cesta/SKILL.md	87	2e78ced86d7bec36	**Spor:** obě strany dostanou nejsilnější verzi, ideálně skutečný střet z pramen
+skills/atlas-cesta/SKILL.md	88	65edd9f284e1ac1a	**Spor se směrem:** když za jednu stranu nemluví člověk, ale směr (kynici proti 
+skills/atlas-cesta/SKILL.md	89	cbb1ef8bf159f798	**Roztřiď:** dva až čtyři koše s krátkým názvem slovy studenta a jednou větou, p
+skills/atlas-cesta/SKILL.md	90	45a2dfe13fac5116	**Studie a graf:** doložená studie se vypráví přímo, čísla jen z podkladů. Graf 
+skills/atlas-cesta/SKILL.md	91	5c632bc3df811454	**Křivka nejsou data.** Křivku v grafu pojmenuj podle tvaru („Rychlý průběh“), n
+skills/atlas-cesta/SKILL.md	92	3673d7cc6b0d8090	**Kresba s pohybem:** vlastní kresba, která se hýbe a kterou student ovládá (`do
+skills/atlas-cesta/SKILL.md	93	5f4bb61ba6ec4582	*Kam s ní:* za odstavec, který zobrazuje, a před pointu kroku nebo scény (jeskyn
+skills/atlas-cesta/SKILL.md	94	f4956a1038aa957b	*Text drží i bez ní.* Kresba nenese nic, co neříká text kroku; kdo ji přeskočí n
+skills/atlas-cesta/SKILL.md	95	9999f6a034b7b596	*Odkud se student dívá.* Výchozí pohled ho nechává v situaci (mezi vězni), ne na
+skills/atlas-cesta/SKILL.md	96	a1903be32d658b26	*Pramen.* Popisy pohledů a stupňů jsou studentský text: věty do 25 slov, jen to,
+skills/atlas-cesta/SKILL.md	97	4a9564bd8316da7a	*Ovládání:* přepínač, kde jsou dva pohledy na totéž; posuvník, kde jde o pořadí 
+skills/atlas-cesta/SKILL.md	98	3d5d027a68727db1	**Zkus to žít v posledním kroku** (`ZkusToZitKarta`) jen tam, kde výzva stojí na
+skills/atlas-cesta/SKILL.md	99	caf3bd8773793ddd	**Kdo žil dřív?** jen pro dvojice, kde výsledek překvapí nebo souvisí s příběhem
+skills/atlas-cesta/SKILL.md	100	99fe87b699f0d614	**Slož argument** (`docs/design.md` › Bloky › Slož argument; vzor cesta 8, krok 
+skills/atlas-cesta/SKILL.md	101	2f5e42fbadffc0be	*Kdy ho dát do cesty:* když krok stojí na argumentu filozofa se dvěma až třemi p
+skills/atlas-cesta/SKILL.md	102	c5695d779224a2c7	*Karty a skrytý předpoklad z pramene, ověřené v podkladech celku.* Premisy co ne
+skills/atlas-cesta/SKILL.md	103	3d0902a390f12565	*`zpetna`* řekne, co ze složených vět plyne, a skončí otázkou na chybějící větu;
+skills/atlas-cesta/SKILL.md	104	b9db92e8d6963d54	*`napadnout.proc` začíná tím, o jakou větu jde* („Věta o vnímání je první důvod 
+skills/atlas-cesta/SKILL.md	105	829c42fa91a63160	*`kdyzNapadnes`* ke každé premise a ke skrytému předpokladu: co ten tah umí a ot
+skills/atlas-cesta/SKILL.md	106	23ad8c40654aabc8	*`bezDuvodu: true`,* když v kroku pod blokem následuje pole s námitkou (Odkryj „
+skills/atlas-cesta/SKILL.md	107	00064222f68adddc	*Kam dál na kotvu pod blokem,* když pod ním v kroku stojí text nebo další blok: 
+skills/atlas-cesta/SKILL.md	108	746478cd86e20abb	*Čas na štítku* (`minut`) po přidání bloku přepočítej (`node scripts/slova-cesta
+skills/atlas-cesta/SKILL.md	109	6e2a321ee003b86a	**Hry herny** (`docs/design.md` › Bloky a aktivity; vzory v dílně `/dilna/bloky/
+skills/atlas-cesta/SKILL.md	110	ad97b46bf00b1d84	*Seřaď na ose* (`serad`): pět lidí, kteří na sebe navazovali; napověda karty řík
+skills/atlas-cesta/SKILL.md	111	1aeeef24b89de18c	*Tipni si* (`tipni`): kolik lidských životů dělí dva lidi, kteří mají vztah v da
+skills/atlas-cesta/SKILL.md	112	49bb581d3a1e7381	*Kdo to řekl?* (`kdo-rekl`): věta, která se pozná podle myšlenky; citát, který s
+skills/atlas-cesta/SKILL.md	113	df55218e9b64f2e3	*Kde to bylo?* (`kde`): pobyt s časem a důvodem z dat. `<KdeToBylo id="dilna-kde
+skills/atlas-cesta/SKILL.md	114	de72644a0df03319	*Doplň citát* (`doplnit`): slovo, na kterém věta stojí; každá záměna řekne, co b
+skills/atlas-cesta/SKILL.md	115	b1b0ae2a17c1eea0	*Páry* (`pary`): pojem a situace ze dne šestnáctiletého, aspoň jedna past stejné
+skills/atlas-cesta/SKILL.md	116	e4855581a933279e	*Pravý, nebo podvržený?* (`pravy`): věty se záznamem `pripsani` v `zdroje.yaml`,
+skills/atlas-cesta/SKILL.md	117	2a624ae458124f7b	*Najdi slabé místo* (`slabe`): argument ze dvou premis, u každé premisy kdo by j
+skills/atlas-cesta/SKILL.md	118	1c8bfad80005053d	*Kdo by to řekl?* (`kdo-by`): dnešní věta, koho by atlas vybral a kdo by ji odmí
+skills/atlas-cesta/SKILL.md	119	cac9ed1807b12d42	Stránka období a otázky nemá text pod oddíly v MDX: hra stojí ve frontmatteru (`
+skills/atlas-cesta/SKILL.md	120	4b79234a5c04520d	Hra v posledním kroku stojí před Závěrem cesty, s Kam dál na pravidlo: krok je h
+skills/atlas-cesta/SKILL.md	121	06f04a9b902e8356	**Karta Do hodiny** (lístek pro učitele, student ji vidí jen při promítání): `sr
+skills/atlas-cesta/SKILL.md	122	24c796ad3f70975d	**Sebehodnocení** (Co už umím, Co mi ještě není jasné) vkládá `ZaverCesty` sám p
+skills/atlas-cesta/SKILL.md	123	6ca0b05c39abca55	**Návrat:** krátký nový případ, který deník nabídne pár dní po dokončení cesty. 
+skills/atlas-cesta/SKILL.md	124	06a8884756af78d1	*Případ* (`scena`): „Představ si…“, dva krátké odstavce, bez historických osob a
+skills/atlas-cesta/SKILL.md	125	99a90568bd2f0fa2	*Musí jít posoudit jakýmkoli pravidlem,* které si student z cesty mohl odnést, i
+skills/atlas-cesta/SKILL.md	126	041e4ca270a26144	*Neopakuje* nové případy cesty, karty z Roztřiď ani úvod stránky velké otázky. Z
+skills/atlas-cesta/SKILL.md	127	2b29975994b8710e	*Otázku* „Platí tvoje pravidlo i tady?“ a možnosti Ano / Upravím ho / Nevím píše
+skills/atlas-cesta/SKILL.md	128	4471cd5b7cc05127	*Rod:* věty piš v přítomném nebo budoucím čase („Co do něj připíšeš…?“), ať rod 
+skills/atlas-cesta/SKILL.md	129	c86746b6bcea4c9a	Věty do 25 slov, odstavce do 4 vět, tykání, české uvozovky, jména podle `lide.ya
+skills/atlas-cesta/SKILL.md	135	a276dfff5f7d4f44	**Úvod** je „Představ si…“ ze života studenta, nebo otázka a za ní situace (otáz
+skills/atlas-cesta/SKILL.md	136	a06019d793090ec5	**Hlasy** ve frontmatteru: `hlasy: [{ osoba, odpoved, myslenka, citat, zdroje }]
+skills/atlas-cesta/SKILL.md	137	4bc79a47e8684759	**Nejdřív odpověď, pak myšlenka.** `odpoved` je jedna až dvě věty, jak by myslit
+skills/atlas-cesta/SKILL.md	138	10bf017b58e02e41	**Poznal by se v tom?** Každá odpověď musí říct, co by na případ řekl jen tenhle
+skills/atlas-cesta/SKILL.md	139	51f61740f7e7dd9a	**Myšlenka** (`myslenka`) jsou 2–4 věty z podkladů: proč to tak viděl. Nesmí opa
+skills/atlas-cesta/SKILL.md	140	ae18e7d53db49b64	**Citát** jen ze `zdroje.yaml` a jen ten, který patří téže osobě (kontroluje ses
+skills/atlas-cesta/SKILL.md	141	d587a17ec3bd1260	**Každá odpověď případu má zastánce.** Projdi možnosti, které úvod nabízí („spln
+skills/atlas-cesta/SKILL.md	142	1b3ba1b55b638268	**Uvozovací věta dá citátu situaci**: komu, kdy, na co odpovídal, z podkladů neb
+skills/atlas-cesta/SKILL.md	143	17e95bce6d12c5c2	**Otázka bez vlastní cesty** (v antice 2 a 8): hlasy jen od lidí se stránkou, a 
+skills/atlas-cesta/SKILL.md	144	163a65a4342da944	Cesty k otázce se na stránce ukážou samy z `otazka:` v přehledu cesty. Na otázku
+skills/atlas-cesta/SKILL.md	145	2c30037fe4551115	**Osa hlasů** nad seznamem (Kdy žili) se skládá z hlasů sama, ale nový hlas nebo
+skills/atlas-cesta/SKILL.md	151	15e9a2e64ff3b2bc	**Scéna** vypráví pokus jinými slovy než stránka, odkud pokus je; pramen pokusu 
+skills/atlas-cesta/SKILL.md	152	25fb797eff88cd88	**Blok nebo kresba z jiné stránky se vkládá se stejným id** (`platon-gyguv-prste
+skills/atlas-cesta/SKILL.md	153	37c15d93967966fa	**Hlasy** (`hlasy`) jako u velké otázky, jen bez odpovědi na případ: `myslenka` 
+skills/atlas-cesta/SKILL.md	154	5062e7678c793b0e	**Pokus z citlivé cesty** (Zrcadlo času z cesty o smrti) si nese její pravidla p
+skills/atlas-cesta/SKILL.md	155	9c8baf6997209e6f	Pokus, který rozlišuje druhy odpovědí (Proč hřmí? na stránce Co je filozofie?), 
+skills/atlas-cesta/SKILL.md	165	da8e46025ea4d979	Cesta začíná výkladem místo scény. První krok je vždy příběh nebo silný pokus.
+skills/atlas-cesta/SKILL.md	166	dd055f13b05938d7	Filozof mluví větou, která není v prameni. Přímá řeč jen jako citát s místem.
+skills/atlas-cesta/SKILL.md	167	dedb8adabeb90247	Zpětná vazba chválí shodu s filozofem („Přesně jako Sókratés!“). Hodnotí se důvo
+skills/atlas-cesta/SKILL.md	168	eaaa789ecd4467ef	Nový případ je úřední školní scénka. Lepší jsou situace, které studenty opravdu 
+skills/atlas-cesta/SKILL.md	169	a62e7e102a1d80b7	V kroku je redakční poznámka, metodický popisek nebo cesta k souboru. Do student
+skills/atlas-cesta/SKILL.md	170	6d3e8c3b5b6f4861	Krok má dva úkoly naráz. Rozděl ho.
+skills/atlas-cesta/SKILL.md	171	6be191fc9d56104f	Ve vymyšlené situaci vystupuje historická osoba, nebo v doložené události přibud
+skills/atlas-cesta/SKILL.md	172	51ec749a80885cdb	V textu je víc jmen, než příběh potřebuje.
+skills/atlas-cesta/SKILL.md	173	4fb3e65468981d51	Mezi „zeptal se“ a „zkusil to znovu“ chybí krok, protože protipříklad zůstal sch
+skills/atlas-cesta/SKILL.md	174	0973786b9b429509	Shrnutí pramene je hladší než pramen a tím nepravdivé.
+skills/atlas-cesta/SKILL.md	175	34a6c86cdf3730cd	Spor dá jedné straně poslední slovo a druhé nenechá odpověď.
+skills/atlas-cesta/SKILL.md	176	fe4bfa7f216a1d7c	Závěrečné pravidlo je schované za tlačítkem nebo se dá ztratit.
+skills/atlas-cesta/SKILL.md	177	14eabe2f08c15194	Cesta má hlasy jen pro jednu odpověď a student s opačným názorem v ní nemá zastá
+skills/atlas-cesta/SKILL.md	178	2ff0c46bdd63311b	Spojovací věta před citátem mu dává adresáta, kterého pramen nemá („Aristotelés 
+skills/atlas-cesta/SKILL.md	179	7d37cacd1e1acd24	Možnost ve Změň jednu věc v některé podmínce nedává smysl.
+skills/atlas-cesta/SKILL.md	180	56c88b397c812d71	Zpětná vazba se ptá, kam věc patří, a student ji tam právě dal.
+skills/atlas-cesta/SKILL.md	181	76a94f8bb0e93e7b	Číslo je v textu silnější než v podkladech („přes“ místo „asi“).
+skills/atlas-cesta/SKILL.md	182	26b297a7225cdeed	Krok o tom, co má člověk unést, začíná citátem o ráně a protihlas přijde až o ob
+skills/atlas-cesta/SKILL.md	183	a18a70cef31bd87b	Zpětná vazba vlastní karty nebo podmínky předpokládá něco, co student nezvolil n
+skills/atlas-cesta/SKILL.md	184	ef9e8fd48dd602dd	Shrnutí studie vynechá pokyn, který skupina dostala, a krok pak vyznívá jako důk
+skills/atlas-cesta/SKILL.md	185	9895db2394d8aef3	Věta by se dala beze změny napsat o jiném filozofovi, nebo zpětná vazba začíná p
+skills/atlas-cesta/SKILL.md	186	370ac75527ff08a9	Přehled cesty shrnuje, co bude v krocích („Cesta začíná…, pak…“), místo aby řekl
+skills/atlas-cesta/SKILL.md	187	87777f6cc884dd9e	Citáty stojí za sebou jako sbírka, nebo citát neodpovídá na otázku, kterou krok 
+skills/atlas-cesta/SKILL.md	188	8bc681c302058544	Všechny kroky začínají stejně, nebo všechny zpětné vazby mají stejnou stavbu.
+skills/atlas-cesta/SKILL.md	189	a40a2e89ae430d32	Případ pro Návrat opakuje nový případ cesty, napovídá odpověď, nebo věta po odpo
+skills/atlas-cesta/SKILL.md	190	fd25a59e67ccd7c7	Věta posledního kroku počítá s panelem „Na začátku“, který student bez počáteční
+skills/atlas-cesta/SKILL.md	191	1a6825428a03d928	Kresba s pohybem nese pointu, kterou text nemá, nebo dává studentovi pohled, kte
+skills/atlas-cesta/SKILL.md	192	57a04d0dd612bee6	Koše v Roztřiď neodpovídají na otázku stejným tvarem, nebo karta nemá koš, kam s
+skills/atlas-cesta/SKILL.md	193	5130a79a8021f184	Krok má dva bloky a první nabízí další krok: student přeskočí text mezi nimi.
+skills/atlas-cesta/SKILL.md	194	3d73cbba91667bd6	Závěrečný odstavec vyjmenovává, co student dělal, a končí stejnou otázkou jako o
+skills/atlas-cesta/SKILL.md	195	ed81bcc20257b15b	Poslední krok vyjmenuje zastánce všech odpovědí za sebou bez mezititulků; studen
+skills/atlas-cesta/SKILL.md	196	53503e215487465a	Odstavec v `Strana` navazuje na sousední odpověď („taky“, „druhá strana toho spo
+skills/atlas-cesta/SKILL.md	197	1bc0781100203037	Slož argument prozradí chybějící větu ve zpětné vazbě, `napadnout.proc` předběhn
+skills/atlas-cesta/SKILL.md	198	4c3a896325f11cf8	Cesta má stejnou stavbu a stejný krok 2 jako jiná cesta období.
+skills/atlas-cesta/SKILL.md	202	57a30518e21f6607	Každé historické tvrzení má podklad; ve zprávě autorovi stojí, nad čím jsi u osn
+skills/atlas-cesta/SKILL.md	203	bc8a0bf9a119dc72	Kroky 1…n fungují na telefonu i notebooku, lišta Další vede až k Dokončit cestu 
+skills/atlas-cesta/SKILL.md	204	4c6fc0c6b54622a4	Text dává smysl i tomu, kdo bloky neodkryje.
+skills/atlas-cesta/SKILL.md	205	1f541d587048272d	Každá zpětná vazba vysvětluje důvod a ptá se dál; nic se neboduje.
+skills/atlas-cesta/SKILL.md	206	5b0a858bc4c12e0a	Texty prošly třemi čteními podle skillu `atlas-psani`; přehled cesty říká, o čem
+skills/atlas-cesta/SKILL.md	207	4376241a8ec494ad	Na konci se student vrátí ke svému prvnímu tahu a zapíše si vlastní pravidlo do 
+skills/atlas-cesta/SKILL.md	208	49b3d83bce060388	Cesta má případ pro Návrat: jiný než její nové případy, s jednou větou po každé 
+skills/atlas-cesta/SKILL.md	209	9517265e15560233	Student, který s filozofem cesty nesouhlasí, najde v cestě nebo na jejím konci m
+skills/atlas-cesta/SKILL.md	210	3f3facec169c507a	Student, kterému někdo ubližuje, projde cestou, aniž by četl, že se má smířit.
+skills/atlas-cesta/SKILL.md	211	5033fdd7f4a57250	Kresba s pohybem, pokud v cestě je, jde zastavit a zastavená hned po načtení uká
+skills/atlas-cesta/SKILL.md	212	741889a7407363e0	Poslední krok končí kartou Do hodiny (`<DoHodiny />` a soubor v `src/content/do-
+skills/atlas-cesta/SKILL.md	213	28e6a4fae08a6903	`npm test` prošlo celé, snímky jsou prohlédnuté, revize (`atlas-revize`) bez zás
+skills/atlas-data/SKILL.md	12	75404d2be50f680d	**Přečti** `CLAUDE.md`, `docs/styl.md`, `docs/pouceni.md` a zadání kroku v plánu
+skills/atlas-data/SKILL.md	13	8b253e5eb0efcc15	**U každé osoby vlny** si otevři její záznam v `src/data/lide.yaml`, její vztahy
+skills/atlas-data/SKILL.md	14	82d1ec029f0a8f12	**Doplň chybějící údaje** podle `references/schema-a-priklady.md`, v tomto pořad
+skills/atlas-data/SKILL.md	15	8d876375815fb014	**Nový pramen** zapiš do `zdroje.yaml › prameny` s datem `overeno` (dnešní den) 
+skills/atlas-data/SKILL.md	16	d8c1dc23b54f1664	**Sporné a neověřitelné** nevyplňuj odhadem: zapiš do podkladů vlny (`references
+skills/atlas-data/SKILL.md	17	ad2d0d9125cebf1b	**Zkontroluj** testy (oddíl Testy). Až osoba projde, přidej k ní `medailonek: tr
+skills/atlas-data/SKILL.md	18	666017f7fdb67dd9	**Zapiš podklady vlny** do `docs/podklady/medailonky-vlna-<n>.md` podle `referen
+skills/atlas-data/SKILL.md	24	25dcdcad22154ee1	**Roky:** `narozen` i `zemrel`, nebo `aktivni` (doba činnosti). Přibližné s `pri
+skills/atlas-data/SKILL.md	25	66e9105dca36e786	**Místa:** aspoň jedno, a mezi nimi rodiště (`narozeni`) nebo místo působení (`p
+skills/atlas-data/SKILL.md	26	3cc093e1b19563ca	**Kdo a proč:** každá jedna věta, nejvýš 25 slov, bez oslovení studenta, s tečko
+skills/atlas-data/SKILL.md	27	c0a69fc53def34a8	**Vztahy:** aspoň jeden, s typem a pramenem. Medailonek stojí na Době a lidech: 
+skills/atlas-data/SKILL.md	28	ed4aae111846c14e	**Prameny:** každé id v `zdroje`, u místa a vztahu existuje v `zdroje.yaml` (hlí
+skills/atlas-data/SKILL.md	29	0984453ff0b85d5c	**Žádný profil:** osoba s vlastním MDX v `src/content/osobnosti/` (i jako `dalsi
+skills/atlas-data/SKILL.md	30	969a0bf61352b30e	**Směr** není podmínka: má ho jen ten, kdo ke škole patřil (Aristofanés ani Alki
+skills/atlas-data/SKILL.md	34	58f7ee459ae19324	**Pramen, ne paměť.** Rok, místo ani vztah nepiš z hlavy, i když ho „víš“. Když 
+skills/atlas-data/SKILL.md	35	5bc9dfc9b3e6e63c	**Přibližné značkou, ne slovem.** Nejistotu nese `priblizne`, `nejpozdeji`, `nej
+skills/atlas-data/SKILL.md	36	f0bbc58524daaf14	**Věty „kdo“ a „proč“ jsou studentský text.** Ukazuje je karta v Mapě a čase a s
+skills/atlas-data/SKILL.md	37	9131454ed29ee024	**Rok nula neexistuje.** Po 1 př. n. l. (`-1`) následuje 1 n. l. (`1`). Záporná 
+skills/atlas-data/SKILL.md	38	5c3d2f70f064fe78	**Narození před úmrtím, pobyt uvnitř života** (u přibližných dat tolerance 10 le
+skills/atlas-data/SKILL.md	39	6fcb163d2a64f87f	**Současnost nedokazuje setkání.** `znali-se` jen tam, kde pramen setkání popisu
+skills/atlas-data/SKILL.md	40	8fd49fc4e6037e5e	**Nové osoby nepřidávej.** Autor si je přeje až nakonec; když vztah vede k člově
+skills/atlas-data/SKILL.md	41	5969faca1a651213	**Nic nemaž** z cizích záznamů a neměň data osob se stránkou (profil, portrét) b
+skills/atlas-data/SKILL.md	42	062bf97dcf8cb692	**Jména** v podobě z `lide.yaml` (Sókratés, Zénón z Kitia); `jmeno2` je 2. pád p
+skills/atlas-data/SKILL.md	43	64ad1a556f6672c1	**Tykání v datech ne.** Data se skládají do karet, popisu stránky a mapy, kde os
+skills/atlas-data/SKILL.md	49	680e07654abe5f27	**Dva životy** v Době a lidech na každé stránce osoby: dva pruhy na jedné ose a 
+skills/atlas-data/SKILL.md	50	4b45755543f61551	**Kdo žil dřív?** na medailonku: druhého člověka vybere pevné pravidlo `druhyKdo
+skills/atlas-data/SKILL.md	62	4e8026dcb74006be	**Pobyt jen s „do“** (Seneca v Římě `do: 41`) platí od osmnácti let, nebo od kon
+skills/atlas-data/SKILL.md	63	e091376cdbf380ef	**`priblizne` u místa** nese „asi“ až do karty: u roku zastávky, u věku a u návr
+skills/atlas-data/SKILL.md	64	29425c612eb52b13	**Dva pobyty se stejným začátkem**: vyhrává ten, který začíná nejpozději, a při 
+skills/atlas-data/SKILL.md	65	535ee9eaf50a5fac	**Po každé vlně** si vypiš zastávky všech lidí s oddílem (`npx vite-node scripts
+skills/atlas-data/SKILL.md	69	a689b4c74044eef8	Prameny dávají jiné roky (rozdíl větší než deset let) nebo jiné místo narození.
+skills/atlas-data/SKILL.md	70	c2cbe5f432ec46e4	Vztah stojí jen na jednom antickém svědectví, nebo ho moderní prameny zpochybňuj
+skills/atlas-data/SKILL.md	71	9e0f0ccfc29c0783	Údaj potřebuješ z pramene, který ještě není v `zdroje.yaml`, a není to encyklope
+skills/atlas-data/SKILL.md	72	4eca25088e12a3b2	Chceš do věty „proč“ dát tradovaný příběh nebo citát (citát do dat osoby nepatří
+skills/atlas-data/SKILL.md	73	e5a2a407180847f9	Atribut by potřeboval novou ikonu (není v `docs/design/atributy-ikony.json`): za
+skills/atlas-data/SKILL.md	98	8f9303928975f579	**Dvě věty v „proč“**: „Vedl Akademii. Psal o číslech.“ se nevejde; spoj je, neb
+skills/atlas-data/SKILL.md	99	9960462849b9197f	**„Proč“ opakuje atribut** (Zénón: „Stoikové mají jméno podle sloupoví“ a atribu
+skills/atlas-data/SKILL.md	100	4eebf0b550617f4d	**Věta končící zkratkou letopočtu** („…konzul roku 63 př. n. l.“): test ji počít
+skills/atlas-data/SKILL.md	101	ce8d1d202818441b	**Stejné jméno, jiný člověk** (Plútarchos z Athén v BEA o Hypatii, Plútarchos z 
+skills/atlas-data/SKILL.md	102	0b05481c9a929a13	**Rok u místa bez `priblizne`**, když ho má osoba přibližný: test `kontrolaCasu`
+skills/atlas-data/SKILL.md	103	6ece1637301a5cee	**Vztah opačným směrem.** `ucitel`: `od` je učitel, `k` žák. `vliv-textem`: `od`
+skills/atlas-data/SKILL.md	104	2e0b12a84fb8e3b9	**Poznámka u vztahu jako věta.** Píše se malým písmenem bez tečky a sedí na obou
+skills/atlas-data/SKILL.md	105	3d08e242766709e2	**YAML:** text s dvojtečkou nebo uvozovkami dej do uvozovek (`proc: "Svobodu vys
+skills/atlas-data/SKILL.md	106	bd847fcd0fe8f6f6	**Vzdálené místo** (Kition na Kypru) zvětší výřez mini mapy a zmenší ostatní pop
+skills/atlas-data/references/kdo-a-proc.md	7	f909fece1ba9940f	**Kdo:** kým člověk byl, odkud a v jakém vztahu k tomu, co student zná. Smí to b
+skills/atlas-data/references/kdo-a-proc.md	8	808e20f1dd6dbfc9	**Proč:** jedna myšlenka, čin nebo dílo, kvůli kterému ho atlas vůbec má. Plná v
+skills/atlas-data/references/kdo-a-proc.md	9	d973e33f084c4e13	Každá **jedna věta, nejvýš 25 slov**, s tečkou. Kratší je lepší, pokud nic neztr
+skills/atlas-data/references/kdo-a-proc.md	10	1b8492099dfa88e8	**Bez tykání a oslovení** (data se skládají do karet a popisů, kde „ty“ nesedí).
+skills/atlas-data/references/kdo-a-proc.md	11	aa870122b4522dfc	**Bez výhrad** („asi“, „snad“, „údajně“, „podle některých“). Nejistý rok nese zn
+skills/atlas-data/references/kdo-a-proc.md	12	a229234f21f3128c	**Proč neopakuje kdo ani atribut** a neříká jen vztah, který už ukáže Doba a lid
+skills/atlas-data/references/kdo-a-proc.md	13	ab9b3ed509881e01	**Jména střídmě** (`docs/styl.md`, pravidlo 6): jen ta, která student zná z atla
+skills/atlas-data/references/kdo-a-proc.md	14	813ad974e205eb14	**Udržitelné tvrzení.** Formulace musí platit sama o sobě a mít oporu v pramenu 
+skills/atlas-data/references/kdo-a-proc.md	15	f0e4fb3670f91cff	**Žádné znaky strojového textu** (Wikipedie, „Signs of AI writing“): žádné nafou
+skills/atlas-data/references/kdo-a-proc.md	51	52e22cdc5870dc06	Je to jedna věta do 25 slov s tečkou?
+skills/atlas-data/references/kdo-a-proc.md	52	ad98d71058066982	Řekl by to tak učitel, který dějiny filozofie zná a má je rád, šestnáctiletému s
+skills/atlas-data/references/kdo-a-proc.md	53	2c889dcc0c3a00c6	Stojí každé tvrzení v pramenu, který má osoba v `zdroje`?
+skills/atlas-data/references/kdo-a-proc.md	54	b61ff312370d1601	Liší se „proč“ od „kdo“, od atributu a od vztahů v Době a lidech?
+skills/atlas-data/references/kdo-a-proc.md	55	adfaf86b6c325020	Přečti obě věty nahlas za sebou, tak jak stojí na medailonku: znějí jako dvě vět
+skills/atlas-data/references/podklady-vlny.md	38	0c4c48c51a41e813	Piš jen to, co se změnilo, a pramen s místem (heslo SEP, oddíl; Diogenés Laertio
+skills/atlas-data/references/podklady-vlny.md	39	caebc140d82a71e5	Spor zapiš oběma verzemi a doporuč, kterou atlas použije (jako `atlas-overeni`).
+skills/atlas-data/references/podklady-vlny.md	40	ee4b10d1e401db22	Když jsi něco nemohl otevřít, napiš to; ověření nepředstírej.
+skills/atlas-data/references/podklady-vlny.md	41	3da22f335e7de675	Vztah k člověku, který v datech není, zapiš sem do „Pro autora“ (nové osoby přid
+skills/atlas-data/references/schema-a-priklady.md	7	3f0a440d1269b962	| Pole | Povinné | Co v něm je |
+skills/atlas-data/references/schema-a-priklady.md	9	8cfc61b1df1a68fa	| `id`, `jmeno` | ano | Jméno v závazné české podobě s délkami. |
+skills/atlas-data/references/schema-a-priklady.md	10	7b3d36bd965ae425	| `jmeno2` | doporučené | 2. pád („Kleantha“) pro věty „Proč Kleantha…“, „život 
+skills/atlas-data/references/schema-a-priklady.md	11	a2fa7589e58a50d1	| `zena` | u žen | `true`; mění tvary „žila“, „Kdo byla“. |
+skills/atlas-data/references/schema-a-priklady.md	12	8bc942ba62f39a63	| `narozen`, `zemrel` | jedno z nich nebo `aktivni` | `{ rok, priblizne?, nejpoz
+skills/atlas-data/references/schema-a-priklady.md	13	5a1f4a2f4349b532	| `aktivni` | jen když chybí narození i úmrtí | `{ od, do?, priblizne? }`: doba 
+skills/atlas-data/references/schema-a-priklady.md	14	b0ab1d96b4aa923c	| `obdobi` | ano | 1–8 (`src/data/obdobi.yaml`). Neměnit. |
+skills/atlas-data/references/schema-a-priklady.md	15	f37964705a7d3378	| `hloubka` | ano | Plán zpracování: `medailonek`, `profil`, `portret`. Neměnit;
+skills/atlas-data/references/schema-a-priklady.md	16	2a0cf4ef6369de25	| `medailonek` | po vyplnění | `true` = data jsou úplná, osoba dostane stránku `
+skills/atlas-data/references/schema-a-priklady.md	17	688d1c06a3627661	| `smery` | když patřil ke škole | Id z `src/content/smery/` (`stoicismus`, `aka
+skills/atlas-data/references/schema-a-priklady.md	18	a0899d24dfa1589d	| `otazky`, `linie` | volitelné | Velké otázky (1–10) a linie; při vyplňování me
+skills/atlas-data/references/schema-a-priklady.md	19	17879266d24cf2b2	| `mista` | ano pro medailonek | Pobyty s rolí, viz níže. |
+skills/atlas-data/references/schema-a-priklady.md	20	51c82d07b11373c5	| `kdo`, `proc` | ano | Jedna věta každá, viz `kdo-a-proc.md`. |
+skills/atlas-data/references/schema-a-priklady.md	21	49a4e2acacaa83d6	| `atribut` | volitelné | `{ ikona, nazev, proc, zdroj }`; ikona jen z `docs/des
+skills/atlas-data/references/schema-a-priklady.md	22	06814555f904d1ed	| `obrazek` | ne | Obrázky jen se souhlasem autora (stahování). Při vyplňování d
+skills/atlas-data/references/schema-a-priklady.md	23	d8c6655e8f20b37b	| `zdroje` | ano | Id pramenů, ze kterých je osoba jako celek (roky, kdo, proč).
+skills/atlas-data/references/schema-a-priklady.md	65	6ff7eba5873beada	| Role | Kdy | Rok |
+skills/atlas-data/references/schema-a-priklady.md	67	e54c6346c9b054cb	| `narozeni` | rodiště | `rok` jen když je stejný jako `narozen.rok` |
+skills/atlas-data/references/schema-a-priklady.md	68	ae9f6124167acf89	| `smrt` | místo úmrtí | `rok` jen když je stejný jako `zemrel.rok` |
+skills/atlas-data/references/schema-a-priklady.md	69	d91095a074ca8592	| `pusobeni` | kde učil, vedl školu, psal, vládl | `od`/`do` |
+skills/atlas-data/references/schema-a-priklady.md	70	78dc2044135bc55e	| `studium` | kde se učil | `od`/`do` |
+skills/atlas-data/references/schema-a-priklady.md	71	b0326afda3361d7c	| `pobyt` | cesta, návštěva | `rok` nebo `od`/`do` |
+skills/atlas-data/references/schema-a-priklady.md	72	ba548f051a5bf582	| `exil` | vyhnanství | `od`/`do` |
+skills/atlas-data/references/schema-a-priklady.md	73	d2df0530452b3ed9	| `tazeni` | válečné tažení, bitva | `rok` |
+skills/atlas-data/references/schema-a-priklady.md	100	4507316871a1b226	| Typ | Směr | Kdy |
+skills/atlas-data/references/schema-a-priklady.md	102	4f13bf49cf78c66e	| `ucitel` | `od` = učitel, `k` = žák | Pramen mluví o učení, žáctví, nástupnict
+skills/atlas-data/references/schema-a-priklady.md	103	f4a356328b31e22e	| `znali-se` | libovolný | Pramen popisuje setkání, přátelství, spolupráci. Souč
+skills/atlas-data/references/schema-a-priklady.md	104	0f2ea02ed4e131f7	| `vliv-textem` | `od` = ten, koho četli; `k` = čtenář | Navázal na jeho spisy, 
+skills/atlas-data/references/schema-a-priklady.md	105	d6238fb55707a84a	| `polemika` | `od` = kritik, `k` = kritizovaný | Spor v textech nebo tváří v tv
+skills/atlas-data/references/schema-a-priklady.md	115	a3121c96571bf266	`tradovany: true`: vztah podává antická tradice a moderní prameny ho neberou jak
+skills/atlas-data/references/schema-a-priklady.md	116	341ba8a1ff1c7626	`poznamka`: malým písmenem, bez tečky, krátce; musí sedět na stránce obou lidí. 
+skills/atlas-data/references/schema-a-priklady.md	117	cec022845260ce51	Jeden vztah mezi dvěma lidmi jednou. Vztah k osobě se stránkou změní i její Doba
+skills/atlas-data/references/schema-a-priklady.md	128	2ff5c4379bbf816d	`druh`: `encyklopedie` (SEP, IEP, Britannica), `pramen` (antický text: Diogenés 
+skills/atlas-data/references/schema-a-priklady.md	129	77360cc03151da9e	`id`: `sep-<heslo>`, `iep-<heslo>`, `britannica-<heslo>`, `dl-<kniha>-<kapitola>
+skills/atlas-data/references/schema-a-priklady.md	130	fb9e29e09eea6f9b	`overeno`: den, kdy jsi stránku skutečně otevřel. `poznamka`: co z pramene bereš
+skills/atlas-komponenta/SKILL.md	12	d1533de72e8c8aea	**Přečti** `docs/design.md` (Tokeny, Papír, Pohyb, Komponenty, Přístupnost) a od
+skills/atlas-komponenta/SKILL.md	13	c0cfdab3041643da	**Navrhni rozhraní** dřív než kód: props, sloty/snippety pro MDX, co blok ukládá
+skills/atlas-komponenta/SKILL.md	14	b68faf988ffd23a4	**Logiku odděl do `src/lib/`** jako čisté funkce bez DOM a Astra (vyhodnocení, p
+skills/atlas-komponenta/SKILL.md	15	389eb79aa5ac72ee	**Postav ostrov** podle `references/vzor-komponenty.md`: Svelte 5 (runes), jen t
+skills/atlas-komponenta/SKILL.md	16	80dc509a85cb7eb4	**Vyzkoušej v prohlížeči** na 390 a 1440 px, světlý i tmavý režim, jen klávesnic
+skills/atlas-komponenta/SKILL.md	17	71a2dd4086c93c17	**Před testy** projdi každý nový nebo změněný `.svelte` ostrov skillem `svelte` 
+skills/atlas-komponenta/SKILL.md	18	c979872b5c249347	**Zapiš** API a ukázku použití do úvodního komentáře souboru komponenty, do `doc
+skills/atlas-komponenta/SKILL.md	19	966193067cc5d90f	**Předej** snímky obou šířek v obou režimech, seznam odchylek od `docs/design.md
+skills/atlas-komponenta/SKILL.md	23	b24217586f4e3b66	**Student první.** Odpověď a zpětná vazba se odkrývají až po vlastním pokusu. Zp
+skills/atlas-komponenta/SKILL.md	24	1cdc3b75171bd22a	**Nic neodkrývej dřív, než se student rozhodne.** Když blok po pokusu klade dalš
+skills/atlas-komponenta/SKILL.md	25	e38b66d539798686	**„Začít znovu“ ve všech blocích.** Tlačítko, které smaže stav bloku i zápis v d
+skills/atlas-komponenta/SKILL.md	26	641b23a8cee464a5	**Žádná redakce v rozhraní.** Popisky tlačítek a nápovědy jsou krátké pokyny („P
+skills/atlas-komponenta/SKILL.md	27	92f3e3f3d7c2e6c4	**Soukromí.** Odpovědi zůstávají v prohlížeči (`src/lib/denik.ts`), nikam se neo
+skills/atlas-komponenta/SKILL.md	28	b317886d3dd0c2f8	**Bez externích závislostí za běhu.** Žádné CDN, písma a ikony lokálně (`public/
+skills/atlas-komponenta/SKILL.md	29	c6515885a984cc5b	**Data z `src/data`, ne ručně.** Jména, roky a vztahy ber z dat přes `src/lib/da
+skills/atlas-komponenta/SKILL.md	35	e0e70bad0d31b38d	**Co vystupuje, jde zmáčknout; co je vtlačené, je zvolené; co leží, se čte.** Tl
+skills/atlas-komponenta/SKILL.md	36	9d8fc5af2fdde9f2	**Barvy:** plochy `--papir`, `--list`, `--plocha`, `--listek`; inkousty `--ink`,
+skills/atlas-komponenta/SKILL.md	37	4c7366811e8da141	**Pravidlo střídmosti:** na obrazovce nejvýš jedna ozdoba, která nic nenese, a n
+skills/atlas-komponenta/SKILL.md	38	8eca68ab06f6de18	**Natočení vždy přes `--natoceni`:** `rotate: calc(-.6deg * var(--natoceni))`, n
+skills/atlas-komponenta/SKILL.md	39	b52be80e14d72d98	**Tečky jen přes `--tecka`** (`radial-gradient(circle at 1px 1px, var(--tecka) …
+skills/atlas-komponenta/SKILL.md	40	1f6a867f15e53176	**Stav nestojí jen na stínu:** zvolené má kroužek, tečku, ✓ nebo tučný řez, zaká
+skills/atlas-komponenta/SKILL.md	41	7831943a435c9609	**Deska bez obrazu a bez osoby** nese ornament období, nikdy prázdný rámeček. Po
+skills/atlas-komponenta/SKILL.md	42	00c80917103dd95d	**Data, která se opakují na mnoha stránkách** (obrys pobřeží, jména a roky všech
+skills/atlas-komponenta/SKILL.md	43	4731c08200ece0b5	**Po záměrné změně vzhledu** obnov referenční snímky (`tests/e2e/snimky.spec.ts 
+skills/atlas-komponenta/SKILL.md	49	111406ba1d172a8e	**Pohyb jen po činu studenta** (stisk, volba, odkrytí, pojem, posun) a v kresbác
+skills/atlas-komponenta/SKILL.md	50	5ddd9e87a42a316e	**Délky a křivky jen z tokenů:** `--d-stisk` s `--k-stisk` pro stavy, `--d-liste
+skills/atlas-komponenta/SKILL.md	51	104ff52980e38790	**Jen `transform` a `opacity`;** výjimka je tah tužky v malém SVG.
+skills/atlas-komponenta/SKILL.md	52	b8da5b644bd5ad39	**Omezený pohyb:** klidový stav je konec pohybu. Animace, která začíná průhledno
+skills/atlas-komponenta/SKILL.md	53	30ea14aa5a31b5f6	**Klidný režim** (`data-klidny` na `<html>`, `KlidnyRezim.astro`): přechody mezi
+skills/atlas-komponenta/SKILL.md	54	b8f37dbca1d418a2	**Přechody mezi stránkami** řeší skript v hlavičce `Zakladni.astro` a `global.cs
+skills/atlas-komponenta/SKILL.md	55	ff55a3446df7a9a1	**Testy pohybu:** měř až pár snímků po činu (při omezeném pohybu se poloha změní
+skills/atlas-komponenta/SKILL.md	59	8fb807063711f42f	Nezlomitelnou mezeru v TypeScriptu piš jako `'\u00a0'`, v šabloně jako `&nbsp;`.
+skills/atlas-komponenta/SKILL.md	60	5e99dca6c7e006b1	`requestAnimationFrame`, `matchMedia`, `localStorage` a `history` nejsou při ses
+skills/atlas-komponenta/SKILL.md	61	bff17e6c612265d3	Efekt (`$effect`), který zapisuje stav, jenž sám čte, se zacyklí nebo si zruší v
+skills/atlas-komponenta/SKILL.md	62	84128029bad6c937	Ostrov s `client:visible` se hydratuje až po posunu k němu; test musí počkat na 
+skills/atlas-komponenta/SKILL.md	63	a815f3b4b2738dfa	Prvek skrytý přes `display: none` v CSS mřížce posune ostatní do jiných sloupců;
+skills/atlas-komponenta/SKILL.md	64	1f9ed43d85f28efc	Text jen pro čtečky: třída `vizualne-skryte` z `global.css`. Je umístěná absolut
+skills/atlas-komponenta/SKILL.md	65	60ea60226fb3cdd6	Běžící `npm run dev` po změně schématu kolekce (`content.config.ts`, `bloky-sche
+skills/atlas-komponenta/SKILL.md	66	c486ffa0920f8ec6	Playwright před každým během smaže `test-results/`: pomocné skripty a pracovní s
+skills/atlas-komponenta/SKILL.md	67	3280931c869aed65	Volání přes Desktop Commander delší než minuta se přeruší, i když proces běží dá
+skills/atlas-komponenta/SKILL.md	68	e8730167e4b95e04	Když je cílem klepnutí celá plocha (tlačítko roztažené přes koš pomocí `::after`
+skills/atlas-komponenta/SKILL.md	69	328dfaedbeaab279	Tažení prstem: `touch-action: none` dej jen prvku, který se táhne, ať se stránka
+skills/atlas-komponenta/SKILL.md	70	18bd8a53e3c2f0cb	Tažení prstem ověř i skutečnými dotykovými událostmi (CDP `Input.dispatchTouchEv
+skills/atlas-komponenta/SKILL.md	71	3d2320cf893f1b91	Astro 7 zpracovává Markdown a MDX procesorem Sätteri. Remark a rehype pluginy se
+skills/atlas-komponenta/SKILL.md	72	f8c788c000012f47	Pevná lišta dole (telefon, krok cesty) zakryje prvek, na který přijde fokus z kl
+skills/atlas-komponenta/SKILL.md	73	69a33a8bf9b0634f	Vypnuté tlačítko musí vypadat vypnutě v každé variantě (hlavní, vedlejší, tiché)
+skills/atlas-komponenta/SKILL.md	74	185bf34ddbeb6c9d	Dva prvky stejného druhu pod sebou musí mít stejnou stavbu při každé délce textu
+skills/atlas-komponenta/SKILL.md	75	f319de5718c77656	Doplněk za popiskem („Nepovinné“) s `margin-left` po zalomení odskočí od kraje; 
+skills/atlas-komponenta/SKILL.md	76	5f6b14376f67d79d	Věta složená z dat s pádem: „život {jmeno2}“, ne „{jmeno2} život“. Přečti ji se 
+skills/atlas-komponenta/SKILL.md	77	eccef9eba2d705b0	Popisky v SVG (mini mapa): překryvy počítej z obdélníků jednotlivých řádků, ne z
+skills/atlas-komponenta/SKILL.md	78	af5aa147226e7800	`npx astro build` nevytvoří index hledání, ten dělá až `npm run build` (Pagefind
+skills/atlas-komponenta/SKILL.md	79	4d929e557f7cde30	Snímek jednoho prvku (`locator.screenshot`) na stránce s pevnou hlavičkou má liš
+skills/atlas-komponenta/SKILL.md	80	a1e2a5419c101ad2	Styl ostrovu platí i pro obsah snippetu, který ostrov předá jiné komponentě, ale
+skills/atlas-komponenta/SKILL.md	81	265436f077ac8063	CSS `transform` na prvku SVG přepíše jeho atribut `transform`. Co se má hýbat a 
+skills/atlas-komponenta/SKILL.md	82	44ec97a5a0abc0f2	Zkratka `animation` ve stylu ostrovu přebije `animation-play-state` z `global.cs
+skills/atlas-komponenta/SKILL.md	83	10a086e68fffc54c	**Zastavená kresba kreslí obsah, ne začátek smyčky.** Rám animaci zastaví tam, k
+skills/atlas-komponenta/SKILL.md	84	f7c64dbca98e659a	Kresba s pohybem mimo vzor jeskyně: ovládání pod plátnem jde do snippetu `ovlada
+skills/atlas-komponenta/SKILL.md	85	a5d0f8219fcab3cb	Průhledný `<input>` roztažený přes popisek (přepínač pohledů) zachytí klepnutí: 
+skills/atlas-komponenta/SKILL.md	86	835596c8898d1dcf	**Přeskládání po hydrataci na první obrazovce problikne.** Sestavená stránka je 
+skills/atlas-komponenta/SKILL.md	87	bcdc3eaf5cdad545	**`figcaption` je první, nebo poslední potomek `figure`.** Ovládání k obrázku (n
+skills/atlas-komponenta/SKILL.md	88	7ff4f9a89f859f59	**Osa a letopočty přes přelom letopočtu na každé šířce.** Kulatý krok značek (20
+skills/atlas-komponenta/SKILL.md	89	14bb340c7e4a5830	**„Asi“ z dat se nesmí ztratit cestou přes logiku.** Když funkce bere z dat jen 
+skills/atlas-komponenta/SKILL.md	90	25cc373151c32ec8	**Ostrov s `display: contents` se do okna posouvá přes prvního potomka.** `astro
+skills/atlas-komponenta/SKILL.md	91	f51e283314202da3	**Nový druh bloku, nebo nové tlačítko v kroku bloku, musí znát i to, co cestu pr
+skills/atlas-komponenta/SKILL.md	97	9c56c280a79f25dc	**YAML bloku** (`src/content/bloky/<id>.yaml`, druh `video`): `casti` (1 až 2; `
+skills/atlas-komponenta/SKILL.md	98	925d169703f234f1	**Přehrávač až po klepnutí.** Do té doby vlastní náhled z `public/video/` a hlav
+skills/atlas-komponenta/SKILL.md	99	eabaab5ba2eb4f01	**Konec videa ze zpráv přehrávače, bez skriptu YouTube:** adresa s `enablejsapi=
+skills/atlas-komponenta/SKILL.md	100	339e2a21d18caddb	**Prostor na zamyšlení** mezi částmi: otevře ho klepnutí na část 1 nebo přepis; 
+skills/atlas-komponenta/SKILL.md	101	d881ccc1146a7cf9	**Video slovy** pod každou částí: co je vidět a titulky slovo od slova, citát s 
+skills/atlas-komponenta/SKILL.md	102	d254a5d4593511a4	**Náhledy s licencí:** snímek z videa (`ffmpeg`, pak `sips` do 120 kB) jako obrá
+skills/atlas-komponenta/SKILL.md	103	5d4ef800ef0227e4	**Na kanálu:** část 1 smí být veřejná, pokračování vždy neveřejné, bez koncové o
+skills/atlas-komponenta/SKILL.md	104	d387f022376ff60d	**Co stojí další film:** žádný kód. Podklady (P6), scénář (scénu vybírá autor), 
+skills/atlas-komponenta/SKILL.md	110	fd072a4677cb9c9f	**Odkaz na novou stránku se objeví sám**, jakmile stránka existuje (`adresaObdob
+skills/atlas-komponenta/SKILL.md	111	c6cd8265c04e0226	**Vazba stránky na lidi patří do dat**, ne do konstanty v komponentě: tradice zn
+skills/atlas-komponenta/SKILL.md	112	d4cd4a9e9308de47	**Prameny se skládají z textu** (`pramenyZTextu`): citáty a bloky. Pramen výklad
+skills/atlas-komponenta/SKILL.md	113	3ae7eed5be37c700	**Mapka s blízkými body** (Javne a Jeruzalém leží padesát kilometrů od sebe): kd
+skills/atlas-komponenta/SKILL.md	114	7cda7910f74ca491	**Nová stránka** patří do `STRANKY` v `tests/e2e/nove-stranky.spec.ts` (390 a 14
+skills/atlas-komponenta/SKILL.md	115	4d7b75009983583e	**Přehled období v deníku** (`TvojeObdobi.svelte`, logika `src/lib/tvoje-obdobi.
+skills/atlas-komponenta/SKILL.md	116	2ea7867f21040e3e	**`scripts/kontrola-fokus.mjs`** vynechává prvky, pro které `checkVisibility()` 
+skills/atlas-komponenta/references/kontrolni-seznam.md	5	ec2f4e9b2fb9f601	Každá čistá funkce v `src/lib/`: běžný případ, hranice, prázdný vstup.
+skills/atlas-komponenta/references/kontrolni-seznam.md	6	2fb641ec5ddac2eb	Letopočty vždy i přes přelom letopočtu (rok nula neexistuje: po −1 následuje 1).
+skills/atlas-komponenta/references/kontrolni-seznam.md	7	9b1850e067c4b073	Čeština: tvary podle čísla (1 rok, 2 roky, 5 let) a rodu (je mu / je jí), nezlom
+skills/atlas-komponenta/references/kontrolni-seznam.md	11	630b141428f86376	Šířky 390 × 844 a 1440 × 900, světlý i tmavý režim (`emulateMedia({ colorScheme 
+skills/atlas-komponenta/references/kontrolni-seznam.md	12	9fe4e701fede71c2	Počkej na hydrataci ostrovu a na písma (`document.fonts.ready`).
+skills/atlas-komponenta/references/kontrolni-seznam.md	13	23f0eabd58054c33	Axe s tagy `wcag2a`, `wcag2aa`, `wcag21aa` bez nálezů.
+skills/atlas-komponenta/references/kontrolni-seznam.md	14	48f15b37f4f1b7b7	Žádné vodorovné posouvání stránky; u celoobrazovkových nástrojů ani svislé.
+skills/atlas-komponenta/references/kontrolni-seznam.md	15	de04755899a31a1b	Hlavní scénář studenta: pokus → odkrytí → zpětná vazba → uložení; obnovení strán
+skills/atlas-komponenta/references/kontrolni-seznam.md	16	f2307f3b898408f7	Ovládání jen klávesnicí: Tab dosáhne všech prvků ve smysluplném pořadí, Enter/me
+skills/atlas-komponenta/references/kontrolni-seznam.md	17	3ff6ad431c50f4b7	Fokus z klávesnice nezůstane pod pevnou lištou: dolní okraj prvku s fokusem je n
+skills/atlas-komponenta/references/kontrolni-seznam.md	18	4a73edba9d01d1f0	Nic se nepřekrývá: ovládací prvky ani popisky v SVG, na 390 i 1440 px.
+skills/atlas-komponenta/references/kontrolni-seznam.md	19	ec436f7d73fd7056	Snímek každé kombinace do `test-results/snimky/<blok>-<sirka>-<svetly|tmavy>.png
+skills/atlas-komponenta/references/kontrolni-seznam.md	20	d9f55228f959a14b	Kresba s pohybem: běží a jde zastavit; zastavená hned po načtení ukáže totéž co 
+skills/atlas-komponenta/references/kontrolni-seznam.md	24	4da946a9731c88c4	`npm run build` a `npm test` prošly celé, ne jen nové testy.
+skills/atlas-komponenta/references/kontrolni-seznam.md	25	f88cbfe98cd64fdb	Snímky jsi viděl a porovnal s `docs/design.md`.
+skills/atlas-komponenta/references/kontrolni-seznam.md	26	a1e37dd97c570a34	Texty v komponentě odpovídají `docs/styl.md`; žádná redakční poznámka.
+skills/atlas-komponenta/references/kontrolni-seznam.md	27	a9edbc8855b6e4ec	Popis a API bloku je v `docs/design.md`, rozhodnutí v `docs/rozhodnuti.md`.
+skills/atlas-komponenta/references/vzor-komponenty.md	5	bafd372f2684eeb6	| Co | Kde |
+skills/atlas-komponenta/references/vzor-komponenty.md	7	3b688c8dd0cfdcce	| Ostrov (interaktivní) | `src/components/ostrovy/Jmeno.svelte`, u velkých nástr
+skills/atlas-komponenta/references/vzor-komponenty.md	8	5f2d719bc2e829a2	| Statická část bez JavaScriptu | `src/components/<oblast>/Jmeno.astro` |
+skills/atlas-komponenta/references/vzor-komponenty.md	9	e96b938d13cbc77e	| Čistá logika | `src/lib/<tema>.ts` + `tests/data/<tema>.test.ts` |
+skills/atlas-komponenta/references/vzor-komponenty.md	10	1879de3e707850c3	| Průchod v prohlížeči | `tests/e2e/<tema>.spec.ts`, snímky do `test-results/sni
+skills/atlas-komponenta/references/vzor-komponenty.md	11	4bf41341e5b507f0	| Kresba s pohybem | ostrov `src/components/ostrovy/<Jmeno>.svelte` na rámu `Kre
+skills/atlas-komponenta/references/vzor-komponenty.md	49	25ece832fd7841a4	Barvy jen přes proměnné z `src/styles/tokens.css`: plochy `--papir`, `--list`, `
+skills/atlas-komponenta/references/vzor-komponenty.md	50	cfae2c7815168592	Písma: `--font-serif` (Newsreader) pro čtení a otázky, `--font-sans` (Instrument
+skills/atlas-komponenta/references/vzor-komponenty.md	51	647a8490863491d3	Mezery `--s-1` až `--s-10`, zaoblení `--r-papir`, `--r-razitko`, `--r-ovladani`,
+skills/atlas-komponenta/references/vzor-komponenty.md	52	6618b69e39bb221b	Tlačítka třídami `.blok__tl--hlavni` (plný inkoust), `--vedlejsi` (vystouplé), `
+skills/atlas-komponenta/references/vzor-komponenty.md	53	58c0624a08cdc8ae	Volba s důvodem: vystouplé možnosti A–D, zvolená vtlačená s kroužkem tužkou v ba
+skills/atlas-komponenta/references/vzor-komponenty.md	57	c43c24157e1d5600	Každý ovládací prvek je `<button>`, `<input>`, `<a>` nebo má správnou roli (`sli
+skills/atlas-komponenta/references/vzor-komponenty.md	58	8de1420503955425	Seznam mnoha podobných prvků (řádky, karty) = jedna zastávka tabulátoru a šipky 
+skills/atlas-komponenta/references/vzor-komponenty.md	59	5ba2d5a40b8e6223	Změny, které student má slyšet (odkrytí, zpráva), jdou do oblasti `aria-live="po
+skills/atlas-komponenta/references/vzor-komponenty.md	60	9320f832ebf55ecd	Fokus 2 px `--ink` s odsazením, jen při `:focus-visible`.
+skills/atlas-komponenta/references/vzor-komponenty.md	61	c10a99dc53d7f100	Kontrast AA pro všechen text ve světlém i tmavém režimu; ikony `aria-hidden`, vý
+skills/atlas-komponenta/references/vzor-komponenty.md	67	b5bc5759109de357	**Rám nepiš znovu.** `src/components/ostrovy/Kresba.svelte` dává kartu, název, p
+skills/atlas-komponenta/references/vzor-komponenty.md	68	6c3266fe1c484d4d	**Koláž** (od K7b větve design-v2): výstřižky bez obrysových čar se stínem výstř
+skills/atlas-komponenta/references/vzor-komponenty.md	69	3951a28c0c85cf11	**Plátno 340 × 240 jednotek:** na telefonu vyjde jednotka asi na pixel. Popisky 
+skills/atlas-komponenta/references/vzor-komponenty.md	70	d83a331d91b2d6ef	**Pohyb je CSS, ne JavaScript.** Animaci dej pod `:global(.kresba--pohyb)` a prv
+skills/atlas-komponenta/references/vzor-komponenty.md	71	1278f85810c08b37	**Nic se nestřídá samo.** Pohyb je děj uvnitř jednoho pohledu (stíny jdou po stě
+skills/atlas-komponenta/references/vzor-komponenty.md	72	d6959c60814951e5	**Text pod kresbou říká totéž slovy** (`popis`, `aria-live`) a je popisem obrázk
+skills/atlas-komponenta/references/vzor-komponenty.md	73	506c35fe339a3baf	**Ovládání pod plátnem** jde do snippetu `ovladani`: posuvník má třídu `k-posuvn
+skills/atlas-komponenta/references/vzor-komponenty.md	74	394496adaa0ea66e	**Kresba, ve které nic neběží samo,** předá rámu `maPohyb={false}` a tlačítko po
+skills/atlas-komponenta/references/vzor-komponenty.md	75	fd061ff16f632bb8	**Není to blok:** žádná třída `.blok`, žádný zápis do deníku, žádné Kam dál. Tes
+skills/atlas-komponenta/references/vzor-komponenty.md	76	d36932366b786549	**Testy navíc:** animace běží a po zastavení stojí (`animation-play-state`; polo
+skills/atlas-obdobi/SKILL.md	14	1e9e788a2d3411b6	**Přečti** `CLAUDE.md`, `docs/styl.md`, `docs/pouceni.md` a `references/kontrola
+skills/atlas-obdobi/SKILL.md	16	5c9d1d1e1b6398ef	**Lidé a hloubky**, pak **otázky doby, cesty a celky** (oddíly níže).
+skills/atlas-obdobi/SKILL.md	17	33bddb370434425b	**Mapa, čas a data:** výřez, kotvy, místa s časem, hlasy na ose.
+skills/atlas-obdobi/SKILL.md	18	e3bc4496c3738399	**Náboženství doby a Mezitím jinde.**
+skills/atlas-obdobi/SKILL.md	19	84300cd0f917a8bf	**Stránky ze šablon:** období, směry, pokusy, tradice, Tvoje <období>.
+skills/atlas-obdobi/SKILL.md	20	9d894969d33c0f9e	**Pohyblivá myšlenka** ke každému celku.
+skills/atlas-obdobi/SKILL.md	21	6e23c642f56fac34	**Pořadí větví a kroky.** Plán napiš v ustáleném tvaru a projdi ho referencí.
+skills/atlas-obdobi/SKILL.md	22	3f59e3bbfc949258	**Zastav se** u otázek pro autora. Po odpovědích zapiš rozhodnutí do `docs/rozho
+skills/atlas-obdobi/SKILL.md	26	6932b5a3b6f182b6	**Výchozí bod je Kostra osobností:** 3–5 portrétů, 7–9 profilů, asi tucet medail
+skills/atlas-obdobi/SKILL.md	27	c19cbb14d715143c	**Kdo už je v datech** (`lide.yaml`, pole `obdobi`, `hloubka`, `medailonek`): li
+skills/atlas-obdobi/SKILL.md	28	2595556da6310796	**Nová osoba v datech jen se souhlasem autora.** Plán je vypíše jako otázku s do
+skills/atlas-obdobi/SKILL.md	29	87cc6c618af784d5	**Protihlas z jiné tradice.** V antice mluví Aristotelés v sedmi cestách a na vš
+skills/atlas-obdobi/SKILL.md	30	5df5d97e7fb25b42	**Ženy jako plné hlasy** podle architektury (ve středověku Héloïsa, Hildegarda, 
+skills/atlas-obdobi/SKILL.md	34	e61fdc9aaa0874ce	**Otázky doby** jsou ty, ke kterým období má cestu nebo silný hlas. Stránka obdo
+skills/atlas-obdobi/SKILL.md	35	e9b25cf8a212cefd	**Vyváženost.** Etika (otázky 1 a 2) nejvýš třetina cest období. Otázka s nejvíc
+skills/atlas-obdobi/SKILL.md	36	e9059fac8b466c34	**Celek** je velká otázka s cestou a profily, které cesta potřebuje; profil bez 
+skills/atlas-obdobi/SKILL.md	37	34d15973bf85d605	**Jiná stavba.** Deset cest antiky má stejné pořadí (Volba nebo Roztřiď, filozof
+skills/atlas-obdobi/SKILL.md	38	8198ce5d4c5acd15	**Hotové bloky:** Slož argument stojí od `interaktivita-v1` (cesta 9 ho potřebuj
+skills/atlas-obdobi/SKILL.md	39	79d96acd4954c93d	**Úvody a závěry napříč.** Šablona se v jednom celku neprojeví, v deseti ano (úv
+skills/atlas-obdobi/SKILL.md	40	87d661099ae42af4	**Délka.** Cesty antiky mají 14 až 35 minut, průměrně 27; celá se do vyučovací h
+skills/atlas-obdobi/SKILL.md	41	af273d5c87af9f9d	**Otázka bez cesty v období** dostane stránku s hlasy jen od lidí s vlastní strá
+skills/atlas-obdobi/SKILL.md	42	b1d592548ddf624c	**Myšlenkové pokusy:** jeden dva, které stojí za vlastní stránku (ve středověku 
+skills/atlas-obdobi/SKILL.md	46	fff97e92604a1394	**Výřez a okno** jsou v `src/data/obdobi.yaml` (`okno`, `mapa`). Když má výřez `
+skills/atlas-obdobi/SKILL.md	47	2785698f937500ff	**Kotvy** (`udalosti.yaml`, `druh: kotva`) podle Dějinných kotev architektury, k
+skills/atlas-obdobi/SKILL.md	48	383ff5428db33da2	**Místa s rolí a časem pro Přehrát život.** Oddíl Život na mapě dostane jen člov
+skills/atlas-obdobi/SKILL.md	49	06cb57535d2e3c74	**Hlasy na osu hlasů.** Nový hlas na stránce otázky se sám objeví na ose (polovi
+skills/atlas-obdobi/SKILL.md	50	82a407d3a1756456	**Vztahy** (učitel a žák, vliv textem) drží rodokmeny směrů, Dva životy a Kdo ži
+skills/atlas-obdobi/SKILL.md	54	91e3709d40cbfe01	**Tradice období** podle Náboženství světa (ve středověku islám a křesťanství; j
+skills/atlas-obdobi/SKILL.md	55	d7f7133a4d414510	**Podklady k náboženství mají vlastní krok (P6N):** jiné prameny a jiná míra opa
+skills/atlas-obdobi/SKILL.md	56	8118deb4232bfd9e	**Mezitím jinde** jen dvěma větami bez odkazu, dokud nové osoby nepřibývají; okn
+skills/atlas-obdobi/SKILL.md	62	8d994f612a0715eb	**Stránka období** `/obdobi/<slug>/` se skládá hlavně z dat. Píše se jen úvodní 
+skills/atlas-obdobi/SKILL.md	63	7d8028037bfd4de3	**Směry:** stránku dostane směr, který nese cesty nebo portréty (v antice čtyři 
+skills/atlas-obdobi/SKILL.md	64	d85c5cd4eec5a71b	**Anekdoty a citáty** hlídej napříč stránkami: stránky z dat (období, směr, otáz
+skills/atlas-obdobi/SKILL.md	65	c579047ba396d4a4	**Přehled období v deníku** (Tvoje <období>, `/denik/<slug>/`) nad `src/lib/tvoj
+skills/atlas-obdobi/SKILL.md	73	ea638856c2de01cc	Každá osoba z Kostry má hloubku a celek; nové osoby jsou otázkou pro autora.
+skills/atlas-obdobi/SKILL.md	74	adbc2f7c66dd57b6	Každá cesta období má celek, otázku a pohyblivou myšlenku; aspoň jedna má jinou 
+skills/atlas-obdobi/SKILL.md	75	9764888b80d49d0c	Stránka období, směry se stránkou, pokusy, tradice a Tvoje <období> mají krok ne
+skills/atlas-obdobi/SKILL.md	76	084eec6ff379b9a5	Výřez, kotvy, místa s časem a hlasy na ose mají krok v datech se zdrojem.
+skills/atlas-obdobi/SKILL.md	77	99ef14e3fc0f0e85	Na konci stojí souhrnná revize období (P11, Fable 5.1 · high), úprava skillů (P1
+skills/atlas-obdobi/SKILL.md	78	4af5aff5cf1ce04f	Plán prošel `references/kontrola-planu.md` a každý otevřený bod je otázkou pro a
+skills/atlas-obdobi/SKILL.md	84	4688b8e1922500b0	**Nadpis a úvod:** co větev udělá, odkud zadání přišlo, kdy a z čeho byla založe
+skills/atlas-obdobi/SKILL.md	85	151e0ad168c98439	**Tabulka kroků** `| Krok | Co | Model | Stav |`: P6 podklady (P6N náboženství),
+skills/atlas-obdobi/SKILL.md	86	70007ead96ae1a48	**Co už atlas má:** soubory a funkce, na kterých větev staví, s cestami v repozi
+skills/atlas-obdobi/SKILL.md	87	7270e4c8d0ab3ac4	**Obsah větve** po oddílech s kroky v závorce, **Nad čím jsem váhal**, **Co zůst
+skills/atlas-obdobi/SKILL.md	88	776c18aea1a6a822	**Co rozhodnout před prvním krokem:** „Prázdná odpověď znamená souhlas s doporuč
+skills/atlas-obdobi/SKILL.md	89	917bbb7c99645a49	**Po <krok>** za každým hotovým krokem: co je hotové, nad čím jsem váhal a co js
+skills/atlas-obdobi/SKILL.md	90	98f029a9beed955c	**Zadání <další krok>** v plném znění: model a úsilí, kde ho pustit, blok `text`
+skills/atlas-obdobi/SKILL.md	91	7b1e80a66be146aa	**Uzavření:** otázka na schválení, kterou zodpoví jen autor; po ní plán a zadání
+skills/atlas-obdobi/SKILL.md	95	64dc8a4bf2f03721	`atlas-overeni`: podklady P6 a P6N ke každému celku a k náboženství.
+skills/atlas-obdobi/SKILL.md	96	267bafbe7179d476	`atlas-data`: nové osoby po souhlasu autora, místa s časem, vztahy, kotvy, vlna 
+skills/atlas-obdobi/SKILL.md	97	5abcf3cfb2139ca6	`atlas-osobnost`: portréty, profily, stránky směrů.
+skills/atlas-obdobi/SKILL.md	98	d0b2ce4e2c13e24e	`atlas-cesta`: cesty, stránky otázek, myšlenkové pokusy.
+skills/atlas-obdobi/SKILL.md	99	9c60708a92d09bd0	`atlas-komponenta`: nové bloky a kresby, šablony stránek, Tvoje <období>.
+skills/atlas-obdobi/SKILL.md	100	c82c66788f2abb0c	`atlas-psani`: každý text pro studenty, i texty stránky období.
+skills/atlas-obdobi/SKILL.md	101	b6470cd6570e1129	`atlas-revize`: revize celků a souhrnná revize období.
+skills/atlas-obdobi/references/kontrola-planu.md	8	c3a8968306191cf9	[ ] Každá osoba z Kostry osobností má hloubku (portrét, profil, medailonek) a ce
+skills/atlas-obdobi/references/kontrola-planu.md	9	851dd48b89bc61cd	[ ] Nové osoby v datech jsou otázkou pro autora (kdo, hloubka, proč, který celek
+skills/atlas-obdobi/references/kontrola-planu.md	10	67923465fad972ac	[ ] Protihlas se v celcích střídá a aspoň jeden přichází z jiné tradice; žádný m
+skills/atlas-obdobi/references/kontrola-planu.md	11	67b21d413eff8da5	[ ] Každá strana Sporu a každý hlas na stránce otázky má v datech aspoň medailon
+skills/atlas-obdobi/references/kontrola-planu.md	12	51cbc13b1eaf15dd	[ ] Ženy z architektury mluví v celcích jako plné hlasy.
+skills/atlas-obdobi/references/kontrola-planu.md	15	5e0e991d4817d2b3	[ ] Etika (otázky 1 a 2) nejvýš třetina cest období; otázka s nejvíc cestami v a
+skills/atlas-obdobi/references/kontrola-planu.md	16	33d9c8735861f7a8	[ ] Každá cesta má jednu hlavní otázku, příběh z období a současný případ.
+skills/atlas-obdobi/references/kontrola-planu.md	17	759abeac2c04c779	[ ] Aspoň jedna cesta má jinou stavbu než antika a nový blok (Dialog, Úryvek s o
+skills/atlas-obdobi/references/kontrola-planu.md	18	c70fea9b00ec21e2	[ ] Zadání každého celku připomíná: úvod a závěr naposledy, srovnat s hotovými c
+skills/atlas-obdobi/references/kontrola-planu.md	19	01870e9179bbaccd	[ ] Názvy kroků a první bloky se mezi cestami téže otázky neopakují (cesty 5 a 6
+skills/atlas-obdobi/references/kontrola-planu.md	20	6d624a869c6536e0	[ ] Scéna, kterou nese cesta, má v portrétu kratší kapitolu s odkazem na krok ce
+skills/atlas-obdobi/references/kontrola-planu.md	21	b9e1d4750a188a45	[ ] Délka cest se nekrátí; plán vybere cesty pro zkoušku se studenty a pro přípr
+skills/atlas-obdobi/references/kontrola-planu.md	22	46980801235a3f29	[ ] Otázka bez cesty v období má stránku jen s hlasy lidí se stránkou a zastánce
+skills/atlas-obdobi/references/kontrola-planu.md	23	45cb96af537755f5	[ ] Jeden dva myšlenkové pokusy na vlastní stránce; blok nebo kresba odjinud se 
+skills/atlas-obdobi/references/kontrola-planu.md	26	e55fe00f870794fc	[ ] Každý celek má jednu pohyblivou myšlenku a plán řekne, jestli je nová (krok 
+skills/atlas-obdobi/references/kontrola-planu.md	27	2f267656a207e0b6	[ ] Nová kresba s pohybem jde zastavit, po zastavení ukáže stav omezeného pohybu
+skills/atlas-obdobi/references/kontrola-planu.md	28	29c71e61339f28a2	[ ] Hlasy každé otázky po období jsou spočítané; nad sedm hlasů nebo přes tisíc 
+skills/atlas-obdobi/references/kontrola-planu.md	29	f2abe7428ac5b4c2	[ ] Hlavičky profilů s mnoha otázkami a cestami (víc než pět tlačítek) má revize
+skills/atlas-obdobi/references/kontrola-planu.md	32	3243955c0dc4fb01	[ ] Výřez mapy období je schválený, nebo je jeho úprava otázkou pro autora.
+skills/atlas-obdobi/references/kontrola-planu.md	33	b012563a21c545e0	[ ] Kotvy z architektury mají krok v `udalosti.yaml` se zdrojem; stránka období 
+skills/atlas-obdobi/references/kontrola-planu.md	34	49bbc97fb3d721d6	[ ] Portréty a profily mají v kroku dat místa s rolí a časem ze zdroje; tenké tr
+skills/atlas-obdobi/references/kontrola-planu.md	35	f06919eb0efd3fa9	[ ] Nové osoby mají vztahy s typem a zdrojem (učitel a žák, vliv textem), aby Dv
+skills/atlas-obdobi/references/kontrola-planu.md	38	01155f6fcb6f3c67	[ ] Tradice období mají stránku ze šablony a vlastní krok podkladů P6N; čtení oč
+skills/atlas-obdobi/references/kontrola-planu.md	39	700c757b2bb9657d	[ ] Mezitím jinde dvěma větami bez odkazu, dokud nepřibudou osoby z jiné tradice
+skills/atlas-obdobi/references/kontrola-planu.md	42	f4762ef52d9ac652	[ ] Stránka období, směry s cestami nebo portréty, pokusy a tradice mají krok ne
+skills/atlas-obdobi/references/kontrola-planu.md	43	40e63c5eae1f3436	[ ] Směr se stránkou má v datech zakladatele, vztahy učitel a žák a spor s jiným
+skills/atlas-obdobi/references/kontrola-planu.md	44	39bdcc14697e0c25	[ ] Anekdoty a citáty přidělené stránkám z dat jsou vyhledané napříč `src/conten
+skills/atlas-obdobi/references/kontrola-planu.md	45	6ca450c545fb3a58	[ ] Tvoje <období> má krok se vstupem z deníku a z poslední stránky období; Kam 
+skills/atlas-obdobi/references/kontrola-planu.md	48	3f8ad41d3c7f811f	[ ] Šablony a bloky jdou před texty, které je potřebují; podklady před vším.
+skills/atlas-obdobi/references/kontrola-planu.md	49	fa31c119a944f90a	[ ] Na konci souhrnná revize období (P11), úprava skillů (P13) a zkouška nebo ho
+skills/atlas-obdobi/references/kontrola-planu.md	50	977006f74ee6a38a	[ ] Plán má tvar ze skillu (tabulka kroků s modelem, otázky s doporučením, Po, z
+skills/atlas-obdobi/references/kontrola-planu.md	71	5119e10af7db3ba2	| Co | Počet | Poznámka |
+skills/atlas-obdobi/references/kontrola-planu.md	73	1ba871758b07e0ed	| Stránky období | 2 | Počátky a klasické Řecko (`mapa: { rok: -399, osoba: sokr
+skills/atlas-obdobi/references/kontrola-planu.md	74	02e81e8b62347999	| Lidé v datech | 50 | 30 v období 1, 20 v období 2; hloubka 6 portrétů, 18 prof
+skills/atlas-obdobi/references/kontrola-planu.md	75	0b8ec5554bd663c6	| Stránky osob | 12 + 34 | 12 MDX (13 lidí, Kratés a Hipparchia společně) a 34 m
+skills/atlas-obdobi/references/kontrola-planu.md	76	8e63bc89f26eaf26	| Cesty | 10 | 14 až 35 minut, průměrně 27; k otázce 1 čtyři, k otázce 3 dvě, k 
+skills/atlas-obdobi/references/kontrola-planu.md	77	715f5325b61c7b6f	| Stránky otázek | 8 | 42 hlasů, 4 až 7 na stránku, s osou hlasů; otázky 9 a 10 
+skills/atlas-obdobi/references/kontrola-planu.md	78	2784f58a833fb151	| Směry | 13 | stránku mají 4: stoicismus, epikureismus, kynismus, Akademie |
+skills/atlas-obdobi/references/kontrola-planu.md	79	2f390f901a759160	| Myšlenkové pokusy | 2 | Gýgův prsten, Zrcadlo času |
+skills/atlas-obdobi/references/kontrola-planu.md	80	d7ee91a824e32043	| Úvody a tradice | 2 + 1 | Co je filozofie?, Co je náboženství?; judaismus |
+skills/atlas-obdobi/references/kontrola-planu.md	81	b5f1608542117f52	| Bloky v datech | 91 | kroků cest s blokem: Volba 19, Odkryj 12, Příběh 11, Spo
+skills/atlas-obdobi/references/kontrola-planu.md	82	b654d1bbce67496e	| Kresby | 13 | ostrovy na rámu `Kresba.svelte` |
+skills/atlas-obdobi/references/kontrola-planu.md	83	e439959561f48dd5	| Deník | 2 | Tvoje antika (`/denik/antika/`), Stoický týden |
+skills/atlas-obdobi/references/kontrola-planu.md	84	118b4b8057b4c170	| Vztahy | 63 | 22 učitel a žák, 22 vliv textem, 10 znali se, 9 polemika |
+skills/atlas-obdobi/references/kontrola-planu.md	85	84548d2de32a1ae2	| Místa | 55 | aspoň tři místa má 21 lidí, místo s časem 18; Život na mapě má 27
+skills/atlas-obdobi/references/kontrola-planu.md	86	627775ec1a2d133a	| Události | 17 | 9 kotev, 8 ze životů |
+skills/atlas-obdobi/references/kontrola-planu.md	87	36b60e7af5f8353b	| Prameny | 383 + 365 + 23 | prameny, citáty, obrázky v `zdroje.yaml` |
+skills/atlas-obdobi/references/kontrola-planu.md	97	67188ffa9058ba93	| Co chybí | Podle architektury | Dnes |
+skills/atlas-obdobi/references/kontrola-planu.md	99	a675f0836630878a	| Stránky 11 lidí s hloubkou profil | Thalés, Pýthagorás, Démokritos, Zénón z El
+skills/atlas-obdobi/references/kontrola-planu.md	100	6181ef3c8ec04853	| Stránky tradic | buddhismus a čínská tradice (okna Mezitím jinde období 1 a 2,
+skills/atlas-obdobi/references/kontrola-planu.md	101	4b246855e78eb13e	| Myšlenkové pokusy období 1 a 2 | Achilleus a želva, Karneadova deska | jen Gýg
+skills/atlas-obdobi/references/kontrola-planu.md	105	c2fb2d7ab8c5a6df	| Nález revize | Bod plánu |
+skills/atlas-obdobi/references/kontrola-planu.md	107	cba5f4974218bf53	| Úvody cest mají stejný konec a dva popisují stavbu | Úvod naposledy, srovnat s
+skills/atlas-obdobi/references/kontrola-planu.md	108	c677bb0c07fa3259	| Všechny cesty končí stejným odstavcem | Závěr se ptá na první tah té cesty |
+skills/atlas-obdobi/references/kontrola-planu.md	109	283c2f0e60b13160	| Portrét Sókrata opakuje cestu 1 slovo od slova | Scéna patří jednomu místu, dr
+skills/atlas-obdobi/references/kontrola-planu.md	110	5deca8b13b7d864f	| Krok Kdo je na tvé straně je nejdelší a cizí | Blok Kdo je na tvé straně a mez
+skills/atlas-obdobi/references/kontrola-planu.md	111	4acc2bf78d13c57a	| Dvě kresby po zastavení neukazují obsah | Pravidlo kresby s pohybem v každém k
+skills/atlas-obdobi/references/kontrola-planu.md	112	b35d18b18126e92f	| Hlavička profilu na telefonu odsune desku | Vyfotit hlavičky osob s mnoha cest
+skills/atlas-obdobi/references/kontrola-planu.md	113	2daaa13bcf920101	| Cesty 5 a 6 mají stejný krok 2 | Názvy kroků a první bloky napříč otázkou |
+skills/atlas-obdobi/references/kontrola-planu.md	114	a1ce5850fe1a363d	| Deník nejde nahrát zpět | Před zkouškou se studenty, když budou pracovat doma 
+skills/atlas-obdobi/references/kontrola-planu.md	115	fa2b260ab2c7c972	| Čísla cest z katalogu, žádná další cesta | Student číslo cesty nevidí; Kam dál
+skills/atlas-obdobi/references/kontrola-planu.md	116	3c85a24b5df55477	| Stránky otázek otevírají „Představ si…“ | Aspoň jedna stránka otázky otevře ot
+skills/atlas-osobnost/SKILL.md	14	ea7a08b2137d25fe	| Hloubka | Pro koho | Co stránka má | Kde vzniká |
+skills/atlas-osobnost/SKILL.md	16	cfa25bae9c0a35be	| **Medailonek** | každý na mapě | jméno, roky, místa, směr, věta „kdo to byl“ (
+skills/atlas-osobnost/SKILL.md	17	8a3ab0f432057ce2	| **Profil** | důležití lidé období | úvod scénou, velký citát, 1–2 kapitoly s b
+skills/atlas-osobnost/SKILL.md	18	aba7bdd40d7bb0fa	| **Portrét** | 1–3 klíčové postavy období | totéž, ale celý život ve 4–6 kapito
+skills/atlas-osobnost/SKILL.md	28	4fdb4be4687d9cb0	**Založení scénou** (`<Oddil kotva="zalozeni">`): okamžik, kdy směr vznikl (Zénó
+skills/atlas-osobnost/SKILL.md	29	ee0382259f9b9746	**Tři myšlenky** (`<Myslenky>` s `<Myslenka>`) jsou myšlenky školy, ne jednoho č
+skills/atlas-osobnost/SKILL.md	30	39b7307d6d123cb4	**Rodokmen** (`<Rodokmen smer={props.smer} />`) se skládá z `vztahy.yaml`. Když 
+skills/atlas-osobnost/SKILL.md	31	e497d59f264c6bc2	**Spor** s jiným směrem: obě strany v nejsilnější verzi. Spor dvou škol (Karnead
+skills/atlas-osobnost/SKILL.md	32	b7d22f903a3aa1c9	**Anekdota nejvýš dvakrát v atlasu.** Stránka směru stojí mezi profilem, stránko
+skills/atlas-osobnost/SKILL.md	33	216571fd302c8c32	**Zkus to žít** jako u profilu (`ZkusToZitKarta`); stoicismus odkazuje na Stoick
+skills/atlas-osobnost/SKILL.md	34	7a0faa5c9c71d6c9	Odkazy na stránku směru (štítky v Lidech a směrech a na stránce období, nadtitul
+skills/atlas-osobnost/SKILL.md	38	f6906000f0f206f4	**Přečti** `CLAUDE.md`, `docs/styl.md`, skill `atlas-psani`, podkladový list cel
+skills/atlas-osobnost/SKILL.md	39	115344e501c7dcd7	**Podklady nejdřív.** Každé historické tvrzení musí být v podkladovém listu nebo
+skills/atlas-osobnost/SKILL.md	40	d8e58182acc559b8	**Rozvrhni si** v pár bodech, jakou scénou otevřeš úvod a každou kapitolu, jaký 
+skills/atlas-osobnost/SKILL.md	41	0d4d16c91d0d6b4c	**Piš** podle šablony níže. Obsah Volby, Změň jednu věc a Sporu patří do `src/co
+skills/atlas-osobnost/SKILL.md	42	c03d87385d8a5dc4	**Data:** pramen, ze kterého stránka čerpá a v osobě chybí, přidej do `zdroje` o
+skills/atlas-osobnost/SKILL.md	43	ac6af031ba6bfc56	**Ověř:** `npm test` celé (testy v prohlížeči běží na portu 4322). Novou stránku
+skills/atlas-osobnost/SKILL.md	44	015cc69fe4dda745	**Zapiš** zásadní volby do `docs/rozhodnuti.md`, vynechané a neověřené do `k-ove
+skills/atlas-osobnost/SKILL.md	48	cb171b38796f82d6	**Hledej chvíli rozhodnutí nebo otázky,** ne životopis. Dobrá scéna má člověka, 
+skills/atlas-osobnost/SKILL.md	49	88f716cdfa90c05d	**Scéna nese myšlenku.** Lachés definuje odvahu jako „neutéct“, a přitom chválí 
+skills/atlas-osobnost/SKILL.md	50	99bf99600a8a42c6	**Druh pramene řekni jednou větou na začátku scény:** „Platón vypráví…“ (scéna z
+skills/atlas-osobnost/SKILL.md	51	8b105ac87f610939	**Citát odpovídá na otázku kapitoly.** Stojí za větou, která ji položila, má uvo
+skills/atlas-osobnost/SKILL.md	52	bb7ba694ae65eadd	**Přímá řeč skutečných osob jen jako citát** ze `zdroje.yaml` přes `<Citat id="…
+skills/atlas-osobnost/SKILL.md	53	bc7b0d6b67491314	**Jména a podrobnosti střídmě** (`docs/styl.md`, pravidlo 6). Jménem nazvi jen t
+skills/atlas-osobnost/SKILL.md	54	17a18e7d4ec58d50	**Myšlenka má přednost před ozdobou.** Když scéna nabízí další krok argumentu (L
+skills/atlas-osobnost/SKILL.md	55	4430e0e1d888546d	**Sporné vynech,** nejisté zmírni („kolem roku“, „asi“, „prý“). Pochybnosti o pr
+skills/atlas-osobnost/SKILL.md	56	3227ee419dea4d58	**Protivník a pokušitel dostanou nejsilnější verzi.** Kritónovy důvody k útěku j
+skills/atlas-osobnost/SKILL.md	57	1a53a034b3979145	**Co s příběhem děláme my, nepřipisuj filozofovi.** Epiktétos nevyprávěl o senát
+skills/atlas-osobnost/SKILL.md	58	e94c733fbf1b73a1	**Formulace nesmí být silnější než tvrzení v podkladech.** „Velkou část vlády“ n
+skills/atlas-osobnost/SKILL.md	59	fd0dcb730a662d7d	**Scéna, kde silnější odmítne pomoct nebo kde hrdina křivdu mlčky unese,** dosta
+skills/atlas-osobnost/SKILL.md	60	6051afe444779463	**Scénu, kterou nese cesta, vyprávěj kratší.** Kapitola dá scénu v pár větách a 
+skills/atlas-osobnost/SKILL.md	61	d835af6541d8e51c	**Konec kapitoly** nech na silné větě nebo na otázce pro studenta v kurzívě. Poi
+skills/atlas-osobnost/SKILL.md	62	65d35b8983331545	**Titulek kapitoly** je pointa s kurzívou na konci: „Místo trestu *odměna.*“, „S
+skills/atlas-osobnost/SKILL.md	68	c3fbe4a213407641	| Scéna nese… | Blok | Příklad |
+skills/atlas-osobnost/SKILL.md	70	f784ee1a2257b666	| definici nebo pojem, který jde vyzkoušet | Odkryj | „Co je odvaha? Najdeš příp
+skills/atlas-osobnost/SKILL.md	71	2712e01f6e8e1da7	| soud o činu nebo o tvrzení | Volba s důvodem bez `coUdelal` | „Byl Sókratův ús
+skills/atlas-osobnost/SKILL.md	72	75bf6c71ecab7281	| rozhodnutí, které filozof udělal | Volba s důvodem s `coUdelal` | „Soud tě uzn
+skills/atlas-osobnost/SKILL.md	73	65f301b8d080244f	| dilema, které záleží na podmínkách | Změň jednu věc | „Utečeš?“ (rozsudek spra
+skills/atlas-osobnost/SKILL.md	74	96f76300f2561ab9	| prostor, děj nebo pořadí, které se špatně představuje | Kresba s pohybem, vedl
+skills/atlas-osobnost/SKILL.md	75	0b485eb16e35320a	| otázku k zamyšlení, kterou blok nepotřebuje | kurzíva v textu | „*Je to správn
+skills/atlas-osobnost/SKILL.md	83	cd7dcd789049c30f	**Dvě myšlenky** (portrét i profil), každá z jiné disciplíny (Poznání, Etika, Ar
+skills/atlas-osobnost/SKILL.md	84	8ce7ae19f1a69385	Vyber myšlenky, které **studenta osobně zasáhnou** a dají se vyzkoušet na vlastn
+skills/atlas-osobnost/SKILL.md	85	9404eacdd35c56ca	Titulek je teze s pointou v kurzívě. Výklad má dvě až čtyři věty v nejsilnější v
+skills/atlas-osobnost/SKILL.md	86	d687b0f77eec7923	Pak otázka v kurzívě, která tezi vystaví protipříkladu („*Platí to všude? Je kru
+skills/atlas-osobnost/SKILL.md	87	d9ca497915c6dad3	Myšlenka, kterou nese jiný blok (Spor v cestě, stránka velké otázky), se na strá
+skills/atlas-osobnost/SKILL.md	88	40103ce6cc9b5fbb	**Mohl by student myšlenkou pohnout?** U každé velké myšlenky a kapitoly se zept
+skills/atlas-osobnost/SKILL.md	179	5101784215fadace	Číslo cesty student nevidí: v Kam dál má cesta nadtitulek „Cesta“, v textu ji na
+skills/atlas-osobnost/SKILL.md	180	8400b12480a7e8c5	Velký citát z úvodu se v textu nemusí opakovat; když se k němu kapitola vrací, o
+skills/atlas-osobnost/SKILL.md	181	a90aa989a203d453	Osoba bez autentického portrétu má na desce minci s atributem; nic nepřidávej. F
+skills/atlas-osobnost/SKILL.md	182	1f59a499b0dd60cf	Kdo žil dřív? stojí nad Dobou a lidmi, ne pod ní: Dva životy, Současníci a Žáci 
+skills/atlas-osobnost/SKILL.md	183	660996aa909a348a	Doba a lidé skládá skupiny vztahů z dat: „Znali se a přeli se“ jen pro `znali-se
+skills/atlas-osobnost/SKILL.md	184	176b1908a3ad092d	Blok v portrétu stojí v čtenářském sloupci (680 px), v kroku cesty má až 960 px:
+skills/atlas-osobnost/SKILL.md	185	5df29149bcb868f1	Letopočty s nezlomitelnými mezerami: `399 př. n. l.` (U+00A0 mezi číslem a „př.“
+skills/atlas-osobnost/SKILL.md	186	872331bfbe8e111b	`id` bloků malými písmeny bez diakritiky a na celém webu jedinečné, `<osoba>-<te
+skills/atlas-osobnost/SKILL.md	187	b3e47383b2b6e2cc	Kapitolu se stavem `osnova` ukazuje stránka jen ve vývojovém režimu; po dopsání 
+skills/atlas-osobnost/SKILL.md	223	2d6d5200f42c7979	Začíná úvod i každá kapitola scénou, člověkem nebo otázkou?
+skills/atlas-osobnost/SKILL.md	224	b6da6f1159fc3eec	Nese každé jméno a každý detail příběh nebo myšlenku? Ostatní popsat, nebo vynec
+skills/atlas-osobnost/SKILL.md	225	5951e49d946a75bd	Má každé historické tvrzení podklad, a co chybělo, je v `k-overeni.md`?
+skills/atlas-osobnost/SKILL.md	226	482dfbaacff3ee81	Je přímá řeč skutečných osob jen v `<Citat />`? Má scéna z dialogu „Platón vyprá
+skills/atlas-osobnost/SKILL.md	227	72abb526aa67af5e	Stojí blok před tím, co udělal filozof? Má každá volba vlastní zpětnou vazbu s d
+skills/atlas-osobnost/SKILL.md	228	1fcbb0b169a121d1	Dostal protivník i filozof svou nejsilnější verzi?
+skills/atlas-osobnost/SKILL.md	229	e6dac51e7ee25ec7	Přečetl by stránku student, kterému někdo ubližuje, aniž by v ní našel radu smíř
+skills/atlas-osobnost/SKILL.md	230	e115b3a6308c53c5	Sedí oddíl Doba a lidé a popisek pod deskou na to, co říká text (nikdo se „nezna
+skills/atlas-osobnost/SKILL.md	231	bbb9aa5b49e2ee45	Je ve stránce věta, která mluví o naší práci, o pramenech nebo o tom, proč je ně
+skills/atlas-osobnost/SKILL.md	232	ac19d4da70b4428e	Dala by se některá věta beze změny napsat o jiném filozofovi? Prošel text třemi 
+skills/atlas-osobnost/SKILL.md	233	514b1a1b43a061cb	Věty do 25 slov, odstavce do 4 vět, tykání, jména a skloňování podle `lide.yaml`
+skills/atlas-osobnost/SKILL.md	234	04d6e4191a950394	Je-li ve stránce kresba s pohybem: říká text totéž i bez ní, jde pohyb zastavit 
+skills/atlas-osobnost/SKILL.md	235	dad348198b8a9898	Neopakuje kapitola scénu nebo citát, které nese cesta celku? Zeptal ses u každé 
+skills/atlas-osobnost/SKILL.md	236	b6faae9a6f1ad698	Stránka směru: neopakuje scénu profilu zakladatele ani větu sousedního směru a j
+skills/atlas-osobnost/SKILL.md	237	b040d734dea6812c	Prošlo `npm test` celé a jsou snímky na 390 a 1440 px ve světlém i tmavém režimu
+skills/atlas-osobnost/SKILL.md	238	5d12f0f61442608a	Přečetl by to šestnáctiletý člověk dobrovolně až do konce?
+skills/atlas-overeni/SKILL.md	12	cdff0dccc6d6125a	**Vypiš, co celek potřebuje.** Z plánu celku nebo zadání sestav seznam tvrzení: 
+skills/atlas-overeni/SKILL.md	13	cceb8c197a61b6c0	**Dohledej zdroje** podle pořadí spolehlivosti v `references/zdroje.md`. U každé
+skills/atlas-overeni/SKILL.md	14	cdf6f02090c35fc9	**Zařaď každé tvrzení** do jednoho typu a urči, jak ho smí studentský text podat
+skills/atlas-overeni/SKILL.md	16	316979dea760af3d	| Typ | Příklad | Jak ho podat studentovi |
+skills/atlas-overeni/SKILL.md	18	3e77ba851eaa6bdd	| Doložený fakt | Sókratés byl odsouzen roku 399 př. n. l. | Přímo |
+skills/atlas-overeni/SKILL.md	19	2694ea9aee8a881e	| Přibližný fakt | Epiktétos se narodil kolem roku 55 | „kolem roku 55“ |
+skills/atlas-overeni/SKILL.md	20	ec16c60bf077fa5b	| Tradovaný příběh | Diogenés řekl Alexandrovi, ať mu nestíní | „Vypráví se, že…
+skills/atlas-overeni/SKILL.md	21	1027d42c670c5e65	| Výklad | Stoikové rozlišují, co je v naší moci | Přímo, jako výklad myšlenky, 
+skills/atlas-overeni/SKILL.md	22	34a57cbb6111f9c0	| Sporné nebo nedoložené | Přesný rok narození Pýthagora | Nahradit opatrnější f
+skills/atlas-overeni/SKILL.md	23	f58dc3c55788a320	| Podvržené | „Vím, že nic nevím“ jako doslovný Sókratův výrok | Nepoužít; použí
+skills/atlas-overeni/SKILL.md	25	54aab16f6e8ee89a	**Citáty ověř zvlášť.** Najdi místo v díle (kniha, kapitola, paragraf; u Platóna
+skills/atlas-overeni/SKILL.md	26	8285f99ef5c588b6	**Obrázky:** zjisti autora, instituci, licenci a odkaz (muzeum s otevřeným příst
+skills/atlas-overeni/SKILL.md	27	3e2acd8e36322518	**Zapiš podkladový list** do `docs/podklady/<id-celku>.md` podle šablony v `refe
+skills/atlas-overeni/SKILL.md	28	5f19c786d80fb8f3	**Předej** v pár větách: co je ověřeno, které příběhy jsou nejsilnější a co zůst
+skills/atlas-overeni/SKILL.md	32	5950940e60fe6327	Pochybnosti se řeší tady, ne ve studentském textu. Výsledkem je formulace, která
+skills/atlas-overeni/SKILL.md	33	646ce3af6f5412ac	Doporučená formulace je studentský text, který se do atlasu často přenese beze z
+skills/atlas-overeni/SKILL.md	34	fa1ba5ba554a84c6	Když se zdroje rozcházejí, zapiš obě verze a doporuč, kterou atlas použije a pro
+skills/atlas-overeni/SKILL.md	35	343f5e770dcb2276	Datování: rok nula neexistuje. Záporná čísla v datech znamenají roky př. n. l.
+skills/atlas-overeni/SKILL.md	36	38ab97c094daaa72	Vztah mezi dvěma lidmi zapisuj s typem: `ucitel`, `znali-se`, `vliv-textem`, `po
+skills/atlas-overeni/SKILL.md	37	1ad4de97d199b593	Nepředstírej ověření, které neproběhlo. Co jsi nemohl otevřít, zapiš jako neověř
+skills/atlas-overeni/references/podkladovy-list.md	31	3d02eb0b6af556d4	id: …
+skills/atlas-overeni/references/podkladovy-list.md	36	c4c90329376ab5b7	{ misto: …, role: narozeni }
+skills/atlas-overeni/references/podkladovy-list.md	38	9f0daa3a325d8a48	{ od: …, k: …, typ: ucitel, zdroj: … }
+skills/atlas-overeni/references/zdroje.md	7	600c59737a71e310	**Perseus Digital Library** (https://www.perseus.tufts.edu): řecké a latinské te
+skills/atlas-overeni/references/zdroje.md	8	e36b5fad3ec42d0d	Webové rozhraní Perseus a Scaife zakazují přístup robotům. Tytéž texty (řecky i 
+skills/atlas-overeni/references/zdroje.md	9	f0813cd4add12936	Další ověřená místa: `tlg0086/tlg010` Etika Nikomachova, `tlg0007/tlg047` Plútar
+skills/atlas-overeni/references/zdroje.md	10	052bbf9d56dd07f4	Stoikové (celek 3): `tlg0557/tlg001` Epiktétovy Rozpravy a `tlg0557/tlg002` Ruko
+skills/atlas-overeni/references/zdroje.md	11	cb5aebdd5e16789d	Platón a jeho kritici (celek 4): `tlg0059/tlg030` Ústava, `tlg024` Menón, `tlg00
+skills/atlas-overeni/references/zdroje.md	12	a5e2b09a3729c750	Co v PerseusDL není, bývá v **OpenGreekAndLatin/First1KGreek** (`data/tlg0086/tl
+skills/atlas-overeni/references/zdroje.md	13	52a52d90666405cf	Aristotelés a Alexandr (celek 5): v PerseusDL `tlg0059/tlg022` Platónův Prótagor
+skills/atlas-overeni/references/zdroje.md	14	c1b4586cf0b34172	**Project Gutenberg** (https://www.gutenberg.org) a **Wikisource** (https://en.w
+skills/atlas-overeni/references/zdroje.md	15	c0160c4edc497873	**Předsókratici:** zlomky citovat podle Dielse a Kranze (např. Hérakleitos DK 22
+skills/atlas-overeni/references/zdroje.md	16	ca33e6a210ebd634	**České překlady:** u každého citátu zjisti konkrétní vydání a překladatele (nap
+skills/atlas-overeni/references/zdroje.md	20	b3825849baf7855d	**Stanford Encyclopedia of Philosophy** (https://plato.stanford.edu): první volb
+skills/atlas-overeni/references/zdroje.md	21	8308e28537dfe9cc	**Internet Encyclopedia of Philosophy** (https://iep.utm.edu): přehledná hesla, 
+skills/atlas-overeni/references/zdroje.md	22	b003419a7dfbc2a8	Stránky SEP, IEP a Britanniky čte nástroj webového čtení přes pomocný model. Žád
+skills/atlas-overeni/references/zdroje.md	23	41667c0ef9301cbd	**Anekdoty u Diogena Laertia** (hlavně kniha VI) jsou sbírky průpovídek z různýc
+skills/atlas-overeni/references/zdroje.md	24	9e1bb4a3aaaa1a38	**Encyklopedie antiky** (Academia, 1973) a odborné české monografie, pokud jsou 
+skills/atlas-overeni/references/zdroje.md	28	bc97f400e86abc7d	**Pleiades** (https://pleiades.stoa.org): antická místa se souřadnicemi a dobový
+skills/atlas-overeni/references/zdroje.md	29	3a85b2c050bcab4a	Pro pozdější období: Wikidata (souřadnice), vždy ověřit proti odbornému zdroji.
+skills/atlas-overeni/references/zdroje.md	33	5574a8c94f374e0e	**Wikimedia Commons** (https://commons.wikimedia.org): u každého obrázku zapiš a
+skills/atlas-overeni/references/zdroje.md	34	8be22cae9c49776e	Commons a upload.wikimedia.org nástrojům nevydají stránku ani soubor a obcházet 
+skills/atlas-overeni/references/zdroje.md	35	c202407484e93379	U licencí CC BY a CC BY-SA musí být autor a licence vidět na stránce, kde se obr
+skills/atlas-overeni/references/zdroje.md	36	08c6a70ea57dda63	**Muzea s otevřeným přístupem** mají přednost, protože licenci potvrzuje přímo i
+skills/atlas-overeni/references/zdroje.md	37	62a088e1d0249942	Další otevřené sbírky, které nástroje dostanou (celek 4): National Gallery of Ar
+skills/atlas-overeni/references/zdroje.md	38	3dd82f6c1440cbd6	Soubory z těchto sbírek stahuj přes IIIF rovnou v cílové velikosti (`…/full/!128
+skills/atlas-overeni/references/zdroje.md	39	4425e9913b92d305	Celek 5: v API Met jde hledat i přes `/public/collection/v1/search?q=…&hasImages
+skills/atlas-overeni/references/zdroje.md	40	0f82acff711e57af	Soubor stahuj až po výslovném souhlasu autora (název souboru, zdroj, velikost). 
+skills/atlas-overeni/references/zdroje.md	41	1b846bc4f01e0215	Kdo nemá spolehlivou antickou podobiznu (Diogenés, Prótagorás), dostane buď minc
+skills/atlas-overeni/references/zdroje.md	45	b8076ee6688a0c25	Wikipedie (česká i anglická) jen k nalezení lepších zdrojů. Nikdy jako jediný zd
+skills/atlas-overeni/references/zdroje.md	49	7ce46c2d8009e5a3	| Rozšířená podoba | Skutečnost | Co použít |
+skills/atlas-overeni/references/zdroje.md	51	da4ee169d583b152	| „Vím, že nic nevím“ (Sókratés) | Ustálená zkratka; v Platónově Obraně 21d zní 
+skills/atlas-overeni/references/zdroje.md	52	baa428bea190e17a	| „Panta rhei“ (Hérakleitos) | Heslo v Hérakleitových zlomcích není, připsala mu
+skills/atlas-overeni/references/zdroje.md	53	311ff7a014f5d5e9	| „Nesouhlasím s tím, co říkáte, ale do smrti budu hájit vaše právo to říkat“ (V
+skills/atlas-overeni/references/zdroje.md	54	d7e8d01dd9a7050e	| „Hledám poctivého člověka“ (Diogenés) | Řecky jen ἄνθρωπον ζητῶ, „hledám člově
+skills/atlas-overeni/references/zdroje.md	55	9015f51fa39f320a	| Diogenés bydlel v sudu | Pramen má πίθος, velkou hliněnou nádobu na zásoby (Di
+skills/atlas-overeni/references/zdroje.md	56	dafb033b98d2ee1f	| Epikurejec je požitkář | Epikúros slastí myslí nemít bolest v těle a zmatek v 
+skills/atlas-overeni/references/zdroje.md	57	3d8c4cf9258040d0	| Stoik potlačuje city, „stoický klid“ znamená nic necítit | Epiktétos: „Nemám b
+skills/atlas-overeni/references/zdroje.md	58	07d671549ebf2c8d	| Epiktétovi zlomil nohu jeho pán Epafroditos | Příběh vypráví až Kelsos (asi 17
+skills/atlas-overeni/references/zdroje.md	59	8c5027859b01d089	| Marcus Aurelius psal Hovory v noci ve stanu u Dunaje | Doložené jsou jen místn
+skills/atlas-overeni/references/zdroje.md	60	d1d4ead65153e98e	| Marcus spálil Cassiovy dopisy nepřečtené | Cassius Dio 72, 28 (anglicky): znič
+skills/atlas-overeni/references/zdroje.md	62	c98c92cdb9d69604	| „Platón je mi přítel, ale pravda větší“ (Aristotelés) | Aristotelés Platóna ne
+skills/atlas-overeni/references/zdroje.md	63	1f108f2343325e0b	| Nad vchodem Akademie stálo „Ať nevstoupí nikdo neznalý geometrie“ | Doklady js
+skills/atlas-overeni/references/zdroje.md	64	a69474528aa12d8f	| Platón se původně jmenoval Aristoklés | Tvrdí to až Alexandros Polyhistór (1. 
+skills/atlas-overeni/references/zdroje.md	65	edd2ce7ee6383661	| Jeskyně: filozof se osvobodí, uvidí pravdu a vrátí se probudit ostatní, kteří 
+skills/atlas-overeni/references/zdroje.md	66	85643fd07458fbea	| Gýgés našel prsten neviditelnosti; vypráví to Sókratés | Vypráví Glaukón a sám
+skills/atlas-overeni/references/zdroje.md	67	75956fe317a9ab5f	| Sedmý list jako Platónova vlastní zpověď | Pravost je sporná a novější bádání 
+skills/atlas-overeni/references/zdroje.md	68	ddc380fdf1fd8725	| „Jsme to, co opakovaně děláme. Dokonalost není čin, ale zvyk.“ (Aristotelés) |
+skills/atlas-overeni/references/zdroje.md	69	7dd4d66874c86de0	| Návyk vznikne za 21 dní | Číslo je z knihy plastického chirurga M. Maltze (196
+skills/atlas-overeni/references/zdroje.md	70	6409e0f20fceb467	| Aristotelův „zlatý střed“ znamená od všeho trochu | Aristotelés mluví o „střed
+skills/atlas-overeni/references/zdroje.md	71	952ebcea4d08f9ff	| „Kořeny vzdělání jsou hořké, ovoce sladké“ (Aristotelés) | Tradovaný výrok u D
+skills/atlas-overeni/references/zdroje.md	72	c855e8985777d7dd	| Aristotelés učil Alexandra etice | Plútarchos (asi 450 let poté) píše „zdá se“
+skills/atlas-psani/SKILL.md	14	119dcc4078731ab5	**Při psaní** jakéhokoli studentského textu: přečti ho před psaním a text pak pr
+skills/atlas-psani/SKILL.md	15	dd311568db7033ff	**Při revizi** celku nebo období: perspektiva Lidský hlas a čtivost ve skillu `a
+skills/atlas-psani/SKILL.md	16	e3563b8109f908e1	**Samostatně,** když autor chce text vylepšit, přepsat úvod nebo když něco „zní 
+skills/atlas-psani/SKILL.md	20	2f17ee281573d488	**Otázka táhne čtenáře dál.** Každý text, i zpětná vazba o čtyřech větách, má ot
+skills/atlas-psani/SKILL.md	21	08a0d019cb3bd419	**Informaci nese scéna.** Fakt stojí ve větě, ve které se něco děje. Datum, míst
+skills/atlas-psani/SKILL.md	22	11b82752f7d7bf6a	**Jedna konkrétní věc přebije deset obecných.** Chléb a voda řeknou o Epikúrovi 
+skills/atlas-psani/SKILL.md	23	7878e3e8c446a14d	**Odstavec dělá jednu práci.** Scéna, nebo myšlenka, nebo protipříklad. Když ods
+skills/atlas-psani/SKILL.md	24	893cc8b165f156ff	**Rytmus.** Za dlouhou větou krátká. Věty stejně dlouhé za sebou uspí; stroj je 
+skills/atlas-psani/SKILL.md	25	659e829789a6e6cd	**Sloveso nese větu.** Činný rod a konkrétní slovesa: „Diogenés bydlel v sudu“, 
+skills/atlas-psani/SKILL.md	26	8479141feec902a8	**Čtenáři věř.** Pointu nevysvětluj a poslední slovo nech studentovi. Když scéna
+skills/atlas-psani/SKILL.md	27	93b1ec7a8123e1fc	**Vypravěč má hlas.** Atlas vypráví někdo, kdo filozofii miluje: smí se divit, s
+skills/atlas-psani/SKILL.md	35	9687a530072c1705	**Otázka nebo napětí ze studentova života,** obecně a bez úvodního historického 
+skills/atlas-psani/SKILL.md	36	85677b43af118727	**Co si student odnese:** co na konci bude umět, rozlišit nebo vědět o sobě. Řek
+skills/atlas-psani/SKILL.md	37	4ad2d3f701fd1118	**Nanejvýš náznak, kdo ho provede,** a jen tolik, aby to lákalo (otrok a císař, 
+skills/atlas-psani/SKILL.md	41	1ab94515358674a6	osnovu: „Cesta začíná…“, „Nejdřív…, potom…, nakonec…“, „Projdeme si…“, „Čeká tě…
+skills/atlas-psani/SKILL.md	42	188e7cf15d58f7d7	školní slib: „V této cestě se naučíš…“, „Cílem je…“, „Seznámíš se s…“;
+skills/atlas-psani/SKILL.md	43	47235946589fda01	tutéž závěrečnou formuli v každém úvodu („Než si přečteš, co říkali, odpověz sám
+skills/atlas-psani/SKILL.md	44	80af204f65e7b0a6	věty o práci autorů nebo o stavbě cesty: „Otázka cesty je o tobě. Dá se ale nejd
+skills/atlas-psani/SKILL.md	60	f9d9a141a8fcc932	**Úvod profilu a portrétu:** scéna, ve které je člověk vidět při práci, a hned p
+skills/atlas-psani/SKILL.md	61	7bf02e07372ad9ef	**Úvod stránky velké otázky:** případ „Představ si…“, který otázku otevře tak, ž
+skills/atlas-psani/SKILL.md	62	ddea3dcfd1110d03	**Úvod kapitoly:** scéna nebo věta, která navazuje na konec minulé kapitoly. Neo
+skills/atlas-psani/SKILL.md	63	3e4e7d3793d9e9a8	**První věta kroku:** posune děj nebo položí otázku. Neohlašuje, co krok udělá (
+skills/atlas-psani/SKILL.md	64	7db5538801278b70	**„Kde jsme“:** místo a chvíle jako titulek scény („Athény, ráno před soudem“). 
+skills/atlas-psani/SKILL.md	65	1b729acd91d67786	**Zpětná vazba:** první věta řekne, co tah umí, a poslední se ptá dál. Žádná úvo
+skills/atlas-psani/SKILL.md	73	9b576cbfae23911b	**Citát odpovídá na otázku, kterou text těsně před ním položil,** nebo je sám ok
+skills/atlas-psani/SKILL.md	74	8ddc225cbe590b77	**Uvozovací věta dá citátu situaci:** komu to filozof psal, kdy, na co odpovídal
+skills/atlas-psani/SKILL.md	75	22e8a2b24720a6fa	**Po citátu se vrať k případu.** Co ta věta dělá s naším problémem, nebo otázka 
+skills/atlas-psani/SKILL.md	76	9756a3478f6543ea	**Neohlašuj citát dopředu.** Když text větu filozofa převypráví a hned ji odcitu
+skills/atlas-psani/SKILL.md	77	9497af914e159a9a	**Jeden citát na jeden myšlenkový krok.** Dva za sebou jen jako dva hlasy proti 
+skills/atlas-psani/SKILL.md	78	a73613cdaa973df8	**Ukroj citát na větu, která nese pointu.** Kratší podoba dostane v `zdroje.yaml
+skills/atlas-psani/SKILL.md	79	45020c81d9030a18	**Citát nekončí odstavec jako tečka za kázáním** („A jak řekl Seneca: …“). Když 
+skills/atlas-psani/SKILL.md	80	926403625977d4d1	**Hlas proti má stejnou váhu.** Citát, který filozofovi odporuje, dostane stejně
+skills/atlas-psani/SKILL.md	81	e8852c2231848133	**Zkouška zakrytím:** zakryj citát. Text musí pořád dávat smysl a čtenář má mít 
+skills/atlas-psani/SKILL.md	91	6e9601bc357deaa2	**Fakta vplétej do děje.** Kdo, kde a kdy se vejdou jako vedlejší okolnost do vě
+skills/atlas-psani/SKILL.md	92	10618c4d5d70b3c6	**Jedno číslo na odstavec,** a jen to, které něco říká. „Čtyřicet let učil“ něco
+skills/atlas-psani/SKILL.md	93	946575fb81d60a9a	**Myšlenka jako odpověď na problém.** Nejdřív problém, který filozofa trápil, pa
+skills/atlas-psani/SKILL.md	94	0e356567ef50d740	**Pojem hned do příkladu.** Abstraktní slovo (ataraxia, soud o věci) dostane do 
+skills/atlas-psani/SKILL.md	95	7c06e2c6f55abd0e	**Proč na tom záleží, řekne scéna,** ne hodnotící věta. Že Sókratés riskoval živ
+skills/atlas-psani/SKILL.md	96	40513c1f3a766c73	**Nejistota se řeší volbou slova** („asi“, „vypráví se“), ne dovětkem o pramenec
+skills/atlas-psani/SKILL.md	108	2a6d88667f8b0663	**Nafouknutý význam.** „Je svědectvím…“, „sehrál klíčovou roli“, „zásadní zlom“,
+skills/atlas-psani/SKILL.md	109	c2011f86cdc93c76	**Rozbor naoko.** Přívěsek na konci věty, který hodnotí, místo aby něco sdělil: 
+skills/atlas-psani/SKILL.md	110	91ed9855b3f42418	**Průvodcovský a reklamní tón.** „Bohaté kulturní dědictví“, „pulzující přístav“
+skills/atlas-psani/SKILL.md	111	6f845dd6a38fae71	**Mlhavé odvolávky.** „Odborníci se shodují“, „badatelé upozorňují“, „často se u
+skills/atlas-psani/SKILL.md	112	b2fedf0cc37e9d41	**Redakční vsuvky.** „Je důležité si uvědomit“, „stojí za zmínku“, „je třeba dod
+skills/atlas-psani/SKILL.md	113	a8a8cd5192820ddf	**Závěr podle šablony.** „Závěrem lze říci“, „celkově“, „shrnuto“, „ve zkratce“,
+skills/atlas-psani/SKILL.md	114	0e6c330eadf620d4	**Otázka, kterou si text hned sám zodpoví.** „Proč? Protože…“, „Co to znamená? Z
+skills/atlas-psani/SKILL.md	118	30feb6b376d8b6ba	**Slova, která model nadužívá.** Klíčový, zásadní, stěžejní, komplexní, nadčasov
+skills/atlas-psani/SKILL.md	119	44de7e4ba809a2a2	**Vyhýbání se „je“ a „má“.** „Slouží jako“, „představuje“, „stává se symbolem“, 
+skills/atlas-psani/SKILL.md	120	4641385c5a886c07	**Záporná paralela.** „Nejde jen o X, jde o Y.“ „Nebyl to jen učitel, byl to…“ „
+skills/atlas-psani/SKILL.md	121	2bdb8fcee93146bb	**Trojice ze zvyku.** Tři přídavná jména, tři příklady, tři krátké věty za sebou
+skills/atlas-psani/SKILL.md	122	a071332171f9e24a	**Střídání synonym.** Sókratés, pak „athénský myslitel“, „slavný filozof“ a „Pla
+skills/atlas-psani/SKILL.md	123	c8b0d65378965ee3	**Falešné rozpětí.** „Od etiky po politiku“, „od otroků po císaře“ tam, kde mezi
+skills/atlas-psani/SKILL.md	124	174bc49b1abc9279	**Navazovací vata.** Věty, které začínají „Navíc“, „Kromě toho“, „Zároveň“, „Dál
+skills/atlas-psani/SKILL.md	125	1549dc14696df923	**Otevírka přívlastkem nebo přechodníkem.** „Narozen v Kitiu, Zénón…“, „Inspirov
+skills/atlas-psani/SKILL.md	126	be257f5c9b678ff5	**Úřední stavba.** Trpný rod („byl považován“, „bylo dosaženo“) a řetězy podstat
+skills/atlas-psani/SKILL.md	127	6d40fe188f39e1ca	**Stejná délka vět.** Odstavec, kde má každá věta patnáct až dvacet slov, se čte
+skills/atlas-psani/SKILL.md	131	854ff4e1aeb73a75	**Pomlčka jako dramatická pauza** nebo jako náhrada čárky, dvojtečky a závorky. 
+skills/atlas-psani/SKILL.md	132	fb04e28fc8dc49de	**Tučné písmo uvnitř vyprávění** a odrážky s tučným heslem a dvojtečkou („**Odva
+skills/atlas-psani/SKILL.md	133	6ade1fd2725a2bbd	**Odrážky a mezititulky tam, kde má být vyprávění.** Emoji nikde. Nadpis s Každý
+skills/atlas-psani/SKILL.md	134	8d36fbca2487590a	**Uvozovky.** Anglický seznam hlídá oblé uvozovky; u nás je to naopak. Správně j
+skills/atlas-psani/SKILL.md	135	b0f3eb2bc5791a60	**Zbytky značek.** `**`, `#`, zpětné apostrofy a `[odkaz](…)` v polích YAML a v 
+skills/atlas-psani/SKILL.md	139	a53dce2b00e6e9bd	**Oslovení a nabídky.** „Tady je…“, „Jistě!“, „Doufám, že to pomůže“, „Dej vědět
+skills/atlas-psani/SKILL.md	140	e6c83a5c9500d5c2	**Pochvala na úvod zpětné vazby.** „Skvělá volba!“, „Zajímavý postřeh.“, „To je 
+skills/atlas-psani/SKILL.md	141	8b11c74043202594	**Věty o tom, co se neví.** „Konkrétní podrobnosti nejsou doloženy“, „dostupné p
+skills/atlas-psani/SKILL.md	142	6d1188794a619488	**Výplně a značky.** „[doplnit]“, „XY“, „TODO“, `turn0search0`, `oaicite`, `utm_
+skills/atlas-psani/SKILL.md	143	3acf45e9f2473b5b	**Zdroj, který nejde otevřít a ověřit.** Citát, místo v díle nebo odkaz, který n
+skills/atlas-psani/SKILL.md	155	5f5c0e4b9635fad3	**Než začneš:** napiš si pro sebe jednou větou, o čem text je, a otázku, na kter
+skills/atlas-psani/SKILL.md	156	2657cb0b9a167678	**Napiš text** podle skillu, který k němu patří (`atlas-cesta`, `atlas-osobnost`
+skills/atlas-psani/SKILL.md	157	719749c58e079eeb	**Přečti ho třikrát,** pokaždé s jinou otázkou:
+skills/atlas-psani/SKILL.md	158	743adaf1c77aee79	*Čtivost:* Čtu to jako šestnáctiletý člověk v autobuse. Kde bych to zavřel? Kde 
+skills/atlas-psani/SKILL.md	159	2747864dfb7f4f04	*Úvody a citáty:* Říká úvod, o čem to je a co si odnesu, nebo jen osnovu? Odpoví
+skills/atlas-psani/SKILL.md	160	9adcdfad60871df3	*Stroj:* Projdi oddíl Ať text nezní jako stroj. Dva nálezy v jednom odstavci zna
+skills/atlas-psani/SKILL.md	161	714612f331c4f992	**Oprava je vždy konkrétní věc z podkladů:** kdo, kde, co udělal, co řekl. Když 
+skills/atlas-psani/SKILL.md	162	d42bfff924aea023	**Testy hlídají přesné znění.** Než změníš hotovou větu, najdi ji v `tests/` (`g
+skills/atlas-psani/SKILL.md	166	9f9f666e7c6ff8fd	**Čti po celcích, ne po větách.** Vypiš si vedle sebe všechny úvody cest a první
+skills/atlas-psani/SKILL.md	173	385c2994b0ee482c	**Úvody** hodnoť podle oddílu Úvody, **citáty** podle oddílu Citáty a zkoušky za
+skills/atlas-psani/SKILL.md	174	8e4d68b844a01dd7	**Opravuj rovnou** ojedinělý obrat, který jde přepsat beze změny významu (navazo
+skills/atlas-psani/SKILL.md	175	c6076404bc3aefe1	**Nálezy** zapisuj ve formátu skillu `atlas-revize`. Shluk strojových obratů v j
+skills/atlas-psani/SKILL.md	179	ecbf088055898e36	Má text otázku, na kterou chce čtenář znát odpověď, a přijde odpověď až po ní?
+skills/atlas-psani/SKILL.md	180	53d9e80d02ed3bcc	Říká úvod, o čem to je a co si student odnese, místo osnovy kroků?
+skills/atlas-psani/SKILL.md	181	58254791deb1d81c	Nese informace scéna, nebo stojí fakta v holých větách na začátku?
+skills/atlas-psani/SKILL.md	182	90d3df4074f3fda0	Je v textu aspoň jedna konkrétní věc, kterou si student zapamatuje?
+skills/atlas-psani/SKILL.md	183	add4f9ed3e18b8c2	Odpovídá každý citát na otázku těsně před ním, má uvozovací větu se situací a vr
+skills/atlas-psani/SKILL.md	184	882af5c0f21747e1	Střídají se délky vět? Nese větu sloveso v činném rodě?
+skills/atlas-psani/SKILL.md	185	97881cb60e0b5775	Dala by se některá věta beze změny napsat o jiném filozofovi?
+skills/atlas-psani/SKILL.md	186	ff3399b2af795055	Nezačínají všechny kroky, úvody nebo zpětné vazby stejně?
+skills/atlas-psani/SKILL.md	187	636613867e86afc6	Přečetl by to šestnáctiletý člověk dobrovolně až do konce a chtěl by pokračovat 
+skills/atlas-revize/SKILL.md	12	cfd90e0805a5e5fa	**Připrav si podklady:** zadání celku, podkladový list z `docs/podklady/`, `docs
+skills/atlas-revize/SKILL.md	13	52c08122fa5177a7	**Projdi celek jako student.** Celý průchod od vstupu po návrat, včetně odboček 
+skills/atlas-revize/SKILL.md	14	310cd5fdfac86233	**Srovnej celek s ostatními cestami období.** Vypiš si vedle sebe úvody, závěreč
+skills/atlas-revize/SKILL.md	15	7dd5994a8c155add	**Projdi sedm perspektiv** podle části „Kontrolní seznam revize“ níže: filozof, 
+skills/atlas-revize/SKILL.md	16	e1cc50edebd73069	**Oprav rovnou**, co je drobné a jednoznačné: překlepy, konvence (jména, letopoč
+skills/atlas-revize/SKILL.md	17	edb59b7abdef9353	**Zapiš nálezy** do `docs/revize/<id-celku>-<datum>.md` ve formátu níže, nejvýš 
+skills/atlas-revize/SKILL.md	18	5dea53ca37a65a74	**Předej** v pár větách: verdikt (připraveno ke schválení / po opravách / přepra
+skills/atlas-revize/SKILL.md	30	15b8ed17bcbf53e5	**Blokující:** věcná chyba, podvržený citát, nefunkční krok, zpětná vazba, která
+skills/atlas-revize/SKILL.md	31	4c630333e6cbc143	**Důležité:** slabá námitka, nudný nebo úřední vstup, úvod, který shrnuje osnovu
+skills/atlas-revize/SKILL.md	32	699d5569e7efc48e	**Drobné:** styl, délka, drobná nekonzistence, ojedinělý strojový obrat.
+skills/atlas-revize/SKILL.md	36	6524c620635b3a3d	Hodnoť, co student skutečně udělá a pochopí, ne jak text zní autorovi.
+skills/atlas-revize/SKILL.md	37	9e8d92ac9949c8fc	U každého filozofa se ptej: dostal svůj nejsilnější argument? Poznal by se v tom
+skills/atlas-revize/SKILL.md	38	789150f0252144e5	Tlak hledej v celku, ne jen ve větách. Každá zpětná vazba může být v pořádku, a 
+skills/atlas-revize/SKILL.md	39	f8af41b94c816f50	Přečti každou kombinaci: každou možnost v každé podmínce (Změň jednu věc), zpětn
+skills/atlas-revize/SKILL.md	40	4ded95d2a6a6c451	Přesný citát může na špatném místě vyznít jako rada. Čti první obrazovku každého
+skills/atlas-revize/SKILL.md	41	49385a1c2559477f	Čti i to, co se skládá z dat a nikdo to nepsal: nadpisy a popisky v Době a lidec
+skills/atlas-revize/SKILL.md	42	51a4172a270ac17e	Návrh nového znění zkontroluj proti pravidlům, která hlídají testy a styl (odpov
+skills/atlas-revize/SKILL.md	43	7e74d41963db151f	Snímky čti po výřezech: celostránkový snímek dlouhé stránky je po zmenšení nečit
+skills/atlas-revize/SKILL.md	44	2801849d2a77e0d0	Revize obsahu a technická kontrola nejsou totéž co vyzkoušení se studenty. Zda c
+skills/atlas-revize/SKILL.md	45	a749713d89ebb8db	Závěr cesty a texty možností čti proti prameni stejně pozorně jako scénu. Shrnut
+skills/atlas-revize/SKILL.md	59	fb563f2773d0dc39	Je myšlenka vyložená přesně, ne jako slogan (Epikúros ≠ požitkář, stoik ≠ lhoste
+skills/atlas-revize/SKILL.md	60	227f9cbbd57b11c2	Dostal každý filozof i protivník svůj nejsilnější argument?
+skills/atlas-revize/SKILL.md	61	67c59b1d040e3b6c	Je námitka skutečně silná, nebo jen slaměný panák, kterého snadno porazíme?
+skills/atlas-revize/SKILL.md	62	6f1114074105fc29	Může rozumný student dojít k jinému závěru a dostane k tomu prostor?
+skills/atlas-revize/SKILL.md	63	4d9f34a36d7d92c2	Má v celku svého myslitele i student, který s filozofem cesty nesouhlasí? Je to 
+skills/atlas-revize/SKILL.md	64	3d3cb9596813bd5c	Nemá poslední slovo těsně před hlasováním některý z filozofů? Nezmenšuje odpověď
+skills/atlas-revize/SKILL.md	65	d10c3f977b0729bc	Má každá strana Sporu odpověď na nejsilnější námitku druhé a není její postoj kr
+skills/atlas-revize/SKILL.md	66	8fdeef0120aa887b	Projdi každý Slož argument a Spor skillem `argument-analyst`, pokud je k dispozi
+skills/atlas-revize/SKILL.md	67	47b2795b17b6337b	Nevkládá text historické osobě do úst větu, kterou nenajdeme v prameni? Nepřipis
+skills/atlas-revize/SKILL.md	68	b8c13abf724f161b	Jsou pojmy vysvětlené lidsky a jednotně napříč atlasem?
+skills/atlas-revize/SKILL.md	72	3560ee96d33490c2	Sedí data, místa a vztahy s podkladovým listem a s daty osob (`src/data/`)?
+skills/atlas-revize/SKILL.md	73	ed98e1efcb893c95	Je tradovaný příběh uvedený jako tradovaný („vypráví se“), fakt jako fakt?
+skills/atlas-revize/SKILL.md	74	c977e5738a16acaf	Nezmizelo z čísel „asi“ a „kolem“? Nestojí „přes“ tam, kde pramen říká „asi“? Ov
+skills/atlas-revize/SKILL.md	75	0e8fd9ee7e3fd020	Má každý citát dílo, místo a překlad?
+skills/atlas-revize/SKILL.md	76	7d24eea8f1f84406	Netvrdí text, mapa nebo nadpis generovaného oddílu setkání tam, kde jde jen o vl
+skills/atlas-revize/SKILL.md	77	2bb09b2ade756718	Drží shrnutí studie i to, co měli účastníci dělat, nebo jen tu část, která se ho
+skills/atlas-revize/SKILL.md	78	51d339349451d36b	Není záporné tvrzení o autorovi („o návycích nepsal nic“) silnější než pramen? O
+skills/atlas-revize/SKILL.md	79	fccc79bb7e0c1ad2	Nezpřísňuje text filozofa na citlivém místě tak, že ztratí rozdíl, který pramen 
+skills/atlas-revize/SKILL.md	80	be87aae11b83339a	Nenese graf nebo kresba, která ukazuje jen směr, jméno měřené věci („Jeden účast
+skills/atlas-revize/SKILL.md	81	2ecf98a1c3fa890b	Je u rytiny, kresby nebo pozdější sochy vidět, čí je to představa a z kdy? Neodp
+skills/atlas-revize/SKILL.md	82	caeee17063f1cf2e	Kresba s pohybem: říká text kroku i text pod ní totéž co ona, drží se pramene („
+skills/atlas-revize/SKILL.md	83	b5a7aada6228ecff	Je poznámka u vztahu v Době a lidech věta pro studenta, ne odkaz na místo v díle
+skills/atlas-revize/SKILL.md	84	71dacd14bed1c318	Sedí počty v textu („odpovídají tam i tři další“) se stránkou, na kterou odkazuj
+skills/atlas-revize/SKILL.md	85	f751705d16361892	Je doba vylíčená tak, aby student pochopil, proč se tehdy myslelo právě takhle?
+skills/atlas-revize/SKILL.md	89	f06dd255f303b0c4	Chytne mě první odstavec? Chci číst dál?
+skills/atlas-revize/SKILL.md	90	b5a19deaee0deac5	Týká se mě ta otázka? Dokážu ji spojit s vlastním životem?
+skills/atlas-revize/SKILL.md	91	6117e33a798a9b69	Vím v každém kroku, co mám udělat, bez čtení instrukcí dvakrát?
+skills/atlas-revize/SKILL.md	92	ba13d9fff1a1e7c3	Dostanu po každé volbě vysvětlení, proč, a ne jen verdikt?
+skills/atlas-revize/SKILL.md	93	6d61d614f70eef67	Dává každá možnost smysl v každé podmínce? Vidí zpětná vazba, co jsem skutečně z
+skills/atlas-revize/SKILL.md	94	a3030022929f5f44	Nemám pocit, že mě někdo hodnotí za názor nebo tlačí k „správnému“ životnímu pos
+skills/atlas-revize/SKILL.md	95	ef539eb4aea282ca	Projdu celkem, i když mi někdo ubližuje, aniž bych četl, že se mám smířit? Hlede
+skills/atlas-revize/SKILL.md	96	dcf44c15b69adc50	Je ve studentském textu jediná věta, která mluví o práci autorů místo o filozofi
+skills/atlas-revize/SKILL.md	97	116385ec48f5420b	Najdu v posledním kroku svou odpověď podle mezititulku, nebo čtu zastánce všech 
+skills/atlas-revize/SKILL.md	98	f3f921aa5365907a	Nečtu v portrétu znovu scénu nebo citát z cesty, kterou jsem prošel?
+skills/atlas-revize/SKILL.md	99	f1789da8a1f0d926	Vydržím do konce? Kde bych to zavřel? Neříká srovnání na konci kroku totéž, čím 
+skills/atlas-revize/SKILL.md	100	03fce181872190f1	Přijde v úvodu profilu první myšlenka dřív než výčet míst a dat? Nenapovídá výzv
+skills/atlas-revize/SKILL.md	104	a2f05774fa0f4084	Dá se krok použít ve třídě samostatně (projektor, jeden podnět na obrazovce)?
+skills/atlas-revize/SKILL.md	105	e7040ef69bc6196b	Dá se odpověď studenta posoudit podle důvodu, ne podle shody s modelem?
+skills/atlas-revize/SKILL.md	106	38d5c96f4e421de2	Navazuje celek na předchozí a připravuje další (vazby na mapu, osobnosti, otázky
+skills/atlas-revize/SKILL.md	107	d8a88f625d255bdd	Jsou výsledky celku (nejvýš tři) v průchodu opravdu procvičené a v návratu ověře
+skills/atlas-revize/SKILL.md	108	f409c1edacaba36c	Má výzva Zkus to žít blízký i vzdálený přenos a otázku, co se přeneslo (`atlas-o
+skills/atlas-revize/SKILL.md	112	d84a747a85788dfa	Funguje celý průchod na 390 i 1440 px, ve světlém i tmavém režimu?
+skills/atlas-revize/SKILL.md	113	1f5c520c86e40128	Lze vše ovládat klávesnicí, je vidět fokus, dávají smysl popisky pro čtečku?
+skills/atlas-revize/SKILL.md	114	5f06f326d6e1750c	Nezůstane prvek s fokusem pod pevnou spodní lištou? Vypadá vypnuté tlačítko vypn
+skills/atlas-revize/SKILL.md	115	5d22ed4b3cd2eeea	Sedí osa a letopočty i přes přelom letopočtu (značky „př. n. l.“, žádný rok nula
+skills/atlas-revize/SKILL.md	116	24d7fde83872b94b	Nepřekrývají se prvky (ovládání, popisky mapy)? Mají prvky stejného druhu stejno
+skills/atlas-revize/SKILL.md	117	65afda20a5e8856a	Nekončí řádek jednopísmennou předložkou? (Doplňuje sestavení; nález znamená text
+skills/atlas-revize/SKILL.md	118	169e79b0ecf7873b	Fungují přímé odkazy na krok, zpět a vpřed, obnovení stránky a návrat z odbočky?
+skills/atlas-revize/SKILL.md	119	0fbd0eb558177e64	Zůstávají odpovědi uložené a dá se začít znovu?
+skills/atlas-revize/SKILL.md	120	9ddf593eaa014955	Vedou všechny odkazy na hotový obsah? Žádné slepé uličky ani „připravujeme“. Nab
+skills/atlas-revize/SKILL.md	121	30f1be1369402042	Nevidí student číslo cesty z katalogu (nadtitulek, karta, Kam dál, drobečky)?
+skills/atlas-revize/SKILL.md	122	7b0c21c9954018c1	Prošly stránky s novým rozhraním `impeccable critique` v režimu Read, pokud je k
+skills/atlas-revize/SKILL.md	123	f1035b4350110a19	Prošly automatické kontroly (`npm run build`, `npm test`)?
+skills/atlas-revize/SKILL.md	129	de0bcedb18adc0f9	Projdi oddíly z dat (Co se dělo, Otázky doby, Lidé a směry, Cesty, Na mapě, Rodo
+skills/atlas-revize/SKILL.md	130	f38e72b5a6ce7163	Vede každý odkaz z pásu období, štítků směrů, drobečků a Kam dál na stránku, ne 
+skills/atlas-revize/SKILL.md	131	52abcd2015b7bfa4	Neříká stránka období, směr, otázka a profil tutéž anekdotu potřetí („občan svět
+skills/atlas-revize/SKILL.md	132	9e560be52a9545ed	Říkají stránka období a úvod oddílu o mýtu, náboženství a filozofii totéž jako C
+skills/atlas-revize/SKILL.md	133	a2d481027db02c1f	Má na stránce otázky každá možnost úvodního případu zastánce? Dá uvozovací věta 
+skills/atlas-revize/SKILL.md	134	5cb7641255833a00	Dává každá věta přehledu v deníku smysl bez kroku cesty, ze kterého je?
+skills/atlas-revize/SKILL.md	138	fd57cb730e0ea396	Neoslovuje text čtenáře jen zvenku („kamarád, který chodí do kostela… kdybys tam
+skills/atlas-revize/SKILL.md	139	555bf530eca8fafc	Nevykládá atlas posvátný text jako fakt („Volit musí každý sám“ u jednotného „ty
+skills/atlas-revize/SKILL.md	140	4694ef657bc9b045	Nerozhoduje text o pravdivosti tradice? To je otázka 9. Mluví o tradici zevnitř 
+skills/atlas-revize/SKILL.md	141	c66cbd8f2e6fddb6	Má citát z posvátného textu `tradice` a citát autora mimo data `bezOsoby`? Jsou 
+skills/atlas-revize/SKILL.md	147	130c48167417aae4	Čte se celek jako dobrá kniha? Kde bych jako student přestal číst, protože se ni
+skills/atlas-revize/SKILL.md	148	1207451e4ce2873a	Říká přehled cesty a úvod stránky, o čem to je a co si student odnese, nebo jen 
+skills/atlas-revize/SKILL.md	149	aff521a7f6082ed2	Odpovídá každý citát na otázku těsně před ním, má uvozovací větu se situací a vr
+skills/atlas-revize/SKILL.md	150	00c0e7b4c654c470	Nese informace scéna, nebo stojí fakta v holých větách? Je v každém textu aspoň 
+skills/atlas-revize/SKILL.md	151	65fcc4ce34118483	Nezačínají všechny kroky, úvody nebo zpětné vazby stejně a nekončí cesty období 
+skills/atlas-revize/SKILL.md	153	97881cb60e0b5775	Dala by se některá věta beze změny napsat o jiném filozofovi?
+skills/atlas-revize/SKILL.md	154	54f17e286faf3935	Končí odstavec přívěskem, který hodnotí („čímž ukázal…“), nebo shrnutím toho, co
+skills/atlas-revize/SKILL.md	155	5942cda739ddcd8d	Sejdou se v jednom odstavci dvě slova ze seznamu nadužívaných?
+skills/atlas-revize/SKILL.md	156	569c2b1093ed782d	Vyvrací text tvrzení, které nikdo neřekl („Nejde jen o…“)?
+skills/atlas-revize/SKILL.md	157	e2d2d3ca8fdaa1b4	Jsou výčty po třech i tam, kde podklady dávají dvě nebo čtyři věci?
+skills/atlas-revize/SKILL.md	158	fd9f0bb7b60f9adb	Mění se označení téže osoby větu od věty?
+skills/atlas-revize/SKILL.md	159	93d1bb2928dd7a93	Začíná zpětná vazba pochvalou nebo zdvořilostí?
+skills/atlas-revize/SKILL.md	160	698f9ddf1d57e1a2	Zůstaly v textech bloků značky Markdownu, výplně nebo zbytky rozhovoru s modelem
+skills/atlas-revize/SKILL.md	161	13a58d8aba803126	Stojí v textu pomlčka tam, kde stačí čárka nebo tečka?
+docs/pouceni.md	7	7357c983a997fb62	Shrnutí pramene drží rozdíly, které pramen dělá. „Asi“ zůstává „asi“ a doporučen
+docs/pouceni.md	8	afde9337977959a3	U dialogu řekni, kdo mluví: „Platón nechává Sókrata vyprávět…“. Názor, kterému m
+docs/pouceni.md	9	3844cef726094641	Co s příběhem děláme my, nepřipisuj filozofovi. Spojovací věta netvrdí spor ani 
+docs/pouceni.md	10	b06a00ad2f759d58	Co stojí jen na jednom sporném prameni, říká text s větou o prameni; blok k tomu
+docs/pouceni.md	11	7d9e621c5b323866	Shrnutí studie drží i to, co měli účastníci dělat a co vědci změnili. Výhrady pa
+docs/pouceni.md	12	bdd9df8a9eeca62b	Výsledek pokusu se dvěma skupinami je rozdíl proti srovnávací skupině, ne „než d
+docs/pouceni.md	13	a243dff1b327723f	Jménem nazvi jen toho, kdo nese příběh nebo myšlenku.
+docs/pouceni.md	14	c816bea5eb2948f6	Závěr cesty a text možností drží obraz pramene stejně jako scéna. Shrnutí na jed
+docs/pouceni.md	15	81446b65fec2ec4d	Záporné tvrzení o autorovi („o návycích nepsal nic“) je tvrzení jako každé jiné:
+docs/pouceni.md	16	31c1e2210d0f0b8a	Kde text filozofa zpřísní, aby nezněl jako omluva, ztratí rozdíl, kvůli kterému 
+docs/pouceni.md	17	d2b71126110bf5cc	Co si filozof myslel („úplně jistý si nebyl“), je domněnka. Piš, co stojí v text
+docs/pouceni.md	18	bfb17759d05ffa0c	Zájmeno za větou se dvěma muži čte student obráceně („Pohádají se. Přátelé ho vy
+docs/pouceni.md	19	e627dc76bc7ff1b3	Graf nebo kresba, která ukazuje jen směr, nenese jméno měřené věci („Jeden účast
+docs/pouceni.md	20	1ac3c0f91de1c872	Krok, který podle nás „přidáváme“ k prameni, hledej i u pozdějšího autora, které
+docs/pouceni.md	21	c404b3421ba4bb1f	Záporné tvrzení o zlomku („o člověku v něm není nic“) čti proti jeho vlastním sl
+docs/pouceni.md	22	c9a673bc51bbeca0	Úvod cesty netvrdí dějinné pořadí, které je jen pořadím kroků („k člověku se dos
+docs/pouceni.md	23	701e7d5c96b4e541	Co kresba označí za „náš obraz“, ověř u autora pokusu: spojenec na čtvrté židli 
+docs/pouceni.md	24	276ef6dc32e3761b	Prosba o pomoc není předání rozhodnutí: rodiče, kteří Kratéta prosili, ať jí to 
+docs/pouceni.md	25	26b4f47c909159b6	Výtka proti předvádění („kdo dělá opak toho, co se čeká, řídí se pořád tím, co s
+docs/pouceni.md	26	413232a1cc6f4f45	Heslo SEP nebo IEP stahuj na Macu (`curl -sL -A "Mozilla/5.0"`, Python odstraní 
+docs/pouceni.md	27	76f18627d8580283	Perseus (LSJ) teď před stránkou chce cookie: první `curl` dostane jen „Please al
+docs/pouceni.md	28	ac41d2622c001e41	Spojovací věta k námitce nesmí filozofovi upřít to, co opravdu chtěl: Epiktétos 
+docs/pouceni.md	29	7362dab8a425676d	Hotové znění z revize ověř v prameni celé, ne jen v citovaném řádku: Politika VI
+docs/pouceni.md	30	ccbaef9ee5c8bc3a	Medailonek dostane jen to, co nese pramen z `zdroje`: když pramen osobě žádné mí
+docs/pouceni.md	31	cc7e339d5cb15e7d	V pokusu, který rozlišuje druhy odpovědí, nese odpověď za filozofii sama důvod: 
+docs/pouceni.md	32	31bd8277ae50d3eb	Stránka období neříká o mýtu a filozofii nic jiného než Co je filozofie?: „začal
+docs/pouceni.md	36	1062822891c8030a	Blok stojí před tím, co filozof udělal. Srovnání v Odkryj pointu neprozradí a te
+docs/pouceni.md	37	9eff4d39af177c99	Spor: obě strany odpoví na nejsilnější námitku druhé, postoj není krajnější než 
+docs/pouceni.md	38	1dced821fe3198a3	Krok se dvěma bloky: první blok dostane vlastní Kam dál na kotvu pod sebou (`dal
+docs/pouceni.md	39	8944520f3456da5c	Koše v Roztřiď odpovídají na otázku bloku stejným tvarem („Ze zkušenosti · Od li
+docs/pouceni.md	40	c7460f3f88e2e08a	Změň jednu věc: možnosti dávají smysl v každé podmínce a zpětná vazba neusuzuje 
+docs/pouceni.md	41	5ca5e1a39d2d9ffa	Zpětná vazba vidí, co student zvolil nebo kam kartu dal, vysvětluje důvod a ptá 
+docs/pouceni.md	42	bd7d7a8b5bc66d3e	Otázka na vlastní selhání nebo bolestnou chvíli nemá pole na psaní: Volba s `bez
+docs/pouceni.md	43	d605eabd0b8c81cd	Vlastní karta v Roztřiď: zpětná vazba se ptá, proč ji student dal do koše, ne ja
+docs/pouceni.md	44	5e0f87af43d2031d	Kde by vlastní karta byla zpověď (strachy ze smrti), blok ji nemá: student třídí
+docs/pouceni.md	45	dc7dd3590a926de7	Kdo žil dřív? pod Dobou a lidmi vyzradí odpověď (Dva životy, Současníci a Žáci u
+docs/pouceni.md	46	276523ef8f3e471e	Když se schovává odpověď, hledej ji i v samotném bloku: razítka v hlavičce Kdo ž
+docs/pouceni.md	47	d018c6071b50f5bf	Hra, která se ptá, kdo koho učil, dá ty vztahy na kartu od začátku: napověda až 
+docs/pouceni.md	48	fcec586e8c6aaaf1	Situaci v Párech čti proti vysvětlení sousedních pojmů a hlasům téže stránky: sl
+docs/pouceni.md	49	ba0cf7ac64343a13	Hlas ve hře čti očima studenta, kterému se druzí smějí: „mladé, kteří se stydí, 
+docs/pouceni.md	50	f77d613feffc5cda	Lístek Atlas by vybral a spojenec ve škrtu nesou člověka, kterého student na té 
+docs/pouceni.md	51	37ddb1c7c9d9e247	Hra s pravou větou stojí jen tam, kde student toho člověka už potkal: po dvou „n
+docs/pouceni.md	52	06f44c2dc1f73f2c	Autor, který ve Sporu mluví za jednu stranu, patří do dat aspoň jako medailonek 
+docs/pouceni.md	53	9220c07e67b6c607	Zpětná vazba, která cituje to, co přijde až v další části (pokračování videa), s
+docs/pouceni.md	54	214690448ac6a0b1	Kdo místo klepnutí na možnost napíše vlastní slova, nesmí skončit bez otázky: kd
+docs/pouceni.md	55	d8e40151ea3c189c	Řádek, který před přehráním varuje před zvukem, řekne i to, jestli slova nese ob
+docs/pouceni.md	56	db0819313458c344	Nové médium (film, zvuk) ukaž autorovi nejdřív jako vzorek obou podob, které při
+docs/pouceni.md	57	cdf2dadd03c68d8c	Kritérium, jehož nejdůležitější otázku smí odpovědět jen autor (chtěl bys to pus
+docs/pouceni.md	61	cc9299b32265c4b1	Tentýž citát a tentýž doložený detail nejvýš dvakrát v celku. Scéna z portrétu s
+docs/pouceni.md	62	42127cd8d008aba4	Kapitola portrétu se scénou, kterou nese cesta, se vypráví kratší s odkazem na k
+docs/pouceni.md	63	360cef746ef53b56	Šablona napříč cestami se v jednom celku neprojeví, v deseti ano: úvod a závěreč
+docs/pouceni.md	64	db7e9179e3219383	Každé období zkusí aspoň jednu cestu jiné stavby a nové bloky dřív, než vznikne 
+docs/pouceni.md	65	a0cbf0885c0eaf71	Počet hlasů nebo cest v textu („tři další“) zastará s prvním novým hlasem: nepiš
+docs/pouceni.md	66	3db8e82e1c36e886	Číslo cesty z katalogu student nevidí; v textu a v Kam dál je cesta názvem s nad
+docs/pouceni.md	67	119bfa7f3aaab7e1	U každé myšlenky profilu a u medailonků hledej místo pro prvek, kterým student p
+docs/pouceni.md	68	7399d52d516d4429	Opakování počítej podle klíčových slov každého místa z pramenů (předem, nutné, d
+docs/pouceni.md	69	34bc06b5f80643a6	Úvodní případ stránky otázky je jiného druhu než nový případ cesty.
+docs/pouceni.md	70	fd460add04df1f38	Na stránce otázky má každá možnost úvodního případu zastánce: na otázce 2 radilo
+docs/pouceni.md	71	d52f76c676fb9137	Doložená anekdota se ve větvi se stránkami z dat snadno objeví na stránce období
+docs/pouceni.md	72	27b47094b8612c80	Každý hlas na stránce otázky se pozná a nezmenšuje se to, čím se liší. Odpověď h
+docs/pouceni.md	73	b74e0b45826aaf4e	Když poslední krok slíbí, že každá odpověď má zastánce, projdi možnosti prvního 
+docs/pouceni.md	74	45f237564a656bf2	Zastánci v posledním kroku patří i odpovědím z ostatních Voleb cesty, ne jen z p
+docs/pouceni.md	75	27f5b2c1fc690310	Nový případ a zastánci odpovědí jsou dva kroky, ne jeden: pod nadpisem případu s
+docs/pouceni.md	76	681434a457c7cf13	Cesta dá slovo i studentovi, který s jejím filozofem nesouhlasí, a řekne mu, kdo
+docs/pouceni.md	77	ed7f7887ff030a3c	Čtyři citáty za sebou student přeskakuje.
+docs/pouceni.md	78	8a9b66f95d40593c	Citát, který končí obrazem, jemuž se celek vyhýbá (spánek a klid v celku o smrti
+docs/pouceni.md	79	6169fc287daa78cc	Délka se kvůli délce nekrátí: zvídavý student si přečte víc (rozhodnutí autora).
+docs/pouceni.md	80	bd04d5acf4b9a03e	Čas cesty na štítku (`minut`) se počítá: slova, která student opravdu přečte, př
+docs/pouceni.md	81	4a53649db837f34f	Čísla ze studie ověř v plném textu sám, ne přes nástroj, který stránku převypráv
+docs/pouceni.md	82	843ba189c089d34c	U studie s několika pokusy ověř, ze kterého pokusu číslo je a kdo v něm byl: vzo
+docs/pouceni.md	83	3910d0606fddc9a1	Návrat nemá prameny ani čísla: studie, ze které si případ půjčuje otázku, patří 
+docs/pouceni.md	84	51fd4cff74e78d4f	Filozofové cesty v datech (`filozofove`) jsou ti z katalogu. Strana Sporu, která
+docs/pouceni.md	85	3a6725c771699f46	Id ze zadání ověř v datech: `dl-vi-71` je citát, pramen k němu je `dl-vi-69`. Do
+docs/pouceni.md	89	2cc60313753967b4	První obrazovku kroku nebo kapitoly čti očima studenta, kterému někdo ubližuje. 
+docs/pouceni.md	90	1075b67c7e454be4	Scéna, kde silnější odmítne pomoct nebo kde hrdina křivdu mlčky unese, dostane h
+docs/pouceni.md	91	32a5532b866f2460	Výzva Zkus to žít nemíří na člověka, který ubližuje.
+docs/pouceni.md	92	1a06fcfa70477663	Celek 8: věta o čase „tvůj, když ho dáváš, protože chceš“ bere pečujícímu studen
+docs/pouceni.md	93	160f1c8478fa0c41	Celek 4: jeskyně nesmí studentovi lichotit, že on vidí a ostatní spí.
+docs/pouceni.md	94	981988d00d31e742	Celek 6: první obrazovku čti i očima studenta, kterému někdo zemřel nebo umírá, 
+docs/pouceni.md	95	f94bfab86d4336f3	Argument, který o studentově bolesti nemluví (věta o mrtvém u toho, kdo truchlí)
+docs/pouceni.md	96	23f31c23faddf586	Argument o konci vnímání piš souměrně („nezbude nikdo, kdo by cokoli zakoušel, d
+docs/pouceni.md	97	097c80b559c51245	Stupňování v citátu („čím šťastnější, tím víc“, „nejvíc stojí za to žít“) čti i 
+docs/pouceni.md	98	bb1c07cf34a6b520	Úvodní obraz kapitoly nestav na most nad řekou: stejnou myšlenku unese břeh. A R
+docs/pouceni.md	99	a5b185e157a96f48	Celek 7: citát, který soudí dvě věci (tělo a strach ze smrti), dostane otázku ke
+docs/pouceni.md	100	4d7fbb184b0a8f68	Celek 9: popis prázdného volna („leží v posteli, je na obtíž sám sobě“) čte stud
+docs/pouceni.md	101	fa7ba37f91448197	Celek 10: rada filozofa příteli v rozkazovacím způsobu („Představ si, že to, čeh
+docs/pouceni.md	102	68ff1b1f4e22f8ff	Mez cvičení o představě nejhoršího (a o pohledu shora) vylučuje i nemoc a strach
+docs/pouceni.md	103	6908f1e337addf0c	Stránku o náboženství čti očima věřícího každé tradice: otázka „kdybys chtěl roz
+docs/pouceni.md	107	1153dd92f324582f	Čti i to, co nikdo nepsal: Dobu a lidi, mini mapu, mini osu a popisek pod deskou
+docs/pouceni.md	108	985f2075d6d99517	Poznámka u vztahu je studentský text: neodporuje popisku typu vztahu („znal ho z
+docs/pouceni.md	109	04a7a6325743c9d0	Poznámka se čte na obou stránkách vztahu. Věta s podmětem („nesouhlasil s ním, ž
+docs/pouceni.md	110	b50b5292e6a6bee1	Polemika s člověkem, kterého kritik nemohl potkat, není „Znali se a přeli se“: m
+docs/pouceni.md	111	0e181c6f64ef1142	Text u desky (atribut, popisek) čte student dřív než první kapitolu: nesmí stát 
+docs/pouceni.md	112	2cb2071b9a68f9d0	Nová cesta a nový hlas mění stránky, které nikdo neotevřel: vstupy v hlavičkách 
+docs/pouceni.md	113	cd52008ed6a635cd	Když se změní atribut nebo výklad osobnosti, přečti i `kdo` a `proc` v `lide.yam
+docs/pouceni.md	114	72e7b7e525804fc0	Nový profil udělá ze jména hlasu na stránkách otázek odkaz: `otazka.spec.ts` drž
+docs/pouceni.md	115	ae82618894e8c0d2	Nový hlas přidá otázku do hlavičky profilu každého myslitele, který na stránce m
+docs/pouceni.md	116	96c87857259f6fcc	Další hlas přidá tlačítko do hlavičky profilu: od pěti otázek výš si hlavičku vy
+docs/pouceni.md	117	9d0f7e8490475d52	Delší atribut je na telefonu o řádek víc: nové znění atributu přeměř testem hlav
+docs/pouceni.md	118	c703d2e45fd0ae09	Popisek vztahu psaný pod nadpisem skupiny („znal ho z textů“ pod „Koho četl“) ne
+docs/pouceni.md	119	145f1cdc3f575203	Popisky vztahů a nadpisy skupin musí znát rod obou lidí („Hypatia navázal“, „Koh
+docs/pouceni.md	120	e0196de75353021d	Co má stránka ukázat (třeba „vypráví se“ u tradovaného vztahu), ověř ve vykresle
+docs/pouceni.md	121	43a1794d14da1a07	Slovo, které k vztahu přidává komponenta („ · vypráví se“ u tradovaného vztahu),
+docs/pouceni.md	122	bd49a3fd735c52d5	Rozdíl dvou přibližných letopočtů z pramene není údaj z pramene: „o deset let ml
+docs/pouceni.md	123	a36616f8dfeb44fa	Test, který tvrdí, že konkrétní člověk odkaz nebo stránku nemá („Zénón z Kitia o
+docs/pouceni.md	124	889fd3bad1849e1e	Mapka s body blízko u sebe a seznamem míst pod ní nese jen jména; role a roky v 
+docs/pouceni.md	125	8a4889425560107c	Karta Kam dál nevede na řádek přehledu bez stránky („Je Bůh?“). Do vzniku stránk
+docs/pouceni.md	126	18e23e32d732c4ad	Vazba stránky na lidi patří do dat: tradice zná své osoby polem `tradice` a meda
+docs/pouceni.md	127	569f2758d3996bbe	Přehled období v deníku (Tvoje antika) čte student o týdny později a bez kroku c
+docs/pouceni.md	128	6ec7fd507db56cc5	Místo jen s „do“ platilo na mapě jen v jediném roce a Život na mapě z toho uděla
+docs/pouceni.md	129	2746334c475b764b	Odkrytí hry z dat řekne, o čem věta je (`oCem` u citátu), ne jen vztah: rub „The
+docs/pouceni.md	130	4fadc641e72d08eb	Hra z dat bez vztahu (Tipni si z dlouhého života, Sókratova věta o soudci u Parm
+docs/pouceni.md	131	b85e610f45ebca20	Pravidlo výběru, které jednomu druhu hry vezme kandidáty, přeskládá celou řadu s
+docs/pouceni.md	132	8c47fab82d742b67	Kvíz z dat (Co ti zůstalo?) má v jedné otázce tři možnosti, ne celou sadu jako P
+docs/pouceni.md	133	843bef349323f9d9	Kvíz o třech možnostech z hlasů téže stránky potřebuje kontrolu blízkosti i u hl
+docs/pouceni.md	134	f52351bf78e2b241	Věta „co v kresbě děláš“ vybraná skriptem z odstavce nad kresbou sedla u tří kre
+docs/pouceni.md	135	60ea4671e528f629	Prameny stránky z textu (`pramenyZTextu`) vidí jen citáty a bloky. Pramen výklad
+docs/pouceni.md	139	890dd289c977415b	Blok v čtenářském sloupci profilu má 680 px, v kroku cesty až 960 px. Blok, kter
+docs/pouceni.md	140	c289eaf6e177a058	Tmavý obraz (olejomalba) je v duotónu desky skoro černý: zesvětli ho před uložen
+docs/pouceni.md	141	d964eb26f15de6f4	Po přidání stránky, bloku nebo změně dat restartuj běžící `npm run dev`. Starý n
+docs/pouceni.md	142	14578de3653f1b8e	Playwright před každým během maže `test-results/`. Pracovní skripty patří do `sc
+docs/pouceni.md	143	43eee5122dc1b4ac	Kresba s pohybem: pohyb jde zastavit, při omezeném pohybu kresba stojí a text po
+docs/pouceni.md	144	17d74fcda1a4f8b8	Každá kresba s pohybem ukáže po zastavení totéž co při omezeném pohybu, ne zamrz
+docs/pouceni.md	145	558226799713ffbe	Chromium nevyfotí najednou stránku vyšší než asi 16 000 px; dlouhé stránky foť p
+docs/pouceni.md	146	1724920ddb73369b	Prvek s fokusem z klávesnice zůstane pod pevnou lištou, když leží ve viditelné č
+docs/pouceni.md	147	9c18f7ca2c1f3bae	Studentské věty hlídají testy přesným zněním. Než opravíš větu, najdi ji v `test
+docs/pouceni.md	148	8005b0201f548833	Příkaz poslaný na autorův Mac musí skončit do minuty. `npm test` a sestavení pou
+docs/pouceni.md	149	a4646f2a2f30b6ff	Skript, který něco vkládá do MDX (vyznačení pojmů), musí poznat značku komponent
+docs/pouceni.md	150	16d5b444fd8cea5e	Skript, který čeká na první snímek (`requestAnimationFrame`), může přijít pozdě 
+docs/pouceni.md	151	9e70989776b4698d	Animace s `both` a průhledností 0 na začátku při omezeném pohybu (0,01 ms) ukáže
+docs/pouceni.md	152	9bc432eb4b85bc82	Text, který skládá JavaScript (popis pod kresbou), plugin pro nezlomitelné mezer
+docs/pouceni.md	153	73dea0095940a7ab	Zkratka `animation` bez jména animace (jméno přijde zvlášť pro každý prvek) se p
+docs/pouceni.md	154	67e2a258f0859d51	`scripts/kontrola-fokus.mjs` ohlásí stránce klávesu sám (stránka dorovnává jen p
+docs/pouceni.md	155	1ffce2441e76d444	V zsh se proměnná nerozdělí na slova: `for a in "390 light odkryt"; do node scri
+docs/pouceni.md	156	8d7c8165b8b704ae	V zsh nepiš `echo =====` (zsh to bere jako příkaz) ani proměnnou s hranatou závo
+docs/pouceni.md	157	2c9316196446d3df	Test, který čte seznam odkazů podle jmen (`otazka.spec.ts`, `cesta8.spec.ts`, hl
+docs/pouceni.md	158	68f12533784adeba	Adresa hesla IEP nemusí odpovídat jménu (`iep.utm.edu/musonius/`, ne `musonius-r
+docs/pouceni.md	159	88140d8212b3ac01	Kdo píše věty `kdo` a `proč` z dat, ať nejdřív porovná „proč“ s vztahy a atribut
+docs/pouceni.md	160	9aa3e5f92e693684	Věta „kdo“ nebo „proč“, která končí zkratkou „př. n. l.“, se v testu počítá jako
+docs/pouceni.md	161	ed6904b52c94aade	Při hledání vztahu pro osobu, která žádný nemá, hlídej stejná jména: Plútarchos 
+docs/pouceni.md	162	7c46ae3018cad840	Souhrn Britannicy pod `britannica.com/summary/<jméno>` občas vrací 404 (Aspasia,
+docs/pouceni.md	163	d0343a939e071313	Ostrov, který před hydratací vykreslí jinou větev než po ní (závěr cesty bez záp
+docs/pouceni.md	164	9bc276781edfc542	Při omezeném pohybu zkracuje `global.css` přechody všech vlastností na 0,01 ms, 
+docs/pouceni.md	165	39f88934297ebe18	V testu najde `getByLabel('Druh')` i tlačítko s `aria-label` „Přidat do hodiny: 
+docs/pouceni.md	166	63cbccb43dd814f0	Krok posunu, který stránku nepohne, je pro klávesu stejný jako žádný: když je cí
+docs/pouceni.md	167	1865ef4f57718cbf	V Chromiu na Macu šipka dolů na zavřeném `<select>` otevře nabídku a hodnotu nez
+docs/pouceni.md	168	272f512275be36a8	Stav, který žije jen v ostrovu (vybraná karta), nezmizí tím, že se změní úložišt
+docs/pouceni.md	169	668ed1c9567d774e	`scroll-behavior: smooth` na `<html>` platí i pro skok na kotvu při načtení strá
+docs/pouceni.md	170	73423fda504cdca6	Text, který komponenta ukazuje a jiná část webu z něj skládá (výchozí nadtitulek
+docs/pouceni.md	171	4c4bf60e64537ab5	Ručně psaný typ pluginu v JSDoc (`sazbaMdast`) se rozešel s typem v knihovně sat
+docs/pouceni.md	172	91def5b5ba5303d6	Zvýraznění přes dva řádky, mezi kterými stojí popisek (společná léta v Dvou živo
+docs/pouceni.md	173	7c0460b287aee348	Desktop Commander (`write_file`) zapíše escape `\u00a0` v obsahu jako skutečnou 
+docs/pouceni.md	174	d03180300dc4d993	Při omezeném pohybu trvá přechod 0,01 ms, ale poloha se změní až v dalším snímku
+docs/pouceni.md	175	06f1baffbefa5891	Nové stránky v katalogu hodin (34 medailonků) prodlouží cestu tabulátorem ve skl
+docs/pouceni.md	176	049abc9e7252b3b5	`getAnimations()` vrací při omezeném pohybu i přechody barev s 0,01 ms (`global.
+docs/pouceni.md	177	364b452672bcce6f	Nový druh bloku na stránce cesty musí znát i to, co cestu prochází samo: `prucho
+docs/pouceni.md	178	7383f14f10e8238d	Blok neukáže odpověď, místo k napadení ani zvýraznění dřív, než se student sám r
+docs/pouceni.md	179	d06dc9ce04f73d74	Pravidlo „nejbližší, kdo s ním nežil“ v datech s přibližnými roky dává i „Dělí j
+docs/pouceni.md	180	f7b837547c91f3d3	Chromium na Linuxu (GitHub) nevyrobí z `tap()` do zhruba 300 ms po dotykovém taž
+docs/pouceni.md	181	669ff110783039ca	Výběr souboru v testu z klávesnice: `waitForEvent('filechooser')` zapíná zachytá
+docs/pouceni.md	182	10f9dd85183757dc	`scripts/kontrola-fokus.mjs` hlásil odkazy v zavřeném `<details>` (Prameny) jako
+docs/pouceni.md	183	bbf1a51c4d085a31	Komponenta s vlastním `<svg>` v tlačítkách (dřív `mapa/Mince.svelte`): lokátor `
+docs/pouceni.md	184	50832e0ea0e28d79	Restartovaný `npm run dev` vracel 500 na každé stránce (`kamDal` undefined, „per
+docs/pouceni.md	185	d762a8f1a36b1849	`onDestroy` v ostrovu běží i při sestavení (SSR): `cancelAnimationFrame` v něm s
+docs/pouceni.md	186	6de26d0c8e5bf5b1	Stránka má `scroll-behavior: smooth`, takže `scrollTo` v testu se za 40 ms posun
+docs/pouceni.md	187	a6977399ee5c5101	Text `vizualne-skryte` je absolutně umístěný: v posuvném panelu bez umístěného p
+docs/pouceni.md	188	db753eb67ae31ed0	Pravidlo v `@container` nemá vyšší váhu než pravidlo mimo něj: záložky otázek zů
+docs/pouceni.md	189	57b1a2c6331c9678	Headless Chromium přechod mezi dokumenty na stránky osob (několik stylů navíc) v
+docs/pouceni.md	190	9475369ffc8abab7	Skrytý přepínač (1 px, `vizualne-skryte`) může po posunu ležet přesně na spodní 
+docs/pouceni.md	191	709c1b81429cedff	Vestavěný prohlížeč ve skrytém panelu aplikace nekreslí snímky (`requestAnimatio
+docs/pouceni.md	192	177c4ea04abb63e6	Slib „deska a první odstavec na první obrazovce“ změř dřív, než ho zadáš: na 390
+docs/pouceni.md	193	e24eb31271ad1dd6	Absolutně umístěný kroužek uvnitř mřížky s `place-items: center` (písmeno ve Vol
+docs/pouceni.md	194	a3c3c206f1ea1e29	Obsah zavřeného `<details>` je v DOM, ale `getByRole` a `toBeVisible` ho nenajdo
+docs/pouceni.md	195	eab148a1a0a00f01	Víc pásek na jedné obrazovce prošlo čtyřmi kontrolními body, protože se snímky p
+docs/pouceni.md	196	7ce0e49e3ae46987	Co je na každé stránce stejné (obrys pobřeží mini mapy, jména a roky všech lidí 
+docs/pouceni.md	197	f2672b42ed244581	Natočení papíru piš jako `rotate: calc(-.6deg * var(--natoceni))`: holé natočení
+docs/pouceni.md	198	003b84764be6d829	Letopočet z dat se láme všude, kde komponenta zapomene na `nezlomitelne()`, i ve
+docs/pouceni.md	199	6c9d4f85534c3dfd	Test, který stav přehrávání vzorkuje z DOM (`MutationObserver`), při zátěži stro
+docs/pouceni.md	200	d12af01fbfee3490	`ui/Pojem.astro` má styly `is:global`: `:global(…)` v nich zůstane v CSS doslova
+docs/pouceni.md	201	75afd4bd2f07ce5c	Ověření VoiceOverem potřebuje autora u Macu: zapnout čtečku a její ovládání Appl
+docs/pouceni.md	202	67bd3333d6fc0b8d	Po sloučení design-v2 padla na GitHubu dvakrát po sobě jedna prohlídka profilu n
+docs/pouceni.md	203	3293ae3a248ef6cc	`getByRole('button', { name: 'Zkontrolovat' })` bez `exact` chytí i „Zkontrolova
+docs/pouceni.md	204	da14f5a4f436f0fe	Hra, která po činu přesune fokus na lístek zpětné vazby, posune stránku: test „t
+docs/pouceni.md	205	4e0b3ac176d271fb	Věta `proc` z dat může citát opisovat (Démokritos: „podle zvyku… atomy a prázdno
+docs/pouceni.md	206	ffe2ca7c535110aa	Prvek schovaný ořezem na 1 px (`clip-path`, `width: 1px`) je pro Playwright pořá
+docs/pouceni.md	207	557cf2efee5dc55b	Linky linkovaného listu jako pozadí celého listu nesedí pod řádky textu, protože
+docs/pouceni.md	208	ca244decb7f98f51	Výběr pro řadu stránek, kde se sousedé musí lišit, počítej celou řadu naráz (nej
+docs/pouceni.md	209	8086ef2852687fed	Hra skládaná z dat přenáší do stránky věty `proc` cizích lidí („roku 415 n. l.“ 
+docs/pouceni.md	210	6e404fdc04662c71	Hra na stránce osoby nesmí do hledání: rub s „Antisthenés se učil u Sókrata.“ na
+docs/pouceni.md	211	f90324fe1d400e54	Odhad obdélníku textu v SVG (`radkyPopisku`) bere jen tělo písmen; prohlížeč měř
+docs/pouceni.md	212	47ba450c84de04bf	V dílně stojí víc ostrovů téhož druhu (Kdo to řekl? z YAML i z dat) a vzdálené s
+docs/pouceni.md	213	1544dad0a455b5ea	Prvek přes roh (otisk razítka s `right: -12px`) vystrčí na 390 px stránku o pixe
+docs/pouceni.md	214	75bb8d7006cfab93	Blok uvnitř oddílu, který se odkrývá až po prvním názoru (`#<slug>-po` na stránc
+docs/pouceni.md	215	bfe8d8ed643cd9c5	Pravidlo kroku cesty `.krok__obsah :global(h2)` dá každému h2 v kroku velikost a
+docs/pouceni.md	216	027698e8ed006e3e	Klepnutí `tap()` krátce po dotykovém tažení na téže stránce Chromium na Linuxu z
+docs/pouceni.md	217	72b6fdda18cd065e	`--update-snapshots` přepíše jen snímek, který neprošel tolerancí: když se změní
+docs/pouceni.md	218	8d36335278bacc8a	Snímek prvku vyššího než okno (`locator.screenshot`, `toHaveScreenshot` na prvku
+docs/pouceni.md	219	846f45b64335aee1	Událost `toggle` u `<details>` přijde jako samostatná úloha, ne hned se stiskem:
+docs/pouceni.md	220	61f12f80ea349928	`ontoggle` u `<details>` s `bind:open`: obsluha může běžet dřív, než Svelte přep
+docs/pouceni.md	221	a91dfc489c8e82ba	Tlačítka `.blok__tl--hlavni`, `--vedlejsi` a `.vystouple` mají v `::before` a `:
+docs/pouceni.md	222	6c98e4e89f2171ba	Obsah zavřeného `<details>` se nevytiskne a `emulateMedia({ media: 'print' })` n
+docs/pouceni.md	223	f82009c803a55bfb	Líně načítaný obrázek ve snímku prvku: `snimky.spec.ts › pripravit` čeká, až jso
+docs/pouceni.md	224	3948c5dcce40600e	Snímek s jemným zrnem (dřevoryt) se v 1280 × 720 vejde do 120 kB jen s kvalitou 
+docs/pouceni.md	225	0d1310cd14d5d472	Obrázek, který blok ukazuje i na stránce bez Pramenů (dílna), nese licenci u seb
+docs/pouceni.md	226	7442449145794c5b	Veřejné video na YouTube s `rel=0` nabídne na konci přehrávače „Další videa“ z k
+docs/pouceni.md	227	669fa0624586b2c8	Falešný přehrávač z `page.route` na `https://www.youtube-nocookie.com/embed/**` 
+docs/pouceni.md	228	1c2edf60bfb8cdb9	Konec videa ze zpráv přehrávače ber jen jednou a jen po přehrávání (stav 1 nebo 
+CLAUDE.md	11	ac2a38c988dd4990	**Příběh před pojmem.** Každá osobnost i cesta začíná scénou ze skutečného život
+CLAUDE.md	12	ac867f51bf429a96	**Piš přímo a živě.** Studentský text neobsahuje redakční poznámky, výhrady k vl
+CLAUDE.md	13	eb1be26cd0ff4a3a	**Pochybnost patří filozofii, ne redakci.** Námitky, spory a otevřené otázky jso
+CLAUDE.md	14	e77fcfd2327d88cd	**Nejdřív student, pak filozof.** Před výkladem vlastní pokus; odpověď a zpětná 
+CLAUDE.md	15	778b1f71e8338512	**Nejsilnější verze druhého.** Každý filozof i protivník dostane svůj nejlepší a
+CLAUDE.md	16	673b6b6196f480f2	**Jako dobrá kniha.** Text se má číst sám: otázka táhne dál, informaci nese scén
+CLAUDE.md	17	b16bd250fb4bfcdd	**Příklady, které chytnou.** Skutečné příběhy filozofů, klasické myšlenkové poku
+CLAUDE.md	18	80d8234bf7fcb04d	**Osobní rovina je dobrovolná.** Zpětná vazba hodnotí důvody, nikdy souhlas s fi
+CLAUDE.md	19	8d56bea7610656eb	**Úkoly jako otázky:** „Co bys udělal?“, „Který důvod tě přesvědčuje?“, „Změní s
+CLAUDE.md	25	d6ca53dbd1e0731c	**Vždy:** tento soubor, `docs/styl.md`, `docs/pouceni.md` a v plánu větve tabulk
+CLAUDE.md	26	17c6e60f00653443	**Dlouhé soubory po oddílech.** Nejdřív si vypiš nadpisy (`grep -n '^## '`), pak
+CLAUDE.md	27	349e5317060f6267	**Archiv nečti.** `docs/archiv/` drží hotové plány větví, záznamy revizí, proved
+CLAUDE.md	28	0477f1fb95eef25e	**Vzory střídmě.** Z hotových stránek stačí jedna jako vzor a z ní části, které 
+CLAUDE.md	29	c0363a788a3a3b1f	**Testy:** při práci jen dotčené (`npx vitest run`; po `npm run build` pak `PW_B
+CLAUDE.md	30	f45189ea736d849a	**Snímky:** `node scripts/snimky-listy.mjs` složí celou stránku do pár obrázků, 
+CLAUDE.md	31	2a3ca325b1f57b93	**Projekt v Claude** drží jen `docs/plan.md`, `docs/plan-vetve.md`, `docs/archit
+CLAUDE.md	32	2a8d8355f4afb29c	**Co se nedá nahrát vcelku, rozděl** (pokyn autora ze 14. 11. 2026). Soubor urče
+CLAUDE.md	36	f7ebb94cb54acb39	Tykáme studentovi. Věty do 25 slov, odstavce do 4 vět.
+CLAUDE.md	37	3603772ea5794e7f	Řecká jména s délkami podle české tradice: Sókratés, Platón, Aristotelés, Epikúr
+CLAUDE.md	38	cec6f75dde451d84	Letopočty: „399 př. n. l.“, „121 n. l.“, rozpětí „469–399 př. n. l.“ (pomlčka, n
+CLAUDE.md	39	d92c65f784460ee8	Uvozovky „takto“, citát s údajem autor, dílo, místo (Marcus Aurelius, Hovory k s
+CLAUDE.md	43	64027faad8cd84d8	Historická tvrzení, citáty a vztahy mezi lidmi pocházejí z ověřených podkladů (s
+CLAUDE.md	44	a4b3d7db1a4ca1ae	Přímou řeč skutečných osob používáme jen jako citát z pramene. Scény můžeme vypr
+CLAUDE.md	45	94abe95218824edd	Vztah mezi lidmi má vždy typ: učitel a žák, osobně se znali, vliv přes texty, po
+CLAUDE.md	46	43bd3fb18d82971f	Učitelské a redakční podklady patří do `ucitel/` a `docs/`, nikdy do studentskéh
+CLAUDE.md	47	a2997c4008bfbfaa	Obrázky jen s ověřenou licencí, zapsanou u obrázku.
+CLAUDE.md	51	4c65445393f91242	Astro se statickým výstupem, TypeScript, interaktivní ostrovy ve Svelte, obsah v
+CLAUDE.md	52	a02608e41d47c7d7	`npm run dev` spustí atlas lokálně, `npm run build` sestaví, `npm test` spustí k
+CLAUDE.md	53	2bb5aa52663bf12e	Písma a ikony lokálně, žádné externí závislosti za běhu. Výjimka: vlastní video 
+CLAUDE.md	54	bae59b4a085be4ca	Každou změnu UI ověř v prohlížeči na šířce 390 a 1440 px, ve světlém i tmavém re
+CLAUDE.md	55	cf22db802231c030	Web je zveřejněný na GitHub Pages (`https://czempi123.github.io/`): po každém pu
+CLAUDE.md	59	a9cb48542c110c20	Repozitář je na Macu v `/Users/vojtechczempka/Atlas`. Terminál macOS máš přes De
+CLAUDE.md	60	6ae9c8a9ef360e26	Linuxový shell Coworku (`device_bash`) vidí složku taky, ale `node_modules` jsou
+CLAUDE.md	61	eb2d1a886958ce84	Autor nepracuje v Terminálu rád. Když musí něco spustit sám, dej mu jeden příkaz
+CLAUDE.md	62	ead25de3f19999c1	Náhled `npm run dev` (port 4321) běží na pozadí. Po přidání stránky, bloku nebo 
+docs/plany/po-auditu.md	44	6d383f108ed90d64	| Co cvičí | Aktivity |
+docs/plany/po-auditu.md	46	6f77f9e97f3d355a	| Rozhodnutí a důvod | **Volba, Změň jednu věc, Spor, Kdo je na tvé straně**; Po
+docs/plany/po-auditu.md	47	fe9a208ee18ace4a	| Vybavení z paměti | Kdo to řekl?; Kdo by to řekl? (dnešní věta, který filozof 
+docs/plany/po-auditu.md	48	2a5831b015a75731	| Odhad a překvapení | **Kdo žil dřív?**; Tipni si (posuvník: kolik let je dělí,
+docs/plany/po-auditu.md	49	313f85d08404d192	| Čas | **Dva životy, osa hlasů**; Seřaď na ose (pět karet do pořadí) |
+docs/plany/po-auditu.md	50	5bb9688c1073cfcd	| Prostor | **Přehrát život**; Kde to bylo? (klepni do slepé mapy); Cesta knihy 
+docs/plany/po-auditu.md	51	f64817151105781a	| Stavba myšlenky | **Slož argument, Roztřiď**; Najdi slabé místo (klepni na pre
+docs/plany/po-auditu.md	52	92ace75238c95251	| Čtení pramene | **Odkryj**; Úryvek s otázkou (označ větu); Dialog (rozhovor, k
+docs/plany/po-auditu.md	53	99eea0eeee1cd086	| Obraz a pohyb | **třináct kreseb**, **minutový film** (blok Video: vlastní vid
+docs/plany/po-auditu.md	54	526697c9cc842317	| Sluch | Poslechni si (příběh nebo báseň nahlas, s přepisem) |
+docs/plany/po-auditu.md	55	5457ff8176ac53a0	| Zkušenost | **Zkus to žít, Stoický týden, Návrat**; Zeptej se tří lidí; minuta
+docs/plany/po-auditu.md	56	8ce4c64941926300	| Tvorba | Napiš s formou (ceník, heslo, zákon pro partu, dopis filozofovi); Tot
+docs/plany/po-auditu.md	57	b869ef683d8c173a	| Vlastní čísla | **Spočítej si den**; další počítadla z vlastního života (kolik
+docs/plany/po-auditu.md	58	7bf95dedcd46ca3e	| Sbírání | deník jako zápisník (fáze 1, K6) |
+docs/plany/po-auditu.md	73	fd3e91d3f2220324	Cesta má aspoň čtyři různé druhy aktivit a aspoň jednu hračku. Žádný formát víc 
+docs/plany/po-auditu.md	74	5f74edcf457f369d	Dvě cesty po sobě nemají stejnou kostru; Spor už není povinný v každé.
+docs/plany/po-auditu.md	75	9477da1526fe3fde	Každé období přinese aspoň dva formáty, které předchozí nemělo.
+docs/plany/po-auditu.md	76	863653cd4489c840	Stránka osoby nemá vždy totéž: malou aktivitu z dat vybírá atlas podle toho, co 
+docs/plany/po-auditu.md	77	3a9bf84df0af0a32	V každé cestě student aspoň jednou čte, rozhoduje, něčím hýbe a něco si vybavuje
+docs/plany/po-auditu.md	78	36f52815194c1872	V každé cestě je aspoň jedna aktivita z každé čtveřice: vytvoř, spočítej o sobě,
+docs/plany/po-auditu.md	79	170fca7dd7eb890a	První čin přijde do 120 slov a první obrazovka je scéna nebo otázka na studenta.
+docs/plany/po-auditu.md	80	f697ab7f07fb5b44	Než vznikne pole na psaní, zkusí se z nápadu udělat hra: hádat, skládat, hledat 
+docs/plany/po-auditu.md	81	73eb0ffd7a6d0e3e	Závěr cesty má pokaždé jinou formu (pravidlo, rada kamarádovi, dopis, „dřív a te
+docs/plany/po-auditu.md	82	ebdd1856f44ecf2c	Poslední krok je jedna obrazovka: studentovy odpovědi a kdo stál s ním, jako lís
+docs/plany/po-auditu.md	83	bf2d1420e6ce7b39	Portrét má formu podle života (zpověď, dopisy, námitka a odpověď, rozhovor), ne 
+docs/plany/po-auditu.md	84	e3848d0047217861	Aspoň jednou v cestě totéž znovu po výkladu, aby student viděl vlastní posun; kd
+docs/plany/po-auditu.md	85	d9cfc928c322eb89	Každý typ stránky (i směr, tradice, období) má místo k činu aspoň jednou za 250 
+docs/plany/po-auditu.md	86	0394f45ba5903e71	Důvod jít dál, který není povinnost: sbírka v deníku, vstupy na pět minut (pokus
+docs/plany/kurikulum.md	90	1dd35c6014f055f3	Co si student odnese do života? Jednou větou, kterou by řekl za měsíc.
+docs/plany/kurikulum.md	91	d8d824adb4f3927a	Které dvě nebo tři kompetence celek opravdu cvičí a kterou aktivitou? Ne všech s
+docs/plany/kurikulum.md	92	d6645322814c29b1	Je tu aspoň jedna věc, kterou student dělá s někým (dvojice, třída, tři lidé dom
+docs/plany/kurikulum.md	93	3ed734e7d59e34fe	Ví student na začátku, k čemu to je, a na konci sám posoudí, kam došel?
+docs/plany/kurikulum.md	94	40985e8598ae7edc	Co je jádro (stačí na hodinu) a co rozšíření pro zvídavé?
+docs/plany/kurikulum.md	95	12528b41f5c2525f	Kterému výstupu RVP G celek slouží? Pokud žádnému, drží ho vize, a to stačí.
+docs/plany/kurikulum.md	96	b8d1e29d1604de5c	Pracuje student aspoň jednou se zdrojem: kdo to řekl, kde to stojí, dá se tomu v

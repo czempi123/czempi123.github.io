@@ -12,7 +12,7 @@ Pět hlavních rozhodnutí, která navrhuji:
 2. **Příběh a velké otázky jako páteř obsahu.** Každý filozof dostane svůj skutečný příběh; cvičení vycházejí z klasických myšlenkových pokusů a situací, které teenagery opravdu zajímají, ne z administrativních školních scének.
 3. **Mapa a čas pro celé dějiny:** na mapě jen ti, kdo ve zvoleném roce žijí; pod ní „řeka životů“ se vztahy učitel–žák a kamera, která se s obdobím přesouvá z Egejského moře až do Evropy a Ameriky.
 4. **Deník „Moje filozofie“** jako hodnotové těžiště: student si soukromě ukládá svá stanoviska k velkým otázkám a postupně vidí vlastní myšlenkový autoportrét.
-5. **Menší a lepší sada nástrojů pro vývoj:** stálá pravidla projektu v `CLAUDE.md`, osm skillů pro opakovanou práci, prompty jen pro jednorázové kroky. Starý čtyřkrokový cyklus (scénář → interakce → implementace → revize) zkrátit na dva kroky (napsat přímo do komponent → zrevidovat).
+5. **Menší a lepší sada nástrojů pro vývoj:** stálá pravidla projektu v `CLAUDE.md`, devět skillů pro opakovanou práci, prompty jen pro jednorázové kroky. Starý čtyřkrokový cyklus (scénář → interakce → implementace → revize) zkrátit na dva kroky (napsat přímo do komponent → zrevidovat).
 
 ## Kritika prototypu a volba techniky
 
@@ -258,7 +258,11 @@ Zásadní rozhodnutí (technologie, změna šablony, nový typ stránky) se zapi
 
 ## Sada skillů a CLAUDE.md
 
-Stálá pravidla patří do `CLAUDE.md` v repozitáři (Claude Code si ho načte sám při každé práci), opakované postupy do osmi skillů a jednorázové kroky do promptů. Zdrojová verze skillů je v repozitáři ve složce `skills/`, takže se verzují spolu s projektem; používají se uložené v účtu Claude (nebo zkopírované do `.claude/skills/`).
+Stálá pravidla patří do `CLAUDE.md` v repozitáři (Claude Code si ho načte sám při každé práci), opakované postupy do devíti skillů a jednorázové kroky do promptů. Zdrojová verze skillů je v repozitáři ve složce `skills/`, takže se verzují spolu s projektem; v sezení se používají uložené v účtu Claude. Změna skillu je změna ve `skills/`; do účtu ji při Uzavření větve navrhne Claude nástrojem `propose_skills` a autor ji uloží z karty.
+
+**Stav po úklidu (větev `uklid-v1`, 29. 11. 2026).** Každý `SKILL.md` má nejvýš 8 000 B: co skill dělá, postup krok za krokem a kdy je hotovo. Ostatní je v `skills/<skill>/references/`; každá reference začíná větou, co v ní je, a `SKILL.md` na ni odkazuje cestou v repozitáři s tím, kdy ji číst. Katalog aktivit a pravidla pestrosti mají jediný domov v `skills/atlas-cesta/references/aktivity.md`, kontrola kurikula v `skills/atlas-obdobi/references/kontrola-kurikula.md` (schválený zdroj zůstává v `docs/plany/kurikulum.md`). Test `tests/data/skilly.test.ts` hlídá velikost `SKILL.md` a to, že každý odkaz na referenci vede na existující soubor a každá reference má odkaz ze svého `SKILL.md`.
+
+**Poučení z revizí.** `docs/pouceni.md` je rozcestník (1 kB) se třemi částmi: `docs/pouceni/obsah.md`, `bloky-a-data.md` a `technika.md`. Každé pravidlo je i v referenci skillu, který ho uplatní, a v části nese značku svého domova. Krok se skillem čte reference skillu, část jen krok bez skillu. Nové poučení se zapíše rovnou do reference skillu a do části jednou větou se značkou domova.
 
 ### CLAUDE.md: ústava projektu
 
@@ -267,24 +271,25 @@ Stálá pravidla patří do `CLAUDE.md` v repozitáři (Claude Code si ho načte
 - **České konvence:** přepis řeckých jmen s délkami (Sókratés, Platón, Aristotelés, Epikúros), letopočty „399 př. n. l.“, české uvozovky, oslovení studenta tykáním.
 - Struktura repozitáře, příkazy (`npm run dev`, `build`, `test`), definice hotového celku.
 - Co do atlasu nepatří: žebříčky, hodnocení názorů, vymyšlené citáty skutečných lidí, učitelské poznámky.
-- Odkaz na skilly a na `docs/styl.md` s ukázkami dobrého a špatného textu.
+- Odkaz na skilly, na `docs/styl.md` s ukázkami dobrého a špatného textu a na rozcestník poučení.
 
-### Osm skillů
+### Devět skillů
 
-| Skill | Kdy se použije | Co obsahuje | Kdy vznikne |
+Velikost je `wc -c` po úklidu; v závorce počet referencí a jejich souhrnná velikost.
+
+| Skill | Kdy se použije | Co obsahuje | `SKILL.md` (references) |
 | --- | --- | --- | --- |
-| `atlas-overeni` | Před psaním každého obsahu a při kontrole citátů | Postup rešerše, spolehlivé zdroje (SEP, IEP, Diogenés Laertios, české překlady), jak poznat podvržený citát, šablona podkladového listu | Vlna 1, hned |
-| `atlas-revize` | Po každém celku a před zveřejněním | Kontrolní seznam: filozofie, didaktika, tón, UX; formát nálezů podle dopadu; kdy rovnou opravit | Vlna 1, hned |
-| `atlas-psani` | Každý text pro studenty, při psaní i revizi | Co dělá dobrou knihu, úvody (o čem text je a co si student odnese, ne osnova), citáty navázané na otázku textu, seznam strojových obratů podle Wikipedie, tři čtení po napsání | Hotový 25. 10. 2026: `skills/atlas-psani/SKILL.md`; nahradil oddíl Ať text nezní jako stroj ve skillech cesta, osobnost a revize |
-| `atlas-komponenta` | Nový interaktivní blok nebo změna UI | Design tokeny, vzor komponenty, přístupnost, testy v Playwrightu, snímky v obou režimech | Vlna 2, po design systému |
-| `atlas-cesta` | Nová cesta, stránka velké otázky, myšlenkový pokus | Stavební logika cesty, knihovna bloků s příklady použití, jak psát zpětnou vazbu a modelové odpovědi, měřítko dobrého příkladu | Vlna 2, po první hotové cestě |
-| `atlas-osobnost` | Profil osobnosti, stránka směru, pojem | Tři hloubky profilu, jak najít a vyprávět příběh, výběr 1–3 myšlenek, blok „Zkus to žít“, ukázkový portrét | Vlna 2, po prvním novém portrétu |
-| `atlas-data` | Hromadné přidání lidí, míst, vztahů a událostí | Schéma, pravidla pro přibližná data a souřadnice, typy vztahů, kontroly | Hotový 17. 10. 2026 (větev `medailonky`, M0): `skills/atlas-data/SKILL.md` |
-| `atlas-obdobi` | Plánování nového období (asi osmkrát za projekt) | Výběr lidí a hloubek, velké otázky doby, cesty a pořadí celků, výřez mapy a kotvy, náboženství doby, stránky ze šablon, Tvoje <období>, hlasy na ose a místa pro Přehrát život; tvar plánu větve; reference `kontrola-planu.md` s antikou jako ukázkou | Hotový 6. 11. 2026: `skills/atlas-obdobi/SKILL.md` (větev `interaktivita-v2`, krok S) |
+| `atlas-overeni` | Před psaním každého obsahu a při kontrole citátů | Postup rešerše, spolehlivé zdroje (SEP, IEP, Diogenés Laertios, české překlady), podvržené citáty, pasti ověřování, šablona podkladového listu | 4,5 kB (4; 18,7 kB) |
+| `atlas-revize` | Po každém celku a před zveřejněním | Pět pohledů, formát nálezů podle dopadu, kdy rovnou opravit; kontrolní seznam v referenci | 7,9 kB (1; 11,2 kB) |
+| `atlas-psani` | Každý text pro studenty, při psaní i revizi | Dobrá kniha, úvody, citáty navázané na otázku textu, strojové obraty podle Wikipedie, psaní podle pramene, tři čtení | 8,0 kB (4; 18,1 kB) |
+| `atlas-komponenta` | Nový interaktivní blok nebo změna UI | Design tokeny, vzor komponenty, přístupnost, testy a snímky, video, stránky z dat, pasti stylu, ostrovů, testů a nástrojů, Graphify | 6,9 kB (11; 51,8 kB) |
+| `atlas-cesta` | Nová cesta, stránka velké otázky, myšlenkový pokus | Osnova cesty, knihovna bloků, katalog aktivit a pravidla pestrosti, zpětná vazba, citlivé téma, soubory a stránky | 6,4 kB (10; 53,0 kB) |
+| `atlas-osobnost` | Profil osobnosti, stránka směru, pojem | Příběh scénou, velké myšlenky s pokusem, Zkus to žít, šablona MDX, ukázky | 7,8 kB (5; 17,9 kB) |
+| `atlas-data` | Hromadné přidání lidí, míst, vztahů a událostí | Schéma s příklady, věty kdo a proč, prvky z dat, podklady vlny, časté pasti | 7,9 kB (5; 22,7 kB) |
+| `atlas-obdobi` | Plánování nového období (asi osmkrát za projekt) | Výběr lidí a hloubek, otázky a cesty doby, obsah období, rozpis aktivit, kontrola kurikula, kontrola plánu s antikou jako ukázkou | 7,9 kB (4; 23,9 kB) |
+| `atlas-zkouska` | Zkouška se čtenáři | Příprava, vedení, záznam pozorování, nálezy podle dopadu | 3,3 kB (žádné) |
 
-Proti dosavadní pětici: `atlas-koncepce` nahrazuje CLAUDE.md a skill `atlas-obdobi`; `atlas-lekce` se dělí na `atlas-cesta` a `atlas-osobnost`, protože příběh osobnosti a didaktika cesty jsou různá řemesla; `atlas-interakce` a `atlas-vyvoj` spojuje `atlas-komponenta`; přibývá `atlas-overeni` a `atlas-data`, které budou při rozšiřování na celé dějiny nejčastější.
-
-Každý skill má krátký `SKILL.md` (postup a kritéria hotového) a 1–3 referenční soubory s ukázkami. Ukázky budou skutečné hotové stránky z atlasu, proto skilly vlny 2 vznikají až po prvním hotovém kusu. Po dokončení každé fáze se skilly upraví podle toho, co se opakovaně nepovedlo.
+Proti dosavadní pětici: `atlas-koncepce` nahrazuje CLAUDE.md a skill `atlas-obdobi`; `atlas-lekce` se dělí na `atlas-cesta` a `atlas-osobnost`, protože příběh osobnosti a didaktika cesty jsou různá řemesla; `atlas-interakce` a `atlas-vyvoj` spojuje `atlas-komponenta`; přibývá `atlas-overeni`, `atlas-data` a `atlas-zkouska`. Po dokončení každé fáze se skilly upraví podle toho, co se opakovaně nepovedlo, a nové pravidlo jde do reference.
 
 ## Katalog zadání, plány větví a pořadí
 

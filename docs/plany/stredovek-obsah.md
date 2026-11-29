@@ -99,7 +99,7 @@ Všichni jsou z Kostry osobností a všichni jsou v datech noví (bod 2 k rozhod
 | 9 Je Bůh? | stránka není | Xenofanés, Epikúros, Anselm, Avicenna, Maimonides, Tomáš, Ockham (13) | 7 |
 | 10 Proč nás něco dojímá? | stránka není | Platón, Aristotelés, Augustin, Boëthius, Hildegarda (12) | 5 |
 
-Každý středověký hlas roztáhne osu přes tisíc let, takže krok T každého celku vypíše rozvržení (`npx vite-node scripts/osa-hlasu-rady.ts`) a revize celku zkontroluje osu na 390 px. Každý hlas mění katalog hodin a hlavičky profilů (`docs/pouceni.md` › Co se skládá z dat); revize vyfotí na telefonu hlavičky Augustina (cesta a tři otázky) a Tomáše. Stránka otázky 9 nebo 10 otevře otázkou, ne „Představ si…“.
+Každý středověký hlas roztáhne osu přes tisíc let, takže krok T každého celku vypíše rozvržení (`npx vite-node scripts/osa-hlasu-rady.ts`) a revize celku zkontroluje osu na 390 px. Každý hlas mění katalog hodin a hlavičky profilů (`skills/atlas-cesta/references/stranky.md` › Stránka velké otázky); revize vyfotí na telefonu hlavičky Augustina (cesta a tři otázky) a Tomáše. Stránka otázky 9 nebo 10 otevře otázkou, ne „Představ si…“.
 
 ### 5. Mapa, čas a data
 

@@ -28,6 +28,13 @@ Projdi seznam nad hotovým plánem. Každý bod plán buď splňuje, nebo z něj
 - [ ] Hlasy každé otázky po období jsou spočítané; nad sedm hlasů nebo přes tisíc let rozpětí kontroluje revize osu na 390 px.
 - [ ] Hlavičky profilů s mnoha otázkami a cestami (víc než pět tlačítek) má revize vyfotit na telefonu.
 
+### Rozpis aktivit a film
+- [ ] Plán má rozpis aktivit (`skills/atlas-obdobi/references/rozpis-aktivit.md`): u každého celku kostru a aktivity z katalogu podle toho, co cvičí; nehotový formát má krok K před cestou.
+- [ ] Žádné dvě cesty po sobě nemají stejnou kostru a období přinese aspoň dva formáty, které předchozí nemělo; jsou vypsané pod rozpisem.
+- [ ] V rozpisu každé cesty jsou aspoň čtyři druhy aktivit a hračka a žádný formát víc než dvakrát; sousední stránky osob se liší malou aktivitou.
+- [ ] Každý celek má film: návrh scény se zvratem v rozpisu, krok V mezi P6 a P8 a blok Video v P8, nejpozději v kroku před P10.
+- [ ] Zadání každého celku předepisuje kontrolu kurikula (`skills/atlas-obdobi/references/kontrola-kurikula.md`) a tvar plánu celku: řádek kompetencí, společná aktivita, jádro a rozšíření, list pro učitele.
+
 ### Mapa, čas a data
 - [ ] Výřez mapy období je schválený, nebo je jeho úprava otázkou pro autora.
 - [ ] Kotvy z architektury mají krok v `udalosti.yaml` se zdrojem; stránka období má rok a osobu pro Mapu a čas.
@@ -48,6 +55,7 @@ Projdi seznam nad hotovým plánem. Každý bod plán buď splňuje, nebo z něj
 - [ ] Šablony a bloky jdou před texty, které je potřebují; podklady před vším.
 - [ ] Na konci souhrnná revize období (P11), úprava skillů (P13) a zkouška nebo hodina se studenty.
 - [ ] Plán má tvar ze skillu (tabulka kroků s modelem, otázky s doporučením, Po, zadání dalšího kroku v plném znění).
+- [ ] Plán je krátký: starší Po … delší než 3 kB a provedená zadání jsou v archivu (`skills/atlas-obdobi/SKILL.md` › Tvar plánu, bod 10).
 
 ## Jak spočítat, co atlas má
 

@@ -1,5 +1,7 @@
 # Vzor komponenty
 
+Z jakých souborů se komponenta skládá, kostra ostrovu ve Svelte, tokeny, přístupnost a vzor kresby s pohybem.
+
 ## Soubory
 
 | Co | Kde |
