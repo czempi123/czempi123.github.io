@@ -325,3 +325,85 @@ Latinsky: 1 „si vulsi capillum, si percussi frontem, si consertis digitis ampl
 - **Data v YAML** (`src/content/bloky/<id>.yaml`): `uvod` (kdo, kdy, komu), `otazka`, `vety[]` s `text`, `misto`, `odpovida: true|false`, `zpetna`; `duvody[]` volitelně; `zdroj` (id pramene) a `preklad` (vlastní převod, podle čeho). V MDX jeden řádek `<Uryvek id="…" />`.
 - **Deník:** zapíše se, kterou větu student označil první (pro Návrat a „dřív a teď“), ne text zpětné vazby.
 - Blok neukazuje latinu; je jen v podkladech a v YAML jako `original` pro učitele (P8 rozhodne, jestli ji ukázat v listu pro učitele).
+
+## e) Spor Augustin × Epiktétos · hotovo
+
+### Opora
+
+| # | Tvrzení | Typ | Zdroj a místo | Co z toho plyne |
+| --- | --- | --- | --- | --- |
+| 1 | Augustin převypráví Gelliův příběh: stoik na lodi v bouři zbledne, bohatý cestující se mu vysmívá, Gellius se ptá proč a stoik vytáhne z mošny Epiktétovu knihu: dojmy, které na mysl dopadnou, nejsou v naší moci, souhlas s nimi ano | doložený text | Boží obec IX, 4 (latinsky celé); Gellius, Attické noci XIX, 1 (`gellius-epiktetos`, ověřeno 2. 10. 2026, XIX, 1, 14–21) | Augustin Epiktétovo učení zná, ale jen z druhé ruky |
+| 2 | Augustin v IX, 4 se stoikem v jádru **souhlasí**: spor stoiků s platoniky o vášních je podle něj spíš o slovech; mysl moudrého vášním nepřitaká a tím nad nimi vládne | doložený text | Boží obec IX, 4 („de verbis eos potius quam de rebus facere controversiam“) | IX, 4 není polemika s Epiktétem. Spor se na ni opřít nedá jako na „Augustin proti Epiktétovi“ |
+| 3 | Mladý Augustin sám psal po epiktétovsku: „nic není tolik v naší moci jako vůle sama“ | doložený text | O svobodné vůli III, 3, 7 („quapropter nihil tam in nostra potestate, quam ipsa voluntas est“), spis začatý 388 a dokončený snad až 395 (SEP) | Epiktétova pozice je i Augustinova vlastní, starší |
+| 4 | Ideál mudrce nezávislého na všem, co lze ztratit, převzal Augustin ze stoické etiky, později ho odmítl jako iluzi: stoikové chtějí být blažení „sami ze sebe“ | výklad | SEP oddíl 4 (De beata vita 11; De trinitate 13, 10; Boží obec XIX, 4; Retractationes I, 2); Boží obec XIX, 4 („a se ipsis fieri beatos putantibus“) | obrat proti stoikům je doložený |
+| 5 | Vyznání VIII, 5 a VIII, 8–9: vůle je řetěz ze zvyku; ruka poslechne hned, mysl sama sebe ne, protože nechce celá | doložený text | úryvky 2 a 3 (oddíl d) | Augustinova strana Sporu |
+| 6 | Epiktétova odpověď na „vím, a přesto nedělám“: nikdo si nemůže myslet, že je mu něco k užitku, a nezvolit to; ukaž člověku jasně, že se mýlí, a neudělá to | doložený text | Rozpravy I, 28, 6–8 (řecky Schenkl, anglicky Long, PerseusDL) | Epiktétova nejsilnější námitka proti „rozdělené vůli“ |
+| 7 | Augustinův přítel ze studií se v Římě nechá od kamarádů dotáhnout do arény a prohlásí, že tělo tam dotáhnout mohou, ale mysl a oči ne. Zavře oči, při výkřiku davu je otevře, a odchází jako jeden z davu | doložený text | Vyznání VI, 8, 13 | epiktétovské předsevzetí, které nevydrží; příběh pro cestu (oddíl i) |
+
+**Verdikt: opora obstojí, ale jinak, než plán čekal.** Boží obec IX, 4 dokládá, že Augustin Epiktétovo učení znal (přes Gellia); nedokládá, že s ním polemizoval. Spor proto netvrdí, že se ti dva přeli. Je to spor dvou odpovědí na tutéž otázku a Augustin sám prošel oběma: v O svobodné vůli psal jako Epiktétos, ve Vyznáních zjistil, že vůle neposlouchá ani sama sebe. Blok Spor lidi, kteří spolu žít nemohli, sám označí jako spor na dálku. **Doporučuji Spor Augustin × Epiktétos ponechat** a ve vztazích ho nezapisovat (oddíl b).
+
+Formulace pro úvod Sporu (pracovní): „Epiktéta Augustin znal jen z jedné knihy, kde o něm vyprávěl jiný autor. Sám ale jako mladý psal skoro jako on: nic prý není tolik v naší moci jako vlastní vůle. Pak přišla zahrada v Miláně.“
+
+### Nejsilnější verze každé strany
+
+- **Epiktétos:** Vůli ti nikdo nevezme: k čemu přitakáš, je jen na tobě, a kdo jedná proti svému dobru, ten se jen mýlí v tom, co mu prospívá.
+- **Augustin:** Vůle neposlouchá ani sama sebe: rozkáže ruce a ta poslechne, rozkáže sobě a vzpírá se, protože nechce celá a zvyk ji drží jako řetěz.
+
+Citáty Sporu:
+
+| Strana | Id | Znění | Místo | Poznámka |
+| --- | --- | --- | --- | --- |
+| Epiktétos | `rozpravy-i-1-23` (je v datech) | „Nohu mi spoutáš. Mou vůli nepřemůže ani Zeus.“ | Rozpravy I, 1, 23 | v portrétu Epiktéta; v celku 11 první užití; v cestě 5 ne |
+| Epiktétos | `rozpravy-i-28-6` (nový) | „Může si někdo myslet, že je mu něco k užitku, a přitom to nezvolit? Nemůže.“ | Rozpravy I, 28, 6 | odpověď na Augustina; Médeia (I, 28, 7) zůstává mimo, je to zabití dětí |
+| Augustin | `vyznani-viii-9-21` (nový) | „Mysl rozkáže tělu, a to hned poslechne; mysl rozkáže sama sobě, a vzpírá se.“ | Vyznání VIII, 9, 21 | úryvek 3, věta 4 |
+| Augustin (dřív) | `o-svobodne-vuli-iii-3-7` (nový) | „Nic není tolik v naší moci jako vůle sama. Je tu hned, jakmile chceme.“ | O svobodné vůli III, 3, 7 | obrat Sporu; mluví Augustin v dialogu s Evodiem |
+
+Obrazy obou stran se potkávají: Epiktétovi mohou spoutat nohu, ne vůli; Augustin je spoutaný „ne cizím železem, ale vlastní železnou vůlí“ (VIII, 5, 10, úryvek 2, věta 1). Spor to může ukázat vedle sebe; VIII, 5, 10 je pak v celku podruhé (úryvek a Spor), na otázce 4 tedy hlas Augustina dostane jinou větu (oddíl f).
+
+```yaml
+  - id: rozpravy-i-28-6
+    osoba: epiktetos
+    autor: Epiktétos
+    dilo: Rozpravy
+    misto: "I, 28, 6"
+    cesky: "Může si někdo myslet, že je mu něco k užitku, a přitom to nezvolit? Nemůže."
+    original: "οὐ δύναται οὖν τις δοκεῖν μέν, ὅτι συμφέρει αὐτῷ, μὴ αἱρεῖσθαι δʼ αὐτό; οὐ δύναται."
+    preklad:
+      druh: vlastni
+      podle: "řecký text (H. Schenkl, PerseusDL) a anglický překlad G. Longa"
+    zdroj: epiktetos-rozpravy
+  - id: vyznani-viii-9-21
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VIII, 9, 21"
+    cesky: "Mysl rozkáže tělu, a to hned poslechne; mysl rozkáže sama sobě, a vzpírá se."
+    original: "imperat animus corpori, et paretur statim; imperat animus sibi, et resistitur."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: o-svobodne-vuli-iii-3-7
+    osoba: augustin
+    autor: Augustin
+    dilo: O svobodné vůli
+    misto: "III, 3, 7"
+    cesky: "Nic není tolik v naší moci jako vůle sama. Je tu hned, jakmile chceme."
+    original: "quapropter nihil tam in nostra potestate, quam ipsa voluntas est. ea enim prorsus nullo intervallo, mox ut volumus praesto est."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (augustinus.it)"
+    zdroj: augustin-o-svobodne-vuli
+```
+
+Nový pramen: `{ id: augustin-o-svobodne-vuli, druh: pramen, nazev: "O svobodné vůli III, 3, 7", autor: Augustin, dilo: "De libero arbitrio, latinsky (augustinus.it)", url: "https://www.augustinus.it/latino/libero_arbitrio/index2.htm", overeno: 2026-11-29, poznamka: "Dialog s Evodiem. III, 3, 7: nic není tolik v naší moci jako vůle sama, je tu hned, jakmile chceme; nestárneme ani neumíráme z vůle, ale z nutnosti." }`. U pramene `epiktetos-rozpravy` P7 doplní do poznámky Rozpravy I, 28, 6–8.
+
+### Odlišení od cesty 5
+
+Cesta 5 „Co mám ve svých rukou?“ (`src/content/cesty/co-mam-ve-svych-rukou/`, četl jsem jen názvy kroků a bloky): Epiktétos a Marcus Aurelius třídí, co je v mé moci a co ne (Noha, Tři koše, Dvě půlky, Otrok a císař, Spor s Aristotelem o vnější dobra, Snímek z chatu, Kamenná tvář, Tvoje pravidlo). Končí tím, že v mé moci je úsudek a vůle.
+
+Cesta 10 začíná tam, kde cesta 5 skončila: **co když neposlouchá ani to, co mám ve svých rukou?** Epiktétos v ní nemluví o tom, co je venku, ale brání svou poslední jistotu, vůli. Spor má jiného protivníka (Augustin, ne Aristotelés) a jinou otázku (je vůle v mé moci, ne jsou vnější věci dobra). Cesta 10 nepoužije příběh o Epiktétově noze, citáty `rukojet-1` a `rukojet-9` ani třídění do košů; na cestu 5 odkáže jednou větou u Sporu („Epiktéta znáš z cesty Co mám ve svých rukou?“).
+
+### Kdyby autor Spor nechtěl
+
+Nejbližší náhrada z lidí v datech je **Sókratés**: kdo ví, co je dobré, ten to udělá (stránka období 1 to už vypráví); úryvek 2, věta 4 na něj míří. Místo v Prótagorovi by P8 ověřil znovu. **Pelagius** zůstává jen v textu: mnich, který za Augustinova života tvrdil, že člověk dobro zvládne vlastní vůlí (SEP oddíl 1, polemiky s pelagiány); portrét ho může zmínit v kapitole 8 jednou větou bez jména nebo se jménem, do dat nepřijde.
