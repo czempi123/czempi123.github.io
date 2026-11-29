@@ -1,6 +1,6 @@
 ---
 name: atlas-obdobi
-description: Plán jednoho období Atlasu myšlení (P12) podle docs/architektura.md — výběr lidí a hloubek, velké otázky doby, cesty a pořadí celků, výřez mapy a dějinné kotvy, náboženství doby a Mezitím jinde, stránky období, směrů, pokusů a tradic, Tvoje <období> v deníku, hlasy pro osu hlasů a místa s časem pro Přehrát život. Použij VŽDY, když se plánuje další období (středověk, renesance, osvícenství…), když uživatel řekne „naplánuj období“, „plán středověku“, „P12“, „co bude v dalším období“, a když se v rozpracovaném období mění výběr lidí nebo pořadí celků.
+description: Plán jednoho období Atlasu myšlení (P12) podle docs/architektura.md — výběr lidí a hloubek, velké otázky doby, cesty a pořadí celků, výřez mapy a dějinné kotvy, náboženství doby a Mezitím jinde, stránky období, směrů, pokusů a tradic, Tvoje [období] v deníku, hlasy pro osu hlasů a místa s časem pro Přehrát život. Použij VŽDY, když se plánuje další období (středověk, renesance, osvícenství…), když uživatel řekne „naplánuj období“, „plán středověku“, „P12“, „co bude v dalším období“, a když se v rozpracovaném období mění výběr lidí nebo pořadí celků.
 ---
 
 # Plán období v Atlasu myšlení

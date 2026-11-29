@@ -137,3 +137,23 @@ Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander). Krok O větve uklid-v1
 
 Pak se zastav a napiš mi, co se změnilo, kde jsi váhal, otázky (jestli nějaké jsou) a celý prompt Uzavření s modelem a úsilím.
 ```
+
+## Zadání Uzavření (provedeno 29. 11. 2026)
+
+Model **Opus 5.5 · medium**, v novém chatu projektu Atlas filozofie s Desktop Commanderem na Macu. Jen v chatu: karta `propose_skills` se v Claude Code neukáže.
+
+```text
+Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander). Uzavření větve uklid-v1. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit); archiv nečti.
+
+0. git switch uklid-v1 a git status (nesledované jen Claude outputs/ a „Atlas myšlení — kritika, architektura a plán vývoje.md“). Přečti CLAUDE.md a v docs/plany/uklid-v1.md oddíly Co platí, Uzavření a Po O; v docs/revize/uklid-v1-2026-11-29.md oddíl 6.
+
+1. Schválení: zeptej se mě, jestli větev schvaluji (odpovím jen já; bez schválení nic neslučuj, jen zapiš stav do plánu a skonči). Ve stejné otázce se zeptej, jestli smíš z Projektu Claude smazat docs/plany/uklid-v1.md (po archivaci podle něj už nikdo nepracuje). Po schválení: git switch main a git merge --no-ff uklid-v1 s českou zprávou. Na GitHub nic bez mého pokynu.
+
+2. Návrhy skillů nástrojem propose_skills, tři volání po třech v pořadí z oddílu 6 záznamu revize: (1) atlas-obdobi, atlas-cesta, atlas-psani; (2) atlas-revize, atlas-osobnost, atlas-komponenta; (3) atlas-data, atlas-overeni. atlas-obdobi jako nový skill, ostatní jako úprava (improvement) celým zněním SKILL.md z repozitáře (skillMd, ne edits); název a popis z frontmatteru. atlas-zkouska ne (odpověď 14: v repozitáři je shodná s účtem). References karta nenese a zůstávají v repozitáři; SKILL.md na ně odkazuje cestou skills/<skill>/references/. Před voláním ověř wc -c skills/*/SKILL.md nejvýš 8 000 B.
+
+3. Archiv a stav (v main po sloučení): git mv docs/plany/uklid-v1.md docs/archiv/plany/uklid-v1.md; zadání Uzavření jako provedené do docs/archiv/zadani/uklid-v1.md; v docs/plan.md › Stav po úklidu datum schválení a sloučení; v docs/plan-vetve.md řádek uklid-v1 „hotovo, schváleno, sloučeno“ s cestou do archivu a v Dalších větvích v pořadí na řadě středověk krokem Z (docs/plany/stredovek.md › Zadání Z). Odkazy na docs/plany/uklid-v1.md jinde v repozitáři (grep, mimo docs/archiv/) přepiš na archiv. Kontroly: npx vitest run tests/data/skilly.test.ts zelený, každá cesta v souborech změněných v Uzavření existuje. Commit česky.
+
+4. Do Projektu Claude (Projects › project_write) docs/plan.md a docs/plan-vetve.md; docs/plany/uklid-v1.md z Projektu smaž jen po mém souhlasu z bodu 1. Do účtu nic kromě karet, na GitHub nic.
+
+Pak se zastav a napiš mi, co se změnilo, kde jsi váhal, otázky (jestli nějaké jsou) a celé Zadání Z z docs/plany/stredovek.md s modelem a úsilím.
+```
