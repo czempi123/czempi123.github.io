@@ -8,9 +8,9 @@ Celek 11 otevírá středověk. Staví cestu 10 z katalogu (`docs/architektura.m
 
 | Krok | Co | Model | Stav |
 | --- | --- | --- | --- |
-| P6 | Podklady: převzetí `docs/podklady/film-0-hrusky.md`, Augustinova data, místa a vztahy, příběhy a citáty, úryvky z Vyznání pro Úryvek s otázkou, Spor s Epiktétem, současný případ, scéna a kotvy stránky období, návrh cesty a portrétu | Opus 5.5 · high s vyhledáváním, skill `atlas-overeni` | čeká |
+| P6 | Podklady: převzetí `docs/podklady/film-0-hrusky.md`, Augustinova data, místa a vztahy, příběhy a citáty, úryvky z Vyznání pro Úryvek s otázkou, Spor s Epiktétem, současný případ, scéna a kotvy stránky období, návrh cesty a portrétu | Opus 5.5 · high s vyhledáváním, skill `atlas-overeni` | hotovo 29. 11. 2026 (`docs/podklady/celek-11.md`) |
 | P6N | Křesťanství: podklady a text stránky `/nabozenstvi/krestanstvi/` ze šablony tradice (Ježíš, církev, rozdělení 1054, výhled k reformaci; vazba Augustin) | Opus 5.5 · high s vyhledáváním, skilly `atlas-overeni` a `atlas-psani` | čeká |
-| K1 | Blok Úryvek s otázkou: student v úryvku označí větu, která odpovídá na otázku, a dostane zpětnou vazbu s důvodem; ukázka v dílně, testy, snímky 390 a 1440 px ve světlém i tmavém režimu | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | čeká |
+| K1 | Blok Úryvek s otázkou: student v úryvku označí větu, která odpovídá na otázku, a dostane zpětnou vazbu s důvodem (požadavky: podklady, oddíl d); podle odpovědi 5 po P6 i kresba Řetěz pro krok 4 cesty; Volba bez ukládání do deníku (odpověď 8); ukázka v dílně, testy, snímky 390 a 1440 px ve světlém i tmavém režimu | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | čeká |
 | K2 | Stránka období 3 ze šablony období (`src/pages/obdobi/[obdobi].astro`), kotvy do `udalosti.yaml` ze zdrojů P6, výřez `stav: schvaleny` po snímku mapy na 390 a 1440 px, Kam dál z Helenismu a Říma bez čárkování | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-data` | čeká |
 | P7 | Augustin do dat (`lide.yaml`, místa s rolí a časem, vztahy, citát bloku Video do `zdroje.yaml`), portrét jako zpověď, Přehrát život Augustina | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | čeká |
 | P8 | Cesta 10 s blokem Video v prvním kroku, Úryvkem s otázkou, Sporem a Návratem; hlasy Augustina na otázkách 4 a 8; texty stránky období (scéna, perex, otázky doby, Mezitím jinde); list pro učitele | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | čeká |
@@ -105,7 +105,7 @@ Forma podle života (pravidlo pestrosti 11): **zpověď**. Kapitoly vede Augusti
 
 ## Co rozhodnout před prvním krokem
 
-Prázdná odpověď znamená souhlas s doporučením. U bodu 5 ne.
+Prázdná odpověď znamená souhlas s doporučením. U bodu 5 ne. **Stav po P6:** body 1 až 4 zůstaly prázdné (souhlas); P6 je podle nich vypracoval a body 1 a 4 zpřesnil (Po P6). Bod 5 se přesunul do Co rozhodnout po P6, bod 12.
 
 1. **Spor Augustin × Epiktétos?** Doporučuji ano; P6 ověří oporu (Boží obec IX, 4 a Gellius XIX, 1) a když ji nenajde, navrhne jiného protivníka z lidí v datech.
    Odpověď:
@@ -122,27 +122,69 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 5 ne.
 5. **Obrázky:** P6 navrhne obraz Augustina pro portrét (doporučuji nejstarší dochované zobrazení, fresku z Lateránu ze 6. století, nebo Botticelliho Augustina ve studovně, 1480) a případně obraz pro stránku období a křesťanství, každý se zdrojem a licencí. **Stahuje se až s tvým výslovným souhlasem po P6; prázdná odpověď tady souhlas není.**
    Odpověď:
 
-## Zadání P6: podklady
+## Po P6
 
-V novém chatu v Projektu Atlas filozofie s Desktop Commanderem. **Opus 5.5 · high** s vyhledáváním. Krok přežije přerušení: list se píše a commituje po oddílech a stejné zadání pak pokračuje tam, kde práce skončila.
+Podklady jsou v `docs/podklady/celek-11.md` (oddíly a až k, všechny hotové). Latinský text Vyznání II až XI, Boží obce IX, XIV a XIX, O svobodné vůli III, Retractationes II a Possidia jsem četl sám; Epiktéta I, 28 řecky a anglicky. Převody jsou vlastní. Co jsem zvažoval a co se proti plánu změnilo:
+
+- **Spor Augustin × Epiktétos obstojí, ale jinak.** Boží obec IX, 4 dokládá, že Augustin Epiktétovo učení znal jen z Gellia, a v tom místě s ním dokonce souhlasí. Polemiku nese něco lepšího: mladý Augustin sám psal po epiktétovsku („nic není tolik v naší moci jako vůle sama“, O svobodné vůli III, 3, 7) a ve Vyznáních VIII to vyvrací vlastní zkušeností. Epiktétos dostane i odpověď (Rozpravy I, 28, 6: kdo ví, co je mu k užitku, to zvolí). Vztah do dat nepíšu. (Otázka 1.)
+- **Scéna stránky Středověk se mění.** „Překladatelé v Domě moudrosti“ neobstojí: SEP (D'Ancona) píše, že dvorní knihovna nebyla střediskem překladů. Navrhuji otce a syna, křesťanského lékaře a jeho syna, kteří převádějí Aristotela z řečtiny přes syrštinu do arabštiny; Dům moudrosti zůstává jako knihovna chalífů a kotva 813–833. (Otázka 2.)
+- **Nejsilnější nový příběh pro cestu:** Augustinův přítel v Římě, kterého kamarádi dotáhnou do arény a který prohlásí, že tělo tam dotáhnout můžou, mysl ne. Zavře oči, při výkřiku je otevře a odchází jako jeden z davu (Vyznání VI, 8, 13). Je to epiktétovské předsevzetí, které nevydrží, a proto stojí v cestě hned za Sporem jako jeho zkouška (krok 6).
+- **Kostra cesty:** cesta 33 končí Sporem, Změň jednu věc a Kdo je na tvé straně v krocích 6 až 8. Aby cesta 10 neměla stejnou kostru (pravidlo pestrosti 2), je Spor v kroku 5 a aréna s Kdo by to řekl? v kroku 6.
+- **Hračka.** Cesta bez ní nesplní pravidlo pestrosti 1; video je formát, ne hračka. Navrhuji kresbu Řetěz v kroku 4 (VIII, 5, 10: chtění, touha, zvyk, nutnost) a postavit ji v K1. Plán ji výslovně nechtěl, proto je to otázka 5.
+- **Úryvek s otázkou:** tři úryvky (II, 8–9; VIII, 5; VIII, 8–9), do cesty dva. První učí najít místo, kde se autor sám opraví, takže blok neopakuje volbu z videa. Co musí blok umět, je v oddílu d.
+- **Hlas na otázce 4** nebere řetěz VIII, 5, 10 (v celku už dvakrát), ale VIII, 11, 25 („víc ve mně zmohlo horší, na které jsem byl zvyklý“). **Hlas na otázce 8:** výhrada z plánu (dvě obce jsou spíš o dějinách) padá, protože druhá věta Boží obce XIV, 28 mluví přímo o tom, kdo má vést.
+- **Data:** Cassiciacum do `mista.yaml` nedávám (poloha nejistá, splyne s Milánem; otázka 3). Smrt Moniky 387 podle Vyznání proti 388 v SEP (otázka 4). Plótínos → Augustin s poznámkou „knihy platoniků“: šlo o Plótína i Porfyria, ale Porfyrios v datech není a nepřibude. Atribut „nepokojné srdce“ (I, 1, 1; otázka 13).
+- **Kotvy:** křížové výpravy od 1095 (Britannica), ne 1096; univerzity od 1088, jen když K2 rok doloží (otázky 9 a 10). Rozkol 1054: podrobnost o legátech jsem neověřil, ověří P6N.
+- **Možné obtíže:** portrét má osm kapitol a vyjde dlouhý; P7 smí spojit kapitoly 3 a 4. Thagaste, Madaura a Hippo leží do 90 km od sebe: P7 pustí `mini-mapa.spec.ts`. Věty k otázkám doby 3, 10, 9, 7 a 2 stojí na hesle SEP nebo Britanniky otevřeném dnes, ne na plném ověření; celky 12 až 15 je mohou zpřesnit.
+- **Opravy podkladů filmu:** žádné. Dohledal jsem jen, že překlad M. Levého vychází od roku 1926 a vydání z roku 2015 vydalo Karmelitánské nakladatelství.
+
+## Co rozhodnout po P6
+
+Prázdná odpověď znamená souhlas s doporučením. **U bodu 12 (stahování obrázků) ne.** Nové osoby P6 nenavrhuje. Podrobnosti ke každému bodu jsou v `docs/podklady/celek-11.md` › k.
+
+1. **Spor Augustin × Epiktétos jako spor dvou odpovědí, ne jako jejich polemika**, bez vztahu v datech. Doporučuji ano.
+   Odpověď:
+2. **Scéna stránky Středověk:** otec a syn překládají v Bagdádu Aristotela přes syrštinu do arabštiny; Dům moudrosti jen jako knihovna chalífů. Doporučuji ano.
+   Odpověď:
+3. **Cassiciacum do dat nedávat**; v portrétu „venkovský statek nedaleko Milána“. Doporučuji ano.
+   Odpověď:
+4. **Smrt Moniky v Ostii rokem 387** (Vyznání IX, 11, 28; SEP má 388). Doporučuji 387.
+   Odpověď:
+5. **Hračka Řetěz v kroku 4** (kresba s pohybem, jde zastavit; postaví ji K1, uvidíš ji dřív, než se popíše jako hotová). Doporučuji ano.
+   Odpověď:
+6. **Žena, kterou Augustin poslal zpět do Afriky**: dvě věty v kapitole 4 portrétu, bez jména. Doporučuji ano.
+   Odpověď:
+7. **Chlubení se před vrstevníky** (II, 3, 7) v kapitole 1 obecně, bez sexuální souvislosti. Doporučuji ano.
+   Odpověď:
+8. **Citlivá Volba v kroku 3 se neukládá do deníku** a nikde se nesčítá. Doporučuji ano.
+   Odpověď:
+9. **Kotva prvních univerzit od roku 1088**, když ho K2 doloží, jinak 1100. Doporučuji 1088 s dokladem.
+   Odpověď:
+10. **Křížové výpravy 1095–1291.** Doporučuji 1095.
+    Odpověď:
+11. **Vlastní převody** všech citátů a úryvků, jako ve filmu. Doporučuji ano.
+    Odpověď:
+12. **Stáhnout dva obrázky** (oba public domain, Wikimedia Commons): fresku Augustina z Lateránu, 6. století, 777 × 1143 px, 457 kB, pro portrét; iluminaci knihovny z Hariríových Maqám (BnF, 1237), 974 × 989 px, 446 kB, pro stránku období. Druhá volba pro portrét: Botticelli (WGA, 725 × 1165 px, 166 kB). **Prázdná odpověď tady souhlas není.**
+    Odpověď:
+13. **Atribut Augustina „nepokojné srdce“** (ikona `heart`, Vyznání I, 1, 1). Doporučuji ano.
+    Odpověď:
+14. **Hlas na otázce 8:** citát o dvou láskách (Boží obec XIV, 28), v odpovědi druhá věta téhož místa (kdo vede, radí, ostatní poslouchají). Doporučuji ano.
+    Odpověď:
+
+## Zadání P6N: křesťanství
+
+V novém chatu v Projektu Atlas filozofie s Desktop Commanderem. **Opus 5.5 · high** s vyhledáváním, skilly `atlas-overeni` a `atlas-psani`. Krok přežije přerušení: list se píše a commituje po oddílech a stejné zadání pak pokračuje tam, kde práce skončila. Odpovědi na Co rozhodnout po P6 se P6N týkají jen nepřímo (bod 2 a 12); krok může běžet, i když jsou prázdné.
 
 ```text
-Pracuješ v repozitáři atlas na mém Macu (/Users/vojtechczempka/Atlas). Terminál máš přes Desktop Commander: pracuj přímo v repozitáři, ne v kopii. Krok P6 celku 11 „Proč dělám, co nechci?“ (cesta 10, portrét Augustina, stránka období Středověk). Plán celku je docs/plany/celek-11.md (Obsah větve, Co rozhodnout před prvním krokem s mými odpověďmi), postup ve skillu atlas-overeni. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit); archiv nečti.
+Pracuješ v repozitáři atlas na mém Macu (/Users/vojtechczempka/Atlas). Terminál máš přes Desktop Commander: pracuj přímo v repozitáři, ne v kopii. Krok P6N celku 11 „Proč dělám, co nechci?“: podklady a text stránky křesťanství /nabozenstvi/krestanstvi/ ze šablony tradice. Plán celku je docs/plany/celek-11.md (Obsah větve › Křesťanství, Po P6, Co rozhodnout po P6 s mými odpověďmi), postup ve skillech atlas-overeni (podklady) a atlas-psani (text). Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit); archiv nečti.
 
-0. git switch celek-11, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, plán celku a z docs/plany/stredovek-obsah.md oddíl 8. Když existuje docs/podklady/celek-11.md, pokračuješ po přerušení: oddíly mají v nadpisu stav (hotovo / rozpracováno); pokračuj prvním, který není hotový, a hotové znovu neověřuj.
+0. git switch celek-11, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md a v plánu celku tabulku kroků, Po P6 a Co rozhodnout po P6 (prázdná odpověď = souhlas s doporučením, u stahování obrázků ne). Z docs/podklady/celek-11.md čti jen oddíly b (pole tradice u Augustina), h (rozkol 1054) a j (obrázky); nadpisy vypíše grep -n '^## '. Když docs/podklady/krestanstvi.md už existuje, pokračuješ po přerušení: oddíly mají v nadpisu stav (hotovo / rozpracováno); pokračuj prvním, který není hotový, a hotové znovu neověřuj.
 
-1. Podkladový list docs/podklady/celek-11.md podle šablony skillu. Piš ho po oddílech a po každém oddílu commitni (česky). Oddíly:
-   a) Převzetí docs/podklady/film-0-hrusky.md: co je tam ověřené (překlad, fakta scény, kdy Augustin Vyznání psal, titulky, volba „Proč to udělali?“, citlivá místa), znovu neověřuj, jen odkaž a sjednoť s Augustinem v datech. Citát bloku Video (Vyznání II, 9, 17) přejde v P7 do src/data/zdroje.yaml jako citat s osobou augustin: navrhni záznam (dílo, místo, překlad a překladatel).
-   b) Augustin v datech: životní data, místa s rolí a časem (Thagaste, Madaura, Kartágo, Řím, Milán, Cassiciacum, Ostia, Hippo) pro Přehrát život, věty kdo a proč, vztahy s typem a zdrojem: Cicero → Augustin (Hortensius, vliv textem), Plótínos → Augustin (knihy platoniků, vliv textem; ověř, jestli šlo o Plótína, nebo Porfyria, a jak to v datech zapsat). Návrh záznamu do lide.yaml, mista.yaml a vztahy.yaml podle skillu atlas-data.
-   c) Příběhy a citáty pro portrét jako zpověď: hrušky (II), Kartágo a Hortensius (III), manichejci, Milán a Ambrož, zahrada a „Vezmi, čti“ (VIII, 12), Ostia s Monikou (IX), čas (XI, 14), vyplenění Říma 410 a Boží obec. Ke každému citátu český překlad s překladatelem a vydáním (nebo vlastní překlad výslovně označený) a místo v díle (kniha, kapitola, odstavec). Co je tradované, označ. Návrh kapitol portrétu, kde každou vede Augustinova otázka.
-   d) Úryvky z Vyznání pro blok Úryvek s otázkou: dva až tři úryvky (II, 4–9 hrušky a parta; VIII, 5 a 8–9 rozdělená vůle), každý o 4 až 8 větách v českém překladu, otázka k němu, věta nebo věty, které na ni odpovídají, a zpětná vazba s důvodem k dalším větám. Napiš, co blok musí umět, aby šel postavit v K1 (označení jedné věty, víc vět, vlastní důvod).
-   e) Spor Augustin × Epiktétos: opora v Boží obci IX, 4 (Augustin vypráví Gelliův příběh o stoikovi v bouři z Attických nocí XIX, 1 a odkazuje na Epiktéta) a Augustinův vztah ke stoikům obecně. Nejsilnější verze každé strany jednou větou: Epiktétos (vůle je jediné, co mám ve své moci) a Augustin (chci a nemůžu; vůle je rozdělená sama v sobě). Odlišení od cesty 5 (src/content/cesty, cesta „Co mám ve svých rukou?“: jen odkaž, nečti celou). Když opora neobstojí, navrhni jiného protivníka z lidí, kteří už jsou v datech; Pelagius zůstane jen v textu.
-   f) Hlasy Augustina na otázkách 4 (Jsem svobodný?) a 8 (Jak spolu máme žít?, dvě obce a dvě lásky, Boží obec XIV, 28): citát a věta hlasu; jak zapadnou mezi hlasy, které stránky už mají.
-   g) Současný případ pro studenta 15–19 let: něco zakázaného ve skupině, co by sám neudělal (zpráva do skupiny, drobná krádež „na odvahu“), jako „Představ si…“ bez skutečných osob; zastánci odpovědí jako samostatný krok. Otázka na vlastní selhání je Volba bez pole na psaní.
-   h) Stránka období Středověk: scéna Domu moudrosti v Bagdádu (bez jmen) se zdrojem; kotvy se zdrojem a rokem (vyplenění Říma 410, korunovace Karla Velikého 800, Dům moudrosti 9. století, velké schizma 1054, křížové výpravy 1096–1291, první univerzity Bologna, Paříž a Oxford, černá smrt 1347–1351); věty k otázkám doby 4, 3, 10, 9, 7 a 2; Šankara dvěma větami pro Mezitím jinde.
-   i) Návrh cesty 10: osnova 7 až 8 kroků s bloky z knihovny (první krok blok Video <Video id="augustin-hrusky" />, Úryvek s otázkou, Parta, Spor, Kdo by to řekl? Augustin, nebo Epiktétos, nový případ, Návrat se třemi případy), závěrečné pravidlo, Zkus to žít, Do hodiny; projdi rozpis aktivit z plánu celku a pravidla pestrosti (skills/atlas-cesta/references/aktivity.md) a co z oddílu 8 plánu období platí pro celek 11 (úvod a závěr naposledy, názvy kroků jiné než v cestě 5, scéna „Vezmi, čti“ patří portrétu, anekdoty hledej v src/content, tentýž citát nejvýš dvakrát, nový případ a zastánci dva kroky, citlivé místo, testy po novém hlasu). Přidej odpovědi na sedm otázek kontroly kurikula (výstup RVP G dohledej v docs/plany/kurikulum.md).
-   j) Obrázky: obraz Augustina pro portrét (nejstarší freska z Lateránu, Botticelli 1480, jiné), případně pro stránku období a křesťanství; zdroj a licence. Nic nestahuj.
-   k) Otevřené otázky pro mě, každá s doporučením a řádkem „Odpověď:“ (prázdná odpověď znamená souhlas s doporučením; u stahování obrázků a nových osob ne).
+1. Vzor: src/content/nabozenstvi/judaismus.mdx (šablona tradice) a z docs/podklady/nabozenstvi-uvod.md jen oddíl o judaismu. Zjisti, jak stránka tradice bere lidi a citáty (pole tradice u citátu, lidé na stránce) a jak k ní připojit Augustina, když pole tradice v lide.yaml znamená civilizaci (zapadni), ne náboženství. Navrhni řešení, které vydrží i Boëthia, Anselma, Tomáše, Abelárda, Hildegardu a Husa z dalších celků.
 
-2. Do plánu celku zapiš stav P6, oddíl „Po P6“ (co jsi zvažoval), „Co rozhodnout po P6“ s otázkami z oddílu k a zadání P6N (Opus 5.5 · high s vyhledáváním, skilly atlas-overeni a atlas-psani). Zadání P6 přesuň do docs/archiv/zadani/celek-11.md. Plán celku nahraj do Projektu Claude (docs/plany/celek-11.md). Nic neposílej na GitHub a nic nesluč. Pak se zastav a krátce mi napiš, co jsi našel a co je potřeba rozhodnout; přilož hotový prompt dalšího kroku.
+2. Podkladový list docs/podklady/krestanstvi.md podle šablony skillu atlas-overeni, po oddílech a s commitem (česky) po každém: a) Ježíš z Nazaretu: co je historicky doložené a co je víra (evangelia jako text tradice; SEP, Britannica nebo jiné referenční dílo), b) církev a její šíření do 4. století, Konstantin a Theodosius jen tolik, kolik stránka potřebuje, c) rozkol 1054: ověř, kdo koho exkomunikoval a jestli to byli papežovi legáti po smrti Lva IX., a navrhni větu pro kotvu velke-schizma i pro stránku, d) výhled k reformaci jednou až dvěma větami (Hus je celek 15, Luther období 4), e) citáty z textů tradice: krátký verš z evangelia v publikovaném českém překladu s názvem překladu, nebo vlastní převod výslovně označený, f) Augustin a lidé středověku, kteří na stránku přibudou s celky 12 až 15, g) čtení očima věřícího i nevěřícího (co stránka nesmí tvrdit za nikoho), h) obraz pro stránku se zdrojem a licencí (nic nestahuj), i) otevřené otázky pro mě, každá s doporučením a řádkem „Odpověď:“ (prázdná odpověď znamená souhlas; u stahování obrázků a nových osob ne).
+
+3. Text stránky src/content/nabozenstvi/krestanstvi.mdx ze šablony tradice se skillem atlas-psani: scéna, perex, odstavce, místo k činu aspoň jednou za 250 slov (skills/atlas-cesta/references/aktivity.md, pravidlo pestrosti 13); na portrét Augustina odkaž, jen když odkaz nepovede na stránku, která ještě neexistuje. Pak npm run build, PW_BEZ_BUILDU=1 npx playwright test s testy stránek náboženství, snímky stránky na 390 a 1440 px ve světlém i tmavém režimu (node scripts/snimky-listy.mjs) a projdi je. Restartuj náhled (npx astro dev stop, pak nohup npm run dev > /tmp/atlas-dev.log 2>&1 &). Celé npm test jednou před posledním commitem, na pozadí s výstupem do souboru.
+
+4. Do plánu celku zapiš stav P6N, oddíl „Po P6N“ (co jsi zvažoval), „Co rozhodnout po P6N“ a zadání K1 (blok Úryvek s otázkou podle docs/podklady/celek-11.md › d a podle odpovědí 5 a 8 po P6 i kresba Řetěz a Volba bez ukládání do deníku; Opus 5.5 · high, xhigh při zaseknutí, skill atlas-komponenta). Zadání P6N přesuň do docs/archiv/zadani/celek-11.md. Plán celku nahraj do Projektu Claude (docs/plany/celek-11.md). Nic neposílej na GitHub a nic nesluč. Pak se zastav a krátce mi napiš, co jsi udělal a co je potřeba rozhodnout; přilož hotový prompt dalšího kroku.
 ```
