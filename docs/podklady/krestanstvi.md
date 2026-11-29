@@ -183,3 +183,36 @@ Všechny verše jsem četl v ČEP (obohu.cz, styl CEP) v celé kapitole, ne jen 
 ```yaml
   - { id: tacitus-annales-krestane, druh: pramen, nazev: "Letopisy XV, 44", autor: Tacitus, dilo: "Annales, lat. C. D. Fisher (The Latin Library)", url: "https://www.thelatinlibrary.com/tacitus/tac.ann15.shtml", overeno: 2026-11-29, poznamka: "Četl jsem celou kapitolu latinsky. Po požáru Říma svedl Nero vinu na ty, kterým lid říkal Chrestiani; původce jména Christus byl za Tiberia popraven prokurátorem Pontiem Pilátem; ‚exitiabilis superstitio‘ se šířila v Judeji i v Římě; kruté popravy (do studentského textu ne)." }
 ```
+
+## f) Augustin a lidé středověku na stránce · hotovo
+
+### Jak stránka tradice dnes bere lidi a citáty
+
+- **Citáty:** citát z textu tradice má v `zdroje.yaml` pole `tradice: <id stránky>` (`judaismus`, nově `krestanstvi`) místo `osoba`; schéma hlídá, že má právě jedno z `osoba`, `tradice`, `bezOsoby` (`src/lib/schema.ts`), a `kontroly.ts` i `tests/data/stranky.test.ts`, že stránka s tím id existuje. Citát osoby (Filón) má `osoba` a na stránce tradice stát může, jen ho stránka nezná podle pole.
+- **Lidé:** stránka je nevypisuje. Jména a odkazy píše MDX ručně (Filón v oddílu Víra a filozofie a v Kam dál). Opačným směrem vede jediná automatická vazba: medailonek osoby (`StrankaMedailonku.astro`, ř. 52–56) najde stránku tradice, jejíž frontmatter `tradice` se rovná poli `tradice` osoby (Filón `zidovska` → judaismus `tradice: zidovska`) a dá ji do Kam dál. Portrét (Augustin bude mít portrét) tu vazbu nemá.
+- **Proč to pro křesťanství nejde:** `tradice` v `lide.yaml` je civilizace (`zapadni`, `cinska`, `indicka`, `islamska`, `zidovska`, `africka`; výchozí `zapadni`) a nese ji i herna (`src/lib/herna/vazby.ts`: kdo spolu „mohli mluvit“) a mapa. Kdyby stránka křesťanství měla `tradice: zapadni`, vedla by na ni z Kam dál každá západní osoba od Thalé po Senecu. Augustin, Boëthius, Anselm, Tomáš, Abelárd, Hildegarda i Hus zůstávají `zapadni`.
+
+### Návrh: nové pole `nabozenstvi` u osoby
+
+```yaml
+# lide.yaml (P7 u Augustina; další celky u svých lidí)
+- id: augustin
+  tradice: zapadni            # civilizace, beze změny
+  nabozenstvi: [krestanstvi]  # id stránek v src/content/nabozenstvi, ke kterým osoba patřila
+```
+
+- **Schéma** (`src/lib/schema.ts`, osoba): `nabozenstvi: z.array(Id).optional()`; `kontroly.ts` ověří, že každé id má soubor v `src/content/nabozenstvi` (stejně jako u citátu). Pole říká, ke které víře se člověk hlásil, ne co si o ní myslel: Boëthius, Anselm, Tomáš, Abelárd, Hildegarda a Hus `[krestanstvi]`; Maimonides v celku 14 `[judaismus]`; Avicenna, Averroes, al-Ghazálí, al-Fárábí `[islam]`, až bude stránka islámu. Filón dostane `[judaismus]` a stará vazba přes `tradice` zůstane jako záloha, dokud ji P7 nepřevede.
+- **Odkaz z osoby na tradici:** `StrankaMedailonku.astro` vezme nejdřív `osoba.nabozenstvi`, teprve pak dnešní shodu `tradice`; portrét (`src/pages/osobnost/…`, Kam dál) dostane totéž, aby Augustinův portrét vedl na křesťanství bez ručního odkazu.
+- **Lidé na stránce tradice:** nová malá komponenta `<LideTradice tradice={props.tradice} />` (vedle `<MistaTradice>`), která z `lide.yaml` vybere osoby s `nabozenstvi` obsahujícím id stránky **a se stránkou** (portrét, profil nebo medailonek), seřadí je podle narození a ukáže kartu jméno, roky a větu „kdo“. Augustin se na stránce objeví sám, jakmile ho P7 vloží do dat, a Boëthius, Anselm, Tomáš, Abelárd, Hildegarda a Hus s celky 12 až 15. MDX se při tom měnit nemusí; text stránky smí dál jmenovat ty, kteří nesou příběh.
+- **Proč ne seznam v MDX:** seznam jmen ve frontmatteru by se musel měnit s každým celkem a mohl by se rozejít s daty; proč ne `tradice` jako pole: nese civilizaci a herna s ním počítá.
+- **Kdy:** v P7 (Augustin vstupuje do dat), se skillem `atlas-data` a malou změnou komponenty podle `atlas-komponenta`; test v `tests/e2e/nove-stranky.spec.ts` (Augustin na `/nabozenstvi/krestanstvi/`, Kam dál portrétu vede na křesťanství). Do té doby komponenta neexistuje a stránka nikoho nevypisuje. Otázka 1 v oddílu i.
+
+### Co o Augustinovi stránka řekne teď (bez odkazu na portrét, který ještě není)
+
+| # | Tvrzení | Typ | Zdroj | Formulace |
+| --- | --- | --- | --- | --- |
+| f1 | Augustin v Miláně četl „knihy platoniků“ a našel v nich, ne týmiž slovy, ale tutéž myšlenku, že „na počátku bylo Slovo“; nenašel v nich, že „Slovo se stalo tělem“ | pramen | Vyznání VII, 9, 13–14 (latinsky, The Latin Library: „non quidem his verbis sed hoc idem…“; „sed quia verbum caro factum est… non ibi legi“) | „Augustin později napsal, že v knihách platoniků našel skoro celý začátek Janova evangelia. Jednu větu v nich ale nenašel: že se Slovo stalo člověkem.“ Bez citátu: Augustin zatím v `lide.yaml` není a citát s `osoba: augustin` by kontroly neprošel |
+| f2 | Po vyplenění Říma 410 pohané říkali, že Řím padl, protože opustil staré bohy; Augustin odpověděl Boží obcí | doložený fakt | Retractationes II, 43, 1 (pramen `augustin-retractationes` v `docs/podklady/celek-11.md` › c: ctitelé mnoha bohů to přičítali křesťanství, proto začal psát Boží obec); Britannica Sack of Rome | „Když roku 410 Gótové vyplenili Řím, svalovali to pohané na křesťany. Augustin jim začal odpovídat knihou Boží obec.“ |
+| f3 | Augustin ovlivnil Boëthia, Anselma i Tomáše | výklad | plán celku, Proč teď; vztahy ověří jejich celky | do stránky teď ne (nikdo z nich ještě nemá stránku); obecně „Celý latinský středověk ho četl“ jen se zdrojem z P7 |
+
+**Vazba na plán:** plán celku mluví o „vazbě Augustin (pole `tradice`)“. Navrhuji místo toho pole `nabozenstvi` výš; stránka křesťanství dostane frontmatter `tradice` **bez hodnoty** (pole je volitelné), aby na ni nevedly všechny západní medailonky.
