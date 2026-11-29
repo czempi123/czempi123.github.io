@@ -55,7 +55,7 @@ Sedm perspektiv. U každé otázky hledej konkrétní místo, kde odpověď zní
 - Dá se odpověď studenta posoudit podle důvodu, ne podle shody s modelem?
 - Navazuje celek na předchozí a připravuje další (vazby na mapu, osobnosti, otázky)?
 - Jsou výsledky celku (nejvýš tři) v průchodu opravdu procvičené a v návratu ověřené?
-- Má výzva Zkus to žít blízký i vzdálený přenos a otázku, co se přeneslo (`atlas-osobnost` › Zkus to žít; skill `transfer-bridge`, pokud je k dispozici)?
+- Má výzva Zkus to žít blízký i vzdálený přenos a otázku, co se přeneslo (`skills/atlas-osobnost/references/velke-myslenky.md` › Zkus to žít; skill `transfer-bridge`, pokud je k dispozici)?
 
 ## 5. Rozhraní
 
