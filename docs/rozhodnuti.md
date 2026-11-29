@@ -6,6 +6,15 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 29. 11. 2026: Odpovědi k plánu středověku (krok Z)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Odpovědi 1 a 3 až 9 v `docs/plany/stredovek.md` › Co rozhodnout zůstaly prázdné (v repozitáři i v Projektu): platí doporučení. Dluh antiky souběžně (`antika-dluh` mezi celky 12 a 13, buddhismus a čínská tradice v `jinde-asie`); pořadí celků 11 až 15 podle oddílu 3; výřez středověku se schválí v K2 celku 11, telefon pro východ v celku 14; stránku dostanou směry islámská filozofie a scholastika, ostatní zůstanou štítkem; spory Augustin × Epiktétos, Boëthius × Aristotelés, Anselm × Tomáš, Averroes × al-Ghazálí, Abelárd × Tomáš (P6 každého celku může navrhnout jiný) | Pravidlo plánu: prázdná odpověď znamená souhlas s doporučením |
+| **Cesta 36 „Co když si víra a rozum odporují?“** (období 3, otázka 7) je celek 14. **Mění architekturu:** 36 cest místo 35 (`docs/architektura.md`: Shrnutí, Katalog cest, Mapa otázek a období, Rozsah) | Bez ní by islámská a židovská filozofie, kterou architektura bere jako páteř středověku, nenesla ani jednu cestu |
+| **Stránka otázky 10** vznikne už v celku 12 s hlasy Platóna, Aristotela, Augustina, Boëthia a Hildegardy; cestu dostane až v osvícenství (cesta 19) | Zaplní mezeru o dvě období dřív a Hildegarda dostane hlas, který nese její hudbu |
+| **Bod 2 (21 nových osob z Kostry) zůstal bez odpovědi**, a tam prázdná odpověď souhlas není. Do odpovědi autora se do dat nikdo nový nepřidává a větev `celek-11` s plánem celku čeká (bez Augustina v datech celek 11 nestojí) | Nové osoby v datech smí rozhodnout jen autor (`CLAUDE.md` › Bez mezikroku schvalování) |
+
 ## 28. 11. 2026: Filmy po zkoušce film-0 (Uzavření)
 
 | Rozhodnutí | Důvod |

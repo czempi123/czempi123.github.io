@@ -9,16 +9,16 @@ Plán 3. období, Středověk (400–1450), podle `docs/architektura.md` a skill
 | Krok | Co | Model | Stav |
 | --- | --- | --- | --- |
 | `design-v2` | Úprava designu před středověkem: styl scrapbooku s prvky neumorfismu, krátké vysvětlení pojmu po najetí na slovo (`docs/archiv/plany/design-v2.md`) | Opus 5.5 · high se skilly `frontend-design` a `atlas-komponenta`; ladí se společně s autorem | běží: D1 až K3 hotové 7. až 9. 11. 2026; po auditu přibyly D5, K3 dodatek, K4a a K4b, K7a a K7b (12. 11. 2026) |
-| `herna-v1`, `denik-v2`, `film-0`, `uklid-v1` | Po auditu (oddíl Po auditu): knihovna nových aktivit, deník se sbírkou a kvízem, zkouška filmu (zvuk později), úklid skillů a plánů s pravidly pestrosti | podle `docs/plan.md` › Plány větví | `herna-v1` a `denik-v2` hotové, `film-0` hotová 28. 11. 2026 (blok Video; film dostane každý celek, `docs/rozhodnuti.md` 28. 11. 2026), na řadě `uklid-v1` |
-| Z | Odpovědi k tomuto plánu, větev a plán celku 11 se zadáním P6 | Opus 5.5 · medium | čeká na odpovědi; celek 11 začne po `uklid-v1` |
+| `herna-v1`, `denik-v2`, `film-0`, `uklid-v1` | Po auditu (oddíl Po auditu): knihovna nových aktivit, deník se sbírkou a kvízem, zkouška filmu (zvuk později), úklid skillů a plánů s pravidly pestrosti | podle `docs/plan.md` › Plány větví | hotové: `herna-v1`, `denik-v2`, `film-0` 28. 11. 2026 (blok Video; film dostane každý celek, `docs/rozhodnuti.md` 28. 11. 2026), `uklid-v1` 29. 11. 2026 |
+| Z | Odpovědi k tomuto plánu, větev a plán celku 11 se zadáním P6 | Opus 5.5 · medium | odpovědi 1 a 3 až 9 zapsané 29. 11. 2026 (oddíl Po odpovědích); **čeká na odpověď 2** (nové osoby), pak větev a plán celku 11 |
 | `celek-11` | „Proč dělám, co nechci?“: portrét Augustina, cesta 10, stránka období Středověk, křesťanství, blok Úryvek s otázkou; blok Video Augustinovy hrušky z `film-0` v prvním kroku cesty 10 (`<Video id="augustin-hrusky" />`; P6 převezme `docs/podklady/film-0-hrusky.md`, citát přejde do `zdroje.yaml` s osobou `augustin`) | P6 Opus 5.5 · high s vyhledáváním (`atlas-overeni`), P6N Opus 5.5 · high, K Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta`, P7 Opus 5.5 · high (`atlas-osobnost`, `atlas-psani`), P8 Opus 5.5 · high (`atlas-cesta`, `atlas-psani`), R a O Opus 5.5 · high (`atlas-revize`), Uzavření Opus 5.5 · medium | čeká |
 | `celek-12` | „Kde je štěstí, když o všechno přijdu?“: profily Boëthia a Hildegardy z Bingenu, cesta 12, stránka otázky 10, blok Dialog, kresba Kolo Štěstěny | jako celek 11 | čeká |
-| `antika-dluh` | Co antika dluží architektuře: devět profilů a pokusy Achilleus a želva a Karneadova deska | P6 Sonnet 5.5 · high s vyhledáváním, P7 Opus 5.5 · medium, K Opus 5.5 · high, R a O Opus 5.5 · high | čeká na odpověď 1 |
+| `antika-dluh` | Co antika dluží architektuře: devět profilů a pokusy Achilleus a želva a Karneadova deska | P6 Sonnet 5.5 · high s vyhledáváním, P7 Opus 5.5 · medium, K Opus 5.5 · high, R a O Opus 5.5 · high | čeká (mezi celky 12 a 13, odpověď 1) |
 | `celek-13` | „Může rozum dokázat Boha?“: profily Anselma z Canterbury a Viléma Ockhama, portrét Tomáše Akvinského, cesta 9, stránka otázky 9 | jako celek 11 | čeká |
-| `celek-14` | „Co když si víra a rozum odporují?“ (nová cesta 36): profily Avicenny, Averroa a Maimonida, islám, směr islámská filozofie, pokus Létající člověk | jako celek 11 | čeká na odpověď 3 |
+| `celek-14` | „Co když si víra a rozum odporují?“ (nová cesta 36): profily Avicenny, Averroa a Maimonida, islám, směr islámská filozofie, pokus Létající člověk | jako celek 11 | čeká (cesta 36 schválená odpovědí 3) |
 | `celek-15` | „Smím neposlechnout, když mi to zakazuje svědomí?“: profil Jana Husa, společný portrét Abeláda a Héloïsy, cesta 11, směr scholastika, Tvoje středověk | jako celek 11 | čeká |
 | `medailonky-stredovek` | Vlna medailonků (P9): Eriugena, Roger Bacon, Duns Scotus, Mistr Eckhart, Buridan s oslem, Christine de Pizan s hlasem na otázce 8 | Sonnet 5.5 · medium se skillem `atlas-data`; sporné prameny Opus 5.5 · high s `atlas-overeni` | čeká |
-| `jinde-asie` | Okno Mezitím jinde s vloženou mapkou: buddhismus, čínská tradice, hinduismus a Šankara | P6N Opus 5.5 · high, K Opus 5.5 · high, texty Opus 5.5 · high | čeká na odpověď 1 |
+| `jinde-asie` | Okno Mezitím jinde s vloženou mapkou: buddhismus, čínská tradice, hinduismus a Šankara | P6N Opus 5.5 · high, K Opus 5.5 · high, texty Opus 5.5 · high | čeká (po vlně medailonků, odpověď 1) |
 | `revize-stredoveku` | P11 souhrnná revize období, P13 úprava skillů | P11 Fable 5.2 · high, P13 Opus 5.5 · high | čeká |
 | Hodina | Jedna skutečná hodina nebo průchody se studenty (cesty 10 a 11) | autor | čeká, až autor bude mít studenty |
 
@@ -143,6 +143,14 @@ Portréty mají formu podle života (pravidlo 11): Augustin jako zpověď, Abel�
 Platí od celku 11. Čtrnáct pravidel má jediný domov v `skills/atlas-cesta/references/aktivity.md` › Pravidla pestrosti (`uklid-v1`, 29. 11. 2026); čísla v rozpisu výš na ně odkazují.
 
 Každá aktivita navíc projde čtyřmi otázkami (autor, 12. 11. 2026): odnese si student něco, přemýšlí sám, zůstává otevřená, chtěl by ji udělat, i kdyby nemusel.
+
+## Po odpovědích (29. 11. 2026)
+
+Odpovědi v Co rozhodnout zůstaly v repozitáři i v Projektu prázdné. U bodů 1 a 3 až 9 to znamená souhlas s doporučením, u bodu 2 ne (zápis v `docs/rozhodnuti.md`, 29. 11. 2026).
+
+- **Platí jako v plánu:** dluh antiky souběžně (1), cesta 36 jako celek 14 (3), stránka otázky 10 v celku 12 (4), pořadí celků 11 až 15 (5), výřez se schválí v K2 celku 11 a telefon pro východ v celku 14 (6), stránku dostanou islámská filozofie a scholastika (7), spory podle bodu 9. Tabulka kroků, oddíl Obsah období (`docs/plany/stredovek-obsah.md`) ani pořadí se proto nemění.
+- **Architektura:** cesta 36 přibyla do `docs/architektura.md` (Shrnutí, Katalog cest, Mapa otázek a období, Rozsah); Kostra osobností se nemění, al-Ghazálí a al-Fárábí v ní jsou jako medailonky.
+- **Bod 2 čeká na autora.** Bez souhlasu s novými osobami nemá celek 11 Augustina v datech, a tedy ani portrét, Přehrát život, hlasy ani citát bloku Video v `zdroje.yaml`. Větev `celek-11` a její plán vzniknou až po odpovědi (zadání Z, kroky 2 až 4).
 
 ## Zadání Z: odpovědi, větev a plán celku 11
 

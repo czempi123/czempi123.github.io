@@ -4,7 +4,7 @@
 
 ## Shrnutí
 
-Atlas pokryje filozofii od Thaléta po dnešek v **osmi obdobích** a propojí je **deseti velkými otázkami**, na které odpovídá každá doba po svém. Jádrem je **35 cest**, každá postavená na skutečném příběhu nebo klasickém myšlenkovém pokusu, a jedna závěrečná cesta napříč dějinami „Jak být sám sebou?“. Stoicismus má zvýšenou váhu a součástí atlasu je i úvod do religionistiky, jak ho pro gymnázia vyžaduje RVP G.
+Atlas pokryje filozofii od Thaléta po dnešek v **osmi obdobích** a propojí je **deseti velkými otázkami**, na které odpovídá každá doba po svém. Jádrem je **36 cest**, každá postavená na skutečném příběhu nebo klasickém myšlenkovém pokusu, a jedna závěrečná cesta napříč dějinami „Jak být sám sebou?“. Stoicismus má zvýšenou váhu a součástí atlasu je i úvod do religionistiky, jak ho pro gymnázia vyžaduje RVP G.
 
 | Co | Počet | Poznámka |
 | --- | --- | --- |
@@ -86,7 +86,7 @@ Celkem 27 portrétů, 62 profilů a asi 100 medailonků. Nefilozofové s přesah
 
 ## Katalog cest
 
-Cesta je 14–35 minut vedeného průchodu (v antice průměrně 27): příběh, vlastní pokus, setkání s filozofem, silná námitka, nový případ a pozdější návrat. Každá má jednu hlavní velkou otázku (sloupec Q). Cesty 1, 5 a 6 existují v prototypu a přepíšou se podle nového stylu; cesty 33–35 přibyly po schválení.
+Cesta je 14–35 minut vedeného průchodu (v antice průměrně 27): příběh, vlastní pokus, setkání s filozofem, silná námitka, nový případ a pozdější návrat. Každá má jednu hlavní velkou otázku (sloupec Q). Cesty 1, 5 a 6 existují v prototypu a přepíšou se podle nového stylu; cesty 33–35 přibyly po schválení, cesta 36 s plánem středověku (29. 11. 2026).
 
 | # | Období | Cesta | Vstupní příběh nebo pokus | Filozofové | Q |
 | --- | --- | --- | --- | --- | --- |
@@ -102,6 +102,7 @@ Cesta je 14–35 minut vedeného průchodu (v antice průměrně 27): příběh,
 | 10 | 3 | Proč dělám, co nechci? | Mladý Augustin krade hrušky, které ani nechtěl jíst | Augustin | 4 |
 | 11 | 3 | Smím neposlechnout, když mi to zakazuje svědomí? | Hus před koncilem v Kostnici 1415 | Hus, Tomáš Akvinský, Abelárd | 2 |
 | 12 | 3 | Kde je štěstí, když o všechno přijdu? | Boëthius ve vězení čeká na popravu a přijde za ním Filozofie | Boëthius | 3 |
+| 36 | 3 | Co když si víra a rozum odporují? | Chalífa se mladého Averroa zeptá, jestli je nebe věčné, a Averroes se bojí odpovědět | Averroes, al-Ghazálí, Maimonides | 7 |
 | 13 | 4 | Co když je všechno jen sen? | Descartes v zimní noci 1619 a zlý démon | Descartes, Montaigne | 6 |
 | 14 | 4 | Jsem jen stroj z masa? | Princezna Alžběta se ptá Descarta, jak může duše pohnout tělem | Descartes, Alžběta Falcká, Spinoza | 5 |
 | 15 | 4 | Musí vládce umět lhát? | Machiavelli ve vyhnanství píše Vladaře | Machiavelli, More, Hobbes | 8 |
@@ -140,7 +141,7 @@ Cesta je 14–35 minut vedeného průchodu (v antice průměrně 27): příběh,
 | 4 Jsem svobodný? |  | **5** | 10 |  |  | 22 | 26 |  |
 | 5 Kdo vlastně jsem? | 2 |  |  | 14 |  |  |  | 32 |
 | 6 Co je skutečné? | 3 |  |  | 13 |  |  |  |  |
-| 7 Jak poznám pravdu? | **1** |  |  |  |  |  | 28 |  |
+| 7 Jak poznám pravdu? | **1** |  | 36 |  |  |  | 28 |  |
 | 8 Jak spolu máme žít? |  |  |  | 15 | 20 | 23 |  | 31 |
 | 9 Je Bůh? |  |  | 9 |  | 17 |  | 35 |  |
 | 10 Proč nás něco dojímá? |  |  |  |  | 19 |  |  |  |
@@ -228,7 +229,7 @@ Období vznikají chronologicky, protože na sebe navazuje mapa, časová osa i 
 - **Informační architektura:** přibývá typ stránky Náboženství a vstup Náboženství světa v části Lidé a směry.
 - **Mapa (P4):** osm výřezů podle tabulky období, přepínání linie a náboženství jako vrstvy.
 - **Skilly:** `atlas-data` bude potřeba nejpozději ve F3, kdy přibude hromada medailonků; `atlas-obdobi` na konci F3 na základě této architektury.
-- **Rozsah pro studenta:** cesty antiky trvají 14 až 35 minut, v průměru asi 27 (`scripts/slova-cesta.mjs`, 26. 10. 2026). 35 cest je tak kolem 16 hodin vedeného samostudia; k tomu pokusy, profily, náboženství a deník. Do jedné vyučovací hodiny se celá cesta nevejde: učitel si z ní hodinu složí a zbytek dá domů (příprava hodiny).
+- **Rozsah pro studenta:** cesty antiky trvají 14 až 35 minut, v průměru asi 27 (`scripts/slova-cesta.mjs`, 26. 10. 2026). 36 cest je tak kolem 16 hodin vedeného samostudia; k tomu pokusy, profily, náboženství a deník. Do jedné vyučovací hodiny se celá cesta nevejde: učitel si z ní hodinu složí a zbytek dá domů (příprava hodiny).
 
 ## Rozhodnutí (brána F0, 29. 9. 2026)
 
