@@ -14,7 +14,7 @@ Vzhled Spojení (`docs/design.md` › Papír). Komponenta se staví z tříd a t
 - **Stav nestojí jen na stínu:** zvolené má kroužek, tečku, ✓ nebo tučný řez, zakázané čárkovaný okraj tužkou (tabulka Stavy prvků v `docs/design.md`). Najetí mění průhlednost vrstev stínu (`::before`, `::after`) a `transform`, ne `box-shadow`.
 - **Deska bez obrazu a bez osoby** nese ornament období, nikdy prázdný rámeček. Popisky a kredity z dat projdou `nezlomitelne()` (letopočty hlídá `tests/e2e/letopocty-dist.spec.ts`).
 - **Data, která se opakují na mnoha stránkách** (obrys pobřeží, jména a roky všech lidí), patří do jednoho sdíleného souboru (`/podklad/<klíč>.svg`, `/dva-zivoty.json`), ne do vlastností ostrovu na každé stránce.
-- **Po záměrné změně vzhledu** obnov referenční snímky (`tests/e2e/snimky.spec.ts --update-snapshots`) a prohlédni si je.
+- **Po záměrné změně vzhledu** obnov referenční snímky (`tests/e2e/snimky.spec.ts --update-snapshots=all`) a prohlédni si je.
 
 ## Pohyb
 
