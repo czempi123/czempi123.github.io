@@ -407,3 +407,57 @@ Cesta 10 začíná tam, kde cesta 5 skončila: **co když neposlouchá ani to, c
 ### Kdyby autor Spor nechtěl
 
 Nejbližší náhrada z lidí v datech je **Sókratés**: kdo ví, co je dobré, ten to udělá (stránka období 1 to už vypráví); úryvek 2, věta 4 na něj míří. Místo v Prótagorovi by P8 ověřil znovu. **Pelagius** zůstává jen v textu: mnich, který za Augustinova života tvrdil, že člověk dobro zvládne vlastní vůlí (SEP oddíl 1, polemiky s pelagiány); portrét ho může zmínit v kapitole 8 jednou větou bez jména nebo se jménem, do dat nepřijde.
+
+## f) Hlasy Augustina na otázkách 4 a 8 · hotovo
+
+Formát podle stránek otázek (`src/content/otazky/*.md(x)`, pole `hlasy`: `osoba`, `odpoved` na případ stránky, `myslenka`, `citat`, `zdroje`). Texty jsou pracovní; P8 je dopíše skillem `atlas-psani` a vyfotí osu hlasů na 390 px (Augustin osu roztáhne o pět set let doprava; `npx vite-node scripts/osa-hlasu-rady.ts`).
+
+### Otázka 4 „Jsem svobodný?“, případ „Může za to?“
+
+Kamarád v hádce řekne něco ošklivého a druhý den se omluví: „Jsem prostě výbušný, mám to po tátovi. Nemůžu za to.“ Hlasy, které stránka má: Aristotelés (takovým ses udělal sám, čin po činu), Epikúros (něco je na nás), Chrýsippos (válec: jak se rozjel, je už on), Epiktétos (nikdo ho nenutil, uvěřil dojmu).
+
+- **Odpověď (pracovní):** „Může, i když to teď sám nezastaví. Každý výbuch, kterému nebránil, z něj udělal zvyk. Chtít přestat ale nestačí: vím, jak to je, chtěl jsem a nemohl.“
+- **Myšlenka (pracovní):** Augustin výmluvu „jsem prostě takový“ znal zevnitř. Léta věděl, jak chce žít, a nedokázal to. Podle něj si člověk řetěz ukove sám, článek po článku: z chtění touha, z touhy zvyk, ze zvyku nutnost. Přetrhnout ho ale samotným chtěním nedokáže; vysvobodila ho podle jeho víry až Boží milost. Tak to popsal ve Vyznáních:
+- **Citát:** `vyznani-viii-11-25` „Víc ve mně zmohlo horší, na které jsem byl zvyklý, než lepší, na které zvyklý nebyl.“ (Vyznání VIII, 11, 25; *plusque in me valebat deterius inolitum quam melius insolitum*.) Řetěz z VIII, 5, 10 tu nebere: v celku je už dvakrát (úryvek 2 a Spor).
+- **Zdroje:** `augustin-vyznani`, `sep-augustine`.
+- **Jak zapadne:** s Aristotelem souhlasí, že za zvyk může ten, kdo si ho udělal; proti Epiktétovi tvrdí, že vůle sama sebe neposlechne. Je to jediný hlas stránky, který říká „může za to, a přesto to sám nezmění“. Na ose stojí poslední; stránka tím dostane hlas z jiného období, jak chce plán (osa hlasů přes tisíc let).
+
+### Otázka 8 „Jak spolu máme žít?“, případ „Kdo má rozhodnout?“
+
+Třída vybírá cíl výletu: jedni chtějí hlasovat, druzí ať rozhodne, kdo ví, kolik co stojí, třetím je to jedno. Hlasy: Prótagorás (hlasujte všichni), Platón (ať rozhodne, kdo se vyzná), Aristotelés (rozhodněte spolu), Diogenés (proč vůbec jedete?), Epikúros (hlavně klid mezi přáteli), Marcus Aurelius (co pomůže celé třídě).
+
+- **Odpověď (pracovní):** „Než začnete hlasovat, zeptej se, co v tom sporu miluješ: aby bylo po tvém, nebo ty druhé? Kde mají lidi rádi hlavně sebe, vyhraje silnější. Kde se mají rádi navzájem, ten, kdo vede, radí, a ostatní ho rádi poslechnou.“
+- **Myšlenka (pracovní):** Roku 410 vyplenili Řím Gótové. Pohané tvrdili, že to je trest za to, že Římané opustili staré bohy a přijali křesťanství. Augustin odpověděl knihou Boží obec. Lidi podle něj nedělí to, jestli jsou Římané, nebo barbaři, ale co milují nejvíc:
+- **Citát:** `bozi-obec-xiv-28` „Dvě lásky tedy vytvořily dvě obce: pozemskou láska k sobě až k pohrdání Bohem, nebeskou láska k Bohu až k pohrdání sebou.“ (Boží obec XIV, 28.) Druhé užití v celku (portrét, kapitola 8).
+- **Opora odpovědi:** XIV, 28 dál: v pozemské obci vládne touha vládnout (*dominandi libido*), v nebeské „si lidé slouží navzájem v lásce: ti, kdo vedou, tím, že radí, a ti, kdo jsou vedeni, tím, že poslouchají“ (*in hac serviunt invicem in caritate et praepositi consulendo et subditi obtemperando*). Odpověď to bere skoro doslova; P8 může dát tu větu jako citát místo první, kdyby chtěl hlas blíž k případu (pak je XIV, 28 v celku jen jednou v podobě dvou lásek).
+- **Zdroje:** `augustin-bozi-obec`, `augustin-retractationes`, `sep-augustine`.
+- **Jak zapadne:** jako jediný hlas se neptá kdo, ale proč lidé rozhodují: podle toho, co milují. S Marcem souhlasí, že nejde jen o mě; od Platóna se liší tím, že nevede ten, kdo se vyzná, ale ten, kdo slouží. Vyvažuje ho Prótagorás (hlasujte všichni). Plánovaná výhrada (dvě obce jsou spíš o dějinách) tím padá: druhá věta XIV, 28 mluví přímo o tom, kdo má vést.
+
+### Nové citáty (`zdroje.yaml › citaty`, P7)
+
+```yaml
+  - id: vyznani-viii-11-25
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VIII, 11, 25"
+    cesky: "Víc ve mně zmohlo horší, na které jsem byl zvyklý, než lepší, na které zvyklý nebyl."
+    original: "plusque in me valebat deterius inolitum quam melius insolitum"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: bozi-obec-xiv-28
+    osoba: augustin
+    autor: Augustin
+    dilo: Boží obec
+    misto: "XIV, 28"
+    cesky: "Dvě lásky tedy vytvořily dvě obce: pozemskou láska k sobě až k pohrdání Bohem, nebeskou láska k Bohu až k pohrdání sebou."
+    original: "Fecerunt itaque civitates duas amores duo, terrenam scilicet amor sui usque ad contemptum Dei, caelestem vero amor Dei usque ad contemptum sui."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (vyd. B. Dombart a A. Kalb, The Latin Library)"
+    zdroj: augustin-bozi-obec
+```
+
+Testy: nový hlas mění `otazka.spec.ts`, hlavičky profilů (Augustin: cesta a tři otázky; otázka 10 až v celku 12) a katalog hodin; celé `npm test` hned po přidání (plán období, oddíl 8).
