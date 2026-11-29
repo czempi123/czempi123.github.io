@@ -13,7 +13,7 @@ Jak najít a vyprávět scénu a jaký blok k ní dát, aby student rozhodl dř�
 - **Myšlenka má přednost před ozdobou.** Když scéna nabízí další krok argumentu (Lachétova druhá definice, Sókratova námitka o lodích), vezmi ho; když nabízí jen další jméno nebo kulisu, vynech ji.
 - **Sporné vynech,** nejisté zmírni („kolem roku“, „asi“, „prý“). Pochybnosti o pramenech patří do podkladů, ne do textu.
 - **Protivník a pokušitel dostanou nejsilnější verzi.** Kritónovy důvody k útěku jsou dobré důvody, jinak Sókratova odpověď nic neváží.
-- **Co s příběhem děláme my, nepřipisuj filozofovi.** Epiktétos nevyprávěl o senátorovi jako odpověď na námitku rezignace; za odpověď ho bereme my. Piš „Epiktétos k ní má příběh“, ne „na ni odpovídal příběhem“. Stejně tak spojovací věta k jinému mysliteli nesmí tvrdit spor nebo otázku, které nebyly („Proti Epiktétovi tu otázku položil už Aristotelés“).
+- **Co s příběhem děláme my, nepřipisuj filozofovi.** Epiktétos nevyprávěl o senátorovi jako odpověď na námitku rezignace; za odpověď ho bereme my. Piš „Epiktétos k ní má příběh“, ne „na ni odpovídal příběhem“. Stejně tak spojovací věta k jinému mysliteli nesmí tvrdit spor nebo otázku, které nebyly („Proti Epiktétovi tu otázku položil už Aristotelés“). Ani scéna Sporu: „z té věty udělal námitku“ tvrdí, že jeden autor četl druhého; „stejnou námitku vedl“ ne.
 - **Formulace nesmí být silnější než tvrzení v podkladech.** „Velkou část vlády“ není „skoro celou vládu“; porovnej doporučenou formulaci se sloupcem Tvrzení.
 - **Scéna, kde silnější odmítne pomoct nebo kde hrdina křivdu mlčky unese,** dostane hned za sebou otázku pro studenta („Stačila by ti taková odpověď od učitele?“). Student, kterému někdo ubližuje, jinak čte, že se ho nikdo zastat nemá.
 - **Scénu, kterou nese cesta, vyprávěj kratší.** Kapitola dá scénu v pár větách a odkáže na krok cesty, kde ji student prožije celou; citát, který stojí v cestě, z kapitoly vyjmi (Sókratés, Věštba z Delf → cesta 1, krok 3). Tentýž citát stojí v celku nejvýš dvakrát: cesta, portrét a stránka otázky dohromady.
@@ -22,7 +22,7 @@ Jak najít a vyprávět scénu a jaký blok k ní dát, aby student rozhodl dř�
 
 ## Blok pro studenta v kapitole
 
-Každá kapitola portrétu má jeden blok, vybraný podle toho, co scéna nese. Blok stojí **před** tím, co filozof udělal, aby student rozhodl dřív, než to ví.
+Každá kapitola portrétu má jeden blok, vybraný podle toho, co scéna nese. Blok stojí **před** tím, co filozof udělal, aby student rozhodl dřív, než to ví. Srovnání v Odkryj pointu neprozradí a text za blokem drží souvislost i bez odkrytí.
 
 | Scéna nese… | Blok | Příklad |
 | --- | --- | --- |

@@ -9,7 +9,7 @@ Jak vybrat dvě velké myšlenky s vlastním pokusem a postavit výzvu na týden
 - Titulek je teze s pointou v kurzívě. Výklad má dvě až čtyři věty v nejsilnější verzi, bez sloganu (`docs/styl.md`, dvojice 10).
 - Pak otázka v kurzívě, která tezi vystaví protipříkladu („*Platí to všude? Je krutost špatná jen pro toho, komu se špatná zdá?*“), a vlastní pokus: `<MojeStanovisko client:visible id="<osoba>-<tema>" otazka="…" odkaz="/osobnost/<id>/#myslenky" />`.
 - Myšlenka, kterou nese jiný blok (Spor v cestě, stránka velké otázky), se na stránce osobnosti neopakuje.
-- **Mohl by student myšlenkou pohnout?** U každé velké myšlenky a kapitoly se zeptej, jestli by ji student pochopil líp, kdyby něco posunul, přepnul, přetáhl nebo odhadl (Prótagorovo „člověk je měrou“ a Stejný vítr; Parmenidovo „co není, nemůže být“). Prvek patří tam, kde student něco udělá a uvidí myšlenku, kterou by z textu pochopil hůř; ozdoba, body a pohyb bez obsahu ne. Nejdřív hotová komponenta nebo odkaz na kresbu cesty; novou zapiš do plánu větve jako námět pro `atlas-komponenta`, stránka kvůli ní nečeká.
+- **Mohl by student myšlenkou pohnout?** U každé velké myšlenky a kapitoly se zeptej, jestli by ji student pochopil líp, kdyby něco posunul, přepnul, přetáhl nebo odhadl (Prótagorovo „člověk je měrou“ a Stejný vítr; Parmenidovo „co není, nemůže být“). Prvek patří tam, kde student něco udělá a uvidí myšlenku, kterou by z textu pochopil hůř; ozdoba, body a pohyb bez obsahu ne. Nejdřív hotová komponenta nebo odkaz na kresbu cesty; novou zapiš do plánu větve jako námět pro `atlas-komponenta`, stránka kvůli ní nečeká. Totéž u medailonku: aspoň jedno místo, kde student s myšlenkou člověka něco udělá.
 
 ## Zkus to žít
 

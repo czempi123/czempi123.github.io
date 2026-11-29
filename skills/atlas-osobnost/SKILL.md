@@ -40,6 +40,7 @@ Stránka směru a pojmu se řídí stejnými zásadami (scéna, nejsilnější v
 - `skills/atlas-osobnost/references/sablona-mdx.md`: kostra souboru s komponentami a poznámky k ní. Čti v kroku 4.
 - `skills/atlas-osobnost/references/ukazky.md`: úryvky z hotových stránek a jak to nepsat. Čti v kroku 4, když nevíš, jak má scéna nebo nejsilnější verze vypadat.
 - `skills/atlas-osobnost/references/smer.md`: co má navíc stránka směru. Čti navíc k ostatním, když píšeš stránku směru.
+- `skills/atlas-cesta/references/aktivity.md`: katalog aktivit a pravidla pestrosti (11: forma portrétu podle života). Čti v kroku 3.
 - `skills/atlas-cesta/references/citlive-tema.md`: student, kterého se téma bolestně týká (domov v `atlas-cesta`). Čti v kroku 3, když stránka mluví o smrti, nemoci, křivdě, strachu nebo víře.
 
 ## Rychlá kontrola před odevzdáním

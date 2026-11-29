@@ -3,7 +3,7 @@
 Chyby, které se při vyplňování dat osob opakovaly, a jak se jim vyhnout.
 
 - **Dvě věty v „proč“**: „Vedl Akademii. Psal o číslech.“ se nevejde; spoj je, nebo vyber to podstatnější. Zkratky „př. n. l.“ a „n. l.“ větu nekončí, test je pozná.
-- **„Proč“ opakuje atribut** (Zénón: „Stoikové mají jméno podle sloupoví“ a atribut „sloupoví“): na stránce stojí obojí pod sebou. „Proč“ říká myšlenku nebo čin, atribut předmět.
+- **„Proč“ opakuje atribut** (Zénón: „Stoikové mají jméno podle sloupoví“ a atribut „sloupoví“): na stránce stojí obojí pod sebou. „Proč“ říká myšlenku nebo čin, atribut předmět. Než větu napíšeš, porovnej „proč“ s atributem a se vztahy osoby.
 - **Věta končící zkratkou letopočtu** („…konzul roku 63 př. n. l.“): test ji počítá jako nula vět, protože zkratky větu nekončí. Přeformuluj ji tak, aby poslední slovo nebyla zkratka.
 - **Stejné jméno, jiný člověk** (Plútarchos z Athén v BEA o Hypatii, Plútarchos z Chairóneie v datech): vztah zapisuj, až ověříš, o kterého jde.
 - **Rok u místa bez `priblizne`**, když ho má osoba přibližný: test `kontrolaCasu` pak hlásí rok mimo život.

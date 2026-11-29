@@ -40,3 +40,5 @@ Platí od celku 11. Hotová antika se podle nich nepřepisuje; to je fáze 5 (`d
 12. Aspoň jednou v cestě totéž znovu po výkladu, aby student viděl vlastní posun; kde to jde, příběh na pokračování přes všechny kroky.
 13. Každý typ stránky (i směr, tradice, období) má místo k činu aspoň jednou za 250 slov.
 14. Důvod jít dál, který není povinnost: sbírka v deníku, vstupy na pět minut (pokusy) viditelné z Domů, volba, kudy cestou jít.
+
+Každá aktivita navíc projde čtyřmi otázkami (autor, 12. 11. 2026): odnese si student něco, přemýšlí sám, zůstává otevřená, chtěl by ji udělat, i kdyby nemusel.

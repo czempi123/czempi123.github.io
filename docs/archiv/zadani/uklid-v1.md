@@ -119,3 +119,21 @@ Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander). Krok R větve uklid-v1
 
 Pak se zastav a napiš mi verdikt, nálezy, kde jsi váhal, otázky (jestli nějaké jsou) a celý prompt dalšího kroku s modelem a úsilím.
 ```
+
+## Zadání O (provedeno 29. 11. 2026)
+
+Model **Opus 5.5 · medium**, v novém chatu projektu Atlas filozofie s Desktop Commanderem na Macu. Opravy jsou krátké doplňky podle hotových návrhů; Claude Code by je zvládl taky, chat ale rovnou připraví Uzavření, které musí běžet v chatu.
+
+```text
+Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander). Krok O větve uklid-v1: opravy nálezů revize R. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit); archiv nečti.
+
+0. git switch uklid-v1 a git status (nesledované jen Claude outputs/ a „Atlas myšlení — kritika, architektura a plán vývoje.md“). Přečti CLAUDE.md, docs/pouceni.md (rozcestník), v docs/plany/uklid-v1.md oddíly Co platí, Uzavření a Po R (odpovědi 14 a 15) a v docs/revize/uklid-v1-2026-11-29.md oddíly 6 a 8.
+
+1. Oprav nálezy z oddílu 8 záznamu podle návrhů tam: při odpovědi 15 prázdné všech dvanáct, při „jen střední“ nálezy 1 až 5. Každou referenci a SKILL.md otevři jen v místě, které nález jmenuje (řádek, oddíl). Doplňuj doslova to, co chybí; pravidlo z části poučení vezmi z docs/pouceni/<část>.md (číslo řádku je v nálezu) a zkrať jen spojovací slova. Nález 1: odstavec čtyř otázek doslova z skills/atlas-obdobi/references/rozpis-aktivit.md:36 do skills/atlas-cesta/references/aktivity.md › Pravidla pestrosti, v rozpis-aktivit.md místo něj odkaz. Nález 4: SKILL.md atlas-osobnost musí zůstat do 8 000 B; když se řádek nevejde, zkrať spojovací slova v jiném řádku Reference, ne pravidlo. Kde návrh nesedí s tím, co v souboru najdeš, zvol nejlepší cestu a zapiš to do Po O.
+
+2. Kontroly: npx vitest run tests/data/skilly.test.ts zelený; wc -c skills/*/SKILL.md nejvýš 8 000 B; node scripts/pravidla.mjs --porovnej docs/revize/uklid-v1-pravidla-pred.tsv a u každého řádku navíc proti 41 z R zapiš do Po O, co se změnilo; git diff main --stat -- src public prázdný; každá cesta v repozitáři v souborech změněných v O existuje. npm test celé jednou před posledním commitem, na pozadí s výstupem do souboru.
+
+3. Do plánu Po O (co se změnilo kde, nad čím jsi váhal, otázky s doporučením a prázdnou odpovědí, jestli nějaké jsou) a plné zadání Uzavření s modelem a úsilím: Opus 5.5 · medium, jen v chatu projektu (karta propose_skills se ukáže jen tam), s Desktop Commanderem. Uzavření: otázka na schválení větve, kterou zodpoví jen autor; po schválení sloučení uklid-v1 do main (GitHub jen na pokyn autora); návrhy skillů nástrojem propose_skills po třech v pořadí z oddílu 6 záznamu revize (atlas-obdobi jako nový, ostatní jako úprava celým zněním SKILL.md z repozitáře; atlas-zkouska podle odpovědi 14); references karta nenese, zůstávají v repozitáři; plán do docs/archiv/plany/, provedená zadání do docs/archiv/zadani/uklid-v1.md, řádek v docs/plan.md a stav v docs/plan-vetve.md; další krok je Zadání Z v docs/plany/stredovek.md. Zadání O do docs/archiv/zadani/uklid-v1.md, Po R do docs/archiv/plany/uklid-v1-po-R.md s řádkem odkazu; plán pod 35 kB. Stav v docs/plan-vetve.md. Commit česky. Do Projektu Claude (Projects › project_write) docs/plany/uklid-v1.md a docs/plan-vetve.md, pokud se změnily. Projekt měl v R oba soubory ještě ve znění před D: porovnej project_read u docs/plan.md, docs/plany/kurikulum.md, docs/plany/stredovek.md, docs/plany/stredovek-obsah.md a docs/plany/po-auditu.md s repozitářem (stačí hledat větu, kterou D přidal) a nahraj ty, které se liší. Na GitHub nic, do účtu nic.
+
+Pak se zastav a napiš mi, co se změnilo, kde jsi váhal, otázky (jestli nějaké jsou) a celý prompt Uzavření s modelem a úsilím.
+```

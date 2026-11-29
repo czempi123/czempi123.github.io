@@ -33,4 +33,4 @@ Pravidla pestrosti mají domov ve `skills/atlas-cesta/references/aktivity.md` �
 - pravidlo 1: v rozpisu každé cesty aspoň čtyři druhy aktivit a jedna hračka, žádný formát víc než dvakrát;
 - pravidla 4 a 11: sousední stránky osob se liší malou aktivitou a portrét má formu podle života.
 
-Každá aktivita navíc projde čtyřmi otázkami (autor, 12. 11. 2026): odnese si student něco, přemýšlí sám, zůstává otevřená, chtěl by ji udělat, i kdyby nemusel.
+Každá aktivita navíc projde čtyřmi otázkami autora: `skills/atlas-cesta/references/aktivity.md` › Pravidla pestrosti, poslední odstavec.

@@ -65,12 +65,12 @@ Všechny kroky běží v chatu projektu Atlas filozofie s Desktop Commanderem na
 | P | `docs/pouceni.md` na rozcestník a tři části, každé pravidlo i ve skillu | Fable 5.2 · high | hotovo 29. 11. 2026 (Po P) |
 | D | Plány, `CLAUDE.md`, `docs/plan.md` › Sada skillů, filmy osobností do repozitáře, starší rozhodnutí do archivu, test velikosti skillů | Opus 5.5 · medium | hotovo 29. 11. 2026 (Po D) |
 | R | Kontrola: seznam pravidel před a po, velikosti, odkazy, beze změny `src` | Fable 5.2 · high, nový chat | hotovo 29. 11. 2026 (Po R): po opravách |
-| O | Opravy dvanácti nálezů R (doplňky ve `skills/`) | Opus 5.5 · medium | na řadě (Zadání O) |
-| Uzavření | Schválení, sloučení, návrhy devíti skillů do účtu nástrojem `propose_skills` | Opus 5.5 · medium, jen v chatu | čeká |
+| O | Opravy dvanácti nálezů R (doplňky ve `skills/`) | Opus 5.5 · medium | hotovo 29. 11. 2026 (Po O) |
+| Uzavření | Schválení, sloučení, návrhy osmi skillů do účtu nástrojem `propose_skills` (bez `atlas-zkouska`, otázka 14) | Opus 5.5 · medium, jen v chatu | na řadě (Zadání Uzavření) |
 
 **Proč v tomhle pořadí.** S1 a S2 nesou nová pravidla pro celek 11 a S2 odkazuje na katalog ze S1. S3 je mechaničtější. P přijde po skillech, aby pravidla z poučení šla do už uklizených references. D popisuje výsledek, proto až po P. R běží v novém chatu, aby kontrola nehodnotila vlastní práci.
 
-Popis hotových kroků S1 až P je v `docs/archiv/plany/uklid-v1-kroky-S1-az-P.md`; Po S1, Po S2, Po S3, Po P a Po D v `docs/archiv/plany/uklid-v1-po-<krok>.md`, provedená zadání v `docs/archiv/zadani/uklid-v1.md`, záznam revize R v `docs/revize/uklid-v1-2026-11-29.md`.
+Popis hotových kroků S1 až P je v `docs/archiv/plany/uklid-v1-kroky-S1-az-P.md`; Po S1, Po S2, Po S3, Po P, Po D a Po R v `docs/archiv/plany/uklid-v1-po-<krok>.md`, provedená zadání v `docs/archiv/zadani/uklid-v1.md`, záznam revize R v `docs/revize/uklid-v1-2026-11-29.md`.
 
 ### D: plány a `CLAUDE.md`
 
@@ -141,45 +141,75 @@ Prázdná odpověď znamená souhlas s doporučením.
 
 ## Po R
 
-Hotovo 29. 11. 2026 (Opus 5.5 s Desktop Commanderem na Macu; zadání doporučovalo Fable 5.2 · high v novém chatu, R běžel v novém chatu). Záznam revize je v `docs/revize/uklid-v1-2026-11-29.md`, skripty v `Claude outputs/uklid-R/`. Zadání R je v `docs/archiv/zadani/uklid-v1.md`, Po S1 a Po D v `docs/archiv/plany/uklid-v1-po-S1.md` a `uklid-v1-po-D.md`.
+Hotovo 29. 11. 2026, verdikt po opravách; celé znění je v `docs/archiv/plany/uklid-v1-po-R.md` (odpovědi 14 a 15 zůstaly prázdné: souhlas s doporučením).
 
-**Verdikt: po opravách.** Úklid drží: všech 41 řádků, které `--porovnej` hlásí, drží totéž (jen odkaz nebo tučné písmo), všech 71 dvojic „jiným zněním“ drží jádro, test skillů chybu chytá, `src` a `public` beze změny, 27 neexistujících cest jsou staré cesty v záznamech, soubory, které vzniknou, nebo záměrné. `npm test`: 945 prošlo, i `herna-k4.spec.ts:230`. Dvanáct nálezů (pět středních, sedm nízkých) jsou doplňky ve `skills/`; střední se týkají toho, co skill podá sezení celku 11: čtyři otázky autora k aktivitám, blok Video a rozpis aktivit v `atlas-cesta`, forma portrétu podle života v `atlas-osobnost`, prvek k pohnutí na medailonku.
+## Po O
 
-**Co se změnilo:**
+Hotovo 29. 11. 2026 (Opus 5.5 · medium s Desktop Commanderem na Macu, v chatu projektu). Odpovědi 14 a 15 prázdné: opraveno všech dvanáct nálezů z oddílu 8 záznamu R a `atlas-zkouska` do účtu nepůjde. Zadání O je v `docs/archiv/zadani/uklid-v1.md`, výstup `--porovnej` v `Claude outputs/uklid-O-porovnej.txt`, `npm test` v `Claude outputs/uklid-O-npm-test.log`.
 
-- Úvodní věta v `skills/atlas-komponenta/references/kontrolni-seznam.md` a `vzor-komponenty.md` (jediné dvě reference bez ní).
-- Sloučená dvě znění téhož: `skills/atlas-data/references/caste-pasti.md:24` odkazuje na Stejné jméno, jiný člověk (řádek 8) místo opakovaného Plútarcha; `skills/atlas-komponenta/references/pasti-ostrovu.md:18` odkazuje na `caste-pasti.md` › Přeskládání po hydrataci; `skills/atlas-cesta/references/stranky.md:20` bez dvou vět, které opakovaly řádky 11 a 12 (Nejdřív odpověď, Poznal by se v tom?). Pravidla v částech poučení zůstala doslova.
-- Plán: Po S1 a Po D do archivu, Po R a Zadání O; `docs/plan-vetve.md` stav větve.
+**Co se změnilo** (číslo nálezu z oddílu 8):
+
+1. `skills/atlas-cesta/references/aktivity.md` › Pravidla pestrosti: odstavec čtyř otázek autora doslova na konec oddílu; v `skills/atlas-obdobi/references/rozpis-aktivit.md` místo něj odkaz (jeden domov).
+2. `skills/atlas-cesta/SKILL.md`, krok 5: blok Video (film celku z kroku V) → `skills/atlas-komponenta/references/video.md`.
+3. Tamtéž, krok 3: má-li plán období rozpis aktivit, cesta z něj vyjde a katalogem ho jen zkontroluje.
+4. `skills/atlas-osobnost/SKILL.md` › Reference: řádek na `aktivity.md` (pravidlo 11, forma portrétu podle života), čti v kroku 3. Vešel se bez zkracování jiného řádku.
+5. `skills/atlas-osobnost/references/velke-myslenky.md:12`: totéž u medailonku.
+6. `skills/atlas-cesta/references/bloky-obraz-a-hry.md:5`: „a co vědci změnili“ a „Ověř ve studii, s čím se srovnává…“ (obsah 15, 17).
+7. `skills/atlas-osobnost/references/pribeh.md:16`: věta o scéně Sporu (obsah 11); z `skills/atlas-cesta/references/bloky-uvazovani.md` › Spor odkaz na ni.
+8. `pribeh.md:25`: srovnání v Odkryj pointu neprozradí a text za blokem drží souvislost (bloky 7).
+9. `skills/atlas-cesta/references/bloky-konec.md:9`: studie případu Návratu patří do listu pro učitele (obsah 106).
+10. `skills/atlas-data/references/caste-pasti.md:6`: „proč“ porovnat s atributem a se vztahy osoby (technika 47).
+11. `skills/atlas-komponenta/references/caste-pasti.md:5` (každý text z dat v obalu bloku, technika 147), `:12` (skripty do `scripts/`, snímky do `Claude outputs/`, jen jednorázové pokusy do `/tmp`, technika 13), `:18` (tabulátor na dvou výškách okna a `scripts/kontrola-fokus.mjs`, technika 21), `:23` (rezerva na dotahy, 390 px, technika 151); `video.md:9` (konec jen jednou a jen po stavu 1 nebo 3, `poZprave`, technika 185), `video.md:12` (obrázek bloku na stránce bez Pramenů nese licenci, `tests/e2e/obrazky-licence.spec.ts`, technika 179); `stranky-z-dat.md:7` (návrat odkazu zapiš do plánu, bloky 90).
+12. `skills/atlas-komponenta/SKILL.md`, krok 1: popis aktivity v `skills/atlas-cesta/references/aktivity.md`.
+
+**Kontroly.** `tests/data/skilly.test.ts` 12 zelených. `wc -c`: `atlas-cesta` 6 650 B, `atlas-osobnost` 7 933 B, `atlas-komponenta` 6 995 B, ostatní beze změny (nejvíc `atlas-psani` 7 954 B). `git diff main --stat -- src public` prázdný. Cesty v repozitáři ve změněných souborech existují; skript hlásil jen `docs/podklady/…`, zástupný výpis v textu. `npm test` celé: kontrola typů 0 chyb, Vitest 1 698, Playwright 945 prošlo (10,6 min).
+
+**`--porovnej`: 54 řádků místo 41.** Těch 13 navíc jsou řádky, ke kterým O připsal větu nebo půlku pravidla, takže se doslova nenajdou. Staré znění je v novém celé, obsah se změnil jen u `test-results/`:
+
+| Řádek ze seznamu před | Kde je teď | Co přibylo |
+| --- | --- | --- |
+| `atlas-cesta/SKILL.md:87` Spor | `atlas-cesta/references/bloky-uvazovani.md:13` | odkaz na `pribeh.md` (7) |
+| `atlas-cesta/SKILL.md:90` Studie a graf | `atlas-cesta/references/bloky-obraz-a-hry.md:5` | co vědci změnili, ověř srovnání (6) |
+| `atlas-cesta/SKILL.md:124` Případ | `atlas-cesta/references/bloky-konec.md:9` | studie do listu pro učitele (9) |
+| `atlas-data/SKILL.md:99` „Proč“ opakuje atribut | `atlas-data/references/caste-pasti.md:6` | porovnej se vztahy (10) |
+| `atlas-komponenta/SKILL.md:59` Nezlomitelná mezera | `atlas-komponenta/references/caste-pasti.md:5` | „delší text“ → každý text z dat v obalu bloku (11) |
+| `atlas-komponenta/SKILL.md:66` Playwright | `atlas-komponenta/references/caste-pasti.md:12` | `/tmp` → `scripts/` a `Claude outputs/`, `/tmp` jen jednorázově (11; mění obsah) |
+| `atlas-komponenta/SKILL.md:72` Pevná lišta | `atlas-komponenta/references/caste-pasti.md:18` | tabulátor, `kontrola-fokus.mjs` (11) |
+| `atlas-komponenta/SKILL.md:77` Popisky v SVG | `atlas-komponenta/references/caste-pasti.md:23` | rezerva na dotahy, 390 px (11) |
+| `atlas-komponenta/SKILL.md:99` Konec videa | `atlas-komponenta/references/video.md:9` | jen jednou, stav 1 nebo 3, `poZprave` (11) |
+| `atlas-komponenta/SKILL.md:102` Náhledy s licencí | `atlas-komponenta/references/video.md:12` | obecné pravidlo licence a test (11) |
+| `atlas-komponenta/SKILL.md:110` Odkaz na novou stránku | `atlas-komponenta/references/stranky-z-dat.md:7` | návrat odkazu do plánu (11) |
+| `atlas-osobnost/SKILL.md:57` Co s příběhem děláme my | `atlas-osobnost/references/pribeh.md:16` | scéna Sporu (7) |
+| `atlas-osobnost/SKILL.md:88` Mohl by student pohnout | `atlas-osobnost/references/velke-myslenky.md:12` | medailonek (5) |
+
+Seznam před (`docs/revize/uklid-v1-pravidla-pred.tsv`) zůstal beze změny; těch 54 je nový výchozí stav pro příští úpravu skillů.
 
 **Nad čím jsem váhal:**
 
-1. **Verdikt „po opravách“, ne „připraveno“.** Žádné pravidlo nechybí a nálezy jsou krátké. Střední nálezy ale padnou hned na první krok celku 11 (cesta 10 začíná filmem, portrét Augustina má být zpověď), a návrhy do účtu by je nesly dál; opravit je před Uzavřením stojí jeden krátký krok.
-2. **Hranice „podstatná půlka“.** Za nález jsem bral půlku, kterou sezení při psaní potřebuje k činu (ověř, zapiš, porovnej s), ne příklad nebo důvod. 57 dvojic drží celé pravidlo, 14 ne.
-3. **Slučoval jsem jen opakování v témže skillu**, kde jedno znění celé obsahuje druhé. Pravidlo a jeho položka v seznamu chyb (`caste-chyby.md`) jsem nechal: seznam se čte před revizí jako kontrola.
-4. **Po S1 do archivu.** Zadání ho nechávalo „pro R“; R ho přečetl, a plán tak klesl pod 35 kB i s Po R a zadáním O.
-5. **`atlas-zkouska` bez návrhu do účtu.** S3 ji přenesl z účtu beze změny a větev ji nezměnila; karta by ukázala totéž (otázka 14).
+1. **`/tmp` v nálezu 11.** Poučení (technika 13) `/tmp` nezná, R navrhl jednorázové pokusy do `/tmp` nechat. Nechal jsem je podle R: pokus, který autor nemá vidět, nepatří do `Claude outputs/` a do `scripts/` už vůbec ne.
+2. **Odkaz ze Sporu (nález 7)** jsem připsal na konec odstavce Spor, ne jako nový řádek: pravidlo má jeden domov v `pribeh.md` a Spor ho jen jmenuje.
+3. **Nález 10 jako věta navíc**, ne vložení do titulku řádku: titulek „„Proč“ opakuje atribut“ popisuje past, jak se stala; porovnání se vztahy je rada, jak se jí vyhnout.
+4. **Nález 11, technika 147.** „Delší text z dat“ jsem nahradil „text z dat“ s výčtem z poučení. Výjimka pro krátký text tím zmizela; poučení ji nemá a past u Hypatie vznikla právě u krátké věty.
+5. **Velikost `atlas-osobnost`.** Řádek se vešel (7 933 B, rezerva 67 B). Příští doplněk do `SKILL.md` už bude muset něco zkrátit nebo přesunout do reference.
 
-**Otázky** (prázdná odpověď znamená souhlas s doporučením):
+**Otázky:** žádné.
 
-14. **Návrh `atlas-zkouska` do účtu vynechat?** V repozitáři je shodná s účtem. Doporučení: vynechat, návrhů bude osm (třetí karta `atlas-data` a `atlas-overeni`). Jinak napiš „i zkouška“.
-    Odpověď:
-15. **V O opravit všech dvanáct nálezů, i nízké?** Doporučení: ano; každý je jedna věta, do `SKILL.md` sahají nálezy 2, 3, 4 a 12 a těsně je jen u 4 (`atlas-osobnost`, rezerva 204 B). Jinak napiš „jen střední“ a nízké zůstanou v záznamu revize pro příští úpravu skillů.
-    Odpověď:
+## Zadání Uzavření
 
-## Zadání O
-
-Model **Opus 5.5 · medium**, v novém chatu projektu Atlas filozofie s Desktop Commanderem na Macu. Opravy jsou krátké doplňky podle hotových návrhů; Claude Code by je zvládl taky, chat ale rovnou připraví Uzavření, které musí běžet v chatu.
+Model **Opus 5.5 · medium**, v novém chatu projektu Atlas filozofie s Desktop Commanderem na Macu. Jen v chatu: karta `propose_skills` se v Claude Code neukáže.
 
 ```text
-Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander). Krok O větve uklid-v1: opravy nálezů revize R. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit); archiv nečti.
+Na Macu (/Users/vojtechczempka/Atlas, Desktop Commander). Uzavření větve uklid-v1. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit); archiv nečti.
 
-0. git switch uklid-v1 a git status (nesledované jen Claude outputs/ a „Atlas myšlení — kritika, architektura a plán vývoje.md“). Přečti CLAUDE.md, docs/pouceni.md (rozcestník), v docs/plany/uklid-v1.md oddíly Co platí, Uzavření a Po R (odpovědi 14 a 15) a v docs/revize/uklid-v1-2026-11-29.md oddíly 6 a 8.
+0. git switch uklid-v1 a git status (nesledované jen Claude outputs/ a „Atlas myšlení — kritika, architektura a plán vývoje.md“). Přečti CLAUDE.md a v docs/plany/uklid-v1.md oddíly Co platí, Uzavření a Po O; v docs/revize/uklid-v1-2026-11-29.md oddíl 6.
 
-1. Oprav nálezy z oddílu 8 záznamu podle návrhů tam: při odpovědi 15 prázdné všech dvanáct, při „jen střední“ nálezy 1 až 5. Každou referenci a SKILL.md otevři jen v místě, které nález jmenuje (řádek, oddíl). Doplňuj doslova to, co chybí; pravidlo z části poučení vezmi z docs/pouceni/<část>.md (číslo řádku je v nálezu) a zkrať jen spojovací slova. Nález 1: odstavec čtyř otázek doslova z skills/atlas-obdobi/references/rozpis-aktivit.md:36 do skills/atlas-cesta/references/aktivity.md › Pravidla pestrosti, v rozpis-aktivit.md místo něj odkaz. Nález 4: SKILL.md atlas-osobnost musí zůstat do 8 000 B; když se řádek nevejde, zkrať spojovací slova v jiném řádku Reference, ne pravidlo. Kde návrh nesedí s tím, co v souboru najdeš, zvol nejlepší cestu a zapiš to do Po O.
+1. Schválení: zeptej se mě, jestli větev schvaluji (odpovím jen já; bez schválení nic neslučuj, jen zapiš stav do plánu a skonči). Ve stejné otázce se zeptej, jestli smíš z Projektu Claude smazat docs/plany/uklid-v1.md (po archivaci podle něj už nikdo nepracuje). Po schválení: git switch main a git merge --no-ff uklid-v1 s českou zprávou. Na GitHub nic bez mého pokynu.
 
-2. Kontroly: npx vitest run tests/data/skilly.test.ts zelený; wc -c skills/*/SKILL.md nejvýš 8 000 B; node scripts/pravidla.mjs --porovnej docs/revize/uklid-v1-pravidla-pred.tsv a u každého řádku navíc proti 41 z R zapiš do Po O, co se změnilo; git diff main --stat -- src public prázdný; každá cesta v repozitáři v souborech změněných v O existuje. npm test celé jednou před posledním commitem, na pozadí s výstupem do souboru.
+2. Návrhy skillů nástrojem propose_skills, tři volání po třech v pořadí z oddílu 6 záznamu revize: (1) atlas-obdobi, atlas-cesta, atlas-psani; (2) atlas-revize, atlas-osobnost, atlas-komponenta; (3) atlas-data, atlas-overeni. atlas-obdobi jako nový skill, ostatní jako úprava (improvement) celým zněním SKILL.md z repozitáře (skillMd, ne edits); název a popis z frontmatteru. atlas-zkouska ne (odpověď 14: v repozitáři je shodná s účtem). References karta nenese a zůstávají v repozitáři; SKILL.md na ně odkazuje cestou skills/<skill>/references/. Před voláním ověř wc -c skills/*/SKILL.md nejvýš 8 000 B.
 
-3. Do plánu Po O (co se změnilo kde, nad čím jsi váhal, otázky s doporučením a prázdnou odpovědí, jestli nějaké jsou) a plné zadání Uzavření s modelem a úsilím: Opus 5.5 · medium, jen v chatu projektu (karta propose_skills se ukáže jen tam), s Desktop Commanderem. Uzavření: otázka na schválení větve, kterou zodpoví jen autor; po schválení sloučení uklid-v1 do main (GitHub jen na pokyn autora); návrhy skillů nástrojem propose_skills po třech v pořadí z oddílu 6 záznamu revize (atlas-obdobi jako nový, ostatní jako úprava celým zněním SKILL.md z repozitáře; atlas-zkouska podle odpovědi 14); references karta nenese, zůstávají v repozitáři; plán do docs/archiv/plany/, provedená zadání do docs/archiv/zadani/uklid-v1.md, řádek v docs/plan.md a stav v docs/plan-vetve.md; další krok je Zadání Z v docs/plany/stredovek.md. Zadání O do docs/archiv/zadani/uklid-v1.md, Po R do docs/archiv/plany/uklid-v1-po-R.md s řádkem odkazu; plán pod 35 kB. Stav v docs/plan-vetve.md. Commit česky. Do Projektu Claude (Projects › project_write) docs/plany/uklid-v1.md a docs/plan-vetve.md, pokud se změnily. Projekt měl v R oba soubory ještě ve znění před D: porovnej project_read u docs/plan.md, docs/plany/kurikulum.md, docs/plany/stredovek.md, docs/plany/stredovek-obsah.md a docs/plany/po-auditu.md s repozitářem (stačí hledat větu, kterou D přidal) a nahraj ty, které se liší. Na GitHub nic, do účtu nic.
+3. Archiv a stav (v main po sloučení): git mv docs/plany/uklid-v1.md docs/archiv/plany/uklid-v1.md; zadání Uzavření jako provedené do docs/archiv/zadani/uklid-v1.md; v docs/plan.md › Stav po úklidu datum schválení a sloučení; v docs/plan-vetve.md řádek uklid-v1 „hotovo, schváleno, sloučeno“ s cestou do archivu a v Dalších větvích v pořadí na řadě středověk krokem Z (docs/plany/stredovek.md › Zadání Z). Odkazy na docs/plany/uklid-v1.md jinde v repozitáři (grep, mimo docs/archiv/) přepiš na archiv. Kontroly: npx vitest run tests/data/skilly.test.ts zelený, každá cesta v souborech změněných v Uzavření existuje. Commit česky.
 
-Pak se zastav a napiš mi, co se změnilo, kde jsi váhal, otázky (jestli nějaké jsou) a celý prompt Uzavření s modelem a úsilím.
+4. Do Projektu Claude (Projects › project_write) docs/plan.md a docs/plan-vetve.md; docs/plany/uklid-v1.md z Projektu smaž jen po mém souhlasu z bodu 1. Do účtu nic kromě karet, na GitHub nic.
+
+Pak se zastav a napiš mi, co se změnilo, kde jsi váhal, otázky (jestli nějaké jsou) a celé Zadání Z z docs/plany/stredovek.md s modelem a úsilím.
 ```

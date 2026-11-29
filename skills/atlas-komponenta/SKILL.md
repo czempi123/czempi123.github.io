@@ -9,7 +9,7 @@ Komponenta je hotová, když ji autor vloží do MDX jedním řádkem, student j
 
 ## Postup
 
-1. **Přečti** `docs/design.md` (Tokeny, Papír, Pohyb, Komponenty, Přístupnost) a `skills/atlas-komponenta/references/papir-a-pohyb.md`, `docs/plan.md` (tabulka bloků v oddílu Mechanismy učení), podobné hotové ostrovy v `src/components/` a sdílenou logiku v `src/lib/`. Nejdřív hledej, co už existuje (deník, letopočty, časová logika mapy); nic nepiš dvakrát.
+1. **Přečti** `docs/design.md` (Tokeny, Papír, Pohyb, Komponenty, Přístupnost) a `skills/atlas-komponenta/references/papir-a-pohyb.md`, `docs/plan.md` (tabulka bloků v oddílu Mechanismy učení) a popis aktivity v `skills/atlas-cesta/references/aktivity.md`, podobné hotové ostrovy v `src/components/` a sdílenou logiku v `src/lib/`. Nejdřív hledej, co už existuje (deník, letopočty, časová logika mapy); nic nepiš dvakrát.
 2. **Navrhni rozhraní** dřív než kód: props, sloty/snippety pro MDX, co blok ukládá (deník, localStorage) a jak vypadá stav po obnovení stránky. Jednu ukázku použití v MDX napiš hned na začátek souboru komponenty jako komentář.
 3. **Logiku odděl do `src/lib/`** jako čisté funkce bez DOM a Astra (vyhodnocení, převody, formátování). Ty dostanou jednotkové testy ve Vitestu.
 4. **Postav ostrov** podle `skills/atlas-komponenta/references/vzor-komponenty.md`: Svelte 5 (runes), jen tokeny, barva období přes třídu `obdobi-N`, fokus jen při klávesnici, dotykové cíle aspoň 44 px, pohyb vypnutý při omezeném pohybu.
