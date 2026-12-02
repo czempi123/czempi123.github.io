@@ -22,6 +22,12 @@ async function odpovez(blok) {
   if (await tl('Tohle je můj tah').count()) {
     await blok.locator('.karta').nth(1).click();
     await tl('Tohle je můj tah').click();
+  } else if (await tl('Tohle je moje věta').count()) {
+    // Úryvek s otázkou: první věta, důvod přeskočit, odkrýt odpovídající věty.
+    await blok.locator('.veta').first().click();
+    await tl('Tohle je moje věta').click();
+    if (await tl('Pokračovat').count()) await tl('Pokračovat').click();
+    await tl('Ukázat odpovídající věty').click();
   } else if (await tl('Mám roztříděno').count()) {
     const sem = blok.getByRole('button', { name: /^Dát sem kartu/ });
     for (let i = 0; (await sem.count()) > 0 && i < 20; i++) await sem.nth(i % 3).click({ force: true });

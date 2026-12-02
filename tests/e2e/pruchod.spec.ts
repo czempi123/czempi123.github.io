@@ -29,6 +29,15 @@ async function odpovez(blok: Locator): Promise<string> {
     await tlacitko('Tohle je můj tah').click();
     return 'volba';
   }
+  if (await tlacitko('Tohle je moje věta').count()) {
+    // Úryvek s otázkou: první věta, důvod přeskočit, odkrýt odpovídající věty.
+    await blok.locator('.veta').first().click();
+    await tlacitko('Tohle je moje věta').click();
+    if (await tlacitko('Pokračovat').count()) await tlacitko('Pokračovat').click();
+    await tlacitko('Ukázat odpovídající věty').click();
+    await expect(blok.locator('.veta--odpovida').first()).toBeVisible();
+    return 'uryvek';
+  }
   if (await tlacitko('Mám roztříděno').count()) {
     const sem = blok.getByRole('button', { name: /^Dát sem kartu/ });
     for (let i = 0; (await sem.count()) > 0 && i < 20; i++) await sem.nth(i % 3).click({ force: true });

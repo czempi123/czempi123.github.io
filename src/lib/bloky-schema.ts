@@ -69,6 +69,11 @@ export const BlokVolba = z
      * Pro otázky, u kterých by důvod byl zpověď (cesta 4: „Co ti tehdy chybělo?“).
      */
     bezDuvodu: z.boolean().default(false),
+    /**
+     * Citlivá volba (celek 11, odpověď 8 po P6): `ukladat: false` vypne zápis do deníku, uložený stav bloku i aktivitu
+     * (Pokračuj, sčítání v deníku). Odpověď žije jen v otevřené stránce; po obnovení blok začne znovu.
+     */
+    ukladat: z.boolean().default(true),
   })
   .strict()
   .refine((b) => !b.coUdelal || b.moznosti.filter((m) => m.jeho).length === 1, {
@@ -618,10 +623,61 @@ export const BlokVideo = z
     message: 'Pramen citátu v části patří i do zdroje videa (Prameny stránky).',
   });
 
-export const Blok = z.union([BlokVolba, BlokZmena, BlokSpor, BlokRoztrid, BlokArgument, BlokNavrat, BlokSerad, BlokKdoRekl, BlokTipni, BlokKde, BlokDoplnit, BlokPary, BlokPravy, BlokSlabe, BlokKdoBy, BlokVideo]);
+/**
+ * Úryvek s otázkou (celek 11, K1; podklady docs/podklady/celek-11.md › d): úryvek z pramene složený z vět, každá jde
+ * označit. Student hledá větu, která odpovídá na otázku; každá věta má vlastní zpětnou vazbu s důvodem a odpovídající
+ * věty jsou jedna až tři. Po první označené větě nepovinně „Proč zrovna tahle?“ z nabídky důvodů. Na konci se
+ * odpovídající věty zvýrazní a přijde věta Co z toho plyne. Do deníku jde jen první označená věta.
+ */
+export const VetaUryvku = z
+  .object({
+    /** věta, jak ji student čte (vlastní převod) */
+    text: Text,
+    /** místo v díle („II, 8, 16“), ukáže se po odkrytí */
+    misto: Text,
+    /** věta odpovídá na otázku bloku */
+    odpovida: z.boolean().default(false),
+    /** zpětná vazba k této větě: důvod, nikdy jen „správně“ nebo „špatně“ */
+    zpetna: Text,
+    /** za větou je vynechané místo „…“ */
+    vypustka: z.boolean().default(false),
+    /** věta otevírá nový odstavec úryvku */
+    odstavec: z.boolean().default(false),
+    /** původní znění (začátek věty) pro učitele; student ho nevidí */
+    original: Text.optional(),
+  })
+  .strict();
+
+export const BlokUryvek = z
+  .object({
+    druh: z.literal('uryvek'),
+    ...zaklad,
+    /** řádek nad úryvkem: kdo píše, kdy a komu */
+    uvod: Text,
+    /** autor a místo v díle pod řádkem uvod („Augustin, Vyznání II, 8, 16 – II, 9, 17“) */
+    dilo: Text,
+    vety: z.array(VetaUryvku).min(3).max(14),
+    /** „Proč zrovna tahle?“: dva až tři důvody na výběr po první označené větě (nepovinné) */
+    duvody: z.array(Text).min(2).max(3).optional(),
+    /** věta Co z toho plyne po odkrytí */
+    coPlyne: Text,
+    /** odkud je převod (vlastní převod z latiny, podle čeho) */
+    preklad: Text,
+  })
+  .strict()
+  .refine((b) => {
+    const n = b.vety.filter((v) => v.odpovida).length;
+    return n >= 1 && n <= 3;
+  }, { message: 'Úryvek s otázkou má jednu až tři odpovídající věty (odpovida: true).' })
+  .refine((b) => !b.vety.at(-1)?.vypustka, { message: 'Úryvek nekončí výpustkou: poslední věta nemá vypustka: true.' })
+  .refine((b) => b.zdroje.length > 0, { message: 'Úryvek s otázkou potřebuje pramen (zdroje).' });
+
+export const Blok = z.union([BlokVolba, BlokUryvek, BlokZmena, BlokSpor, BlokRoztrid, BlokArgument, BlokNavrat, BlokSerad, BlokKdoRekl, BlokTipni, BlokKde, BlokDoplnit, BlokPary, BlokPravy, BlokSlabe, BlokKdoBy, BlokVideo]);
 
 export type TBlokVolba = z.infer<typeof BlokVolba>;
 export type TBlokZmena = z.infer<typeof BlokZmena>;
+export type TBlokUryvek = z.infer<typeof BlokUryvek>;
+export type TVetaUryvku = z.infer<typeof VetaUryvku>;
 export type TBlokSpor = z.infer<typeof BlokSpor>;
 export type TBlokRoztrid = z.infer<typeof BlokRoztrid>;
 export type TBlokArgument = z.infer<typeof BlokArgument>;
