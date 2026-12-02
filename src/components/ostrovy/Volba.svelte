@@ -37,16 +37,18 @@
   let cerstve = $state(false);
   let oblast = $state<HTMLElement>();
   let zpetna = $derived(potvrzeno && vyber !== null ? zpetnaVolby(blok, vyber, filozof) : null);
+  /** Ukládá se, dokud blok výslovně neřekne ukladat: false (blok z mezipaměti obsahu výchozí hodnotu nemusí mít). */
+  const uklada = $derived(blok.ukladat !== false);
 
   onMount(() => {
-    if (!blok.ukladat) return;
+    if (!uklada) return;
     const s = platnyStavVolby(stavBloku(id), blok.moznosti.length);
     if (s) ({ vyber, proc, potvrzeno } = s);
   });
 
   function ulozRozpracovane() {
     ziva = true;
-    if (vyber !== null && blok.ukladat) ulozStavBloku(id, { vyber, proc, potvrzeno }, meta(potvrzeno));
+    if (vyber !== null && uklada) ulozStavBloku(id, { vyber, proc, potvrzeno }, meta(potvrzeno));
   }
 
   async function potvrd() {
@@ -54,7 +56,7 @@
     potvrzeno = true;
     ziva = true;
     cerstve = true;
-    if (blok.ukladat) {
+    if (uklada) {
       ulozStavBloku(id, { vyber, proc: proc.trim(), potvrzeno }, meta(true));
       ulozZapis({ id, otazka: blok.otazka, odpoved: zapisVolby(blok, vyber, proc), odkaz, druh: 'volba' });
     }
@@ -67,7 +69,7 @@
     proc = '';
     potvrzeno = false;
     cerstve = false;
-    if (blok.ukladat) {
+    if (uklada) {
       smazStavBloku(id);
       smazZapis(id);
     }
@@ -125,7 +127,7 @@
   {cerstve}
   bind:vazbaPrvek={oblast}
   poVazbe={ostatni}
-  ulozeno={zpetna ? (blok.ukladat ? 'Tvůj tah je uložený v deníku.' : 'Tahle odpověď se nikam neukládá.') : undefined}
+  ulozeno={zpetna ? (uklada ? 'Tvůj tah je uložený v deníku.' : 'Tahle odpověď se nikam neukládá.') : undefined}
   znovu={potvrzeno ? znovu : undefined}
   hlavni={!potvrzeno || dal ? akce : undefined}
 >
