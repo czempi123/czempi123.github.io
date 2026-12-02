@@ -3,6 +3,8 @@
   // proužky papíru s písmenem na okraji. Volba proužek vtlačí do papíru a pero studenta zakroužkuje písmeno. Nepovinné „Proč právě tohle?“,
   // ke každé možnosti vlastní zpětná vazba „Tvůj tah: …“ na lístku s páskou a oddíl „Co udělal …“.
   // Zpětná vazba vysvětluje důvod, nikdy neznámkuje. Blok s `bezDuvodu: true` pole „Proč právě tohle?“ nemá (cesta 4, krok 2).
+  // Citlivá Volba s `ukladat: false` (celek 11, K1) nic neukládá: žádný zápis do deníku, stav bloku ani aktivita; odpověď
+  // žije jen v otevřené stránce a po obnovení blok začne znovu.
   // Použití v MDX (obsah v src/content/bloky/cesta1-jak-zjistit.yaml):
   // <Volba id="cesta1-jak-zjistit" />
   import { VYCHOZI_NADTITULKY } from '../../lib/nadtitulky';
@@ -37,13 +39,14 @@
   let zpetna = $derived(potvrzeno && vyber !== null ? zpetnaVolby(blok, vyber, filozof) : null);
 
   onMount(() => {
+    if (!blok.ukladat) return;
     const s = platnyStavVolby(stavBloku(id), blok.moznosti.length);
     if (s) ({ vyber, proc, potvrzeno } = s);
   });
 
   function ulozRozpracovane() {
     ziva = true;
-    if (vyber !== null) ulozStavBloku(id, { vyber, proc, potvrzeno }, meta(potvrzeno));
+    if (vyber !== null && blok.ukladat) ulozStavBloku(id, { vyber, proc, potvrzeno }, meta(potvrzeno));
   }
 
   async function potvrd() {
@@ -51,8 +54,10 @@
     potvrzeno = true;
     ziva = true;
     cerstve = true;
-    ulozStavBloku(id, { vyber, proc: proc.trim(), potvrzeno }, meta(true));
-    ulozZapis({ id, otazka: blok.otazka, odpoved: zapisVolby(blok, vyber, proc), odkaz, druh: 'volba' });
+    if (blok.ukladat) {
+      ulozStavBloku(id, { vyber, proc: proc.trim(), potvrzeno }, meta(true));
+      ulozZapis({ id, otazka: blok.otazka, odpoved: zapisVolby(blok, vyber, proc), odkaz, druh: 'volba' });
+    }
     await tick();
     oblast?.focus();
   }
@@ -62,8 +67,10 @@
     proc = '';
     potvrzeno = false;
     cerstve = false;
-    smazStavBloku(id);
-    smazZapis(id);
+    if (blok.ukladat) {
+      smazStavBloku(id);
+      smazZapis(id);
+    }
     await tick();
     document.getElementById(id)?.querySelector<HTMLElement>('input, textarea')?.focus();
   }
@@ -118,7 +125,7 @@
   {cerstve}
   bind:vazbaPrvek={oblast}
   poVazbe={ostatni}
-  ulozeno={zpetna ? 'Tvůj tah je uložený v deníku.' : undefined}
+  ulozeno={zpetna ? (blok.ukladat ? 'Tvůj tah je uložený v deníku.' : 'Tahle odpověď se nikam neukládá.') : undefined}
   znovu={potvrzeno ? znovu : undefined}
   hlavni={!potvrzeno || dal ? akce : undefined}
 >

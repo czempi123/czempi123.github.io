@@ -1,0 +1,21 @@
+# Volba bez ukládání (celek 11, K1; odpověď 8 po P6): ukázka přepínače ukladat: false v dílně. Odpověď se nezapíše
+# do deníku ani do stavu bloku a nikde se nesčítá. Skutečnou citlivou Volbu kroku 3 cesty 10 napíše P8 (podklady
+# docs/podklady/celek-11.md › g); tady jsou jen pracovní texty se čtyřmi důvody z videa o hruškách.
+druh: volba
+obdobi: 3
+bezDuvodu: true
+ukladat: false
+otazka: Vzpomeň si na něco, co jsi udělal a vlastně jsi nechtěl. Co tě k tomu táhlo nejvíc?
+moznosti:
+  - text: Něco jsem z toho měl.
+    tah: něco z toho mít
+    zpetna: Pak to vlastně dávalo smysl, jen to stálo víc, než to přineslo. Augustin by se zeptal, jestli to, co jsi z toho měl, bylo to, co jsi doopravdy chtěl.
+  - text: Byla to zábava.
+    tah: zábava
+    zpetna: Zábava u toho bývá. Augustin ale zkoušel, jestli by se smál i sám, a zjistil, že ne. Smál by ses tomu i bez ostatních?
+  - text: Byli u toho ostatní.
+    tah: parta
+    zpetna: Tohle našel u sebe i Augustin. Sám by to neudělal; s ostatními to šlo samo. Co ti na tom, že u toho byli, záleželo nejvíc?
+  - text: Lákalo mě, že se to nesmí.
+    tah: zakázané
+    zpetna: Augustin to o sobě napsal taky. Je zvláštní chtít něco jen proto, že se to nesmí. Co by z té věci zbylo, kdyby se smělo?

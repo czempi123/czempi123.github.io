@@ -26,7 +26,7 @@ export interface PopisStran {
 
 /** Obsah bloku z YAML, jak ho zná obal (jen pole, která tu jsou potřeba). */
 export type BlokProStrany =
-  | { druh: 'volba'; moznosti: unknown[] }
+  | { druh: 'volba'; moznosti: unknown[]; ukladat?: boolean }
   | { druh: 'spor'; strany: { osoba?: string }[] }
   | { druh: 'zmena'; moznosti: { id: string }[] }
   | { druh: string };
@@ -34,6 +34,8 @@ export type BlokProStrany =
 /** Popis odpovědí bloku, nebo null, když blok odpověď, ke které by patřili zastánci, nemá (Roztřiď, Odkryj…). */
 export function popisStran(blok: BlokProStrany | undefined): PopisStran | null {
   if (!blok) return null;
+  // Citlivá Volba (ukladat: false) odpověď neukládá, takže ji oddíl nemá z čeho přečíst.
+  if (blok.druh === 'volba' && 'ukladat' in blok && blok.ukladat === false) return null;
   if (blok.druh === 'volba' && 'moznosti' in blok) return { druh: 'volba', kody: blok.moznosti.map((_, i) => pismeno(i)) };
   if (blok.druh === 'spor' && 'strany' in blok) return { druh: 'spor', kody: blok.strany.slice(0, 2).map((s, i) => s.osoba ?? `strana-${i + 1}`) };
   if (blok.druh === 'zmena' && 'moznosti' in blok) return { druh: 'zmena', kody: (blok.moznosti as { id: string }[]).map((m) => m.id) };
