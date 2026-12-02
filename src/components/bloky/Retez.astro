@@ -1,0 +1,16 @@
+---
+// Řetěz: kresba k Vyznání VIII, 5, 10 (cesta 10, krok 4). Student posuvníkem přidává články chtění, touha, zvyk
+// a nutnost; až poslední se zachytí o kůl. Člověk se natahuje ke dveřím (pohyb jde zastavit).
+// Nic se neukládá a kresba nenabízí Kam dál.
+// Použití v MDX: <Retez id="retez" obdobi={3} />
+import Ostrov from '../ostrovy/Retez.svelte';
+
+interface Props {
+  /** kotva kresby */
+  id?: string;
+  /** barva období (1–8) */
+  obdobi?: number;
+}
+const { id = 'retez', obdobi = 3 } = Astro.props;
+---
+<Ostrov client:visible id={id} obdobi={obdobi} />
