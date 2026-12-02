@@ -6,6 +6,17 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 2. 12. 2026: Úryvek s otázkou, Řetěz a Volba bez ukládání (celek 11, K1)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Odpovědi v plánu celku 11 › Co rozhodnout po P6 a po P6N zůstaly prázdné: platí doporučení (u bodů 2 po P6N a 12 po P6, stahování obrázků, souhlas není a nic se nestáhlo) | Pravidlo plánu: prázdná odpověď znamená souhlas s doporučením |
+| **Úryvek s otázkou je nový blok** (druh `uryvek`): věty jako prvky s rolí button v toku odstavce, ne `<button>` | Tlačítko se přes řádek nezalomí; věta musí téct jako text i na 390 px (podklady celek 11 › d) |
+| Proč zrovna tahle? se ptá **až po potvrzení první věty** a věty se do odpovědi nedají měnit | Důvody nabídnuté před potvrzením by napovídaly, které věty odpovídají (atlas-komponenta › Nic neodkrývej dřív) |
+| Do deníku jde jen první potvrzená věta; důvod a další zkoušené věty jen do stavu bloku | Podklady › d: pro Návrat a „dřív a teď“ stačí první volba |
+| **Volba s `ukladat: false` neukládá vůbec nic**, ani stav bloku: po obnovení stránky začne znovu | Odpověď 8 po P6: citlivá Volba se nikde neukládá ani nesčítá; i stav bloku je v exportu deníku. Pravidlo „každé zastavení vydrží obnovení“ tu ustupuje soukromí |
+| Řetěz je kresba s posuvníkem (student přidává články chtění, touha, zvyk, nutnost; až nutnost se zachytí o kůl), sám se hýbe jen člověk natahující se ke dveřím | Hračka cesty 10 (pravidlo pestrosti 1, odpověď 5 po P6): student řetěz skládá sám, pohyb jen ukazuje, že táhne marně |
+
 ## 29. 11. 2026: Odpovědi k plánu středověku (krok Z)
 
 | Rozhodnutí | Důvod |

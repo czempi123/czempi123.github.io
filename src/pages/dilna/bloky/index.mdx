@@ -1,9 +1,9 @@
 ---
 layout: ../../../layouts/Dilna.astro
 titulek: Bloky
-perex: Všech devět bloků, hry, hra na stránce osoby, trasy mini mapy, graf, třináct kreseb s pohybem a film o dvou částech na jednom místě. Ve skutečném atlasu je najdeš v cestách „Kdy mám dobrý důvod věřit?“ a „Kolik je dost?“ a u Sókrata. Návrat nabízí deník pár dní po dokončení cesty.
+perex: Všech deset bloků, hry, hra na stránce osoby, trasy mini mapy, graf, čtrnáct kreseb s pohybem a film o dvou částech na jednom místě. Ve skutečném atlasu je najdeš v cestách „Kdy mám dobrý důvod věřit?“ a „Kolik je dost?“ a u Sókrata. Návrat nabízí deník pár dní po dokončení cesty.
 ---
-import { Pribeh, Volba, Odkryj, Roztrid, ZmenJednuVec, Spor, KdoZilDriv, SlozArgument, SeradNaOse, KdoToRekl, TipniSi, KdeToBylo, DoplnCitat, Pary, PravyNeboPodvrzeny, NajdiSlabeMisto, KdoByToRekl, DoHodiny, Navrat, Jeskyne, JeskyneVen, Saty, StejnyVitr, DvePulky, KolikJeDost, ZdvojCtverec, KdeJeStred, Zrcadlo, Lod, TretiCara, PresypaciHodiny, Maska, Video } from '../../../components/bloky';
+import { Pribeh, Volba, Odkryj, Roztrid, ZmenJednuVec, Spor, KdoZilDriv, SlozArgument, SeradNaOse, KdoToRekl, TipniSi, KdeToBylo, DoplnCitat, Pary, PravyNeboPodvrzeny, NajdiSlabeMisto, KdoByToRekl, DoHodiny, Navrat, Jeskyne, JeskyneVen, Saty, StejnyVitr, DvePulky, KolikJeDost, ZdvojCtverec, KdeJeStred, Zrcadlo, Lod, TretiCara, PresypaciHodiny, Maska, Video, Uryvek, Retez } from '../../../components/bloky';
 import GrafKrivek from '../../../components/ui/GrafKrivek.astro';
 import HraOsoby from '../../../components/osobnost/HraOsoby.astro';
 import MiniMapa from '../../../components/osobnost/MiniMapa.astro';
@@ -27,6 +27,26 @@ Když se to Sókratés dozvěděl, nevěděl, co si s tím počít. O sobě věd
 <h2 class="t-h2" id="h-volba">Volba s důvodem</h2>
 
 <Volba id="cesta1-jak-zjistit" dal={{ href: '/cesta/kdy-mam-dobry-duvod-verit/', text: 'Projdi celou cestu' }} />
+</section>
+
+<section class="ukazka" aria-labelledby="h-volba-bez">
+<h2 class="t-h2" id="h-volba-bez">Volba bez ukládání</h2>
+
+<p class="ukazka__popis">Citlivá Volba s <code>ukladat: false</code>: odpověď se nezapíše do deníku ani do stavu bloku a nikde se nesčítá. Po obnovení stránky blok začne znovu.</p>
+
+<Volba id="dilna-volba-bez-ukladani" />
+</section>
+
+<section class="ukazka" aria-labelledby="h-uryvek">
+<h2 class="t-h2" id="h-uryvek">Úryvek s otázkou</h2>
+
+<p class="ukazka__popis">Student v úryvku klepne na větu, která odpovídá na otázku, a potvrdí ji. Pak nepovinně vybere, proč zrovna tahle, a dostane zpětnou vazbu; další věty může zkoušet dál. Na konci se odpovídající věty zvýrazní. Do deníku jde jen první věta. Tři úryvky z Augustinových Vyznání: do cesty 10 půjdou první dva.</p>
+
+<Uryvek id="augustin-uryvek-oprava" />
+
+<Uryvek id="augustin-uryvek-retez" />
+
+<Uryvek id="augustin-uryvek-ruka" />
 </section>
 
 <section class="ukazka" aria-labelledby="h-odkryj">
@@ -243,6 +263,8 @@ U většiny lidí nálada s příjmem roste dál. Asi u pětiny lidí, těch nej
 <PresypaciHodiny />
 
 <Maska />
+
+<Retez />
 </section>
 
 <section class="ukazka" aria-labelledby="h-film">
