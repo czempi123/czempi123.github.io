@@ -103,10 +103,19 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   await expect(page.getByRole('link', { name: /Otevřít Mapu a čas v roce 399/ })).toHaveAttribute('href', '/mapa/?rok=-399&osoba=sokrates');
   // Kam dál: období 2 má stránku.
   await expect(page.getByRole('navigation', { name: 'Kam dál' }).getByRole('link').first()).toHaveAttribute('href', '/obdobi/helenismus-a-rim/');
-  // Období 2 nemá Mezitím jinde a Kam dál na období 3 je jen „připravujeme“.
+  // Období 2 nemá Mezitím jinde; Kam dál vede na stránku středověku sám, bez čárkování (celek 11, K2).
   await page.goto('/obdobi/helenismus-a-rim/');
   await expect(page.locator('.jinde')).toHaveCount(0);
-  await expect(page.getByRole('navigation', { name: 'Kam dál' })).toContainText('Období 3 · připravujeme');
+  const kamDal2 = page.getByRole('navigation', { name: 'Kam dál' });
+  await expect(kamDal2.getByRole('link', { name: /Středověk/ })).toHaveAttribute('href', '/obdobi/stredovek/');
+  await expect(kamDal2).not.toContainText('připravujeme');
+  // Středověk: kotvy od vyplenění Říma po černou smrt, Mezitím jinde, Kam dál na období 4 je jen „připravujeme“.
+  await page.goto('/obdobi/stredovek/');
+  await expect(page.locator('.osa-udalosti li')).toHaveCount(8);
+  await expect(page.locator('.osa-udalosti li').first()).toContainText('Gótové vyplení Řím');
+  await expect(page.locator('.osa-udalosti li').last()).toContainText('Černá smrt v Evropě');
+  await expect(page.locator('.jinde')).toContainText('Šankara');
+  await expect(page.getByRole('navigation', { name: 'Kam dál' })).toContainText('Období 4 · připravujeme');
 });
 
 test('stránka směru: rodokmen z dat a Stoický týden jako Zkus to žít', async ({ page }) => {
@@ -126,7 +135,8 @@ test('odkazy na nové stránky: Domů, Lidé a směry, otázky, medailonek, drob
   const pas = page.getByRole('navigation', { name: 'Osm období' });
   await expect(pas.getByRole('link', { name: /Počátky a klasické Řecko/ })).toHaveAttribute('href', '/obdobi/pocatky-a-klasicke-recko/');
   await expect(pas.getByRole('link', { name: /Helenismus a Řím/ })).toHaveAttribute('href', '/obdobi/helenismus-a-rim/');
-  await expect(pas.getByRole('link')).toHaveCount(2);
+  await expect(pas.getByRole('link', { name: /Středověk/ })).toHaveAttribute('href', '/obdobi/stredovek/');
+  await expect(pas.getByRole('link')).toHaveCount(3);
   await expect(page.locator('.na-zacatek').getByRole('link', { name: 'Co je filozofie?' })).toHaveAttribute('href', '/co-je-filozofie/');
   await expect(page.locator('.na-zacatek').getByRole('link', { name: 'Co je náboženství?' })).toHaveAttribute('href', '/nabozenstvi/');
 
