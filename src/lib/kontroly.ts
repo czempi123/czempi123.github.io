@@ -112,6 +112,7 @@ export function kontrolaOdkazu(d: Data, k: Kontext = {}): string[] {
     if (o.obrazek && !obrazky.has(o.obrazek)) chyby.push(`${kde}: obrázek „${o.obrazek}“ není v zdroje.yaml`);
     if (!obdobi.has(o.obdobi)) chyby.push(`${kde}: období ${o.obdobi} není v obdobi.yaml`);
     if (smery) for (const s of o.smery) if (!smery.has(s)) chyby.push(`${kde}: směr „${s}“ nemá soubor v src/content/smery`);
+    if (k.tradice) for (const n of o.nabozenstvi) if (!k.tradice.includes(n)) chyby.push(`${kde}: náboženství „${n}“ nemá soubor v src/content/nabozenstvi`);
   }
   for (const v of d.vztahy) {
     const kde = `vztahy.yaml ${v.od} → ${v.k}`;

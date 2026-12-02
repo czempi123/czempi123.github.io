@@ -10,7 +10,7 @@ import { jeHra, KOMPONENTA_HRY } from './herna/komponenty';
 import { NAZVY_KRESEB, NADTITULKY_KRESEB } from './kresby';
 import { VYCHOZI_NADTITULKY } from './nadtitulky';
 import { ODDILY } from './oddily';
-import { ODDIL_MISTA, ODDIL_RODOKMEN } from './stranky';
+import { ODDIL_LIDE_TRADICE, ODDIL_MISTA, ODDIL_RODOKMEN } from './stranky';
 import { OSA_HLASU } from './osa-hlasu';
 import { chybyDoHodiny, idDoHodiny, NADTITULEK_DO_HODINY, type TDoHodiny } from './do-hodiny';
 
@@ -387,6 +387,7 @@ export function katalogZastaveni(v: VstupKatalogu): Zastaveni[] {
       else if (z.jmeno === 'TydenOdkaz') oddil(ODDILY.zkus.kotva, ODDILY.zkus.nazev);
       else if (z.jmeno === 'Rodokmen') oddil(ODDIL_RODOKMEN.kotva, ODDIL_RODOKMEN.nazev);
       else if (z.jmeno === 'MistaTradice') oddil(ODDIL_MISTA.kotva, ODDIL_MISTA.nazev);
+      else if (z.jmeno === 'LideTradice') oddil(ODDIL_LIDE_TRADICE.kotva, ODDIL_LIDE_TRADICE.nazev);
       else if (z.jmeno === 'SeznamTradic') oddil('tradice', 'Tradice');
       else if (z.jmeno === 'KamDal') rodic = idStranky;
       else {

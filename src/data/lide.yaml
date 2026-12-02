@@ -1008,6 +1008,7 @@
   hloubka: medailonek
   medailonek: true
   tradice: zidovska
+  nabozenstvi: [judaismus]
   otazky: [9]
   linie: [vira-a-rozum]
   mista:
@@ -1028,6 +1029,7 @@
   zemrel: { rok: 430 }
   obdobi: 3
   hloubka: portret
+  nabozenstvi: [krestanstvi]
   otazky: [4, 8, 10]
   linie: [vira-a-rozum]
   mista:

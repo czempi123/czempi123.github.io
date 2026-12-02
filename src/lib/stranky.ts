@@ -70,6 +70,8 @@ export const ODDIL_HLASY_POKUSU = { kotva: 'co-rekli', nazev: 'Co řekli filozof
 export const ODDIL_RODOKMEN = { kotva: 'rodokmen', nazev: 'Kdo u koho se učil' } as const;
 /** Mapka míst na stránce tradice. */
 export const ODDIL_MISTA = { kotva: 'mista', nazev: 'Kde a kdy' } as const;
+/** Lidé tradice z dat na stránce tradice (pole `nabozenstvi` u osoby; celek 11, P7). */
+export const ODDIL_LIDE_TRADICE = { kotva: 'lide', nazev: 'Lidé v atlasu' } as const;
 
 /** Co je ve kterém oddílu stránky období: prázdný oddíl se neukáže (ani v přípravě hodiny). */
 export function oddilyObdobi(pocty: Record<KlicOddiluObdobi, number>): (typeof ODDILY_OBDOBI)[number][] {
