@@ -64,3 +64,23 @@ Pracuješ v repozitáři atlas na mém Macu (/Users/vojtechczempka/Atlas). Termi
 
 5. Do plánu celku zapiš stav K1, oddíl „Po K1“ (co jsi zvažoval), „Co rozhodnout po K1“ a zadání K2 (stránka období 3 ze šablony období, kotvy do udalosti.yaml podle docs/podklady/celek-11.md › h a docs/podklady/krestanstvi.md › c, kotva velke-schizma podle odpovědi 4 po P6N, výřez stav: schvaleny po snímku mapy na 390 a 1440 px, Kam dál z Helenismu a Říma; Opus 5.5 · high, skilly atlas-komponenta a atlas-data). Zadání K1 přesuň do docs/archiv/zadani/celek-11.md. Plán celku nahraj do Projektu Claude (docs/plany/celek-11.md). Nic neposílej na GitHub a nic nesluč. Pak se zastav a krátce mi napiš, co jsi udělal a co je potřeba rozhodnout; přilož hotový prompt dalšího kroku.
 ```
+
+## Zadání K2: stránka období Středověk, kotvy, výřez mapy a Kam dál (provedeno 2. 12. 2026)
+
+V novém sezení na Macu v repozitáři (`/Users/vojtechczempka/Atlas`, terminál přímo nebo přes Desktop Commander). **Opus 5.5 · high**, skilly `atlas-komponenta` a `atlas-data`. Testy a snímky běží na Macu.
+
+```text
+Pracuješ v repozitáři atlas na mém Macu (/Users/vojtechczempka/Atlas), přímo v repozitáři, ne v kopii. Krok K2 celku 11 „Proč dělám, co nechci?“: stránka období 3 Středověk ze šablony období, kotvy do udalosti.yaml, schválení výřezu mapy a Kam dál z Helenismu a Říma. Plán celku je docs/plany/celek-11.md (tabulka kroků, Po K1, Co rozhodnout po P6, po P6N a po K1 s mými odpověďmi), postup ve skillech atlas-komponenta a atlas-data. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit); archiv nečti.
+
+0. git switch celek-11, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md a v plánu celku tabulku kroků, Po K1 a tři Co rozhodnout (prázdná odpověď = souhlas s doporučením, u stahování obrázků ne). Ze skillu atlas-komponenta čti references/stranky-z-dat.md. Z docs/podklady/celek-11.md čti jen oddíl h a v oddílu k body 2, 9 a 10; z docs/podklady/krestanstvi.md jen oddíl c; z docs/plany/stredovek.md jen řádek o období 3 v oddílu Co atlas má a bod 6 Co rozhodnout (výřez). Nadpisy vypíše grep -n '^## '.
+
+1. Kotvy období 3 do src/data/udalosti.yaml podle podklady › h (oddíl Kotvy) a krestanstvi › c, nové prameny do zdroje.yaml podle oddílu h › Nové prameny. Kotva velke-schizma se zdrojem vatican-1965 a místem konstantinopol (odpověď 4 po P6N), křížové výpravy 1095–1291 (odpověď 10 po P6), první univerzity od 1088 jen s dokladem, jinak 1100 (odpověď 9). Dům moudrosti jako knihovna chalífů 813–833, ne překladatelská akademie (odpověď 2). Testy dat (npx vitest run). Commit.
+
+2. Stránka období 3 ze šablony src/pages/obdobi/[obdobi].astro: doplň, co šablona potřebuje z dat a z obsahu, aby /obdobi/stredovek/ stála. Texty pro studenty (scéna, perex, otázky doby, Mezitím jinde) píše P8: kde šablona text vyžaduje, napiš jen nejnutnější pracovní znění podle podkladů › h a v Po K2 ho vyjmenuj, ať ho P8 přepíše skillem atlas-psani. Obrázek ne (bod 12 po P6 čeká na mou odpověď). Stránku přidej do STRANKY v tests/e2e/nove-stranky.spec.ts a ověř katalog hodin (scripts/hodiny-katalog.mjs proti dist/). Commit.
+
+3. Výřez mapy středověku: snímky mapy období 3 na 390 a 1440 px ve světlém i tmavém režimu, prohlédni je. Když sedí (na telefonu smí Bagdád, Persie a Buchara zůstat štítkem u okraje, rozhodne celek 14), dej v src/data/obdobi.yaml stav: schvaleny; jinak oprav a v Po K2 napiš proč. Commit.
+
+4. Kam dál ze stránek Helenismus a Řím na Středověk bez čárkování (odkaz se má objevit sám, jakmile stránka existuje: stranky-z-dat.md); ověř testem. Snímky celé stránky (node scripts/snimky-listy.mjs) na 390 a 1440 px ve světlém i tmavém režimu a projdi je. npm run build, dotčené testy s PW_BEZ_BUILDU=1, restart náhledu (npx astro dev stop, pak nohup npm run dev > /tmp/atlas-dev.log 2>&1 &). Celé npm test jednou před posledním commitem, na pozadí s výstupem do souboru. Commit.
+
+5. Do plánu celku zapiš stav K2, oddíl „Po K2“ (co jsi zvažoval), „Co rozhodnout po K2“ a zadání P7 (Augustin do dat: lide.yaml, místa s rolí a časem, vztahy, citát bloku Video do zdroje.yaml, poznámka pramene augustin-vyznani; portrét jako zpověď; Přehrát život Augustina; pole nabozenstvi u osoby a komponenta LideTradice na stránce tradice podle Co rozhodnout po P6N, bod 1; Opus 5.5 · high, skilly atlas-data, atlas-osobnost a atlas-psani). Zadání K2 přesuň do docs/archiv/zadani/celek-11.md. Plán celku nahraj do Projektu Claude (docs/plany/celek-11.md), pokud k němu máš přístup; jinak to napiš. Nic neposílej na GitHub a nic nesluč. Pak se zastav a krátce mi napiš, co jsi udělal a co je potřeba rozhodnout; přilož hotový prompt dalšího kroku.
+```

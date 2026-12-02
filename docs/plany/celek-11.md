@@ -11,7 +11,7 @@ Celek 11 otevírá středověk. Staví cestu 10 z katalogu (`docs/architektura.m
 | P6 | Podklady: převzetí `docs/podklady/film-0-hrusky.md`, Augustinova data, místa a vztahy, příběhy a citáty, úryvky z Vyznání pro Úryvek s otázkou, Spor s Epiktétem, současný případ, scéna a kotvy stránky období, návrh cesty a portrétu | Opus 5.5 · high s vyhledáváním, skill `atlas-overeni` | hotovo 29. 11. 2026 (`docs/podklady/celek-11.md`) |
 | P6N | Křesťanství: podklady a text stránky `/nabozenstvi/krestanstvi/` ze šablony tradice (Ježíš, církev, rozdělení 1054, výhled k reformaci; vazba Augustin) | Opus 5.5 · high s vyhledáváním, skilly `atlas-overeni` a `atlas-psani` | hotovo 29. 11. 2026 (`docs/podklady/krestanstvi.md`, `src/content/nabozenstvi/krestanstvi.mdx`) |
 | K1 | Blok Úryvek s otázkou: student v úryvku označí větu, která odpovídá na otázku, a dostane zpětnou vazbu s důvodem (požadavky: podklady, oddíl d); podle odpovědi 5 po P6 i kresba Řetěz pro krok 4 cesty; Volba bez ukládání do deníku (odpověď 8); ukázka v dílně, testy, snímky 390 a 1440 px ve světlém i tmavém režimu | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | hotovo 2. 12. 2026 (`src/components/ostrovy/Uryvek.svelte`, `Retez.svelte`, Volba s `ukladat: false`; ukázky v dílně) |
-| K2 | Stránka období 3 ze šablony období (`src/pages/obdobi/[obdobi].astro`), kotvy do `udalosti.yaml` ze zdrojů P6, výřez `stav: schvaleny` po snímku mapy na 390 a 1440 px, Kam dál z Helenismu a Říma bez čárkování | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-data` | čeká |
+| K2 | Stránka období 3 ze šablony období (`src/pages/obdobi/[obdobi].astro`), kotvy do `udalosti.yaml` ze zdrojů P6, výřez `stav: schvaleny` po snímku mapy na 390 a 1440 px, Kam dál z Helenismu a Říma bez čárkování | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-data` | hotovo 2. 12. 2026 (`src/content/obdobi/stredovek.mdx` s pracovními texty, sedm kotev v `udalosti.yaml`, výřez `stav: schvaleny`) |
 | P7 | Augustin do dat (`lide.yaml`, místa s rolí a časem, vztahy, citát bloku Video do `zdroje.yaml`), portrét jako zpověď, Přehrát život Augustina; pole `nabozenstvi` u osoby a komponenta `LideTradice` na stránce tradice (podklady křesťanství, oddíl f; Co rozhodnout po P6N, bod 1) | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | čeká |
 | P8 | Cesta 10 s blokem Video v prvním kroku, Úryvkem s otázkou, Sporem a Návratem; hlasy Augustina na otázkách 4 a 8; texty stránky období (scéna, perex, otázky doby, Mezitím jinde); list pro učitele | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | čeká |
 | R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; kontrola kurikula a pravidel pestrosti | Opus 5.5 · high se skillem `atlas-revize` | čeká |
@@ -122,86 +122,9 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 5 ne. **Stav po P6:
 5. **Obrázky:** P6 navrhne obraz Augustina pro portrét (doporučuji nejstarší dochované zobrazení, fresku z Lateránu ze 6. století, nebo Botticelliho Augustina ve studovně, 1480) a případně obraz pro stránku období a křesťanství, každý se zdrojem a licencí. **Stahuje se až s tvým výslovným souhlasem po P6; prázdná odpověď tady souhlas není.**
    Odpověď:
 
-## Po P6
+## Po P6 a P6N
 
-Podklady jsou v `docs/podklady/celek-11.md` (oddíly a až k, všechny hotové). Latinský text Vyznání II až XI, Boží obce IX, XIV a XIX, O svobodné vůli III, Retractationes II a Possidia jsem četl sám; Epiktéta I, 28 řecky a anglicky. Převody jsou vlastní. Co jsem zvažoval a co se proti plánu změnilo:
-
-- **Spor Augustin × Epiktétos obstojí, ale jinak.** Boží obec IX, 4 dokládá, že Augustin Epiktétovo učení znal jen z Gellia, a v tom místě s ním dokonce souhlasí. Polemiku nese něco lepšího: mladý Augustin sám psal po epiktétovsku („nic není tolik v naší moci jako vůle sama“, O svobodné vůli III, 3, 7) a ve Vyznáních VIII to vyvrací vlastní zkušeností. Epiktétos dostane i odpověď (Rozpravy I, 28, 6: kdo ví, co je mu k užitku, to zvolí). Vztah do dat nepíšu. (Otázka 1.)
-- **Scéna stránky Středověk se mění.** „Překladatelé v Domě moudrosti“ neobstojí: SEP (D'Ancona) píše, že dvorní knihovna nebyla střediskem překladů. Navrhuji otce a syna, křesťanského lékaře a jeho syna, kteří převádějí Aristotela z řečtiny přes syrštinu do arabštiny; Dům moudrosti zůstává jako knihovna chalífů a kotva 813–833. (Otázka 2.)
-- **Nejsilnější nový příběh pro cestu:** Augustinův přítel v Římě, kterého kamarádi dotáhnou do arény a který prohlásí, že tělo tam dotáhnout můžou, mysl ne. Zavře oči, při výkřiku je otevře a odchází jako jeden z davu (Vyznání VI, 8, 13). Je to epiktétovské předsevzetí, které nevydrží, a proto stojí v cestě hned za Sporem jako jeho zkouška (krok 6).
-- **Kostra cesty:** cesta 33 končí Sporem, Změň jednu věc a Kdo je na tvé straně v krocích 6 až 8. Aby cesta 10 neměla stejnou kostru (pravidlo pestrosti 2), je Spor v kroku 5 a aréna s Kdo by to řekl? v kroku 6.
-- **Hračka.** Cesta bez ní nesplní pravidlo pestrosti 1; video je formát, ne hračka. Navrhuji kresbu Řetěz v kroku 4 (VIII, 5, 10: chtění, touha, zvyk, nutnost) a postavit ji v K1. Plán ji výslovně nechtěl, proto je to otázka 5.
-- **Úryvek s otázkou:** tři úryvky (II, 8–9; VIII, 5; VIII, 8–9), do cesty dva. První učí najít místo, kde se autor sám opraví, takže blok neopakuje volbu z videa. Co musí blok umět, je v oddílu d.
-- **Hlas na otázce 4** nebere řetěz VIII, 5, 10 (v celku už dvakrát), ale VIII, 11, 25 („víc ve mně zmohlo horší, na které jsem byl zvyklý“). **Hlas na otázce 8:** výhrada z plánu (dvě obce jsou spíš o dějinách) padá, protože druhá věta Boží obce XIV, 28 mluví přímo o tom, kdo má vést.
-- **Data:** Cassiciacum do `mista.yaml` nedávám (poloha nejistá, splyne s Milánem; otázka 3). Smrt Moniky 387 podle Vyznání proti 388 v SEP (otázka 4). Plótínos → Augustin s poznámkou „knihy platoniků“: šlo o Plótína i Porfyria, ale Porfyrios v datech není a nepřibude. Atribut „nepokojné srdce“ (I, 1, 1; otázka 13).
-- **Kotvy:** křížové výpravy od 1095 (Britannica), ne 1096; univerzity od 1088, jen když K2 rok doloží (otázky 9 a 10). Rozkol 1054: podrobnost o legátech jsem neověřil, ověří P6N.
-- **Možné obtíže:** portrét má osm kapitol a vyjde dlouhý; P7 smí spojit kapitoly 3 a 4. Thagaste, Madaura a Hippo leží do 90 km od sebe: P7 pustí `mini-mapa.spec.ts`. Věty k otázkám doby 3, 10, 9, 7 a 2 stojí na hesle SEP nebo Britanniky otevřeném dnes, ne na plném ověření; celky 12 až 15 je mohou zpřesnit.
-- **Opravy podkladů filmu:** žádné. Dohledal jsem jen, že překlad M. Levého vychází od roku 1926 a vydání z roku 2015 vydalo Karmelitánské nakladatelství.
-
-## Co rozhodnout po P6
-
-Prázdná odpověď znamená souhlas s doporučením. **U bodu 12 (stahování obrázků) ne.** Nové osoby P6 nenavrhuje. Podrobnosti ke každému bodu jsou v `docs/podklady/celek-11.md` › k.
-
-1. **Spor Augustin × Epiktétos jako spor dvou odpovědí, ne jako jejich polemika**, bez vztahu v datech. Doporučuji ano.
-   Odpověď:
-2. **Scéna stránky Středověk:** otec a syn překládají v Bagdádu Aristotela přes syrštinu do arabštiny; Dům moudrosti jen jako knihovna chalífů. Doporučuji ano.
-   Odpověď:
-3. **Cassiciacum do dat nedávat**; v portrétu „venkovský statek nedaleko Milána“. Doporučuji ano.
-   Odpověď:
-4. **Smrt Moniky v Ostii rokem 387** (Vyznání IX, 11, 28; SEP má 388). Doporučuji 387.
-   Odpověď:
-5. **Hračka Řetěz v kroku 4** (kresba s pohybem, jde zastavit; postaví ji K1, uvidíš ji dřív, než se popíše jako hotová). Doporučuji ano.
-   Odpověď:
-6. **Žena, kterou Augustin poslal zpět do Afriky**: dvě věty v kapitole 4 portrétu, bez jména. Doporučuji ano.
-   Odpověď:
-7. **Chlubení se před vrstevníky** (II, 3, 7) v kapitole 1 obecně, bez sexuální souvislosti. Doporučuji ano.
-   Odpověď:
-8. **Citlivá Volba v kroku 3 se neukládá do deníku** a nikde se nesčítá. Doporučuji ano.
-   Odpověď:
-9. **Kotva prvních univerzit od roku 1088**, když ho K2 doloží, jinak 1100. Doporučuji 1088 s dokladem.
-   Odpověď:
-10. **Křížové výpravy 1095–1291.** Doporučuji 1095.
-    Odpověď:
-11. **Vlastní převody** všech citátů a úryvků, jako ve filmu. Doporučuji ano.
-    Odpověď:
-12. **Stáhnout dva obrázky** (oba public domain, Wikimedia Commons): fresku Augustina z Lateránu, 6. století, 777 × 1143 px, 457 kB, pro portrét; iluminaci knihovny z Hariríových Maqám (BnF, 1237), 974 × 989 px, 446 kB, pro stránku období. Druhá volba pro portrét: Botticelli (WGA, 725 × 1165 px, 166 kB). **Prázdná odpověď tady souhlas není.**
-    Odpověď:
-13. **Atribut Augustina „nepokojné srdce“** (ikona `heart`, Vyznání I, 1, 1). Doporučuji ano.
-    Odpověď:
-14. **Hlas na otázce 8:** citát o dvou láskách (Boží obec XIV, 28), v odpovědi druhá věta téhož místa (kdo vede, radí, ostatní poslouchají). Doporučuji ano.
-    Odpověď:
-
-## Po P6N
-
-Podklady jsou v `docs/podklady/krestanstvi.md` (oddíly a až i, všechny hotové), stránka v `src/content/nabozenstvi/krestanstvi.mdx` s bloky `krestanstvi-areopag` (Volba) a `krestanstvi-historik-a-vira` (Roztřiď). Sám jsem četl ČEP v celých kapitolách (Mk 1, 12, 15; Mt 5; L 10; J 1; Sk 17; 1 K 15), Tacita XV, 44 a Vyznání VII, 9 latinsky a společnou deklaraci z roku 1965; Britannicu přes WebFetch nebo jen ve výpisu (co je odkud, říká list). Co jsem zvažoval:
-
-- **Rozkol 1054 obstojí, ale jinak, než ho zkracuje Britannica.** Vyslanci papeže Lva IX. položili 16. 7. 1054 klatbu na oltář Hagie Sofie, když byl papež od 19. 4. mrtvý; patriarcha se synodou pak vyloučil vyslance, ne papeže. Že klatby mířily na osoby, ne na církve, říkají obě církve samy (deklarace 7. 12. 1965). Kotva `velke-schizma` proto dostane zdroj `vatican-1965` (otázka 4).
-- **Scéna:** Pavel na Areopagu (Sk 17) místo Plinia nebo Milvijského mostu. Student zná epikurejce i stoiky a scéna sama nese čtení věřícího i nevěřícího: smích, „až někdy jindy“, pár lidí se přidá. Rozuzlení řekne citát Sk 17, 32 až po Volbě (otázka 6).
-- **Lidé na stránce tradice:** pole `tradice` u osoby je civilizace (`zapadni`) a nese ho i herna; stránka křesťanství ho proto ve frontmatteru nemá, jinak by na ni z Kam dál vedla každá západní osoba. Navrhuji nové pole `nabozenstvi` u osoby a komponentu `LideTradice`, která stránce tradice vypíše její lidi z dat; vydrží Boëthia, Anselma, Tomáše, Abelárda, Hildegardu i Husa a Maimonides do něj v celku 14 dostane `[judaismus]`. Postaví ho P7 s Augustinem (otázka 1). Do té doby stránka jmenuje Augustina jen v textu (Boží obec, knihy platoniků z Vyznání VII, 9, 13–14) a na portrét neodkazuje.
-- **Aktivity:** Volba po scéně a Roztřiď „Doloží historik / Věc víry“ v oddílu o Ježíšovi; jádrem je karta „Jeho žáci byli přesvědčení, že vstal“, která patří historikovi (otázka 3). Dál nesou místo k činu otázky studentovi jako na stránce judaismu, zhruba po 150 až 200 slovech. Úsek od Roztřiď do konce má ale asi 650 slov bez dalšího bloku; R zváží třetí blok, třeba Volbu v rozkolu („Co uděláš jako patriarcha?“).
-- **Citát z Lukáše** jsem zkrátil na verš 36: blok Citát dává kolem textu uvozovky a citát, který začíná přímou řečí, vyšel s dvojitými („„Kdo…“). Verš 37 text převypráví nepřímou řečí. Poučení je v `skills/atlas-overeni/references/pasti-overeni.md`.
-- **Barva stránky** `obdobi: [3, 2]`: stránka patří k náboženství doby středověku, scéna (Příběh `obdobi={2}`) je z období 2 (otázka 5).
-- **Konstantinopol** jsem přidal do `mista.yaml` (místo, ne osoba): stránka ji potřebuje na mapce a K2 pro kotvu 1054. Souřadnice přibližné, Pleiady nedohledané.
-- **Co jsem do textu nedal, protože jsem to neověřil:** rok 1517 u Luthera (jen „o sto let později“), Decia, Pavla z Tarsu, Konstantinův křest, zákazy pohanských kultů 391–392 a Pilátův úřední titul (v textu „místodržitel“).
-- **Obraz:** Raffaelův karton Pavel káže v Athénách (Commons, public domain). Nestažený; Příběh má zatím ornament (otázka 2).
-- **Testy a snímky:** stránka je v `tests/e2e/nove-stranky.spec.ts` (nadpis, šest oddílů, bez posouvání do strany, axe na 390 a 1440 px ve světlém i tmavém režimu); snímky celé stránky jsem prošel. Celé `npm test` prošlo před posledním commitem.
-
-## Co rozhodnout po P6N
-
-Prázdná odpověď znamená souhlas s doporučením. **U bodu 2 (stažení obrázku) ne.** Nové osoby P6N nenavrhuje. Podrobnosti jsou v `docs/podklady/krestanstvi.md` › i. Body 5, 8 a 12 z Co rozhodnout po P6 platí dál (bod 12, obrázky Augustina, čeká na tvou odpověď).
-
-1. **Pole `nabozenstvi` u osoby a komponenta `LideTradice`** (Augustin `tradice: zapadni`, `nabozenstvi: [krestanstvi]`), postaví P7. Doporučuji ano.
-   Odpověď:
-2. **Stáhnout Raffaelův karton Pavel káže v Athénách** (Commons, public domain, 1536 × 1182 px, 1,3 MB, Royal Collection), zmenšit na šířku 1200 px a dát ho do scény. **Prázdná odpověď tady souhlas není.**
-   Odpověď:
-3. **Roztřiď „Doloží historik / Věc víry“** s kartou o přesvědčení žáků. Doporučuji ano.
-   Odpověď:
-4. **Kotva `velke-schizma` se zdrojem `vatican-1965` a místem `konstantinopol`** (K2). Doporučuji ano.
-   Odpověď:
-5. **Barva stránky křesťanství `[3, 2]`** (středověk). Doporučuji ano.
-   Odpověď:
-6. **Scéna Pavel na Areopagu.** Doporučuji ano.
-   Odpověď:
+Oddíly Po P6, Co rozhodnout po P6, Po P6N a Co rozhodnout po P6N jsou v `docs/plany/celek-11-podklady.md` (plán přerostl 35 kB, CLAUDE.md › Co číst a jak šetřit). Odpovědi v nich platí dál.
 
 ## Po K1
 
@@ -236,22 +159,46 @@ Prázdná odpověď znamená souhlas s doporučením. Nové osoby ani stahován�
 5. **Důvody u Úryvku obecné** (způsob čtení, bez vlastní zpětné vazby). Doporučuji ano.
    Odpověď:
 
-## Zadání K2: stránka období Středověk, kotvy, výřez mapy a Kam dál
+## Po K2
 
-V novém sezení na Macu v repozitáři (`/Users/vojtechczempka/Atlas`, terminál přímo nebo přes Desktop Commander). **Opus 5.5 · high**, skilly `atlas-komponenta` a `atlas-data`. Testy a snímky běží na Macu.
+Stránka `/obdobi/stredovek/` stojí ze šablony: hlavička, scéna Bagdád, Co se dělo s osmi kotvami (410 až 1351, s rokem 476 z období 2), Mezitím jinde se Šankarou a Otázky doby (4, 3, 10, 9, 7, 2). Lidé a směry, Cesty a Na mapě se zatím neukážou, protože období nemá lidi ani cestu; objeví se samy s Augustinem (P7) a cestou 10 (P8). Testy: `tests/e2e/nove-stranky.spec.ts` (stránka na 390 a 1440 px ve světlém i tmavém režimu, axe, klávesnice; kotvy, Mezitím jinde, Kam dál na období 4 „připravujeme“), `tests/data/stranky.test.ts` (adresa období 3), katalog hodin `Chyb: 0`. Snímky jsou v `Claude outputs/k2/`. Co jsem zvažoval:
+
+- **Pracovní texty pro P8** (vše ve frontmatteru a těle `src/content/obdobi/stredovek.mdx`, v hlavičce souboru označené jako pracovní): perex; scéna „Aristotelés třetím jazykem“ (Příběh `obdobi={3}`, bez osoby a bez obrazu, ornament) a dva odstavce za ní; šest odstavců k otázkám doby podle podkladů › h, u otázek 10 a 2 jen jedna věta, víc podklady nedovolily; Mezitím jinde. Větu „Za tři sta let se Aristotelés z arabštiny dostane do latiny“ jsem nenapsal, podklady ji nemají; místo ní „Do Evropy se později vrátí i přes tyhle arabské překlady“ (podklady › h, otázka 7).
+- **Univerzity od 1088:** doklad dává sama boloňská univerzita (unibo.it, „Nine centuries of history“): 1088 je konvenční rok založení, stanovený v 19. století komisí historiků. Kotva má proto zdroj `unibo-historie` (nový pramen, přes WebSearch), `do: 1200` podle Britanniky (Oxford ustálený do konce 12. století) zůstává v poznámce pramene `britannica-university`.
+- **Kotvy bez místa:** Dům moudrosti, křížové výpravy, univerzity a černá smrt. Bagdád v `mista.yaml` není a kvůli kotvě jsem ho nepřidal; přibude s Averroem a al-Ghazálím (celek 14), pak mu kotva dostane `misto`. Rozkol má `misto: konstantinopol` a `zdroj: vatican-1965` (odpověď 4 po P6N); pramen `britannica-schism-1054` jsem do dat nedal, kotva nese jen jeden zdroj.
+- **Výřez mapy:** Mapa a čas období 3 neotevře, dokud v něm nežije nikdo z dat (`mapa-vstup-build.ts`, `otevrene`). Pro snímky jsem období 3 otevřel jen dočasně v náhledu, bez commitu. Na 1440 px se vejde Al-Andalus, Británie, Paříž, Konstantinopol, Egypt i Bagdád u pravého okraje; na 390 px je Bagdád na samém okraji, Persie a Buchara mimo (jak čekal plán období, rozhodne celek 14). Proto `stav: schvaleny`. **Výřez nemá žádné popisky krajin a moří** (`krajiny.yaml` je má jen pro období 1 a 2): patří k celku 14 nebo ke kroku P7, až bude na mapě první člověk (Co rozhodnout, bod 2).
+- **Kam dál a pás období:** odkaz z Helenismu a Říma na Středověk se objevil sám (`adresaObdobi`), bez čárkování. Stejně tak pás období na Domů a v drobečcích: Středověk je teď třetí odkaz. Test na Domů jsem upravil (tři odkazy).
+- **Kam dál stránky Středověk** ukazuje zatím jen Období 4 · připravujeme. Karty Lidé a směry a Mapa a čas šablona u období bez lidí vynechá (`[obdobi].astro`): kotva `#obdobi-3` na `/lide/` neexistuje (padal `odkazy.spec.ts`) a Mapa a čas období 3 neotevře. Obě karty se objeví samy s Augustinem v P7. `mapa: { rok: 386 }` je bez osoby; `osoba: augustin` doplní P7 (poznámka v hlavičce souboru).
+- **Celé `npm test`:** napoprvé dva pády. `odkazy.spec.ts` (výše, opraveno) a `fokus-lista.spec.ts` na 1440 px v cestě 3, který s K2 nesouvisí a samostatně prošel; spadl jen v plném běhu.
+- **Komentář schématu:** `jinde` v `src/lib/stranky-schema.ts` platil „jen pro období 1“, teď „období 1 a 3“.
+
+## Co rozhodnout po K2
+
+Prázdná odpověď znamená souhlas s doporučením. Nové osoby ani stahování K2 nenavrhuje. Body 12 z Co rozhodnout po P6 a 2 z Co rozhodnout po P6N (obrázky) čekají dál na tvou odpověď. Snímky stránky a mapy jsou v `Claude outputs/k2/`.
+
+1. **Kotva prvních univerzit od 1088 se zdrojem boloňské univerzity** (konvenční rok, který univerzita sama slaví). Doporučuji ano.
+   Odpověď:
+2. **Popisky krajin a moří pro výřez středověku** (`krajiny.yaml`: Středozemní moře, Černé moře, Al-Andalus, Byzanc, Frankové…) přidá P7 spolu s Augustinem, s prameny podle `docs/podklady/mapa-a-cas.md`. Doporučuji ano, jen moře a pět až šest krajin, které nesou celky 11 až 15.
+   Odpověď:
+3. **Stránka Středověk zůstává do P7 bez lidí, cest a mapy** (oddíly se objeví samy). Větev do hlavní nejde, studenti to neuvidí. Doporučuji ano.
+   Odpověď:
+
+## Zadání P7: Augustin do dat, portrét a Přehrát život
+
+V novém sezení na Macu v repozitáři (`/Users/vojtechczempka/Atlas`, terminál přímo nebo přes Desktop Commander). **Opus 5.5 · high**, skilly `atlas-data`, `atlas-osobnost` a `atlas-psani`. Testy a snímky běží na Macu.
 
 ```text
-Pracuješ v repozitáři atlas na mém Macu (/Users/vojtechczempka/Atlas), přímo v repozitáři, ne v kopii. Krok K2 celku 11 „Proč dělám, co nechci?“: stránka období 3 Středověk ze šablony období, kotvy do udalosti.yaml, schválení výřezu mapy a Kam dál z Helenismu a Říma. Plán celku je docs/plany/celek-11.md (tabulka kroků, Po K1, Co rozhodnout po P6, po P6N a po K1 s mými odpověďmi), postup ve skillech atlas-komponenta a atlas-data. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit); archiv nečti.
+Pracuješ v repozitáři atlas na mém Macu (/Users/vojtechczempka/Atlas), přímo v repozitáři, ne v kopii. Krok P7 celku 11 „Proč dělám, co nechci?“: Augustin do dat, portrét jako zpověď, Přehrát život Augustina, pole nabozenstvi u osoby a komponenta LideTradice na stránce tradice. Plán celku je docs/plany/celek-11.md (tabulka kroků, Po K2 a Co rozhodnout po K1 a po K2 s mými odpověďmi) a docs/plany/celek-11-podklady.md (Co rozhodnout po P6 a po P6N; prázdná odpověď = souhlas s doporučením, u stahování obrázků ne). Postup ve skillech atlas-data, atlas-osobnost a atlas-psani; komponentu LideTradice stav podle atlas-komponenta. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit); archiv nečti.
 
-0. git switch celek-11, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md a v plánu celku tabulku kroků, Po K1 a tři Co rozhodnout (prázdná odpověď = souhlas s doporučením, u stahování obrázků ne). Ze skillu atlas-komponenta čti references/stranky-z-dat.md. Z docs/podklady/celek-11.md čti jen oddíl h a v oddílu k body 2, 9 a 10; z docs/podklady/krestanstvi.md jen oddíl c; z docs/plany/stredovek.md jen řádek o období 3 v oddílu Co atlas má a bod 6 Co rozhodnout (výřez). Nadpisy vypíše grep -n '^## '.
+0. git switch celek-11, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md a v plánu celku tabulku kroků, Po K2, Co rozhodnout po K1 a po K2, v docs/plany/celek-11-podklady.md Co rozhodnout po P6 a po P6N. Z docs/podklady/celek-11.md čti oddíly b, c a f (a z oddílu a jen citát bloku Video); z docs/podklady/krestanstvi.md oddíl f. Nadpisy vypíše grep -n '^## '.
 
-1. Kotvy období 3 do src/data/udalosti.yaml podle podklady › h (oddíl Kotvy) a krestanstvi › c, nové prameny do zdroje.yaml podle oddílu h › Nové prameny. Kotva velke-schizma se zdrojem vatican-1965 a místem konstantinopol (odpověď 4 po P6N), křížové výpravy 1095–1291 (odpověď 10 po P6), první univerzity od 1088 jen s dokladem, jinak 1100 (odpověď 9). Dům moudrosti jako knihovna chalífů 813–833, ne překladatelská akademie (odpověď 2). Testy dat (npx vitest run). Commit.
+1. Augustin do src/data/lide.yaml podle podklady › b (Návrh záznamu osoby): roky, místa s rolí a časem (Thagaste, Madaura, Kartágo, Řím, Milán, Ostie, Hippo; Cassiciacum ne, odpověď 3 po P6; smrt Moniky 387, odpověď 4), atribut „nepokojné srdce“ (ikona heart, odpověď 13), věty kdo a proč, tradice: zapadni. Nová místa do mista.yaml, vztahy do vztahy.yaml (Cicero, Plótínos s poznámkou „knihy platoniků“; s Epiktétem žádný vztah, odpověď 1), nové prameny a citáty do zdroje.yaml (oddíly b, c a f; citát bloku Video Vyznání II, 9, 17 jako citát s osobou augustin; poznámku pramene augustin-vyznani doplň o místa, která portrét použije). Testy dat podle atlas-data (data.test.ts, medailonky.test.ts), pak npm run build, node scripts/doba-odkazy-vypis.mjs (Chyb: 0) a mini-mapa.spec.ts (Thagaste, Madaura a Hippo leží do 90 km). Ve stránce src/content/obdobi/stredovek.mdx doplň mapa.osoba: augustin a smaž poznámku o tom z hlavičky. Commit.
 
-2. Stránka období 3 ze šablony src/pages/obdobi/[obdobi].astro: doplň, co šablona potřebuje z dat a z obsahu, aby /obdobi/stredovek/ stála. Texty pro studenty (scéna, perex, otázky doby, Mezitím jinde) píše P8: kde šablona text vyžaduje, napiš jen nejnutnější pracovní znění podle podkladů › h a v Po K2 ho vyjmenuj, ať ho P8 přepíše skillem atlas-psani. Obrázek ne (bod 12 po P6 čeká na mou odpověď). Stránku přidej do STRANKY v tests/e2e/nove-stranky.spec.ts a ověř katalog hodin (scripts/hodiny-katalog.mjs proti dist/). Commit.
+2. Popisky krajin a moří pro výřez středověku do src/data/krajiny.yaml (Co rozhodnout po K2, bod 2): moře a pět až šest krajin, které nesou celky 11 až 15, s prameny podle docs/podklady/mapa-a-cas.md; snímky Mapy a času v roce 386 s Augustinem na 390 a 1440 px ve světlém i tmavém režimu (node scripts/revize-mapa.mjs "386:augustin"), prohlédni je. Commit.
 
-3. Výřez mapy středověku: snímky mapy období 3 na 390 a 1440 px ve světlém i tmavém režimu, prohlédni je. Když sedí (na telefonu smí Bagdád, Persie a Buchara zůstat štítkem u okraje, rozhodne celek 14), dej v src/data/obdobi.yaml stav: schvaleny; jinak oprav a v Po K2 napiš proč. Commit.
+3. Pole nabozenstvi u osoby (schéma v src/lib/schema.ts, Augustin nabozenstvi: [krestanstvi]) a komponenta LideTradice, která stránce tradice vypíše její lidi z dat (podklady krestanstvi › f; Co rozhodnout po P6N, bod 1). Vlož ji na stránku křesťanství; Kam dál medailonku a portrétu ať vede na stránku tradice z pole nabozenstvi, ne z pole tradice. Testy (Vitest pro logiku, Playwright pro stránku křesťanství na 390 a 1440 px ve světlém i tmavém režimu, axe). Commit.
 
-4. Kam dál ze stránek Helenismus a Řím na Středověk bez čárkování (odkaz se má objevit sám, jakmile stránka existuje: stranky-z-dat.md); ověř testem. Snímky celé stránky (node scripts/snimky-listy.mjs) na 390 a 1440 px ve světlém i tmavém režimu a projdi je. npm run build, dotčené testy s PW_BEZ_BUILDU=1, restart náhledu (npx astro dev stop, pak nohup npm run dev > /tmp/atlas-dev.log 2>&1 &). Celé npm test jednou před posledním commitem, na pozadí s výstupem do souboru. Commit.
+4. Portrét Augustina jako zpověď (src/content/osobnosti/augustin.mdx) podle podklady › c (Návrh kapitol portrétu; P7 smí spojit kapitoly 3 a 4) se skillem atlas-osobnost, text se skillem atlas-psani. Žena poslaná zpět do Afriky dvěma větami bez jména (odpověď 6), chlubení se před vrstevníky obecně (odpověď 7), vlastní převody citátů (odpověď 11). Bez obrázku, dokud neodpovím na bod 12 po P6: deska s mincí s atributem. Přehrát život Augustina z míst s časem. Odkaz z textu stránky křesťanství na portrét doplň tam, kde stránka Augustina jmenuje. Testy podle atlas-osobnost, snímky celé stránky (node scripts/snimky-listy.mjs) na 390 a 1440 px ve světlém i tmavém režimu a projdi je. Commit.
 
-5. Do plánu celku zapiš stav K2, oddíl „Po K2“ (co jsi zvažoval), „Co rozhodnout po K2“ a zadání P7 (Augustin do dat: lide.yaml, místa s rolí a časem, vztahy, citát bloku Video do zdroje.yaml, poznámka pramene augustin-vyznani; portrét jako zpověď; Přehrát život Augustina; pole nabozenstvi u osoby a komponenta LideTradice na stránce tradice podle Co rozhodnout po P6N, bod 1; Opus 5.5 · high, skilly atlas-data, atlas-osobnost a atlas-psani). Zadání K2 přesuň do docs/archiv/zadani/celek-11.md. Plán celku nahraj do Projektu Claude (docs/plany/celek-11.md), pokud k němu máš přístup; jinak to napiš. Nic neposílej na GitHub a nic nesluč. Pak se zastav a krátce mi napiš, co jsi udělal a co je potřeba rozhodnout; přilož hotový prompt dalšího kroku.
+5. npm run build, dotčené testy s PW_BEZ_BUILDU=1, restart náhledu (npx astro dev stop, pak nohup npm run dev > /tmp/atlas-dev.log 2>&1 &). Celé npm test jednou před posledním commitem, na pozadí s výstupem do souboru. Do plánu celku zapiš stav P7, oddíl „Po P7“ (co jsi zvažoval), „Co rozhodnout po P7“ a zadání P8 (cesta 10 s blokem Video v prvním kroku, Úryvkem s otázkou, Řetězem v kroku 4, Sporem a Návratem; hlasy Augustina na otázkách 4 a 8; texty stránky období podle Po K2 přepsané skillem atlas-psani; list pro učitele; Opus 5.5 · high, skilly atlas-cesta a atlas-psani). Zadání P7 přesuň do docs/archiv/zadani/celek-11.md. Plán celku nahraj do knihovny projektu jako celek-11.md a celek-11-podklady.md (každý pod 35 kB), pokud k ní máš přístup; jinak to napiš. Nic neposílej na GitHub a nic nesluč. Pak se zastav a krátce mi napiš, co jsi udělal a co je potřeba rozhodnout; přilož hotový prompt dalšího kroku.
 ```

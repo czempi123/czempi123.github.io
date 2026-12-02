@@ -109,3 +109,5 @@ Co se nepovedlo v blocích knihovny (Volba, Odkryj, Roztřiď, Spor, hry, Video)
   → `skills/atlas-komponenta/references/pasti-ostrovu.md`
 - Prameny stránky z textu (`pramenyZTextu`) vidí jen citáty a bloky. Pramen výkladu v próze nebo v Odkryj patří do `zdroje` ve frontmatteru, jinak v Pramenech chybí (antika-doplnky, O).
   → `skills/atlas-komponenta/references/stranky-z-dat.md`
+- Stránka období bez lidí nesmí v Kam dál odkazovat na Lidi a směry ani na Mapu a čas: kotva ani období na mapě ještě nejsou (celek 11, K2).
+  → `skills/atlas-komponenta/references/stranky-z-dat.md`
