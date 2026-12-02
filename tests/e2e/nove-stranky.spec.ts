@@ -7,6 +7,8 @@ import AxeBuilder from '@axe-core/playwright';
 const STRANKY = [
   { adresa: '/obdobi/pocatky-a-klasicke-recko/', h1: 'Počátky a klasické Řecko.', oddily: ['Co se dělo', 'Otázky doby', 'Lidé a směry', 'Cesty', 'Na mapě'] },
   { adresa: '/obdobi/helenismus-a-rim/', h1: 'Helenismus a Řím.', oddily: ['Co se dělo', 'Otázky doby', 'Lidé a směry', 'Cesty', 'Na mapě'] },
+  // Celek 11, K2: Středověk zatím bez lidí a cest (Augustin přibude v P7, cesta 10 v P8); oddíly doplní P8.
+  { adresa: '/obdobi/stredovek/', h1: 'Středověk.', oddily: ['Co se dělo', 'Otázky doby'] },
   { adresa: '/smer/stoicismus/', h1: 'Stoicismus.', oddily: ['Ztroskotání a knihkupectví', 'Tři myšlenky', 'Kdo u koho se učil', 'S kým se přeli'] },
   { adresa: '/smer/epikureismus/', h1: 'Epikureismus.', oddily: ['Škola za plotem', 'Tři myšlenky', 'Kdo u koho se učil', 'S kým se přeli'] },
   { adresa: '/smer/kynismus/', h1: 'Kynismus.', oddily: ['Hůl a hlava', 'Tři myšlenky', 'Kdo u koho se učil', 'S kým se přeli'] },
