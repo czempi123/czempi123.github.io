@@ -1,0 +1,48 @@
+# Změň jednu věc · myšlenkový pokus „Představ si…“ podle Augustinovy odpovědi na vyplenění Říma.
+# Stojí v kapitole 06 portrétu před Boží obcí. Podklad: Retractationes II, 43, 1 (ctitelé mnoha bohů přičítali
+# vyplenění Říma Góty křesťanství, proto začal psát Boží obec); Boží obec XIV, 28 (dvě lásky, dvě obce) —
+# docs/podklady/celek-11.md › c, Nejsilnější příběhy 7. Podmínky a zpětné vazby jsou autorské.
+# Bez oddílu „Co udělal“: Augustin v tom davu nestál, odpověď vypráví text za blokem.
+druh: zmena
+obdobi: 3
+nadtitulek: Myšlenkový pokus
+scena: >-
+  Představ si, že tvé město přepadli a vyrabovali. Lidé stojí v troskách a hledají, kdo za to může.
+  Nejhlasitější z nich tvrdí: stalo se to, protože se tu rozmohla nová víra a lidé opustili staré zvyky.
+otazka: Co na to řekneš?
+moznosti:
+  - { id: souhlas, text: "Něco na tom bude. Staré zvyky nás chránily." }
+  - { id: utocnik, text: "Za to může ten, kdo nás přepadl, ne něčí víra." }
+  - { id: my, text: "Ptejme se, co jsme udělali špatně my všichni." }
+podminky:
+  - id: tvoje-vira
+    prepinac: Ta nová víra je tvoje
+    zmena: >-
+      Teď si představ, že tou novou vírou myslí tu tvou. Prst ukazuje na tebe a na tvé přátele.
+    posun: >-
+      Když ukazuje prst na tebe, odpovídáš jinak. Šlo ti tedy i o to, kdo bude viníkem.
+      Platí důvod, který by nevydržel, kdyby mířil na tebe?
+    stejne: >-
+      Odpovídáš stejně, i když ukazují na tebe. Tvůj důvod tedy nestojí na tom, kdo vyjde líp.
+      Co bys řekl tomu, kdo tě obviňuje?
+  - id: i-oni
+    prepinac: Neštěstí potkalo všechny
+    zmena: >-
+      Teď si představ, že stejně dopadli i ti, kdo se starých zvyků drželi nejvěrněji. Jejich domy hoří taky.
+    posun: >-
+      Změnilo se jen to, koho neštěstí potkalo. Hledal jsi tedy, co si kdo zasloužil.
+      Dá se z toho, koho co potká, poznat, kdo měl pravdu?
+    stejne: >-
+      Na tom, koho neštěstí potkalo, tvá odpověď nestojí.
+      Podle čeho tedy poznáš, jestli je obvinění spravedlivé?
+  - id: strach
+    prepinac: Dav chce viníka hned
+    zmena: >-
+      Teď si představ, že dav se rozhodl, že viníka najde ještě dnes. Kdo bude mluvit proti, může dopadnout s ním.
+    posun: >-
+      Strach z davu tvou odpověď posunul. Tvé rozhodnutí tedy stálo i na tom, co tě to bude stát.
+      Je mlčení v takové chvíli opatrnost, nebo už souhlas?
+    stejne: >-
+      Zůstal jsi u svého, i když se změnilo, co tě to může stát.
+      Jak bys to řekl, aby tě dav vůbec poslouchal?
+zdroje: [augustin-retractationes, augustin-bozi-obec]

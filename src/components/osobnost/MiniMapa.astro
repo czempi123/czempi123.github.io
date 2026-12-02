@@ -2,7 +2,7 @@
 // Výřez mapy s místy, kde osoba žila, bojovala a zemřela. Podklad se počítá při sestavení z Natural Earth.
 // Výřez: výchozí egejský, dokud se do něj vejdou všechna místa osoby; jinak podle míst (src/lib/mapa.ts, vyrezMiniMapy).
 import type { TOsoba } from '../../lib/schema';
-import { podklad, umisteniPopisku, vyrezMiniMapy, type MistoMiniMapy, type Vyrez } from '../../lib/mapa';
+import { podklad, popiskyMist, umisteniPopisku, vyrezMiniMapy, type MistoMiniMapy, type Vyrez } from '../../lib/mapa';
 import { klicVyrezu, mistaMiniMapy, sdileneVyrezy } from '../../lib/podklad-sdileny';
 import { zastavkyZivota } from '../../lib/zivot-na-mape';
 import { trasyMiniMapy } from '../../lib/trasy-mapy';
@@ -27,14 +27,18 @@ const pevninaId = `minimapa-pevnina-${obdobi}-${Math.round(vyrez.sirka)}-${Math.
 // Obrys pobřeží: sdílený soubor, když výřez mají i jiné stránky (revize R, otázka 4); jinak v stránce.
 const klic = klicVyrezu(vyrez);
 const pevnina = sdileneVyrezy().has(klic) ? `/podklad/${klic}.svg#p` : `#${pevninaId}`;
-const umisteni = umisteniPopisku(vidimne.map((b) => ({ xy: b.xy, nazev: b.nazev, radky: b.popis })), vyrez.sirka);
+// Místa těsně u sebe, jejichž popisky by se potkaly (Thagaste, Madaura a Hippo Regius), dostanou jeden společný
+// popisek u nejsevernějšího z nich: jen jména pod sebou od severu k jihu; role a roky říká popis mapy pro čtečku
+// a Přehrát život (popiskyMist v src/lib/mapa.ts, výřez s ním počítá taky).
+const popisky = popiskyMist(vidimne.map((b) => ({ xy: b.xy, nazev: b.nazev, radky: b.popis })), vyrez.sirka).map((p) => ({ ...p, cleny: p.cleny.map((i) => vidimne[i]) }));
+const umisteni = umisteniPopisku(popisky, vyrez.sirka);
 // Trasy (herna-v1, K4; plátno D4): oblouk se šipkou a rokem, jen kde je rok příchodu v datech; u jedné osoby.
 // Rok se nepotká s popisky míst (src/lib/trasy-mapy.ts); měřítko vlevo dole je zabrané taky.
 const osobaTras = Astro.props.osoba && !Astro.props.dalsi?.length ? Astro.props.osoba : undefined;
 const trasy = osobaTras ? trasyMiniMapy({
   zastavky: zastavkyZivota(osobaTras),
   xy: new Map(vidimne.map((b) => [b.id, b.xy])),
-  popisky: vidimne.map((b, i) => ({ xy: b.xy, nazev: b.nazev, radky: b.popis, umisteni: umisteni[i] })),
+  popisky: popisky.map((b, i) => ({ xy: b.xy, nazev: b.nazev, radky: b.radky, umisteni: umisteni[i] })),
   sirka: vyrez.sirka,
   vyska: vyrez.vyska,
   meritko: [0, vyrez.vyska - 18 * k - 40, 18 * k + 6 + Math.max(p.meritko.px, 70) + 10, vyrez.vyska],
@@ -60,17 +64,29 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
         {trasy.map((t) => t.popisek && <text class="rok-trasy" x={t.popisek.x} y={t.popisek.y} text-anchor="middle">{t.rok}</text>)}
       </g>
     )}
-    {vidimne.map((b, i) => {
+    {vidimne.map((b) => (
+      <g transform={`translate(${b.xy[0]} ${b.xy[1]})`} class="bod" aria-hidden="true">
+        {/* Místo jako razítko v inkoustu období (dva kruhy a střed), ne mince. */}
+        <circle r="7" class="bod__kruh" /><circle r="3.6" class="bod__kruh bod__kruh--vnitrni" /><circle r="1.6" class="bod__stred" />
+      </g>
+    ))}
+    {popisky.map((b, i) => {
       const vlevo = umisteni[i].strana === 'vlevo';
+      const x = vlevo ? -11 : 11;
+      const anchor = vlevo ? 'end' : 'start';
       return (
         <g transform={`translate(${b.xy[0]} ${b.xy[1]})`}>
-          {/* Místo jako razítko v inkoustu období (dva kruhy a střed), ne mince. */}
-          <g class="bod" aria-hidden="true"><circle r="7" class="bod__kruh" /><circle r="3.6" class="bod__kruh bod__kruh--vnitrni" /><circle r="1.6" class="bod__stred" /></g>
-          <g class:list={['popisek', { 'popisek--nahoru': umisteni[i].nahoru }]} style={umisteni[i].nahoru ? `--radku:${b.popis.length}` : undefined}>
-            <text x={vlevo ? -11 : 11} y="-2" class="nazev" text-anchor={vlevo ? 'end' : 'start'}>{b.nazev}</text>
-            <text y="-2" class="role" text-anchor={vlevo ? 'end' : 'start'}>
-              {b.popis.map((radek) => <tspan x={vlevo ? -11 : 11} dy="1.2em">{radek}</tspan>)}
-            </text>
+          <g class:list={['popisek', { 'popisek--nahoru': umisteni[i].nahoru, 'popisek--shluk': b.cleny.length > 1 }]} style={umisteni[i].nahoru ? `--radku:${b.radky.length}` : undefined}>
+            <text x={x} y="-2" class="nazev" text-anchor={anchor}>{b.cleny[0].nazev}</text>
+            {b.cleny.length === 1 ? (
+              <text y="-2" class="role" text-anchor={anchor}>
+                {b.cleny[0].popis.map((radek) => <tspan x={x} dy="1.2em">{radek}</tspan>)}
+              </text>
+            ) : (
+              <text y="-2" class="nazev" text-anchor={anchor}>
+                {b.cleny.slice(1).map((c) => <tspan x={x} dy="1.2em">{c.nazev}</tspan>)}
+              </text>
+            )}
           </g>
         </g>
       );

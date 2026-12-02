@@ -1,0 +1,272 @@
+---
+osoba: augustin
+nadtitulek: Biskup, který se přiznal · Augustinův portrét
+titulek: Augustin
+pointa: Muž, který chtěl, a nemohl.
+citat: vyznani-viii-11-27
+# Podklad: docs/podklady/celek-11.md › b (data), c (příběhy, citáty, kapitoly), f (hlasy) a SEP Augustine
+# (čas: Vyznání XI; jistota proti skeptikům: Contra Academicos III). Forma zpověď (pravidlo pestrosti 11):
+# kapitoly 3 a 4 z podkladů spojené do kapitoly 02, kapitola 7 (čas) je Myšlenka 2. Hrušky a zahradu vypráví
+# i cesta 10 (P8): portrét má hrušky krátce, zahradu celou. Bez obrázku: deska s mincí a atributem (bod 12 po P6).
+kapitoly:
+  - cislo: "01"
+    kotva: hrusky
+    nazev: Hrušky
+    stav: hotovo
+  - cislo: "02"
+    kotva: kartago
+    nazev: Kartágo
+    stav: hotovo
+  - cislo: "03"
+    kotva: milan
+    nazev: Milán
+    stav: hotovo
+  - cislo: "04"
+    kotva: zahrada
+    nazev: Zahrada
+    stav: hotovo
+  - cislo: "05"
+    kotva: ostia
+    nazev: Ostia
+    stav: hotovo
+  - cislo: "06"
+    kotva: hippo
+    nazev: Hippo
+    stav: hotovo
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { KdoZilDriv, ZmenJednuVec, Volba, Odkryj } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+Biskupovi afrického přístavu Hippo Regius je přes čtyřicet. Káže, soudí spory a stará se o celé město. A teď píše knihu, ve které se přizná ke všemu, za co se stydí.
+
+Ke krádeži, ke které nebyl žádný důvod. K lžím, i k té, kterou řekl vlastní matce. K letům, kdy přesně věděl, jak chce žít, a nedokázal to.
+
+Knihu nazval Vyznání a mluví v ní k Bohu. Nehledá v ní výmluvy. Chce pochopit, proč dělal, co nechtěl. Nakonec našel protivníka, kterého nečekal:
+
+</div>
+
+<div class="ctenarsky"><Citat id="vyznani-viii-11-27" velky /></div>
+
+<Kapitola cislo="01" kotva="hrusky" nazev="Hrušky">
+  <Fragment slot="titulek">Sám bych to <em>neudělal.</em></Fragment>
+
+Augustin se narodil roku 354 v Thagaste, malém městě v římské Africe. Rodiče ho poslali na studia do nedaleké Madaury. V šestnácti pak strávil rok doma bez školy.
+
+Toulal se s partou kamarádů po městě. Předháněli se, kdo provedl horší věc. Kdo vyprávěl o větší ostudě, toho ostatní obdivovali víc. Augustin chtěl držet krok, jenže tolik toho neprovedl.
+
+<Odkryj
+  id="augustin-chlubeni"
+  otazka="Proč by si někdo vymýšlel, že udělal něco horšího, než udělal? Napiš svůj odhad."
+  tlacitko="Porovnat s Augustinem"
+  filozof="augustin"
+  modelove={[
+    { text: 'Aby nevypadal jako srab. Kdo nic neprovedl, je v partě nikdo.', komentar: 'Vidíš, že parta měří odvahu tím, co kdo provedl. Je ale strach vypadat jako srab totéž co strach, že tě vyhodí? Čeho z toho se bál Augustin?' },
+    { text: 'Protože ho to bavilo. Vymýšlet příběhy je zábava.', komentar: 'Vymýšlet si může být hra, to platí. Proč si ale vymýšlel zrovna horší věci, a ne lepší?' },
+  ]}
+  sebekontrola={[
+    'Napsal jsem, co by vymýšlením získal a o co by bez něj přišel.',
+    'Můj odhad by platil i pro někoho, koho znám já.',
+  ]}
+>
+
+Augustin o tom po letech napsal větu, ve které si sám nedává pokoj. Přečti si ji a porovnej se svým odhadem.
+
+</Odkryj>
+
+<Citat id="vyznani-ii-3-7" />
+
+Jedné noci otrhal s partou hrušeň u vinice. Hrušky nebyly ani hezké, ani dobré a doma měl lepších dost. Pár jich snědli, zbytek hodili prasatům. Sám by to podle svých slov nikdy neudělal. Proč tedy s nimi?
+
+Biskup, který se k té noci po letech vrací, najde odpověď v jedné větě:
+
+<Citat id="vyznani-ii-9-17" />
+
+*Kdo v takové chvíli řekne ne: je v partě srab, nebo ten nejodvážnější?*
+</Kapitola>
+
+<Kapitola cislo="02" kotva="kartago" nazev="Kartágo">
+  <Fragment slot="titulek">Pravda, pravda, a nikde <em>žádná.</em></Fragment>
+
+V sedmnácti odešel Augustin studovat do Kartága, velkého přístavu na africkém pobřeží. Učil se řečnictví: rodiče doufali, že se jednou dostane k místu ve státní správě. V devatenácti mu do ruky přišla Ciceronova kniha Hortensius, výzva k filozofii.
+
+Nezaujalo ho, jak krásně je napsaná. Zaujalo ho, co říká: že stojí za to hledat moudrost. O sobě napsal:
+
+<Citat id="vyznani-iii-4-7" />
+
+Moudrost pak hledal u sekty manichejců. Ti tvrdili, že znají pravdu o světle a tmě, které spolu odjakživa bojují. Zůstal u nich devět let. Jak to s nimi bylo, napsal až po letech:
+
+<Citat id="vyznani-iii-6-10" />
+
+Jeho matka Monika byla křesťanka a kvůli synovi plakala. Požádala jednoho biskupa, ať s ním promluví. Ten odmítl: ať ho tam nechá a modlí se za něj, na ten blud přijde čtením sám. Když nepřestávala plakat, poslal ji domů s tím, že syn takových slz nemůže zahynout.
+
+Augustin mezitím začal učit řečnictví a chtěl výš. Roku 383 se rozhodl odjet do Říma.
+
+<Volba id="augustin-pristav" />
+
+Matka zůstala na noc v kapli u přístavu. Ráno už loď nebyla.
+
+<Citat id="vyznani-v-8-15" />
+</Kapitola>
+
+<Kapitola cislo="03" kotva="milan" nazev="Milán">
+  <Fragment slot="titulek">Krásně, nebo <em>pravdivě?</em></Fragment>
+
+Z Říma se Augustin roku 384 dostal do Milána. Město ho platilo jako veřejného učitele řečnictví. Byl na dobré cestě.
+
+Milánským biskupem byl Ambrož, slavný řečník. Augustin ho chodil poslouchat jako odborník: sledoval, jak biskup mluví. Co říká, ho nezajímalo. Jenže:
+
+<Citat id="vyznani-v-14-24" />
+
+Ambrož měl ještě jeden zvyk, který Augustinovi vrtal hlavou. Četl potichu. Oči mu běhaly po stránce a hlas mlčel. Kdo za ním přišel, sedl si a nechtěl ho rušit.
+
+Jednou šel Augustin přednést chvalořeč na císaře, ve které měl hodně lhát. V jedné milánské ulici potkal žebráka, podle Augustina už opilého. Žebrák se smál.
+
+<Odkryj
+  id="augustin-zebrak"
+  otazka="Kdo z těch dvou je na tom v tu chvíli líp: opilý žebrák, nebo slavný řečník cestou k císaři? Napiš proč."
+  tlacitko="Porovnat s Augustinem"
+  filozof="augustin"
+  modelove={[
+    { text: 'Řečník. Žebrákova radost vyprchá, až vystřízliví. Řečník má budoucnost.', komentar: 'Počítáš s tím, co bude zítra, a v tom máš pravdu. Jenže řečník jde lhát, aby tu budoucnost měl. Je to pořád výhra?' },
+    { text: 'Žebrák. Nic nemá, a proto se nemá čeho bát.', komentar: 'Všiml sis, že strach přichází s tím, co člověk může ztratit. Je ale klid z vína totéž co klid, který nic nepotřebuje?' },
+  ]}
+  sebekontrola={[
+    'Napsal jsem, čím se jejich radost a starost liší.',
+    'Vím, co by musel řečník udělat, aby se smál jako žebrák.',
+  ]}
+>
+
+Augustin se v tu chvíli porovnal s žebrákem a nedopadl dobře. Žebrák dostal pár drobných a byl šťastný. Augustin dřel, aby byl šťastný jednou.
+
+</Odkryj>
+
+<Citat id="vyznani-vi-6-9" />
+
+Kvůli výhodné svatbě, která měla pomoct jeho kariéře, poslal zpátky do Afriky ženu, se kterou žil čtrnáct let a měl syna. Podle Vyznání mu to rozseklo srdce, až krvácelo.
+
+*Za čím se ženeš, aby ti to udělalo radost jednou? A co tě těší už dnes?*
+</Kapitola>
+
+<Kapitola cislo="04" kotva="zahrada" nazev="Zahrada">
+  <Fragment slot="titulek">Proč ne <em>hned?</em></Fragment>
+
+Léto roku 386. Augustinovi je jednatřicet a ví, jak chce žít: nechat kariéry i svatby a žít pro Boha. Pořád to odkládá.
+
+V domě, kde v Miláně bydlel, byla zahrada. Jednoho dne do ní utekl s přítelem v patách. Sedl si a přetahoval se sám se sebou. Rval si vlasy a bil se do čela.
+
+Pak přítele nechal sedět, vrhl se pod fíkovník a rozplakal se. Pořád dokola si opakoval:
+
+<Citat id="vyznani-viii-12-28" />
+
+Z vedlejšího domu se ozval dětský hlas, chlapecký nebo dívčí, to nepoznal. Zpíval znovu a znovu jen dvě slova:
+
+<Citat id="vyznani-viii-12-29" />
+
+Augustin vzal knihu Pavlových dopisů a otevřel ji. Četl první místo, na které mu padl zrak. Byla to věta o tom, jak přestat žít pro to, co chce tělo.
+
+O Velikonocích roku 387 ho v Miláně pokřtil Ambrož. Učitelského místa se vzdal a s ním i kariéry, kvůli které kdysi lhal matce.
+
+*Co se v té zahradě změnilo? Věděl přece, co chce, už dávno.*
+</Kapitola>
+
+<Kapitola cislo="05" kotva="ostia" nazev="Ostia">
+  <Fragment slot="titulek">Nic není <em>daleko.</em></Fragment>
+
+Po křtu se Augustin vydal domů do Afriky. Matka jela s ním. Cestou se zastavili v Ostii, přístavu u Říma.
+
+Jednou stáli spolu u okna, které vedlo do zahrady. Byli sami a mluvili o tom, co je víc než všechno, co člověk vidí a zažívá. Hledali slova pro moudrost, ze které je všechno, co bylo i bude. A pak se stalo, co Augustin popsal jedinou větou:
+
+<Citat id="vyznani-ix-10-24" />
+
+Trvalo to jen chvíli.
+
+Do pěti dnů Monika onemocněla horečkou. Přátelé se jí ptali, jestli se nebojí zemřít tak daleko od domova. Augustin u toho nebyl, slova se dozvěděl až potom. Prý odpověděla:
+
+<Citat id="vyznani-ix-11-28" />
+
+Devátý den nemoci zemřela. Do Afriky se Augustin vrátil bez ní.
+</Kapitola>
+
+<Kapitola cislo="06" kotva="hippo" nazev="Hippo">
+  <Fragment slot="titulek">Dvě lásky, dvě <em>obce.</em></Fragment>
+
+Doma v Thagaste žil Augustin s přáteli a se synem. Roku 391 se stal knězem v přístavním městě Hippo Regius. Asi o pět let později byl biskupem a zůstal jím přes třicet let.
+
+Roku 410 vtrhli do Říma Gótové a tři dny ho plenili. Lidé po celé říši hledali viníka.
+
+<ZmenJednuVec id="augustin-rim" />
+
+Ctitelé starých bohů tvrdili, že Řím padl, protože opustil své bohy a přijal křesťanství. Augustin jim začal odpovídat. Psal několik let a z odpovědi bylo dvaadvacet knih: Boží obec.
+
+Lidi podle něj nedělí, jestli jsou Římané, nebo barbaři. Dělí je, co milují nejvíc:
+
+<Citat id="bozi-obec-xiv-28" />
+
+V pozemské obci vládne touha vládnout. V té druhé si lidé slouží navzájem: kdo vede, radí, a kdo je veden, poslouchá. Ani jedna obec nemá hradby. Obě se v dějinách mísí, i v církvi, a kdo patří do které, ví podle Augustina jen Bůh.
+
+Na sklonku jeho života přišli do Afriky Vandalové a oblehli Hippo. Possidius, jeho přítel a životopisec, vypráví, že se Augustin v těch dnech utěšoval větou jednoho mudrce. Velký není ten, kdo má za velkou věc, že padá dřevo a kamení a umírají smrtelní. Ve třetím měsíci obléhání onemocněl horečkou a roku 430 zemřel.
+
+*Podle čeho bys poznal, co lidé kolem tebe milují nejvíc? Podle toho, co říkají, nebo podle toho, co dělají?*
+</Kapitola>
+
+<div class="ctenarsky"><KdoZilDriv a="augustin" b="hypatia" druh="poradi" /></div>
+
+<DobaALide osoba={props.osoba}>
+
+Narodil se roku 354 v Thagaste v římské Africe, dnes je to Souk Ahras v Alžírsku. Studoval v Madauře a v Kartágu, učil v Kartágu, Římě a Miláně. Přes třicet let byl biskupem v Hippo Regiu a zemřel tam roku 430, když město obléhali Vandalové.
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Poznání">
+    <Fragment slot="titulek">Můžu se mýlit, ale ne <em>v tomhle.</em></Fragment>
+
+Když se Augustin rozešel s manichejci, nevěděl, komu věřit. Rozhodl se nesouhlasit s ničím, dokud mu nezazáří něco jistého. U Cicerona přitom četl o skepticích: moudrý člověk podle nich nemá nic považovat za jisté.
+
+Augustin se jim postavil v nejstarší knize, která se po něm dochovala. Nemusí prý vědět všechno, stačí najít něco, o čem pochybovat nejde. Jestli je ta věc opravdu bílá, nevím. Že se mi bílá zdá, vím určitě.
+
+Stejně jisté jsou podle něj počty a logika: platí, ať se mi zdá cokoli.
+
+*Najdeš ve svém životě něco, o čem nemůžeš pochybovat? A stačí taková jistota k tomu, abys podle ní žil?*
+
+<MojeStanovisko client:visible id="augustin-jistota" otazka="Napiš jednu věc, kterou víš úplně jistě, i kdyby se ti všechno ostatní jen zdálo. Proč si jsi jistý?" odkaz="/osobnost/augustin/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Metafyzika">
+    <Fragment slot="titulek">Čas bydlí v <em>tobě.</em></Fragment>
+
+<Citat id="vyznani-xi-14-17" />
+
+Minulost už není. Budoucnost ještě není. A přítomnost nemá délku, sotva ji vyslovíš, je pryč. Kde tedy čas je?
+
+Augustin ho našel v duši. Minulost máš ve vzpomínce, přítomnost v pozornosti, budoucnost v očekávání. Když odříkáváš báseň, kterou umíš nazpaměť, verše čekají v očekávání, projdou pozorností a skončí ve vzpomínce. Čas podle něj nevisí v hodinách. Je to tvoje duše, roztažená mezi tím, co bylo, a tím, co přijde.
+
+*Proč se ti hodina u něčeho, co tě baví, zdá kratší než hodina čekání? Co by na to řekl Augustin?*
+
+<MojeStanovisko client:visible id="augustin-cas" otazka="Kde je podle tebe čas: v hodinách, nebo v tobě? Napiš jeden zážitek, který tvou odpověď podporuje." odkaz="/osobnost/augustin/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="augustin-tri-zastaveni" nazev="Tři zastavení" odkaz="/osobnost/augustin/#zkus-to-zit">
+
+Zítra se třikrát za den na minutu zastav a zapiš si tři věci: na co právě vzpomínáš, čemu se věnuješ a na co čekáš. Večer si je přečti. Kde byl tvůj den nejvíc: ve vzpomínce, v pozornosti, nebo v čekání?
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/nabozenstvi/krestanstvi/', nadtitulek: 'Náboženství', text: 'Křesťanství' },
+  { href: '/otazka/jsem-svobodny/', nadtitulek: 'Velká otázka 4', text: 'Jsem svobodný?' },
+  { href: '/cesta/kam-mi-mizi-cas/', nadtitulek: 'Cesta', text: 'Kam mi mizí čas?' },
+  { href: '/osobnost/cicero/', nadtitulek: 'Profil', text: 'Cicero: kniha, která Augustina obrátila k filozofii' },
+  { href: '/obdobi/stredovek/', nadtitulek: 'Období 3', text: 'Středověk' },
+]} />

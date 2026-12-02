@@ -6,6 +6,14 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 2. 12. 2026: Augustin v datech, lidé tradice a shluky na mini mapě (celek 11, P7)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Osoba má pole `nabozenstvi` (id stránek tradic), stránka tradice z něj skládá oddíl Lidé v atlasu (`LideTradice.astro`) a medailonek z něj vede v Kam dál na tradici; `tradice` zůstává civilizace | `tradice: zapadni` by na křesťanství přivedla každou západní osobu a nese ji herna; seznam v MDX by se s každým celkem rozcházel s daty (podklady krestanstvi.md › f, odpověď 1 po P6N) |
+| Místa, jejichž popisky se na mini mapě potkají i po rozmístění a leží blíž než 60 jednotek výřezu, mají jeden společný popisek se jmény od severu k jihu, bez rolí a roků (`popiskyMist` v `src/lib/mapa.ts`) | Thagaste, Madaura a Hippo leží do 90 km od sebe: tři popisky s rolemi se nevejdou při žádném výřezu; role a roky nese popis mapy pro čtečku a Přehrát život. Hotové stránky antiky se nemění (jejich popisky se nepotkají) |
+| Stránka období, jejíž rok mapy leží i v okně jiného období (410 v obdobích 2 a 3), dá do odkazu `obdobi=` | Jinak by Mapa a čas ze stránky Středověk otevřela Helenismus a Řím |
+
 ## 2. 12. 2026: Úryvek s otázkou, Řetěz a Volba bez ukládání (celek 11, K1)
 
 | Rozhodnutí | Důvod |

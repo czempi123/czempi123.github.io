@@ -20,8 +20,9 @@ const STRANKY = [
   { adresa: '/argumentacni-klamy/', h1: 'Argumentační klamy a manipulace.', oddily: ['Triky na lidi', 'Triky s myšlenkou', 'Věta s cizím jménem', 'Proč?'] },
   { adresa: '/nabozenstvi/', h1: 'Co je náboženství?', oddily: ['Posvátné, mýtus, rituál, společenství', 'Jak náboženství zkoumá věda', 'Tradice'] },
   { adresa: '/nabozenstvi/judaismus/', h1: 'Judaismus.', oddily: ['Tóra a smlouva', 'Exil a rozptýlení', 'Rabínská tradice', 'Víra a filozofie', 'Kde a kdy'] },
-  // Celek 11, P6N: křesťanství ze šablony tradice (scéna Areopag, Volba, Roztřiď, pět oddílů, mapka).
-  { adresa: '/nabozenstvi/krestanstvi/', h1: 'Křesťanství.', oddily: ['Ježíš z Nazaretu', 'Kdo je můj bližní?', 'Od hrstky k říši', 'Jedna církev, nebo dvě?', 'Víra a filozofie', 'Kde a kdy'] },
+  // Celek 11, P6N: křesťanství ze šablony tradice (scéna Areopag, Volba, Roztřiď, pět oddílů, mapka);
+  // P7: Lidé v atlasu z pole `nabozenstvi` (LideTradice).
+  { adresa: '/nabozenstvi/krestanstvi/', h1: 'Křesťanství.', oddily: ['Ježíš z Nazaretu', 'Kdo je můj bližní?', 'Od hrstky k říši', 'Jedna církev, nebo dvě?', 'Víra a filozofie', 'Lidé v atlasu', 'Kde a kdy'] },
   // Pojmy (design-v2, krok P): stránka pojmu se všemi oddíly a seznam pojmů bez Pramenů (prameny má každý pojem).
   { adresa: '/pojem/ctnost/', h1: 'Ctnost.', oddily: ['Odkud je slovo', 'U koho co', 'Ze života', 'Kde v atlasu stojí'] },
   { adresa: '/pojmy/', h1: 'Slova, která unesou víc.', oddily: [], bezPramenu: true },
@@ -121,6 +122,26 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   const kamDal3 = page.getByRole('navigation', { name: 'Kam dál' });
   await expect(kamDal3.getByRole('link')).toHaveCount(2);
   await expect(kamDal3.getByRole('link', { name: /Mapa a čas/ })).toHaveAttribute('href', '/mapa/?rok=410&obdobi=3&osoba=augustin');
+  // S Augustinovým portrétem má období Lidi a směry a mapu stránky.
+  await expect(page.locator('#lide-a-smery').getByRole('link', { name: /Augustin/ })).toHaveAttribute('href', '/osobnost/augustin/');
+  await expect(page.getByRole('link', { name: /Otevřít Mapu a čas v roce 410/ })).toHaveAttribute('href', '/mapa/?rok=410&obdobi=3&osoba=augustin');
+});
+
+test('křesťanství: Lidé v atlasu z pole nabozenstvi, Augustin odkazem na portrét; portrét vede zpět na křesťanství', async ({ page }) => {
+  await page.goto('/nabozenstvi/krestanstvi/');
+  const lide = page.locator('#lide');
+  await expect(lide.getByRole('link')).toHaveCount(1);
+  await expect(lide.getByRole('link', { name: /Augustin/ })).toHaveAttribute('href', '/osobnost/augustin/');
+  await expect(lide).toContainText('354–430');
+  await expect(page.locator('#cirkev').getByRole('link', { name: 'Augustin' })).toHaveAttribute('href', '/osobnost/augustin/');
+  // Judaismus LideTradice nemá: Filón tam dál stojí jen v textu.
+  await page.goto('/nabozenstvi/judaismus/');
+  await expect(page.locator('#lide')).toHaveCount(0);
+  await page.goto('/osobnost/augustin/');
+  await expect(page.getByRole('navigation', { name: 'Kam dál' }).getByRole('link', { name: /Křesťanství/ })).toHaveAttribute('href', '/nabozenstvi/krestanstvi/');
+  // Filón (medailonek) vede na judaismus z pole nabozenstvi.
+  await page.goto('/osobnost/filon-alexandrijsky/');
+  await expect(page.getByRole('navigation', { name: 'Kam dál' }).getByRole('link', { name: /Judaismus/ })).toHaveAttribute('href', '/nabozenstvi/judaismus/');
 });
 
 test('stránka směru: rodokmen z dat a Stoický týden jako Zkus to žít', async ({ page }) => {

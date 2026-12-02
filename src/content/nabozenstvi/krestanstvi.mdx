@@ -5,9 +5,9 @@ obdobi: [3, 2]
 # Podklad: docs/podklady/krestanstvi.md (celek 11, P6N): scéna Pavel na Areopagu (Sk 17 v ČEP), a) Ježíš: doložené a víra
 # (Britannica Jesus, Gospel, Mark; Tacitus, Letopisy XV, 44), b) církev do 4. století (Britannica Edict of Milan,
 # Theodosius I, Constantine), c) rozkol 1054 (deklarace 1965, Britannica Humbert), d) Hus a Luther dvěma větami,
-# e) verše v ČEP, f) Augustin bez odkazu na portrét (Vyznání VII, 9, 13–14; Retractationes II, 43), g) čtení očima
+# e) verše v ČEP, f) Augustin s odkazem na portrét (P7; Vyznání VII, 9, 13–14; Retractationes II, 43), g) čtení očima
 # věřícího i nevěřícího. Pole `tradice` záměrně chybí: civilizace `zapadni` by sem přivedla každou západní osobu;
-# lidi středověku připojí pole `nabozenstvi` v P7 (podklady, oddíl f). Obraz Raffaelova Pavla jen po souhlasu (otázka 2).
+# lidi středověku vypíše <LideTradice> z pole `nabozenstvi` u osoby (P7, podklady, oddíl f). Obraz Raffaelova Pavla jen po souhlasu (otázka 2).
 perex: Co o Ježíšovi doloží historik a čemu věří křesťané? Uvidíš, jak se z hrstky jeho žáků stala víra celé říše, proč se rozdělila a proč se s ní filozofové přeli od prvního dne.
 mista:
   - { misto: jeruzalem, role: vznik, zdroj: britannica-jesus }
@@ -17,6 +17,7 @@ mista:
 import { Pribeh, Volba, Roztrid } from '../../components/bloky';
 import Oddil from '../../components/stranka/Oddil.astro';
 import MistaTradice from '../../components/stranka/MistaTradice.astro';
+import LideTradice from '../../components/stranka/LideTradice.astro';
 import Citat from '../../components/ui/Citat.astro';
 import KamDal from '../../components/osobnost/KamDal.astro';
 
@@ -98,7 +99,7 @@ O deset let později bylo všechno jinak. Roku 312 porazil Konstantin u Milvijsk
 
 Císař Theodosius šel roku 380 ještě dál a nařídil všem poddaným jednu víru, tu z Nikaie. Za necelých osmdesát let se z pronásledovaných stali ti, jejichž víru předepisoval zákon. Je to pro víru dobrá zpráva? Co se stane s vírou, kterou nařizuje císař?
 
-Augustin se narodil roku 354 v říši, kde se křesťané už nemuseli skrývat. Jeho matka byla křesťanka, on sám dlouho hledal jinde. Když roku 410 vyplenili Gótové Řím, svalovali to pohané na křesťany. Augustin jim začal odpovídat knihou Boží obec.
+[Augustin](/osobnost/augustin/) se narodil roku 354 v říši, kde se křesťané už nemuseli skrývat. Jeho matka byla křesťanka, on sám dlouho hledal jinde. Když roku 410 vyplenili Gótové Řím, svalovali to pohané na křesťany. Augustin jim začal odpovídat knihou Boží obec.
 
 </Oddil>
 
@@ -127,6 +128,8 @@ Augustin později vzpomínal, jak v Miláně četl knihy platoniků. Našel v ni
 Celý středověk se pak přel, kam až rozum víře pomáhá a kde jí odporuje. Dá se něčemu věřit a zároveň o tom pochybovat?
 
 </Oddil>
+
+<LideTradice tradice={props.tradice} />
 
 <MistaTradice tradice={props.tradice} />
 
