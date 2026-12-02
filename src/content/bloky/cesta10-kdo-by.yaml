@@ -1,0 +1,20 @@
+# Kdo by to řekl? · cesta 10 „Proč dělám, co nechci?“, krok 6 (V aréně): zkouška Sporu z kroku 5 na dnešní větě,
+# dřív, než student uslyší konec příběhu o příteli v aréně (Vyznání VI, 8, 13; podklady celek-11 › e, ř. 7).
+# Věta je vymyšlená, bez historických osob. Atlas by vybral Epiktéta (Rozpravy I, 1, 23: noha a vůle; v celku
+# jednou). Odmítl by Augustin s větou o zvyku (Vyznání VIII, 11, 25; v celku podruhé, poprvé hlas na otázce 4).
+# Citát VIII, 9, 21 stojí o krok výš, proto ho lístek neopakuje.
+druh: kdo-by
+obdobi: 3
+otazka: Komu z nich by ta věta mluvila z duše?
+veta: Klidně jdi s nimi. Hlavu ti nikdo nevezme.
+odkud: kamarad
+moznosti: [epiktetos, augustin]
+atlas:
+  - osoba: epiktetos
+    citat: rozpravy-i-1-23
+    proc: "Podepsal by ji. Tělo ti druzí mohou vláčet, kam chtějí, souhlas ale dáváš jen ty:"
+odmitl:
+  - osoba: augustin
+    citat: vyznani-viii-11-25
+    proc: "Odmítl by ji. Hlavu, kterou ti nikdo nevezme, si podle něj člověk umí vzít sám:"
+zdroje: [epiktetos-rozpravy, augustin-vyznani]

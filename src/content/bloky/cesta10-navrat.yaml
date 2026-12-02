@@ -1,0 +1,19 @@
+# Návrat · cesta 10 „Proč dělám, co nechci?“: výmluva doma (podklady celek-11 › g, Tři případy pro Návrat, případ 3).
+# Autorský případ bez historických osob. Neopakuje benzinku ani propisku: škoda tu nedopadne na cizího, ale na
+# důvěru někoho blízkého, a student z toho má sám užitek (koncert). Další dva případy z podkladů (Ještě jedno video,
+# Komentáře) jsou v listu pro učitele; deník nabízí ke každé cestě jen jeden Návrat.
+druh: navrat
+obdobi: 3
+cesta: proc-delam-co-nechci
+pravidlo: cesta10-moje-pravidlo
+nazev: Spím u kamaráda
+scena: >-
+  Představ si, že kamarádi jedou na koncert do jiného města. Tebe by rodiče nepustili, a tak někdo navrhne,
+  ať doma řekneš, že spíš u něj.
+
+
+  Ostatní to tak udělají. Ve skupině se tě ptají, jestli jedeš, a čekají na odpověď.
+po:
+  ano: Co ti tvoje pravidlo v tu chvíli radí napsat?
+  upravim: Co do něj připíšeš, když tu nejde o cizí škodu, ale o to, co řekneš doma?
+  nevim: "Na čem to vázne: na koncertu, na partě, nebo na tom, co řekneš doma?"

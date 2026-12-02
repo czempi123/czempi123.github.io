@@ -1,0 +1,37 @@
+# Volba s důvodem · cesta 10 „Proč dělám, co nechci?“, krok 3: začátek cesty (pole `zacatek` v přehledu).
+# Podklad: docs/podklady/celek-11.md › g (Parta). Případ je vymyšlený, bez historických osob. Čtyři možnosti jsou
+# záměrně tytéž jako tipy pod videem (hlad, zábava, parta, zákaz; pravidlo pestrosti 12: totéž znovu po výkladu).
+# Zpětné vazby se opírají o Vyznání II (smích i o samotě, stud nebýt nestoudný, zajatec a zákaz, II, 6, 14);
+# citát II, 9, 17 neopakují (je ve videu a v portrétu). Zastánci všech čtyř možností jsou v kroku 8.
+druh: volba
+obdobi: 3
+nadtitulek: Tvůj tah
+scena: >-
+  Představ si: pátek, devět večer. Jdete v pěti z tréninku kolem benzinky. Jeden se zastaví:
+  „Kdo si troufne? Jedno pití, nikdo si toho nevšimne.“
+
+
+  Peníze máte všichni a pít se ti vlastně nechce. Ostatní se smějí a dívají se na tebe.
+otazka: Co by tě v tu chvíli táhlo nejvíc?
+moznosti:
+  - text: Chci to pití.
+    tah: jít za tím, co chci
+    zpetna: >-
+      Je to nejjednodušší vysvětlení a u hrušek ho Augustin zkoušel jako první. Jenže peníze máš a pít se ti nechce,
+      stejně jako on měl doma lepší hrušky. Kdyby šlo jen o pití, nekoupil by sis ho?
+  - text: Bude legrace.
+    tah: jít za legrací
+    zpetna: >-
+      Legrace u toho opravdu bude a Augustin se tehdy taky smál. Sám si ale všiml, že smát se dá i o samotě,
+      kdežto krást by sám nešel. Byla by to legrace i bez těch čtyř, kteří se na tebe dívají?
+  - text: Nechci, aby si mysleli, že jsem srab.
+    tah: neztratit tvář před partou
+    zpetna: >-
+      K téhle odpovědi došel i Augustin: když někdo řekne „Pojďme!“, člověk se stydí zůstat slušný.
+      Za co by ses tu vlastně styděl: za to, co uděláš, nebo za to, co neuděláš?
+  - text: Láká mě, že se to nesmí.
+    tah: zkusit zakázané
+    zpetna: >-
+      Zákaz umí lákat sám o sobě a Augustin to o hruškách zkoušel taky. Pak si ale přiznal, že sám by ho
+      zakázané nelákalo vůbec. Lákalo by tě to, kdybys šel kolem benzinky sám?
+zdroje: [augustin-vyznani-ii]

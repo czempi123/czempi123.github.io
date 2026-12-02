@@ -62,7 +62,7 @@ for (const { sirka, vyska } of [{ sirka: 390, vyska: 844 }, { sirka: 1440, vyska
       await expect(blok.locator('.blok__vazba')).toContainText('„Tedy“ je oprava');
       await expect(blok.locator('.blok__vazba')).toContainText('Mění, co tvrdil předtím.');
       await vety.nth(0).click();
-      await expect(blok.locator('.blok__vazba')).toContainText('o dvě věty dál opraví');
+      await expect(blok.locator('.blok__vazba')).toContainText('za dvě věty sám opraví');
       await axe(page, URYVEK);
       await blok.screenshot({ path: `test-results/snimky/uryvek-zkouseni-${sirka}-${r}.png` });
 

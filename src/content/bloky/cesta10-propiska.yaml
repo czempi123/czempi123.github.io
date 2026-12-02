@@ -1,0 +1,47 @@
+# Změň jednu věc · cesta 10 „Proč dělám, co nechci?“, krok 7: nový případ (podklady celek-11 › g, Nový případ).
+# Vymyšlený, bez historických osob a bez urážky či snímku obrazovky (neopakuje krok 6 cesty 5 ani Aschův pokus
+# z cesty 7). Ze čtyř navržených podmínek jsou tři (schéma bloku): parta chybí, škoda dopadne na někoho známého,
+# nikdo se nedívá. Čtvrtá (věrnost tomu, kdo ti pomohl) zůstala v listu pro učitele. Všechny čtyři možnosti dávají
+# smysl v každé podmínce. Zastánci možností jsou v kroku 8.
+druh: zmena
+obdobi: 3
+nadtitulek: Nový případ
+scena: >-
+  Představ si: vaši třídu tenhle týden supluje mladá učitelka, na škole je první týden. Ve třídní skupině
+  se objeví zpráva: „V 10:15 všichni zároveň upustíme propisku. Když se přidají všichni, nikdo nic nedostane.“
+
+
+  Pod ní během minuty přibude dvacet palců nahoru.
+otazka: Co uděláš v 10:15?
+moznosti:
+  - { id: upustim, text: Upustím ji taky. }
+  - { id: mlcim, text: "Neupustím, ale nic neřeknu." }
+  - { id: napisu, text: "Napíšu do skupiny, že do toho nejdu." }
+  - { id: reknu, text: Řeknu jí předem, co se chystá. }
+podminky:
+  - id: sam
+    prepinac: Nikdo se nepřidal
+    zmena: >-
+      Teď si představ, že zprávu napsal jen jeden spolužák. Pod ní není žádný palec a nikdo další nic nenapsal.
+    posun: >-
+      Rozhodl ses jinak, když chyběla parta. Propiska i učitelka zůstaly stejné.
+      Kolik z tvé první odpovědi patřilo těm dvaceti palcům?
+    stejne: >-
+      Tvoje odpověď nestojí na tom, kolik lidí se přidá. Stojí na tom, co si o tom žertu myslíš ty. Co to je?
+  - id: znas-ji
+    prepinac: Pomohla ti
+    zmena: >-
+      Teď si představ, že ti ta učitelka minulý týden pomohla s přihláškou na soutěž. Zpráva i palce jsou stejné.
+    posun: >-
+      Rozhodl ses jinak, když jsi tu učitelku znal. Hodina i žert jsou stejné. Měla by tvoje odpověď platit i pro učitelku, kterou neznáš?
+    stejne: >-
+      Na tom, jestli ji znáš, tvoje odpověď nestojí. Na čem tedy: na ní, na partě, nebo na tobě?
+  - id: nikdo-nepozna
+    prepinac: Nikdo by nepoznal
+    zmena: >-
+      Teď si představ, že by nikdo nepoznal, kdo propisku upustil a kdo ne. Ani spolužáci, ani učitelka.
+    posun: >-
+      Rozhodl ses jinak, když se nikdo nedíval. Šlo ti předtím víc o propisku, nebo o to, co si o tobě pomyslí ostatní?
+    stejne: >-
+      Tvoje odpověď nestojí na tom, jestli tě někdo vidí. Platila by stejně i u benzinky z třetího kroku?
+zdroje: []

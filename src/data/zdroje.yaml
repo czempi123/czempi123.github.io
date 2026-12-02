@@ -144,7 +144,7 @@ prameny:
   - { id: met-epikuros, druh: data, nazev: "Marble head of Epikouros (11.90)", dilo: "The Metropolitan Museum of Art, New York", url: "https://www.metmuseum.org/art/collection/search/248475", overeno: 2026-10-01, poznamka: "Římská kopie z 2. st. n. l. podle řecké sochy z 1. pol. 3. st. př. n. l.; Public Domain, Open Access CC0." }
 
   # Celek 3 „Co mám ve svých rukou?“ (docs/podklady/celek-3-co-mam-v-rukou.md): řecké a latinské texty z PerseusDL a First1KGreek.
-  - { id: epiktetos-rozpravy, druh: pramen, nazev: "Rozpravy", autor: Epiktétos, dilo: "Dissertationes ab Arriano digestae, řecky H. Schenkl (Teubner 1916), angl. G. Long (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0557/tlg001/tlg0557.tlg001.perseus-grc2.xml", overeno: 2026-10-02, poznamka: "Arriánův úvodní dopis (zapisoval, co slyšel, jako poznámky pro sebe); co je v naší moci, vítr, „nohu mi spoutáš“ (I, 1); Helvidius Priscus, vousy (I, 2); Musonius (I, 7, 32; I, 9, 29–30); chromý stařec (I, 16, 20); lampa (I, 18, 15–16; I, 29, 21); Epafroditos a švec (I, 19, 19–22; I, 26, 11–12); hra s míčem (II, 5); Níkopolis a zemětřesení (II, 6, 20); role (II, 10); ne jako socha (III, 2, 4); cvičení od svítání (III, 3, 14–16); škola jako ordinace (III, 23, 30); o svobodě (IV, 1). 8. 10. 2026 (celek 6): člověk jako divák a vykladač; „k čemu jste se narodili“ (I, 6, 19–25)." }
+  - { id: epiktetos-rozpravy, druh: pramen, nazev: "Rozpravy", autor: Epiktétos, dilo: "Dissertationes ab Arriano digestae, řecky H. Schenkl (Teubner 1916), angl. G. Long (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0557/tlg001/tlg0557.tlg001.perseus-grc2.xml", overeno: 2026-10-02, poznamka: "Arriánův úvodní dopis (zapisoval, co slyšel, jako poznámky pro sebe); co je v naší moci, vítr, „nohu mi spoutáš“ (I, 1); Helvidius Priscus, vousy (I, 2); Musonius (I, 7, 32; I, 9, 29–30); chromý stařec (I, 16, 20); lampa (I, 18, 15–16; I, 29, 21); Epafroditos a švec (I, 19, 19–22; I, 26, 11–12); hra s míčem (II, 5); Níkopolis a zemětřesení (II, 6, 20); role (II, 10); ne jako socha (III, 2, 4); cvičení od svítání (III, 3, 14–16); škola jako ordinace (III, 23, 30); o svobodě (IV, 1). 8. 10. 2026 (celek 6): člověk jako divák a vykladač; „k čemu jste se narodili“ (I, 6, 19–25). 29. 11. 2026 (celek 11, P6): kdo si myslí, že je mu něco k užitku, to zvolí; ukaž mu jasně, že se mýlí, a neudělá to (I, 28, 6–8)." }
   - { id: epiktetos-rukojet, druh: pramen, nazev: "Rukojeť", autor: Epiktétos, dilo: "Encheiridion, řecky H. Schenkl (Teubner 1916), angl. G. Long (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0557/tlg002/tlg0557.tlg002.perseus-grc2.xml", overeno: 2026-10-02, poznamka: "Co je a není v naší moci, cvičení s dojmem (1); touha a odpor (2); věci a soudy (5); kulhání je překážkou nohy, ne vůle (9); kdo chce být svobodný (14); hrnek a „začni od nejmenších věcí“ (3); herec (17); urážka (20); povinnosti a vztahy (30); dvě ucha (43)." }
   - { id: marcus-hovory, druh: pramen, nazev: "Hovory k sobě", autor: Marcus Aurelius, dilo: "Ad se ipsum, řecky J. H. Leopold (Teubner 1908), PerseusDL", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0562/tlg001/tlg0562.tlg001.perseus-grc2.xml", overeno: 2026-10-02, poznamka: "Rusticus a Epiktétovy zápisky (I, 7); místní údaje „u Kvádů na Granui“ (konec knihy I) a „v Carnuntu“ (konec knihy II); ráno (II, 1; V, 1); Epiktétos jmenován (IV, 41; VII, 19; XI, 34 a 36), opsaná místa XI, 33–38; soudy (IV, 3; IV, 7; VIII, 47); pevnost (VIII, 48); pohled shora (VII, 48; IX, 30; XII, 24); VI, 6; VI, 30; VI, 41; VI, 44; VII, 7; VIII, 59; IX, 5; IX, 7; X, 16. 8. 10. 2026 (celek 6): II, 11; nikdo neztrácí jiný život než ten, který žije (II, 14); II, 17; nežij, jako bys měl žít deset tisíc let (IV, 17); VII, 56; IX, 3; tři dějství jsou celá hra (XII, 36)." }
   - { id: origenes-kelsos, druh: pramen, nazev: "Proti Kelsovi VII, 53–54", autor: Órigenés, dilo: "Contra Celsum, řecky P. Koetschau (1899), First1KGreek", url: "https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/tlg2042/tlg001/tlg2042.tlg001.perseus-grc1.xml", overeno: 2026-10-02, poznamka: "Kelsos: pán kroutil Epiktétovi nohou, ten s pousmáním řekl „zlomíš ji“ a potom „neříkal jsem, že ji zlomíš?“; pán není jmenován. Tradovaný příběh: Kelsos psal asi roku 178, Órigenés asi 248." }
@@ -453,6 +453,7 @@ prameny:
   - { id: sep-augustine, druh: encyklopedie, nazev: "Augustine of Hippo", autor: "Christian Tornau", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/augustine/", overeno: 2026-11-24, poznamka: "Rev. 26. 4. 2024, četl jsem text hesla (film-0, P6). 13. 11. 354 – 28. 8. 430; narozen v Thagaste v římské Africe (dnes Souk Ahras v Alžírsku); studia v Madauře a Kartágu; 391 kněz v Hippo Regiu (dnes Annaba), asi 396 biskup; Confessiones asi 396–400 (Toom 2020). Znovu čteno 2. 12. 2026 pro portrét (celek 11, P7): studia v Madauře a Kartágu měla otevřít kariéru ve státní správě; družka asi 14 let, syn Adeodatus; manicheismus devět let, dualistické náboženství; léto 386 se vzdal katedry i kariéry; Monika domlouvá výhodnou svatbu kvůli kariéře (Vyznání VI, 23); 5.1 Contra Academicos 386, nejstarší dochované dílo: po rozchodu s manichejci se rozhodl zdržet souhlasu (Vyznání V, 25), o skepticích věděl z Ciceronovy Academiky a Hortensia; jistota: co se mi zdá (bílé), formální a matematické struktury; 8 Boží obec: kritériem je správná, nebo špatná láska (XIV, 28), obě obce se v dějinách i v církvi mísí a rozliší je jen Bůh; 10 čas (Vyznání XI, 17–41): minulost už není, budoucnost ještě není, přítomnost nemá trvání; čas je přítomen jako vzpomínka, pozornost a očekávání, báseň nazpaměť, „roztažení duše“; 391 kněz v Hippo, podle všeho proti své vůli, asi 396 biskup; Possidius 28, 11: zemřel prý s Plótínovým slovem." }
   - { id: odonnell-augustine, druh: monografie, nazev: "Augustine", autor: "James J. O'Donnell", dilo: "Twayne 1985, kapitola 1, web Arizona State University", url: "https://www.asu.edu/lib/jod/twayne/aug1.html", overeno: 2026-11-29, poznamka: "Četl nástroj WebFetch (celek 11, P6). Kartágo asi v sedmnácti, učil v Thagaste asi v jednadvaceti, sedm let v Kartágu, Milán koncem 384, léto 386 vzdal se místa, zima v Cassiciacu, jaro 387 křest o Velikonocích, Monika zemřela v Ostii, 389 usazen v Thagaste, o dva roky později kněz v Hippo, 395 biskup po Valeriovi, 410 Alarich v Římě, léto 430 smrt při obléhání Vandaly." }
   - { id: augustin-bozi-obec, druh: pramen, nazev: "Boží obec IX, 4; XIV, 9 a 28; XIX, 4", autor: Augustin, dilo: "De civitate Dei, latinsky (vyd. B. Dombart a A. Kalb, The Latin Library)", url: "https://www.thelatinlibrary.com/augustine/civ14.shtml", overeno: 2026-11-29, poznamka: "Celek 11, P6. IX, 4: Gelliův příběh o stoikovi v bouři a Epiktétova kniha; dojmy nejsou v naší moci, souhlas ano. XIV, 9: apatheia patří až k životu bez hříchu. XIV, 28: dvě lásky vytvořily dvě obce; v nebeské si lidé slouží v lásce, ti, kdo vedou, radou, ti, kdo jsou vedeni, poslušností. XIX, 4: stoikové chtějí být blažení sami ze sebe. Převody vlastní." }
+  - { id: augustin-o-svobodne-vuli, druh: pramen, nazev: "O svobodné vůli III, 3, 7", autor: Augustin, dilo: "De libero arbitrio, latinsky (augustinus.it)", url: "https://www.augustinus.it/latino/libero_arbitrio/index2.htm", overeno: 2026-11-29, poznamka: "Celek 11, P6 (docs/podklady/celek-11.md › e). Dialog s Evodiem, začatý 388, dokončený snad až 395 (SEP). III, 3, 7: nic není tolik v naší moci jako vůle sama, je tu hned, jakmile chceme; nestárneme ani neumíráme z vůle, ale z nutnosti." }
   - { id: augustin-retractationes, druh: pramen, nazev: "Revize II, 43", autor: Augustin, dilo: "Retractationes, latinsky (augustinus.it)", url: "https://www.augustinus.it/latino/ritrattazioni/index2.htm", overeno: 2026-11-29, poznamka: "Celek 11, P6. II, 43, 1: Řím vyvrácen vpádem Gótů pod králem Alarichem; ctitelé mnoha bohů to přičítali křesťanství, proto začal psát Boží obec; dílo ho drželo několik let a má 22 knih." }
   - { id: possidius-vita, druh: pramen, nazev: "Život Augustinův 28–29", autor: Possidius, dilo: "Sancti Augustini vita, lat. a angl. H. T. Weiskotten (Princeton 1919), Internet Archive", url: "https://archive.org/details/sanctiaugustiniv00possrich", overeno: 2026-11-29, poznamka: "Celek 11, P6, latinský text v OCR. 28: Vandalové pustoší Afriku, utěšoval se větou jednoho mudrce: nebude velký, kdo má za velkou věc, že padá dřevo a kamení a umírají smrtelní (Plótína Possidius nejmenuje); Hippo obléháno skoro čtrnáct měsíců. 29: ve třetím měsíci obléhání onemocněl horečkou." }
   - { id: melia-kriticke-mysleni, druh: monografie, nazev: "Dovednosti kritického myšlení. Příručka pro studenty středních škol", dilo: "projekt MELIA Observatory (Interreg Danube, ERDF, IPA, ENI)", url: "https://dtp.interreg-danube.eu/uploads/media/approved_project_public/0001/54/e724aa9189e6b3d1f5237ba502c2874f554be98b.pdf", overeno: 2026-11-17, poznamka: "Česká příručka pro střední školy; četl nástroj WebFetch, PDF jsem sám neviděl. České názvy faulů s definicemi: osobní útok (nesouvisející výhrady vůči osobě, argument se přehlíží), chybné dilema (dvě řešení jako jediná možná), šikmá plocha (drobná změna musí vést k řetězci nežádoucích důsledků), důraz na rozšířený názor (pravdivé, protože to sdílí většina), důraz na tradici, apel na soucit, apel na strach, apel na posměch, logický kruh (závěr je stejný jako některý předpoklad), důraz na nevhodnou autoritu; v obsahu i útok na osobu, důraz na autoritu, všechno, nebo nic. Autor ani rok v textu nejsou." }
@@ -1035,6 +1036,18 @@ citaty:
     preklad:
       druh: vlastni
       podle: "řecký text (H. Schenkl) a anglický překlad G. Longa"
+    zdroj: epiktetos-rozpravy
+  - id: rozpravy-i-28-6
+    osoba: epiktetos
+    autor: Epiktétos
+    dilo: Rozpravy
+    misto: "I, 28, 6"
+    cesky: "Může si někdo myslet, že je mu něco k užitku, a přitom to nezvolit? Nemůže."
+    oCem: Proč podle Epiktéta nikdo nejedná proti tomu, co považuje za dobré pro sebe.
+    original: "οὐ δύναται οὖν τις δοκεῖν μέν, ὅτι συμφέρει αὐτῷ, μὴ αἱρεῖσθαι δʼ αὐτό; οὐ δύναται."
+    preklad:
+      druh: vlastni
+      podle: "řecký text (H. Schenkl, PerseusDL) a anglický překlad G. Longa"
     zdroj: epiktetos-rozpravy
   # Slova senátora Helvidia Priska císaři Vespasianovi, jak je vypráví Epiktétos; věta před citátem to musí říct.
   - id: rozpravy-i-2-21
@@ -4978,6 +4991,30 @@ citaty:
       druh: vlastni
       podle: "latinský text (vyd. B. Dombart a A. Kalb, The Latin Library)"
     zdroj: augustin-bozi-obec
+  - id: vyznani-viii-9-21
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VIII, 9, 21"
+    cesky: "Mysl rozkáže tělu, a to hned poslechne; mysl rozkáže sama sobě, a vzpírá se."
+    oCem: Co Augustin zjistil o vůli, když se v milánské zahradě nemohl rozhodnout.
+    original: "imperat animus corpori, et paretur statim; imperat animus sibi, et resistitur."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: o-svobodne-vuli-iii-3-7
+    osoba: augustin
+    autor: Augustin
+    dilo: O svobodné vůli
+    misto: "III, 3, 7"
+    cesky: "Nic není tolik v naší moci jako vůle sama. Je tu hned, jakmile chceme."
+    oCem: Co si o vůli myslel mladý Augustin krátce po křtu.
+    original: "quapropter nihil tam in nostra potestate, quam ipsa voluntas est. ea enim prorsus nullo intervallo, mox ut volumus praesto est."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (augustinus.it)"
+    zdroj: augustin-o-svobodne-vuli
 
 obrazky:
   - id: sokrates-louvre

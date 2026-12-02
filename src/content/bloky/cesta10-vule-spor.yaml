@@ -1,0 +1,42 @@
+# Spor · cesta 10 „Proč dělám, co nechci?“, krok 5: Epiktétos × Augustin „Je tvoje vůle v tvé moci?“
+# Podklad: docs/podklady/celek-11.md › e (opora, nejsilnější verze, citáty). Spor dvou odpovědí na tutéž otázku,
+# ne jejich polemika: Augustin znal Epiktéta jen z Gellia (Boží obec IX, 4; Attické noci XIX, 1) a v tom místě
+# s ním souhlasí; ve vztazích není (odpověď 1 po P6). Epiktétos: I, 1, 23 (noha a vůle), I, 28, 6–8 (kdo ví, co mu
+# prospívá, to zvolí), XIX, 1 u Gellia (dojmy nejsou v naší moci, souhlas ano). Augustin: Vyznání VIII, 5, 10–12
+# (řetěz, výmluva nevědomosti padla, „hned, ještě chvilku“) a VIII, 8, 20 – 9, 21 (ruka poslechne, mysl ne;
+# nechce celá). Třetí argument každé strany odpovídá na námitku druhé. Že se nepotkali, říká scéna.
+druh: spor
+obdobi: 3
+nadtitulek: Spor
+scena: >-
+  Epiktétos učil, že vůle je to jediné, co máš opravdu v moci. Augustin si to jako mladý myslel taky.
+  Ve Vyznáních ale popsal, jak chtěl, a nemohl.
+
+
+  Ti dva se nepotkali a Augustin Epiktéta znal jen z cizí knihy. Kdo z nich má pravdu, rozhodni sám.
+otazka: Je tvoje vůle v tvé moci?
+strany:
+  - osoba: epiktetos
+    postoj: Vůle je moje.
+    argumenty:
+      - >-
+        Nohu ti mohou spoutat, vůli ne. K čemu přitakáš, rozhoduješ jen ty. Nikdo cizí, ani bůh, ti to nevezme.
+      - >-
+        Nikdo si nemyslí, že je mu něco k užitku, a přitom to nezvolí. Kdo jedná proti svému dobru, mýlí se v tom,
+        co mu prospívá. Ukaž mu jasně, kde se mýlí, a přestane.
+      - >-
+        Co Augustin nazývá rozdělenou vůlí, je úsudek, který ještě není jasný. Dojmy na mysl dopadají samy,
+        ale souhlas s nimi je tvůj. Kdo ho den po dni cvičí, toho dojem nestrhne.
+  - osoba: augustin
+    postoj: Vůle neposlouchá ani sama sebe.
+    argumenty:
+      - >-
+        Mysl rozkáže ruce a ruka poslechne hned. Rozkáže sama sobě, a vzpírá se, protože nechce celá.
+        Jedna vůle táhne k tomu, co uznává za lepší, druhá k tomu, na co je zvyklá.
+      - >-
+        Vědění nestačí. Augustin věděl jistě, co je lepší, a výmluvu, že pravdu nezná, už neměl.
+        Přesto odkládal: hned, už hned, ještě chvilku.
+      - >-
+        Řetěz si člověk ukove sám: z chtění touha, z touhy zvyk, ze zvyku nutnost. Proto jeden jasný úsudek nestačí.
+        Zvyk, kterému se léta nikdo nebránil, nepovolí na jedno rozhodnutí.
+zdroje: [epiktetos-rozpravy, gellius-epiktetos, augustin-vyznani, augustin-o-svobodne-vuli, augustin-bozi-obec]

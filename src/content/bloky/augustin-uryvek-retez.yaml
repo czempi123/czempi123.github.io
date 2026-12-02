@@ -1,6 +1,6 @@
 # Úryvek s otázkou · cesta 10 „Proč dělám, co nechci?“, krok 4 (P8), nad kresbou Řetěz. Podklad: docs/podklady/celek-11.md › d,
 # úryvek 2 (Vyznání VIII, 5, 10–12). Převod vlastní (odpověď 11 po P6); ve větě 2 vynecháno „velle meum tenebat inimicus“,
-# ve větě 3 „illa carnalis, illa spiritalis“. Zpětné vazby a Co z toho plyne jsou pracovní, P8 je dopíše skillem atlas-psani.
+# ve větě 3 „illa carnalis, illa spiritalis“. Zpětné vazby a Co z toho plyne přepsal P8 skillem atlas-psani.
 # Odpovídají věty 1 a 2 (řetěz je vlastní vůle; chtění, touha, zvyk, nutnost).
 druh: uryvek
 obdobi: 3
@@ -12,12 +12,12 @@ vety:
     misto: VIII, 5, 10
     odpovida: true
     original: cui rei ego suspirabam, ligatus non ferro alieno sed mea ferrea voluntate
-    zpetna: "Ano, a je to zvláštní obraz: pouta nejsou cizí, je to jeho vlastní vůle. Jak se ale z vůle stane řetěz? To vysvětlí věta hned za ní."
+    zpetna: "Ano, a je to zvláštní obraz: pouta nejsou cizí, je to jeho vlastní vůle. Jak se ale z vůle stane řetěz? To vysvětlí hned další věta."
   - text: Ze zvrácené vůle vznikla touha; když se touze slouží, vznikne zvyk; a když se zvyku nikdo nebrání, vznikne nutnost.
     misto: VIII, 5, 10
     odpovida: true
     original: quippe ex voluntate perversa facta est libido, et dum servitur libidini, facta est consuetudo, et dum consuetudini non resistitur, facta est necessitas
-    zpetna: "Ano. Každý článek drží ten další: co člověk chce, z toho je touha, ze služby touze zvyk, a zvyk, kterému se nikdo nebrání, už jen táhne. Proto jedno rozhodnutí nestačí."
+    zpetna: "Ano. Každý článek drží ten další: z chtění touha, ze služby touze zvyk a ze zvyku, kterému se nikdo nebrání, nutnost. Stačí pak jedno rozhodnutí, aby řetěz povolil?"
   - text: Tak spolu bojovaly dvě mé vůle, jedna stará a druhá nová, a jak se svářily, trhaly mi duši.
     misto: VIII, 5, 10
     vypustka: true
@@ -37,11 +37,11 @@ vety:
   - text: "Neměl jsem co odpovědět, jen líná a ospalá slova: „Hned. Už hned. Ještě chvilku.“"
     misto: VIII, 5, 12
     original: nisi tantum verba lenta et somnolenta, ‚modo‘, ‚ecce modo‘, ‚sine paululum‘
-    zpetna: Takhle zní odkládání zevnitř a znáš ho možná i z vlastního večera. Popisuje ho ale, nevysvětluje.
+    zpetna: Takhle zní odkládání zevnitř a možná ho znáš z vlastního večera. Popisuje ho ale, nevysvětluje. Kde v úryvku stojí, odkud se vzalo?
   - text: Jenže „hned a hned“ nemělo konce a „ještě chvilku“ se táhlo dlouho.
     misto: VIII, 5, 12
     original: sed ‚modo et modo‘ non habebat modum et ‚sine paululum‘ in longum ibat
-    zpetna: Tady odkládání pokračuje, den za dnem. Popisuje ho ale, nevysvětluje. Odkud se vzalo, říká začátek úryvku.
+    zpetna: Odkládání tu pokračuje den za dnem, ani tahle věta ale neříká proč. Odpověď stojí na samém začátku úryvku.
 duvody:
   - Říká, odkud se to vzalo.
   - Popisuje, jak to uvnitř vypadá.
