@@ -116,8 +116,11 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   await expect(page.locator('.osa-udalosti li').last()).toContainText('Černá smrt v Evropě');
   await expect(page.locator('.jinde')).toContainText('Šankara');
   await expect(page.getByRole('navigation', { name: 'Kam dál' })).toContainText('Období 4 · připravujeme');
-  // Období bez lidí nemá v Kam dál Lidi a směry ani Mapu a čas (mapa ho ještě neotevře).
-  await expect(page.getByRole('navigation', { name: 'Kam dál' }).getByRole('link')).toHaveCount(0);
+  // S Augustinem v datech (celek 11, P7) má období lidi: Kam dál vede na Lidi a směry a do Mapy a času,
+  // Lidi a směry a mapu na stránce dostane období s Augustinovým portrétem (P7, krok 4).
+  const kamDal3 = page.getByRole('navigation', { name: 'Kam dál' });
+  await expect(kamDal3.getByRole('link')).toHaveCount(2);
+  await expect(kamDal3.getByRole('link', { name: /Mapa a čas/ })).toHaveAttribute('href', /rok=386/);
 });
 
 test('stránka směru: rodokmen z dat a Stoický týden jako Zkus to žít', async ({ page }) => {

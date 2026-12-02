@@ -449,8 +449,12 @@ prameny:
   - { id: aristoteles-etika-stud, druh: pramen, nazev: "Etika Nikomachova IV, 9 (1128b10–21)", autor: Aristotelés, dilo: "Ethica Nicomachea, řecky I. Bywater, angl. H. Rackham (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0086/tlg010/tlg0086.tlg010.perseus-grc2.xml", overeno: 2026-11-17, poznamka: "Stud (αἰδώς) není ctnost, ale cit: je to jakýsi strach ze ztráty dobrého jména; kdo se stydí, zčervená. Nehodí se ke každému věku, jen k mladému: mladí žijí citem a často chybují, stud je zdrží; mladé, kteří se stydí, chválíme, staršího by za to nikdo nechválil, protože nemá dělat nic, zač by se musel stydět. 21. 11. 2026 (herna-v1, O, ověřeno na Perseu, Rackham): stud je cit vyvolaný špatnými činy, a ty musí být dobrovolné; ctnostný se proto nestydí, protože špatné dobrovolně nedělá (1128b21–29)." }
   - { id: nasscal-pavel-seneca, druh: encyklopedie, nazev: "Epistles of Paul and Seneca", autor: "Chance Bonar", dilo: "e-Clavis: Christian Apocrypha (NASSCAL)", url: "https://www.nasscal.com/e-clavis-christian-apocrypha/epistles-of-paul-and-seneca/", overeno: 2026-11-17, poznamka: "Četl nástroj WebFetch, stránku jsem sám neviděl. Čtrnáct dopisů, osm pod Senekovým jménem Pavlovi a šest Pavlových Senekovi, poslaných pod cizím jménem (pseudonymously); první zmínka u Jeronýma (O slavných mužích 12), dále Augustin (List 153) a Pseudo-Linus; většina badatelů je klade do 4. století; za pravé platily až do renesance." }
   - { id: augustin-vyznani-ii, druh: pramen, nazev: "Vyznání II", autor: Augustin, dilo: "Confessiones II, latinsky (The Latin Library), angl. J. G. Pilkington (Nicene and Post-Nicene Fathers I/1, 1887; New Advent)", url: "https://www.thelatinlibrary.com/augustine/conf2.shtml", overeno: 2026-11-24, poznamka: "Četl jsem celou knihu latinsky a anglicky (film-0, P6; docs/podklady/film-0-hrusky.md). II, 3, 5 otec měšťan Thagaste, studia v Madauře a Kartágu; II, 3, 6 v šestnáctém roce (sexto et decimo anno) doma u rodičů bez školy; II, 4, 9 hrušeň u naší vinice, plody nelákaly vzhledem ani chutí, v hluboké noci po hrách venku, ohromné náklady, něco snědli, třeba jen pro prasata, lákalo to, co se nesmělo, měl dost lepších; II, 5, 11 i Catilina měl důvod; II, 6, 12 noční čin šestnáctého roku, otrhané zahodil; II, 6, 14 zmrzačená svoboda zajatce; II, 8, 16 a II, 9, 17 sám bych to neudělal, smích nad oklamanými majiteli, ‚eamus, faciamus‘ a stud nebýt nestoudný; II, 10, 18 uzel, který nerozplete. Český překlad (M. Levý, Kalich; M. Kyralová, P. Mareš a O. Koupil 2015; J. Šubrt, OIKOYMENH 2019) jsem neotevřel; převody vlastní." }
-  - { id: augustin-vyznani, druh: pramen, nazev: "Vyznání I a III–XI", autor: Augustin, dilo: "Confessiones, latinsky (J. J. O'Donnell, The Latin Library), angl. J. G. Pilkington (New Advent)", url: "https://www.thelatinlibrary.com/augustine/conf.shtml", overeno: 2026-11-29, poznamka: "Celek 11, P6 (docs/podklady/celek-11.md › d). Zatím použito v blocích Úryvek s otázkou (K1): VIII, 5, 10 spoutaný ne cizím železem, ale vlastní železnou vůlí; ze zvrácené vůle touha, ze služby touze zvyk, ze zvyku bez odporu nutnost; dvě vůle, stará a nová; VIII, 5, 11 výmluva nevědomosti padla; VIII, 5, 12 ‚modo, ecce modo, sine paululum‘; VIII, 8, 20 vlasy, čelo, koleno: chtěl a udělal; VIII, 9, 21 mysl rozkáže tělu a to poslechne, sama sobě a vzpírá se; nechce celá, proto celá nerozkazuje; nemoc mysli. Další místa doplní P7 z míst, která portrét a cesta použijí. Převody vlastní." }
+  - { id: augustin-vyznani, druh: pramen, nazev: "Vyznání I a III–XI", autor: Augustin, dilo: "Confessiones, latinsky (J. J. O'Donnell, The Latin Library), angl. J. G. Pilkington (New Advent)", url: "https://www.thelatinlibrary.com/augustine/conf.shtml", overeno: 2026-11-29, poznamka: "Celek 11, P6 (docs/podklady/celek-11.md › d). Zatím použito v blocích Úryvek s otázkou (K1): VIII, 5, 10 spoutaný ne cizím železem, ale vlastní železnou vůlí; ze zvrácené vůle touha, ze služby touze zvyk, ze zvyku bez odporu nutnost; dvě vůle, stará a nová; VIII, 5, 11 výmluva nevědomosti padla; VIII, 5, 12 ‚modo, ecce modo, sine paululum‘; VIII, 8, 20 vlasy, čelo, koleno: chtěl a udělal; VIII, 9, 21 mysl rozkáže tělu a to poslechne, sama sobě a vzpírá se; nechce celá, proto celá nerozkazuje; nemoc mysli. Portrét (P7, 2. 12. 2026): I, 1, 1 nepokojné srdce; III, 1, 1 příchod do Kartága; III, 4, 7–8 Hortensius v devatenáctém roce změnil, co cítil, nepřesvědčil ho styl, ale co kniha říká; III, 6, 10 manichejci „pravda, pravda“; III, 11, 19 a III, 12, 21 Monika pláče, biskup: nech ho tam, sám čtením přijde na blud, syn těchto slz nezahyne; IV, 1, 1 devět let u manichejců; V, 8, 15 lež matce, noc v kapli svatého Cypriána, odplutí; V, 13, 23 Milán, Ambrož; V, 14, 24 krásně a pravdivě; VI, 3, 3 Ambrož čte potichu; VI, 6, 9 opilý žebrák a chvalořeč na císaře; VI, 15, 25 žena poslaná zpět do Afriky, slib, srdce rozseknuté a krvácející; VIII, 8, 19 zahrada; VIII, 11, 27 spor mě samého proti mně samému; VIII, 12, 28–29 fíkovník, „proč ne hned“, dětský hlas ze sousedního domu „tolle lege“, Pavlův list; IX, 6, 14 křest; IX, 10, 23–24 okno v Ostii, dotkli se jí na okamžik; IX, 11, 27–28 horečka, devátý den, „nic není daleko od Boha“, 56. rok matky a 33. rok syna; XI, 14, 17 co je čas. Převody vlastní." }
   - { id: sep-augustine, druh: encyklopedie, nazev: "Augustine of Hippo", autor: "Christian Tornau", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/augustine/", overeno: 2026-11-24, poznamka: "Rev. 26. 4. 2024, četl jsem text hesla (film-0, P6). 13. 11. 354 – 28. 8. 430; narozen v Thagaste v římské Africe (dnes Souk Ahras v Alžírsku); studia v Madauře a Kartágu; 391 kněz v Hippo Regiu (dnes Annaba), asi 396 biskup; Confessiones asi 396–400 (Toom 2020)." }
+  - { id: odonnell-augustine, druh: monografie, nazev: "Augustine", autor: "James J. O'Donnell", dilo: "Twayne 1985, kapitola 1, web Arizona State University", url: "https://www.asu.edu/lib/jod/twayne/aug1.html", overeno: 2026-11-29, poznamka: "Četl nástroj WebFetch (celek 11, P6). Kartágo asi v sedmnácti, učil v Thagaste asi v jednadvaceti, sedm let v Kartágu, Milán koncem 384, léto 386 vzdal se místa, zima v Cassiciacu, jaro 387 křest o Velikonocích, Monika zemřela v Ostii, 389 usazen v Thagaste, o dva roky později kněz v Hippo, 395 biskup po Valeriovi, 410 Alarich v Římě, léto 430 smrt při obléhání Vandaly." }
+  - { id: augustin-bozi-obec, druh: pramen, nazev: "Boží obec IX, 4; XIV, 9 a 28; XIX, 4", autor: Augustin, dilo: "De civitate Dei, latinsky (vyd. B. Dombart a A. Kalb, The Latin Library)", url: "https://www.thelatinlibrary.com/augustine/civ14.shtml", overeno: 2026-11-29, poznamka: "Celek 11, P6. IX, 4: Gelliův příběh o stoikovi v bouři a Epiktétova kniha; dojmy nejsou v naší moci, souhlas ano. XIV, 9: apatheia patří až k životu bez hříchu. XIV, 28: dvě lásky vytvořily dvě obce; v nebeské si lidé slouží v lásce, ti, kdo vedou, radou, ti, kdo jsou vedeni, poslušností. XIX, 4: stoikové chtějí být blažení sami ze sebe. Převody vlastní." }
+  - { id: augustin-retractationes, druh: pramen, nazev: "Revize II, 43", autor: Augustin, dilo: "Retractationes, latinsky (augustinus.it)", url: "https://www.augustinus.it/latino/ritrattazioni/index2.htm", overeno: 2026-11-29, poznamka: "Celek 11, P6. II, 43, 1: Řím vyvrácen vpádem Gótů pod králem Alarichem; ctitelé mnoha bohů to přičítali křesťanství, proto začal psát Boží obec; dílo ho drželo několik let a má 22 knih." }
+  - { id: possidius-vita, druh: pramen, nazev: "Život Augustinův 28–29", autor: Possidius, dilo: "Sancti Augustini vita, lat. a angl. H. T. Weiskotten (Princeton 1919), Internet Archive", url: "https://archive.org/details/sanctiaugustiniv00possrich", overeno: 2026-11-29, poznamka: "Celek 11, P6, latinský text v OCR. 28: Vandalové pustoší Afriku, utěšoval se větou jednoho mudrce: nebude velký, kdo má za velkou věc, že padá dřevo a kamení a umírají smrtelní (Plótína Possidius nejmenuje); Hippo obléháno skoro čtrnáct měsíců. 29: ve třetím měsíci obléhání onemocněl horečkou." }
   - { id: melia-kriticke-mysleni, druh: monografie, nazev: "Dovednosti kritického myšlení. Příručka pro studenty středních škol", dilo: "projekt MELIA Observatory (Interreg Danube, ERDF, IPA, ENI)", url: "https://dtp.interreg-danube.eu/uploads/media/approved_project_public/0001/54/e724aa9189e6b3d1f5237ba502c2874f554be98b.pdf", overeno: 2026-11-17, poznamka: "Česká příručka pro střední školy; četl nástroj WebFetch, PDF jsem sám neviděl. České názvy faulů s definicemi: osobní útok (nesouvisející výhrady vůči osobě, argument se přehlíží), chybné dilema (dvě řešení jako jediná možná), šikmá plocha (drobná změna musí vést k řetězci nežádoucích důsledků), důraz na rozšířený názor (pravdivé, protože to sdílí většina), důraz na tradici, apel na soucit, apel na strach, apel na posměch, logický kruh (závěr je stejný jako některý předpoklad), důraz na nevhodnou autoritu; v obsahu i útok na osobu, důraz na autoritu, všechno, nebo nic. Autor ani rok v textu nejsou." }
   - { id: qi-mysl-ohen, druh: data, nazev: "The Mind Is Not a Vessel That Needs Filling, But Wood That Needs Igniting", autor: "Garson O’Toole", dilo: "Quote Investigator (2013)", url: "https://quoteinvestigator.com/2013/03/28/mind-fire/", overeno: 2026-11-17, poznamka: "Četl nástroj WebFetch. Věta koluje se jménem Sókrata („Education is the kindling of a flame, not the filling of a vessel“) i W. B. Yeatse („Education is not the filling of a pail, but the lighting of a fire“); QI nenašel žádný doklad, že by ji řekl Sókratés nebo Yeats. Nejstarší podoba se slovy vzdělání a vědro je v knize J. J. Sweeneyho Vision and Image (1968), tam s Plútarchovým jménem. Zdroj myšlenky je Plútarchos, O poslouchání (48C)." }
   - { id: qi-laskavy-boj, druh: data, nazev: "Be Kind; Everyone You Meet is Fighting a Hard Battle", autor: "Garson O’Toole", dilo: "Quote Investigator (2010)", url: "https://quoteinvestigator.com/2010/06/29/be-kind/", overeno: 2026-11-17, poznamka: "Četl nástroj WebFetch. Weby ThinkExist, Quotations Page a BrainyQuote mají větu pod Platónovým jménem, jiní ji dávají Filónovi Alexandrijskému. Nejstarší doklad: 6. 1. 1898, The Congregationalist (Boston): „Be pitiful, for every man is fighting a hard battle“, vánoční poselství Iana Maclarena (pseudonym reverenda Johna Watsona) čtenářům The British Weekly. Slovo „kind“ v původní podobě nebylo." }
@@ -4775,6 +4779,200 @@ citaty:
       druh: vlastni
       podle: "řecký text (First1KGreek); vydání nemá Bekkerovo číslování, místo je kapitola"
     zdroj: aristoteles-sofisticke-dukazy
+
+  # Celek 11, P7 (2. 12. 2026): Augustin, portrét, video a hlasy (docs/podklady/celek-11.md › a, c, f). Převody vlastní (odpověď 11 po P6).
+  - id: vyznani-i-1-1
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "I, 1, 1"
+    cesky: "Stvořil jsi nás pro sebe a naše srdce je nepokojné, dokud nespočine v tobě."
+    oCem: Čím Augustin otevírá Vyznání a kde podle něj člověk najde klid.
+    original: "fecisti nos ad te et inquietum est cor nostrum donec requiescat in te"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona; „pro sebe“ (ad te) jako starší český překlad"
+    zdroj: augustin-vyznani
+  - id: vyznani-ii-3-7
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "II, 3, 7"
+    cesky: "Předstíral jsem, že jsem udělal, co jsem neudělal, abych nevypadal tím ubožejší, čím jsem byl nevinnější."
+    oCem: Jak se šestnáctiletý chlubil před vrstevníky věcmi, které neudělal.
+    original: "fingebam me fecisse quod non feceram, ne viderer abiectior quo eram innocentior"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani-ii
+  - id: vyznani-ii-9-17
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "II, 9, 17"
+    cesky: "Když se řekne ‚Pojďme, udělejme to!‘, stydíme se nebýt nestoudní."
+    oCem: Proč šel s partou krást hrušky, které nechtěl.
+    original: "sed cum dicitur, ‚eamus, faciamus‘, et pudet non esse impudentem."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona („we are ashamed not to be shameless“)"
+    zdroj: augustin-vyznani-ii
+  - id: vyznani-iii-4-7
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "III, 4, 7"
+    cesky: "Ta kniha změnila, co jsem cítil."
+    oCem: Co s devatenáctiletým studentem udělal Ciceronův Hortensius.
+    original: "ille vero liber mutavit affectum meum"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona; affectus jako to, co člověk cítí a kam ho to táhne"
+    zdroj: augustin-vyznani
+  - id: vyznani-iii-6-10
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "III, 6, 10"
+    cesky: "Říkali ‚pravda, pravda‘, pořád mi ji říkali, a nikde v nich nebyla."
+    oCem: Proč se Augustin po letech rozešel se sektou, u které hledal pravdu.
+    original: "et dicebant, ‚veritas et veritas‘, et multum eam dicebant mihi, et nusquam erat in eis"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: vyznani-v-8-15
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "V, 8, 15"
+    cesky: "A lhal jsem matce, a jaké matce!"
+    oCem: Jak v noci odplul do Říma a matku nechal v kapli u přístavu.
+    original: "et mentitus sum matri, et illi matri"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: vyznani-v-14-24
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "V, 14, 24"
+    cesky: "Když jsem otvíral srdce tomu, jak krásně mluví, vcházelo do něj spolu s tím i to, jak pravdivě mluví, pomalu, krok za krokem."
+    oCem: Jak v Miláně chodil poslouchat biskupa kvůli řečnictví a začal poslouchat obsah.
+    original: "dum cor aperirem ad excipiendum quam diserte diceret, pariter intrabat et quam vere diceret, gradatim quidem"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona; diserte jako „krásně“"
+    zdroj: augustin-vyznani
+  - id: vyznani-vi-6-9
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VI, 6, 9"
+    cesky: "On se radoval a já byl plný úzkosti, on byl bez starosti a já se třásl."
+    oCem: Opilý žebrák v milánské ulici a slavný řečník cestou na chvalořeč císaři.
+    original: "et certe ille laetabatur, ego anxius eram, securus ille, ego trepidus"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: vyznani-viii-11-25
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VIII, 11, 25"
+    cesky: "Víc ve mně zmohlo horší, na které jsem byl zvyklý, než lepší, na které zvyklý nebyl."
+    oCem: Proč Augustin nedokázal žít tak, jak už dávno chtěl.
+    original: "plusque in me valebat deterius inolitum quam melius insolitum"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: vyznani-viii-11-27
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VIII, 11, 27"
+    cesky: "Ten spor v mém srdci byl jen spor mě samého proti mně samému."
+    oCem: S kým se Augustin přetahoval v milánské zahradě.
+    original: "ista controversia in corde meo non nisi de me ipso adversus me ipsum"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: vyznani-viii-12-28
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VIII, 12, 28"
+    cesky: "Jak dlouho ještě? Zítra a zase zítra? Proč ne hned?"
+    oCem: Co si Augustin říkal pod fíkovníkem, když pořád odkládal změnu.
+    original: "quamdiu, quamdiu, ‚cras et cras‘? quare non modo?"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona; modo jako „hned, teď“"
+    zdroj: augustin-vyznani
+  - id: vyznani-viii-12-29
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VIII, 12, 29"
+    cesky: "Vezmi, čti! Vezmi, čti!"
+    oCem: Dětský hlas ze sousedního domu, který Augustin slyšel v zahradě.
+    original: "tolle lege, tolle lege"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona; stejně zní starší český překlad"
+    zdroj: augustin-vyznani
+  - id: vyznani-ix-10-24
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "IX, 10, 24"
+    cesky: "A zatímco jsme o ní mluvili a toužili po ní, dotkli jsme se jí na okamžik celým úderem srdce."
+    oCem: Rozhovor matky a syna u okna v Ostii, pár dní před její smrtí.
+    original: "et dum loquimur et inhiamus illi, attingimus eam modice toto ictu cordis"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona; mluví se o moudrosti"
+    zdroj: augustin-vyznani
+  - id: vyznani-ix-11-28
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "IX, 11, 28"
+    cesky: "Nic není daleko od Boha."
+    oCem: Co odpověděla Monika přátelům, když se jí ptali, jestli se nebojí zemřít daleko od domova.
+    original: "nihil longe est deo"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona; slova Moniky, jak je Augustin slyšel od přátel"
+    zdroj: augustin-vyznani
+  - id: vyznani-xi-14-17
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "XI, 14, 17"
+    cesky: "Co je tedy čas? Když se mě nikdo neptá, vím to. Když to chci vysvětlit tomu, kdo se ptá, nevím."
+    oCem: Otázka, na kterou zná odpověď každý, dokud ji nemá vysvětlit.
+    original: "quid est ergo tempus? si nemo ex me quaerat, scio; si quaerenti explicare velim, nescio."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: bozi-obec-xiv-28
+    osoba: augustin
+    autor: Augustin
+    dilo: Boží obec
+    misto: "XIV, 28"
+    cesky: "Dvě lásky tedy vytvořily dvě obce: pozemskou láska k sobě až k pohrdání Bohem, nebeskou láska k Bohu až k pohrdání sebou."
+    oCem: Co podle Augustina dělí lidi, když po vyplenění Říma hledali viníka.
+    original: "Fecerunt itaque civitates duas amores duo, terrenam scilicet amor sui usque ad contemptum Dei, caelestem vero amor Dei usque ad contemptum sui."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (vyd. B. Dombart a A. Kalb, The Latin Library)"
+    zdroj: augustin-bozi-obec
 
 obrazky:
   - id: sokrates-louvre
