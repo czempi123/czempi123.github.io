@@ -46,8 +46,11 @@ const adresaDalsiho = dalsi ? odkazy.obdobi(dalsi.id) : undefined;
 const kamDal = [
   ...(o.id === 2 ? [{ href: TVOJE_ANTIKA.adresa, nadtitulek: 'Můj deník', text: TVOJE_ANTIKA.nazev }] : []),
   ...(dalsi ? [{ href: adresaDalsiho?.startsWith('/obdobi/') ? adresaDalsiho : undefined, nadtitulek: `Období ${dalsi.id}`, text: dalsi.nazev }] : []),
-  { href: `/lide/#obdobi-${o.id}`, nadtitulek: 'Lidé a směry', text: `Všichni lidé období ${o.id}` },
-  { href: odkazMapy, nadtitulek: 'Mapa a čas', text: `Svět roku ${fmtRok(fm.mapa.rok)}` },
+  // Lidé a směry ani Mapa a čas období bez lidí neukážou (mapa ho neotevře): karty přibudou s prvním člověkem.
+  ...(lideObdobi.length > 0 ? [
+    { href: `/lide/#obdobi-${o.id}`, nadtitulek: 'Lidé a směry', text: `Všichni lidé období ${o.id}` },
+    { href: odkazMapy, nadtitulek: 'Mapa a čas', text: `Svět roku ${fmtRok(fm.mapa.rok)}` },
+  ] : []),
 ];
 // Hra pod Lidmi a směry (herna-v1, T) přidá do Pramenů prameny svého bloku.
 const zdrojeHry = fm.hra ? ((await getEntry('bloky', fm.hra))?.data.zdroje ?? []) : [];

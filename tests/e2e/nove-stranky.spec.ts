@@ -116,6 +116,8 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   await expect(page.locator('.osa-udalosti li').last()).toContainText('Černá smrt v Evropě');
   await expect(page.locator('.jinde')).toContainText('Šankara');
   await expect(page.getByRole('navigation', { name: 'Kam dál' })).toContainText('Období 4 · připravujeme');
+  // Období bez lidí nemá v Kam dál Lidi a směry ani Mapu a čas (mapa ho ještě neotevře).
+  await expect(page.getByRole('navigation', { name: 'Kam dál' }).getByRole('link')).toHaveCount(0);
 });
 
 test('stránka směru: rodokmen z dat a Stoický týden jako Zkus to žít', async ({ page }) => {
