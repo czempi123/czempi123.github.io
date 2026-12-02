@@ -1,6 +1,6 @@
-# Plán větve celek-11: Po P6 a P6N
+# Plán větve celek-11: Po P6, P6N, K1 a K2
 
-Část plánu `docs/plany/celek-11.md` (rozdělený, aby šel nahrát do Projektu): co P6 a P6N zvažovaly a co je po nich potřeba rozhodnout. Odpovědi autora tu platí dál.
+Část plánu `docs/plany/celek-11.md` (rozdělený, aby šel nahrát do Projektu): co P6, P6N, K1 a K2 zvažovaly a co je po nich potřeba rozhodnout. Odpovědi autora tu platí dál.
 
 ## Po P6
 
@@ -81,4 +81,61 @@ Prázdná odpověď znamená souhlas s doporučením. **U bodu 2 (stažení obr�
 5. **Barva stránky křesťanství `[3, 2]`** (středověk). Doporučuji ano.
    Odpověď:
 6. **Scéna Pavel na Areopagu.** Doporučuji ano.
+   Odpověď:
+
+## Po K1
+
+V dílně (`/dilna/bloky/`) stojí Úryvek s otázkou se třemi úryvky z Vyznání, Volba bez ukládání a kresba Řetěz. Testy jsou v `tests/e2e/uryvek.spec.ts` (390 a 1440 px ve světlém i tmavém režimu, axe, klávesnice, deník, obnovení stránky, pohyb Řetězu) a ve `tests/data/uryvek.test.ts` a `retez.test.ts`; snímky jsem prošel (`Claude outputs/k1/`, montáže `montaz-uryvek-390.jpg` a `montaz-ostatni.jpg`). Celé `npm test` prošlo před posledním commitem. Co jsem zvažoval:
+
+- **Věty jako prvky s rolí button, ne `<button>`.** Tlačítko se přes řádek nezalomí, věta má ale téct jako text. Tab jde po větách, Enter a mezerník větu označí; výpustka „…“ stojí mezi větami jako text.
+- **Průběh bloku:** klepnutí větu jen označí (dá se změnit), **Tohle je moje věta** ji potvrdí a zapíše do deníku. Teprve pak přijde **Proč zrovna tahle?** se třemi důvody: kdyby stály před potvrzením, napovídaly by, které věty odpovídají. Během otázky na důvod věty zamknu; **Pokračovat** funguje s důvodem i bez něj. Pak zpětná vazba k větě (titulek je začátek věty, pod ním Tvůj důvod), další věty dál, každá s vlastní zpětnou vazbou. **Ukázat odpovídající věty** zvýrazní odpovídající věty barvou období, přidá Co z toho plyne a sbalené Co říká každá věta?.
+- **Místo v díle** po odkrytí píšu jen u první věty každého místa („II, 8, 16“ by jinak stálo pětkrát po sobě). Podklady chtěly u každé věty (otázka 2).
+- **Důvody** jsou obecné způsoby čtení („Mění, co tvrdil předtím.“, „Vyřadí jiné vysvětlení.“), ne vázané na jednotlivé věty; nemají vlastní zpětnou vazbu, jen se ukážou jako Tvůj důvod. Pracovní jako zpětné vazby; P8 je dopíše skillem `atlas-psani`.
+- **Zpětné vazby:** úryvky 1 a 2 podle podkladů, jen u úryvku 2 jsem větám 6 a 7 dal každé vlastní text. Úryvek 3 podklady zpětné vazby neměl: napsal jsem pracovní, ověřené jen proti latinskému místu z oddílu d.
+- **Pramen `augustin-vyznani`** (Vyznání I a III–XI) jsem přidal do `zdroje.yaml` už teď, protože ho úryvky 2 a 3 potřebují; poznámku s místy portrétu a cesty doplní P7.
+- **Volba s `ukladat: false` neukládá vůbec nic**, ani stav bloku: ten je také v exportu deníku. Po obnovení stránky proto blok začne znovu, i když pravidlo bloků jinak chce, aby zastavení obnovení vydrželo (otázka 4). Pod zpětnou vazbou stojí „Tahle odpověď se nikam neukládá.“ Blok Strany takovou Volbu odmítne (`popisStran` vrátí null), aby se k ní nedal přiřadit oddíl zastánců.
+- **Řetěz:** posuvník Přidávej články (1 až 4), výchozí jeden článek; až nutnost se zachytí o kůl a řetěz drží. Sám se hýbe jen člověk, který se natahuje ke dveřím „kam chce“. Zastavená kresba i kresba při omezeném pohybu stojí v klidové poloze, nakloněná ke dveřím. Zadání chtělo „po zastavení konečný stav“: konečný stav pohybu je tahle poloha, počet článků volí student (otázka 1). Popisky článků leží pod řetězem na zemi; uvnitř článků se překrývaly s kroužky.
+- **Nadtitulek Úryvku** „Najdi to v textu“ (otázka 3).
+- **Celé `npm test` napoprvé spadlo ve 40 testech:** Volba přestala ukládat všude, protože mezipaměť obsahu držela staré YAML bez nového pole `ukladat` a ostrov četl `if (blok.ukladat)`. Teď čte `blok.ukladat !== false`; poučení je v `skills/atlas-komponenta/references/caste-pasti.md`. Snímek videa v dílně se posunul o pixel (nové oddíly nad ním), obnovil jsem ho.
+- **Průchod cest** (`tests/e2e/pruchod.spec.ts`, `scripts/slova-cesta.mjs`, `scripts/snimky-cesta.mjs`) už nový blok zná: označí první větu, důvod přeskočí a odkryje.
+- **Na později (P8):** Řetěz zatím v žádné cestě není, takže ho Co ti zůstalo? nebere. Až bude v kroku 4, potřebuje náhled (`node scripts/nahledy-kreseb.mjs`), případně `VETY_KRESEB`, `PROC_KRESEB` a `BLIZKE_OTAZKY_KRESEB` v `src/lib/kresby.ts`. Test cesty 10 musí počítat s tím, že citlivá Volba kroku 3 do deníku nic nezapíše.
+- **Projekt Claude:** plán jsem do knihovny projektu poslal jako `celek-11.md` (v kořeni knihovny, ne v `knowledge/docs/plany/`: cestu ve sdílené složce z Macu zvolit nejde).
+
+## Co rozhodnout po K1
+
+Prázdná odpověď znamená souhlas s doporučením. Nové osoby ani stahování K1 nenavrhuje. Body 5, 8 a 12 z Co rozhodnout po P6 a bod 2 z Co rozhodnout po P6N platí dál. Snímky jsou v `Claude outputs/k1/`; Řetěz si prosím prohlédni (kresba, která má vyvolat dojem, se ukazuje dřív, než se popíše jako hotová).
+
+1. **Řetěz začíná jedním článkem** a student přidává další posuvníkem; zastavený pohyb ukáže člověka nakloněného ke dveřím. Doporučuji ano.
+   Odpověď:
+2. **Místo v díle jen u první věty každého místa**, ne u každé věty. Doporučuji ano.
+   Odpověď:
+3. **Nadtitulek Úryvku „Najdi to v textu“.** Doporučuji ano.
+   Odpověď:
+4. **Volba bez ukládání po obnovení stránky začne znovu** (neukládá ani stav bloku). Doporučuji ano.
+   Odpověď:
+5. **Důvody u Úryvku obecné** (způsob čtení, bez vlastní zpětné vazby). Doporučuji ano.
+   Odpověď:
+
+## Po K2
+
+Stránka `/obdobi/stredovek/` stojí ze šablony: hlavička, scéna Bagdád, Co se dělo s osmi kotvami (410 až 1351, s rokem 476 z období 2), Mezitím jinde se Šankarou a Otázky doby (4, 3, 10, 9, 7, 2). Lidé a směry, Cesty a Na mapě se zatím neukážou, protože období nemá lidi ani cestu; objeví se samy s Augustinem (P7) a cestou 10 (P8). Testy: `tests/e2e/nove-stranky.spec.ts` (stránka na 390 a 1440 px ve světlém i tmavém režimu, axe, klávesnice; kotvy, Mezitím jinde, Kam dál na období 4 „připravujeme“), `tests/data/stranky.test.ts` (adresa období 3), katalog hodin `Chyb: 0`. Snímky jsou v `Claude outputs/k2/`. Co jsem zvažoval:
+
+- **Pracovní texty pro P8** (vše ve frontmatteru a těle `src/content/obdobi/stredovek.mdx`, v hlavičce souboru označené jako pracovní): perex; scéna „Aristotelés třetím jazykem“ (Příběh `obdobi={3}`, bez osoby a bez obrazu, ornament) a dva odstavce za ní; šest odstavců k otázkám doby podle podkladů › h, u otázek 10 a 2 jen jedna věta, víc podklady nedovolily; Mezitím jinde. Větu „Za tři sta let se Aristotelés z arabštiny dostane do latiny“ jsem nenapsal, podklady ji nemají; místo ní „Do Evropy se později vrátí i přes tyhle arabské překlady“ (podklady › h, otázka 7).
+- **Univerzity od 1088:** doklad dává sama boloňská univerzita (unibo.it, „Nine centuries of history“): 1088 je konvenční rok založení, stanovený v 19. století komisí historiků. Kotva má proto zdroj `unibo-historie` (nový pramen, přes WebSearch), `do: 1200` podle Britanniky (Oxford ustálený do konce 12. století) zůstává v poznámce pramene `britannica-university`.
+- **Kotvy bez místa:** Dům moudrosti, křížové výpravy, univerzity a černá smrt. Bagdád v `mista.yaml` není a kvůli kotvě jsem ho nepřidal; přibude s Averroem a al-Ghazálím (celek 14), pak mu kotva dostane `misto`. Rozkol má `misto: konstantinopol` a `zdroj: vatican-1965` (odpověď 4 po P6N); pramen `britannica-schism-1054` jsem do dat nedal, kotva nese jen jeden zdroj.
+- **Výřez mapy:** Mapa a čas období 3 neotevře, dokud v něm nežije nikdo z dat (`mapa-vstup-build.ts`, `otevrene`). Pro snímky jsem období 3 otevřel jen dočasně v náhledu, bez commitu. Na 1440 px se vejde Al-Andalus, Británie, Paříž, Konstantinopol, Egypt i Bagdád u pravého okraje; na 390 px je Bagdád na samém okraji, Persie a Buchara mimo (jak čekal plán období, rozhodne celek 14). Proto `stav: schvaleny`. **Výřez nemá žádné popisky krajin a moří** (`krajiny.yaml` je má jen pro období 1 a 2): patří k celku 14 nebo ke kroku P7, až bude na mapě první člověk (Co rozhodnout, bod 2).
+- **Kam dál a pás období:** odkaz z Helenismu a Říma na Středověk se objevil sám (`adresaObdobi`), bez čárkování. Stejně tak pás období na Domů a v drobečcích: Středověk je teď třetí odkaz. Test na Domů jsem upravil (tři odkazy).
+- **Kam dál stránky Středověk** ukazuje zatím jen Období 4 · připravujeme. Karty Lidé a směry a Mapa a čas šablona u období bez lidí vynechá (`[obdobi].astro`): kotva `#obdobi-3` na `/lide/` neexistuje (padal `odkazy.spec.ts`) a Mapa a čas období 3 neotevře. Obě karty se objeví samy s Augustinem v P7. `mapa: { rok: 386 }` je bez osoby; `osoba: augustin` doplní P7 (poznámka v hlavičce souboru).
+- **Celé `npm test`:** napoprvé dva pády, `odkazy.spec.ts` (výše, opraveno) a `fokus-lista.spec.ts` na 1440 px v cestě 3. Napodruhé prošlo všech 1725 testů dat a 964 z 965 v Playwrightu; spadl `hodina-podoby.spec.ts` (timeout tlačítka Promítat hodinu). Oba padající testy s K2 nesouvisí a samostatně prošly; v plném běhu na Macu kolísají, stojí za pozornost v kroku O.
+- **Komentář schématu:** `jinde` v `src/lib/stranky-schema.ts` platil „jen pro období 1“, teď „období 1 a 3“.
+
+## Co rozhodnout po K2
+
+Prázdná odpověď znamená souhlas s doporučením. Nové osoby ani stahování K2 nenavrhuje. Body 12 z Co rozhodnout po P6 a 2 z Co rozhodnout po P6N (obrázky) čekají dál na tvou odpověď. Snímky stránky a mapy jsou v `Claude outputs/k2/`.
+
+1. **Kotva prvních univerzit od 1088 se zdrojem boloňské univerzity** (konvenční rok, který univerzita sama slaví). Doporučuji ano.
+   Odpověď:
+2. **Popisky krajin a moří pro výřez středověku** (`krajiny.yaml`: Středozemní moře, Černé moře, Al-Andalus, Byzanc, Frankové…) přidá P7 spolu s Augustinem, s prameny podle `docs/podklady/mapa-a-cas.md`. Doporučuji ano, jen moře a pět až šest krajin, které nesou celky 11 až 15.
+   Odpověď:
+3. **Stránka Středověk zůstává do P7 bez lidí, cest a mapy** (oddíly se objeví samy). Větev do hlavní nejde, studenti to neuvidí. Doporučuji ano.
    Odpověď:

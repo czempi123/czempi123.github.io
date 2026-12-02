@@ -111,3 +111,5 @@ Co se nepovedlo v blocích knihovny (Volba, Odkryj, Roztřiď, Spor, hry, Video)
   → `skills/atlas-komponenta/references/stranky-z-dat.md`
 - Stránka období bez lidí nesmí v Kam dál odkazovat na Lidi a směry ani na Mapu a čas: kotva ani období na mapě ještě nejsou (celek 11, K2).
   → `skills/atlas-komponenta/references/stranky-z-dat.md`
+- Místa do sta kilometrů od sebe mají na mini mapě společný popisek jen se jmény; novou osobu s nimi přidej do testu mini mapy a vyfoť (→ `skills/atlas-data/references/caste-pasti.md`).
+- Rok mapy stránky období leží v okně období; lidé tradice jdou z pole `nabozenstvi`, ne z `tradice` (→ `skills/atlas-komponenta/references/stranky-z-dat.md`).
