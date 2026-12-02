@@ -44,3 +44,23 @@ Pracuješ v repozitáři atlas na mém Macu (/Users/vojtechczempka/Atlas). Termi
 
 4. Do plánu celku zapiš stav P6N, oddíl „Po P6N“ (co jsi zvažoval), „Co rozhodnout po P6N“ a zadání K1 (blok Úryvek s otázkou podle docs/podklady/celek-11.md › d a podle odpovědí 5 a 8 po P6 i kresba Řetěz a Volba bez ukládání do deníku; Opus 5.5 · high, xhigh při zaseknutí, skill atlas-komponenta). Zadání P6N přesuň do docs/archiv/zadani/celek-11.md. Plán celku nahraj do Projektu Claude (docs/plany/celek-11.md). Nic neposílej na GitHub a nic nesluč. Pak se zastav a krátce mi napiš, co jsi udělal a co je potřeba rozhodnout; přilož hotový prompt dalšího kroku.
 ```
+
+## Zadání K1: blok Úryvek s otázkou, kresba Řetěz, Volba bez ukládání (provedeno 2. 12. 2026)
+
+V novém chatu v Projektu Atlas filozofie s Desktop Commanderem. **Opus 5.5 · high** (xhigh, když se komponenta zasekne), skill `atlas-komponenta`. Patří do chatu s Desktop Commanderem, ne do Claude Code v cloudu: testy a snímky běží na Macu.
+
+```text
+Pracuješ v repozitáři atlas na mém Macu (/Users/vojtechczempka/Atlas). Terminál máš přes Desktop Commander: pracuj přímo v repozitáři, ne v kopii. Krok K1 celku 11 „Proč dělám, co nechci?“: nový blok Úryvek s otázkou, kresba Řetěz a Volba bez ukládání do deníku. Plán celku je docs/plany/celek-11.md (tabulka kroků, Po P6N, Co rozhodnout po P6 a po P6N s mými odpověďmi), postup ve skillu atlas-komponenta. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit); archiv nečti.
+
+0. git switch celek-11, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md a v plánu celku tabulku kroků, Po P6N a obě Co rozhodnout (prázdná odpověď = souhlas s doporučením, u stahování obrázků ne). Z docs/podklady/celek-11.md čti jen oddíl d (tři úryvky a Co musí blok umět) a v oddílu i řádky kroků 3 a 4; nadpisy vypíše grep -n '^## '.
+
+1. Blok Úryvek s otázkou (komponenta v src/components/bloky/, ostrov ve Svelte, schéma v src/lib/bloky-schema.ts) podle podkladů › d › Co musí blok umět: věty jako tlačítka v toku odstavce, řádek kdo, kdy a komu nad úryvkem, jedna i víc odpovídajících vět se zpětnou vazbou s důvodem u každé věty, „Proč zrovna tahle?“ jako volba z důvodů (ne pole na psaní), na konci zvýraznění odpovídajících vět a věta Co z toho plyne, do deníku jen první označená věta. Jako vzor stačí jeden hotový blok s daty v YAML (Volba nebo Roztřiď). Tři úryvky z podkladů › d ulož jako src/content/bloky/augustin-uryvek-*.yaml; převody jsou vlastní (odpověď 11 po P6), zpětné vazby pracovní (P8 je dopíše skillem atlas-psani). Commit.
+
+2. Kresba Řetěz pro krok 4 cesty (odpověď 5 po P6): chtění, touha, zvyk, nutnost jako články, které se k sobě přidávají (Vyznání VIII, 5, 10; podklady › d, úryvek 2). Kresba s pohybem jde zastavit a po zastavení i s prefers-reduced-motion ukáže konečný stav. Vzor jedné hotové kresby (TretiCara nebo KdeJeStred) a její zápis v dílně. Commit.
+
+3. Volba bez ukládání (odpověď 8 po P6): přepínač v datech Volby (třeba ukladat: false), který vypne zápis do deníku i jakékoli sčítání; citlivá Volba kroku 3 ho použije v P8. Commit.
+
+4. Ukázka všech tří v dílně (src/pages/dilna/bloky/index.mdx), testy v Playwrightu (klávesnice, axe, deník: Úryvek zapíše první označenou větu, Volba s ukladat: false nezapíše nic), snímky prvků na 390 a 1440 px ve světlém i tmavém režimu (node scripts/snimky-prvek.mjs) a projdi je. npm run build, dotčené testy s PW_BEZ_BUILDU=1, restart náhledu (npx astro dev stop, pak nohup npm run dev > /tmp/atlas-dev.log 2>&1 &). Celé npm test jednou před posledním commitem, na pozadí s výstupem do souboru. Commit.
+
+5. Do plánu celku zapiš stav K1, oddíl „Po K1“ (co jsi zvažoval), „Co rozhodnout po K1“ a zadání K2 (stránka období 3 ze šablony období, kotvy do udalosti.yaml podle docs/podklady/celek-11.md › h a docs/podklady/krestanstvi.md › c, kotva velke-schizma podle odpovědi 4 po P6N, výřez stav: schvaleny po snímku mapy na 390 a 1440 px, Kam dál z Helenismu a Říma; Opus 5.5 · high, skilly atlas-komponenta a atlas-data). Zadání K1 přesuň do docs/archiv/zadani/celek-11.md. Plán celku nahraj do Projektu Claude (docs/plany/celek-11.md). Nic neposílej na GitHub a nic nesluč. Pak se zastav a krátce mi napiš, co jsi udělal a co je potřeba rozhodnout; přilož hotový prompt dalšího kroku.
+```
