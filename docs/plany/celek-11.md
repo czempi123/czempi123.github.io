@@ -219,7 +219,7 @@ V dílně (`/dilna/bloky/`) stojí Úryvek s otázkou se třemi úryvky z Vyzná
 - **Celé `npm test` napoprvé spadlo ve 40 testech:** Volba přestala ukládat všude, protože mezipaměť obsahu držela staré YAML bez nového pole `ukladat` a ostrov četl `if (blok.ukladat)`. Teď čte `blok.ukladat !== false`; poučení je v `skills/atlas-komponenta/references/caste-pasti.md`. Snímek videa v dílně se posunul o pixel (nové oddíly nad ním), obnovil jsem ho.
 - **Průchod cest** (`tests/e2e/pruchod.spec.ts`, `scripts/slova-cesta.mjs`, `scripts/snimky-cesta.mjs`) už nový blok zná: označí první větu, důvod přeskočí a odkryje.
 - **Na později (P8):** Řetěz zatím v žádné cestě není, takže ho Co ti zůstalo? nebere. Až bude v kroku 4, potřebuje náhled (`node scripts/nahledy-kreseb.mjs`), případně `VETY_KRESEB`, `PROC_KRESEB` a `BLIZKE_OTAZKY_KRESEB` v `src/lib/kresby.ts`. Test cesty 10 musí počítat s tím, že citlivá Volba kroku 3 do deníku nic nezapíše.
-- **Projekt Claude:** sdílená složka `/mnt/project-files` na Macu není, plán jsem do Projektu nenahrál.
+- **Projekt Claude:** plán jsem do knihovny projektu poslal jako `celek-11.md` (v kořeni knihovny, ne v `knowledge/docs/plany/`: cestu ve sdílené složce z Macu zvolit nejde).
 
 ## Co rozhodnout po K1
 
