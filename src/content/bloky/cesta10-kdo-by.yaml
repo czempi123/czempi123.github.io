@@ -6,7 +6,7 @@
 druh: kdo-by
 obdobi: 3
 otazka: Komu z nich by ta věta mluvila z duše?
-veta: Klidně jdi s nimi. Hlavu ti nikdo nevezme.
+veta: Klidně jdi s nimi. Co si myslíš, ti nikdo neporučí.
 odkud: kamarad
 moznosti: [epiktetos, augustin]
 atlas:
@@ -16,5 +16,5 @@ atlas:
 odmitl:
   - osoba: augustin
     citat: vyznani-viii-11-25
-    proc: "Odmítl by ji. Hlavu, kterou ti nikdo nevezme, si podle něj člověk umí vzít sám:"
+    proc: "Odmítl by ji. Zvenku ti možná nikdo neporučí, ale zevnitř poroučí zvyk:"
 zdroje: [epiktetos-rozpravy, augustin-vyznani]

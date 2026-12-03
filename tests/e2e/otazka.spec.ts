@@ -332,7 +332,7 @@ test('otázka 4: úvodní případ, čtyři hlasy, které se poznají, a cesta 5
   await expect(page.locator('#jsem-svobodny-hlasy-nadpis')).toBeFocused();
   await expect(page.locator('#jsem-svobodny-hlasy-nadpis')).toHaveText('Může za to?');
   // Pořadí podle narození.
-  await expect(page.locator('.odpoved__jmeno')).toHaveText(['Aristotelés', 'Epikúros', 'Chrýsippos', 'Epiktétos']);
+  await expect(page.locator('.odpoved__jmeno')).toHaveText(['Aristotelés', 'Epikúros', 'Chrýsippos', 'Epiktétos', 'Augustin']);
   const odpovedi = page.locator('.odpoved');
   // Každý hlas se pozná: ručí i za povahu, nutnost nemá poslední slovo, osud i odpovědnost zároveň, otázka obrácená dovnitř.
   await expect(odpovedi.nth(0)).toContainText('Výbušným se stal tím, jak léta jednal');
@@ -344,10 +344,11 @@ test('otázka 4: úvodní případ, čtyři hlasy, které se poznají, a cesta 5
     const vet = (await odpovedi.nth(i).locator('.odpoved__text').innerText()).split(/(?<=[.?!])\s+/).length;
     expect(vet).toBeLessThanOrEqual(2);
   }
-  await expect(page.locator('.hlas__jmeno')).toHaveText(['Aristotelés', 'Epikúros', 'Chrýsippos', 'Epiktétos']);
+  // Augustin (celek 11, P8) stojí na ose hlasů poslední.
+  await expect(page.locator('.hlas__jmeno')).toHaveText(['Aristotelés', 'Epikúros', 'Chrýsippos', 'Epiktétos', 'Augustin']);
   // Odkaz na profil jen tam, kde profil je.
-  await expect(page.locator('.hlas__jmeno a')).toHaveText(['Aristotelés', 'Epikúros', 'Chrýsippos', 'Epiktétos']);
-  await expect(page.locator('.hlas .citat')).toHaveCount(4);
+  await expect(page.locator('.hlas__jmeno a')).toHaveText(['Aristotelés', 'Epikúros', 'Chrýsippos', 'Epiktétos', 'Augustin']);
+  await expect(page.locator('.hlas .citat')).toHaveCount(5);
   await expect(page.locator('#hlas-aristoteles .citat')).toContainText('Kdo hodil kámen, už ho zpátky nevezme.');
   await expect(page.locator('#hlas-epikuros .citat')).toContainText('otročit osudu přírodních filozofů');
   await expect(page.locator('#hlas-chrysippos .citat')).toContainText('Kdo strčil do válce');
@@ -356,7 +357,7 @@ test('otázka 4: úvodní případ, čtyři hlasy, které se poznají, a cesta 5
   await expect(page.locator('#hlas-epikuros')).toContainText('Pozdější prameny mu připisují');
   // Aristotelés tu říká něco jiného než na otázce 1 a ve Sporu cesty 5; scény z portrétů a z cesty se neopakují.
   await expect(page.locator('#jsem-svobodny-po')).not.toContainText(/vlaštovka|mluví naprázdno|otrocké|lamp|ševc|Helvidi|Musoni|dvě ucha|Zlomíš|Neříkal jsem/i);
-  await expect(page.locator('.cesta-karta')).toHaveAttribute('href', '/cesta/co-mam-ve-svych-rukou/');
+  await expect(page.locator('.cesta-karta').first()).toHaveAttribute('href', '/cesta/co-mam-ve-svych-rukou/');
   await axe(page);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
@@ -442,7 +443,7 @@ test('portréty Epiktéta a Marca Aurelia vedou na cestu 5 a na stránku otázky
   await expect(page.locator('.cesta-karta')).toHaveCount(0);
   // Přehled otázek a Lidé: otázka 4 má vlastní stránku a cestu, oba lidé cestu na kartě.
   await page.goto('/otazky/');
-  await expect(page.locator('#jsem-svobodny .cesta')).toHaveText(/Cesta\s*Co mám ve svých rukou\?/);
+  await expect(page.locator('#jsem-svobodny .cesta').filter({ hasText: 'Co mám ve svých rukou?' })).toHaveText(/Cesta\s*Co mám ve svých rukou\?/);
   await expect(page.locator('#jsem-svobodny a[href="/otazka/jsem-svobodny/"]')).toHaveCount(1);
   await page.goto('/lide/');
   await expect(page.locator('#epiktetos .karta__cesta')).toHaveText(['Cesta: Co mám ve svých rukou?', 'Cesta: Co když přijde to nejhorší?']);
@@ -532,12 +533,12 @@ test('cesta 8 a otázka 3 jsou dosažitelné z profilů Seneky a Epikúra, z př
 
 // Větev antika-doplnky, T1: otázky 2 a 8 dostaly hlasy bez cesty. Otázka 8 otevírá otázkou místo „Představ si…“
 // (revize antiky, nález 10) a obě vedou v Kam dál tam, kde se o nich v atlasu mluví.
-test('otázky 2 a 8: šest hlasů, úvod bez myslitelů a Kam dál místo cest', async ({ page }) => {
+test('otázky 2 a 8: šest a sedm hlasů (Augustin na otázce 8, celek 11), úvod bez myslitelů a Kam dál místo cest', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const o of [
-    { slug: 'co-je-spravne', h1: 'Co je správné a co dlužím druhým?', zacatek: 'Představ si, že se tvůj kamarád', pripad: 'Vrátíš mu ho?', prvni: 'Prótagorás', kamDal: '/pokus/gyguv-prsten/' },
-    { slug: 'jak-spolu-mame-zit', h1: 'Jak spolu máme žít?', zacatek: 'Kdo má rozhodovat, když se třída nemůže shodnout?', pripad: 'Kdo má rozhodnout?', prvni: 'Prótagorás', kamDal: '/smer/stoicismus/#spor' },
+    { slug: 'co-je-spravne', h1: 'Co je správné a co dlužím druhým?', zacatek: 'Představ si, že se tvůj kamarád', pripad: 'Vrátíš mu ho?', prvni: 'Prótagorás', kamDal: '/pokus/gyguv-prsten/', hlasu: 6 },
+    { slug: 'jak-spolu-mame-zit', h1: 'Jak spolu máme žít?', zacatek: 'Kdo má rozhodovat, když se třída nemůže shodnout?', pripad: 'Kdo má rozhodnout?', prvni: 'Prótagorás', kamDal: '/smer/stoicismus/#spor', hlasu: 7 },
   ]) {
     await page.goto(`/otazka/${o.slug}/`);
     await hydratovano(page, 'PrvniNazor');
@@ -548,8 +549,8 @@ test('otázky 2 a 8: šest hlasů, úvod bez myslitelů a Kam dál místo cest',
     await expect(uvod.locator('p').last()).toContainText('?');
     await page.getByRole('button', { name: 'Přeskočit' }).click();
     await expect(page.locator(`#${o.slug}-hlasy-nadpis`)).toHaveText(o.pripad);
-    await expect(page.locator('.odpoved')).toHaveCount(6);
-    await expect(page.locator('.hlas')).toHaveCount(6);
+    await expect(page.locator('.odpoved')).toHaveCount(o.hlasu);
+    await expect(page.locator('.hlas')).toHaveCount(o.hlasu);
     await expect(page.locator('.hlas__jmeno').first()).toHaveText(o.prvni);
     await expect(page.locator('.cesta-karta')).toHaveCount(0);
     await expect(page.getByRole('navigation', { name: 'Kam dál' }).getByRole('link').first()).toHaveAttribute('href', o.kamDal);

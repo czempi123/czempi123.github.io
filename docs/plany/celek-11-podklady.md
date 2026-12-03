@@ -1,6 +1,6 @@
-# Plán větve celek-11: Po P6, P6N, K1 a K2
+# Plán větve celek-11: Po P6, P6N, K1, K2 a P7
 
-Část plánu `docs/plany/celek-11.md` (rozdělený, aby šel nahrát do Projektu): co P6, P6N, K1 a K2 zvažovaly a co je po nich potřeba rozhodnout. Odpovědi autora tu platí dál.
+Část plánu `docs/plany/celek-11.md` (rozdělený, aby šel nahrát do Projektu): co P6, P6N, K1, K2 a P7 zvažovaly a co je po nich potřeba rozhodnout. Odpovědi autora tu platí dál.
 
 ## Po P6
 
@@ -138,4 +138,38 @@ Prázdná odpověď znamená souhlas s doporučením. Nové osoby ani stahován�
 2. **Popisky krajin a moří pro výřez středověku** (`krajiny.yaml`: Středozemní moře, Černé moře, Al-Andalus, Byzanc, Frankové…) přidá P7 spolu s Augustinem, s prameny podle `docs/podklady/mapa-a-cas.md`. Doporučuji ano, jen moře a pět až šest krajin, které nesou celky 11 až 15.
    Odpověď:
 3. **Stránka Středověk zůstává do P7 bez lidí, cest a mapy** (oddíly se objeví samy). Větev do hlavní nejde, studenti to neuvidí. Doporučuji ano.
+   Odpověď:
+
+## Po P7
+
+Augustin je v datech (`lide.yaml`, šest nových míst, vztahy s Ciceronem a Plótínem, prameny a sedmnáct citátů), má portrét `/osobnost/augustin/` jako zpověď v šesti kapitolách s Přehrát život a stránka křesťanství vypisuje lidi tradice z nového pole `nabozenstvi` (oddíl Lidé v atlasu). Stránka Středověk má Lidi a směry a mapu. Testy: `tests/data/lide-tradice.test.ts`, `tests/data/shluky-mist.test.ts`, v `nove-stranky.spec.ts` křesťanství s Augustinem a období 3 s lidmi, portrét v `prohlidka.spec.ts` (390 a 1440 px, světlý i tmavý režim, axe) a `mini-mapa.spec.ts`. Snímky jsou v `Claude outputs/p7/` (celá stránka `augustin-*`, mini mapa `minimapa-*`, Mapa a čas `mapa-*` a montáže `montaz-mapa-*`). Co jsem zvažoval:
+
+- **Kapitoly:** šest místo osmi. Kartágo nese Hortensia, manichejce, Moničiny slzy i lež v přístavu (kapitoly 2 a 3 podkladů), Milán Ambrože, žebráka a ženu (kapitola 4), zahrada je celá v kapitole 04. Otázka „Co je čas?“ není kapitola, ale Myšlenka 2 (SEP, oddíl 10). Myšlenka 1 je jistota proti skeptikům (SEP, oddíl 5.1): rozdělenou vůli nese cesta, portrét ji neopakuje. Hrušky jsou v kapitole 01 krátce, video a úryvek je vyprávějí v cestě.
+- **Bloky:** Odkryj „Proč by si někdo vymýšlel horší věc?“ před citátem II, 3, 7; Volba v přístavu (`augustin-pristav`, odpověď Augustina je čtvrtá možnost); Odkryj u opilého žebráka; Změň jednu věc po vyplenění Říma (`augustin-rim`: tvoje víra, neštěstí potkalo všechny, dav chce viníka hned); Kdo žil dřív? Augustin × Hypatia (žili současně); dvě Moje stanovisko; Zkus to žít „Tři zastavení“ (vzpomínka, pozornost, očekávání).
+- **Co jsem vynechal, protože to podklady nemají:** že Hortensius neměl Kristovo jméno, Milán jako sídlo císaře, „osm set let nedobytý Řím“, že Augustin nevěděl o dětské hře se slovy „Vezmi, čti“, „dál už nečetl“, věk Moniky (její 56. rok je 55 let) a že se knězem stal proti své vůli. Žena dvěma větami bez jména (odpověď 6), chlubení obecně (odpověď 7). Monika a Ambrož jsou jménem, protože nesou příběh; Alypius ne.
+- **Bez přímé řeči:** slova biskupa k Monice a Possidiova věta mudrce jsou nepřímou řečí; Augustinovy myšlenky o jistotě ve třetí osobě.
+- **Mini mapa:** Thagaste, Madaura a Hippo (a Řím s Ostií) se popisky nevešly při žádném výřezu. Nové pravidlo (`popiskyMist` v `src/lib/mapa.ts`, rozhodnutí 2. 12. 2026): místa, jejichž popisky se potkají i po rozmístění a leží blíž než 60 jednotek výřezu, mají jeden popisek se jmény od severu k jihu, bez rolí a roků; výřez s tím počítá. Hippo Regius zůstal samostatně s rolemi nad bodem. Stránky antiky se nezměnily (shluk má jen Augustin), body se teď kreslí pod všemi popisky. Trasy Přehrát život popisky místy kříží jako u ostatních portrétů.
+- **Stránka Středověk otevírala Mapu a čas v Helenismu a Římě:** rok 386 v okně období 3 (400–1450) neleží. Mapa stránky je teď v roce 410 a šablona `[obdobi].astro` přidá `obdobi=3`, když rok leží i v okně jiného období.
+- **Krajiny:** Britannica vracela 403, prameny popisků jsou hesla SEP (Ibn Rushd, Byzantine Philosophy, Anselm, Abelard) a `sep-augustine`; Itálie je společná s obdobím 2. Na 1440 px jsou vidět všechny; na 390 px jsou Al-Andalus, Anglie a Byzantská říše u okraje useknuté a Afrika se Středozemním mořem se skryjí za popisek Hippa (výřez na telefonu řeší celek 14). Čechy pro Husa nejsou (bod 3).
+- **Data:** Madaura `do: 369` bez `od` funguje (Přehrát život: „asi 369, asi 15 let“). „M'Daourouch“ jsem přes Pleiady nedoložil (heslo má jen Madauros), převzal jsem ho z podkladů. Filón dostal `nabozenstvi: [judaismus]`; stará vazba přes `tradice` zůstala jako záloha (`tradiceOsoby`). Portrét vede na křesťanství z Kam dál ručně, stejně jako ostatní portréty; test hlídá, že odkaz je.
+- **Dvojice:** Dva životy Augustina → Plótínos (četl). Kdo žil dřív? na medailonku Plútarcha a Filóna se změnil z Diogena na Augustina: id bloků `kdo-plutarchos-augustin-poradi` a `kdo-filon-alexandrijsky-augustin-poradi` místo `…-diogenes-poradi` (hodiny uložené se starým id je ztratí). Katalog hodin `Chyb: 0`, `doba-odkazy-vypis.mjs` `Chyb: 0`.
+- **Nástroj:** `scripts/revize-mapa.mjs` umí `REZIM=dark` a období v argumentu (`410:augustin:3`).
+- **Celé `npm test`:** před posledním commitem prošlo 1740 testů dat, kontrola typů a 965 z 970 testů v Playwrightu. Pět testů hledání (`prohlidka.spec.ts` a `herna-k5.spec.ts`) spadlo na timeout, protože jsem předtím sestavil web jen `npx astro build` bez Pagefindu a běžel ještě starý server na portu 4322; po `npm run build` prošly všechny samostatně. První běh našel chybu typu v `tests/data/medailonky.test.ts` (testovací osoba bez pole `nabozenstvi`), opraveno. Padání `hodina-podoby` a `fokus-lista` z K2 se tentokrát neukázalo.
+- **Projekt Claude:** plán jsem poslal do knihovny projektu jako `celek-11.md` a `celek-11-podklady.md` (oba pod 35 kB); pod jakým jménem soubory skončily, říká hlášení kroku.
+
+## Co rozhodnout po P7
+
+Prázdná odpověď znamená souhlas s doporučením. Nové osoby ani stahování P7 nenavrhuje. Bod 12 z Co rozhodnout po P6 a bod 2 z Co rozhodnout po P6N (obrázky) čekají dál na tvou odpověď: portrét má zatím desku s mincí. Snímky jsou v `Claude outputs/p7/`; mini mapu si prosím prohlédni (`minimapa-390-390-light.png`).
+
+1. **Blízká místa na mini mapě s jedním popiskem jen se jmény** (Thagaste a Madaura, Řím a Ostia). Doporučuji ano.
+   Odpověď:
+2. **Mapa stránky Středověk v roce 410 s obdobím 3** místo 386 (v roce 386 by se otevřel Helenismus a Řím). Doporučuji ano.
+   Odpověď:
+3. **Krajiny výřezu středověku:** Afrika, Itálie, Al-Andalus, Byzantská říše, Francie, Anglie a dvě moře, Čechy přidá celek 15 s Husem. Doporučuji ano.
+   Odpověď:
+4. **Myšlenky portrétu jistota a čas,** rozdělenou vůli nechat cestě. Doporučuji ano.
+   Odpověď:
+5. **Kdo žil dřív? Augustin × Hypatia** (žili současně, každý na jiném konci Středomoří). Doporučuji ano.
+   Odpověď:
+6. **Lidé v atlasu i na stránce judaismu** (zatím by tam stál Filón). Doporučuji ano, v kroku O jedním řádkem v MDX.
    Odpověď:

@@ -41,7 +41,6 @@
   let { id, blok, nahledy, odkaz, dal }: Props = $props();
 
   /** Řádek pod každou částí: kam klepnutí vede, že slova nese obraz (jde pustit i potichu) a jak číst titulky na telefonu (R2). */
-  const RADEK = 'Video běží na YouTube a hraje se zvukem, slova jsou v titulcích přímo v obraze. Na telefonu ho pusť na celou obrazovku, jinak jsou titulky malé.';
 
   const casti = $derived(blok.casti);
   const tipy = $derived(blok.mezi?.tipy ?? []);
@@ -249,7 +248,6 @@
         </div>
       {/if}
     </div>
-    <p class="video__radek">{nezlomitelne(RADEK)}</p>
     <details class="video__slovy" data-cast="slovy-{i + 1}" bind:open={slovy[i]} ontoggle={(e) => prepis(i, e.currentTarget.open)}>
       <summary>{casti.length === 2 && i === 1 ? 'Pokračování slovy' : 'Video slovy'}</summary>
       <ol>
@@ -445,7 +443,6 @@
   .video__spustit-radek { margin-top: var(--s-3); }
   .video__ram--nahled { cursor: pointer; }
 
-  .video__radek { margin: var(--s-2) 0 0; font-family: var(--font-sans); font-size: var(--fs-popisek); line-height: 1.4; color: var(--ink-2); }
 
   /* Přepis: co je vidět, citát a titulky po řadě. */
   .video summary {
@@ -523,7 +520,7 @@
   /* Tisk: žádný přehrávač ani tlačítka; náhled a přepis odemčených částí. */
   @media print {
     .video { box-shadow: none; }
-    .video__prehravac, .video__play, .video__spustit-radek, .video__radek, .video__znovu, .video__upravit, .video__ulozeno, .video__paska { display: none !important; }
+    .video__prehravac, .video__play, .video__spustit-radek, .video__znovu, .video__upravit, .video__ulozeno, .video__paska { display: none !important; }
     .video__slovy::details-content { content-visibility: visible; }
     .video__slovy summary { text-decoration: none; }
   }
