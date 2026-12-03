@@ -9,10 +9,11 @@
 export const BLOKY_S_ODPOVEDI = ['Volba', 'Odkryj', 'Roztrid', 'ZmenJednuVec', 'Spor', 'SlozArgument', 'KdoZilDriv', 'SeradNaOse', 'KdoToRekl', 'TipniSi', 'KdeToBylo', 'DoplnCitat', 'Pary', 'PravyNeboPodvrzeny', 'NajdiSlabeMisto', 'KdoByToRekl', 'ZaverCesty'] as const;
 
 /** Id posledního bloku s odpovědí v textu kroku (MDX), nebo undefined: krok bez něj má Další krok hlavní hned. */
-export function blokKroku(telo: string): string | undefined {
+export function blokKroku(telo: string, bezUkladani: ReadonlySet<string> = new Set()): string | undefined {
   const vzor = new RegExp(`<(?:${BLOKY_S_ODPOVEDI.join('|')})\\b[^>]*?\\bid=["']([^"']+)["']`, 'g');
   let posledni: string | undefined;
-  for (const m of telo.matchAll(vzor)) posledni = m[1];
+  // Blok, který nic neukládá (citlivá Volba s `ukladat: false`, celek 11), deník nikdy neuvidí: krok na něj nečeká.
+  for (const m of telo.matchAll(vzor)) if (!bezUkladani.has(m[1])) posledni = m[1];
   return posledni;
 }
 

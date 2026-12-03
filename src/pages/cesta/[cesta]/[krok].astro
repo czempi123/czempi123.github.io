@@ -37,7 +37,8 @@ const dal = seznam.find((x) => x.n === k.krok + 1);
 // Poslední krok: pod závěrečným pravidlem karta týdne, který se po této cestě nabízí (nabizet.cesty v datech týdne).
 const tydny = dal ? [] : (await getCollection('tydny')).filter((t) => t.data.nabizet.cesty.includes(cesta.id));
 // Další krok je tichý, dokud student neodpoví v posledním bloku s odpovědí (K5); krok bez něj ho má hlavní hned.
-const ceka = blokKroku(zaznam.body ?? '');
+const bezUkladani = new Set((await getCollection('bloky')).filter((b) => b.data.druh === 'volba' && b.data.ukladat === false).map((b) => b.id));
+const ceka = blokKroku(zaznam.body ?? '', bezUkladani);
 ---
 <Zakladni titulek={`${k.nazev} · ${c.nazev}`} popis={c.vstup} hledat={false} sekce="otazky" obdobi={c.obdobi}>
   <CestaHlavicka slot="pod-hlavickou" slug={cesta.id} nazev={c.nazev} obdobi={c.obdobi} kroky={seznam} aktualni={k.krok} minut={c.minut} ceka={ceka} />

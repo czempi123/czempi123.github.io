@@ -59,7 +59,7 @@ for (const { sirka, vyska } of [{ sirka: 390, vyska: 844 }, { sirka: 1440, vyska
       await blok.getByRole('button', { name: 'Tohle je moje věta' }).click();
       await blok.getByText('Mění, co tvrdil předtím.').click();
       await blok.getByRole('button', { name: 'Pokračovat' }).click();
-      await expect(blok.locator('.blok__vazba')).toContainText('„Tedy“ je oprava');
+      await expect(blok.locator('.blok__vazba')).toContainText('Slovo „tedy“ je oprava');
       await expect(blok.locator('.blok__vazba')).toContainText('Mění, co tvrdil předtím.');
       await vety.nth(0).click();
       await expect(blok.locator('.blok__vazba')).toContainText('za dvě věty sám opraví');
@@ -146,7 +146,7 @@ test('úryvek klávesnicí: Tab po větách, Enter označí; do deníku jen prvn
   await blok.getByRole('button', { name: 'Pokračovat' }).focus();
   await page.keyboard.press('Enter');
   await expect(blok.locator('.blok__vazba')).toBeFocused();
-  await expect(blok.locator('.blok__vazba')).toContainText('Radost nebyla v hruškách');
+  await expect(blok.locator('.blok__vazba')).toContainText('radost nebyla v hruškách');
   // Další věta: jiná zpětná vazba, zápis v deníku se nezmění.
   await vety.nth(7).focus();
   await page.keyboard.press('Enter');

@@ -17,7 +17,7 @@ moznosti:
   - { id: upustim, text: Upustím ji taky. }
   - { id: mlcim, text: "Neupustím, ale nic neřeknu." }
   - { id: napisu, text: "Napíšu do skupiny, že do toho nejdu." }
-  - { id: reknu, text: Řeknu jí předem, co se chystá. }
+  - { id: reknu, text: "Řeknu jí předem, co se chystá." }
 podminky:
   - id: sam
     prepinac: Nikdo se nepřidal

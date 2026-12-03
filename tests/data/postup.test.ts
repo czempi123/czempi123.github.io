@@ -19,6 +19,8 @@ describe('blokKroku', () => {
     expect(blokKroku('<Pribeh id="p" />\n<Jeskyne />')).toBeUndefined();
     expect(blokKroku('<Strany id="s"><Strana /></Strany>\n<ZaverCesty id="z" otazka="?" />')).toBe('z');
     expect(blokKroku('')).toBeUndefined();
+    // Citlivá Volba bez ukládání (cesta 10, krok 3): krok čeká na blok před ní.
+    expect(blokKroku('<Volba id="v1" />\n<Volba id="citliva" />', new Set(['citliva']))).toBe('v1');
   });
 
   it('každý poslední krok každé cesty čeká na závěrečné pravidlo', () => {

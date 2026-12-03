@@ -16,6 +16,8 @@ const CESTY = [
   { slug: 'staci-vedet-co-je-spravne', kroku: 8, pravidlo: 'cesta4-moje-pravidlo', spor: 'cesta4-vedel-to', zacatek: 'Krok 2 · Co ti tehdy chybělo?' },
   { slug: 'proc-se-bat-smrti', kroku: 9, pravidlo: 'cesta8-moje-pravidlo', spor: 'cesta8-epikuros-plutarchos', zacatek: 'Krok 1 · Dopis' },
   { slug: 'jsem-porad-tentyz-kdyz-se-menim', kroku: 8, pravidlo: 'cesta2-moje-pravidlo', spor: 'cesta2-seneca-plutarchos', zacatek: 'Krok 1 · Loď' },
+  // Cesta 10 (celek 11): video v kroku 1 je čtení (blok Video není section.blok), citlivá Volba v kroku 3 nic nezapíše.
+  { slug: 'proc-delam-co-nechci', kroku: 8, pravidlo: 'cesta10-moje-pravidlo', spor: 'cesta10-vule-spor', zacatek: 'Krok 3 · Kdo si troufne?' },
 ];
 
 // Společná příprava (tests/e2e/strany.ts): okamžitý posun, ostrovy do okna přes prvního potomka.
@@ -231,12 +233,18 @@ for (const c of CESTY) {
     // Přídavky herny v cestách (herna-v1, T): průchod je zná a odehraje.
     if (c.slug === 'kdy-mam-dobry-duvod-verit') expect(druhy).toContain('pravy');
     if (c.slug === 'kolik-je-dost') expect(druhy).toContain('slabe');
+    if (c.slug === 'proc-delam-co-nechci') expect(druhy).toEqual(expect.arrayContaining(['uryvek', 'kdo-by', 'zmena']));
     expect(druhy.filter((d) => d !== 'pribeh').length).toBeGreaterThanOrEqual(c.kroku - 3);
     expect(chyby).toEqual([]);
 
     const d = await page.evaluate(() => JSON.parse(localStorage.getItem('atlas-denik') ?? '{}'));
     const zapis = (id: string) => d.zapisy.find((z: { id: string }) => z.id === id);
     expect(zapis(c.pravidlo).odpoved).toBe('Moje pravidlo po cestě.');
+    // Citlivá Volba (ukladat: false) nezapíše nic: ani zápis, ani stav bloku.
+    if (c.slug === 'proc-delam-co-nechci') {
+      expect(zapis('cesta10-sam-bych-nesel')).toBeUndefined();
+      expect(d.bloky['cesta10-sam-bych-nesel']).toBeUndefined();
+    }
     // Nic nepovinného se nezapsalo: Spor má jen polohy, otázka o změně, sebehodnocení a návrat v deníku nejsou.
     expect(zapis(c.spor).odpoved).toMatch(/^Na začátku: [^.]+\. Po argumentech: [^.]+\.$/);
     expect(d.bloky[c.spor].reflexe).toBeNull();
