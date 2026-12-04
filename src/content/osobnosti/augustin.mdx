@@ -3,36 +3,57 @@ osoba: augustin
 nadtitulek: Biskup, který se přiznal · Augustinův portrét
 titulek: Augustin
 pointa: Muž, který chtěl, a nemohl.
+myslenka: "Augustin chtěl, a nemohl: roky věděl, jak chce žít, a nedokázal to, dokud v milánské zahradě nepoznal, že nezápasí s ničím cizím, jen sám se sebou."
 citat: vyznani-viii-11-27
-# Podklad: docs/podklady/celek-11.md › b (data), c (příběhy, citáty, kapitoly), f (hlasy) a SEP Augustine
-# (čas: Vyznání XI; jistota proti skeptikům: Contra Academicos III). Forma zpověď (pravidlo pestrosti 11):
-# kapitoly 3 a 4 z podkladů spojené do kapitoly 02, kapitola 7 (čas) je Myšlenka 2. Hrušky a zahradu vypráví
-# i cesta 10 (P8): portrét má hrušky krátce a odkaz na cestu, zahradu celou. Bez obrázku: deska s mincí a atributem (bod 12 po P6).
+# Podklad: docs/podklady/celek-11.md › b (data), c (příběhy, citáty, kapitoly), f (hlasy), l (obrat: co ho drželo
+# a co ho pustilo, P9) a SEP Augustine (čas: Vyznání XI; jistota proti skeptikům: Contra Academicos III).
+# Forma zpověď (pravidlo pestrosti 11). Jeden příběh s ústřední myšlenkou (P9, připomínky autora 3. 12. 2026):
+# Hrušky a Kartágo zasejí spor, Milán ukáže, co drží a co tlačí, Zahrada je zlom, Ostia a Hippo, co zbylo.
+# Místo, rok a nálada kapitol pro Mapu při čtení a náladu stránky (K3). Hrušky a zahradu vypráví i cesta 10 (P8):
+# portrét má hrušky krátce a odkaz na cestu, zahradu celou. Bez obrázku: deska s mincí a atributem (bod 12 po P6).
 kapitoly:
   - cislo: "01"
     kotva: hrusky
     nazev: Hrušky
     stav: hotovo
+    misto: thagaste
+    rok: 370
+    nalada: 0.45
   - cislo: "02"
     kotva: kartago
     nazev: Kartágo
     stav: hotovo
+    misto: kartago
+    rok: 373
+    nalada: 0.6
   - cislo: "03"
     kotva: milan
     nazev: Milán
     stav: hotovo
+    misto: milan
+    rok: 384
+    nalada: 0.85
   - cislo: "04"
     kotva: zahrada
     nazev: Zahrada
     stav: hotovo
+    misto: milan
+    rok: 386
+    nalada: 0.7
   - cislo: "05"
     kotva: ostia
     nazev: Ostia
     stav: hotovo
+    misto: ostia
+    rok: 387
+    nalada: 0.05
   - cislo: "06"
     kotva: hippo
     nazev: Hippo
     stav: hotovo
+    misto: hippo
+    rok: 410
+    nalada: 0.3
 ---
 import Kapitola from '../../components/osobnost/Kapitola.astro';
 import Citat from '../../components/ui/Citat.astro';
@@ -50,7 +71,7 @@ Biskupovi afrického přístavu Hippo Regius je přes čtyřicet. Káže, soudí
 
 Ke krádeži, ke které nebyl žádný důvod. Ke lžím, i k té, kterou řekl vlastní matce. K letům, kdy přesně věděl, jak chce žít, a nedokázal to.
 
-Knihu nazval Vyznání a mluví v ní k Bohu. Nehledá v ní výmluvy. Chce pochopit, proč dělal, co nechtěl. Nakonec našel protivníka, kterého nečekal:
+Jak můžeš něco chtít celým srdcem, a roky to neudělat? A co tě nakonec pustí? Augustin v té knize nehledá výmluvy. Říká jí Vyznání a mluví v ní k Bohu. Protivníka, který ho tolik let držel, v ní nakonec pojmenoval:
 
 </div>
 
@@ -90,13 +111,13 @@ Biskup, který se k té noci po letech vrací, najde odpověď v jedné větě:
 
 <Citat id="vyznani-ii-9-17" />
 
-Co se té noci v partě dělo a proč by sám nešel, zkoumá cesta [Proč dělám, co nechci?](/cesta/proc-delam-co-nechci/)
+Bylo mu šestnáct a udělal, co sám nechtěl. Ne naposledy. Co se té noci v partě dělo a proč by sám nešel, zkoumá cesta [Proč dělám, co nechci?](/cesta/proc-delam-co-nechci/)
 
 *Kdo v takové chvíli řekne ne: je v partě srab, nebo ten nejodvážnější?*
 </Kapitola>
 
 <Kapitola cislo="02" kotva="kartago" nazev="Kartágo">
-  <Fragment slot="titulek">Pravda, pravda, a nikde <em>žádná.</em></Fragment>
+  <Fragment slot="titulek">Dej mi to, ale ještě <em>ne.</em></Fragment>
 
 V sedmnácti odešel Augustin studovat do Kartága, velkého přístavu na africkém pobřeží. Učil se řečnictví: rodiče doufali, že se jednou dostane k místu ve státní správě. V devatenácti mu do ruky přišla Ciceronova kniha Hortensius, výzva k filozofii.
 
@@ -104,9 +125,11 @@ Nezaujalo ho, jak krásně je napsaná. Zaujalo ho, co říká: že stojí za to
 
 <Citat id="vyznani-iii-4-7" />
 
-Moudrost pak hledal u sekty manichejců. Ti tvrdili, že znají pravdu o světle a tmě, které spolu odjakživa bojují. Zůstal u nich devět let. Jak to s nimi bylo, napsal až po letech:
+Poprvé přesně věděl, co chce. Hledat moudrost ale znamenalo vzdát se jiných radostí, a ty se mu líbily. Jako mladík se proto modlil zvláštní modlitbou. Bál se totiž, že by ho Bůh mohl vyslyšet moc rychle:
 
-<Citat id="vyznani-iii-6-10" />
+<Citat id="vyznani-viii-7-17" />
+
+Moudrost pak hledal u sekty manichejců. Ti tvrdili, že znají pravdu o světle a tmě, které spolu odjakživa bojují. Augustinovi se líbilo, co učili o zlu: nehřeší člověk, ale něco cizího v něm. Byl tak bez viny, a zůstal u nich devět let.
 
 Jeho matka Monika byla křesťanka a kvůli synovi plakala. Požádala jednoho biskupa, ať s ním promluví. Ten odmítl: ať ho tam nechá a modlí se za něj, na ten blud přijde čtením sám. Když nepřestávala plakat, poslal ji domů s tím, že syn takových slz nemůže zahynout.
 
@@ -120,7 +143,7 @@ Matka zůstala na noc v kapli u přístavu. Ráno už loď nebyla.
 </Kapitola>
 
 <Kapitola cislo="03" kotva="milan" nazev="Milán">
-  <Fragment slot="titulek">Krásně, nebo <em>pravdivě?</em></Fragment>
+  <Fragment slot="titulek">Vidět cíl, nevidět <em>cestu.</em></Fragment>
 
 Z Říma se Augustin roku 384 dostal do Milána. Město ho platilo jako veřejného učitele řečnictví. Byl na dobré cestě.
 
@@ -128,9 +151,9 @@ Milánským biskupem byl Ambrož, slavný řečník. Augustin ho chodil poslouch
 
 <Citat id="vyznani-v-14-24" />
 
-Ambrož měl ještě jeden zvyk, který Augustinovi vrtal hlavou. Četl potichu. Oči mu běhaly po stránce a hlas mlčel. Kdo za ním přišel, sedl si a nechtěl ho rušit.
+Od manichejců Augustin odešel. Rozhodl se počkat, až mu zazáří něco jistého. Čekat se dalo dlouho.
 
-Jednou šel Augustin přednést chvalořeč na císaře, ve které měl hodně lhát. V jedné milánské ulici potkal žebráka, podle Augustina už opilého. Žebrák se smál.
+Jednou šel přednést chvalořeč na císaře, ve které měl hodně lhát. V jedné milánské ulici potkal žebráka, podle Augustina už opilého. Žebrák se smál.
 
 <Odkryj
   id="augustin-zebrak"
@@ -153,9 +176,17 @@ Augustin se v tu chvíli porovnal s žebrákem a nedopadl dobře. Žebrák dosta
 
 <Citat id="vyznani-vi-6-9" />
 
-Kvůli výhodné svatbě, která měla pomoct jeho kariéře, poslal zpátky do Afriky ženu, se kterou žil čtrnáct let a měl syna. Podle Vyznání mu to rozseklo srdce, až krvácelo.
+Bylo mu třicet a pořád odkládal. Kdykoli si řekl, že kariéry nechá a bude hledat jen pravdu, hned se zarazil: počkej, i tohle je přece sladké. Měl přátele ve vysokých místech. Mohl to dotáhnout až na místodržitele.
 
-*Za čím se ženeš, aby ti to udělalo radost jednou? A co tě těší už dnes?*
+Matka mu domluvila nevěstu, která měla jeho kariéře pomoct. Na svatbu byla ještě mladá a čekalo se na ni dva roky. Ženu, se kterou žil čtrnáct let a měl syna, kvůli té svatbě poslal zpátky do Afriky. Podle Vyznání mu to rozseklo srdce, až krvácelo.
+
+Ona slíbila, že jiného muže už mít nebude. On dva roky čekání nevydržel a našel si jinou. Přítel ho od ženění zrazoval. Augustin se bránil, jako by mu chtěl někdo sundat řetěz, který táhl sám.
+
+Pak mu přišly do ruky knihy platoniků, přeložené do latiny. Nad vlastní myslí v nich zahlédl světlo, které se nemění. Teď měl jistotu, na kterou čekal. Jak podle ní žít, to v knihách nenašel:
+
+<Citat id="vyznani-vii-21-27" />
+
+Cestu mu nakonec ukázali lidé, kteří po ní už šli.
 </Kapitola>
 
 <Kapitola cislo="04" kotva="zahrada" nazev="Zahrada">
@@ -163,7 +194,25 @@ Kvůli výhodné svatbě, která měla pomoct jeho kariéře, poslal zpátky do 
 
 Léto roku 386. Augustinovi je jednatřicet a ví, jak chce žít: nechat kariéry i svatby a žít pro Boha. Pořád to odkládá.
 
-V domě, kde v Miláně bydlel, byla zahrada. Jednoho dne do ní utekl s přítelem v patách. Sedl si a přetahoval se sám se sebou. Rval si vlasy a bil se do čela.
+Starý kněz, kterého měl Ambrož rád jako otce, mu vyprávěl o Mariu Victorinovi. Byl to slavný řečník v Římě, měl sochu na Foru a přeložil právě ty knihy platoniků. Dlouho tvrdil, že je křesťan, jen do kostela nechodil, aby neurazil přátele, kteří ctili staré bohy. Kněze se ptal, jestli snad křesťany dělají zdi.
+
+Jednoho dne ale přišel s tím, že jde do kostela, protože chce být křesťan. Víru pak vyznal nahlas před plným kostelem a lidé si šeptali jeho jméno. Augustin se rozhořel, že udělá totéž. A zase zůstal sedět.
+
+Pak je doma navštívil krajan z Afriky, který sloužil u císařského dvora. Na herním stolku uviděl knihu Pavlových dopisů a usmál se. Začal vyprávět o Antoniovi, mnichovi z Egypta. Augustin o něm do té chvíle neslyšel.
+
+Host vyprávěl i o dvou kamarádech z Trevíru, úřednících u dvora. Jednou odpoledne, když byl císař u her v cirku, se šli projít do zahrad u hradeb. V jedné chatrči našli knihu o Antoniově životě a jeden z nich začal číst.
+
+Najednou se zeptal přítele, čeho vlastně u dvora chtějí dosáhnout. Nanejvýš toho, že budou přáteli císaře, řekl, a i to je plné nebezpečí. Přítelem Boha se může stát hned teď, když bude chtít. Oba v té chatrči zůstali a ke dvoru se už nevrátili.
+
+Ten úředník mohl hned. Augustin ne. Co s ním ten příběh dělal, popsal v modlitbě k Bohu:
+
+<Citat id="vyznani-viii-7-16" />
+
+Celé roky si říkal, že odkládá, protože pravda není jistá. Teď jistá byla, a on stál na místě. Sotva host odešel, vyjel na přítele: lidé bez vzdělání si berou nebe, a oni se vší svou učeností nic.
+
+V domě, kde v Miláně bydlel, byla zahrada. Augustin do ní utekl s přítelem v patách. Sedl si a přetahoval se sám se sebou. Rval si vlasy a bil se do čela.
+
+Staré radosti ho tahaly za šaty a šeptaly, jestli je opravdu pustí. Zvyk se ho ptal, jestli si myslí, že bez nich vydrží. Na druhé straně viděl tolik lidí, kteří to dokázali, kluky i holky, mladé i staré. Proč by to nedokázal on?
 
 Pak přítele nechal sedět, vrhl se pod fíkovník a rozplakal se. Pořád dokola si opakoval:
 
@@ -175,7 +224,9 @@ Z vedlejšího domu se ozval dětský hlas, chlapecký nebo dívčí, to nepozna
 
 Augustin vzal knihu Pavlových dopisů a otevřel ji. Četl první místo, na které mu padl zrak. Byla to věta o tom, jak přestat žít pro to, co chce tělo.
 
-O Velikonocích roku 387 ho v Miláně pokřtil Ambrož. Učitelského místa se vzdal a s ním i kariéry, kvůli které kdysi lhal matce.
+Jako mladý věřil manichejcům, že zlo v něm dělá něco cizího. V zahradě poznal, s kým celé ty roky zápasil.
+
+O Velikonocích roku 387 ho v Miláně pokřtil Ambrož. Učitelského místa se vzdal, nevěsty taky, a s nimi i kariéry, kvůli které kdysi lhal matce.
 
 *Co se v té zahradě změnilo? Věděl přece, co chce, už dávno.*
 </Kapitola>
@@ -189,7 +240,7 @@ Jednou stáli spolu u okna, které vedlo do zahrady. Byli sami a mluvili o tom, 
 
 <Citat id="vyznani-ix-10-24" />
 
-Trvalo to jen chvíli.
+Trvalo to jen chvíli. Muž, kterého roky trhaly dvě vůle, v ní chtěl jen jedno.
 
 Do pěti dnů Monika onemocněla horečkou. Přátelé se jí ptali, jestli se nebojí zemřít tak daleko od domova. Prý odpověděla, že od Boha není nic daleko. Augustin u toho nebyl, slova se dozvěděl až potom.
 
@@ -207,7 +258,7 @@ Roku 410 vtrhli do Říma Gótové a tři dny ho plenili. Lidé po celé říši
 
 Ctitelé starých bohů tvrdili, že Řím padl, protože opustil své bohy a přijal křesťanství. Augustin jim začal odpovídat. Psal několik let a z odpovědi bylo dvaadvacet knih: Boží obec.
 
-Lidi podle něj nedělí, jestli jsou Římané, nebo barbaři. Dělí je, co milují nejvíc:
+V milánské zahradě se v něm přetahovaly dvě lásky. Teď je viděl v celém světě. Lidi podle něj nedělí, jestli jsou Římané, nebo barbaři. Dělí je, co milují nejvíc:
 
 <Citat id="bozi-obec-xiv-28" />
 
