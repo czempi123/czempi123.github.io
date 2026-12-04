@@ -737,10 +737,69 @@ Prázdná odpověď znamená souhlas s doporučením. **U bodu 12 (stahování o
 14. **Hlas na otázce 8 s citátem o dvou láskách** (Boží obec XIV, 28, první věta); druhá věta téhož místa (kdo vede, radí, ostatní poslouchají) nese odpověď na případ. Doporučuji první větu jako citát a druhou v odpovědi.
     Odpověď:
 
+## l) Obrat: co Augustina drželo a co ho pustilo (P9) · hotovo
+
+Podklad pro portrét jako jeden příběh s ústřední myšlenkou „chtěl, a nemohl“ (připomínky autora po P8). Vše z Vyznání (latinsky J. J. O'Donnell, The Latin Library, staženo a čteno celé knihy V až VIII 4. 12. 2026; Pilkingtonův anglický překlad na New Advent po ruce u VIII, 6–7). Typ všech tvrzení: **doložený text** (Augustinova vlastní vzpomínka); kde mluví jiný člověk (Victorinus, úředník v Trevíru), je to zpráva z druhé ruky, kterou Augustin převypráví: portrét ji podá nepřímou řečí („řekl příteli, že…“), ne citátem. Převody vlastní.
+
+### Co ho drželo
+
+| # | Co | Místo | Latinsky (výtah) | Doporučená formulace |
+| --- | --- | --- | --- | --- |
+| 1 | Odklad od devatenácti: od Hortensia uběhlo skoro dvanáct let, a pořád „zítra najdu“ | VI, 11, 18; VIII, 7, 17 | *ecce iam tricenariam aetatem gerebam, in eodem luto haesitans … dum dico, ‚cras inveniam‘*; *multi mei anni mecum effluxerant (forte duodecim anni)* | „Bylo mu skoro třicet a pořád stál v témže blátě. Zítra, říkal si, zítra to najdu.“ |
+| 2 | Modlitba z mládí: dej mi čistotu, ale ještě ne; bál se, že ho Bůh vyslyší hned | VIII, 7, 17 | *da mihi castitatem et continentiam, sed noli modo. timebam enim ne me cito exaudires* | citát `vyznani-viii-7-17`; kontext „jako mladík, na samém začátku mládí“ (po Hortensiovi, Kartágo) |
+| 3 | Kariéra: přátelé ve vysokých místech, možná i místo místodržitele, žena s penězi; „ale počkej, i tohle je sladké“ | VI, 11, 19 | *sed expecta: iucunda sunt etiam ista … vel praesidatus dari potest. et ducenda uxor cum aliqua pecunia* | nepřímou řečí: „Hned se ale sám sebe zarazil: počkej, i tohle je přece sladké.“ Praesidatus = místodržitelství provincie; studentovi „místo místodržitele“. |
+| 4 | Výhodná svatba: Monika ji domlouvá, dívce chybějí asi dva roky do věku, kdy se smí vdát, čeká se na ni | VI, 13, 23 | *puella petebatur, cuius aetas ferme biennio minus quam nubilis erat … exspectabatur* | „Matka mu domluvila nevěstu z dobré rodiny. Na svatbu byla ještě mladá a čekalo se na ni dva roky.“ Věk nevěsty (asi deset až jedenáct let podle římského práva) do textu nedávat: odvádí od příběhu. |
+| 5 | Družka poslaná zpět do Afriky; slíbila, že jiného muže nepozná; on si mezitím našel jinou, „nebyl jsem milovník manželství, ale otrok touhy“ | VI, 15, 25 | *non amator coniugii sed libidinis servus eram, procuravi aliam* | dvě věty jako v P7; nově „Do svatby zbývaly dva roky. Tak dlouho čekat nevydržel a našel si jinou.“ |
+| 6 | Řetěz: Alypius ho od ženění zrazuje; Augustin „táhne svůj řetěz a bojí se, že ho někdo vysvobodí“ | VI, 12, 21 | *trahebam catenam meam, solvi timens* | do textu jen obraz („bál se, že mu ho někdo sundá“); citát Řetězu nese cesta (VIII, 5, 10), druhý citát o řetězu by se opakoval |
+| 7 | Výmluva manichejců: nehřešíme my, hřeší v nás jiná přirozenost; lichotilo to jeho pýše | V, 10, 18 | *non esse nos qui peccamus, sed nescio quam aliam in nobis peccare naturam, et delectabat superbiam meam extra culpam esse* | „U manichejců se mu líbilo i jejich učení o zlu: nehřeší člověk, ale něco cizího v něm. Byl tak bez viny.“ Výslovně je to Řím 383, „ještě tehdy“, tedy názor, který měl dlouho; do kapitoly Kartágo bez data. Zahrada pak na tu výmluvu odpoví (VIII, 11, 27). |
+| 8 | Zvyk mluví v zahradě: staré radosti ho tahají za šaty a šeptají, jestli je pouští; zvyk se ptá, jestli si myslí, že bez nich vydrží | VIII, 11, 26 | *dimittisne nos? … putasne sine istis poteris?* | nepřímou řečí, bez sexuálních narážek („staré radosti“); jsou to Augustinovy zosobněné hlasy, ne slova skutečných lidí |
+
+### Co ho tlačilo
+
+| # | Co | Místo | Latinsky (výtah) | Doporučená formulace |
+| --- | --- | --- | --- | --- |
+| 9 | Ambrož: poslouchal, jak krásně mluví, a dovnitř vcházelo i to, jak pravdivě; katolická víra se mu přestala zdát neobhajitelná | V, 14, 24–25 | *pariter intrabat et quam vere diceret, gradatim quidem*; *manichaeos quidem relinquendos esse decrevi* | citát `vyznani-v-14-24` (už v portrétu); V, 14, 25: rozhodl se manichejce opustit a zůstat katechumenem, „dokud mu nezazáří něco jistého“ |
+| 10 | Ambrožův výklad Písma: „litera zabíjí, duch oživuje“; Augustin zadržoval souhlas, bál se pádu, a „víc ho dusilo, že visí“ | VI, 4, 6 | *tenebam enim cor meum ab omni adsensione timens praecipitium, et suspendio magis necabar* | obraz visení se hodí, ale do portrétu ne (kapitola by měla čtyři obrazy); Myšlenka 1 už jistotu nese |
+| 11 | Knihy platoniků v latinském překladu (Victorinus), jaro 386: našel v nich „neměnné světlo“ nad svou myslí, ale chybí mu cesta | VII, 9, 13; VII, 10, 16; VII, 20, 26; VII, 21, 27 | *inter videntes quo eundum sit nec videntes qua*; *aliud est de silvestri cacumine videre patriam pacis et iter ad eam non invenire … et aliud tenere viam illuc ducentem* | citát `vyznani-vii-21-27`. Které knihy: Augustin je nejmenuje, dnes se má za to, že některá pojednání Plótínova a snad Porfyriova (SEP). Začátek Janova evangelia v nich vypráví stránka křesťanství, portrét to neopakuje. |
+| 12 | Simplicianus a Marius Victorinus: slavný římský řečník se sochou na Foru, ctitel starých bohů, prý už křesťan „potají“; „Copak dělají křesťany zdi?“; pak náhle „Pojďme do kostela, chci být křesťan“; vyznání víry nahlas před celým kostelem, šepot „Victorinus, Victorinus“; Augustin „zahořel, že ho napodobí“, ale neudělal to | VIII, 2, 3–5; VIII, 5, 10 | *ergo parietes faciunt christianos?*; *eamus in ecclesiam: christianus volo fieri*; *Victorinus, Victorinus*; *exarsi ad imitandum* | nepřímou řečí; Victorinus se bál urazit přátele (*amicos … reverebatur offendere*), to je spojka s Augustinem. Simpliciana jménem nenazývat („starý kněz, učitel Ambrože“: *patrem in accipienda gratia tunc episcopi Ambrosii*). Victorina jménem ano: nese příběh a přeložil knihy platoniků. |
+| 13 | Ponticianus u nich doma v Miláně: rodák z Afriky, vysoký úředník u dvora; vidí na herním stolku Pavlovy listy, vypráví o Antoniovi z Egypta a o klášteře za hradbami Milána, o kterém nevěděli | VIII, 6, 14–15 | *Ponticianus quidam, civis noster in quantum Afer, praeclare in palatio militans*; *supra mensam lusoriam … codicem* | „Jednoho dne je doma navštívil krajan z Afriky, který sloužil u císařského dvora.“ Jméno vynechat. Antonius = egyptský mnich, jméno smí zůstat. |
+| 14 | Dva úředníci v Trevíru: císař odpoledne u her v cirku, čtyři druhové na procházce v zahradách u hradeb, dva zabloudí do chatrče, najdou knihu o Antoniově životě; jeden čte a řekne druhému: co u dvora můžeme dosáhnout víc, než být přáteli císaře, a i to je plné nebezpečí; „přítelem Božím, když budu chtít, se stanu hned teď“; oba zůstanou, jejich snoubenky také zasvětí život Bohu | VIII, 6, 15 | *maiorne esse poterit spes nostra in palatio quam ut amici imperatoris simus? … amicus autem dei, si voluero, ecce nunc fio* | nepřímou řečí; „hned teď“ odpovídá Augustinově „Proč ne hned?“ (VIII, 12, 28). Byli *agentes in rebus* (císařští kurýři a inspektoři); studentovi „úředníci u dvora“. |
+| 15 | Co ten příběh udělal: Bůh ho „bral zpoza jeho zad, kam se schoval, aby se nemusel vidět, a stavěl ho před jeho vlastní tvář“ | VIII, 7, 16 | *auferens me a dorso meo, ubi me posueram dum nollem me attendere, et constituebas me ante faciem meam* | citát `vyznani-viii-7-16` |
+| 16 | Výmluva padla: tvrdil, že odkládá, protože pravda není jistá; teď je jistá a břemeno ho tíží dál | VIII, 7, 18 (a VIII, 5, 11) | *ecce iam certum est, et illa te adhuc premit* | nepřímou řečí v kapitole Zahrada; VIII, 5, 11 má cesta v Úryvku |
+| 17 | Výbuch k Alypiovi: nevzdělaní vstávají a berou si nebe, a my se svou učeností se válíme v těle a krvi; pak útěk do zahrady | VIII, 8, 19 | *surgunt indocti et caelum rapiunt, et nos cum doctrinis nostris sine corde, ecce ubi volutamur in carne et sanguine!* | nepřímou řečí, zkráceně („lidé bez vzdělání si berou nebe, a my s celou svou učeností nic“) |
+| 18 | V zahradě mu Zdrženlivost ukazuje zástupy chlapců a dívek, mladých i starých: „Ty nedokážeš, co oni?“ | VIII, 11, 27 | *tu non poteris quod isti, quod istae?* | nepřímou řečí jako obraz: „Viděl před sebou tolik lidí, kteří to dokázali, kluky i holky, mladé i staré.“ |
+
+### Spor, který kapitoly posunou
+
+- **Úvod:** otázka „Jak můžeš něco chtít, a roky to neudělat?“; citát VIII, 11, 27 jako odpověď, kdo je protivník.
+- **Hrušky (Thagaste, 370):** poprvé udělá, co sám nechce (parta).
+- **Kartágo (373):** poprvé chce (Hortensius) a hned odkládá (VIII, 7, 17); výmluva manichejců (V, 10, 18), lež matce.
+- **Milán (384–386):** co ho drží (kariéra, svatba, zvyk) a co ho tlačí a nestačí (Ambrož, platonici: vidí cíl, nevidí cestu).
+- **Zahrada (léto 386):** lidé, kteří už odešli (Victorinus, úředníci v Trevíru) a zlom; spor „mě samého proti mně samému“ odpoví na výmluvu manichejců.
+- **Ostia (387), Hippo (391–430):** co z proměny zbylo: chvíle klidu u okna a dvě lásky, které Augustin od té doby vidí v každém člověku.
+
+### Nové citáty (`zdroje.yaml`)
+
+| Id | Znění v atlasu (vlastní převod) | Latinsky | Kapitola |
+| --- | --- | --- | --- |
+| `vyznani-viii-7-17` | „Dej mi čistotu a zdrženlivost, ale ještě ne.“ | da mihi castitatem et continentiam, sed noli modo | Kartágo |
+| `vyznani-vii-21-27` | „Jedna věc je vidět z lesnatého vrcholu zemi pokoje a nenacházet k ní cestu. Jiná věc je jít po cestě, která tam vede.“ | aliud est de silvestri cacumine videre patriam pacis et iter ad eam non invenire … et aliud tenere viam illuc ducentem | Milán |
+| `vyznani-viii-7-16` | „Bral jsi mě zpoza mých vlastních zad, kam jsem se schoval, abych se nemusel vidět, a stavěl jsi mě před mou vlastní tvář.“ | auferens me a dorso meo, ubi me posueram dum nollem me attendere, et constituebas me ante faciem meam | Zahrada |
+
+- **`vyznani-viii-7-17`:** *noli modo* doslova „ne hned“, „ne teď“; „ještě ne“ zní česky přirozeně a drží smysl (Pilkington „but not yet“). *castitas et continentia*: „čistota a zdrženlivost“; ve studentském textu bez výkladu, sexuální rozměr nechá text v náznaku (kapitola Milán: družka a „otrok touhy“).
+- **`vyznani-vii-21-27`:** *tenere viam* je „držet se cesty“; „jít po cestě“ zní přirozeněji. Druhá půlka v originále pokračuje o cestě chráněné nebeským císařem; ukrojeno na kontrast vidět, a nejít.
+- **`vyznani-viii-7-16`:** oslovení Boha (*tu*) zůstává ve druhé osobě jako v I, 1, 1; uvozovací věta řekne, ke komu mluví.
+- **Citáty z portrétu P7, které P9 vyřadil:** `vyznani-iii-6-10` („pravda, pravda“) ustoupil výmluvě manichejců, kterou kapitola potřebuje; v datech zůstává.
+
+### Pramen v `zdroje.yaml`
+
+Poznámka `augustin-vyznani` doplněna o V, 10, 18; VI, 11, 18–19; VI, 12, 21; VI, 13, 23; VI, 14, 24; VII, 9, 13; VII, 10, 16; VII, 20, 26; VII, 21, 27; VIII, 2, 3–5; VIII, 5, 10; VIII, 6, 13–15; VIII, 7, 16–18; VIII, 8, 19; VIII, 11, 26–27.
+
 ## Pro skill atlas-overeni
 
 - **Číslování Vyznání a Boží obce na The Latin Library:** Vyznání mají odstavce `kniha.kapitola.odstavec` na samostatném řádku (`8.9.21`); Boží obec má kapitoly v hranatých závorkách (`[XXVIII]`) bez odstavců. Na augustinus.it jsou texty ve framech: obsah je v `<dílo>_<kniha>_libro.htm` (kódování windows-1252).
 - **Gellius na The Latin Library** pod `gellius/gellius19.shtml` není (stránka „Pagina amissa“); Attické noci jsou v PerseusDL (`phi1254`).
 - **„Dům moudrosti“ jako překladatelská akademie** je populární obraz, který SEP (D'Ancona) a Gutas odmítají; ověřovat u každé scény z Bagdádu.
 - **SEP Augustine píše „In 383 he moved to Milan“ a „Ostia, 388“:** obojí je zkratka nebo jiná chronologie; Vyznání samy dávají Řím 383–384 a Ostii v Augustinově 33. roce (387). U Augustina kontrolovat SEP proti Vyznáním.
+- **Číslo odstavce Vyznání na The Latin Library** stojí na samostatném řádku jako `kniha.kapitola.odstavec` (`8.6.15`); regulární výraz na dvojčíslí (`\d+\.\d+`) ho rozsekne a vrátí prázdno (P9).
 - **Possidius 28:** Augustin se utěšoval větou „jednoho mudrce“ za pustošení Afriky, ne „s Plótínovým slovem na rtech“ při smrti, jak to zkracuje SEP.
