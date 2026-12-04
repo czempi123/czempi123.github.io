@@ -5,8 +5,8 @@ import type { TOsoba } from '../../lib/schema';
 import { podklad, popiskyMist, umisteniPopisku, vyrezMiniMapy, type MistoMiniMapy, type Vyrez } from '../../lib/mapa';
 import { klicVyrezu, mistaMiniMapy, sdileneVyrezy } from '../../lib/podklad-sdileny';
 import { zastavkyZivota } from '../../lib/zivot-na-mape';
-import { trasyMiniMapy } from '../../lib/trasy-mapy';
-import { mistaCteni, obloukyCteni, trasyCteni, type KrokCteni } from '../../lib/mapa-pri-cteni';
+import { obloukyCteni, trasyMiniMapy } from '../../lib/trasy-mapy';
+import { mistaCteni, trasyCteni, type KrokCteni } from '../../lib/mapa-pri-cteni';
 import { mistaPodleId } from '../../lib/data';
 
 // Společný profil (`dalsi`): místa všech osob stránky; u role stojí, čí je („narození Hipparchie“).
@@ -181,11 +181,13 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
   figcaption { margin-top: var(--s-2); }
   /* Mapa při čtení (K3): mapa je malá (asi 280 px), velikosti se proto počítají z poměru šířky výřezu a šířky,
      ve které se mapa ukazuje (--zobrazeno nastaví MapaPriCteni.astro): popisek vyjde asi na 14 px, bod na 5 px.
-     Místo, kterým student teprve projde, je tenké kolečko tužkou; prošlé plné razítko; čtené velké s názvem. */
+     Prošlé místo je malé razítko, čtené velké s názvem. */
   .minimapa--cteni { --j: calc(var(--sirka) / var(--zobrazeno, 280)); }
   .cteni-misto__tvar { scale: calc(var(--j) * 0.55); transition: scale var(--d-listek) var(--k-papir); }
-  .cteni-misto[data-stav='pozdeji'] .bod__kruh { stroke: var(--tuzka); fill: var(--list); }
-  .cteni-misto[data-stav='pozdeji'] :is(.bod__kruh--vnitrni, .bod__stred) { display: none; }
+  /* Místa přibývají s příběhem: místo, kam čtení ještě nedošlo, na mapě není; nové se objeví, jakmile se kapitola čte. */
+  .cteni-misto[data-stav='pozdeji'] { display: none; }
+  .cteni-misto[data-stav='ted'] .cteni-misto__tvar { animation: cteni-objevit var(--d-listek) var(--k-papir) both; }
+  @keyframes cteni-objevit { from { opacity: 0; } to { opacity: 1; } }
   .cteni-misto[data-stav='ted'] .cteni-misto__tvar { scale: calc(var(--j) * 0.95); }
   .cteni-misto[data-stav='ted'] .bod__kruh { stroke-width: 2.4; }
   .cteni-misto__nazev {
@@ -215,6 +217,7 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
   @keyframes cteni-sipka { from { opacity: 0; } to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
     .cteni-trasa[data-tah] :is(.cteni-trasa__cara, .cteni-trasa__sipka) { animation: none; }
+    .cteni-misto[data-stav='ted'] .cteni-misto__tvar { animation: none; }
   }
   /* Na telefonu se SVG zmenší zhruba na 70 %, popisky proto zvětšíme. */
   @media (max-width: 700px) {

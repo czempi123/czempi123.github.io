@@ -50,8 +50,9 @@ const json = JSON.stringify(doSkriptu).replace(/</g, '\\u003c');
 <script>
   import { aktivniKrok, stavMista, stavTrasy, type KrokCteni } from '../../lib/mapa-pri-cteni';
 
-  const koren = document.querySelector<HTMLElement>('.mapa-cteni[data-kroky]');
-  if (koren) {
+  const najity = document.querySelector<HTMLElement>('.mapa-cteni[data-kroky]');
+  if (najity) {
+    const koren = najity;
     const kroky = JSON.parse(koren.dataset.kroky!) as (KrokCteni & { kde: string })[];
     const sekce = kroky.map((k) => document.getElementById(k.kotva));
     const panel = koren.querySelector<HTMLElement>('[data-mapa-cteni-panel]')!;

@@ -8,6 +8,7 @@
 import { rok as fmtRok } from './casy';
 import { prekryv, radkyPopisku, sirkaTextu, type Obdelnik, type UmisteniPopisku } from './mapa';
 import type { Zastavka } from './zivot-na-mape';
+import type { TrasaCteni } from './mapa-pri-cteni';
 
 const NBSP = '\u00a0';
 
@@ -155,4 +156,14 @@ export function trasyMiniMapy(v: VstupTras): TrasaMapy[] {
     out.push({ od: s.od, kam: s.kam, d: o.d, sipka, rok, popisek });
   }
   return out;
+}
+
+/** Oblouky tras ve výřezu (Mapa při čtení, src/lib/mapa-pri-cteni.ts); trasa mezi body moc blízko u sebe se nekreslí. */
+export function obloukyCteni(trasy: readonly TrasaCteni[], xy: ReadonlyMap<string, [number, number]>): (TrasaCteni & Oblouk)[] {
+  return trasy.flatMap((t) => {
+    const a = xy.get(t.od);
+    const b = xy.get(t.kam);
+    const o = a && b ? obloukTrasy(a, b) : null;
+    return o ? [{ ...t, ...o }] : [];
+  });
 }

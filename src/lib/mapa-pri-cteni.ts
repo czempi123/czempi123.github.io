@@ -2,9 +2,9 @@
 // Čisté funkce bez DOM: které kapitoly mají místo a rok, kudy vedou trasy mezi nimi, která kapitola se právě čte
 // a jak tmavý je papír v dané poloze čtení. Komponenty: src/components/osobnost/MapaPriCteni.astro (mapa po boku
 // textu a lišta na telefonu), src/components/osobnost/NaladaStranky.astro (papír stránky). Testy
-// tests/data/mapa-pri-cteni.test.ts.
+// tests/data/mapa-pri-cteni.test.ts. Modul běží i v prohlížeči (skripty komponent): nesmí importovat nic, co
+// sahá na node:fs (src/lib/mapa.ts); geometrie oblouků (obloukyCteni) je proto v src/lib/trasy-mapy.ts.
 import { rok as fmtRok } from './casy';
-import { obloukTrasy, type Oblouk } from './trasy-mapy';
 
 /** Kapitola z frontmatteru osobnosti (src/lib/osobnost-schema.ts), jen pole, která tu potřebujeme. */
 export interface KapitolaCteni {
@@ -47,16 +47,6 @@ export function trasyCteni(kroky: readonly KrokCteni[]): TrasaCteni[] {
     if (i > 0 && kroky[i - 1].misto !== k.misto) out.push({ od: kroky[i - 1].misto, kam: k.misto, krok: i });
   });
   return out;
-}
-
-/** Oblouky tras ve výřezu (sdílená geometrie mini mapy); trasa mezi body moc blízko u sebe se nekreslí. */
-export function obloukyCteni(trasy: readonly TrasaCteni[], xy: ReadonlyMap<string, [number, number]>): (TrasaCteni & Oblouk)[] {
-  return trasy.flatMap((t) => {
-    const a = xy.get(t.od);
-    const b = xy.get(t.kam);
-    const o = a && b ? obloukTrasy(a, b) : null;
-    return o ? [{ ...t, ...o }] : [];
-  });
 }
 
 /** Místa kapitol, každé jednou, v pořadí prvního výskytu. */

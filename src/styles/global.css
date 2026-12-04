@@ -906,6 +906,20 @@ html:active-view-transition-type(kratky)::view-transition-new(root) { z-index: 0
    hodnotou a hodnotou nálady (tokens.css); ve dne tmavnou, v noci se zesvětlí. V Klidném režimu a v tisku nic.
    Trojitý atribut drží váhu nad tmavým režimem. */
 @media screen {
+  /* Na notebooku papír kolem sloupce navíc ztmavne k okrajům okna (ve dne hnědě, v noci se rozsvítí): vrstva pod
+     obsahem, ale nad tečkami papíru (body tvoří vlastní vrstvení, isolation). Uprostřed, kde leží text, je průhledná. */
+  @media (min-width: 1100px) {
+    :root[data-nalada]:not([data-klidny]) body { isolation: isolate; }
+    :root[data-nalada]:not([data-klidny]) body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(ellipse 62% 80% at 50% 50%, transparent 50%, var(--nalada-okraj) 100%);
+      opacity: var(--nalada, 0);
+    }
+  }
   :root[data-nalada][data-nalada]:not([data-klidny]) {
     --papir: color-mix(in srgb, var(--papir-nalada) calc(var(--nalada, 0) * 100%), var(--papir-cisty));
     --list: color-mix(in srgb, var(--list-nalada) calc(var(--nalada, 0) * 100%), var(--list-cisty));

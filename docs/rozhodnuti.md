@@ -6,6 +6,19 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 4. 12. 2026: Mapa při čtení a nálada stránky (celek 11, K3)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Mapa při čtení je režim mini mapy (`MiniMapa.astro`, vlastnost `cteni`), ne druhá mapa: stejný výřez a sdílený obrys jako v Době a lidech, ale jen místa kapitol, název jen u čteného místa a oblouky mezi kapitolami (`obloukTrasy` sdílený s trasami mini mapy) | Nic se nepíše dvakrát a stránka nenese druhý obrys pobřeží; v mapě široké 268 px by stálé popisky všech míst nešly přečíst |
+| Ukáže se u každého portrétu a profilu jedné osoby, který má aspoň dvě napsané kapitoly s místem a rokem; společný profil (dvojice) zatím ne | Mapa s jedním bodem nic neukazuje; dvojice by potřebovala dvě barvy cest a zatím ji nikdo nemá |
+| Notebook od 1100 px: mapa lepkavě vpravo vedle sloupce; kde se vedle středového sloupce nevejde (asi do 1300 px), posune se sloupec doleva. S koncem poslední kapitoly mapa odjede nahoru | Sloupec zůstává středem stránky, kde je místo; široké oddíly (Doba a lidé) mapa nikdy nepřekryje |
+| Telefon a užší okno: lišta s číslem kapitoly, místem a rokem nad spodní lištou, jen když se čte kapitola; ustoupí, když pod ní leží blok nebo kresba; mapu rozbalí klepnutí | Zadání: lišta nesmí zakrýt tlačítka bloků; Obsah nahoře už kapitolu jmenuje, lišta přidává místo a rok |
+| Tužka dotáhne trasu jen při čtení dopředu; při couvání a omezeném pohybu stojí hotová | Pohyb odpovídá na čin studenta (posun dál), couvání nemá vypadat jako nová cesta |
+| Nálada mění papír, list a tužku přes `color-mix` mezi čistou hodnotou a hodnotou nálady (tokeny `--papir-nalada`, `--list-nalada`, `--tuzka-nalada`), po krocích 0,02. Ve dne tmavne, v noci se zesvětlí. V Klidném režimu a v tisku nic | Kontrast AA všech inkoustů na papíře i listu nálady hlídá test tokenů; tmavší noční papír by nebyl vidět, proto se v noci jas mění obráceně; Klidný režim je čistý papír |
+| Ve dne je nejtemnější papír jen o stupeň tmavší (`#E5DFD3`); na notebooku navíc tmavnou okraje okna kolem textu (`--nalada-okraj`, vrstva pod obsahem, uprostřed průhledná) | Víc pod textem nedovolí kontrast popisků, inkoustů období a per; okraje nesou náladu tam, kde text neleží (autor 4. 12. 2026: tmavnutí nebylo vidět) |
+| Místa na Mapě při čtení přibývají s příběhem: místo, kam čtení ještě nedošlo, na mapě není | Autor 4. 12. 2026: mapa se má plnit, jak příběh postupuje |
+
 ## 4. 12. 2026: Portrét jako jeden příběh, pole pro Mapu při čtení a náladu (celek 11, P9)
 
 | Rozhodnutí | Důvod |

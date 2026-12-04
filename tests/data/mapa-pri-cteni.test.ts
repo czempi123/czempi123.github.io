@@ -7,13 +7,13 @@ import {
   krokyCteni,
   mistaCteni,
   naladaVPoloze,
-  obloukyCteni,
   popisKroku,
   stavMista,
   stavTrasy,
   trasyCteni,
   type KapitolaCteni,
 } from '../../src/lib/mapa-pri-cteni';
+import { obloukyCteni } from '../../src/lib/trasy-mapy';
 
 const k = (cislo: string, misto?: string, rok?: number, stav: 'hotovo' | 'osnova' = 'hotovo'): KapitolaCteni => ({
   cislo, kotva: `k${cislo}`, nazev: `Kapitola ${cislo}`, stav, misto, rok,

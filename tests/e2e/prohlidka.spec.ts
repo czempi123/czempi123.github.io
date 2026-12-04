@@ -66,6 +66,7 @@ for (const s of STRANKY) {
 
         await expect(page.locator('h1')).toContainText(s.nadpis);
         // Režim odpovídá nastavení systému (papír --papir ve dne a v nočním zápisníku).
+        // Stránka s náladou (Augustin, K3) míchá papír jen v kapitolách; na začátku stránky je papír z tokenů.
         const pozadi = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
         expect(pozadi).toBe(rezim === 'light' ? 'rgb(239, 237, 230)' : 'rgb(29, 27, 24)');
         // Žádné vodorovné posouvání stránky.

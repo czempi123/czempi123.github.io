@@ -2,7 +2,8 @@
 // Nálada stránky (celek 11, K3; připomínky autora po P8): papír stránky, která prožívá s člověkem. Kapitola s polem
 // `nalada` (0 obyčejný papír až 1 nejtemnější) zabarví papír, list a tužku, když se čte; mezi kapitolami se hodnoty
 // plynule prolnou podle polohy čtení, před první a za poslední kapitolou je papír obyčejný. Ve dne papír tmavne,
-// v noci se zesvětlí (tokeny --papir-nalada, --list-nalada, --tuzka-nalada; pravidlo v global.css › Nálada).
+// v noci se zesvětlí; na notebooku navíc okraje okna (tokeny --papir-nalada, --list-nalada, --tuzka-nalada,
+// --nalada-okraj; pravidlo v global.css › Nálada).
 // Při omezeném pohybu se mění skokem na hranici kapitol, v Klidném režimu a v tisku vůbec. Volitelný prvek: jen
 // stránky, jejichž kapitoly náladu mají (zatím Augustin); kdo ji má u jedné kapitoly, má ji u všech (test osobností).
 // Logika: naladaVPoloze v src/lib/mapa-pri-cteni.ts.
@@ -44,6 +45,8 @@ const json = JSON.stringify(kapitoly.map((k) => ({ kotva: k.kotva, nalada: k.nal
       if (q === posledni) return;
       posledni = q;
       html.style.setProperty('--nalada', String(q));
+      // Mimo kapitoly (nálada 0) zůstává papír z tokenů, bez míchání.
+      html.toggleAttribute('data-nalada', q > 0);
     }
     const naplanuj = () => {
       if (ceka) return;
@@ -51,7 +54,6 @@ const json = JSON.stringify(kapitoly.map((k) => ({ kotva: k.kotva, nalada: k.nal
       requestAnimationFrame(prepocitej);
     };
     if (kapitoly.length) {
-      html.setAttribute('data-nalada', '');
       addEventListener('scroll', naplanuj, { passive: true });
       addEventListener('resize', naplanuj);
       omezeny.addEventListener('change', naplanuj);

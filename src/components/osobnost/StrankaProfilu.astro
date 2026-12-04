@@ -257,6 +257,23 @@ const mapaCteni = !dvojice && krokyCteni(fm.kapitoly).length >= 2;
       margin-left: max(0px, min((100% - var(--ctenarsky-sloupec)) / 2, 100% - var(--ctenarsky-sloupec) - var(--sirka-mapy-cteni) - var(--s-7)));
     }
   }
+  /* Citát rukou na okraji (Citat.astro, citat--okraj) stojí vpravo vedle listu, kde je teď Mapa při čtení: na stránce
+     s mapou jde do levého okraje, a kde je sloupec posunutý doleva (do 1400 px), zůstává v textu. */
+  @media (min-width: 1240px) {
+    :global(html[data-mapa-cteni]:not(.promitani)) .osobnost--mapa-cteni :global(.cisty-list > .citat--okraj) {
+      left: auto;
+      right: calc(100% + var(--s-6));
+      rotate: calc(2deg * var(--natoceni));
+    }
+  }
+  @media (min-width: 1240px) and (max-width: 1399px) {
+    :global(html[data-mapa-cteni]:not(.promitani)) .osobnost--mapa-cteni :global(.cisty-list > .citat--okraj) {
+      position: static;
+      width: auto;
+      margin: var(--s-5) 0;
+      rotate: none;
+    }
+  }
   .osnova-autor {
     margin: var(--s-8) 0;
     padding: var(--s-5);
