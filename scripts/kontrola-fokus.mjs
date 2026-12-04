@@ -49,9 +49,10 @@ for (const sirka of SIRKY) {
       };
       const popis = (e) => `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''} „${(e.getAttribute('aria-label') || e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50)}“`;
       const pevne = [...document.querySelectorAll('body *')].filter((e) => {
-        const p = getComputedStyle(e).position;
+        const s = getComputedStyle(e);
         // Přeskočit na obsah je pevný odkaz nad hlavičkou (od O): lištou není, s fokusem leží záměrně navrchu.
-        return (p === 'fixed' || p === 'sticky') && viditelny(e) && !e.matches('.preskocit');
+        // Vrstva bez událostí (okraje nálady, celek 11 R) leží přes celé okno, ale nic nezakrývá: kliknutí i čtení projdou.
+        return (s.position === 'fixed' || s.position === 'sticky') && s.pointerEvents !== 'none' && viditelny(e) && !e.matches('.preskocit');
       });
       const prvky = [...document.querySelectorAll(sel)].filter(viditelny);
       const podListou = [];

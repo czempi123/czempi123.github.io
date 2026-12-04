@@ -100,7 +100,11 @@ for (const { sirka, vyska } of SIRKY) {
         else await expect.poll(() => nalada(page)).toBeLessThan(0.1);
         // Okraje okna na notebooku: vrstva má průhlednost nálady (plynule, bez kroku), na telefonu není.
         const okraj = page.locator('.nalada-okraj');
-        if (sirka >= 1100) expect(Number(await okraj.evaluate((e) => getComputedStyle(e).opacity))).toBeCloseTo(await nalada(page), 1);
+        // Průhlednost dobíhá přechodem za náladou: čekat, až ji dorovná (revize R: přímé čtení občas chytilo Milán).
+        if (sirka >= 1100) {
+          const cil = await nalada(page);
+          await expect.poll(async () => Number(await okraj.evaluate((e) => getComputedStyle(e).opacity))).toBeCloseTo(cil, 1);
+        }
         else await expect(okraj).toBeHidden();
         await axe(page);
         await page.screenshot({ path: `test-results/snimky/mapa-cteni-${nazev}-${pr}.png` });

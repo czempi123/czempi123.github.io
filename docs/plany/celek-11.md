@@ -16,8 +16,8 @@ Celek 11 otevírá středověk. Staví cestu 10 z katalogu (`docs/architektura.m
 | P8 | Cesta 10 s blokem Video v prvním kroku, Úryvkem s otázkou, Sporem a Návratem; hlasy Augustina na otázkách 4 a 8; texty stránky období (scéna, perex, otázky doby, Mezitím jinde); list pro učitele | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | hotovo 3. 12. 2026 (`src/content/cesty/proc-delam-co-nechci*`, hlasy v `jsem-svobodny.mdx` a `jak-spolu-mame-zit.md`, `stredovek.mdx`, `ucitel/celek-11.md`) |
 | P9 | Augustinův portrét jako jeden příběh s ústřední myšlenkou „chtěl, a nemohl“: podklady k obratu (co ho drželo a co ho pustilo), přepis kapitol tak, aby každá posunula tentýž vnitřní spor; kapitoly dostanou místo, rok a náladu pro K3 (připomínky autora 3. 12. 2026) | Opus 5.5 · high s vyhledáváním, skilly `atlas-overeni`, `atlas-osobnost` a `atlas-psani` | hotovo 4. 12. 2026 (`docs/podklady/celek-11.md` › l, `src/content/osobnosti/augustin.mdx`, `src/lib/osobnost-schema.ts`) |
 | K3 | Mapa při čtení (mini mapa po boku textu, která jde s kapitolami a kreslí přesuny) pro všechny portréty a profily s místy kapitol; nálada stránky (papír tmavne a světlá podle kapitol) jako volitelný prvek, zapnutý u Augustina | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | hotovo 4. 12. 2026 (`osobnost/MapaPriCteni.astro`, `osobnost/NaladaStranky.astro`, `src/lib/mapa-pri-cteni.ts`, tokeny nálady) |
-| R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; kontrola kurikula a pravidel pestrosti | Opus 5.5 · high se skillem `atlas-revize` | čeká |
-| O | Opravy po revizi, poučení do referencí skillů, celé `npm test` | Opus 5.5 · high | čeká |
+| R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; kontrola kurikula a pravidel pestrosti | Opus 5.5 · high se skillem `atlas-revize` | hotovo 4. 12. 2026 (`docs/revize/celek-11.md`) |
+| O | Opravy po revizi (nálezy 1 až 8 v `docs/revize/celek-11.md`), poučení do referencí skillů, celé `npm test` | Opus 5.5 · high | čeká |
 | Uzavření | Schválení autorem, sloučení do hlavní větve, hlavní větev na GitHub, návrh skillů nástrojem `propose_skills`, plán a zadání do archivu | Opus 5.5 · medium | čeká |
 
 Krok V (film) v celku není: video Augustinovy hrušky je hotové a na kanálu z větve `film-0`, blok `src/content/bloky/augustin-hrusky.yaml` stojí. P8 ho jen vloží (`<Video id="augustin-hrusky" />`).
@@ -126,7 +126,7 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 5 ne. **Stav po P6:
 
 ## Po P6 až P8
 
-Oddíly Po P6, P6N, K1, K2, P7 a P8 a Co rozhodnout po každém z nich jsou v `docs/plany/celek-11-podklady.md` (plán přerostl 35 kB, CLAUDE.md › Co číst a jak šetřit). Odpovědi v nich platí dál; prázdné odpovědi po K1, K2 a P7 jsou souhlas, odpovědi po P8 čekají.
+Oddíly Po P6, P6N, K1, K2, P7 a P8 a Co rozhodnout po každém z nich jsou v `docs/plany/celek-11-podklady.md`, Po P9 a Co rozhodnout po P9 v `docs/plany/celek-11-podklady-2.md` (plán přerostl 35 kB, CLAUDE.md › Co číst a jak šetřit). Odpovědi v nich platí dál; prázdné odpovědi po K1, K2 a P7 jsou souhlas, odpovědi po P8 čekají.
 
 ## Připomínky autora po P8 (3. 12. 2026)
 
@@ -148,32 +148,6 @@ Postup: **P9** napíše Augustinův příběh a kapitolám dá místo, rok a ná
    Odpověď (4. 12. 2026): všechny. Navíc: lidé, o kterých máme jen odstavec a nejsou podstatní (medailonky), můžou být standardně schovaní a ukáže je zaškrtávátko; hlavní je ukázat ty, ke kterým máme opravdu obsah. *Čtu to jako pravidlo pro Mapu a čas a seznamy lidí (Lidé a směry, Lidé období): výchozí pohled ukáže portréty a profily, medailonky přidá přepínač „Ukázat všechny lidi“. Patří do větve pro všechny osobnosti po celku 11; K3 s ním počítá jen tak, že Mapa při čtení ukazuje místa osoby stránky, ne cizí lidi.*
 3. **Ústřední myšlenka jako pole ve frontmatteru** (`myslenka`, jedna věta pro úvod a pro kontrolu revize), u hotových osobností doplněná v té samostatné větvi. Doporučuji ano.
    Odpověď (4. 12. 2026): ano.
-
-## Po P9
-
-Augustinův portrét je jeden příběh s ústřední myšlenkou „chtěl, a nemohl“ (pole `myslenka`). Úvod ji vysloví otázkou („Jak můžeš něco chtít celým srdcem, a roky to neudělat? A co tě nakonec pustí?“) a citát VIII, 11, 27 pojmenuje protivníka. Hrušky: poprvé udělá, co nechce („Ne naposledy.“). Kartágo (nový titulek „Dej mi to, ale ještě ne.“): Hortensius, modlitba „ale ještě ne“ (VIII, 7, 17) a výmluva manichejců, že nehřeší člověk, ale něco cizího v něm. Milán („Vidět cíl, nevidět cestu.“): Ambrož, žebrák, kariéra až k místodržiteli, nevěsta, poslaná družka, řetěz, který táhne sám, a knihy platoniků (VII, 21, 27). Zahrada: Victorinus a dva úředníci v Trevíru, „před vlastní tvář“ (VIII, 7, 16), hlasy zvyku a zlom; výmluva manichejců dostane odpověď. Ostia a Hippo ukážou, co z proměny zbylo. Podklady jsou v `docs/podklady/celek-11.md` › l (18 tvrzení s latinským místem), tři nové citáty v `zdroje.yaml`. Co jsem zvažoval:
-
-- **Šest kapitol, ne sedm.** Obrat (Victorinus, Trevír) nese kapitola Zahrada: Augustin oba příběhy slyšel těsně před zahradou, Ponticianus přišel týž den. Skill `atlas-osobnost` dává portrétu 4 až 6 kapitol. Zahrada je proto nejdelší (12 odstavců a tři citáty); kdyby byla moc dlouhá, šla by rozdělit na „Ti, kdo odešli“ a „Zahrada“, obě v Miláně (bod 1).
-- **Co vypadlo:** Ambrož čte potichu (posouval jen zvědavost, ne spor) a citát „pravda, pravda“ (III, 6, 10; ustoupil výmluvě manichejců, která na zahradu navazuje). Obojí zůstává v podkladech a v datech (bod 2).
-- **Přímá řeč:** Victorinus („Copak dělají křesťany zdi?“), úředník v Trevíru („přítelem Boha se stanu hned teď“) a hlasy zvyku jsou nepřímou řečí. Nová osoba do dat nepřibyla; Victorinus a Antonius jsou jen jména v textu, Simplicianus „starý kněz, kterého měl Ambrož rád jako otce“, Ponticianus „krajan z Afriky“, Alypius „přítel“.
-- **Nevěsta:** věk (asi deset let, VI, 13, 23) v textu není, jen „na svatbu byla ještě mladá a čekalo se na ni dva roky“.
-- **Místo, rok a nálada kapitol** (pro K3): Hrušky Thagaste 370, 0.45; Kartágo 373, 0.6; Milán 384, 0.85; Zahrada Milán 386, 0.7; Ostia 387, 0.05; Hippo Regius 410, 0.3. Milán je ve dvou kapitolách za sebou, takže Mapa při čtení mezi nimi trasu nekreslí. Rok Hippa je 410 (pád Říma a Boží obec), ne 391 (bod 4). Zahrada má jednu hodnotu jako zlom mezi Milánem a Ostií; K3 může náladu mezi kapitolami plynule prolínat podle polohy čtení (bod 3).
-- **Schéma:** pole osobnosti jsou ve `src/lib/osobnost-schema.ts` (dřív přímo v `content.config.ts`), test `tests/data/osobnosti.test.ts` hlídá schéma, místo mezi místy osoby, rok v jejím životě, náladu u všech kapitol nebo u žádné a kotvy kapitol v textu. Kotva `#zahrada`, na kterou vede cesta 10, zůstala.
-- **Citáty v celku:** nové tři jsou jen v portrétu; VIII, 12, 28, II, 9, 17 a XIV, 28 dál nejvýš dvakrát. Řetěz VIII, 5, 10 a „ještě chvilku“ VIII, 5, 12 nese cesta; portrét má jen obraz řetězu z VI, 12, 21 bez citátu.
-- **Testy:** build, dotčené testy v Playwrightu (prohlidka, nove-stranky, mini-mapa: 203 prošlo) a celé `npm test` 4. 12. 2026: kontrola typů bez chyb, 1757 testů dat a 971 testů v Playwrightu, vše prošlo. Snímky celé stránky na 390 a 1440 px ve světlém i tmavém režimu jsou v `Claude outputs/p9/`.
-
-## Co rozhodnout po P9
-
-Prázdná odpověď znamená souhlas s doporučením. Nové osoby ani stahování P9 nenavrhuje.
-
-1. **Obrat v kapitole Zahrada, portrét má šest kapitol.** Druhá možnost: samostatná kapitola „Ti, kdo odešli“ (Milán, 386) před zahradou. Doporučuji šest.
-   Odpověď:
-2. **Bez Ambrože, který čte potichu, a bez citátu „pravda, pravda“.** Doporučuji ano.
-   Odpověď:
-3. **Nálada kapitol** 0.45, 0.6, 0.85, 0.7, 0.05, 0.3 a v K3 plynulé prolínání mezi kapitolami podle polohy čtení. Doporučuji ano.
-   Odpověď:
-4. **Rok kapitoly Hippo 410** (lišta Mapy při čtení „Hippo Regius, 410“). Doporučuji ano.
-   Odpověď:
 
 ## Po K3
 
@@ -199,18 +173,45 @@ Prázdná odpověď znamená souhlas s doporučením. Odpovědi po P9 zůstaly p
 4. **Mapa při čtení i v Klidném režimu, nálada ne.** Doporučuji ano.
    Odpověď:
 
-## Zadání R: revize celku 11
 
-V novém sezení na Macu v repozitáři (`/Users/vojtechczempka/Atlas`, terminál přímo). **Opus 5.5 · high**, skill `atlas-revize` (a `atlas-psani` pro perspektivu Lidský hlas a čtivost).
+## Po R
+
+Revize je v `docs/revize/celek-11.md`, verdikt **po opravách**. Celek drží: obsah sedí s Vyznáními a podklady v každém čteném detailu (portrét kapitolu po kapitole, místo a rok kapitol Mapy při čtení proti datům), citáty jsou nejvýš dvakrát, kurikulum i pravidla pestrosti platí až na pravidlo 9, citlivá otázka v kroku 3 nic neukládá a nikoho nesoudí. Rovnou opraveno: shoda „kdyby byl sám, zakázané by ho nelákalo“ na třech místech, opakovaný výčet řetězu v kroku 4, věta hlasu na otázce 8, která opakovala portrét, a `scripts/kontrola-fokus.mjs`, který hlásil vrstvu okrajů nálady (`pointer-events: none`) jako lištu přes 63 prvků. Snímky jsou v `Claude outputs/r/` (kroky cesty, `mapa/`, `serie/`, montáže `m-1440.jpg` a `m-390-1100.jpg`). Celé `npm test` 4. 12. 2026: kontrola typů bez chyb, 1850 testů dat a 980 z 984 testů v Playwrightu. Tři pády v `bloky.spec.ts` byly vypršení času po deseti minutách (zatížený stroj), samostatně prošly; čtvrtý byl závod v testu okrajů nálady, opravený (`expect.poll`, deset opakování bez pádu). Test „mapa s koncem kapitol odjede“ spadl při opakování jednou z pěti: nález 8 pro O. Co jsem zvažoval:
+
+- **Aréna (nález 1)** je nejcennější: Augustin příteli vyčítá, že spoléhal na sebe, ne na Boha (VI, 8, 13), a to míří přímo na Epiktétovu sázku. Text mu teď vkládá výklad z knihy VIII. Opravu jsem nenapsal rovnou, protože mění význam a latinu chci mít v podkladech dřív než v textu.
+- **Datace O svobodné vůli (nález 2):** knihy II a III vznikly 391–395, Augustin už byl knězem. Obrat „mladší proti staršímu“ proto přepisuji na „Augustin proti vlastní knize“; drží týž spor bez nepřesné chronologie.
+- **Závěr (nález 3):** šlo by nechat pravidlo a jen přidat větu (jak to dnes dělá poslední odstavec), ale pravidlo pestrosti 9 a podklady › i chtěly větu na odchod. Doporučuji větu.
+- **Augustin u šesti z jedenácti Stran** je drobnost: stojí u odpovědí, které jeho text opravdu nese, až na „řeknu jí předem“.
+
+## Co rozhodnout po R
+
+Prázdná odpověď znamená souhlas s doporučením.
+
+1. **Aréna:** poslední věta Odkryj podle Augustinova vlastního výkladu („odvážnější, než byl silný; spoléhal jen sám na sebe“), po ověření latiny v O. Doporučuji ano.
+   Odpověď:
+2. **Datace:** „mladý Augustin“ → „Augustin proti vlastní knize“ v kroku 5, scéně Sporu, Straně „uprostřed“ a listu pro učitele. Doporučuji ano.
+   Odpověď:
+3. **Závěr jako věta na odchod** („Parta řekne „Pojďme!“ a ty nechceš. Jakou větou odejdeš?“), s úpravou Návratu a mezititulku. Doporučuji ano. Druhá možnost: nechat pravidlo, jako mají všechny cesty.
+   Odpověď:
+4. **Úvod cesty** bez Augustinovy odpovědi („Na konci se rozhodneš, jestli máš vlastní vůli v moci…“). Doporučuji ano.
+   Odpověď:
+5. **Lišta Mapy při čtení na telefonu** s pásem papíru pod sebou, aby neusekávala řádek. Doporučuji ano.
+   Odpověď:
+6. **Mezititulek v kroku 5** před „Proč ruka poslechne hned“. Doporučuji ano, ale je to vkus.
+   Odpověď:
+
+## Zadání O: opravy po revizi
+
+V novém sezení na Macu v repozitáři (`/Users/vojtechczempka/Atlas`, terminál přímo). **Opus 5.5 · high**, skilly `atlas-overeni` (latina arény), `atlas-psani` a `atlas-komponenta` (lišta).
 
 ```text
-Pracuješ v repozitáři atlas na mém Macu (/Users/vojtechczempka/Atlas), přímo v repozitáři, ne v kopii. Krok R celku 11 „Proč dělám, co nechci?“: revize celku očima filozofa, historika, studenta, učitele a uživatele, kontrola kurikula a pravidel pestrosti. Plán celku je docs/plany/celek-11.md (tabulka kroků, Po P9, Po K3 a odpovědi; prázdná odpověď = souhlas s doporučením, u stahování obrázků ne) a docs/plany/celek-11-podklady.md (Po P6 až P8 a odpovědi). Postup ve skillu atlas-revize. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit); archiv nečti.
+Pracuješ v repozitáři atlas na mém Macu (/Users/vojtechczempka/Atlas), přímo v repozitáři, ne v kopii. Krok O celku 11 „Proč dělám, co nechci?“: opravy po revizi (nálezy 1 až 8), poučení do referencí skillů, celé npm test. Plán celku je docs/plany/celek-11.md (tabulka kroků, Po R a Co rozhodnout po R s odpověďmi; prázdná odpověď = souhlas s doporučením), záznam revize docs/revize/celek-11.md. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit); archiv nečti.
 
-0. git switch celek-11, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, v plánu celku tabulku kroků, Po P9 a Po K3, v celek-11-podklady.md Po P8 a Co rozhodnout po P8.
+0. git switch celek-11, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, v plánu tabulku kroků, Po R a Co rozhodnout po R a celý záznam revize.
 
-1. Reviduj celek: cesta 10 (src/content/cesty/proc-delam-co-nechci*, bloky cesta10-*, augustin-uryvek-oprava, augustin-uryvek-retez, augustin-hrusky), portrét Augustina, hlasy Augustina na otázkách 4 a 8, stránky Středověk a Křesťanství, list ucitel/celek-11.md. Historická tvrzení a citáty proti docs/podklady/celek-11.md a docs/podklady/krestanstvi.md (oddíly podle nadpisů, grep -n '^## '). Perspektivy filozofa (nejsilnější verze Epiktéta i Augustina, Spor jako dvě odpovědi, ne polemika), historika, studenta (i ten, kterého se krok 3 bolestně týká, a ten, kdo s Augustinem nesouhlasí), učitele (jádro na hodinu, Do hodiny, list) a uživatele (390 a 1440 px, světlý i tmavý režim, klávesnice; snímky přes node scripts/snimky-cesta.mjs a node scripts/snimky-listy.mjs). Uživatel projde i Mapu při čtení a náladu Augustinovy stránky (Po K3): posun stránky na 390, 1100 a 1440 px, lišta na telefonu a rozbalená mapa, nálada ve dne i v noci, omezený pohyb a Klidný režim (node scripts/snimky-mapa-cteni.mjs 1440 light "Claude outputs/r" a serie); historik ověří místo a rok každé kapitoly proti podkladům. Kontrola kurikula (sedm otázek, skills/atlas-obdobi/references/kontrola-kurikula.md) a pravidel pestrosti (skills/atlas-cesta/references/aktivity.md), citáty nejvýš dvakrát v celku.
+1. Ověř latinu Vyznání VI, 8, 13 (Alypius v aréně: „audacior quam valentior … praesumpserat de se“) skillem atlas-overeni a zapiš ji do docs/podklady/celek-11.md › e (řádek 7). Pak oprav nálezy 1 až 7 podle odpovědí v Co rozhodnout po R a nález 8 (test mapy měří v expect.poll; ověř --repeat-each 5), se skillem atlas-psani (věty do 25 slov). U nálezu 3 zjisti, kde ZaverCesty, Návrat a deník říkají „pravidlo“ napevno, a uprav jen to, co patří k cestě 10. Lištu Mapy při čtení (nález 6) se skillem atlas-komponenta: snímky 390 px ve světlém i tmavém režimu (node scripts/snimky-mapa-cteni.mjs 390 light "Claude outputs/o"). Než změníš větu, najdi ji v tests/.
 
-2. Drobnosti oprav rovnou; zásadní nálezy seřaď podle dopadu s návrhem opravy (formát skillu atlas-revize) do docs/revize/celek-11.md. Dotčené testy po npm run build s PW_BEZ_BUILDU=1; když něco měníš, celé npm test jednou před posledním commitem (na pozadí s výstupem do souboru). Commit.
+2. Poučení: aréna a datace patří do skills/atlas-overeni/references (výklad historické osoby ber z jejího textu u téže scény; datum citátu, ne začátku díla), závěr do skills/atlas-cesta/references/aktivity.md (pravidlo 9 zkontrolovat proti ZaverCesty všech cest), vrstva s pointer-events: none do skills/atlas-komponenta/references; každé jednou větou i do části poučení se značkou domova.
 
-3. Do plánu celku zapiš stav R, oddíl „Po R“, „Co rozhodnout po R“ a zadání O (opravy po revizi, poučení do referencí skillů, celé npm test; Opus 5.5 · high). Zadání R přesuň do docs/archiv/zadani/celek-11.md; když plán přeroste 35 kB, přesuň starší oddíly Po… do docs/plany/celek-11-podklady.md. Plán nahraj do knihovny projektu jako celek-11.md a celek-11-podklady.md (každý pod 35 kB), pokud k ní máš přístup, a napiš, pod jakým jménem soubory skončily. Nic neposílej na GitHub a nic nesluč. Pak se zastav a krátce mi napiš, co jsi udělal a co je potřeba rozhodnout; přilož hotový prompt dalšího kroku.
+3. Dotčené testy po npm run build s PW_BEZ_BUILDU=1, pak celé npm test jednou na pozadí s výstupem do souboru. Commit. Do plánu stav O, oddíl „Po O“, „Co rozhodnout po O“ a zadání Uzavření (schválení autorem, sloučení do hlavní větve a hlavní větev na GitHub až na můj pokyn, návrh skillů nástrojem propose_skills, plán a zadání do archivu; Opus 5.5 · medium). Zadání O přesuň do docs/archiv/zadani/celek-11.md, plán drž pod 35 kB (starší oddíly Po… do docs/plany/celek-11-podklady-2.md) a nahraj ho do knihovny projektu, pokud k ní máš přístup. Nic neposílej na GitHub a nic nesluč. Pak se zastav a krátce mi napiš, co jsi udělal a co je potřeba rozhodnout; přilož hotový prompt dalšího kroku.
 ```

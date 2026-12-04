@@ -59,7 +59,7 @@ hlasy:
       Augustin jim odpověděl knihou Boží obec a psal ji několik let.
 
 
-      Lidi podle něj nedělí to, jestli jsou Římané, nebo barbaři, ale co milují nejvíc:
+      Lidi podle něj nerozděluje původ ani říše, ale to, co milují nejvíc:
     citat: bozi-obec-xiv-28
     zdroje: [augustin-bozi-obec, augustin-retractationes, sep-augustine]
 kamDal:
