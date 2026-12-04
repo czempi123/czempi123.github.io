@@ -56,6 +56,24 @@ TEXT.push(...POPREDI.flatMap((t) => [...PLOCHY, 'plocha-m'].map((p): [string, st
 const HRANICE: [string, string][] = [...PLOCHY, 'plocha-m'].map((p) => ['tuzka', p]);
 
 describe.each([['den', den], ['noc', noc]])('kontrast tokenů · %s', (_, t) => {
+  // Nálada stránky (celek 11, K3): papír a list v nejtemnější kapitole. Mezi čistým a náladou se barva míchá,
+  // takže stačí oba konce: každý inkoust, kterým se píše, na obou, a tužka jako hranice.
+  it.each(POPREDI.flatMap((x) => ['papir-nalada', 'list-nalada'].map((p): [string, string] => [x, p])))(
+    'nálada: %s na %s splňuje AA pro text',
+    (popredi, pozadi) => {
+      expect(t[pozadi], pozadi).toBeDefined();
+      expect(kontrast(t[popredi], t[pozadi]), `${t[popredi]} ${t[pozadi]}`).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+  // Tužka v náladě ztmavne spolu s papírem (ve dne): hranice drží 3 : 1 na papíře i listu nálady i na plochách.
+  it.each(['papir-nalada', 'list-nalada', ...PLOCHY, 'plocha-m'])('nálada: tužka nálady na %s má 3 : 1', (p) => {
+    expect(kontrast(t['tuzka-nalada'], t[p])).toBeGreaterThanOrEqual(3);
+  });
+  it('čistý papír, list a tužka nálady jsou tytéž jako papír, list a tužka', () => {
+    expect(t['papir-cisty']).toBe(t.papir);
+    expect(t['list-cisty']).toBe(t.list);
+    expect(t['tuzka-cisty']).toBe(t.tuzka);
+  });
   it.each(TEXT)('%s na %s splňuje AA pro text', (popredi, pozadi) => {
     expect(t[popredi], popredi).toBeDefined();
     expect(t[pozadi], pozadi).toBeDefined();

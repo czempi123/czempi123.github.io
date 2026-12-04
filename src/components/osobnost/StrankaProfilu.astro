@@ -13,6 +13,7 @@ import VstupyOsoby from '../../components/osobnost/VstupyOsoby.astro';
 import ObsahProfilu from '../../components/osobnost/ObsahProfilu.astro';
 import ListyProfilu from '../../components/osobnost/ListyProfilu.astro';
 import MapaPriCteni from '../../components/osobnost/MapaPriCteni.astro';
+import NaladaStranky from '../../components/osobnost/NaladaStranky.astro';
 import { krokyCteni } from '../../lib/mapa-pri-cteni';
 import { osoba as najdiOsobu, obdobiPodleId, mistaPodleId, data } from '../../lib/data';
 import { zivot } from '../../lib/casy';
@@ -149,6 +150,7 @@ const mapaCteni = !dvojice && krokyCteni(fm.kapitoly).length >= 2;
       <Prameny prameny={prameny} citaty={citatyNaStrance} obrazky={obrazkyNaStrance} />
     </div>
     </ObsahProfilu>
+    <NaladaStranky kapitoly={fm.kapitoly} />
   </article>
 </Zakladni>
 
