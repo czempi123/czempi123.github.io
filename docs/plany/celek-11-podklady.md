@@ -1,6 +1,6 @@
-# Plán větve celek-11: Po P6, P6N, K1, K2 a P7
+# Plán větve celek-11: Po P6 až P8
 
-Část plánu `docs/plany/celek-11.md` (rozdělený, aby šel nahrát do Projektu): co P6, P6N, K1, K2 a P7 zvažovaly a co je po nich potřeba rozhodnout. Odpovědi autora tu platí dál.
+Část plánu `docs/plany/celek-11.md` (rozdělený, aby šel nahrát do Projektu): co P6, P6N, K1, K2, P7 a P8 zvažovaly a co je po nich potřeba rozhodnout. Odpovědi autora tu platí dál.
 
 ## Po P6
 
@@ -172,4 +172,37 @@ Prázdná odpověď znamená souhlas s doporučením. Nové osoby ani stahován�
 5. **Kdo žil dřív? Augustin × Hypatia** (žili současně, každý na jiném konci Středomoří). Doporučuji ano.
    Odpověď:
 6. **Lidé v atlasu i na stránce judaismu** (zatím by tam stál Filón). Doporučuji ano, v kroku O jedním řádkem v MDX.
+   Odpověď:
+
+## Po P8
+
+Cesta 10 „Proč dělám, co nechci?“ stojí v osmi krocích (asi 26 minut, 2783 slov): video Augustinovy hrušky, Úryvek „Kde se opraví“ (Vyznání II), Parta u benzinky se citlivou Volbou bez ukládání, Úryvek s Řetězem (Vyznání VIII, 5), Spor Epiktétos × Augustin se zahradou třemi větami a odkazem na portrét, aréna (Příběh, Kdo by to řekl?, Odkryj), propiska v 10:15 (Změň jednu věc) a Věta na odchod se zastánci, Zkus to žít „Ještě chvilku“ a Do hodiny. Návrat je „Spím u kamaráda“. Augustin má hlasy na otázkách 4 (VIII, 11, 25) a 8 (dvě lásky, XIV, 28), stránka Středověk přepsané texty a učitel list `ucitel/celek-11.md`. Portrét odkazuje na cestu z kapitoly 01 a z Kam dál. Do `zdroje.yaml` přibyly citáty `rozpravy-i-28-6`, `vyznani-viii-9-21`, `o-svobodne-vuli-iii-3-7` a pramen `augustin-o-svobodne-vuli`. Co jsem zvažoval:
+
+- **Začátek cesty je Volba u benzinky (krok 3), ne video.** `ZaverCesty` bere jako začátek jen Volbu, Odkryj, Roztřiď, Změň jednu věc, Spor a Slož argument. Panel Na začátku proto ukáže odpověď u benzinky; ta má schválně tytéž čtyři důvody jako tip pod videem, a závěrečný odstavec se ptá na obojí (bod 1).
+- **Návrat má jeden případ,** protože deník nabízí ke každé cestě jen jeden (`chybyNavratu`). Vybral jsem „Výmluvu doma“ (lež rodičům kvůli koncertu): je nejdál od benzinky i od propisky. „Ještě jedno video“ a „Komentáře“ jsou v listu pro učitele (bod 2).
+- **Změň jednu věc má tři podmínky** (víc schéma nedovolí): parta chybí, učitelka ti pomohla, nikdo by nepoznal. Čtvrtá (věrnost tomu, kdo ti pomohl) je v listu pro učitele.
+- **Chronologie Sporu:** podklady navrhovaly „Sám jako mladý psal skoro jako on. Pak přišla zahrada v Miláně.“ To neplatí: O svobodné vůli Augustin začal psát roku 388, dva roky po zahradě. Krok 5 to říká správně: dva roky po zahradě psal jako Epiktétos, o deset let později ve Vyznáních zahradu vyložil jinak.
+- **Citáty:** Spor sám citáty nenese (schéma Sporu je nemá), stojí v textu kroku 5: Epiktétos I, 28, 6, mladý Augustin III, 3, 7 a Vyznání VIII, 9, 21. Kdo by to řekl? má Epiktéta I, 1, 23 a Augustina VIII, 11, 25 (podruhé v celku, poprvé hlas na otázce 4). Cesta necituje II, 9, 17 ani VIII, 12, 28. Řetěz VIII, 5, 10 je v Úryvku a ve Sporu převyprávěný, ne citovaný.
+- **Aréna** vypráví Alypia bez jména, jen s tím, co mají podklady (kamarádi ho dotáhli, tělo ano, mysl ne, zavřel oči, při výkřiku je otevřel, odcházel jako jeden z davu).
+- **Citlivá Volba brzdila krok.** Lišta čeká na poslední blok s odpovědí a Volba s `ukladat: false` do deníku nic nezapíše, takže Další krok v kroku 3 nikdy nezesílil a lístek nedostal dírku. `blokKroku` teď bloky bez ukládání přeskočí (`src/lib/postup.ts`, test v `tests/data/postup.test.ts`).
+- **Osa hlasů na telefonu:** s Augustinem sahá otázka 4 od roku 384 př. n. l. do 430 a vedle „1 n. l.“ se nevešel žádný rok př. n. l. Záložní hledání teď smí zmenšit mezeru mezi popisky na jedno písmeno („300 př. n. l. | 1 n. l.“).
+- **Řetěz** má náhled (`public/kresby/nahled/Retez-*.webp`) a věty pro Co ti zůstalo?; blízká otázka je 1 Jak mám žít?. Test `zustalo.test.ts` teď bere období 1 až 3.
+- **Stránka Středověk:** perex „Přes tisíc let od vyplenění Říma po upálení Jana Husa“ (knihtisk podklady nemají). U otázek 10 a 2 jsem k jediné doložené větě přidal otázku, víc podklady nedovolují. Cesta 10 se k otázce 4 připojí kartou sama.
+- **Testy:** celé `npm test` jsem pustil po připomínkách 3. 12.: kontrola typů bez chyb, 1751 testů dat a 966 z 971 testů v Playwrightu. Pět pádů šlo na vrub nových hlasů a cesty (otazka.spec.ts: Augustin na otázkách 4 a 8, druhá karta cesty u otázky 4; domu.spec.ts: zbývá 10 cest) a odebraného řádku pod videem (snímek `video-390-den.png`); testy jsem upravil a snímek obnovil, samostatně procházejí.
+
+## Co rozhodnout po P8
+
+Prázdná odpověď znamená souhlas s doporučením. Nové osoby ani stahování P8 nenavrhuje. Bod 12 z Co rozhodnout po P6 a bod 2 z Co rozhodnout po P6N (obrázky) čekají dál na tvou odpověď. Snímky jsou v `Claude outputs/p8/`.
+
+1. **Začátek cesty Volba u benzinky** (panel Na začátku), video zůstává prvním tahem jen v textu závěru. Druhá možnost: v kroku K naučit `ZaverCesty` brát jako začátek i tip z videa. Doporučuji zatím takhle, úpravu zvážit v kroku O.
+   Odpověď:
+2. **Jeden Návrat „Spím u kamaráda“**, další dva případy v listu pro učitele. Doporučuji ano.
+   Odpověď:
+3. **Tři podmínky u propisky,** čtvrtá v listu pro učitele. Doporučuji ano.
+   Odpověď:
+4. **Krok bez ukládání nečeká na citlivou Volbu** (lišta zesílí po Volbě u benzinky). Doporučuji ano.
+   Odpověď:
+5. **Přítel v aréně bez jména** (Alypius jen v listu pro učitele). Doporučuji ano.
+   Odpověď:
+6. **„Zeptej se tří lidí“ v posledním kroku jako věta v textu,** ne jako blok. Doporučuji ano.
    Odpověď:
