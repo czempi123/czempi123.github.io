@@ -15,7 +15,15 @@ const kapitoly = Astro.props.kapitoly.filter((k) => k.stav === 'hotovo');
 const ma = kapitoly.length > 0 && kapitoly.every((k) => k.nalada !== undefined);
 const json = JSON.stringify(kapitoly.map((k) => ({ kotva: k.kotva, nalada: k.nalada }))).replace(/</g, '\\u003c');
 ---
-{ma && <div hidden data-nalada-stranky={json}></div>}
+{ma && (
+  <>
+    <div hidden data-nalada-stranky={json}></div>
+    {/* Okraje okna na notebooku: vrstva nad papírem i textem, která násobí (ve dne) nebo rozjasní (v noci) barvu pod
+        sebou; uprostřed, kde leží text, je průhledná. Průhlednost celé vrstvy nastaví skript plynule podle polohy
+        čtení (jen opacity, bez přepočtu stylů stránky). Pod lištami a Mapou při čtení. */}
+    <div class="nalada-okraj" aria-hidden="true" data-nalada-okraj></div>
+  </>
+)}
 
 <script>
   import { naladaVPoloze } from '../../lib/mapa-pri-cteni';
@@ -27,6 +35,7 @@ const json = JSON.stringify(kapitoly.map((k) => ({ kotva: k.kotva, nalada: k.nal
       .filter((k): k is typeof k & { el: HTMLElement } => !!k.el);
     const html = document.documentElement;
     const omezeny = matchMedia('(prefers-reduced-motion: reduce)');
+    const okraj = document.querySelector<HTMLElement>('[data-nalada-okraj]');
     let posledni = -1;
     let ceka = false;
     function prepocitej() {
@@ -40,6 +49,8 @@ const json = JSON.stringify(kapitoly.map((k) => ({ kotva: k.kotva, nalada: k.nal
         vyska * 0.4,
         omezeny.matches ? 0 : vyska * 0.35,
       );
+      // Okraje: plynule, každý snímek (jen průhlednost vrstvy).
+      if (okraj) okraj.style.opacity = String(v);
       // Krok 0,02: barva se mění plynule, ale styl stránky se nepřepočítává při každém pixelu posunu.
       const q = Math.round(v * 50) / 50;
       if (q === posledni) return;
@@ -61,3 +72,21 @@ const json = JSON.stringify(kapitoly.map((k) => ({ kotva: k.kotva, nalada: k.nal
     }
   }
 </script>
+
+<style>
+  .nalada-okraj { display: none; }
+  @media screen and (min-width: 1100px) {
+    .nalada-okraj {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: radial-gradient(ellipse 64% 82% at 50% 50%, transparent 46%, var(--nalada-okraj) 100%);
+      mix-blend-mode: var(--nalada-mix);
+      opacity: 0;
+      will-change: opacity;
+    }
+    :global(html[data-klidny]) .nalada-okraj { display: none; }
+  }
+</style>

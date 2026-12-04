@@ -95,7 +95,13 @@ for (const { sirka, vyska } of SIRKY) {
       for (const [kotva, nazev] of [['milan', 'nejtemnejsi'], ['ostia', 'nejsvetlejsi']] as const) {
         await kKapitole(page, kotva);
         await page.evaluate(() => scrollBy({ top: 200, behavior: 'instant' }));
-        await expect.poll(() => nalada(page)).toBeGreaterThanOrEqual(kotva === 'milan' ? 0.84 : 0.04);
+        // Ostia: počkat, až nálada klesne z Milána (jinak by poll prošel ještě s hodnotou předchozí kapitoly).
+        if (kotva === 'milan') await expect.poll(() => nalada(page)).toBeGreaterThanOrEqual(0.84);
+        else await expect.poll(() => nalada(page)).toBeLessThan(0.1);
+        // Okraje okna na notebooku: vrstva má průhlednost nálady (plynule, bez kroku), na telefonu není.
+        const okraj = page.locator('.nalada-okraj');
+        if (sirka >= 1100) expect(Number(await okraj.evaluate((e) => getComputedStyle(e).opacity))).toBeCloseTo(await nalada(page), 1);
+        else await expect(okraj).toBeHidden();
         await axe(page);
         await page.screenshot({ path: `test-results/snimky/mapa-cteni-${nazev}-${pr}.png` });
       }
