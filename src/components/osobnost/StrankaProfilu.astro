@@ -12,6 +12,8 @@ import Prameny from '../../components/osobnost/Prameny.astro';
 import VstupyOsoby from '../../components/osobnost/VstupyOsoby.astro';
 import ObsahProfilu from '../../components/osobnost/ObsahProfilu.astro';
 import ListyProfilu from '../../components/osobnost/ListyProfilu.astro';
+import MapaPriCteni from '../../components/osobnost/MapaPriCteni.astro';
+import { krokyCteni } from '../../lib/mapa-pri-cteni';
 import { osoba as najdiOsobu, obdobiPodleId, mistaPodleId, data } from '../../lib/data';
 import { zivot } from '../../lib/casy';
 import { nezlomitelne } from '../../lib/sazba.js';
@@ -61,6 +63,8 @@ const obrazkyNaStrance = [
   ...nahledyVidea,
 ];
 const dev = import.meta.env.DEV;
+// Mapa při čtení (celek 11, K3): u jedné osoby, když aspoň dvě kapitoly mají místo a rok.
+const mapaCteni = !dvojice && krokyCteni(fm.kapitoly).length >= 2;
 ---
 <Zakladni obdobi={osoba.obdobi} strankaOsoby tvary={osoby.flatMap((o) => tvaryJmena(o.jmeno, o.jmeno2))} ocekavat={dvojice ? [] : ['otazky-za-uvodem']}
   titulek={nazevStranky}
@@ -75,7 +79,7 @@ const dev = import.meta.env.DEV;
     { text: nazevStranky },
   ]}
 >
-  <article class:list={['osobnost', 'stranka', `obdobi-${osoba.obdobi}`, { 'osobnost--dvojice': dvojice }]} data-navsteva={`/osobnost/${zaznam.id}/`} data-nazev={nazevStranky}>
+  <article class:list={['osobnost', 'stranka', `obdobi-${osoba.obdobi}`, { 'osobnost--dvojice': dvojice, 'osobnost--mapa-cteni': mapaCteni }]} data-navsteva={`/osobnost/${zaznam.id}/`} data-nazev={nazevStranky}>
     <header class="osobnost__hlavicka">
       <div class="osobnost__titulek">
         <div class="osobnost__nad">
@@ -128,6 +132,7 @@ const dev = import.meta.env.DEV;
 
     <ObsahProfilu adresa={`/osobnost/${zaznam.id}/`}>
     <div class="obsah">
+      {mapaCteni && <MapaPriCteni osoba={osoba} kapitoly={fm.kapitoly} />}
       <ListyProfilu><Content osoba={osoba} dalsi={dalsi} /></ListyProfilu>
     </div>
 
@@ -241,6 +246,15 @@ const dev = import.meta.env.DEV;
   /* Text uvnitř širokých oddílů zůstává u jejich levého okraje, pod nadpisem. */
   .osobnost :global(.doba .ctenarsky),
   .osobnost :global(.zkus .ctenarsky) { margin-inline: 0; }
+  /* Mapa při čtení (K3): od 1100 px stojí vpravo vedle čtenářského sloupce. Kde by se vedle středového sloupce
+     nevešla (asi do 1300 px), posune se sloupec doleva, nejvýš k okraji stránky; široké oddíly se nehýbou.
+     Jen s JavaScriptem (bez něj mapa není). */
+  .osobnost--mapa-cteni { --sirka-mapy-cteni: 268px; }
+  @media (min-width: 1100px) {
+    :global(html[data-mapa-cteni]) .osobnost--mapa-cteni .obsah > :global(:is(.ctenarsky, .blok-sloupec, .kapitola)) {
+      margin-left: max(0px, min((100% - var(--ctenarsky-sloupec)) / 2, 100% - var(--ctenarsky-sloupec) - var(--sirka-mapy-cteni) - var(--s-7)));
+    }
+  }
   .osnova-autor {
     margin: var(--s-8) 0;
     padding: var(--s-5);

@@ -1,0 +1,253 @@
+---
+// Mapa při čtení (celek 11, K3; připomínky autora po P8): mini mapa osoby, která jde s kapitolami portrétu
+// nebo profilu. Kapitola s místem a rokem (frontmatter, src/lib/osobnost-schema.ts) rozsvítí svůj bod, když
+// se čte, a z místa předchozí kapitoly vede trasa, kterou tužka dotáhne (jen při čtení dopředu; při omezeném
+// pohybu stojí hotová). Dvě kapitoly za sebou na stejném místě trasu nekreslí, jen změní rok.
+//  · od 1100 px: mapa stojí lepkavě po pravé straně čtenářského sloupce (sloupec se v užším okně posune doleva,
+//    StrankaProfilu.astro); s koncem poslední kapitoly odjede nahoru a Doba a lidé zůstává, jak je;
+//  · užší okno a telefon: dole nad spodní lištou malá lišta s číslem kapitoly, místem a rokem, jen když se čte
+//    kapitola; klepnutí rozbalí mapu nad ní, Escape a klepnutí jinam ji zavřou.
+// Bez JavaScriptu se nic neukáže (atribut data-mapa-cteni na <html> dá skript hned za obalem). Bez dvou kapitol
+// s místem a rokem komponenta nic nevykreslí. Logika: src/lib/mapa-pri-cteni.ts.
+// Použití (StrankaProfilu.astro): <MapaPriCteni osoba={osoba} kapitoly={fm.kapitoly} />
+import type { TOsoba } from '../../lib/schema';
+import { krokyCteni, popisKroku, type KapitolaCteni } from '../../lib/mapa-pri-cteni';
+import { mistaPodleId } from '../../lib/data';
+import { nezlomitelne } from '../../lib/sazba.js';
+import MiniMapa from './MiniMapa.astro';
+import Ikona from '../ui/Ikona.astro';
+
+interface Props { osoba: TOsoba; kapitoly: KapitolaCteni[] }
+const { osoba, kapitoly } = Astro.props;
+const kroky = krokyCteni(kapitoly);
+const doSkriptu = kroky.map((k) => ({ ...k, kde: nezlomitelne(popisKroku(mistaPodleId.get(k.misto)!.nazev, k.rok)) }));
+const json = JSON.stringify(doSkriptu).replace(/</g, '\\u003c');
+---
+{kroky.length >= 2 && (
+  <>
+    <div class={`mapa-cteni obdobi-${osoba.obdobi}`} data-mapa-cteni data-kroky={json} data-pagefind-ignore>
+      <div class="mapa-cteni__panel" id="mapa-cteni-panel" data-mapa-cteni-panel>
+        <div class="mapa-cteni__list papirovy-list">
+          <MiniMapa osoba={osoba} cteni={kroky} />
+          <p class="mapa-cteni__kde t-ovladani">
+            <span class="mapa-cteni__cislo" data-mapa-cteni-cislo></span>
+            <span data-mapa-cteni-kde>Místa příběhu</span>
+          </p>
+        </div>
+      </div>
+      <button type="button" class="mapa-cteni__lista t-ovladani" aria-expanded="false" aria-controls="mapa-cteni-panel" data-mapa-cteni-tlacitko>
+        <span class="mapa-cteni__ikona"><Ikona id="mapa" velikost={18} /></span>
+        <span class="vizualne-skryte">Mapa, právě čteš</span>
+        <span class="mapa-cteni__cislo" data-mapa-cteni-cislo></span>
+        <span class="mapa-cteni__text" data-mapa-cteni-kde></span>
+        <svg class="mapa-cteni__sipka" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+    </div>
+    <script is:inline>document.documentElement.setAttribute('data-mapa-cteni', '');</script>
+  </>
+)}
+
+<script>
+  import { aktivniKrok, stavMista, stavTrasy, type KrokCteni } from '../../lib/mapa-pri-cteni';
+
+  const koren = document.querySelector<HTMLElement>('.mapa-cteni[data-kroky]');
+  if (koren) {
+    const kroky = JSON.parse(koren.dataset.kroky!) as (KrokCteni & { kde: string })[];
+    const sekce = kroky.map((k) => document.getElementById(k.kotva));
+    const panel = koren.querySelector<HTMLElement>('[data-mapa-cteni-panel]')!;
+    const tlacitko = koren.querySelector<HTMLButtonElement>('[data-mapa-cteni-tlacitko]')!;
+    const cisla = [...koren.querySelectorAll<HTMLElement>('[data-mapa-cteni-cislo]')];
+    const kde = [...koren.querySelectorAll<HTMLElement>('[data-mapa-cteni-kde]')];
+    const mista = [...koren.querySelectorAll<SVGGElement>('[data-misto]')];
+    const trasy = [...koren.querySelectorAll<SVGGElement>('[data-krok]')];
+    const hlavicka = document.querySelector<HTMLElement>('.hlavicka');
+    const listaHodiny = document.querySelector<HTMLElement>('[data-hodina-lista]');
+    const spodni = document.querySelector<HTMLElement>('nav.lista');
+    const siroke = matchMedia('(min-width: 1100px)');
+    const bloky = [...document.querySelectorAll<HTMLElement>('.obsah .blok, .obsah .kresba')];
+    let aktivni: number | null | undefined;
+    let ceka = false;
+
+    // Viditelná část okna: pod hlavičkou webu, lištou hodiny a lištou Obsah, nad spodní lištou telefonu.
+    const horniMez = () => Math.max(hlavicka?.getBoundingClientRect().bottom ?? 0, listaHodiny && listaHodiny.offsetHeight > 0 ? listaHodiny.getBoundingClientRect().bottom : 0) + 44;
+    const dolniMez = () => (spodni && getComputedStyle(spodni).display !== 'none' ? spodni.getBoundingClientRect().top : innerHeight);
+    const otevreno = () => tlacitko.getAttribute('aria-expanded') === 'true';
+    function zavri(vratFokus = false) {
+      if (!otevreno()) return;
+      tlacitko.setAttribute('aria-expanded', 'false');
+      koren.removeAttribute('data-otevreno');
+      if (vratFokus) tlacitko.focus();
+    }
+
+    function nastav(novy: number | null) {
+      const pred = aktivni;
+      aktivni = novy;
+      koren.toggleAttribute('data-aktivni', novy !== null);
+      if (novy === null) zavri();
+      const k = novy === null ? null : kroky[novy];
+      for (const c of cisla) c.textContent = k?.cislo ?? '';
+      for (const t of kde) {
+        // Lišta na telefonu nese jen čtenou kapitolu; mapa vedle textu před první kapitolou místa příběhu.
+        if (t.closest('[data-mapa-cteni-tlacitko]')) t.textContent = k?.kde ?? '';
+        else t.textContent = k?.kde ?? 'Místa příběhu';
+      }
+      for (const m of mista) m.dataset.stav = stavMista(m.dataset.misto!, kroky, novy);
+      for (const t of trasy) {
+        const krok = Number(t.dataset.krok);
+        const stav = stavTrasy({ krok }, novy);
+        t.dataset.stav = stav;
+        // Tužka dotáhne jen trasu, kterou student právě přišel čtením dopředu (ne při couvání ani po načtení).
+        const dopredu = stav === 'ted' && pred !== undefined && novy !== null && (pred === null || novy > pred);
+        if (dopredu && pred !== novy) {
+          t.removeAttribute('data-tah');
+          void t.getBoundingClientRect();
+          t.setAttribute('data-tah', '');
+        } else if (stav !== 'ted') t.removeAttribute('data-tah');
+      }
+    }
+
+    function prepocitej() {
+      ceka = false;
+      const pod = horniMez();
+      const dole = dolniMez();
+      const hrany = sekce.map((s) => {
+        const r = s?.getBoundingClientRect();
+        return { nahore: r?.top ?? Infinity, dole: r?.bottom ?? Infinity };
+      });
+      const novy = aktivniKrok(hrany, pod + 0.3 * (dole - pod));
+      if (novy !== aktivni) nastav(novy);
+      // Notebook: mapa odjede nahoru spolu s koncem poslední kapitoly (Doba a lidé je přes celou šířku).
+      if (siroke.matches) {
+        const konec = hrany[hrany.length - 1].dole;
+        const r = panel.getBoundingClientRect();
+        const nahore = r.top - (Number(panel.dataset.posun) || 0);
+        const posun = Math.min(0, konec - (nahore + r.height));
+        panel.dataset.posun = String(posun);
+        panel.style.translate = posun ? `0 ${Math.round(posun)}px` : '';
+      } else {
+        if (panel.style.translate) {
+          panel.style.translate = '';
+          panel.dataset.posun = '0';
+        }
+        // Lišta nesmí zakrýt blok ani kresbu (jejich tlačítka): když nějaký leží pod ní, lišta ustoupí.
+        // Rozbalenou mapu nechá, dokud ji student nezavře.
+        const l = tlacitko.getBoundingClientRect();
+        const pod = !otevreno() && document.activeElement !== tlacitko && bloky.some((b) => {
+          const r = b.getBoundingClientRect();
+          return r.top < l.bottom + 8 && r.bottom > l.top - 8;
+        });
+        koren.toggleAttribute('data-ustup', pod);
+      }
+    }
+    const naplanuj = () => {
+      if (ceka) return;
+      ceka = true;
+      requestAnimationFrame(prepocitej);
+    };
+
+    tlacitko.addEventListener('click', () => {
+      if (otevreno()) zavri();
+      else {
+        tlacitko.setAttribute('aria-expanded', 'true');
+        koren.setAttribute('data-otevreno', '');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && otevreno()) {
+        e.preventDefault();
+        zavri(true);
+      }
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (otevreno() && !koren.contains(e.target as Node)) zavri();
+    });
+    koren.addEventListener('focusout', (e) => {
+      const kam = e.relatedTarget as Node | null;
+      if (kam && !koren.contains(kam)) zavri();
+    });
+    addEventListener('scroll', naplanuj, { passive: true });
+    addEventListener('resize', () => {
+      zavri();
+      naplanuj();
+    });
+    prepocitej();
+  }
+</script>
+
+<style>
+  /* Bez JavaScriptu nic: mapa a lišta bez skriptu nic neumí. */
+  .mapa-cteni { display: none; }
+  :global(html[data-mapa-cteni]) .mapa-cteni { display: block; }
+  .mapa-cteni__list { padding: 6px; }
+  .mapa-cteni__kde { display: flex; align-items: baseline; gap: var(--s-2); margin: var(--s-2) var(--s-1) 0; color: var(--ink); font-weight: 600; }
+  .mapa-cteni__cislo { font-family: var(--font-ruka); font-size: 19px; font-weight: 700; color: var(--p); }
+  .mapa-cteni__cislo:empty { display: none; }
+  .mapa-cteni__lista { display: none; }
+
+  /* Notebook: lepkavě po pravé straně sloupce, pod hlavičkou webu a lištou Obsah. Obal nemá výšku, takže
+     nic neodsouvá; panel visí z něj vpravo. */
+  @media (min-width: 1100px) {
+    :global(html[data-mapa-cteni]) .mapa-cteni {
+      position: sticky;
+      top: calc(var(--hlavicka) + var(--hodina) + var(--dotyk) + var(--s-5));
+      z-index: 5;
+      height: 0;
+    }
+    .mapa-cteni__panel { position: absolute; top: 0; right: 0; width: var(--sirka-mapy-cteni); }
+    .mapa-cteni :global(.minimapa) { --zobrazeno: 268; }
+  }
+
+  /* Telefon a užší okno: lišta dole nad spodní lištou, jen když se čte kapitola; mapa se rozbalí nad ní. */
+  @media (max-width: 1099px) {
+    :global(html[data-mapa-cteni]) .mapa-cteni {
+      position: fixed;
+      z-index: 40;
+      left: var(--okraj);
+      right: var(--okraj);
+      bottom: calc(env(safe-area-inset-bottom, 0px) + var(--s-3));
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .mapa-cteni:not([data-aktivni]) { visibility: hidden; }
+    /* Pod lištou leží blok nebo kresba: lišta ustoupí (zmizí), aby nezakryla jejich tlačítka. */
+    .mapa-cteni__lista { transition: opacity var(--d-listek) var(--k-papir), visibility 0s; }
+    .mapa-cteni[data-ustup] .mapa-cteni__lista { opacity: 0; visibility: hidden; transition: opacity var(--d-listek) var(--k-papir), visibility 0s var(--d-listek); }
+    .mapa-cteni__lista {
+      display: flex;
+      align-items: center;
+      gap: var(--s-2);
+      max-width: 100%;
+      min-height: var(--dotyk);
+      padding: 0 var(--s-4) 0 var(--s-2);
+      border: 0;
+      border-radius: var(--r-plne);
+      background: var(--plocha);
+      box-shadow: var(--vyst-m);
+      color: var(--ink);
+      font-weight: 600;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .mapa-cteni__ikona { display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--r-plne); box-shadow: var(--vtla-mele); color: var(--p); }
+    .mapa-cteni__text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .mapa-cteni__sipka { flex: none; color: var(--ink-2); transition: rotate var(--d-stisk) var(--k-stisk); }
+    .mapa-cteni[data-otevreno] .mapa-cteni__sipka { rotate: 180deg; }
+    .mapa-cteni__panel {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + var(--s-2));
+      left: 50%;
+      translate: -50% 0;
+      width: min(100%, 420px);
+      pointer-events: auto;
+    }
+    .mapa-cteni__list { box-shadow: var(--lezi-zved); }
+    .mapa-cteni[data-otevreno] .mapa-cteni__panel { display: block; }
+    .mapa-cteni :global(.minimapa) { --zobrazeno: 340; }
+  }
+  @media (max-width: 899px) {
+    :global(html[data-mapa-cteni]) .mapa-cteni { bottom: calc(var(--spodni-lista) + env(safe-area-inset-bottom, 0px) + var(--s-3)); }
+  }
+  @media print { .mapa-cteni { display: none !important; } }
+</style>

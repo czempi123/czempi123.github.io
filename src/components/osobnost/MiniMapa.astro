@@ -6,10 +6,15 @@ import { podklad, popiskyMist, umisteniPopisku, vyrezMiniMapy, type MistoMiniMap
 import { klicVyrezu, mistaMiniMapy, sdileneVyrezy } from '../../lib/podklad-sdileny';
 import { zastavkyZivota } from '../../lib/zivot-na-mape';
 import { trasyMiniMapy } from '../../lib/trasy-mapy';
+import { mistaCteni, obloukyCteni, trasyCteni, type KrokCteni } from '../../lib/mapa-pri-cteni';
+import { mistaPodleId } from '../../lib/data';
 
 // Společný profil (`dalsi`): místa všech osob stránky; u role stojí, čí je („narození Hipparchie“).
 // Stránka období a tradice (od K1 větve antika-doplnky) předá místo osoby hotová místa (`mista`) a období.
-interface Props { osoba?: TOsoba; dalsi?: TOsoba[]; vyrez?: Vyrez; mista?: MistoMiniMapy[]; obdobi?: number }
+// Mapa při čtení (celek 11, K3; MapaPriCteni.astro) předá kroky kapitol (`cteni`): výřez a obrys zůstanou jako
+// v Době a lidech (sdílený soubor), místo míst života se ukážou jen místa kapitol a oblouky mezi kapitolami za sebou.
+// Stav (právě čtené místo, trasy) nastaví skript Mapy při čtení přes data-stav; název stojí jen u čteného místa.
+interface Props { osoba?: TOsoba; dalsi?: TOsoba[]; vyrez?: Vyrez; mista?: MistoMiniMapy[]; obdobi?: number; cteni?: KrokCteni[] }
 const osobyMapy = Astro.props.osoba ? [Astro.props.osoba, ...(Astro.props.dalsi ?? [])] : [];
 // Místa sloučená podle id, s rolemi a roky (src/lib/podklad-sdileny.ts).
 const mista = mistaMiniMapy(osobyMapy);
@@ -44,10 +49,17 @@ const trasy = osobaTras ? trasyMiniMapy({
   meritko: [0, vyrez.vyska - 18 * k - 40, 18 * k + 6 + Math.max(p.meritko.px, 70) + 10, vyrez.vyska],
 }) : [];
 const nazevMista = new Map(body.map((b) => [b.id, b.nazev]));
+// Mapa při čtení: místa kapitol (každé jednou) a oblouky mezi kapitolami za sebou; popisek strany jako u mini mapy.
+const cteni = Astro.props.cteni;
+const mistaKapitol = cteni ? mistaCteni(cteni).map((id) => ({ id, nazev: mistaPodleId.get(id)!.nazev, xy: p.bod(mistaPodleId.get(id)!.souradnice as [number, number]) })) : [];
+const obloukyKapitol = cteni ? obloukyCteni(trasyCteni(cteni), new Map(mistaKapitol.map((m) => [m.id, m.xy]))) : [];
+const vlevoCteni = (xy: [number, number]) => xy[0] > vyrez.sirka * 0.6;
 const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get(t.kam)} ${t.rok}`).join('; ');
 ---
-<figure class={`minimapa obdobi-${obdobi}`} style={`--k:${k}`}>
-  <svg viewBox={`0 0 ${vyrez.sirka} ${vyrez.vyska}`} role="img" aria-label={`Mapa: ${vidimne.map((b) => (b.popis.length ? `${b.nazev} (${b.popis.join(', ')})` : b.nazev)).join('; ')}${trasy.length ? `. Cesty: ${popisTras}` : ''}`}>
+<figure class:list={['minimapa', `obdobi-${obdobi}`, { 'minimapa--cteni': cteni }]} style={`--k:${k};--sirka:${vyrez.sirka}`}>
+  <svg viewBox={`0 0 ${vyrez.sirka} ${vyrez.vyska}`} role="img" aria-label={cteni
+    ? `Mapa míst příběhu: ${mistaKapitol.map((m) => m.nazev).join(', ')}`
+    : `Mapa: ${vidimne.map((b) => (b.popis.length ? `${b.nazev} (${b.popis.join(', ')})` : b.nazev)).join('; ')}${trasy.length ? `. Cesty: ${popisTras}` : ''}`}>
     {pevnina.startsWith('#') && <defs><path id={pevninaId} d={p.pevnina} /></defs>}
     {/* Moře šrafované tužkou (pozadí SVG), tři vodní linky podél pobřeží, pevnina na lístkovém papíře. */}
     <use href={pevnina} class="linka linka--1" />
@@ -57,6 +69,27 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
     <use href={pevnina} class="linka linka--3" />
     <use href={pevnina} class="mezera mezera--3" />
     <use href={pevnina} class="pevnina" />
+    {cteni ? (
+      <>
+        <g class="cteni-trasy" aria-hidden="true">
+          {obloukyKapitol.map((t) => (
+            <g class="cteni-trasa" data-krok={t.krok} data-trasa={`${t.od}>${t.kam}`} data-stav="pozdeji">
+              <path class="cteni-trasa__cara" d={t.d} pathLength="1" />
+              <path class="cteni-trasa__sipka" d={t.sipka} />
+            </g>
+          ))}
+        </g>
+        {mistaKapitol.map((m) => (
+          <g transform={`translate(${m.xy[0]} ${m.xy[1]})`} class="cteni-misto" data-misto={m.id} data-stav="pozdeji" aria-hidden="true">
+            <g class="cteni-misto__tvar">
+              <circle r="7" class="bod__kruh" /><circle r="3.6" class="bod__kruh bod__kruh--vnitrni" /><circle r="1.6" class="bod__stred" />
+            </g>
+            <text class="cteni-misto__nazev" x={vlevoCteni(m.xy) ? -1 : 1} y="0" text-anchor={vlevoCteni(m.xy) ? 'end' : 'start'}>{m.nazev}</text>
+          </g>
+        ))}
+      </>
+    ) : (
+      <>
     {trasy.length > 0 && (
       <g class="trasy" aria-hidden="true">
         {trasy.map((t) => <path class="trasa" d={t.d} data-trasa={`${t.od}>${t.kam}`} />)}
@@ -91,6 +124,8 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
         </g>
       );
     })}
+      </>
+    )}
     <g class="ram" aria-hidden="true">
       <rect class="ram__vnejsi" {...ram(4)} />
       <rect class="ram__stupnice" {...ram(7)} />
@@ -101,7 +136,7 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
       <text y="-6">{p.meritko.km} km</text>
     </g>
   </svg>
-  <figcaption class="t-popisek">Podklad: Natural Earth.</figcaption>
+  {!cteni && <figcaption class="t-popisek">Podklad: Natural Earth.</figcaption>}
 </figure>
 
 <style>
@@ -144,6 +179,43 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
   .meritko path { stroke: var(--ink-2); stroke-width: 2; }
   .meritko text { font-family: var(--font-sans); font-size: var(--fs-meritko); fill: var(--ink-2); }
   figcaption { margin-top: var(--s-2); }
+  /* Mapa při čtení (K3): mapa je malá (asi 280 px), velikosti se proto počítají z poměru šířky výřezu a šířky,
+     ve které se mapa ukazuje (--zobrazeno nastaví MapaPriCteni.astro): popisek vyjde asi na 14 px, bod na 5 px.
+     Místo, kterým student teprve projde, je tenké kolečko tužkou; prošlé plné razítko; čtené velké s názvem. */
+  .minimapa--cteni { --j: calc(var(--sirka) / var(--zobrazeno, 280)); }
+  .cteni-misto__tvar { scale: calc(var(--j) * 0.55); transition: scale var(--d-listek) var(--k-papir); }
+  .cteni-misto[data-stav='pozdeji'] .bod__kruh { stroke: var(--tuzka); fill: var(--list); }
+  .cteni-misto[data-stav='pozdeji'] :is(.bod__kruh--vnitrni, .bod__stred) { display: none; }
+  .cteni-misto[data-stav='ted'] .cteni-misto__tvar { scale: calc(var(--j) * 0.95); }
+  .cteni-misto[data-stav='ted'] .bod__kruh { stroke-width: 2.4; }
+  .cteni-misto__nazev {
+    display: none;
+    font-family: var(--font-sans);
+    font-size: calc(14px * var(--j));
+    font-weight: 700;
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: var(--listek);
+    stroke-width: calc(4px * var(--j));
+    stroke-linejoin: round;
+    translate: 0 calc(5px * var(--j));
+  }
+  .cteni-misto__nazev[text-anchor='start'] { translate: calc(12px * var(--j)) calc(5px * var(--j)); }
+  .cteni-misto__nazev[text-anchor='end'] { translate: calc(-12px * var(--j)) calc(5px * var(--j)); }
+  .cteni-misto[data-stav='ted'] .cteni-misto__nazev { display: inline; }
+  .cteni-trasa[data-stav='pozdeji'] { display: none; }
+  .cteni-trasa__cara { fill: none; stroke: var(--p); stroke-width: calc(1.8px * var(--j)); stroke-linecap: round; }
+  .cteni-trasa__sipka { fill: var(--p); scale: var(--j); transform-box: fill-box; transform-origin: center; }
+  /* Prošlá trasa slábne (pathLength 1 drží jen tah tužky, čárkování by se na něm rozbilo). */
+  .cteni-trasa[data-stav='drive'] { opacity: 0.4; }
+  /* Trasa, kterou student právě přišel: tužka ji dotáhne od předchozího místa (jen dopředu, data-tah), pak šipka. */
+  .cteni-trasa[data-tah] .cteni-trasa__cara { stroke-dasharray: 1; animation: cteni-tah var(--d-otoceni) var(--k-papir) both; }
+  .cteni-trasa[data-tah] .cteni-trasa__sipka { animation: cteni-sipka var(--d-listek) var(--k-papir) var(--d-otoceni) both; }
+  @keyframes cteni-tah { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes cteni-sipka { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cteni-trasa[data-tah] :is(.cteni-trasa__cara, .cteni-trasa__sipka) { animation: none; }
+  }
   /* Na telefonu se SVG zmenší zhruba na 70 %, popisky proto zvětšíme. */
   @media (max-width: 700px) {
     .minimapa { --fs-nazev: 21px; --fs-role: 18px; --fs-meritko: 17px; }
