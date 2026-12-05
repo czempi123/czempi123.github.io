@@ -51,7 +51,9 @@ Po první verzi (autor 5. 12. 2026: „takový 5/10“, úvod Domů se mu nelíb
 - **Deník:** obsah leží na listu kroužkového sešitu (kroužky vlevo, okraj červenou tužkou).
 - **Úvody, tradice, směry:** úzký oddíl (`Oddil.astro`) leží celý na čistém listu, nadpis i text.
 - **Telefon:** spodní lišta jako záložky rostoucí ze spodní hrany, zrcadlově k hlavičce.
-- **Mapa a čas** převzala systém beze změny skladby: je to nástroj, ne stránka ke čtení, a výstřižek mapy s páskami už koncept nese.
+- **Mapa a čas** (po připomínce autora, že ji redesign minul): rok je velká obrysová číslice v rohu mapy (na notebooku jediné místo, kde je rok vidět; číslo u posuvníku zůstává pro čtečku, na telefonu naopak), posuvník roku je papírové pravítko z kartonu s ryskami, letopočet ve Fraunces.
+- **Pojmy:** lístky pojmů z kartonu ve třech sloupcích, celé klikací, vlnovka pod slovem zůstává.
+- **Prázdný deník, Tvoje antika, Co ti zůstalo:** pozvánka na cestu je visačka.
 
 - **Po R7 (připomínky autora):** lístky cest menší a bez kroužků u perforace, velké otázky v hlavičce osoby jako visačky; všechno klikací je z kartonu (obrys a hrana), šipky z karet pryč, list otázky je celý klikací.
 
@@ -61,7 +63,7 @@ Po první verzi (autor 5. 12. 2026: „takový 5/10“, úvod Domů se mu nelíb
 - **Plovoucí lišta** z redesign-v3: nevzal jsem. Průsvitná lišta s rozostřením je sklo, ne papír; hlavička zůstává pruhem papíru a aktivní vstup je teď zřetelně zatlačený s obrysem.
 - **Velké jméno v patě a obří čísla období:** nevzal jsem, autor nechtěl čísla atlasu; obrysovou číslici jsem použil jen u kroku cesty, kde říká, kde v cestě student je.
 - **Profil:** hlavičku (jméno, deska, cesty jako lístky, otázky jako záložky) jsem nechal, už je koláží; přestavěl jsem Dobu a lidi a kapitoly (obrysová číslice).
-- **Mapa a čas:** bez nové skladby; zkrácené popisky lístečků (Chalké…) jsou ze starší verze.
+- **Mapa a čas:** výstřižek mapy, pás období, karta člověka a řeka životů zůstaly; zkrácené popisky lístečků (Chalké…) jsou ze starší verze. Velký rok na mapě může u malé mapy (s řekou) zasáhnout popisek kraje; je jen obrysem, takže ho nezakryje.
 
 ## Průběh s autorem
 
@@ -70,6 +72,8 @@ Po první verzi (autor 5. 12. 2026: „takový 5/10“, úvod Domů se mu nelíb
 - „Můžeš změnit všechno krom funkčnosti“ a „cesta má vést k redesignu celé stránky“: písmo Fraunces, teplejší paleta, nový rám, titulky na papíře, visačky, dvojí proklik na Sókrata pryč, silnější papír.
 
 ## Co zůstává na později
+
+- Test Přehrát období (`herna-k4.spec.ts:230`) občas padá na zaokrouhlení roku v historii přehrávání (−430 → −431); padal už před redesignem, s ním nesouvisí.
 
 - Pořadí nadpisů h1 → h3 na 107 stránkách (bloky mají h3 bez h2 nad sebou) a malé cíle u jmen v razítkách Doby a lidí: stav před redesignem, strojová kontrola je hlásí (`node scripts/kontrola-stranek.mjs`).
 - Popisky mini mapy v širokém pásu stránky období jsou větší než text (z designového průchodu).
