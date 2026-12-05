@@ -5,7 +5,10 @@
 // nikam nevede a nese slovo „připravujeme“ jako připravovaná období v Mapě a čase. Až stránka vznikne, doplň `href`.
 import Ikona from '../ui/Ikona.astro';
 import { ODDILY } from '../../lib/oddily';
-interface Props { odkazy: { href?: string; nadtitulek: string; text: string }[] }
+// Volitelné `atributy` dostane položka seznamu a `atributyTextu` název karty: skript stránky je najde a přepíše
+// (přehled cesty mění Další cestu podle deníku: data-dalsi-cesta na položce, data-dalsi-nazev na názvu).
+type Odkaz = { href?: string; nadtitulek: string; text: string; atributy?: Record<string, string>; atributyTextu?: Record<string, string> };
+interface Props { odkazy: Odkaz[] }
 const { odkazy } = Astro.props;
 // Název oddílu: nadpis na stránce i položka v obsahu stránky (ObsahProfilu.astro).
 const NAZEV = ODDILY.kamDal.nazev;
@@ -14,11 +17,11 @@ const NAZEV = ODDILY.kamDal.nazev;
   <h2 class="t-h2" id={ODDILY.kamDal.kotva}>{NAZEV}</h2>
   <ul>
     {odkazy.map((o) => (
-      <li>
+      <li {...(o.atributy ?? {})}>
         {o.href ? (
           <a class="polozka lezi-odkaz" href={o.href}>
             <span class="t-nadtitulek">{o.nadtitulek}</span>
-            <span class="text">{o.text}</span>
+            <span class="text" {...(o.atributyTextu ?? {})}>{o.text}</span>
             <Ikona id="dal" velikost={22} class="sipka" />
           </a>
         ) : (
