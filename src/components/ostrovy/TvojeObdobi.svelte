@@ -35,7 +35,7 @@
   {#if prehled.length === 0}
     <div class="prazdny">
       <p>{PRAZDNY}</p>
-      {#if prvniCesta}<p class="t-ovladani"><a href={prvniCesta.adresa}>Začít cestou {prvniCesta.nazev}</a></p>{/if}
+      {#if prvniCesta}<p class="t-ovladani"><a class="cin" href={prvniCesta.adresa}>Začít cestou {prvniCesta.nazev}</a></p>{/if}
     </div>
   {:else}
     {#each prehled as o (o.slug)}

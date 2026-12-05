@@ -48,7 +48,7 @@
   </div>
   {#if prehled.length === 0}
     <p class="mf-prazdna">Tady se poskládá, co si myslíš o velkých otázkách: tvoje první odpověď, ta dnešní a kdo z filozofů stál s tebou. Zatím tu nic není.</p>
-    {#if prvniCesta}<p class="t-ovladani netisk"><a href={prvniCesta.adresa}>Začít cestou {prvniCesta.nazev}</a></p>{/if}
+    {#if prvniCesta}<p class="t-ovladani netisk"><a class="cin" href={prvniCesta.adresa}>Začít cestou {prvniCesta.nazev}</a></p>{/if}
   {:else}
     <ol class="mf-otazky">
       {#each prehled as o (o.slug)}

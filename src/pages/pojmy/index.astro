@@ -31,8 +31,15 @@ const pojmy = (await getCollection('pojmy')).sort((a, b) => a.data.pojem.localeC
 
 <style>
   .pojmy-stranka { padding-bottom: var(--s-8); }
-  .pojmy-seznam { max-width: var(--ctenarsky-sloupec); margin: var(--s-8) auto 0; padding: 0; list-style: none; display: grid; gap: var(--s-6); }
-  .pojmy-seznam h2 { margin: 0 0 var(--s-1); }
+  /* Pojmy jako lístky pojmů na stole (redesign-v4): papír lístku z kartonu, celý lístek klikací (odkaz pojmu roztažený
+     přes lístek), vlnovka tužkou pod slovem zůstává jako znak pojmu. Na notebooku tři sloupce, každý lístek jinak natočený. */
+  .pojmy-seznam { max-width: 1100px; margin: var(--s-8) auto 0; padding: 0; list-style: none; display: grid; gap: var(--s-6) var(--s-5); }
+  .pojmy-seznam li { position: relative; padding: 18px 20px 20px; background: var(--listek); box-shadow: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), var(--lezi); rotate: calc(-.5deg * var(--natoceni)); transition: transform var(--d-stisk) var(--k-stisk), rotate var(--d-stisk) var(--k-stisk); }
+  .pojmy-seznam li:nth-child(3n + 2) { rotate: calc(.6deg * var(--natoceni)); }
+  .pojmy-seznam li:nth-child(3n) { rotate: calc(-.2deg * var(--natoceni)); }
+  @media (hover: hover) { .pojmy-seznam li:hover { rotate: 0deg; transform: translateY(-2px); box-shadow: 0 0 0 1.5px var(--ink), 3px 5px 0 0 var(--karton), var(--lezi-zved); } }
+  .pojmy-seznam li:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .pojmy-seznam h2 { margin: 0 0 var(--s-2); }
   .pojmy-seznam a {
     display: inline-flex;
     align-items: center;
@@ -42,6 +49,9 @@ const pojmy = (await getCollection('pojmy')).sort((a, b) => a.data.pojem.localeC
     text-underline-offset: 7px;
     text-decoration-skip-ink: none;
   }
-  .pojmy-seznam a:hover { text-decoration-color: var(--ink); }
-  .pojmy-seznam p { margin: 0; font-size: var(--fs-text); line-height: var(--lh-text); color: var(--ink-2); }
+  .pojmy-seznam a::after { content: ""; position: absolute; inset: 0; }
+  .pojmy-seznam a:focus-visible { outline: none; }
+  .pojmy-seznam p { margin: 0; font-size: var(--fs-maly); line-height: 1.5; color: var(--ink-2); }
+  @media (min-width: 700px) { .pojmy-seznam { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .pojmy-seznam { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>

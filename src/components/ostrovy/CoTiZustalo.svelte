@@ -139,7 +139,7 @@
   {#if malo}
     <div class="zustalo__pozvanka" id={uid}>
       <p>{@html radek(T.malo)}</p>
-      {#if pozvani}<p class="t-ovladani"><a href={pozvani.adresa}>{@html radek(`${T.pozvanka} ${pozvani.nazev}`)}</a></p>{/if}
+      {#if pozvani}<p class="t-ovladani"><a class="cin" href={pozvani.adresa}>{@html radek(`${T.pozvanka} ${pozvani.nazev}`)}</a></p>{/if}
     </div>
   {:else if konec}
     <RamAktivity id={uid} {obdobi} trida="zustalo" nadtitulek={T.konec} labelledby={`${uid}-konec`} hlavni={akceKonce}>
