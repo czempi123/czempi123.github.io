@@ -509,6 +509,9 @@
   </div>
 
   <div class="mac__mapa">
+    <!-- Rok jako velká obrysová číslice přes roh mapy (redesign-v4): čas je vidět na mapě, ne jen u posuvníku.
+         Čtečka má rok v posuvníku, tady je jen obraz. -->
+    <p class="mac__rok" aria-hidden="true">{rokText(rok)}</p>
     <Mapa
       {podklad}
       lide={naMape}
@@ -660,6 +663,11 @@
   .po:focus-visible .po__pilulka { outline: 2px solid var(--ink); outline-offset: 2px; }
   @media (hover: hover) { .po:not(:disabled):hover .po__pilulka { box-shadow: var(--vyst-m), 0 0 0 1px var(--tuzka); } }
   .mac__mapa { grid-area: mapa; position: relative; min-height: 0; padding: 18px var(--s-5) 8px var(--s-6); }
+  .mac__rok { position: absolute; z-index: 3; right: calc(var(--s-5) + 18px); bottom: 26px; margin: 0; font-family: var(--font-titul); font-size: clamp(40px, min(6vw, 10vh), 96px); line-height: .9; letter-spacing: -.03em; color: transparent; -webkit-text-stroke: 1.25px color-mix(in srgb, var(--p) 55%, transparent); text-shadow: none; pointer-events: none; user-select: none; white-space: nowrap; font-variant-numeric: lining-nums; }
+  /* Rok je na obrazovce jednou: na notebooku velký na mapě (číslo u posuvníku zůstává jen pro čtečku),
+     na telefonu u posuvníku (mapa je malá a velké číslo by zakrylo místa). */
+  @media (min-width: 900px) { .mac :global(.letopocet) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+  @media (max-width: 899px) { .mac__rok { display: none; } }
   /* Posuvník má vpravo stejný okraj jako řeka pod ním: jezdec musí sedět na čáru roku v řece. */
   .mac__posuvnik { grid-area: posuvnik; padding-right: var(--s-4); }
   .mac__reka { grid-area: reka; min-height: 0; margin: 0 var(--s-4) 0 0; background: var(--list); box-shadow: var(--lezi); }
