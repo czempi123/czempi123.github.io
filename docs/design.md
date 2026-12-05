@@ -4,7 +4,7 @@ Vzhled Spojení a jeho pohyb (větev design-v2, 7. až 15. 11. 2026). Hodnoty ž
 
 ## Principy
 
-1. **Papír, inkoust a páska.** Tečkovaný papír je stůl, na kterém leží listy, lístky a výstřižky. Co vystupuje z papíru, jde zmáčknout; co je vtlačené, je zvolené nebo aktivní; co leží, se čte.
+1. **Papír, inkoust a páska.** Tečkovaný papír se zrnem je stůl, na kterém leží listy, lístky a výstřižky. Co jde zmáčknout, je výřez z tužšího papíru (karton: obrys tužkou, pod hranou jeho tloušťka); co je zatlačené s obrysem inkoustu, je zvolené nebo aktivní; co leží, se čte (redesign-v4).
 2. **Barva říká, kde v dějinách jsem.** Každé období má inkoust a papír; rozlišení nikdy nestojí jen na barvě, vždy je u ní číslo nebo název.
 3. **Klid pro čtení, hra pro dělání.** Souvislý text leží na čistém listu, aktivita v rámu na tečkách. Student na první pohled pozná, kde čte a kde je na tahu.
 4. **Pohyb odpovídá na čin studenta.** Nic se nehýbe samo, aby si toho všiml.
@@ -21,10 +21,10 @@ Všechno v `src/styles/tokens.css`; komponenta bere barvy, stíny, písma i dél
 | Inkousty | `--ink`, `--ink-2`, `--ink-3`, `--ruka`, `--na-inkoustu`, `--na-papiru` | text, perex, popisek, poznámka rukou, text na hlavním tlačítku, text na pruhu období |
 | Období | `--p-N` inkoust, `--pp-N` papír (pruh, páska, lístek pásu); třída `.obdobi-N` nastaví `--p` a `--pp` | inkoust se v noci zesvětlí, papír zůstává |
 | Pero studenta | `--pero` (modré, fialové, sépiové podle `data-pero` na `<html>`), `--cervena-tuzka` | co student napíše nebo zvolí; červená tužka jen v Najdi slabé místo |
-| Stíny | `--vyst`, `--vyst-m`, `--zved`, `--vtla`, `--vtla-mele`, `--vtla-hl`, `--vyst-ink`, `--zved-ink`, `--vtla-ink`, `--lezi`, `--lezi-zved`, `--lezi-tlak`, `--deska`, `--odlep`, `--lista-stin`, `--hlavicka-stin` | vystouplé, zvednuté při najetí, vtlačené, ležící papír |
-| Tvary | `--trh` (vytržený okraj), `--paska-tvar`, `--paska-a`, `--paska-b`, `--foto` (filtr fotky), `--tecky-krok`, `--natoceni` | `--natoceni` násobí malá natočení papíru (Klidný režim ho dá na 0) |
+| Stíny | `--karton` (tloušťka výřezu), `--vyst`, `--vyst-m`, `--zved`, `--vtla` (zvolené: obrys inkoustu 2 px), `--vtla-mele` (drážka a pole: obrys tužkou), `--vtla-hl` (stisk), `--vyst-ink`, `--zved-ink`, `--vtla-ink`, `--mekky-ink`, `--mekky-ink-zved`, `--lezi`, `--lezi-zved`, `--lezi-tlak`, `--deska`, `--odlep`, `--lista-stin`, `--hlavicka-stin` | výřez z kartonu, zvednutý při najetí, zatlačený, ležící papír. Hranu hlavního tlačítka v barvě období skládá `global.css` z `--p` (`--hrana-p`) |
+| Tvary | `--trh` (vytržený okraj), `--paska-tvar`, `--paska-a`, `--paska-b`, `--foto` (filtr fotky), `--tecky-krok`, `--zrno` (šum papíru pod tečkou), `--natoceni` | `--natoceni` násobí malá natočení papíru (Klidný režim ho dá na 0) |
 | Písma | `--font-serif` Newsreader (nadpisy, čtení), `--font-sans` Instrument Sans (ovládání, popisky), `--font-ruka` Kalam (poznámky, pruh se jménem, studentova ruka) | všechna lokálně (`Pisma.astro`) |
-| Stupnice | `--fs-jmeno`, `--fs-h1` až `--fs-h3`, `--fs-citat`, `--fs-perex`, `--fs-text`, `--fs-ruka-l`, `--fs-ruka`, `--fs-ovladani-l`, `--fs-ovladani`, `--fs-popisek`, `--fs-nadtitulek` (s `--lh-*`, `--ls-*`) | plynule mezi 390 a 1440 px; `--meritko` zvětší vše (promítání 1,5) |
+| Stupnice | `--fs-display` (titul Domů), `--fs-jmeno`, `--fs-h1` až `--fs-h3`, `--fs-titulek` (karta, lístek, 20–24), `--fs-citat`, `--fs-perex`, `--fs-text`, `--fs-listek` (text lístku a zpětné vazby, 17–19), `--fs-maly` 16, `--fs-drobny` 14, `--fs-ruka-l`, `--fs-ruka`, `--fs-ovladani-l` 17, `--fs-ovladani` 16, `--fs-popisek`, `--fs-nadtitulek` (prostrkání `.1em`) (s `--lh-*`, `--ls-*`); třídy `.t-display`, `.t-titulek`, `.t-listek`, `.t-maly`, `.t-drobny` | plynule mezi 390 a 1440 px; `--meritko` zvětší vše (promítání 1,5). Komponenta nebere velikost v pixelech, ale stupeň (redesign-v4) |
 | Mezery a rozvržení | `--s-1` až `--s-10` (4 až 96 px), `--okraj`, `--ctenarsky-sloupec` 680 px, `--hlavicka`, `--spodni-lista`, `--dotyk` 44 px, `--hodina` | |
 | Zaoblení | `--r-papir` 0, `--r-razitko` 3 px, `--r-ovladani` 10 px, `--r-plne` | papír se nezaobluje |
 | Pohyb | délky `--d-*` a křivky `--k-*` (oddíl Pohyb) | při omezeném pohybu všechny délky 0 |
@@ -59,18 +59,20 @@ Papír je kulisa, ne obsah.
 
 | Prvek | Klid | Najetí | Stisk | Zvoleno | Zakázáno |
 | --- | --- | --- | --- | --- | --- |
-| Hlavní tlačítko | plný inkoust, `--vyst-ink` | `--zved-ink`, −1 px | `--vtla-ink`, +1 px | nemá | zploštělé, čárkovaný okraj tužkou, text `--ink-3` |
-| Vedlejší tlačítko | `--plocha`, `--vyst` | `--zved`, −1 px | `--papir`, `--vtla-hl` | `--vtla` a ✓ (`aria-pressed`) | jako hlavní |
+| Hlavní tlačítko | plný inkoust, hrana 3 px v barvě období (`--hrana-p`) | hrana 4 × 5 px, −1 px | hrana zmizí, `--vtla-ink`, +1 px | nemá | zploštělé, čárkovaný okraj tužkou, text `--ink-3` |
+| Vedlejší tlačítko | `--plocha`, obrys tužkou a hrana kartonu (`--vyst`) | obrys inkoustem, vyšší hrana (`--zved`), −1 px | `--papir`, `--vtla-hl` | `--vtla` (obrys inkoustu 2 px) a ✓ (`aria-pressed`) | jako hlavní |
 | Tiché tlačítko | podtržené tužkou | podtržení inkoustem 2 px | +1 px | nemá | bez podtržení, `--ink-3` |
-| Ikonové (přepínače v záhlaví) | kolečko, `--vyst-m` | `--zved` | `--vtla-hl` | `--vtla-mele` (Klidný režim zapnutý) | zploštělé, čárkované |
+| Ikonové (přepínače v záhlaví) | kolečko, `--vyst-m` | `--zved` | `--vtla-hl` | `--vtla` (Klidný režim zapnutý) | zploštělé, čárkované |
+| Vstup v navigaci | text | podtržení | +1 px | aktuální stránka: zatlačená pilulka s obrysem inkoustu (`--vtla`, `aria-current`) | nemá |
 | Lístek cesty | `--vyst` | `--zved`, −2 px | `--vtla-hl` | cesta, ve které jsi: `--vtla`, pahýl „3 ze 7“ | připravujeme: bez stínu, čárkovaný |
-| Štítek otázky | vtlačený `--vtla` | `--vtla-mele`, podtržení | `--vtla-hl` | tečka v barvě období, tučně (`aria-current`) | bez stínu, čárkovaný |
+| Štítek a drážka | `--vtla-mele` (obrys tužkou) | podtržení | `--vtla-hl` | `--vtla`, tečka v barvě období, tučně (`aria-current`) | bez stínu, čárkovaný |
 | Karta | ležící, natočená, `--lezi` | narovná se, −3 px, `--lezi-zved` | `--lezi-tlak` | zapadne do papíru `--vtla` | bez stínu a šipky, čárkovaná |
 | Pole | řádky `--linka`, spodní linka `--tuzka` | linka `--ink` | nemá | nemá | řádky slabší, linka čárkovaná |
 | Možnost Volby | `--vyst` | `--zved`, −1 px | `--vtla-hl` | `--vtla` a kroužek tužkou v barvě období | po odeslání zploštělá, čárkovaná |
 | Pojem | vlnovka `--tuzka` | vlnovka `--ink`, poznámka podložená lístkem | nemá | nemá | nemá |
+| Šipka v odkazu | ikona `dal` (`.ikona--sipka`) | posun o 3 px doprava (ne při omezeném pohybu a v Klidném režimu) | nemá | nemá | nemá |
 
-Žádný stav nestojí jen na stínu (neumorfismus hranici 3 : 1 neunese): zvolené má kroužek, tečku, ✓ nebo tučný řez, zakázané čárkovaný okraj. Fokus z klávesnice je všude stejný: 2 px `--ink`, odsazení 3 px, jen `:focus-visible`. Najetí mění jen průhlednost vrstev stínu (`::before`, `::after`) a `transform`, ne `box-shadow`.
+Každé ovládání má hranici 3 : 1 i bez stínu (obrys `--tuzka`, zvolené obrys `--ink` 2 px); stín jen dodává tloušťku papíru. Zvolené má navíc kroužek, tečku, ✓ nebo tučný řez, zakázané čárkovaný okraj. Fokus z klávesnice je všude stejný: 2 px `--ink`, odsazení 3 px, jen `:focus-visible`. Najetí mění jen průhlednost vrstev stínu (`::before`, `::after`) a `transform`, ne `box-shadow`.
 
 ## Pohyb
 
@@ -135,7 +137,7 @@ Kresby s pohybem a pohyb bloků po činu studenta zůstávají; výjimka je hern
 
 ## Bloky a aktivity
 
-Blok se do MDX vkládá jedním řádkem z `src/components/bloky/index.ts`; obsah Volby, Roztřiď, Změň jednu věc, Spor, Slož argument a her herny (Seřaď na ose, Kdo to řekl?, Tipni si, Kde to bylo?, Doplň citát, Páry, Pravý, nebo podvržený?, Najdi slabé místo, Kdo by to řekl?) je v YAML (`src/content/bloky/<id>.yaml`, schéma `src/lib/bloky-schema.ts`), Příběh, Odkryj a Kdo žil dřív? se píšou v MDX. Jak blok psát, drží skill `atlas-cesta`; jak ho stavět, `atlas-komponenta`. Všechny bloky a kresby jsou pohromadě v dílně `/dilna/bloky/`.
+Blok se do MDX vkládá jedním řádkem z `src/components/bloky/index.ts`; obsah Volby, Roztřiď, Změň jednu věc, Spor, Slož argument a her herny (Seřaď na ose, Kdo to řekl?, Tipni si, Kde to bylo?, Doplň citát, Páry, Pravý, nebo podvržený?, Najdi slabé místo, Kdo by to řekl?) je v YAML (`src/content/bloky/<id>.yaml`, schéma `src/lib/bloky-schema.ts`), Příběh, Odkryj a Kdo žil dřív? se píšou v MDX. Jak blok psát, drží skill `atlas-cesta`; jak ho stavět, `atlas-komponenta`. Všechny bloky a kresby jsou pohromadě v dílně `/dilna/bloky/`, všechny prvky ve všech stavech ve vzorníku `/dilna/vzornik/` (redesign-v4).
 
 - **Rám aktivity** (`ostrovy/RamAktivity.svelte`, bez stavu `bloky/RamAktivity.astro`): pole na tečkách se čtyřmi rohovými značkami; hlava (nadtitulek z dat, tečka období, název, razítka lidí), zadání (`.blok__scena`, `.blok__otazka`), plocha, zpětná vazba jako lístek s páskou (snippet `vazba`), pata (`Začít znovu` vlevo, hlavní čin vpravo; snippety `hlavni`, `znovu`). Props `id`, `obdobi`, `nadtitulek`, `nazev`, `lide`, `labelledby`, `ulozeno`, `cerstve`, `bind:vazbaPrvek`. Nová hra je jen vnitřek plochy; kořen má třídu `.blok`.
 - **Studentova ruka:** pole `.blok__pole` a zvolené `.blok__ruka` jsou Kalamem v barvě `--pero`; pero se vybírá jednou (`VolbaPera.svelte`).

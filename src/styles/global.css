@@ -36,8 +36,9 @@ body {
   min-height: 100vh;
   /* Tečkovaný papír jen v CSS: tečka 1,1 px po 22 px (na telefonu 20 px). */
   background-color: var(--papir);
-  background-image: radial-gradient(circle at 1px 1px, var(--tecka) 1.1px, transparent 1.4px);
-  background-size: var(--tecky-krok) var(--tecky-krok);
+  /* Redesign-v4: pod tečkou zrno papíru (SVG šum, stejný ve dne i v noci, tisk ho nemá). */
+  background-image: radial-gradient(circle at 1px 1px, var(--tecka) 1.1px, transparent 1.4px), var(--zrno);
+  background-size: var(--tecky-krok) var(--tecky-krok), 240px 240px;
   color: var(--ink);
   font-family: var(--font-serif);
   font-size: var(--fs-text);
@@ -80,7 +81,13 @@ a:hover { text-decoration-thickness: 2px; }
 /* Typografické třídy podle tokenů */
 .t-h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--ls-h1); }
 .t-h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); }
-.t-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+.t-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); }
+.t-display { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--ls-display); }
+/* Redesign-v4: titulek karty a lístku, text lístku, malý a drobný text (místo velikostí v pixelech v komponentách). */
+.t-titulek { font-size: var(--fs-titulek); line-height: var(--lh-titulek); letter-spacing: var(--ls-titulek); }
+.t-listek { font-size: var(--fs-listek); line-height: var(--lh-listek); }
+.t-maly { font-size: var(--fs-maly); line-height: var(--lh-maly); }
+.t-drobny { font-family: var(--font-sans); font-size: var(--fs-drobny); line-height: var(--lh-drobny); }
 .t-perex { font-size: var(--fs-perex); line-height: var(--lh-perex); color: var(--ink-2); }
 .t-ovladani-l { font-family: var(--font-sans); font-size: var(--fs-ovladani-l); line-height: var(--lh-ovladani-l); font-weight: 600; }
 .t-ovladani { font-family: var(--font-sans); font-size: var(--fs-ovladani); line-height: var(--lh-ovladani); font-weight: 500; }
@@ -659,6 +666,20 @@ em, i { font-style: italic; }
 /* Malé vystouplé (Můj deník, zpět, přepínač) a hlavní tlačítko na plném inkoustu. */
 .vystouple--m { --vy-plocha: var(--plocha-m); --vy-stin: var(--vyst-m); }
 .vystouple--ink, .blok__tl--hlavni { --vy-dno: var(--ink); --vy-plocha: var(--ink); --vy-stin: var(--vyst-ink); --vy-zved: var(--zved-ink); --vy-tlak: var(--vtla-ink); color: var(--na-inkoustu); }
+/* Redesign-v4: hrana hlavního tlačítka v barvě období (--p se tu teprve vyhodnotí, proto ne v tokens.css).
+   Bez období je --p inkoust a hrana je tmavě šedá. */
+.vystouple--ink, .blok__tl--hlavni {
+  --hrana-p: color-mix(in srgb, var(--p) 80%, var(--papir));
+  --vy-stin: 3px 3px 0 0 var(--hrana-p), var(--mekky-ink);
+  --vy-zved: 4px 5px 0 0 var(--hrana-p), var(--mekky-ink-zved);
+}
+@media print { .vystouple--ink, .blok__tl--hlavni { --vy-stin: none; --vy-zved: none; } }
+/* Šipka v odkazu a tlačítku ukáže směr: po najetí se posune o 3 px (jen bez omezeného pohybu a mimo Klidný režim). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-klidny]) :is(a, button):hover svg.ikona--sipka,
+  :root:not([data-klidny]) :is(a, button):hover > .sipka { transform: translateX(3px); }
+}
+:is(a, button) :is(svg.ikona--sipka, span.sipka) { transition: transform var(--d-stisk) var(--k-stisk); }
 
 /* Ležící papír, který vede jinam (karta): po najetí se zvedne a srovná, po stisku přitiskne. */
 .lezi-odkaz {

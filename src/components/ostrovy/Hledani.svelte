@@ -81,7 +81,7 @@
     border: 0;
     border-radius: var(--r-plne);
     background: var(--papir);
-    box-shadow: var(--vtla);
+    box-shadow: var(--vtla-mele);
     color: var(--ink-3);
     font-family: var(--font-sans);
     font-size: var(--fs-ovladani);

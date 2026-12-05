@@ -13,7 +13,7 @@
 :root {
   /* Papír, plochy, inkousty (den) */
   --papir: #EFEDE6;       /* pozadí stránky; také vtlačená plocha (liší ji jen stín) */
-  --tecka: #CBC4B6;       /* tečky papíru, jen ozdoba */
+  --tecka: #D3CCBF;       /* tečky papíru, jen ozdoba (redesign-v4 tišší, zrno nese papír) */
   --list: #FBFAF6;        /* vytržený list, citát, rám fotky, karta */
   --plocha: #F8F6F1;      /* vystouplé: lístek cesty, možnost, vedlejší tlačítko */
   --plocha-m: #F3F1EB;    /* malé vystouplé: Můj deník, zpět, přepínač */
@@ -43,16 +43,22 @@
   --p-1: #A34329; --p-2: #7B3565; --p-3: #2D4E9B; --p-4: #865B0F; --p-5: #1C5B6B; --p-6: #3D6B38; --p-7: #A12538; --p-8: #5A4A9C;
   --pp-1: #A34329; --pp-2: #7B3565; --pp-3: #2D4E9B; --pp-4: #865B0F; --pp-5: #1C5B6B; --pp-6: #3D6B38; --pp-7: #A12538; --pp-8: #5A4A9C;
 
-  /* Stíny: vystouplé jde zmáčknout, vtlačené je zvolené, ležící papír se čte. */
-  --vyst: -5px -5px 12px rgb(255 255 255 / .95), 5px 6px 13px rgb(150 140 124 / .4);
-  --vyst-m: -3px -3px 8px rgb(255 255 255 / .95), 3px 4px 9px rgb(150 140 124 / .38);
-  --zved: -6px -6px 14px rgb(255 255 255 / .95), 8px 11px 20px rgb(150 140 124 / .46);
-  --vtla: inset 3px 3px 7px rgb(150 140 124 / .45), inset -3px -3px 7px rgb(255 255 255 / .95);
-  --vtla-mele: inset 2px 2px 4px rgb(150 140 124 / .32), inset -2px -2px 4px rgb(255 255 255 / .9);
-  --vtla-hl: inset 4px 4px 9px rgb(150 140 124 / .58), inset -2px -2px 6px rgb(255 255 255 / .9);
-  --vyst-ink: -3px -3px 8px rgb(255 255 255 / .9), 4px 5px 11px rgb(60 50 40 / .35);
-  --zved-ink: -4px -4px 10px rgb(255 255 255 / .9), 6px 9px 18px rgb(60 50 40 / .42);
-  --vtla-ink: inset 3px 3px 7px rgb(0 0 0 / .55), inset -2px -2px 5px rgb(255 255 255 / .12);
+  /* Stíny (redesign-v4): ovládání je výřez z tužšího papíru (karton). Obrys tužkou drží hranici 3 : 1,
+     ostrý stín pod hranou je tloušťka kartonu (--karton), měkký pod ním ho zvedá nad stůl. Najetí: obrys inkoustem
+     a vyšší hrana; stisk: hrana zmizí, výřez přitisknutý k papíru; zvolené: zatlačené s obrysem inkoustu 2 px.
+     Hlavní tlačítko je inkoust s hranou v barvě období (hranu skládá global.css z --p, tady je jen měkký stín --mekky-ink). Ležící papír se čte (--lezi). */
+  --karton: #C7BFB0;
+  --vyst: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), 2px 8px 14px -8px rgb(60 50 40 / .4);
+  --vyst-m: 0 0 0 1px var(--tuzka), 1.5px 2px 0 0 var(--karton), 1px 5px 9px -6px rgb(60 50 40 / .35);
+  --zved: 0 0 0 1.5px var(--ink), 3px 5px 0 0 var(--karton), 3px 13px 18px -9px rgb(60 50 40 / .45);
+  --vtla: inset 0 0 0 2px var(--ink), inset 2px 3px 5px rgb(60 50 40 / .22);
+  --vtla-mele: inset 0 0 0 1px var(--tuzka), inset 1px 2px 3px rgb(60 50 40 / .16);
+  --vtla-hl: inset 0 0 0 1.5px var(--ink), inset 2px 3px 6px rgb(60 50 40 / .3);
+  --mekky-ink: 3px 9px 14px -8px rgb(60 50 40 / .45);
+  --mekky-ink-zved: 4px 14px 18px -9px rgb(60 50 40 / .5);
+  --vyst-ink: 3px 3px 0 0 #6B655C, var(--mekky-ink);
+  --zved-ink: 4px 5px 0 0 #6B655C, var(--mekky-ink-zved);
+  --vtla-ink: inset 2px 3px 6px rgb(0 0 0 / .5);
   --lezi: 0 1px 1px rgb(0 0 0 / .06), 0 12px 22px -12px rgb(60 50 40 / .35);
   --lezi-zved: 0 2px 3px rgb(0 0 0 / .06), 0 22px 30px -14px rgb(60 50 40 / .44);
   --lezi-tlak: 0 1px 1px rgb(0 0 0 / .08), 0 4px 8px -4px rgb(60 50 40 / .35);
@@ -70,6 +76,8 @@
 
   /* Tečkovaný papír: tečka po 22 px (na telefonu 20 px). */
   --tecky-krok: 22px;
+  /* Zrno papíru pod tečkou (redesign-v4): jemný šum v teplém tónu, v noci stejný obrázek (na tmavém papíře skoro mizí). */
+  --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .37 0 0 0 0 .3 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
   /* Vytržený okraj listu a pruhu, zubaté konce pásky (clip-path). */
   --trh: polygon(0 3px, 6% 0, 12% 4px, 19% 1px, 26% 5px, 33% 0, 40% 4px, 47% 1px, 54% 5px, 61% 0, 68% 4px, 75% 1px, 82% 5px, 89% 0, 95% 4px, 100% 1px, 100% calc(100% - 3px), 94% 100%, 88% calc(100% - 4px), 81% calc(100% - 1px), 74% calc(100% - 5px), 67% 100%, 60% calc(100% - 4px), 53% calc(100% - 1px), 46% calc(100% - 5px), 39% 100%, 32% calc(100% - 4px), 25% calc(100% - 1px), 18% calc(100% - 5px), 11% 100%, 5% calc(100% - 4px), 0 calc(100% - 1px));
   --paska-tvar: polygon(3% 0, 97% 0, 100% 20%, 97% 40%, 100% 60%, 97% 80%, 100% 100%, 3% 100%, 0 80%, 3% 60%, 0 40%, 3% 20%);
@@ -83,19 +91,26 @@
   /* Typografie z D2: velikost · řádkování · prostrkání (telefon → notebook).
      Měřítko zvětší všechno písmo najednou (promítání na plátně: 1,5). */
   --meritko: 1;
-  --fs-jmeno: calc(var(--meritko) * clamp(56px, calc(56px + 48 * (100vw - 390px) / 1050), 104px)); --lh-jmeno: 0.92; --ls-jmeno: -0.035em;
-  --fs-h1: calc(var(--meritko) * clamp(40px, calc(40px + 24 * (100vw - 390px) / 1050), 64px)); --lh-h1: 1; --ls-h1: -0.02em;
-  --fs-h2: calc(var(--meritko) * clamp(30px, calc(30px + 14 * (100vw - 390px) / 1050), 44px)); --lh-h2: 1.05; --ls-h2: -0.015em;
-  --fs-h3: calc(var(--meritko) * clamp(24px, calc(24px + 6 * (100vw - 390px) / 1050), 30px)); --lh-h3: 1.12; --ls-h3: 0;
+  /* Redesign-v4: titulky nesou stránku (větší skok h1 → h2, těsnější prostrkání ve velkých stupních) a drobné písmo
+     má vlastní stupně, aby komponenty nebraly velikost v pixelech: drobný 14, malý 16, lístek 17–19, titulek karty 20–24. */
+  --fs-display: calc(var(--meritko) * clamp(54px, calc(54px + 74 * (100vw - 390px) / 1050), 128px)); --lh-display: 0.9; --ls-display: -0.04em;
+  --fs-jmeno: calc(var(--meritko) * clamp(56px, calc(56px + 60 * (100vw - 390px) / 1050), 116px)); --lh-jmeno: 0.9; --ls-jmeno: -0.038em;
+  --fs-h1: calc(var(--meritko) * clamp(42px, calc(42px + 30 * (100vw - 390px) / 1050), 72px)); --lh-h1: 0.98; --ls-h1: -0.028em;
+  --fs-h2: calc(var(--meritko) * clamp(31px, calc(31px + 17 * (100vw - 390px) / 1050), 48px)); --lh-h2: 1.04; --ls-h2: -0.02em;
+  --fs-h3: calc(var(--meritko) * clamp(24px, calc(24px + 6 * (100vw - 390px) / 1050), 30px)); --lh-h3: 1.12; --ls-h3: -0.01em;
+  --fs-titulek: calc(var(--meritko) * clamp(20px, calc(20px + 4 * (100vw - 390px) / 1050), 24px)); --lh-titulek: 1.2; --ls-titulek: -0.005em;
   --fs-citat: calc(var(--meritko) * clamp(23px, calc(23px + 8 * (100vw - 390px) / 1050), 31px)); --lh-citat: 1.25; --ls-citat: 0;
   --fs-perex: calc(var(--meritko) * clamp(19px, calc(19px + 4 * (100vw - 390px) / 1050), 23px)); --lh-perex: 1.55; --ls-perex: 0;
   --fs-text: calc(var(--meritko) * clamp(18px, calc(18px + 3 * (100vw - 390px) / 1050), 21px)); --lh-text: 1.65; --ls-text: 0;
+  --fs-listek: calc(var(--meritko) * clamp(17px, calc(17px + 2 * (100vw - 390px) / 1050), 19px)); --lh-listek: 1.5;
+  --fs-maly: calc(var(--meritko) * 16px); --lh-maly: 1.5;
+  --fs-drobny: calc(var(--meritko) * 14px); --lh-drobny: 1.45;
   --fs-ruka-l: calc(var(--meritko) * clamp(26px, calc(26px + 14 * (100vw - 390px) / 1050), 40px)); --lh-ruka-l: 1.15;
   --fs-ruka: calc(var(--meritko) * clamp(17px, calc(17px + 2 * (100vw - 390px) / 1050), 19px)); --lh-ruka: 1.35;
   --fs-ovladani-l: calc(var(--meritko) * 17px); --lh-ovladani-l: 1.3; --ls-ovladani-l: 0;
-  --fs-ovladani: calc(var(--meritko) * 15px); --lh-ovladani: 1.45; --ls-ovladani: 0;
+  --fs-ovladani: calc(var(--meritko) * 16px); --lh-ovladani: 1.4; --ls-ovladani: 0;
   --fs-popisek: calc(var(--meritko) * clamp(12px, calc(12px + 1 * (100vw - 390px) / 1050), 13px)); --lh-popisek: 1.5; --ls-popisek: 0;
-  --fs-nadtitulek: calc(var(--meritko) * clamp(12px, calc(12px + 1 * (100vw - 390px) / 1050), 13px)); --lh-nadtitulek: 1.3; --ls-nadtitulek: 0.15em;
+  --fs-nadtitulek: calc(var(--meritko) * clamp(12px, calc(12px + 1 * (100vw - 390px) / 1050), 13px)); --lh-nadtitulek: 1.3; --ls-nadtitulek: 0.1em;
 
   /* Mezery (základ 4 px) */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
@@ -156,21 +171,25 @@
 /* Noční zápisník. Stejné hodnoty dvakrát: podle systému (když student nezvolil den) a ručně. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --papir: #1D1B18; --tecka: #36322C; --list: #2A2723; --plocha: #27241F; --plocha-m: #23211D; --listek: #3A3426;
+    --papir: #1D1B18; --tecka: #302C27; --list: #2A2723; --plocha: #27241F; --plocha-m: #23211D; --listek: #3A3426;
     --papir-cisty: #1D1B18; --list-cisty: #2A2723; --papir-nalada: #322D27; --list-nalada: #3A342C; --tuzka-cisty: #8C8476; --tuzka-nalada: #8C8476; --nalada-okraj: #5A4C3A; --nalada-mix: screen;
     --linka: #3D3832; --tuzka: #8C8476; --ink: #EEE8DD; --ink-2: #D3CBBE; --ruka: #C6BDAE; --ink-3: #A89F90;
     --na-inkoustu: #1D1B18;
     --pero-modra: #9DB7F5; --pero-fialova: #D2A6EE; --pero-sepiova: #E0AE7C; --cervena-tuzka: #F08A7E;
     --p-1: #E48B68; --p-2: #D48DBF; --p-3: #95ACEE; --p-4: #E0B359; --p-5: #6DBFCE; --p-6: #93C486; --p-7: #F0848F; --p-8: #B5A8F0;
-    --vyst: -4px -4px 10px rgb(255 236 210 / .045), 5px 6px 14px rgb(0 0 0 / .6);
-    --vyst-m: -3px -3px 7px rgb(255 236 210 / .045), 3px 4px 9px rgb(0 0 0 / .55);
-    --zved: -5px -5px 12px rgb(255 236 210 / .06), 8px 11px 22px rgb(0 0 0 / .66);
-    --vtla: inset 3px 3px 7px rgb(0 0 0 / .6), inset -3px -3px 7px rgb(255 236 210 / .045);
-    --vtla-mele: inset 2px 2px 4px rgb(0 0 0 / .45), inset -2px -2px 4px rgb(255 236 210 / .04);
-    --vtla-hl: inset 4px 4px 10px rgb(0 0 0 / .72), inset -2px -2px 6px rgb(255 236 210 / .04);
-    --vyst-ink: -3px -3px 8px rgb(255 236 210 / .05), 4px 5px 12px rgb(0 0 0 / .6);
-    --zved-ink: -4px -4px 10px rgb(255 236 210 / .06), 6px 9px 18px rgb(0 0 0 / .66);
-    --vtla-ink: inset 3px 3px 7px rgb(0 0 0 / .35), inset -2px -2px 5px rgb(255 255 255 / .45);
+    --karton: #0D0C0A;
+    --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
+    --vyst: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), 2px 8px 14px -8px rgb(0 0 0 / .7);
+    --vyst-m: 0 0 0 1px var(--tuzka), 1.5px 2px 0 0 var(--karton), 1px 5px 9px -6px rgb(0 0 0 / .65);
+    --zved: 0 0 0 1.5px var(--ink), 3px 5px 0 0 var(--karton), 3px 13px 18px -9px rgb(0 0 0 / .75);
+    --vtla: inset 0 0 0 2px var(--ink), inset 2px 3px 5px rgb(0 0 0 / .45);
+    --vtla-mele: inset 0 0 0 1px var(--tuzka), inset 1px 2px 3px rgb(0 0 0 / .4);
+    --vtla-hl: inset 0 0 0 1.5px var(--ink), inset 2px 3px 6px rgb(0 0 0 / .55);
+    --mekky-ink: 3px 9px 14px -8px rgb(0 0 0 / .7);
+    --mekky-ink-zved: 4px 14px 18px -9px rgb(0 0 0 / .75);
+    --vyst-ink: 3px 3px 0 0 #8C8476, var(--mekky-ink);
+    --zved-ink: 4px 5px 0 0 #8C8476, var(--mekky-ink-zved);
+    --vtla-ink: inset 2px 3px 6px rgb(0 0 0 / .35);
     --lezi: 0 1px 1px rgb(0 0 0 / .3), 0 12px 22px -12px rgb(0 0 0 / .75);
     --lezi-zved: 0 2px 3px rgb(0 0 0 / .3), 0 22px 30px -14px rgb(0 0 0 / .8);
     --lezi-tlak: 0 1px 1px rgb(0 0 0 / .35), 0 4px 8px -4px rgb(0 0 0 / .7);
@@ -187,21 +206,25 @@
 }
 
 :root[data-theme='dark'] {
-  --papir: #1D1B18; --tecka: #36322C; --list: #2A2723; --plocha: #27241F; --plocha-m: #23211D; --listek: #3A3426;
+  --papir: #1D1B18; --tecka: #302C27; --list: #2A2723; --plocha: #27241F; --plocha-m: #23211D; --listek: #3A3426;
   --papir-cisty: #1D1B18; --list-cisty: #2A2723; --papir-nalada: #322D27; --list-nalada: #3A342C; --tuzka-cisty: #8C8476; --tuzka-nalada: #8C8476; --nalada-okraj: #5A4C3A; --nalada-mix: screen;
   --linka: #3D3832; --tuzka: #8C8476; --ink: #EEE8DD; --ink-2: #D3CBBE; --ruka: #C6BDAE; --ink-3: #A89F90;
   --na-inkoustu: #1D1B18;
   --pero-modra: #9DB7F5; --pero-fialova: #D2A6EE; --pero-sepiova: #E0AE7C; --cervena-tuzka: #F08A7E;
   --p-1: #E48B68; --p-2: #D48DBF; --p-3: #95ACEE; --p-4: #E0B359; --p-5: #6DBFCE; --p-6: #93C486; --p-7: #F0848F; --p-8: #B5A8F0;
-  --vyst: -4px -4px 10px rgb(255 236 210 / .045), 5px 6px 14px rgb(0 0 0 / .6);
-  --vyst-m: -3px -3px 7px rgb(255 236 210 / .045), 3px 4px 9px rgb(0 0 0 / .55);
-  --zved: -5px -5px 12px rgb(255 236 210 / .06), 8px 11px 22px rgb(0 0 0 / .66);
-  --vtla: inset 3px 3px 7px rgb(0 0 0 / .6), inset -3px -3px 7px rgb(255 236 210 / .045);
-  --vtla-mele: inset 2px 2px 4px rgb(0 0 0 / .45), inset -2px -2px 4px rgb(255 236 210 / .04);
-  --vtla-hl: inset 4px 4px 10px rgb(0 0 0 / .72), inset -2px -2px 6px rgb(255 236 210 / .04);
-  --vyst-ink: -3px -3px 8px rgb(255 236 210 / .05), 4px 5px 12px rgb(0 0 0 / .6);
-  --zved-ink: -4px -4px 10px rgb(255 236 210 / .06), 6px 9px 18px rgb(0 0 0 / .66);
-  --vtla-ink: inset 3px 3px 7px rgb(0 0 0 / .35), inset -2px -2px 5px rgb(255 255 255 / .45);
+  --karton: #0D0C0A;
+  --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
+  --vyst: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), 2px 8px 14px -8px rgb(0 0 0 / .7);
+  --vyst-m: 0 0 0 1px var(--tuzka), 1.5px 2px 0 0 var(--karton), 1px 5px 9px -6px rgb(0 0 0 / .65);
+  --zved: 0 0 0 1.5px var(--ink), 3px 5px 0 0 var(--karton), 3px 13px 18px -9px rgb(0 0 0 / .75);
+  --vtla: inset 0 0 0 2px var(--ink), inset 2px 3px 5px rgb(0 0 0 / .45);
+  --vtla-mele: inset 0 0 0 1px var(--tuzka), inset 1px 2px 3px rgb(0 0 0 / .4);
+  --vtla-hl: inset 0 0 0 1.5px var(--ink), inset 2px 3px 6px rgb(0 0 0 / .55);
+  --mekky-ink: 3px 9px 14px -8px rgb(0 0 0 / .7);
+  --mekky-ink-zved: 4px 14px 18px -9px rgb(0 0 0 / .75);
+  --vyst-ink: 3px 3px 0 0 #8C8476, var(--mekky-ink);
+  --zved-ink: 4px 5px 0 0 #8C8476, var(--mekky-ink-zved);
+  --vtla-ink: inset 2px 3px 6px rgb(0 0 0 / .35);
   --lezi: 0 1px 1px rgb(0 0 0 / .3), 0 12px 22px -12px rgb(0 0 0 / .75);
   --lezi-zved: 0 2px 3px rgb(0 0 0 / .3), 0 22px 30px -14px rgb(0 0 0 / .8);
   --lezi-tlak: 0 1px 1px rgb(0 0 0 / .35), 0 4px 8px -4px rgb(0 0 0 / .7);
@@ -220,11 +243,11 @@
    Selektory s html:root mají větší váhu než noční režim výš, takže platí bez ohledu na pořadí. */
 @media print {
   html:root, html:root:not([data-theme="light"]), html:root[data-theme="dark"] {
-    --papir: #FFFFFF; --tecka: transparent; --list: #FFFFFF; --plocha: #FFFFFF; --plocha-m: #FFFFFF; --listek: #FFFFFF;
+    --papir: #FFFFFF; --tecka: transparent; --zrno: none; --list: #FFFFFF; --plocha: #FFFFFF; --plocha-m: #FFFFFF; --listek: #FFFFFF;
     --linka: #CFC5B4; --tuzka: #8A8277; --ink-3: #5E554A; --ruka: #3F3830; --ink-2: #3F3830; --ink: #14110D;
     --na-inkoustu: #FFFFFF;
     --vyst: none; --vyst-m: none; --zved: none; --vtla: none; --vtla-mele: none; --vtla-hl: none;
-    --vyst-ink: none; --zved-ink: none; --vtla-ink: none; --lezi: none; --lezi-zved: none; --lezi-tlak: none; --deska: none;
+    --vyst-ink: none; --zved-ink: none; --mekky-ink: 0 0 transparent; --mekky-ink-zved: 0 0 transparent; --vtla-ink: none; --lezi: none; --lezi-zved: none; --lezi-tlak: none; --deska: none;
     --odlep: none; --odlep-m: none; --pas-stin: none; --lista-stin: none; --hlavicka-stin: none;
     --pero-modra: #1F4AA8; --pero-fialova: #6B2D8C; --pero-sepiova: #7B4420; --cervena-tuzka: #B3261E;
     color-scheme: light;

@@ -349,7 +349,7 @@
   @media (hover: hover) { .atribut summary:hover { text-decoration: underline; } }
   .atribut p { margin: var(--s-1) 0 0; }
   /* „V roce…“ vtlačené do papíru (plátno .k-box). */
-  .box { padding: var(--s-3) var(--s-4); border-radius: var(--r-ovladani); background: var(--papir); box-shadow: var(--vtla); }
+  .box { padding: var(--s-3) var(--s-4); border-radius: var(--r-ovladani); background: var(--papir); box-shadow: var(--vtla-mele); }
   .box p { margin: 0; }
   .box__vek { font-family: var(--font-serif); font-size: 18px; line-height: 1.4; }
   .box__misto { margin-top: 4px !important; }

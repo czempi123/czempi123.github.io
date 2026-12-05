@@ -155,7 +155,7 @@
     border: 0;
     border-radius: var(--r-ovladani);
     background: var(--papir);
-    box-shadow: var(--vtla);
+    box-shadow: var(--vtla-mele);
     color: var(--ink-2);
     font: 14px/1.4 var(--font-sans);
   }

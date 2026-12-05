@@ -375,7 +375,7 @@
     padding: var(--s-3) var(--s-3) 34px;
     border-radius: 6px 6px 0 0;
     background: var(--papir);
-    box-shadow: var(--vtla);
+    box-shadow: var(--vtla-mele);
   }
   /* Kapsa čeká na kartu (najetí, tažení nad ní): čárkovaný okraj tužkou uvnitř ústí. */
   .kos__usti::after { content: ''; position: absolute; inset: 5px; border-radius: 4px; border: 1.5px dashed var(--tuzka); opacity: 0; transition: opacity var(--d-stisk) var(--k-stisk); pointer-events: none; }

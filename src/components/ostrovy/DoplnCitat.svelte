@@ -204,7 +204,7 @@
     padding: 0 .2em;
     vertical-align: baseline;
     border-radius: 3px;
-    box-shadow: var(--vtla);
+    box-shadow: var(--vtla-mele);
     background: var(--plocha);
   }
   .vzkaz__mezera--plna { min-width: 0; margin: 0; background: transparent; box-shadow: none; padding: 0; }

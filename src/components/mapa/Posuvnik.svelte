@@ -311,7 +311,7 @@
   }
   /* Drážka vtlačená do papíru (plátno .rozsah) a jezdec jako razítko: plocha vystoupí, dva kruhy v inkoustu období. */
   .stopa { position: absolute; left: 0; right: var(--s-4); bottom: 4px; height: 36px; touch-action: none; cursor: pointer; }
-  .stopa__draha { position: absolute; left: 0; right: 0; top: 11px; height: 14px; border-radius: var(--r-plne); background: var(--papir); box-shadow: var(--vtla); }
+  .stopa__draha { position: absolute; left: 0; right: 0; top: 11px; height: 14px; border-radius: var(--r-plne); background: var(--papir); box-shadow: var(--vtla-mele); }
   .stopa__uplynulo { display: none; }
   .jezdec {
     position: absolute;
