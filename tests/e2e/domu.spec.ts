@@ -131,12 +131,8 @@ test('Domů: Pokračuj je tichý řádek, neopakuje hlavní tlačítko a po nač
   await expect(page.locator('[data-zacatek-tlacitko]')).toHaveAttribute('href', `${CESTA}4/`);
   await expect(pokracuj.getByRole('link')).toHaveCount(1);
   await expect(pokracuj.getByRole('link', { name: 'Sókratés' })).toHaveAttribute('href', '/osobnost/sokrates/');
-  // Nevypadá jako druhé tlačítko: bez výplně a bez rámečku, hlavní tlačítko je na stránce jediné.
-  const vzhled = await pokracuj.getByRole('link').evaluate((a) => {
-    const s = getComputedStyle(a);
-    return { pozadi: s.backgroundColor, okraj: s.borderTopWidth };
-  });
-  expect(vzhled).toEqual({ pozadi: 'rgba(0, 0, 0, 0)', okraj: '0px' });
+  // Nevypadá jako druhé hlavní tlačítko: je to visačka z kartonu (redesign-v4), hlavní tlačítko je na stránce jediné.
+  await expect(pokracuj.getByRole('link')).toHaveClass(/(^|\s)cin(\s|$)/);
   await expect(page.locator('main .tlacitko--hlavni')).toHaveCount(1);
   // Dotykový cíl odkazu aspoň 44 px.
   expect((await pokracuj.getByRole('link').boundingBox())!.height).toBeGreaterThanOrEqual(44);
