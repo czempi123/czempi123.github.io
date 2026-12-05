@@ -77,7 +77,7 @@
   /* Tečkovaný papír: tečka po 22 px (na telefonu 20 px). */
   --tecky-krok: 22px;
   /* Světlo lampy na stole (redesign-v4): papír je u horního okraje světlejší a k okrajům okna tmavne, jako list pod lampou. */
-  --svetlo: radial-gradient(ellipse 90% 70% at 35% 0%, rgb(255 252 244 / .75), transparent 70%), radial-gradient(ellipse 140% 120% at 50% 40%, transparent 55%, rgb(120 100 70 / .14));
+  --svetlo: radial-gradient(ellipse 80% 60% at 30% 0%, rgb(255 251 240 / .9), transparent 72%), radial-gradient(ellipse 130% 110% at 50% 35%, transparent 45%, rgb(110 88 55 / .24));
   /* Zrno papíru pod tečkou (redesign-v4): jemný šum v teplém tónu, v noci stejný obrázek (na tmavém papíře skoro mizí). */
   --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .34 0 0 0 0 .26 0 0 0 .8 -.28'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
   /* Vytržený okraj listu a pruhu, zubaté konce pásky (clip-path). */
@@ -182,7 +182,7 @@
     --pero-modra: #9DB7F5; --pero-fialova: #D2A6EE; --pero-sepiova: #E0AE7C; --cervena-tuzka: #F08A7E;
     --p-1: #E48B68; --p-2: #D48DBF; --p-3: #95ACEE; --p-4: #E0B359; --p-5: #6DBFCE; --p-6: #93C486; --p-7: #F0848F; --p-8: #B5A8F0;
     --karton: #0D0C0A;
-    --svetlo: radial-gradient(ellipse 90% 70% at 35% 0%, rgb(255 225 180 / .07), transparent 70%), radial-gradient(ellipse 140% 120% at 50% 40%, transparent 55%, rgb(0 0 0 / .35));
+    --svetlo: radial-gradient(ellipse 90% 70% at 35% 0%, rgb(255 225 180 / .07), transparent 70%), radial-gradient(ellipse 130% 110% at 50% 35%, transparent 45%, rgb(0 0 0 / .5));
     --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
     --vyst: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), 2px 8px 14px -8px rgb(0 0 0 / .7);
     --vyst-m: 0 0 0 1px var(--tuzka), 1.5px 2px 0 0 var(--karton), 1px 5px 9px -6px rgb(0 0 0 / .65);
@@ -218,7 +218,7 @@
   --pero-modra: #9DB7F5; --pero-fialova: #D2A6EE; --pero-sepiova: #E0AE7C; --cervena-tuzka: #F08A7E;
   --p-1: #E48B68; --p-2: #D48DBF; --p-3: #95ACEE; --p-4: #E0B359; --p-5: #6DBFCE; --p-6: #93C486; --p-7: #F0848F; --p-8: #B5A8F0;
   --karton: #0D0C0A;
-  --svetlo: radial-gradient(ellipse 90% 70% at 35% 0%, rgb(255 225 180 / .07), transparent 70%), radial-gradient(ellipse 140% 120% at 50% 40%, transparent 55%, rgb(0 0 0 / .35));
+  --svetlo: radial-gradient(ellipse 90% 70% at 35% 0%, rgb(255 225 180 / .07), transparent 70%), radial-gradient(ellipse 130% 110% at 50% 35%, transparent 45%, rgb(0 0 0 / .5));
   --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
   --vyst: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), 2px 8px 14px -8px rgb(0 0 0 / .7);
   --vyst-m: 0 0 0 1px var(--tuzka), 1.5px 2px 0 0 var(--karton), 1px 5px 9px -6px rgb(0 0 0 / .65);

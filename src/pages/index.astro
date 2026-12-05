@@ -128,7 +128,6 @@ const vstupy = [
           <Tlacitko href={zacatek.href} ikona="dal" data-zacatek-tlacitko>{zacatek.text}</Tlacitko>
           <p class="t-popisek zacatek__udaj" data-zacatek-udaj>{zacatek.udaj}</p>
         </div>
-        <Tlacitko href="/osobnost/sokrates/" varianta="vedlejsi" class="zacatek__vedlejsi">Poznat Sókrata</Tlacitko>
       </div>
       <div class="pokracuj-misto"><Pokracuj client:idle /></div>
       <script is:inline set:html={skript}></script>
@@ -137,7 +136,7 @@ const vstupy = [
     <div class="uvod__kolaz">
       <CestaKarta slug={PRVNI} href={`/cesta/${PRVNI}/1/`} nadtitulek={`První cesta · ${prvni.data.nazev}`} titulek="Nikdo není *moudřejší.*" velka class="prvni-cesta" />
       {bustaSokrata && (
-        <a class="kolaz-busta obdobi-1" href="/osobnost/sokrates/" aria-label="Sókratés: celý příběh">
+        <a class="kolaz-busta obdobi-1" href="/osobnost/sokrates/" aria-label="Poznat Sókrata">
           <span class="kolaz-busta__list">
             <span class="paska paska--vlevo" aria-hidden="true"></span>
             <img src={`/${bustaSokrata.soubor}`} alt="" width="520" height="650" />

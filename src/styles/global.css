@@ -677,28 +677,44 @@ em, i { font-style: italic; }
   --vy-zved: 4px 5px 0 0 var(--hrana-p), var(--mekky-ink-zved);
 }
 @media print { .vystouple--ink, .blok__tl--hlavni { --vy-stin: none; --vy-zved: none; } }
-/* Čin uvnitř karty (redesign-v4): řádek „Vyzkoušet na sobě →“ na kartě, která celá vede jinam, vypadá jako malé
-   vedlejší tlačítko z kartonu, ať je vidět, že se karta dá vzít. Po najetí na kartu se obrys ztmaví a hrana povyroste. */
+/* Čin (redesign-v4, po připomínce autora): „Vydat se na cestu“, „Vyzkoušet na sobě“, „Pokračovat“ jsou visačky
+   z kartonu. Papír lístku, obrys tužkou, vlevo dírka na provázek, šipka vpravo. Po najetí se visačka zhoupne
+   (natočení násobí --natoceni), po stisku se přitiskne. Jako řádek na kartě, která celá vede jinam, i jako samostatný odkaz. */
 .cin {
+  position: relative;
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
   gap: var(--s-2);
   min-height: 40px;
-  padding: 7px 14px 7px 16px;
-  border-radius: var(--r-plne);
-  background: var(--plocha);
-  box-shadow: var(--vyst-m);
+  padding: 7px 14px 7px 30px;
+  border-radius: 3px 8px 8px 3px;
+  background: var(--listek);
+  box-shadow: 0 0 0 1px var(--tuzka), 1.5px 2px 0 0 var(--karton);
   font-family: var(--font-sans);
   font-size: var(--fs-ovladani);
   font-weight: 600;
   line-height: 1.2;
   color: var(--ink);
   text-decoration: none;
-  transition: transform var(--d-stisk) var(--k-stisk);
+  transform-origin: 12px 50%;
+  transition: rotate var(--d-stisk) var(--k-stisk), transform var(--d-stisk) var(--k-stisk);
 }
-@media (hover: hover) { a:hover .cin { box-shadow: var(--zved); transform: translateY(-1px); } }
-a:active .cin { box-shadow: var(--vtla-hl); transform: translateY(1px); }
+.cin::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--papir);
+  box-shadow: inset 0 0 0 1.5px var(--tuzka);
+}
+@media (hover: hover) { :is(a:hover .cin, a.cin:hover) { rotate: calc(-3deg * var(--natoceni)); transform: translateY(-1px); box-shadow: 0 0 0 1.5px var(--ink), 2px 3px 0 0 var(--karton); } }
+:is(a:active .cin, a.cin:active) { rotate: 0deg; transform: translateY(1px); box-shadow: 0 0 0 1.5px var(--ink); }
+a.cin:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* Šipka v odkazu a tlačítku ukáže směr: po najetí se posune o 3 px (jen bez omezeného pohybu a mimo Klidný režim). */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

@@ -150,12 +150,9 @@ test('Domů: celý úvod jde projít klávesnicí ve smysluplném pořadí', asy
   await page.locator('[data-zacatek-tlacitko]').focus();
   await expect(page.locator('[data-zacatek-tlacitko]')).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.locator('.uvod').getByRole('link', { name: 'Poznat Sókrata' })).toBeFocused();
-  await page.keyboard.press('Tab');
   await expect(page.locator('.prvni-cesta')).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.locator('.kolaz-busta')).toBeFocused();
-  await page.keyboard.press('Shift+Tab');
+  await expect(page.locator('.uvod').getByRole('link', { name: 'Poznat Sókrata' })).toBeFocused();
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Enter');
