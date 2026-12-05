@@ -490,8 +490,10 @@ em, i { font-style: italic; }
 
 /* Titulek s pruhem: jméno na vytrženém listu a pod ním pruh rukou v papíru období
    (bez období v inkoustu: .bez-obdobi). Na telefonu jméno 56 px a pruh 26 px. */
-.titulek { display: inline-block; max-width: 100%; rotate: calc(-1.2deg * var(--natoceni)); filter: var(--odlep); }
-.titulek__list { padding: 24px 40px 30px; background: var(--list); clip-path: var(--trh); }
+/* Redesign-v4: titul se tiskne přímo na papír stolu ve stupni jména (jako titul Domů), list zůstal jen ke čtení;
+   pruh v papíru období se přelepí pod něj. */
+.titulek { display: inline-block; max-width: 100%; }
+.titulek__list { padding: 0; background: none; }
 .titulek__jmeno {
   margin: 0;
   font-family: var(--font-serif);
@@ -502,7 +504,7 @@ em, i { font-style: italic; }
   color: var(--ink);
   text-wrap: balance;
 }
-.titulek-pruh { display: inline-block; max-width: 100%; margin: -16px 0 0 60px; rotate: calc(1.8deg * var(--natoceni)); filter: var(--odlep); }
+.titulek-pruh { display: inline-block; max-width: 100%; margin: var(--s-2) 0 0 .8em; rotate: calc(-1.5deg * var(--natoceni)); filter: var(--odlep); }
 .titulek-pruh__papir {
   padding: 8px 26px 10px;
   background: var(--pp);
@@ -520,7 +522,6 @@ em, i { font-style: italic; }
    Kontrast se nemění: barvy písma i papíru zůstávají, mění se jen zrno a pokrytí. */
 .titulek__list,
 .titulek-pruh__papir { position: relative; isolation: isolate; }
-.titulek__list::after,
 .titulek-pruh__papir::after {
   content: "";
   position: absolute;
@@ -560,8 +561,7 @@ em, i { font-style: italic; }
 :root[data-theme='dark'] :is(.titulek__list, .titulek-pruh__papir)::after { mix-blend-mode: soft-light; opacity: .5; }
 @media print { .titulek__list::after, .titulek-pruh__papir::after { display: none; } }
 @media (max-width: 699px) {
-  .titulek__list { padding: 12px 18px 16px; }
-  .titulek-pruh { margin: -10px 0 0 26px; }
+  .titulek-pruh { margin: var(--s-2) 0 0 .6em; }
   .titulek-pruh__papir { padding: 6px 16px 8px; }
 }
 
