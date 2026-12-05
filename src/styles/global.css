@@ -343,6 +343,8 @@ em, i { font-style: italic; }
   filter: var(--odlep-m);
 }
 .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__hlava .blok__nadtitulek::before { background: var(--na-pp); width: 7px; height: 7px; }
+/* Štítek je vytažený přes hranu; hlava si nechá nenulovou výšku, i když v ní nic dalšího není (promítání ji ukazuje). */
+.blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__hlava { min-height: 4px; }
 .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__pata { padding-top: var(--s-4); border-top: 1.5px dashed var(--tuzka); }
 @media print { .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) { background-image: none; } }
 

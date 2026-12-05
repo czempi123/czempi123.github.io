@@ -73,7 +73,7 @@ const cesty = (await getCollection('cesty')).map((c) => ({ slug: c.id, ...c.data
   .otazka--bez { background: transparent; box-shadow: none; outline: 1.5px dashed var(--tuzka); outline-offset: -1.5px; rotate: 0deg; }
   .cislo { flex: none; width: 2ch; font-family: var(--font-ruka); font-size: var(--fs-ruka-l); line-height: 1; color: var(--ink-2); }
   .text { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
-  .otazka__nazev { display: block; font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); color: var(--ink); text-decoration: none; text-wrap: balance; }
+  .otazka__nazev { display: block; padding-block: 6px; font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); color: var(--ink); text-decoration: none; text-wrap: balance; }
   a.otazka__nazev :global(svg) { display: inline-block; margin-left: .25em; vertical-align: .08em; color: var(--ink-3); }
   @media (hover: hover) { a.otazka__nazev:hover { text-decoration: underline; text-decoration-color: var(--tuzka); text-decoration-thickness: 2px; text-underline-offset: .12em; } }
   .otazka--bez .otazka__nazev { color: var(--ink-2); }
