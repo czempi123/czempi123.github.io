@@ -260,7 +260,7 @@
   .reka { display: grid; grid-template-rows: 24px minmax(0, 1fr) auto; height: 100%; min-height: 0; font-family: var(--font-sans); }
   .reka__osa { display: grid; grid-template-columns: var(--zlab) 1fr; padding-right: var(--s-4); border-bottom: 1px solid var(--linka); }
   .reka__hlava { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); padding: 0 var(--s-2) 0 var(--s-3); }
-  .reka__nadpis { font-family: var(--font-sans); font-size: var(--fs-popisek); font-weight: 600; letter-spacing: var(--ls-nadtitulek); text-transform: uppercase; color: var(--ink-3); }
+  .reka__nadpis { font-family: var(--font-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
   .prepinac {
     height: 22px;
     padding: 0 9px;
@@ -269,7 +269,7 @@
     background: var(--plocha);
     box-shadow: var(--vyst-m);
     color: var(--ink);
-    font-size: var(--fs-popisek);
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
   }
@@ -277,7 +277,7 @@
   .reka__tlacitka { display: flex; align-items: center; gap: var(--s-2); }
   /* Legenda: na notebooku stále viditelný řádek pod řekou, na telefonu panel u tlačítka. */
   .reka__legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-3); min-height: 24px; padding: 0 var(--s-4) 0 var(--s-3); border-top: 1px solid var(--linka); }
-  .reka__legenda-nadpis { flex: none; font-size: var(--fs-popisek); font-weight: 600; letter-spacing: var(--ls-nadtitulek); text-transform: uppercase; color: var(--ink-3); }
+  .reka__legenda-nadpis { flex: none; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
   @media (max-width: 1279px) { .reka__legenda-nadpis { display: none; } }
   .legenda-obal { position: relative; display: flex; }
   .legenda-panel {
@@ -301,7 +301,7 @@
     top: 4px;
     padding-left: 4px;
     border-left: 1px solid var(--linka);
-    font-size: var(--fs-popisek);
+    font-size: 13px;
     line-height: 16px;
     color: var(--ink-3);
     white-space: nowrap;
@@ -372,7 +372,7 @@
 
   /* Telefon: jméno nad pruhem, bez levého sloupce */
   .reka--telefon { grid-template-rows: 66px minmax(0, 1fr) auto; }
-  .reka--telefon .prepinac { font-size: var(--fs-popisek); white-space: nowrap; }
+  .reka--telefon .prepinac { font-size: 13px; white-space: nowrap; }
   /* Na telefonu nese název záložka nad listem; v hlavičce řeky zůstanou tlačítka. */
   /* Název nese záložka (telefon) a zbytek nástroje; v hlavičce řeky zůstanou tlačítka (název jen pro čtečku). */
   .reka__nadpis { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -383,7 +383,7 @@
   .reka--telefon .radek__jmeno { display: none; }
   /* Tlačítka v hlavičce řeky: na telefonu vyšší a s dotykovým cílem 44 px, který se celý vejde do hlavičky. */
   .reka--telefon .reka__hlava { padding-right: var(--s-3); }
-  .reka--telefon .prepinac { position: relative; height: 32px; padding: 0 12px; font-size: var(--fs-popisek); }
+  .reka--telefon .prepinac { position: relative; height: 32px; padding: 0 12px; font-size: 13px; }
   .reka--telefon .prepinac::after { content: ''; position: absolute; inset: -6px -3px; }
   .reka--telefon .pruh::before { top: auto; bottom: 4px; margin-top: 0; }
   .reka--telefon .pruh__jmeno {
@@ -400,10 +400,10 @@
   .reka--telefon .radek--vybrany .pruh::before { bottom: 2px; }
 
   .reka__seznam { overflow-y: auto; padding: var(--s-3) var(--s-4) var(--s-4); }
-  .seznam__uvod { margin: 0 0 var(--s-2); font-size: var(--fs-drobny); color: var(--ink-2); }
+  .seznam__uvod { margin: 0 0 var(--s-2); font-size: 14px; color: var(--ink-2); }
   .reka__seznam ul { columns: 15rem; margin: 0; padding: 0; list-style: none; }
-  .reka__seznam li { break-inside: avoid; padding: 2px 0; font-size: var(--fs-drobny); }
+  .reka__seznam li { break-inside: avoid; padding: 2px 0; font-size: 14px; }
   .seznam__jmeno { padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-decoration-color: var(--p); text-underline-offset: 3px; cursor: pointer; }
   .seznam__jmeno[aria-pressed='true'] { text-decoration-thickness: 2px; }
-  .seznam__udaje { color: var(--ink-3); font-size: var(--fs-popisek); }
+  .seznam__udaje { color: var(--ink-3); font-size: 13px; }
 </style>

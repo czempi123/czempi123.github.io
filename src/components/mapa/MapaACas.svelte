@@ -459,6 +459,7 @@
     };
   });
 
+  const obdobiNyni = $derived(vstup.obdobi.find((o) => o.id === obdobi));
   const vekKratce = (o: OsobaV) => {
     const v = vekVRoce(o, rok);
     return v === null ? '' : `${o.zena ? 'je jí' : 'je mu'} ${o.narozen?.priblizne ? 'asi ' : ''}${let_(v)}`;
@@ -467,6 +468,8 @@
 
 <div class="mac obdobi-{obdobi}" class:mac--prvni={!vic} data-zalozka={zalozka}>
   <div class="mac__pas">
+    <!-- Kartuše jako na staré mapě (redesign-v4): název a rozpětí zvoleného období vytištěné v rámečku na stránce atlasu. -->
+    {#if obdobiNyni}<p class="mac__kartuse"><span class="mac__kartuse-nazev">{obdobiNyni.nazev}</span> <span class="mac__kartuse-okno">{obdobiNyni.oknoText}</span></p>{/if}
     <div class="mac__pasek">
     <PasObdobi
       obdobi={vstup.obdobi}
@@ -635,7 +638,7 @@
     --zlab: 208px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 420px;
-    grid-template-rows: 48px minmax(240px, 1fr) 76px clamp(196px, calc(100dvh - var(--hlavicka) - 48px - 76px - 400px), 296px);
+    grid-template-rows: 66px minmax(240px, 1fr) 76px clamp(208px, calc(100dvh - var(--hlavicka) - 66px - 76px - 390px), 296px);
     grid-template-areas:
       'pas karta'
       'mapa karta'
@@ -646,11 +649,21 @@
   }
   /* První návštěva: bez řeky, mapa je vyšší. Před hydratací to pozná skript na stránce (data-mapa-prvni). */
   .mac--prvni, :global(html[data-mapa-prvni]) .mac {
-    grid-template-rows: 48px minmax(240px, 1fr) 76px;
+    grid-template-rows: 66px minmax(240px, 1fr) 76px;
     grid-template-areas: 'pas karta' 'mapa karta' 'posuvnik karta';
   }
   :global(html[data-mapa-prvni]) .mac :is(.mac__reka, .mac__zalozky) { display: none; }
-  .mac__pas { grid-area: pas; display: flex; align-items: flex-start; gap: var(--s-2); min-width: 0; padding: 10px var(--s-5) 0 var(--s-5); }
+  /* Stránka atlasu (redesign-v4): pás, mapa, posuvník a řeka leží na jednom velkém listu (pseudo-prvek v mřížce),
+     karta člověka a výprava vpravo jsou lístky položené vedle na stole. */
+  .mac { position: relative; }
+  .mac::before { content: ""; grid-column: 1; grid-row: 1 / -1; z-index: 0; margin: 10px 6px 12px 14px; background: var(--list); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tuzka) 40%, transparent), var(--deska); pointer-events: none; }
+  .mac > * { position: relative; z-index: 1; }
+  /* Mapa je vytištěná na stránce atlasu: pásky výstřižku na ní nejsou. */
+  .mac__mapa :global(.vystrizek > .paska) { display: none; }
+  .mac__kartuse { flex: none; display: inline-flex; flex-direction: column; justify-content: center; gap: 2px; margin: -4px var(--s-3) 0 0; padding: 6px 16px 7px; border: 1.5px solid var(--p); outline: 1px solid var(--p); outline-offset: 2px; border-radius: 2px; background: var(--list); line-height: 1.05; }
+  .mac__kartuse-nazev { font-family: var(--font-titul); font-size: var(--fs-listek); color: var(--ink); white-space: nowrap; }
+  .mac__kartuse-okno { font-family: var(--font-sans); font-size: var(--fs-popisek); color: var(--p); font-weight: 600; white-space: nowrap; }
+  .mac__pas { grid-area: pas; display: flex; align-items: flex-start; gap: var(--s-2); min-width: 0; padding: 20px var(--s-6) 0 var(--s-7); }
   .mac__pasek { flex: 1; min-width: 0; height: 100%; }
   /* Přehrát období: tlačítko jako Přehled v pásu (pilulka 32 px), cíl dotyku 44 px kolem ní. */
   .prehrat-obdobi { display: flex; flex: none; margin-top: -6px; }
@@ -662,16 +675,16 @@
   .po:focus-visible { outline: none; }
   .po:focus-visible .po__pilulka { outline: 2px solid var(--ink); outline-offset: 2px; }
   @media (hover: hover) { .po:not(:disabled):hover .po__pilulka { box-shadow: var(--vyst-m), 0 0 0 1px var(--tuzka); } }
-  .mac__mapa { grid-area: mapa; position: relative; min-height: 0; padding: 18px var(--s-5) 8px var(--s-6); }
+  .mac__mapa { grid-area: mapa; position: relative; min-height: 0; padding: 14px var(--s-6) 8px var(--s-7); }
   .mac__rok { position: absolute; z-index: 3; right: calc(var(--s-5) + 18px); bottom: 26px; margin: 0; font-family: var(--font-titul); font-size: clamp(40px, min(6vw, 10vh), 96px); line-height: .9; letter-spacing: -.03em; color: transparent; -webkit-text-stroke: 1.25px color-mix(in srgb, var(--p) 55%, transparent); text-shadow: none; pointer-events: none; user-select: none; white-space: nowrap; font-variant-numeric: lining-nums; }
   /* Rok je na obrazovce jednou: na notebooku velký na mapě (číslo u posuvníku zůstává jen pro čtečku),
      na telefonu u posuvníku (mapa je malá a velké číslo by zakrylo místa). */
   @media (min-width: 900px) { .mac :global(.letopocet) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
   @media (max-width: 899px) { .mac__rok { display: none; } }
   /* Posuvník má vpravo stejný okraj jako řeka pod ním: jezdec musí sedět na čáru roku v řece. */
-  .mac__posuvnik { grid-area: posuvnik; padding-right: var(--s-4); }
-  .mac__reka { grid-area: reka; min-height: 0; margin: 0 var(--s-4) 0 0; background: var(--list); box-shadow: var(--lezi); }
-  .mac__karta { grid-area: karta; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding-bottom: var(--s-4); }
+  .mac__posuvnik { grid-area: posuvnik; padding: 0 var(--s-6) 0 var(--s-4); }
+  .mac__reka { grid-area: reka; min-height: 0; margin: 0 var(--s-6) 14px var(--s-4); background: var(--list); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tuzka) 45%, transparent); }
+  .mac__karta { grid-area: karta; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: var(--s-2) var(--s-2) var(--s-4); }
   .mac__zalozky { display: none; }
 
   .mezitim {
@@ -739,7 +752,11 @@
     }
     .mac[data-zalozka='reka'] { grid-template-rows: 46px 200px 80px 44px minmax(0, 1fr); }
     .mac--prvni, :global(html[data-mapa-prvni]) .mac { grid-template-rows: 46px 320px 80px minmax(0, 1fr); grid-template-areas: 'pas' 'mapa' 'posuvnik' 'list'; }
+    .mac::before, .mac__kartuse { display: none; }
     .mac__pas { padding: 8px var(--s-2) 0 var(--s-3); gap: 2px; }
+    .mac__posuvnik { padding: 0; }
+    .mac__reka { margin: 0; }
+    .mac__karta { padding: 0; }
     /* Na telefonu jen značky; název tlačítka zůstává pro čtečku. */
     .po__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .po__pilulka { padding: 0 11px; }

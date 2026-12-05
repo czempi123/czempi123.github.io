@@ -208,7 +208,7 @@
     font-family: var(--font-sans);
   }
   .posuvnik__rok { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 2px 4px; padding: 0 var(--s-2) 0 var(--s-3); }
-  .zije { grid-column: 1 / -1; margin: 0; font-size: var(--fs-popisek); line-height: 1.2; color: var(--ink-2); text-align: center; }
+  .zije { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.2; color: var(--ink-2); text-align: center; }
   .letopocet {
     flex: 1;
     font-family: var(--font-titul);
@@ -331,7 +331,7 @@
   @media (max-width: 899px) {
     .posuvnik { grid-template-rows: 36px 1fr; }
     .posuvnik__rok { grid-column: 1 / -1; display: flex; justify-content: center; gap: var(--s-3); padding: 4px var(--s-3) 0; }
-    .zije { margin: 0; font-size: var(--fs-popisek); text-align: left; }
+    .zije { margin: 0; font-size: 12px; text-align: left; }
     .letopocet { flex: 0 1 auto; min-width: 9ch; }
     .sipka { width: 32px; height: 32px; }
     .posuvnik__cas { grid-column: 2; }
