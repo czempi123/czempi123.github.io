@@ -29,4 +29,10 @@ Doladění hotového vzhledu před celkem 12, ne přestavba (zadání autora 4. 
 
 ## Zadání dalšího kroku
 
-Další krok je Z12 plánu středověku (`docs/plany/stredovek.md` › Zadání Z12), s krokem 0 doplněným o sloučení této větve, pokud ji autor schválil.
+Další krok je Z12 plánu středověku. Znění je v `docs/plany/stredovek.md` › Zadání Z12; před ně patří krok sloučení:
+
+Opus 5.5 · medium.
+
+```text
+Nejdřív slouč schválenou větev design-pruchod: git switch main, git merge --no-ff design-pruchod (zpráva „Sloučení větve design-pruchod: designový průchod“), v docs/plan-vetve.md u designového průchodu „schváleno a sloučeno“ s datem, docs/plany/design-pruchod.md do docs/archiv/plany/, commit a git push origin main. Pak pokračuj krokem Z12 přesně podle docs/plany/stredovek.md › Zadání Z12.
+```
