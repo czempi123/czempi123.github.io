@@ -36,7 +36,7 @@ describe('medailonky v datech', () => {
 });
 
 const osoba = (x: Partial<TOsoba>): TOsoba => ({
-  id: 'x', jmeno: 'Iks', obdobi: 1, hloubka: 'medailonek', tradice: 'zapadni', smery: [], otazky: [], linie: [], mista: [],
+  id: 'x', jmeno: 'Iks', obdobi: 1, hloubka: 'medailonek', tradice: 'zapadni', nabozenstvi: [], smery: [], otazky: [], linie: [], mista: [],
   kdo: 'Filozof z Athén, žák Sókratův.', proc: 'Psal krátké dialogy o odvaze.', zdroje: ['p'], ...x,
 });
 

@@ -71,10 +71,10 @@ for (const { sirka, vyska } of SIRKY) {
       await page.goto(STRANKA);
       const blok = await priprav(page);
 
-      // Před klepnutím: vlastní náhled, hlavní tlačítko, řádek o YouTube; žádný přehrávač, prostor ani část 2.
+      // Před klepnutím: vlastní náhled, hlavní tlačítko, bez návodu pod videem (autor, 3. 12. 2026); žádný přehrávač, prostor ani část 2.
       await expect(cast(blok, 1).locator('img.video__nahled')).toHaveAttribute('src', '/video/augustin-hrusky-1.jpg');
       await expect(cast(blok, 1).locator('.video__spustit')).toHaveText('Pustit video · asi minuta');
-      await expect(cast(blok, 1).locator('.video__radek')).toContainText('YouTube');
+      await expect(cast(blok, 1).locator('.video__radek')).toHaveCount(0);
       await expect(blok.locator('iframe')).toHaveCount(0);
       await expect(prostor(blok)).toHaveCount(0);
       await expect(cast(blok, 2)).toHaveCount(0);

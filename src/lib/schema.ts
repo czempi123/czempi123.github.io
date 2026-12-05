@@ -87,6 +87,12 @@ export const Osoba = z
      */
     medailonek: z.literal(true).optional(),
     tradice: Tradice.default('zapadni'),
+    /**
+     * Náboženství, ke kterému se osoba hlásila: id stránek v src/content/nabozenstvi (krestanstvi, judaismus).
+     * Pole `tradice` je civilizace (nese ji herna i mapa), tohle víra. Stránka tradice z něj skládá své lidi
+     * (LideTradice) a medailonek a portrét z něj vedou v Kam dál na stránku tradice (celek 11, P7).
+     */
+    nabozenstvi: z.array(Id).default([]),
     smery: z.array(Id).default([]),
     otazky: z.array(z.number().int().min(1).max(10)).default([]),
     linie: z.array(Linie).default([]),

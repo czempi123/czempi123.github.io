@@ -8,6 +8,7 @@ export const NAZVY_KRESEB = {
   KolikJeDost: 'Kdy je dost?',
   Lod: 'Loď po prknech',
   Maska: 'Strhni masku',
+  Retez: 'Řetěz',
   PresypaciHodiny: 'Přesýpací hodiny',
   Saty: 'Stejné šaty, jiné světlo',
   StejnyVitr: 'Stejný vítr',
@@ -27,6 +28,7 @@ export const NADTITULKY_KRESEB = {
   KolikJeDost: 'Zkus si to',
   Lod: 'Zkus si to',
   Maska: 'Podívej se',
+  Retez: 'Zkus si to',
   PresypaciHodiny: 'Zkus si to',
   Saty: 'Zkus si to',
   StejnyVitr: 'Zkus si to',
@@ -47,6 +49,7 @@ export const VETY_KRESEB: Partial<Record<Kresba, string>> = {
   KdeJeStred: 'Na břehu stojí člověk. Co je pro něj odvaha? Zkus měnit, kdo to je a jaká je voda.',
   Maska: 'Pod první maskou byla tvář menší, než se zdálo. Pod druhou ale byla skoro stejně velká.',
   PresypaciHodiny: 'Zkus to na jednom obyčejném všedním dni. Rozděl jeho hodiny podle toho, kdo o nich rozhodl: spánek, škola a rodina, tvoje volba, někdo nebo něco jiného. Co nerozdělíš, proteklo.',
+  Retez: 'Přidávej články jeden po druhém a sleduj, kdy řetěz začne držet.',
   Saty: 'Šaty na ní mají pořád stejné dvě barvy, modrou a hnědou, jako body na té fotce. Posuvník mění jen světlo v místnosti.',
   TretiCara: 'Na tabuli visela karta s jednou čárou a vedle ní karta se třemi. Každý měl nahlas říct, která ze tří je stejně dlouhá jako ta první.',
   Zrcadlo: 'Je rok 1914 a začíná světová válka. Kde jsi byl? Vadilo ti, že u toho nejsi?',
@@ -66,6 +69,7 @@ export const PROC_KRESEB: Partial<Record<Kresba, string>> = {
   JeskyneVen: 'Někdo mu říká, že teprve teď je blíž skutečnosti, a ptá se, co která věc je.',
   KdeJeStred: 'Dobrým se podle Aristotela člověk stává tím, že dobře jedná.',
   PresypaciHodiny: 'Čas není vidět, a proto se s ním podle Seneky zachází, jako by byl zadarmo.',
+  Retez: 'Nikdo cizí ho nespoutal: každý článek si přidal sám.',
   Saty: 'Fotka byla jedna, a lidé na ní přesto viděli různé barvy.',
   // závěr cesty Čí život vlastně žiju?
   TretiCara: 'Aschův pokus zkoušel, jak snadno člověk pustí, co sám viděl, když skoro všichni před ním řeknou něco jiného.',
@@ -88,6 +92,7 @@ export const BLIZKE_OTAZKY_KRESEB: Partial<Record<Kresba, number[]>> = {
   Lod: [6], // totožnost lodi je i otázka, co je skutečné
   Maska: [6, 1, 7, 5], // tvář pod maskou svádí ke skutečnosti, k pravdě i k sobě; strach z nejhoršího k tomu, jak žít
   PresypaciHodiny: [4, 3], // kdo o hodinách rozhodl, je otázka svobody; promrhaný čas i smyslu
+  Retez: [1], // zvyk, který člověka drží, je i otázka, jak žít
   Saty: [6], // barvy, které nejsou, jsou i otázka skutečnosti
   TretiCara: [4, 5, 7], // podřídit se skupině je otázka svobody i toho, kdo jsem; vlastní oči proti většině i pravdy
   Zrcadlo: [5, 1], // čas před narozením svádí k otázce, kdo jsem; strach ze smrti k tomu, jak žít

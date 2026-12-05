@@ -1,0 +1,50 @@
+# Úryvek s otázkou · zatím jen v dílně. Podklad: docs/podklady/celek-11.md › d, úryvek 3 (Vyznání VIII, 8, 20 – VIII, 9, 21).
+# V cestě nese Augustinovu stranu Sporu jako text (pravidlo pestrosti 1: formát nejvýš dvakrát); blok je pro případ,
+# že by ho autor chtěl místo úryvku 1 nebo 2. Převod vlastní; zpětné vazby a Co z toho plyne jsou pracovní (P8).
+# Odpovídá věta 6.
+druh: uryvek
+obdobi: 3
+uvod: Milán, léto 386, zahrada za domem. Augustin o tom píše asi o deset let později a mluví k Bohu.
+dilo: Augustin, Vyznání VIII, 8, 20 – VIII, 9, 21
+otazka: Proč mysl neposlechne sama sebe, když ruka poslechne hned?
+vety:
+  - text: Když jsem si rval vlasy, bil se do čela nebo sepjal prsty kolem kolena, udělal jsem to, protože jsem chtěl.
+    misto: VIII, 8, 20
+    original: si vulsi capillum, si percussi frontem, si consertis digitis amplexatus sum genu, quia volui, feci
+    zpetna: Tady tělo poslouchá na slovo. Je to ale jen ta snadná polovina; co chybí té druhé?
+  - text: A nedělal jsem to, co jsem chtěl nesrovnatelně víc a co bych mohl udělat hned, jakmile bych to chtěl.
+    misto: VIII, 8, 20
+    original: et non faciebam quod et incomparabili affectu amplius mihi placebat, et mox ut vellem possem
+    zpetna: Tahle věta popisuje, co se nestalo. Proč se to nestalo, říká až druhý odstavec.
+  - text: Tady totiž chtít už znamenalo udělat; a přece se to nestalo.
+    misto: VIII, 8, 20
+    vypustka: true
+    original: ibi enim facultas ea, quae voluntas, et ipsum velle iam facere erat; et tamen non fiebat
+    zpetna: "Tady je hádanka v nejostřejší podobě: stačilo chtít, a nestalo se to. Odpověď ale ještě nedává."
+  - text: Odkud ta podivnost? Mysl rozkáže tělu, a to hned poslechne; mysl rozkáže sama sobě, a vzpírá se.
+    misto: VIII, 9, 21
+    odstavec: true
+    original: unde hoc monstrum? … imperat animus corpori, et paretur statim; imperat animus sibi, et resistitur
+    zpetna: Tohle je otázka úryvku Augustinovými slovy. Kde na ni odpoví?
+  - text: Rozkáže, aby chtěla, není to nikdo jiný než ona sama, a přece to neudělá.
+    misto: VIII, 9, 21
+    vypustka: true
+    original: imperat animus ut velit animus, nec alter est nec facit tamen
+    zpetna: "Blízko: rozkazuje i poslouchá tatáž mysl. Jak to, že sama sebe neposlechne? Odpověď je o větu dál."
+  - text: Nechce však celá, a proto celá nerozkazuje.
+    misto: VIII, 9, 21
+    odpovida: true
+    original: sed non ex toto vult, non ergo ex toto imperat
+    zpetna: "Ano. Mysl se neposlechne, protože nechce celá: kus z ní pořád drží to staré. Ruka žádnou druhou vůli nemá, proto poslechne hned."
+  - text: Chtít zčásti a zčásti nechtít tedy není nic podivného, je to nemoc mysli.
+    misto: VIII, 9, 21
+    original: non igitur monstrum partim velle, partim nolle, sed aegritudo animi est
+    zpetna: "Tady Augustin dává věci jméno: nemoc mysli. Jméno ale stojí na důvodu z předchozí věty. Který to je?"
+duvody:
+  - Říká, co mysli chybí.
+  - Popisuje, jak to vypadá zvenku.
+  - Pojmenuje, co to je.
+coPlyne: >-
+  Mysl se nevzpírá proto, že by byla slabá. Vzpírá se, protože nechce celá: kus z ní chce pořád to staré.
+preklad: Vlastní převod z latiny (J. J. O'Donnell, The Latin Library), s anglickým překladem J. G. Pilkingtona po ruce.
+zdroje: [augustin-vyznani]

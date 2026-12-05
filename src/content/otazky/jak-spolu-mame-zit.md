@@ -50,6 +50,18 @@ hlasy:
       jeho prospěch a prospěch celku se podle stoiků nedají oddělit. Připomínal si to obrazem z včelína:
     citat: hovory-vi-54
     zdroje: [marcus-hovory]
+  # Celek 11, P8: Augustin (podklady celek-11 › f). Odpověď stojí na druhé větě Boží obce XIV, 28 (v nebeské obci
+  # ti, kdo vedou, radí a ostatní poslouchají); citát dvou lásek je v celku podruhé (portrét, kapitola 06).
+  - osoba: augustin
+    odpoved: "Než začnete hlasovat, zeptej se, co v tom sporu miluješ: aby bylo po tvém, nebo ty druhé? Kde chce každý hlavně vládnout, vyhraje silnější. Kde si lidé slouží navzájem, ten, kdo vede, radí, a ostatní ho poslechnou."
+    myslenka: >-
+      Roku 410 vyplenili Řím Gótové. Ctitelé starých bohů to přičítali křesťanství, které Římané přijali.
+      Augustin jim odpověděl knihou Boží obec a psal ji několik let.
+
+
+      Lidi podle něj nerozděluje původ ani říše, ale to, co milují nejvíc:
+    citat: bozi-obec-xiv-28
+    zdroje: [augustin-bozi-obec, augustin-retractationes, sep-augustine]
 kamDal:
   - { href: /smer/stoicismus/#spor, nadtitulek: Směr, text: Stoicismus }
   - { href: /smer/kynismus/, nadtitulek: Směr, text: Kynismus }

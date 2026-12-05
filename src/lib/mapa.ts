@@ -162,16 +162,71 @@ export function umisteniPopisku(body: BodSPopiskem[], sirka: number): UmisteniPo
   return u;
 }
 
+/**
+ * Shluky míst, jejichž body leží na mini mapě blíž než `mez` jednotek výřezu a `spojit` je pro ně pravda
+ * (Thagaste, Madaura a Hippo Regius u Augustina, Řím a Ostia). Popisky takových míst se vedle sebe nevejdou:
+ * mini mapa jim dá jeden společný popisek se jmény pod sebou, bez rolí a roků (celek 11, P7).
+ * Vrací skupiny indexů v pořadí prvního člena; samostatné místo je skupina o jednom členu.
+ */
+export function shlukyMist(xy: [number, number][], mez = 60, spojit: (i: number, j: number) => boolean = () => true): number[][] {
+  const rodic = xy.map((_, i) => i);
+  const koren = (i: number): number => (rodic[i] === i ? i : (rodic[i] = koren(rodic[i])));
+  for (let i = 0; i < xy.length; i++) {
+    for (let j = i + 1; j < xy.length; j++) {
+      if (Math.hypot(xy[i][0] - xy[j][0], xy[i][1] - xy[j][1]) < mez && spojit(i, j)) rodic[koren(j)] = koren(i);
+    }
+  }
+  const skupiny = new Map<number, number[]>();
+  xy.forEach((_, i) => {
+    const k = koren(i);
+    skupiny.set(k, [...(skupiny.get(k) ?? []), i]);
+  });
+  return [...skupiny.values()].sort((a, b) => a[0] - b[0]);
+}
+
+/** Popisek mini mapy: jedno místo, nebo shluk míst se společným popiskem u nejsevernějšího z nich. */
+export interface PopisekMista extends BodSPopiskem {
+  /** indexy míst v popisku od severu k jihu; první dává název a u jeho bodu popisek stojí */
+  cleny: number[];
+}
+
+/**
+ * Popisky míst po sloučení shluků (`shlukyMist`). Odhad rozměru (`radkyPopisku`) bere názvy dalších míst
+ * shluku jako řádky. Používá ho MiniMapa i výpočet výřezu, aby se výřez počítal s tím, co se opravdu vykreslí.
+ */
+export function popiskyMist(body: BodSPopiskem[], sirka: number): PopisekMista[] {
+  // Slučují se jen místa, jejichž popisky se potkají i po rozmístění (umisteniPopisku): kde se vejdou vedle
+  // sebe nebo nad bod, zůstanou samostatné (hotové stránky antiky se tím nemění).
+  const u = umisteniPopisku(body, sirka);
+  const radky = body.map((b, i) => radkyPopisku(b, u[i]));
+  const potkaji = (i: number, j: number) => radky[i].some((a) => radky[j].some((c) => prekryv(a, c)));
+  return shlukyMist(body.map((b) => b.xy), 60, potkaji).map((shluk) => {
+    // Popisek stojí u nejsevernějšího místa a pokračuje dolů: místa v něm jdou od severu k jihu,
+    // takže první název patří bodu, u kterého popisek stojí.
+    const skupina = [...shluk].sort((a, b) => body[a].xy[1] - body[b].xy[1] || a - b);
+    return {
+      xy: body[skupina[0]].xy,
+      nazev: body[skupina[0]].nazev,
+      // Shluk nese jen jména pod sebou (role a roky jsou v popisu mapy pro čtečku a v Přehrát život), jinak by
+      // popisek byl vyšší než mapa; stejně to dělá mapka tradice u Javne a Jeruzaléma (MistaTradice.astro).
+      radky: skupina.length > 1 ? skupina.slice(1).map((i) => `${body[i].nazev}  `) : body[skupina[0]].radky,
+      cleny: skupina,
+    };
+  });
+}
+
 /** Obdélník, který zabírají body s popisky (v pixelech výřezu). */
 function obalPopisku(v: Vyrez, mista: MistoMiniMapy[]) {
   const proj = projekce(v, 1e6);
   const xy = mista.map((m) => proj(m.souradnice) as [number, number]);
-  const umisteni = umisteniPopisku(mista.map((m, i) => ({ xy: xy[i], nazev: m.nazev, radky: m.radky })), v.sirka);
+  const popisky = popiskyMist(mista.map((m, i) => ({ xy: xy[i], nazev: m.nazev, radky: m.radky })), v.sirka);
+  const umisteni = umisteniPopisku(popisky, v.sirka);
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  xy.forEach(([x, y], i) => {
-    const s = sirkaPopisku(mista[i]);
+  for (const [x, y] of xy) { x0 = Math.min(x0, x - 8); x1 = Math.max(x1, x + 8); y0 = Math.min(y0, y - 8); y1 = Math.max(y1, y + 8); }
+  popisky.forEach(({ xy: [x, y], radky }, i) => {
+    const s = sirkaPopisku(popisky[i]);
     const { strana, nahoru } = umisteni[i];
-    const radku = mista[i].radky.length * VYSKA_RADKU;
+    const radku = radky.length * VYSKA_RADKU;
     x0 = Math.min(x0, strana === 'vpravo' ? x - 8 : x - s);
     x1 = Math.max(x1, strana === 'vpravo' ? x + s : x + 8);
     y0 = Math.min(y0, y - VYSKA_NAZVU - (nahoru ? radku : 0));
@@ -187,20 +242,23 @@ function obalPopisku(v: Vyrez, mista: MistoMiniMapy[]) {
  */
 function presahPopisku(v: Vyrez, mista: MistoMiniMapy[], okraj = 0, odstup = 0): number {
   const proj = projekce(v, 1e6);
-  const body = mista.map((m) => ({ xy: proj(m.souradnice) as [number, number], nazev: m.nazev, radky: m.radky }));
+  const mistaXy = mista.map((m) => ({ xy: proj(m.souradnice) as [number, number], nazev: m.nazev, radky: m.radky }));
+  let presah = 0;
+  for (const b of mistaXy) if (b.xy[0] < 8 || b.xy[0] > v.sirka - 8 || b.xy[1] < 8 || b.xy[1] > v.vyska - 8) presah = Infinity;
+  // Shluky blízkých míst mají jeden společný popisek (popiskyMist), stejně jako ve vykreslené mapě.
+  const body = popiskyMist(mistaXy, v.sirka);
   const umisteni = umisteniPopisku(body, v.sirka);
   const radky = body.map((b, i) => radkyPopisku(b, umisteni[i]));
-  let presah = 0;
   body.forEach((b, i) => {
-    if (b.xy[0] < 8 || b.xy[0] > v.sirka - 8 || b.xy[1] < 8 || b.xy[1] > v.vyska - 8) presah = Infinity;
     for (const r of radky[i]) presah = Math.max(presah, okraj - r[0], r[2] - (v.sirka - okraj), okraj - r[1], r[3] - (v.vyska - okraj));
     if (odstup > 0) for (let j = i + 1; j < body.length; j++) {
       if (radky[i].some((a) => radky[j].some((c) => prekryv(a, c, odstup)))) presah = Infinity;
     }
-    // Řádek popisku nesmí ležet těsně u cizího bodu: bod by se četl jako součást cizího názvu.
-    if (odstup > 0) body.forEach((cizi, j) => {
+    // Řádek popisku nesmí ležet těsně u cizího bodu: bod by se četl jako součást cizího názvu
+    // (body vlastního shluku cizí nejsou).
+    if (odstup > 0) mistaXy.forEach((cizi, j) => {
       const bod: Obdelnik = [cizi.xy[0] - 10, cizi.xy[1] - 10, cizi.xy[0] + 10, cizi.xy[1] + 10];
-      if (j !== i && radky[i].some((a) => prekryv(a, bod, 0))) presah = Infinity;
+      if (!b.cleny.includes(j) && radky[i].some((a) => prekryv(a, bod, 0))) presah = Infinity;
     });
   });
   return presah;

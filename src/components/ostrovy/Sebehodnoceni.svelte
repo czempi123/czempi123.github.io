@@ -5,11 +5,12 @@
   // Žádný pohyb. Logika a texty: src/lib/sebehodnoceni.ts. Vkládá ho obal Závěru cesty, v MDX se nepíše:
   // <Sebehodnoceni client:idle slug="kdy-mam-dobry-duvod-verit" cesta="Kdy mám dobrý důvod věřit?" odkaz="/cesta/…/7/" obdobi={1} />
   import MojeStanovisko from './MojeStanovisko.svelte';
-  import { NADPIS_SEBEHODNOCENI, OTAZKY_SEBEHODNOCENI, UVOD_SEBEHODNOCENI, idSebehodnoceni, kotvaSebehodnoceni, otazkaZapisu, type CastSebehodnoceni } from '../../lib/sebehodnoceni';
+  import { NADPIS_SEBEHODNOCENI, OTAZKY_SEBEHODNOCENI, uvodSebehodnoceni, idSebehodnoceni, kotvaSebehodnoceni, otazkaZapisu, type CastSebehodnoceni } from '../../lib/sebehodnoceni';
+  import type { DruhZaveru } from '../../lib/zaver';
   import { nezlomitelne } from '../../lib/sazba.js';
 
-  interface Props { slug: string; cesta: string; odkaz: string; obdobi: number }
-  let { slug, cesta, odkaz, obdobi }: Props = $props();
+  interface Props { slug: string; cesta: string; odkaz: string; obdobi: number; zaver?: DruhZaveru }
+  let { slug, cesta, odkaz, obdobi, zaver = 'pravidlo' }: Props = $props();
   const kotva = kotvaSebehodnoceni(slug);
   const CASTI: CastSebehodnoceni[] = ['umim', 'nejsem'];
 </script>
@@ -17,7 +18,7 @@
 <section class="sebehodnoceni ctenarsky obdobi-{obdobi}" id={kotva} aria-labelledby={`${kotva}-nadpis`}>
   <p class="t-nadtitulek nad">Pro sebe</p>
   <h2 class="t-h3 nadpis" id={`${kotva}-nadpis`}>{NADPIS_SEBEHODNOCENI}</h2>
-  <p class="uvod">{nezlomitelne(UVOD_SEBEHODNOCENI)}</p>
+  <p class="uvod">{nezlomitelne(uvodSebehodnoceni(zaver))}</p>
   <div class="pole">
     {#each CASTI as c (c)}
       <MojeStanovisko rozbalene nepovinne druh="sebehodnoceni" id={idSebehodnoceni(slug, c)} otazka={otazkaZapisu(cesta, c)} popisek={OTAZKY_SEBEHODNOCENI[c]} {odkaz} />

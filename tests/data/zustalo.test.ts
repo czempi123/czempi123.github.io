@@ -12,7 +12,8 @@ import { join } from 'node:path';
 import { prostyText } from '../../src/lib/tvoje-obdobi';
 import { VIS, ZOPAKUJ_SI, vybaveni } from '../../src/lib/herna/verdikt';
 
-const ANTIKA = [1, 2];
+// Hotová období: antika a od celku 11 středověk (kresba Řetěz v cestě 10).
+const ANTIKA = [1, 2, 3];
 const pojem = (id: string, o: Partial<PojemVstup> = {}): PojemVstup => ({
   id, pojem: id, vysvetleni: `${id} je první věta. Druhá věta.`, uKoho: [], priklad: `Příklad bez slova.`, vyskyty: [`cesta/c/${id.length}`], obdobi: [2], tvary: [], ...o,
 });

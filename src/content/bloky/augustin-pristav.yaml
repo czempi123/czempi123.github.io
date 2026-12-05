@@ -1,0 +1,38 @@
+# Volba s důvodem · portrét Augustina, kapitola 02 „Kartágo“, před citátem Vyznání V, 8, 15.
+# Podklad: Vyznání V, 8, 15 (matka ho nechce pustit, předstírá, že čeká s přítelem na vítr, ona přenocuje
+# v kapli svatého Cypriána u lodi, v noci odpluje) — docs/podklady/celek-11.md › c, Nejsilnější příběhy 2.
+# Možnosti a zpětné vazby jsou autorské.
+druh: volba
+obdobi: 3
+nadtitulek: Tvůj tah
+scena: >-
+  Je ti skoro třicet a chceš odjet za prací do Říma. Matka tě pustit nechce. Došla s tebou až do přístavu
+  a loď čeká na vítr.
+otazka: Co uděláš?
+moznosti:
+  - text: Zůstanu. Řím počká.
+    tah: zůstat
+    zpetna: >-
+      Nechceš matce ublížit a to má váhu. Jenže rozhodnutí, které uděláš jen kvůli ní, si poneseš dál.
+      Jak dlouho se dá žít podle toho, co chce někdo jiný?
+  - text: Řeknu jí rovnou, že odjíždím, a odjedu, i když bude plakat.
+    tah: říct pravdu a jet
+    zpetna: >-
+      Bereš vážně sebe i ji: nelžeš a nenecháš se zastavit. Rozloučení tím ale bude bolet víc, hned teď.
+      Unesl bys, že tě uvidí odcházet?
+  - text: Vezmu ji s sebou.
+    tah: vzít ji s sebou
+    zpetna: >-
+      Hledáš cestu, na které nikdo nepřijde zkrátka. Jenže odjíždíš i proto, abys žil po svém.
+      Půjde to, když s tebou pojede ona?
+  - text: Řeknu, že jen čekám s kamarádem na vítr, a v noci odpluju.
+    tah: odplout potajmu
+    jeho: true
+    zpetna: >-
+      Vyhneš se hádce i slzám, aspoň dnes. Ona se ale ráno probudí v prázdném přístavu.
+      Kdo tu lež zaplatí, ty, nebo ona?
+coUdelal:
+  osoba: augustin
+  stejne: Udělal totéž co ty. Matku přemluvil, ať přenocuje v kapli u přístavu, a v noci odplul.
+  jinak: Udělal něco jiného. Matku přemluvil, ať přenocuje v kapli u přístavu, a v noci odplul.
+zdroje: [augustin-vyznani]

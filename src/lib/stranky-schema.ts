@@ -24,7 +24,7 @@ export const ObdobiStranka = z
     perex: Text,
     /** otázky doby: číslo velké otázky a krátký odstavec, proč ji ta doba kladla */
     otazky: z.array(z.object({ cislo: Otazka, text: Text }).strict()).default([]),
-    /** Mezitím jinde: jedna dvě věty bez odkazu (jen období 1) */
+    /** Mezitím jinde: jedna dvě věty bez odkazu (období 1 a 3) */
     jinde: Text.optional(),
     /** Mapa a čas: rok, kdy období vrcholí, a osoba, která se v mapě vybere */
     mapa: z.object({ rok: Rok, osoba: Id.optional() }).strict(),

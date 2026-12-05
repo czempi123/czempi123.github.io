@@ -1,0 +1,58 @@
+# Úryvek s otázkou · cesta 10 „Proč dělám, co nechci?“, krok 2 (P8). Podklad: docs/podklady/celek-11.md › d, úryvek 1
+# (Vyznání II, 8, 16 – II, 9, 17). Převod vlastní (odpověď 11 po P6); zpětné vazby a Co z toho plyne přepsal P8
+# skillem atlas-psani. Odpovídají věty 3 a 5 (oprava a kde byla radost) a 8 (vyřadí smích). Obraz „uzlu“ (II, 10, 18)
+# a „jednotliví kluci“ nese tip Kvůli partě pod videem v kroku 1, proto je zpětné vazby neopakují.
+druh: uryvek
+obdobi: 3
+uvod: Píše biskup Augustin kolem roku 397, asi třicet let po té noci s hruškami. Mluví k Bohu.
+dilo: Augustin, Vyznání II, 8, 16 – II, 9, 17
+otazka: Augustin nejdřív napíše, že na krádeži miloval jen krádež samu. Ve které větě zjistí, že to nebyla celá pravda?
+vety:
+  - text: Na té krádeži jsem miloval krádež samu, nic jiného.
+    misto: II, 8, 16
+    original: in illo furto in quo ipsum furtum amavi, nihil aliud
+    zpetna: Tady Augustin teprve tvrdí, co za dvě věty sám opraví. Najdeš místo, kde zjistí, že to nesedí?
+  - text: A přece sám bych to neudělal, tak si pamatuji svou tehdejší mysl, sám bych to vůbec neudělal.
+    misto: II, 8, 16
+    original: et tamen solus id non fecissem (sic recordor animum tunc meum)
+    zpetna: "Tady se to láme: sám by to neudělal. Jaký závěr z toho vyvodí v další větě?"
+  - text: Miloval jsem tedy i společnost těch, s nimiž jsem to udělal.
+    misto: II, 8, 16
+    odpovida: true
+    vypustka: true
+    original: ergo amavi ibi etiam consortium eorum cum quibus id feci
+    zpetna: "Ano. Slovo „tedy“ je oprava: nemiloval jen krádež, ale i ty, se kterými kradl. Najdeš i větu, která řekne, kde ta radost doopravdy byla?"
+  - text: Kdybych tehdy miloval ty hrušky, které jsem ukradl, a chtěl si je užít, mohl jsem je vzít i sám.
+    misto: II, 8, 16
+    vypustka: true
+    original: quia si tunc amarem poma illa quae furatus sum et eis frui cuperem, possem etiam solus
+    zpetna: "Tahle věta vyřadí hrušky: kdyby šlo o ně, stačil by sám. Ještě ale neříká, co tedy bylo místo nich."
+  - text: Radost ale nebyla v hruškách, byla v činu samém, a dělala ji parta, která to dělala se mnou.
+    misto: II, 8, 16
+    odpovida: true
+    vypustka: true
+    original: sed quoniam in illis pomis voluptas mihi non erat, ea erat in ipso facinore quam faciebat consortium simul peccantium
+    zpetna: "Ano, tady to Augustin řekne naplno: radost nebyla v hruškách, ale v činu, a ten dělala parta. Hrušky byly jen záminka. Co by z té noci zbylo, kdyby šel sám?"
+  - text: Smáli jsme se, jako by nás lechtalo u srdce, že jsme napálili ty, kdo by to od nás nečekali.
+    misto: II, 9, 17
+    odstavec: true
+    original: risus erat quasi titillato corde, quod fallebamus eos qui haec a nobis fieri non putabant
+    zpetna: Smích u toho byl a Augustin ho zkouší jako vysvětlení. Hned ho ale sám vyvrátí. Kde?
+  - text: Proč mě tedy těšilo něco, co bych sám nedělal? Snad proto, že se nikdo nesměje rád sám?
+    misto: II, 9, 17
+    original: cur ergo eo me delectabat quo id non faciebam solus? an quia etiam nemo facile solus ridet?
+    zpetna: Tady se Augustin ptá, neodpovídá. Jakou odpověď bys tipl ty, než si přečteš další větu?
+  - text: Smích člověka občas přepadne i o samotě; ale já bych to sám neudělal, vůbec ne sám.
+    misto: II, 9, 17
+    odpovida: true
+    original: sed tamen etiam solos … vincit risus aliquando … at ego illud solus non facerem, non facerem omnino solus
+    zpetna: "I tahle věta odpovídá: smát se umí člověk i sám, krást by sám nešel. Smích tedy vysvětlením není. Co zbývá?"
+duvody:
+  - Mění, co tvrdil předtím.
+  - Říká, co ho na tom doopravdy těšilo.
+  - Vyřadí jiné vysvětlení.
+coPlyne: >-
+  Sám by to neudělal: radost nebyla v hruškách, ale v partě. Proč parta zmůže, co by nikdo z nich sám nechtěl,
+  Augustin nerozplete ani o třicet let později.
+preklad: Vlastní převod z latiny (J. J. O'Donnell, The Latin Library), s anglickým překladem J. G. Pilkingtona po ruce.
+zdroje: [augustin-vyznani-ii]

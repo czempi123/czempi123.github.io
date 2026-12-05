@@ -1,0 +1,41 @@
+---
+cesta: proc-delam-co-nechci
+krok: 6
+nazev: V aréně
+kdeJsme: Řím. Augustinův přítel ze studií a jeho kamarádi
+---
+import { Pribeh, KdoByToRekl, Odkryj } from '../../../components/bloky';
+
+<Pribeh id="arena" osoba="augustin" nadtitulek="Řím" titulek="Tělo ano, *mysl ne.*" popisek="Řím. Tady Augustinova přítele kamarádi dotáhli na gladiátory.">
+
+Ve Vyznáních vypráví Augustin o příteli ze studií. V Římě ho jednou kamarádi dotáhli do arény na zápasy gladiátorů. Prohlásil, že tělo tam dotáhnout můžou, ale mysl a oči ne.
+
+V aréně zavřel oči.
+
+*Myslíš, že to vydrží?*
+
+</Pribeh>
+
+<KdoByToRekl id="cesta10-kdo-by" dal={{ href: '#cesta10-arena', text: 'Jak to dopadlo?' }} />
+
+<Odkryj
+  id="cesta10-arena"
+  nadtitulek="Nejdřív sám"
+  otazka="Co se stalo, když dav začal křičet? Napiš svůj odhad."
+  tlacitko="Jak to dopadlo"
+  modelove={[
+    { text: 'Vydržel. Kdo si něco pevně umíní, nechá oči zavřené.', komentar: 'Sázíš na předsevzetí, a to je Epiktétova sázka: souhlas je tvůj. Co by ho ale muselo zlomit, kdyby přece jen oči otevřel?' },
+    { text: 'Nevydržel. Dav je silnější než jeden člověk.', komentar: 'Sázíš na dav, jako Augustin u hrušek sázel na partu. Vydržel by podle tebe, kdyby v aréně seděl sám?' },
+    { text: 'Oči otevřel, ale nepřidal se.', komentar: 'Rozlišuješ to, co člověka přepadne, od toho, s čím souhlasí. Tohle rozlišení dělal i Epiktétos. Kde by v aréně ležela hranice mezi podívat se a zůstat?' },
+  ]}
+  sebekontrola={[
+    'Napsal jsem, co by ho zlomilo, nebo co by ho podrželo.',
+    'Vím, jestli víc sázím na jeho předsevzetí, nebo na dav kolem něj.',
+  ]}
+>
+
+Při jednom výkřiku davu oči otevřel. Z arény pak odcházel jako jeden z davu.
+
+Předsevzetí, že mysl s nimi nepůjde, nevydrželo jediný výkřik. Epiktétos by řekl, že tělo tam dotáhli jiní, ale souhlas s tím, co uviděl, dal přítel sám. Augustin to po letech vyložil po svém: přítel byl spíš troufalý než silný. A tím slabší, čím víc spoléhal sám na sebe, a ne na Boha.
+
+</Odkryj>

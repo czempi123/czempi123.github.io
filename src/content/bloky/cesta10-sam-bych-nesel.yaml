@@ -1,0 +1,30 @@
+# Citlivá Volba · cesta 10, krok 3: otázka na vlastní selhání (podklady celek-11 › g, Citlivé místo; odpověď 8 po P6).
+# Bez pole na psaní (bezDuvodu) a bez ukládání (ukladat: false): nic do deníku, stavu bloku ani aktivity, Strany ji
+# nepřijmou. Ptá se na to, co student dělal, ne co se mu stalo. Zpětné vazby nehodnotí a k ničemu nenutí.
+druh: volba
+obdobi: 3
+nadtitulek: Jen pro tebe
+otazka: Stalo se ti někdy, že jsi s partou udělal něco, co bys sám neudělal?
+bezDuvodu: true
+ukladat: false
+moznosti:
+  - text: Ano, a dodnes mě to mrzí.
+    tah: přiznat si to
+    zpetna: >-
+      Augustin o svých hruškách psal ještě po třiceti letech. To, že tě to mrzí, je hlas té části tebe,
+      která by sama nešla. Ozve se příště dřív, než parta vyrazí?
+  - text: Ano, ale nic vážného.
+    tah: vidět to s nadhledem
+    zpetna: >-
+      Hrušky taky nebyly nic vážného, a Augustin se k nim přesto vracel. Nešlo mu o škodu, ale o to,
+      proč by sám nešel. Víš to o sobě?
+  - text: Ne, nebo si na nic nevzpomínám.
+    tah: nevzpomenout si
+    zpetna: >-
+      Možná ti to jde líp než Augustinovi. Až příště někdo řekne „Pojďme!“, všimni si, co se v tobě
+      v tu chvíli děje. Táhne tě to, nebo ne?
+  - text: Tohle si nechám pro sebe.
+    tah: nechat si to pro sebe
+    zpetna: >-
+      V pořádku. Na tuhle otázku nemusíš odpovídat nikomu, ani sobě nahlas.
+zdroje: [augustin-vyznani-ii]

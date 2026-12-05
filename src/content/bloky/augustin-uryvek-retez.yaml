@@ -1,0 +1,52 @@
+# Úryvek s otázkou · cesta 10 „Proč dělám, co nechci?“, krok 4 (P8), nad kresbou Řetěz. Podklad: docs/podklady/celek-11.md › d,
+# úryvek 2 (Vyznání VIII, 5, 10–12). Převod vlastní (odpověď 11 po P6); ve větě 2 vynecháno „velle meum tenebat inimicus“,
+# ve větě 3 „illa carnalis, illa spiritalis“. Zpětné vazby a Co z toho plyne přepsal P8 skillem atlas-psani.
+# Odpovídají věty 1 a 2 (řetěz je vlastní vůle; chtění, touha, zvyk, nutnost).
+druh: uryvek
+obdobi: 3
+uvod: Milán, léto 386. Augustinovi je jednatřicet a ví, jak chce žít. Píše o tom asi o deset let později a mluví k Bohu.
+dilo: Augustin, Vyznání VIII, 5, 10–12
+otazka: Augustin už ví, co chce, a přesto to odkládá. Kterou větou vysvětluje proč?
+vety:
+  - text: Toužil jsem po tom, ale byl jsem spoutaný, ne cizím železem, ale vlastní železnou vůlí.
+    misto: VIII, 5, 10
+    odpovida: true
+    original: cui rei ego suspirabam, ligatus non ferro alieno sed mea ferrea voluntate
+    zpetna: "Ano, a je to zvláštní obraz: pouta nejsou cizí, je to jeho vlastní vůle. Jak se ale z vůle stane řetěz? To vysvětlí hned další věta."
+  - text: Ze zvrácené vůle vznikla touha; když se touze slouží, vznikne zvyk; a když se zvyku nikdo nebrání, vznikne nutnost.
+    misto: VIII, 5, 10
+    odpovida: true
+    original: quippe ex voluntate perversa facta est libido, et dum servitur libidini, facta est consuetudo, et dum consuetudini non resistitur, facta est necessitas
+    zpetna: "Ano. Každý článek drží ten další: z chtění touha, ze služby touze zvyk a ze zvyku, kterému se nikdo nebrání, nutnost. Stačí pak jedno rozhodnutí, aby řetěz povolil?"
+  - text: Tak spolu bojovaly dvě mé vůle, jedna stará a druhá nová, a jak se svářily, trhaly mi duši.
+    misto: VIII, 5, 10
+    vypustka: true
+    original: ita duae voluntates meae, una vetus, alia nova … confligebant inter se atque discordando dissipabant animam meam
+    zpetna: Tahle věta popisuje boj, ne jeho příčinu. Proč stará vůle vyhrává, když nová ví víc?
+  - text: "Už jsem neměl ani tu výmluvu, že pravdu neznám: tu už jsem znal jistě."
+    misto: VIII, 5, 11
+    odstavec: true
+    vypustka: true
+    original: et non erat iam illa excusatio … quia incerta mihi esset perceptio veritatis, iam enim et ipsa certa erat
+    zpetna: "Tady Augustin vyřadí jednu odpověď: nevědomost. Sókratés učil, že kdo ví, co je dobré, ten to udělá. Augustin ví, a neudělá. Co tedy chybí, když ne vědění?"
+  - text: Věděl jsem jistě, že je lepší vydat se tvé lásce než podlehnout vlastní touze; jenže to první se mi líbilo a přesvědčovalo mě, to druhé mě lákalo a drželo.
+    misto: VIII, 5, 12
+    odstavec: true
+    original: ita certum habebam esse melius tuae caritati me dedere quam meae cupiditati cedere, sed illud placebat et vincebat, hoc libebat et vinciebat
+    zpetna: "Blízko: to horší ho drží, protože ho láká. Proč ale láká víc než to, co uznává za lepší? Hledej v první polovině úryvku."
+  - text: "Neměl jsem co odpovědět, jen líná a ospalá slova: „Hned. Už hned. Ještě chvilku.“"
+    misto: VIII, 5, 12
+    original: nisi tantum verba lenta et somnolenta, ‚modo‘, ‚ecce modo‘, ‚sine paululum‘
+    zpetna: Takhle zní odkládání zevnitř a možná ho znáš z vlastního večera. Popisuje ho ale, nevysvětluje. Kde v úryvku stojí, odkud se vzalo?
+  - text: Jenže „hned a hned“ nemělo konce a „ještě chvilku“ se táhlo dlouho.
+    misto: VIII, 5, 12
+    original: sed ‚modo et modo‘ non habebat modum et ‚sine paululum‘ in longum ibat
+    zpetna: Odkládání tu pokračuje den za dnem, ani tahle věta ale neříká proč. Odpověď stojí na samém začátku úryvku.
+duvody:
+  - Říká, odkud se to vzalo.
+  - Popisuje, jak to uvnitř vypadá.
+  - Vyřadí jiné vysvětlení.
+coPlyne: >-
+  Augustin neodkládá proto, že by nevěděl, co je lepší. Drží ho řetěz, který si sám ukoval, článek po článku.
+preklad: Vlastní převod z latiny (J. J. O'Donnell, The Latin Library), s anglickým překladem J. G. Pilkingtona po ruce.
+zdroje: [augustin-vyznani]

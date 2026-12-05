@@ -34,7 +34,7 @@ Platí od celku 11. Hotová antika se podle nich nepřepisuje; to je fáze 5 (`d
 6. V každé cestě je aspoň jedna aktivita z každé čtveřice: vytvoř, spočítej o sobě, zažij, hádej a zjisti.
 7. První čin přijde do 120 slov a první obrazovka je scéna nebo otázka na studenta. Kde je scéna daleko (úředník, královský dvůr), začíná cesta studentem.
 8. Než vznikne pole na psaní, zkusí se z nápadu udělat hra: hádat, skládat, hledat chybu, tvořit s formou (ceník, heslo, dopis, zákon).
-9. Závěr cesty má pokaždé jinou formu (pravidlo, rada kamarádovi, dopis, „dřív a teď“, otázka, kterou si odnáším, místo na škále); vždy otevřený a do deníku.
+9. Závěr cesty má pokaždé jinou formu (pravidlo, rada kamarádovi, dopis, „dřív a teď“, otázka, kterou si odnáším, místo na škále, věta na odchod); vždy otevřený a do deníku. Před psaním závěru vypiš otázky `<ZaverCesty>` všech cest (`grep -rho '<ZaverCesty[^>]*' src/content/cesty`) a vyber formu, která tam ještě není: cesta 10 skončila po jedenácti „pravidlech“ zase pravidlem, ač se její krok sám jmenoval „Věta na odchod“. Forma jiná než pravidlo patří i do pole `zaver` přehledu cesty, aby Návrat, deník a sebehodnocení neříkaly „pravidlo“ (zatím `pravidlo` a `veta`, slova v `src/lib/zaver.ts › SLOVA_ZAVERU`; novou formu tam přidej).
 10. Poslední krok je jedna obrazovka: studentovy odpovědi a kdo stál s ním, jako lístek do deníku. Ostatní zastánci jsou na rozkliknutí.
 11. Portrét má formu podle života (zpověď, dopisy, námitka a odpověď, rozhovor), ne jednu kostru; aspoň jedna hračka na portrét.
 12. Aspoň jednou v cestě totéž znovu po výkladu, aby student viděl vlastní posun; kde to jde, příběh na pokračování přes všechny kroky.

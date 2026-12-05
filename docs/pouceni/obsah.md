@@ -56,6 +56,7 @@ Co se v textu pro studenty nepovedlo: shrnutí pramenů a formulace, stavba celk
   → `skills/atlas-cesta/references/stranky.md`
 - Stránka období neříká o mýtu a filozofii nic jiného než Co je filozofie?: „začali se ptát po důvodech tam, kde dřív stačil příběh“ dělá z příběhu stupeň před rozumem (antika-doplnky, R).
   → `skills/atlas-obdobi/references/obsah-obdobi.md`
+- Výklad scény připisuj osobě z jejího textu u téže scény a citát dataci jeho knihy, ne začátku díla (aréna a O svobodné vůli, celek 11) (→ `skills/atlas-overeni/references/pasti-overeni.md`).
 
 ## Celek
 
@@ -102,6 +103,10 @@ Co se v textu pro studenty nepovedlo: shrnutí pramenů a formulace, stavba celk
 - Čísla ze studie ověř v plném textu sám, ne přes nástroj, který stránku převypráví: repozitáře mívají vedle PDF i holý text a jde stáhnout z autorova Macu (`curl`). Příklad, který zní jako ze studie („sklenice vody po snídani“), porovnej s tím, co ve studii opravdu stojí.
   → `skills/atlas-overeni/references/pasti-overeni.md`
 - U studie s několika pokusy ověř, ze kterého pokusu číslo je a kdo v něm byl: vzorek celé studie (web televizního pořadu) není vzorek pokusu s lístky (Amazon Mechanical Turk).
+  → `skills/atlas-overeni/references/pasti-overeni.md`
+- U sporné události z dějin církve hledej i společný dokument obou stran, který říká, kdo koho a proč: Britannica u rozkolu 1054 píše o vzájemné exkomunikaci papeže a patriarchy, ale papež byl mrtvý a patriarcha vyloučil legáty (deklarace 1965 na vatican.va; celek 11, P6N).
+  → `skills/atlas-overeni/references/pasti-overeni.md`
+- Bibli v ČEP stáhni z Macu `curl` z `obohu.cz/bible/index.php?styl=CEP&k=<kniha>&kap=<kapitola>` (Mk, L, J, Sk, 1K) a čti celou kapitolu; citát, který začíná přímou řečí, vysází blok Citát s dvojitými uvozovkami („„Kdo…“), proto ho ukroj na verš bez úvodní uvozovky (celek 11, P6N).
   → `skills/atlas-overeni/references/pasti-overeni.md`
 - Návrat nemá prameny ani čísla: studie, ze které si případ půjčuje otázku, patří do listu pro učitele.
   → `skills/atlas-cesta/references/bloky-konec.md`

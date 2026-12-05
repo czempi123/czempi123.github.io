@@ -2,7 +2,7 @@
 // na telefonu (větší písmo) ani na notebooku.
 import { test, expect } from '@playwright/test';
 
-const PROFILY = ['sokrates', 'platon', 'aristoteles', 'protagoras', 'epikuros', 'diogenes', 'epiktetos', 'marcus-aurelius'];
+const PROFILY = ['sokrates', 'platon', 'aristoteles', 'protagoras', 'epikuros', 'diogenes', 'epiktetos', 'marcus-aurelius', 'augustin'];
 
 for (const sirka of [390, 1440]) {
   test(`mini mapa: popisky míst se nepřekrývají · ${sirka} px`, async ({ page }) => {
@@ -10,7 +10,7 @@ for (const sirka of [390, 1440]) {
     for (const id of PROFILY) {
       await page.goto(`/osobnost/${id}/`);
       await page.evaluate(() => document.fonts.ready);
-      const mapa = page.locator('.minimapa svg');
+      const mapa = page.locator('.minimapa:not(.minimapa--cteni) svg');
       await mapa.scrollIntoViewIfNeeded();
       const nalezy = await mapa.evaluate((svg) => {
         const ramec = svg.getBoundingClientRect();
@@ -37,7 +37,7 @@ for (const sirka of [390, 1440]) {
 test('mini mapa Epikúra: popisek Kolofónu stojí nad bodem, ostatní vedle něj', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/osobnost/epikuros/');
-  const mapa = page.locator('.minimapa svg');
+  const mapa = page.locator('.minimapa:not(.minimapa--cteni) svg');
   await expect(mapa.locator('g.popisek--nahoru')).toHaveCount(1);
   await expect(mapa.locator('g.popisek--nahoru .nazev')).toHaveText('Kolofón');
   // Čtečka dál slyší všechna místa i s rolemi.
@@ -47,10 +47,10 @@ test('mini mapa Epikúra: popisek Kolofónu stojí nad bodem, ostatní vedle ně
 test('mini mapa: přibližný rok z dat má „asi“, přesný ne', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/osobnost/epiktetos/');
-  const epiktetos = page.locator('.minimapa svg');
+  const epiktetos = page.locator('.minimapa:not(.minimapa--cteni) svg');
   await expect(epiktetos.locator('g.popisek', { hasText: 'Níkopolis' })).toContainText('působení asi 93');
   await page.goto('/osobnost/marcus-aurelius/');
-  const marcus = page.locator('.minimapa svg');
+  const marcus = page.locator('.minimapa:not(.minimapa--cteni) svg');
   await expect(marcus.locator('g.popisek', { hasText: 'Carnuntum' })).toContainText('vojenské tažení asi 172');
   await expect(marcus.locator('g.popisek', { hasText: 'Řím' })).toContainText('narození 121');
   await expect(marcus.locator('g.popisek', { hasText: 'Řím' })).not.toContainText('asi');
@@ -110,7 +110,7 @@ test('Doba a lidé: spor na dálku nestojí pod „Znali se a přeli se“', asy
   await expect(skupina('S kým se přel na dálku')).toContainText('přel se s jeho učením');
   await expect(skupina('S kým se přel na dálku')).not.toContainText('polemizoval');
   for (const misto of ['Stageira', 'Athény', 'Assos', 'Lesbos', 'Pella', 'Chalkis']) {
-    await expect(page.locator('.minimapa svg g.popisek', { hasText: misto })).toHaveCount(1);
+    await expect(page.locator('.minimapa:not(.minimapa--cteni) svg g.popisek', { hasText: misto })).toHaveCount(1);
   }
   await page.goto('/osobnost/sokrates/');
   await expect(skupina('Kdo se s ním přel později')).toContainText('Aristotelés');

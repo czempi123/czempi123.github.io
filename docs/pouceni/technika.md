@@ -95,6 +95,8 @@ Co se nepovedlo v kódu, testech, skriptech a nástrojích: rozvržení a pohyb,
 - Komponenta s vlastním `<svg>` v tlačítkách (dřív `mapa/Mince.svelte`): lokátor `svg:visible` v ostrovu s mincemi v tlačítkách chytí i je a přísný Playwright spadne. Kresbu hledej podle její třídy (`svg.osa__kresba:visible`; interaktivita-v2, K1).
   → `skills/atlas-komponenta/references/pasti-testu.md`
 - Restartovaný `npm run dev` vracel 500 na každé stránce (`kamDal` undefined, „perex chybí“): stará mezipaměť obsahu bez výchozích hodnot schématu. Pomohlo `npm run dev -- --force`; sestavení (`npm run build`) tím netrpí (interaktivita-v2, K1).
+- Náhled `npm run dev` může nést starý obsah i po restartu s `--force`: smaž `.astro/data-store.json` a ověř v náhledu, co autor uvidí (→ `skills/atlas-komponenta/references/pasti-nastroju.md`).
+- Skript komponenty nesmí ani nepřímo importovat `src/lib/mapa.ts` (`node:fs`): sestavení to vytřese, náhled `npm run dev` spadne; skript ověř i v náhledu (→ `skills/atlas-komponenta/references/pasti-ostrovu.md`).
   → `skills/atlas-komponenta/references/pasti-nastroju.md`
 - `onDestroy` v ostrovu běží i při sestavení (SSR): `cancelAnimationFrame` v něm shodil sestavení stránky `/mapa`. Úklid po `requestAnimationFrame` patří do funkce, kterou vrací `onMount` (interaktivita-v2, K2).
   → `skills/atlas-komponenta/references/pasti-ostrovu.md`
@@ -184,3 +186,5 @@ Co se nepovedlo v kódu, testech, skriptech a nástrojích: rozvržení a pohyb,
   → `skills/atlas-komponenta/references/video.md`
 - Konec videa ze zpráv přehrávače ber jen jednou a jen po přehrávání (stav 1 nebo 3): po `onStateChange` 0 chodí i `infoDelivery` s `playerState: 0` a úvodní `initialDelivery` nese stav, který nic neznamená. Logika je v `src/lib/video.ts › poZprave` (film-0, Uzavření).
   → `skills/atlas-komponenta/references/video.md`
+- Nové pole bloku s výchozí hodnotou čti v ostrovu tak, aby chybějící pole znamenalo výchozí chování (`!== false`): mezipaměť obsahu drží nezměněné YAML bez něj (→ `skills/atlas-komponenta/references/caste-pasti.md`).
+- Vrstvu s `pointer-events: none` kontrola překryvu nepočítá jako lištu a polohu lepkavého prvku po posunu měř v `expect.poll` (→ `skills/atlas-komponenta/references/pasti-testu.md`).

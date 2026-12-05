@@ -16,6 +16,7 @@ const STRANKY: { cesta: string; nazev: string; nadpis: RegExp; preskocit?: strin
   { cesta: '/osobnost/diogenes/', nazev: 'diogenes', nadpis: /Diogenés/ },
   { cesta: '/osobnost/epiktetos/', nazev: 'epiktetos', nadpis: /Epiktétos/ },
   { cesta: '/osobnost/marcus-aurelius/', nazev: 'marcus-aurelius', nadpis: /Marcus Aurelius/ },
+  { cesta: '/osobnost/augustin/', nazev: 'augustin', nadpis: /Augustin/ },
   { cesta: '/osobnost/seneca/', nazev: 'seneca', nadpis: /Seneca/ },
   { cesta: '/osobnost/herakleitos/', nazev: 'herakleitos', nadpis: /Hérakleitos/ },
   { cesta: '/osobnost/parmenides/', nazev: 'parmenides', nadpis: /Parmenidés/ },
@@ -65,6 +66,7 @@ for (const s of STRANKY) {
 
         await expect(page.locator('h1')).toContainText(s.nadpis);
         // Režim odpovídá nastavení systému (papír --papir ve dne a v nočním zápisníku).
+        // Stránka s náladou (Augustin, K3) míchá papír jen v kapitolách; na začátku stránky je papír z tokenů.
         const pozadi = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
         expect(pozadi).toBe(rezim === 'light' ? 'rgb(239, 237, 230)' : 'rgb(29, 27, 24)');
         // Žádné vodorovné posouvání stránky.

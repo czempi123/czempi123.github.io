@@ -6,6 +6,56 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 5. 12. 2026: Opravy po revizi celku 11 (krok O)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Cesta 10 končí větou na odchod („Parta řekne „Pojďme!“ a ty nechceš. Jakou větou odejdeš?“), ne pravidlem. Přehled cesty má nové pole `zaver: veta` (výchozí `pravidlo`); podle něj Návrat, nabídka v deníku a sebehodnocení mluví o „větě“ (`src/lib/zaver.ts › SLOVA_ZAVERU`) | Pravidlo pestrosti 9; odpověď 3 po R. Pole místo textu v každém bloku: forma závěru je vlastnost cesty a další formy přibudou jedním řádkem ve slovech |
+| Id zápisu `cesta10-moje-pravidlo` zůstává | Přejmenování by smazalo vazbu na zápisy, které už v deníku jsou; id student nevidí |
+| Na telefonu leží pod lištou Mapy při čtení pás papíru na celou šířku až ke spodní liště; s lištou ustoupí | Odpověď 5 po R: řádek textu se neusekne vedle lišty |
+| Aréna končí Augustinovým vlastním výkladem z VI, 8, 13 včetně „a ne na Boha“; O svobodné vůli se datuje 388 až asi 395 a „mladý Augustin“ z textu zmizel | Odpovědi 1 a 2 po R; latina ověřena v O (podklady › e, řádek 7) |
+
+## 4. 12. 2026: Mapa při čtení a nálada stránky (celek 11, K3)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Mapa při čtení je režim mini mapy (`MiniMapa.astro`, vlastnost `cteni`), ne druhá mapa: stejný výřez a sdílený obrys jako v Době a lidech, ale jen místa kapitol, název jen u čteného místa a oblouky mezi kapitolami (`obloukTrasy` sdílený s trasami mini mapy) | Nic se nepíše dvakrát a stránka nenese druhý obrys pobřeží; v mapě široké 268 px by stálé popisky všech míst nešly přečíst |
+| Ukáže se u každého portrétu a profilu jedné osoby, který má aspoň dvě napsané kapitoly s místem a rokem; společný profil (dvojice) zatím ne | Mapa s jedním bodem nic neukazuje; dvojice by potřebovala dvě barvy cest a zatím ji nikdo nemá |
+| Notebook od 1100 px: mapa lepkavě vpravo vedle sloupce; kde se vedle středového sloupce nevejde (asi do 1300 px), posune se sloupec doleva. S koncem poslední kapitoly mapa odjede nahoru | Sloupec zůstává středem stránky, kde je místo; široké oddíly (Doba a lidé) mapa nikdy nepřekryje |
+| Telefon a užší okno: lišta s číslem kapitoly, místem a rokem nad spodní lištou, jen když se čte kapitola; ustoupí, když pod ní leží blok nebo kresba; mapu rozbalí klepnutí | Zadání: lišta nesmí zakrýt tlačítka bloků; Obsah nahoře už kapitolu jmenuje, lišta přidává místo a rok |
+| Tužka dotáhne trasu jen při čtení dopředu; při couvání a omezeném pohybu stojí hotová | Pohyb odpovídá na čin studenta (posun dál), couvání nemá vypadat jako nová cesta |
+| Nálada mění papír, list a tužku přes `color-mix` mezi čistou hodnotou a hodnotou nálady (tokeny `--papir-nalada`, `--list-nalada`, `--tuzka-nalada`), po krocích 0,02. Ve dne tmavne, v noci se zesvětlí. V Klidném režimu a v tisku nic | Kontrast AA všech inkoustů na papíře i listu nálady hlídá test tokenů; tmavší noční papír by nebyl vidět, proto se v noci jas mění obráceně; Klidný režim je čistý papír |
+| Ve dne je nejtemnější papír jen o stupeň tmavší (`#E5DFD3`); na notebooku navíc tmavnou okraje okna kolem textu (vrstva nad stránkou s `mix-blend-mode` násobit, v noci rozjasnit; uprostřed průhledná, skript mění jen její průhlednost) | Víc pod textem nedovolí kontrast popisků, inkoustů období a per; okraje nesou náladu tam, kde text neleží (autor 4. 12. 2026: tmavnutí nebylo vidět) |
+| Místa na Mapě při čtení přibývají s příběhem: místo, kam čtení ještě nedošlo, na mapě není | Autor 4. 12. 2026: mapa se má plnit, jak příběh postupuje |
+
+## 4. 12. 2026: Portrét jako jeden příběh, pole pro Mapu při čtení a náladu (celek 11, P9)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Stránka osobnosti má volitelné pole `myslenka` (ústřední myšlenka jednou větou) a kapitola volitelná pole `misto` (id z `mista.yaml`, jedno z míst osoby), `rok` a `nalada` (0 světlá až 1 nejtemnější). Schéma je v `src/lib/osobnost-schema.ts`, hlídá ho `tests/data/osobnosti.test.ts` | Odpověď 3 po připomínkách (pole `myslenka`); Mapa při čtení a nálada stránky (K3) potřebují místo, rok a náladu kapitoly z dat, ne z textu |
+| Nálada je buď u všech kapitol stránky, nebo u žádné; místo kapitoly musí mít i rok | Nálada se mění plynule mezi kapitolami a lišta Mapy při čtení ukazuje místo s rokem |
+| Augustinův portrét drží šest kapitol: obrat (Victorinus, úředníci v Trevíru) nese kapitola Zahrada, ne nová kapitola | Skill `atlas-osobnost`: portrét má 4 až 6 kapitol; oba příběhy se Augustin dozvěděl těsně před zahradou a Ponticianus přišel týž den |
+| Slova lidí, o kterých Augustin vypráví (Victorinus, úředník v Trevíru), a zosobněné hlasy zvyku jsou v portrétu nepřímou řečí, ne citátem | `CLAUDE.md` › přímá řeč jen jako citát z pramene; autorova připomínka 3. 12. (krátká slova postavy do věty, ne citát bokem) |
+
+## 2. 12. 2026: Augustin v datech, lidé tradice a shluky na mini mapě (celek 11, P7)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Osoba má pole `nabozenstvi` (id stránek tradic), stránka tradice z něj skládá oddíl Lidé v atlasu (`LideTradice.astro`) a medailonek z něj vede v Kam dál na tradici; `tradice` zůstává civilizace | `tradice: zapadni` by na křesťanství přivedla každou západní osobu a nese ji herna; seznam v MDX by se s každým celkem rozcházel s daty (podklady krestanstvi.md › f, odpověď 1 po P6N) |
+| Místa, jejichž popisky se na mini mapě potkají i po rozmístění a leží blíž než 60 jednotek výřezu, mají jeden společný popisek se jmény od severu k jihu, bez rolí a roků (`popiskyMist` v `src/lib/mapa.ts`) | Thagaste, Madaura a Hippo leží do 90 km od sebe: tři popisky s rolemi se nevejdou při žádném výřezu; role a roky nese popis mapy pro čtečku a Přehrát život. Hotové stránky antiky se nemění (jejich popisky se nepotkají) |
+| Stránka období, jejíž rok mapy leží i v okně jiného období (410 v obdobích 2 a 3), dá do odkazu `obdobi=` | Jinak by Mapa a čas ze stránky Středověk otevřela Helenismus a Řím |
+
+## 2. 12. 2026: Úryvek s otázkou, Řetěz a Volba bez ukládání (celek 11, K1)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Odpovědi v plánu celku 11 › Co rozhodnout po P6 a po P6N zůstaly prázdné: platí doporučení (u bodů 2 po P6N a 12 po P6, stahování obrázků, souhlas není a nic se nestáhlo) | Pravidlo plánu: prázdná odpověď znamená souhlas s doporučením |
+| **Úryvek s otázkou je nový blok** (druh `uryvek`): věty jako prvky s rolí button v toku odstavce, ne `<button>` | Tlačítko se přes řádek nezalomí; věta musí téct jako text i na 390 px (podklady celek 11 › d) |
+| Proč zrovna tahle? se ptá **až po potvrzení první věty** a věty se do odpovědi nedají měnit | Důvody nabídnuté před potvrzením by napovídaly, které věty odpovídají (atlas-komponenta › Nic neodkrývej dřív) |
+| Do deníku jde jen první potvrzená věta; důvod a další zkoušené věty jen do stavu bloku | Podklady › d: pro Návrat a „dřív a teď“ stačí první volba |
+| **Volba s `ukladat: false` neukládá vůbec nic**, ani stav bloku: po obnovení stránky začne znovu | Odpověď 8 po P6: citlivá Volba se nikde neukládá ani nesčítá; i stav bloku je v exportu deníku. Pravidlo „každé zastavení vydrží obnovení“ tu ustupuje soukromí |
+| Řetěz je kresba s posuvníkem (student přidává články chtění, touha, zvyk, nutnost; až nutnost se zachytí o kůl), sám se hýbe jen člověk natahující se ke dveřím | Hračka cesty 10 (pravidlo pestrosti 1, odpověď 5 po P6): student řetěz skládá sám, pohyb jen ukazuje, že táhne marně |
+
 ## 29. 11. 2026: Odpovědi k plánu středověku (krok Z)
 
 | Rozhodnutí | Důvod |

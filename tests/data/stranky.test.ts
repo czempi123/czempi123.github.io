@@ -96,7 +96,9 @@ describe('odkazy na období a směry jen na stránky, které jsou', () => {
       } else expect(a).toBe(`/lide/#obdobi-${ob.id}`);
     }
     expect(adresaObdobi(1, stranky)).toBe('/obdobi/pocatky-a-klasicke-recko/');
-    expect(adresaObdobi(3, stranky)).toBe('/lide/#obdobi-3');
+    // Celek 11, K2: středověk má stránku, renesance zatím ne.
+    expect(adresaObdobi(3, stranky)).toBe('/obdobi/stredovek/');
+    expect(adresaObdobi(4, stranky)).toBe('/lide/#obdobi-4');
   });
 
   it('štítek směru je odkaz jen u směru se stránkou', () => {

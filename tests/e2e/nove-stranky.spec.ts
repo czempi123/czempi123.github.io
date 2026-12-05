@@ -7,6 +7,8 @@ import AxeBuilder from '@axe-core/playwright';
 const STRANKY = [
   { adresa: '/obdobi/pocatky-a-klasicke-recko/', h1: 'Počátky a klasické Řecko.', oddily: ['Co se dělo', 'Otázky doby', 'Lidé a směry', 'Cesty', 'Na mapě'] },
   { adresa: '/obdobi/helenismus-a-rim/', h1: 'Helenismus a Řím.', oddily: ['Co se dělo', 'Otázky doby', 'Lidé a směry', 'Cesty', 'Na mapě'] },
+  // Celek 11, K2: Středověk zatím bez lidí a cest (Augustin přibude v P7, cesta 10 v P8); oddíly doplní P8.
+  { adresa: '/obdobi/stredovek/', h1: 'Středověk.', oddily: ['Co se dělo', 'Otázky doby'] },
   { adresa: '/smer/stoicismus/', h1: 'Stoicismus.', oddily: ['Ztroskotání a knihkupectví', 'Tři myšlenky', 'Kdo u koho se učil', 'S kým se přeli'] },
   { adresa: '/smer/epikureismus/', h1: 'Epikureismus.', oddily: ['Škola za plotem', 'Tři myšlenky', 'Kdo u koho se učil', 'S kým se přeli'] },
   { adresa: '/smer/kynismus/', h1: 'Kynismus.', oddily: ['Hůl a hlava', 'Tři myšlenky', 'Kdo u koho se učil', 'S kým se přeli'] },
@@ -18,6 +20,9 @@ const STRANKY = [
   { adresa: '/argumentacni-klamy/', h1: 'Argumentační klamy a manipulace.', oddily: ['Triky na lidi', 'Triky s myšlenkou', 'Věta s cizím jménem', 'Proč?'] },
   { adresa: '/nabozenstvi/', h1: 'Co je náboženství?', oddily: ['Posvátné, mýtus, rituál, společenství', 'Jak náboženství zkoumá věda', 'Tradice'] },
   { adresa: '/nabozenstvi/judaismus/', h1: 'Judaismus.', oddily: ['Tóra a smlouva', 'Exil a rozptýlení', 'Rabínská tradice', 'Víra a filozofie', 'Kde a kdy'] },
+  // Celek 11, P6N: křesťanství ze šablony tradice (scéna Areopag, Volba, Roztřiď, pět oddílů, mapka);
+  // P7: Lidé v atlasu z pole `nabozenstvi` (LideTradice).
+  { adresa: '/nabozenstvi/krestanstvi/', h1: 'Křesťanství.', oddily: ['Ježíš z Nazaretu', 'Kdo je můj bližní?', 'Od hrstky k říši', 'Jedna církev, nebo dvě?', 'Víra a filozofie', 'Lidé v atlasu', 'Kde a kdy'] },
   // Pojmy (design-v2, krok P): stránka pojmu se všemi oddíly a seznam pojmů bez Pramenů (prameny má každý pojem).
   { adresa: '/pojem/ctnost/', h1: 'Ctnost.', oddily: ['Odkud je slovo', 'U koho co', 'Ze života', 'Kde v atlasu stojí'] },
   { adresa: '/pojmy/', h1: 'Slova, která unesou víc.', oddily: [], bezPramenu: true },
@@ -99,10 +104,44 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   await expect(page.getByRole('link', { name: /Otevřít Mapu a čas v roce 399/ })).toHaveAttribute('href', '/mapa/?rok=-399&osoba=sokrates');
   // Kam dál: období 2 má stránku.
   await expect(page.getByRole('navigation', { name: 'Kam dál' }).getByRole('link').first()).toHaveAttribute('href', '/obdobi/helenismus-a-rim/');
-  // Období 2 nemá Mezitím jinde a Kam dál na období 3 je jen „připravujeme“.
+  // Období 2 nemá Mezitím jinde; Kam dál vede na stránku středověku sám, bez čárkování (celek 11, K2).
   await page.goto('/obdobi/helenismus-a-rim/');
   await expect(page.locator('.jinde')).toHaveCount(0);
-  await expect(page.getByRole('navigation', { name: 'Kam dál' })).toContainText('Období 3 · připravujeme');
+  const kamDal2 = page.getByRole('navigation', { name: 'Kam dál' });
+  await expect(kamDal2.getByRole('link', { name: /Středověk/ })).toHaveAttribute('href', '/obdobi/stredovek/');
+  await expect(kamDal2).not.toContainText('připravujeme');
+  // Středověk: kotvy od vyplenění Říma po černou smrt, Mezitím jinde, Kam dál na období 4 je jen „připravujeme“.
+  await page.goto('/obdobi/stredovek/');
+  await expect(page.locator('.osa-udalosti li')).toHaveCount(8);
+  await expect(page.locator('.osa-udalosti li').first()).toContainText('Gótové vyplení Řím');
+  await expect(page.locator('.osa-udalosti li').last()).toContainText('Černá smrt v Evropě');
+  await expect(page.locator('.jinde')).toContainText('Šankara');
+  await expect(page.getByRole('navigation', { name: 'Kam dál' })).toContainText('Období 4 · připravujeme');
+  // S Augustinem v datech (celek 11, P7) má období lidi: Kam dál vede na Lidi a směry a do Mapy a času.
+  // Rok 410 leží i v okně období 2, proto adresa nese obdobi=3 (jinak by mapa otevřela Helenismus a Řím).
+  const kamDal3 = page.getByRole('navigation', { name: 'Kam dál' });
+  await expect(kamDal3.getByRole('link')).toHaveCount(2);
+  await expect(kamDal3.getByRole('link', { name: /Mapa a čas/ })).toHaveAttribute('href', '/mapa/?rok=410&obdobi=3&osoba=augustin');
+  // S Augustinovým portrétem má období Lidi a směry a mapu stránky.
+  await expect(page.locator('#lide-a-smery').getByRole('link', { name: /Augustin/ })).toHaveAttribute('href', '/osobnost/augustin/');
+  await expect(page.getByRole('link', { name: /Otevřít Mapu a čas v roce 410/ })).toHaveAttribute('href', '/mapa/?rok=410&obdobi=3&osoba=augustin');
+});
+
+test('křesťanství: Lidé v atlasu z pole nabozenstvi, Augustin odkazem na portrét; portrét vede zpět na křesťanství', async ({ page }) => {
+  await page.goto('/nabozenstvi/krestanstvi/');
+  const lide = page.locator('#lide');
+  await expect(lide.getByRole('link')).toHaveCount(1);
+  await expect(lide.getByRole('link', { name: /Augustin/ })).toHaveAttribute('href', '/osobnost/augustin/');
+  await expect(lide).toContainText('354–430');
+  await expect(page.locator('#cirkev').getByRole('link', { name: 'Augustin' })).toHaveAttribute('href', '/osobnost/augustin/');
+  // Judaismus LideTradice nemá: Filón tam dál stojí jen v textu.
+  await page.goto('/nabozenstvi/judaismus/');
+  await expect(page.locator('#lide')).toHaveCount(0);
+  await page.goto('/osobnost/augustin/');
+  await expect(page.getByRole('navigation', { name: 'Kam dál' }).getByRole('link', { name: /Křesťanství/ })).toHaveAttribute('href', '/nabozenstvi/krestanstvi/');
+  // Filón (medailonek) vede na judaismus z pole nabozenstvi.
+  await page.goto('/osobnost/filon-alexandrijsky/');
+  await expect(page.getByRole('navigation', { name: 'Kam dál' }).getByRole('link', { name: /Judaismus/ })).toHaveAttribute('href', '/nabozenstvi/judaismus/');
 });
 
 test('stránka směru: rodokmen z dat a Stoický týden jako Zkus to žít', async ({ page }) => {
@@ -122,7 +161,8 @@ test('odkazy na nové stránky: Domů, Lidé a směry, otázky, medailonek, drob
   const pas = page.getByRole('navigation', { name: 'Osm období' });
   await expect(pas.getByRole('link', { name: /Počátky a klasické Řecko/ })).toHaveAttribute('href', '/obdobi/pocatky-a-klasicke-recko/');
   await expect(pas.getByRole('link', { name: /Helenismus a Řím/ })).toHaveAttribute('href', '/obdobi/helenismus-a-rim/');
-  await expect(pas.getByRole('link')).toHaveCount(2);
+  await expect(pas.getByRole('link', { name: /Středověk/ })).toHaveAttribute('href', '/obdobi/stredovek/');
+  await expect(pas.getByRole('link')).toHaveCount(3);
   await expect(page.locator('.na-zacatek').getByRole('link', { name: 'Co je filozofie?' })).toHaveAttribute('href', '/co-je-filozofie/');
   await expect(page.locator('.na-zacatek').getByRole('link', { name: 'Co je náboženství?' })).toHaveAttribute('href', '/nabozenstvi/');
 

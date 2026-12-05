@@ -899,6 +899,20 @@ html:active-view-transition-type(kratky)::view-transition-new(root) { z-index: 0
    poznámky pojmů na okraji tiskem (Pojem.astro). Kresby s pohybem a vlastní pohyb bloků zůstávají: spouští je
    student. Omezený pohyb systému (výš) vypíná všechno navíc. Dvojitý atribut drží váhu nad tmavým režimem. */
 :root[data-klidny][data-klidny] { --tecka: transparent; --natoceni: 0; }
+
+/* ─── Nálada stránky (celek 11, K3) ──────────────────────────────────────────────────────────────────────────
+   Stránka osobnosti, jejíž kapitoly mají náladu (src/components/osobnost/NaladaStranky.astro), dá <html> atribut
+   data-nalada a proměnnou --nalada (0 až 1) podle polohy čtení. Papír, list a tužka se míchají mezi čistou
+   hodnotou a hodnotou nálady (tokens.css); ve dne tmavnou, v noci se zesvětlí. Okraje okna na notebooku nese
+   vrstva v NaladaStranky.astro. V Klidném režimu a v tisku nic.
+   Trojitý atribut drží váhu nad tmavým režimem. */
+@media screen {
+  :root[data-nalada][data-nalada]:not([data-klidny]) {
+    --papir: color-mix(in srgb, var(--papir-nalada) calc(var(--nalada, 0) * 100%), var(--papir-cisty));
+    --list: color-mix(in srgb, var(--list-nalada) calc(var(--nalada, 0) * 100%), var(--list-cisty));
+    --tuzka: color-mix(in srgb, var(--tuzka-nalada) calc(var(--nalada, 0) * 100%), var(--tuzka-cisty));
+  }
+}
 ::view-transition-group(list-ohyb),
 ::view-transition-old(list-ohyb),
 ::view-transition-new(list-ohyb) { animation-name: none; }

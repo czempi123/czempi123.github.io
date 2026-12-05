@@ -23,7 +23,17 @@
 - { id: pontus-euxinus, nazev: Pontus Euxinus, dnes: Černé moře, druh: more, obdobi: [2], souradnice: [34.0, 43.2], zdroj: britannica-black-sea }
 - { id: egejske-more-2, nazev: Egejské moře, druh: more, obdobi: [2], souradnice: [25.0, 38.6], zdroj: britannica-ionia }
 - { id: galie, nazev: Galie, dnes: Francie, druh: krajina, obdobi: [2], souradnice: [2.5, 46.8], zdroj: britannica-gaul }
-- { id: italie, nazev: Itálie, druh: krajina, obdobi: [2], souradnice: [13.4, 42.6], zdroj: sep-seneca }
+- { id: italie, nazev: Itálie, druh: krajina, obdobi: [2, 3], souradnice: [13.4, 42.6], zdroj: sep-seneca }
 - { id: recko, nazev: Řecko, druh: krajina, obdobi: [2], souradnice: [21.9, 39.6], zdroj: sep-epicurus }
 - { id: asie, nazev: Asie, dnes: západ Turecka, druh: krajina, obdobi: [2], souradnice: [29.2, 38.9], zdroj: britannica-asia-provincie }
 - { id: egypt, nazev: Egypt, druh: krajina, obdobi: [2], souradnice: [30.5, 27.5], zdroj: sep-plotinus }
+
+# Období 3: Středověk (celek 11, P7). Moře a krajiny, které nesou celky 11 až 15: Afrika (Augustin), Itálie (výš;
+# Augustin, Boëthius), Al-Andalus (Averroes, Maimonides), Byzantská říše (rozkol 1054), Francie (Abelárd, Paříž), Anglie (Anselm).
+- { id: stredozemni-more-3, nazev: Středozemní moře, druh: more, obdobi: [3], souradnice: [19.5, 34.0], zdroj: britannica-cyrenaica }
+- { id: cerne-more, nazev: Černé moře, druh: more, obdobi: [3], souradnice: [34.0, 43.2], zdroj: britannica-black-sea }
+- { id: afrika, nazev: Afrika, dnes: Tunisko a Alžírsko, druh: krajina, obdobi: [3], souradnice: [8.5, 33.2], zdroj: sep-augustine }
+- { id: al-andalus, nazev: Al-Andalus, dnes: jih Španělska, druh: krajina, obdobi: [3], souradnice: [-3.5, 38.6], zdroj: sep-ibn-rushd }
+- { id: byzantska-rise, nazev: Byzantská říše, druh: krajina, obdobi: [3], souradnice: [33.5, 39.0], zdroj: sep-byzantine-philosophy }
+- { id: francie, nazev: Francie, druh: krajina, obdobi: [3], souradnice: [2.5, 46.8], zdroj: sep-abelard }
+- { id: anglie, nazev: Anglie, druh: krajina, obdobi: [3], souradnice: [-1.2, 51.6], zdroj: sep-anselm }

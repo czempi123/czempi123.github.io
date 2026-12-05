@@ -18,6 +18,12 @@
   --plocha: #F8F6F1;      /* vystouplé: lístek cesty, možnost, vedlejší tlačítko */
   --plocha-m: #F3F1EB;    /* malé vystouplé: Můj deník, zpět, přepínač */
   --listek: #F6EFD9;      /* lístek pojmu, lístek zpětné vazby, poznámka na okraji */
+  /* Nálada stránky (celek 11, K3; NaladaStranky.astro): papír a list v nejtemnější kapitole (nálada 1). Stránka
+     s náladou je s čistým papírem, listem a tužkou (--papir-cisty, --list-cisty, --tuzka-cisty) míchá podle polohy čtení (global.css › Nálada).
+     Ve dne papír tmavne, v noci se naopak zesvětlí; všechen text na nich drží AA (tests/data/kontrast.test.ts). */
+  --papir-cisty: #EFEDE6; --list-cisty: #FBFAF6;
+  --papir-nalada: #E5DFD3; --list-nalada: #ECE6D9; --tuzka-cisty: #8A8277; --tuzka-nalada: #7A7266;
+  --nalada-okraj: #7A6A55; --nalada-mix: multiply; /* okraje okna na notebooku v nejtemnější kapitole (násobí) */
   --linka: #D8D1C3;       /* řádky pole, perforace, dělicí linky; nikdy jediná hranice ovládání */
   --tuzka: #8A8277;       /* jen hranice (3 : 1): vlnovka pojmu, linka pole, čárkovaný okraj zakázaného */
   --ink: #24211D;         /* nadpisy, text, hlavní tlačítko, rámeček fokusu */
@@ -151,6 +157,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --papir: #1D1B18; --tecka: #36322C; --list: #2A2723; --plocha: #27241F; --plocha-m: #23211D; --listek: #3A3426;
+    --papir-cisty: #1D1B18; --list-cisty: #2A2723; --papir-nalada: #322D27; --list-nalada: #3A342C; --tuzka-cisty: #8C8476; --tuzka-nalada: #8C8476; --nalada-okraj: #5A4C3A; --nalada-mix: screen;
     --linka: #3D3832; --tuzka: #8C8476; --ink: #EEE8DD; --ink-2: #D3CBBE; --ruka: #C6BDAE; --ink-3: #A89F90;
     --na-inkoustu: #1D1B18;
     --pero-modra: #9DB7F5; --pero-fialova: #D2A6EE; --pero-sepiova: #E0AE7C; --cervena-tuzka: #F08A7E;
@@ -181,6 +188,7 @@
 
 :root[data-theme='dark'] {
   --papir: #1D1B18; --tecka: #36322C; --list: #2A2723; --plocha: #27241F; --plocha-m: #23211D; --listek: #3A3426;
+  --papir-cisty: #1D1B18; --list-cisty: #2A2723; --papir-nalada: #322D27; --list-nalada: #3A342C; --tuzka-cisty: #8C8476; --tuzka-nalada: #8C8476; --nalada-okraj: #5A4C3A; --nalada-mix: screen;
   --linka: #3D3832; --tuzka: #8C8476; --ink: #EEE8DD; --ink-2: #D3CBBE; --ruka: #C6BDAE; --ink-3: #A89F90;
   --na-inkoustu: #1D1B18;
   --pero-modra: #9DB7F5; --pero-fialova: #D2A6EE; --pero-sepiova: #E0AE7C; --cervena-tuzka: #F08A7E;

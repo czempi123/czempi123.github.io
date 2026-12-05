@@ -1,0 +1,53 @@
+---
+// Lidé v atlasu: osoby, které se hlásily k tradici (pole `nabozenstvi` v lide.yaml) a mají stránku, seřazené
+// podle narození. Karta jako v Lidech období: razítko, jméno, roky a věta „kdo“. Bez lidí se oddíl neukáže;
+// další lidé přibudou s celky sami, MDX se nemění (celek 11, P7; podklady krestanstvi.md › f).
+// Použití v MDX: <LideTradice tradice={props.tradice} />
+import RazitkoCloveka from '../ui/RazitkoCloveka.astro';
+import { data } from '../../lib/data';
+import { zivot } from '../../lib/casy';
+import { nezlomitelne } from '../../lib/sazba.js';
+import { lideTradice } from '../../lib/lide-tradice';
+import { adresaStranekOsob } from '../../lib/stranky-osob';
+import { ODDIL_LIDE_TRADICE } from '../../lib/stranky';
+
+interface Props { tradice: string }
+const { tradice } = Astro.props;
+const adresa = await adresaStranekOsob();
+const lide = lideTradice(data.lide, tradice, (id) => !!adresa(id));
+const { kotva, nazev } = ODDIL_LIDE_TRADICE;
+---
+{lide.length > 0 && (
+  <section class="lide-tradice ctenarsky" id={kotva} aria-labelledby={`${kotva}-nadpis`} data-oddil={nazev}>
+    <h2 class="t-h2 lide-tradice__nadpis" id={`${kotva}-nadpis`} tabindex="-1">{nazev}</h2>
+    <ul class="lide-tradice__seznam">
+      {lide.map((l) => (
+        <li>
+          <a class="clovek" href={adresa(l.id)}>
+            <RazitkoCloveka osoba={l} velikost={64} />
+            <span class="clovek__text">
+              <span class="clovek__jmeno">{l.jmeno}</span>
+              <span class="t-popisek clovek__roky">{zivot(l)}</span>
+              <span class="clovek__kdo">{nezlomitelne(l.kdo)}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .lide-tradice { margin: var(--s-9) auto var(--s-7); }
+  .lide-tradice__nadpis { margin: 0 0 var(--s-5); }
+  .lide-tradice__nadpis:focus { outline: none; }
+  .lide-tradice__nadpis:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .lide-tradice__seznam { display: grid; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+  .clovek { display: flex; align-items: flex-start; gap: var(--s-4); color: var(--ink); text-decoration: none; min-height: var(--dotyk); }
+  .clovek:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .clovek__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 4px; }
+  .clovek__jmeno { font-size: 21px; line-height: 1.25; }
+  .clovek:hover .clovek__jmeno { text-decoration: underline; text-decoration-color: var(--tuzka); text-decoration-thickness: 1.5px; text-underline-offset: 0.15em; }
+  .clovek__roky { color: var(--ink-2); }
+  .clovek__kdo { font-size: 16px; line-height: 1.45; color: var(--ink-2); margin-top: var(--s-1); }
+</style>

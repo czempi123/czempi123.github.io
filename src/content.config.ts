@@ -9,41 +9,14 @@ import { Tyden } from './lib/tydny-schema';
 import { DoHodiny } from './lib/do-hodiny';
 import { ObdobiStranka, Smer, Pokus, Uvod, Nabozenstvi, OdkazKamDal } from './lib/stranky-schema';
 import { Pojem } from './lib/pojmy';
+import { Osobnost } from './lib/osobnost-schema';
 
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const obdobi = z.number().int().min(1).max(8);
 const otazka = z.number().int().min(1).max(10);
 const vsechny = (slozka: string) => glob({ pattern: '**/[^_]*.{md,mdx}', base: `./src/content/${slozka}` });
 
-const osobnosti = defineCollection({
-  loader: vsechny('osobnosti'),
-  schema: z.object({
-    /** id osoby v src/data/lide.yaml */
-    osoba: id,
-    /**
-     * Další osoby téže stránky (společný profil Kratéta a Hipparchie: `dalsi: [hipparchia]`).
-     * Hlavní osoba (`osoba`) dává stránce období a pořadí; adresu všech osob skládá adresaOsoby (src/lib/adresa-osoby.ts).
-     */
-    dalsi: z.array(id).optional(),
-    nadtitulek: z.string(),
-    /** titulek bez tečky, např. „Sókratés“ */
-    titulek: z.string(),
-    /** pointa titulku, vysází se kurzívou („Muž, který se ptal.“) */
-    pointa: z.string(),
-    /** hlavní citát stránky (id v zdroje.yaml) */
-    citat: id.optional(),
-    kapitoly: z.array(
-      z.object({
-        cislo: z.string().regex(/^\d{2}$/),
-        kotva: id,
-        nazev: z.string(),
-        /** hotovo = napsaná v tomto souboru; osnova = zatím jen plán */
-        stav: z.enum(['hotovo', 'osnova']),
-        osnova: z.string().optional(),
-      }),
-    ),
-  }),
-});
+const osobnosti = defineCollection({ loader: vsechny('osobnosti'), schema: Osobnost });
 
 /** Směry: štítek v Lidech a směrech; směr s perexem má stránku /smer/<id>/ (src/lib/stranky-schema.ts). */
 const smery = defineCollection({ loader: vsechny('smery'), schema: Smer });
@@ -109,6 +82,11 @@ const cesty = defineCollection({
      * Sestavení se zastaví, když blok nestojí v některém dřívějším kroku téže cesty (zacatekCesty v src/lib/cesty.ts).
      */
     zacatek: id.optional(),
+    /**
+     * Co student na konci cesty napíše (`<ZaverCesty />`): pravidlo, nebo větu (cesta 10: věta na odchod; pravidlo
+     * pestrosti 9). Podle toho mluví o závěru Návrat, nabídka v deníku a sebehodnocení (src/lib/zaver.ts › SLOVA_ZAVERU).
+     */
+    zaver: z.enum(['pravidlo', 'veta']).default('pravidlo'),
     /**
      * Cesty, které Kam dál po této cestě jako „Další cestu“ nenabídne, i když by na ně přišla řada (poradiDalsichCest).
      * Cesta 8: po strachu ze smrti ne hned „Co když přijde to nejhorší?“ (slovo, kterému se cesta 8 vyhýbá).

@@ -4,6 +4,7 @@
 // Nadtitulky kreseb jsou v src/lib/kresby.ts (NADTITULKY_KRESEB). Závěr cesty nadtitulek nemá.
 export const VYCHOZI_NADTITULKY = {
   Volba: 'Co uděláš?',
+  Uryvek: 'Najdi to v textu',
   Roztrid: 'Roztřiď',
   ZmenJednuVec: 'Myšlenkový pokus',
   Spor: 'Spor',

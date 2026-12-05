@@ -1008,6 +1008,7 @@
   hloubka: medailonek
   medailonek: true
   tradice: zidovska
+  nabozenstvi: [judaismus]
   otazky: [9]
   linie: [vira-a-rozum]
   mista:
@@ -1016,3 +1017,40 @@
   kdo: Židovský filozof z Alexandrie, který v Římě u císaře Caliguly hájil své souvěrce.
   proc: Vykládal Mojžíšovy knihy pomocí řecké filozofie.
   zdroje: [sep-philo, britannica-philo]
+
+# ─── Období 3: Středověk ──────────────────────────────────────────────────────
+
+# Celek 11, P7 (2. 12. 2026): docs/podklady/celek-11.md › b. Cassiciacum v datech není (poloha nejistá,
+# odpověď 3 po P6); Monika zemřela v Ostii 387 podle Vyznání IX, 11, 28 (odpověď 4 po P6).
+- id: augustin
+  jmeno: Augustin
+  jmeno2: Augustina
+  narozen: { rok: 354 }
+  zemrel: { rok: 430 }
+  obdobi: 3
+  hloubka: portret
+  nabozenstvi: [krestanstvi]
+  otazky: [4, 8, 10]
+  linie: [vira-a-rozum]
+  mista:
+    - { misto: thagaste, role: narozeni, zdroj: sep-augustine }
+    - { misto: madaura, role: studium, do: 369, priblizne: true, zdroj: augustin-vyznani-ii }
+    - { misto: thagaste, role: pobyt, rok: 370, priblizne: true, zdroj: augustin-vyznani-ii }
+    - { misto: kartago, role: studium, od: 371, do: 374, priblizne: true, zdroj: augustin-vyznani }
+    - { misto: thagaste, role: pusobeni, rok: 375, priblizne: true, zdroj: augustin-vyznani }
+    - { misto: kartago, role: pusobeni, od: 376, do: 383, priblizne: true, zdroj: odonnell-augustine }
+    - { misto: rim, role: pusobeni, od: 383, do: 384, zdroj: augustin-vyznani }
+    - { misto: milan, role: pusobeni, od: 384, do: 386, zdroj: augustin-vyznani }
+    - { misto: milan, role: pobyt, rok: 387, zdroj: sep-augustine }
+    - { misto: ostia, role: pobyt, rok: 387, zdroj: augustin-vyznani }
+    - { misto: thagaste, role: pusobeni, od: 388, do: 391, priblizne: true, zdroj: odonnell-augustine }
+    - { misto: hippo, role: pusobeni, od: 391, do: 430, zdroj: sep-augustine }
+    - { misto: hippo, role: smrt, rok: 430, zdroj: sep-augustine }
+  kdo: Učitel řečnictví ze severní Afriky, který se v Miláně dal pokřtít a přes třicet let byl biskupem v Hippo Regiu.
+  proc: Ve Vyznáních zkoumal vlastní rozdělenou vůli a po vyplenění Říma napsal Boží obec o dvou láskách, které dělí lidi.
+  atribut:
+    ikona: heart
+    nazev: nepokojné srdce
+    proc: Vyznání začínají větou, že lidské srdce je nepokojné, dokud nespočine v Bohu.
+    zdroj: augustin-vyznani
+  zdroje: [sep-augustine, odonnell-augustine, augustin-vyznani, augustin-vyznani-ii, augustin-bozi-obec, augustin-retractationes, possidius-vita]

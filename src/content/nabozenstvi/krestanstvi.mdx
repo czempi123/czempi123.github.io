@@ -1,0 +1,140 @@
+---
+nazev: Křesťanství
+poradi: 2
+obdobi: [3, 2]
+# Podklad: docs/podklady/krestanstvi.md (celek 11, P6N): scéna Pavel na Areopagu (Sk 17 v ČEP), a) Ježíš: doložené a víra
+# (Britannica Jesus, Gospel, Mark; Tacitus, Letopisy XV, 44), b) církev do 4. století (Britannica Edict of Milan,
+# Theodosius I, Constantine), c) rozkol 1054 (deklarace 1965, Britannica Humbert), d) Hus a Luther dvěma větami,
+# e) verše v ČEP, f) Augustin s odkazem na portrét (P7; Vyznání VII, 9, 13–14; Retractationes II, 43), g) čtení očima
+# věřícího i nevěřícího. Pole `tradice` záměrně chybí: civilizace `zapadni` by sem přivedla každou západní osobu;
+# lidi středověku vypíše <LideTradice> z pole `nabozenstvi` u osoby (P7, podklady, oddíl f). Obraz Raffaelova Pavla jen po souhlasu (otázka 2).
+perex: Co o Ježíšovi doloží historik a čemu věří křesťané? Uvidíš, jak se z hrstky jeho žáků stala víra celé říše, proč se rozdělila a proč se s ní filozofové přeli od prvního dne.
+mista:
+  - { misto: jeruzalem, role: vznik, zdroj: britannica-jesus }
+  - { misto: rim, role: centrum, zdroj: tacitus-annales-krestane }
+  - { misto: konstantinopol, role: centrum, od: 330, zdroj: britannica-konstantin-udalosti }
+---
+import { Pribeh, Volba, Roztrid } from '../../components/bloky';
+import Oddil from '../../components/stranka/Oddil.astro';
+import MistaTradice from '../../components/stranka/MistaTradice.astro';
+import LideTradice from '../../components/stranka/LideTradice.astro';
+import Citat from '../../components/ui/Citat.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+
+<Pribeh id="areopag" obdobi={2} nadtitulek="Athény, náměstí pod Akropolí" titulek="Oltář *neznámému bohu*" popisek="Athény. Na náměstí se tu přeli filozofové už za Sókrata.">
+
+Podle Skutků apoštolů přišel do Athén Pavel, Žid, který po městech říše vyprávěl o Ježíšovi. Každý den mluvil na náměstí s každým, kdo se zastavil. Dali se s ním do řeči i filozofové, [epikurejci](/smer/epikureismus/) a [stoikové](/smer/stoicismus/). Jedni se ptali, co jim ten nedouk chce vykládat. Druzí si mysleli, že k nim přináší cizí bohy.
+
+Odvedli ho na Areopag a chtěli slyšet, co je to za nové učení. Athéňané prý na nic neměli tolik času jako na novinky.
+
+Pavel začal tím, co ve městě viděl. Mezi oltáři našel jeden s nápisem „Neznámému bohu“. Toho boha jim prý přichází zvěstovat. Nebydlí v chrámech, které postavili lidé, a od nikoho z nás není daleko. I jejich vlastní básníci přece říkají, že jsme jeho děti.
+
+Pak řekl, že Bůh vzkřísil jednoho člověka z mrtvých.
+
+</Pribeh>
+
+<Volba id="krestanstvi-areopag" />
+
+<div class="uvod ctenarsky">
+
+Co udělali Athéňané, zapsaly Skutky jednou větou:
+
+<Citat id="sk-17-32" />
+
+Pár lidí se k Pavlovi přesto přidalo. Z takových hrstek vyrostla za tři sta let víra, kterou nakonec římský císař nařídil všem poddaným. Jak se to mohlo stát víře, které se v Athénách smáli? A co v ní hledali filozofové, kteří ji nejdřív nebrali vážně?
+
+</div>
+
+<Oddil kotva="jezis" nazev="Ježíš z Nazaretu">
+
+Kdo byl ten člověk, o kterém Pavel mluvil? Na pár věcech se shodnou evangelia i historici. Ježíš byl Žid z Nazaretu, vesnice v Galileji. Nechal se pokřtít od Jana Křtitele a pak chodil po Galileji, léčil a kázal. Nejstarší evangelium shrnuje jeho kázání do dvou vět:
+
+<Citat id="mk-1-15" />
+
+Kolem roku 30 přišel na svátky do Jeruzaléma. Tam ho zatkli a římský místodržitel Pontius Pilát ho dal ukřižovat. Neví se to jen od jeho žáků. Římský historik Tacitus křesťany neměl rád, a když psal o tom, jak je císař Nero pronásledoval, vysvětlil mimochodem, odkud mají jméno:
+
+<Citat id="tacitus-annales-15-44" />
+
+Kristus není příjmení. Řecky to znamená Pomazaný, hebrejsky Mesiáš.
+
+Čtyři evangelia nepsali kronikáři, ale věřící, a chtěli, aby jim čtenář uvěřil. Nejstarší, Markovo, vzniklo o třicet až čtyřicet let později. Ještě starší je dopis, který Pavel poslal křesťanům do Korintu. Píše v něm, že Ježíš byl vzkříšen třetího dne a že se ukázal Petrovi, učedníkům a pak stovkám dalších. Pro křesťany je Ježíš Boží Syn.
+
+Co z toho všeho může zjistit historik?
+
+<Roztrid id="krestanstvi-historik-a-vira" />
+
+</Oddil>
+
+<Oddil kotva="blizni" nazev="Kdo je můj bližní?">
+
+Jednou se Ježíše zeptal znalec Zákona, které přikázání je první ze všech. Ježíš odpověděl slovy, která znal každý Žid, a hned přidal druhé:
+
+<Citat id="mk-12-29-31" />
+
+První polovinu znáš ze [stránky o judaismu](/nabozenstvi/judaismus/#tora), je to Šema. Druhá stojí v Tóře taky. Ježíš tu odpovídá jako židovský učitel.
+
+U Lukáše se jiný znalec Zákona ptá dál: A kdo je můj bližní? Ježíš odpoví příběhem. Na cestě z Jeruzaléma do Jericha přepadnou lupiči člověka, oberou ho, zbijí a nechají ležet. Jde kolem kněz a vyhne se mu. Jde kolem chrámový služebník a vyhne se mu taky. Pak jde Samařan. Ten ho ošetří, odveze na svém mezkovi do hostince a zaplatí za něj. A Ježíš otázku obrátí:
+
+<Citat id="l-10-36" />
+
+Znalec odpověděl, že ten, který mu prokázal milosrdenství. Ježíš mu řekl, ať jde a jedná také tak.
+
+Znalec se ptal, koho má milovat. Ježíš se ho ptá, komu se stal bližním on. Která z těch dvou otázek je pro tebe těžší?
+
+U Matouše jde Ježíš ještě dál:
+
+<Citat id="mt-5-44" />
+
+Dá se něco takového přikázat? A dá se podle toho žít?
+
+</Oddil>
+
+<Oddil kotva="cirkev" nazev="Od hrstky k říši">
+
+Nejstarší křesťanské texty nejsou evangelia, ale Pavlovy dopisy. Psal je obcím, které vznikaly po městech říše, i z lidí, kteří Židé nebyli.
+
+Když roku 64 hořel Řím, svedl to Nero na křesťany a dal je popravit. Pronásledování pak přicházela ve vlnách. Poslední a nejtvrdší začalo roku 303.
+
+O deset let později bylo všechno jinak. Roku 312 porazil Konstantin u Milvijského mostu nedaleko Říma svého soka. Vypráví se, že předtím uviděl na nebi křesťanské znamení a slova: V tomto znamení zvítězíš. Roku 313 dovolil spolu s druhým císařem křesťanům i všem ostatním uctívat, koho chtějí. Roku 325 svolal biskupy do Nikaie, aby rozhodli, kým Ježíš je. A roku 330 vysvětil na místě starého Byzantia nové hlavní město, Konstantinopol.
+
+Císař Theodosius šel roku 380 ještě dál a nařídil všem poddaným jednu víru, tu z Nikaie. Za necelých osmdesát let se z pronásledovaných stali ti, jejichž víru předepisoval zákon. Je to pro víru dobrá zpráva? Co se stane s vírou, kterou nařizuje císař?
+
+[Augustin](/osobnost/augustin/) se narodil roku 354 v říši, kde se křesťané už nemuseli skrývat. Jeho matka byla křesťanka, on sám dlouho hledal jinde. Když roku 410 vyplenili Gótové Řím, svalovali to pohané na křesťany. Augustin jim začal odpovídat knihou Boží obec.
+
+</Oddil>
+
+<Oddil kotva="rozkol" nazev="Jedna církev, nebo dvě?">
+
+Papež v Římě a patriarcha v Konstantinopoli se přeli, kdo z nich má v církvi poslední slovo a čí obyčeje jsou ty správné. V létě roku 1054 vešli papežovi vyslanci v Konstantinopoli do chrámu Hagia Sofia a při bohoslužbě položili na oltář listinu, která vylučovala patriarchu z církve. Papež, který je poslal, byl tou dobou tři měsíce mrtvý. Patriarcha se svými biskupy odpověděl stejně a vyloučil je.
+
+Rozdělit církev nechtěl ani jeden z nich. Klatby mířily na lidi, ne na celé církve. Rozdělení přesto rostlo, až byly církve dvě: na západě katolická, na východě pravoslavná. Rok 1054 se stal jeho symbolem.
+
+Roku 1965 vzali papež a patriarcha klatby z roku 1054 společně zpět a litovali urážek na obou stranách. Jedna církev z toho znovu nevznikla. Proč se rozdělení, které nikdo nechtěl, nedá odvolat jedním listem?
+
+Na západě se církev rozdělila ještě jednou. Roku 1415 upálili v Kostnici českého kazatele Jana Husa, který odmítl odvolat své učení. O sto let později začal v Německu Martin Luther hnutí, ze kterého vzešly protestantské církve.
+
+</Oddil>
+
+<Oddil kotva="filozofie" nazev="Víra a filozofie">
+
+Janovo evangelium začíná větou, nad kterou se musel zarazit každý, kdo četl řecké filozofy:
+
+<Citat id="j-1-1" />
+
+Slovo je tu řecky *logos*. Tak nazývali stoikové Boha, věčný rozum, který prostupuje celý svět a řídí ho až do nejmenší věci.
+
+Augustin později vzpomínal, jak v Miláně četl knihy platoniků. Našel v nich, jen jinými slovy, skoro celý začátek Janova evangelia. Jednu větu v nich ale nenašel: že se Slovo stalo tělem a přebývalo mezi lidmi. Rozum, který řídí svět, znali stoikové i platonici. Bůh, který se stane člověkem, zemře a vstane z mrtvých, pro ně byl novinka. Přesně v tom místě se na Areopagu začali smát.
+
+Celý středověk se pak přel, kam až rozum víře pomáhá a kde jí odporuje. Dá se něčemu věřit a zároveň o tom pochybovat?
+
+</Oddil>
+
+<LideTradice tradice={props.tradice} />
+
+<MistaTradice tradice={props.tradice} />
+
+<KamDal odkazy={[
+  { href: '/nabozenstvi/judaismus/', nadtitulek: 'Náboženství světa', text: 'Judaismus' },
+  { href: '/nabozenstvi/', nadtitulek: 'Náboženství světa', text: 'Co je náboženství?' },
+  { href: '/otazka/jak-spolu-mame-zit/', nadtitulek: 'Velká otázka 8', text: 'Jak spolu máme žít?' },
+]} />

@@ -34,4 +34,4 @@ if (cesta.data.zacatek) {
 }
 ---
 <Ostrov client:load id={id} otazka={otazka} odkaz={stranka} cesta={cesta.data.nazev} obdobi={cesta.data.obdobi} zacatek={zacatek} />
-<Sebehodnoceni client:idle slug={k.slug} cesta={cesta.data.nazev} odkaz={`${stranka}#${kotvaSebehodnoceni(k.slug)}`} obdobi={cesta.data.obdobi} />
+<Sebehodnoceni client:idle slug={k.slug} cesta={cesta.data.nazev} odkaz={`${stranka}#${kotvaSebehodnoceni(k.slug)}`} obdobi={cesta.data.obdobi} zaver={cesta.data.zaver} />

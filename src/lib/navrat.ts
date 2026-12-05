@@ -4,6 +4,7 @@
 import type { Denik, PostupCesty } from './denik';
 import { veta } from './bloky';
 import { krokyCesty, type KrokInfo } from './cesty';
+import { SLOVA_ZAVERU, type DruhZaveru } from './zaver';
 
 export const DEN = 24 * 60 * 60 * 1000;
 /** Nejdřív tolik dní po dokončení cesty se návrat nabídne. */
@@ -11,13 +12,18 @@ export const NAVRAT_PO_DNECH = 3;
 /** Odložená nabídka se vrátí po tolika dnech. */
 export const ODKLAD_DNI = 3;
 
-export const OTAZKA_NAVRATU = 'Platí tvoje pravidlo i tady?';
+export const OTAZKA_NAVRATU = SLOVA_ZAVERU.pravidlo.otazka;
 export const ODPOVEDI_NAVRATU = [
   { id: 'ano', text: 'Ano' },
   { id: 'upravim', text: 'Upravím ho' },
   { id: 'nevim', text: 'Nevím' },
 ] as const;
 export type OdpovedNavratu = (typeof ODPOVEDI_NAVRATU)[number]['id'];
+
+/** Možnosti návratu podle toho, co student na konci cesty napsal („Upravím ho“ u pravidla, „Upravím ji“ u věty). */
+export function odpovediNavratu(zaver: DruhZaveru = 'pravidlo'): { id: OdpovedNavratu; text: string }[] {
+  return ODPOVEDI_NAVRATU.map((o) => ({ id: o.id, text: o.id === 'upravim' ? SLOVA_ZAVERU[zaver].upravim : o.text }));
+}
 
 /** Co o návratu potřebuje rozhodování: jeho id, cesta a id závěrečného pravidla. */
 export interface NavratCesty {
@@ -31,6 +37,8 @@ export interface NavratCesty {
 /** Návrat, jak ho potřebuje deník a blok: k tomu název cesty, odkaz na její závěr a obsah případu z YAML. */
 export interface NavratDeniku extends NavratCesty {
   nazevCesty: string;
+  /** co student na konci cesty napsal: pravidlo, nebo větu (pole `zaver` cesty) */
+  zaver: DruhZaveru;
   /** adresa posledního kroku cesty, kde stojí pravidlo; vede na ni zápis v deníku */
   odkaz: string;
   blok: {
@@ -100,13 +108,13 @@ export function nabidkaNavratu<T extends NavratCesty>(d: Pick<Denik, 'cesty' | '
 }
 
 /** Otázka zápisu v deníku: „Návrat · Nový telefon: platí moje pravidlo i tady?“ */
-export function otazkaZapisuNavratu(nazev: string): string {
-  return `Návrat · ${nazev}: platí moje pravidlo i tady?`;
+export function otazkaZapisuNavratu(nazev: string, zaver: DruhZaveru = 'pravidlo'): string {
+  return `Návrat · ${nazev}: ${SLOVA_ZAVERU[zaver].otazkaZapisu}`;
 }
 
 /** Text zápisu v deníku: „Upravím ho. Proč: …“ */
-export function zapisNavratu(odpoved: OdpovedNavratu, duvod = ''): string {
-  const text = ODPOVEDI_NAVRATU.find((o) => o.id === odpoved)?.text ?? '';
+export function zapisNavratu(odpoved: OdpovedNavratu, duvod = '', zaver: DruhZaveru = 'pravidlo'): string {
+  const text = odpovediNavratu(zaver).find((o) => o.id === odpoved)?.text ?? '';
   return duvod.trim() ? `${text}. Proč: ${veta(duvod)}` : `${text}.`;
 }
 

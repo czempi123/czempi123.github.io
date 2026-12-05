@@ -16,6 +16,8 @@ const CESTY = [
   { slug: 'staci-vedet-co-je-spravne', kroku: 8, pravidlo: 'cesta4-moje-pravidlo', spor: 'cesta4-vedel-to', zacatek: 'Krok 2 · Co ti tehdy chybělo?' },
   { slug: 'proc-se-bat-smrti', kroku: 9, pravidlo: 'cesta8-moje-pravidlo', spor: 'cesta8-epikuros-plutarchos', zacatek: 'Krok 1 · Dopis' },
   { slug: 'jsem-porad-tentyz-kdyz-se-menim', kroku: 8, pravidlo: 'cesta2-moje-pravidlo', spor: 'cesta2-seneca-plutarchos', zacatek: 'Krok 1 · Loď' },
+  // Cesta 10 (celek 11): video v kroku 1 je čtení (blok Video není section.blok), citlivá Volba v kroku 3 nic nezapíše.
+  { slug: 'proc-delam-co-nechci', kroku: 8, pravidlo: 'cesta10-moje-pravidlo', spor: 'cesta10-vule-spor', zacatek: 'Krok 3 · Kdo si troufne?', zaver: /Jakou větou odejdeš/ },
 ];
 
 // Společná příprava (tests/e2e/strany.ts): okamžitý posun, ostrovy do okna přes prvního potomka.
@@ -28,6 +30,15 @@ async function odpovez(blok: Locator): Promise<string> {
     await blok.locator('.karta').nth(1).click();
     await tlacitko('Tohle je můj tah').click();
     return 'volba';
+  }
+  if (await tlacitko('Tohle je moje věta').count()) {
+    // Úryvek s otázkou: první věta, důvod přeskočit, odkrýt odpovídající věty.
+    await blok.locator('.veta').first().click();
+    await tlacitko('Tohle je moje věta').click();
+    if (await tlacitko('Pokračovat').count()) await tlacitko('Pokračovat').click();
+    await tlacitko('Ukázat odpovídající věty').click();
+    await expect(blok.locator('.veta--odpovida').first()).toBeVisible();
+    return 'uryvek';
   }
   if (await tlacitko('Mám roztříděno').count()) {
     const sem = blok.getByRole('button', { name: /^Dát sem kartu/ });
@@ -208,7 +219,8 @@ for (const c of CESTY) {
     const panel = page.getByRole('region', { name: 'Na začátku a teď' });
     await expect(panel.locator('.zacatek')).toContainText(c.zacatek);
     await expect(panel.locator('.zacatek .cast').first()).not.toBeEmpty();
-    await panel.getByRole('textbox', { name: /Napiš svoje pravidlo/ }).fill('Moje pravidlo po cestě.');
+    // Cesta 10 končí větou na odchod, ostatní pravidlem (pravidlo pestrosti 9).
+    await panel.getByRole('textbox', { name: 'zaver' in c ? c.zaver : /Napiš svoje pravidlo/ }).fill('Moje pravidlo po cestě.');
     await expect(panel.getByRole('textbox', { name: /Co se změnilo/ })).toBeVisible();
     // Pod závěrem sebehodnocení (herna-v1, K5): dvě nepovinná pole, průchod je nechá prázdná.
     const sebe = page.getByRole('region', { name: 'Kam tě cesta dovedla?' });
@@ -222,12 +234,18 @@ for (const c of CESTY) {
     // Přídavky herny v cestách (herna-v1, T): průchod je zná a odehraje.
     if (c.slug === 'kdy-mam-dobry-duvod-verit') expect(druhy).toContain('pravy');
     if (c.slug === 'kolik-je-dost') expect(druhy).toContain('slabe');
+    if (c.slug === 'proc-delam-co-nechci') expect(druhy).toEqual(expect.arrayContaining(['uryvek', 'kdo-by', 'zmena']));
     expect(druhy.filter((d) => d !== 'pribeh').length).toBeGreaterThanOrEqual(c.kroku - 3);
     expect(chyby).toEqual([]);
 
     const d = await page.evaluate(() => JSON.parse(localStorage.getItem('atlas-denik') ?? '{}'));
     const zapis = (id: string) => d.zapisy.find((z: { id: string }) => z.id === id);
     expect(zapis(c.pravidlo).odpoved).toBe('Moje pravidlo po cestě.');
+    // Citlivá Volba (ukladat: false) nezapíše nic: ani zápis, ani stav bloku.
+    if (c.slug === 'proc-delam-co-nechci') {
+      expect(zapis('cesta10-sam-bych-nesel')).toBeUndefined();
+      expect(d.bloky['cesta10-sam-bych-nesel']).toBeUndefined();
+    }
     // Nic nepovinného se nezapsalo: Spor má jen polohy, otázka o změně, sebehodnocení a návrat v deníku nejsou.
     expect(zapis(c.spor).odpoved).toMatch(/^Na začátku: [^.]+\. Po argumentech: [^.]+\.$/);
     expect(d.bloky[c.spor].reflexe).toBeNull();

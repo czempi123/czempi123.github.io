@@ -92,3 +92,7 @@
 - { od: plotinos, k: hypatia, typ: vliv-textem, tradovany: true, poznamka: "vedla školu, která se odvozovala od Platóna a Plótína", zdroj: sokrates-scholastikos-vii-15 }
 # Pyrrhón: Démokrita měl nejraději podle přítele Fílóna z Athén (Diogenés Laertios IX, 67).
 - { od: demokritos, k: pyrrhon, typ: vliv-textem, tradovany: true, poznamka: "podle Diogena Laertia ho měl Pyrrhón nejraději", zdroj: dl-ix-67 }
+
+# Celek 11, P7 (2. 12. 2026): Augustin (docs/podklady/celek-11.md › b). S Epiktétem vztah ne (odpověď 1 po P6).
+- { od: cicero, k: augustin, typ: vliv-textem, poznamka: "Hortensius, výzva k filozofii, kterou Augustin četl v devatenácti", zdroj: augustin-vyznani }
+- { od: plotinos, k: augustin, typ: vliv-textem, poznamka: "knihy platoniků v latinském překladu", zdroj: sep-augustine }

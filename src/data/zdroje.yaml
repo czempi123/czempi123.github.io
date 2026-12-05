@@ -144,7 +144,7 @@ prameny:
   - { id: met-epikuros, druh: data, nazev: "Marble head of Epikouros (11.90)", dilo: "The Metropolitan Museum of Art, New York", url: "https://www.metmuseum.org/art/collection/search/248475", overeno: 2026-10-01, poznamka: "Římská kopie z 2. st. n. l. podle řecké sochy z 1. pol. 3. st. př. n. l.; Public Domain, Open Access CC0." }
 
   # Celek 3 „Co mám ve svých rukou?“ (docs/podklady/celek-3-co-mam-v-rukou.md): řecké a latinské texty z PerseusDL a First1KGreek.
-  - { id: epiktetos-rozpravy, druh: pramen, nazev: "Rozpravy", autor: Epiktétos, dilo: "Dissertationes ab Arriano digestae, řecky H. Schenkl (Teubner 1916), angl. G. Long (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0557/tlg001/tlg0557.tlg001.perseus-grc2.xml", overeno: 2026-10-02, poznamka: "Arriánův úvodní dopis (zapisoval, co slyšel, jako poznámky pro sebe); co je v naší moci, vítr, „nohu mi spoutáš“ (I, 1); Helvidius Priscus, vousy (I, 2); Musonius (I, 7, 32; I, 9, 29–30); chromý stařec (I, 16, 20); lampa (I, 18, 15–16; I, 29, 21); Epafroditos a švec (I, 19, 19–22; I, 26, 11–12); hra s míčem (II, 5); Níkopolis a zemětřesení (II, 6, 20); role (II, 10); ne jako socha (III, 2, 4); cvičení od svítání (III, 3, 14–16); škola jako ordinace (III, 23, 30); o svobodě (IV, 1). 8. 10. 2026 (celek 6): člověk jako divák a vykladač; „k čemu jste se narodili“ (I, 6, 19–25)." }
+  - { id: epiktetos-rozpravy, druh: pramen, nazev: "Rozpravy", autor: Epiktétos, dilo: "Dissertationes ab Arriano digestae, řecky H. Schenkl (Teubner 1916), angl. G. Long (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0557/tlg001/tlg0557.tlg001.perseus-grc2.xml", overeno: 2026-10-02, poznamka: "Arriánův úvodní dopis (zapisoval, co slyšel, jako poznámky pro sebe); co je v naší moci, vítr, „nohu mi spoutáš“ (I, 1); Helvidius Priscus, vousy (I, 2); Musonius (I, 7, 32; I, 9, 29–30); chromý stařec (I, 16, 20); lampa (I, 18, 15–16; I, 29, 21); Epafroditos a švec (I, 19, 19–22; I, 26, 11–12); hra s míčem (II, 5); Níkopolis a zemětřesení (II, 6, 20); role (II, 10); ne jako socha (III, 2, 4); cvičení od svítání (III, 3, 14–16); škola jako ordinace (III, 23, 30); o svobodě (IV, 1). 8. 10. 2026 (celek 6): člověk jako divák a vykladač; „k čemu jste se narodili“ (I, 6, 19–25). 29. 11. 2026 (celek 11, P6): kdo si myslí, že je mu něco k užitku, to zvolí; ukaž mu jasně, že se mýlí, a neudělá to (I, 28, 6–8)." }
   - { id: epiktetos-rukojet, druh: pramen, nazev: "Rukojeť", autor: Epiktétos, dilo: "Encheiridion, řecky H. Schenkl (Teubner 1916), angl. G. Long (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0557/tlg002/tlg0557.tlg002.perseus-grc2.xml", overeno: 2026-10-02, poznamka: "Co je a není v naší moci, cvičení s dojmem (1); touha a odpor (2); věci a soudy (5); kulhání je překážkou nohy, ne vůle (9); kdo chce být svobodný (14); hrnek a „začni od nejmenších věcí“ (3); herec (17); urážka (20); povinnosti a vztahy (30); dvě ucha (43)." }
   - { id: marcus-hovory, druh: pramen, nazev: "Hovory k sobě", autor: Marcus Aurelius, dilo: "Ad se ipsum, řecky J. H. Leopold (Teubner 1908), PerseusDL", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0562/tlg001/tlg0562.tlg001.perseus-grc2.xml", overeno: 2026-10-02, poznamka: "Rusticus a Epiktétovy zápisky (I, 7); místní údaje „u Kvádů na Granui“ (konec knihy I) a „v Carnuntu“ (konec knihy II); ráno (II, 1; V, 1); Epiktétos jmenován (IV, 41; VII, 19; XI, 34 a 36), opsaná místa XI, 33–38; soudy (IV, 3; IV, 7; VIII, 47); pevnost (VIII, 48); pohled shora (VII, 48; IX, 30; XII, 24); VI, 6; VI, 30; VI, 41; VI, 44; VII, 7; VIII, 59; IX, 5; IX, 7; X, 16. 8. 10. 2026 (celek 6): II, 11; nikdo neztrácí jiný život než ten, který žije (II, 14); II, 17; nežij, jako bys měl žít deset tisíc let (IV, 17); VII, 56; IX, 3; tři dějství jsou celá hra (XII, 36)." }
   - { id: origenes-kelsos, druh: pramen, nazev: "Proti Kelsovi VII, 53–54", autor: Órigenés, dilo: "Contra Celsum, řecky P. Koetschau (1899), First1KGreek", url: "https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/tlg2042/tlg001/tlg2042.tlg001.perseus-grc1.xml", overeno: 2026-10-02, poznamka: "Kelsos: pán kroutil Epiktétovi nohou, ten s pousmáním řekl „zlomíš ji“ a potom „neříkal jsem, že ji zlomíš?“; pán není jmenován. Tradovaný příběh: Kelsos psal asi roku 178, Órigenés asi 248." }
@@ -393,7 +393,18 @@ prameny:
   - { id: cicero-tusculanae-iii, druh: pramen, nazev: "Tuskulské hovory III, 28–35", autor: Cicero, dilo: "Tusculanae disputationes (The Latin Library)", url: "https://www.thelatinlibrary.com/cicero/tusc3.shtml", overeno: 2026-10-25, poznamka: "Kyrénaikové: zármutek působí hlavně nečekané (28); praemeditatio futurorum malorum zmírňuje příchod zla (29); Epikúros podle Cicerona: předem promyšlená zla nejsou lehčí, kdo na zlo pořád myslí, tomu se stává věčným, a když nepřijde, trápil se nadarmo (32); lék je odvrátit mysl od trápení a obrátit ji k radostem (33); Cicero proti: zapomenout neumíme (34–35). Výroky otců o smrtelných synech (28 a 30) do studentského textu ne." }
 
   # Náboženství (větev antika-doplnky, P6N; docs/podklady/nabozenstvi-uvod.md › Návrh dat). Zapsáno v K1 kvůli schématu citátu bez osoby.
-  - { id: cep, druh: pramen, nazev: "Bible. Český ekumenický překlad", dilo: "Česká biblická společnost, vydání 2001 (obohu.cz)", url: "https://www.obohu.cz/bible/index.php?styl=CEP", overeno: 2026-11-01, poznamka: "Čteno: Ex 19,4–6; Lv 19,18; Dt 6,4–9; Dt 30,15–19; Ž 29; Ž 137,1–6; Jr 29,4–9; Mi 6,8." }
+  - { id: cep, druh: pramen, nazev: "Bible. Český ekumenický překlad", dilo: "Česká biblická společnost, vydání 2001 (obohu.cz)", url: "https://www.obohu.cz/bible/index.php?styl=CEP", overeno: 2026-11-01, poznamka: "Čteno: Ex 19,4–6; Lv 19,18; Dt 6,4–9; Dt 30,15–19; Ž 29; Ž 137,1–6; Jr 29,4–9; Mi 6,8. Celek 11, P6N (29. 11. 2026), celé kapitoly: Mk 1, 12 a 15; Mt 5; L 10; J 1; Sk 17; 1 K 15." }
+  # Celek 11, P6N (29. 11. 2026): křesťanství (docs/podklady/krestanstvi.md).
+  - { id: tacitus-annales-krestane, druh: pramen, nazev: "Letopisy XV, 44", autor: Tacitus, dilo: "Annales, lat. C. D. Fisher (The Latin Library)", url: "https://www.thelatinlibrary.com/tacitus/tac.ann15.shtml", overeno: 2026-11-29, poznamka: "Četl jsem celou kapitolu latinsky. Po požáru Říma svedl Nero vinu na ty, kterým lid říkal Chrestiani; původce jména Christus byl za Tiberia popraven prokurátorem Pontiem Pilátem; ‚exitiabilis superstitio‘ se šířila v Judeji i v Římě; kruté popravy (do studentského textu ne)." }
+  - { id: britannica-jesus, druh: encyklopedie, nazev: "Jesus", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Jesus", overeno: 2026-11-29, poznamka: "Přes WebFetch. Narozen asi 6–4 př. n. l., zemřel asi 30 n. l.; Galilejec z Nazaretu (Betlém podle Matouše a Lukáše); pokřtěn Janem Křtitelem, potulný kazatel a léčitel; o Pesachu kolem roku 30 v Jeruzalémě zatčen, souzen a popraven; žáci nabyli přesvědčení, že vstal z mrtvých; většina křesťanů ho má za vtěleného Boha." }
+  - { id: britannica-gospel, druh: encyklopedie, nazev: "Gospel (New Testament)", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/Gospel-New-Testament", overeno: 2026-11-29, poznamka: "Přes WebFetch. Evangelia psána po Pavlových listech, z pohledu po vzkříšení; autorství podle tradice; teologické předpoklady pisatelů a situace adresátů je utvářely." }
+  - { id: britannica-mark, druh: encyklopedie, nazev: "Gospel According to Mark", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/Gospel-According-to-Mark", overeno: 2026-11-29, poznamka: "Přes WebFetch. Nejkratší a nejstarší ze čtyř evangelií, nejspíš z desetiletí před zničením Jeruzaléma roku 70." }
+  - { id: britannica-edict-milan, druh: encyklopedie, nazev: "Edict of Milan", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/Edict-of-Milan", overeno: 2026-11-29, poznamka: "Přes WebFetch. Konstantin a Licinius, 313: trvalá tolerance křesťanství, svoboda uctívat jakéhokoli boha, vrácení zabaveného majetku; státním náboženstvím křesťanství neučinil." }
+  - { id: britannica-konstantin-udalosti, druh: encyklopedie, nazev: "Major Events in the Life of Constantine I", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/list/major-events-in-the-life-of-constantine-i", overeno: 2026-11-29, poznamka: "Jen výpis vyhledávání (WebFetch hesla Constantine I nepustil). 28. 10. 312 Milvijský most, Eusebios o znamení s nápisem ‚V tomto znamení zvítězíš‘; 325 koncil v Nikaii kvůli ariánství; 11. 5. 330 vysvěcení Konstantinopole." }
+  - { id: britannica-theodosius, druh: encyklopedie, nazev: "Theodosius I", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Theodosius-I", overeno: 2026-11-29, poznamka: "Přes WebFetch. Edikt z 28. 2. 380: katolíky jsou jen ti, kdo věří v soupodstatnost Otce, Syna a Ducha svatého; vyznání závazné pro všechny poddané, silou ho však neprosazoval." }
+  - { id: britannica-humbert, druh: encyklopedie, nazev: "Humbert of Silva Candida", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Humbert-of-Silva-Candida", overeno: 2026-11-29, poznamka: "Přes WebFetch. 16. 7. 1054 nechal na oltáři Hagie Sofie bulu, která exkomunikovala patriarchu Michaela jako heretika; odpověď patriarchy heslo neuvádí." }
+  - { id: vatican-1965, druh: pramen, nazev: "Společná katolicko-pravoslavná deklarace (7. 12. 1965)", autor: "Pavel VI. a Athenagoras I.", dilo: "The Holy See (vatican.va), anglicky a francouzsky", url: "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html", overeno: 2026-11-29, poznamka: "Četl jsem celý text. Bod 2: roku 1054 vyslovili legáti Římského stolce pod vedením kardinála Humberta exkomunikaci patriarchy Michaela Kerullaria a dvou dalších; legáti pak propadli podobnému výroku patriarchy a synody Konstantinopole. Bod 3: klatby mířily na osoby, ne na církve, a neměly přerušit společenství. Bod 4B: odstraňují je z paměti a ze středu církve. Bod 5: tím rozdíly nekončí." }
+  - { id: britannica-hus, druh: encyklopedie, nazev: "Jan Hus", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Jan-Hus", overeno: 2026-11-29, poznamka: "Jen výpis vyhledávání. Odmítl odvolat, 6. 7. 1415 v Kostnici odsouzen a upálen; luterskou reformaci předešel o celé století." }
   - { id: sep-concept-religion, druh: encyklopedie, nazev: "The Concept of Religion", autor: "Kevin Schilbrack", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/concept-religion/", overeno: 2026-11-01, poznamka: "1. vyd. 28. 3. 2022. Religio jako svědomitost; Tylor 1871 (víra v duchovní bytosti); substantivní a funkční definice (Durkheim, Tillich); funkční pojetí zahrnuje nacionalismus i fandění, univerzalita je produkt definice; rodová podobnost (Wittgenstein § 68), pět znaků, Smart (sedm rozměrů), Alston; námitka, že náboženství není věc." }
   - { id: sep-plato-ethics, druh: encyklopedie, nazev: "Plato's Ethics: An Overview", autor: "Dorothea Frede, Mi-Kyoung Lee", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/plato-ethics/", overeno: 2026-11-15, poznamka: "Pojmy (design-v2, P): Sókratovo zkoušení otázkami (elenchos) a nepřátelství, které vyvolalo; důkaz v Prótagorovi, že rozum nepřemůže vášeň, se od Aristotela čte jako popření akrasie; tři části duše v Ústavě 434d–441c (logistikon, thumoeides, epithumétikon)." }
   - { id: sep-aristotle-psychology, druh: encyklopedie, nazev: "Aristotle's Psychology", autor: "Christopher Shields", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/aristotle-psychology/", overeno: 2026-11-15, poznamka: "Pojmy (design-v2, P): duše jako první skutečnost přirozeného ústrojného těla (De anima II 1, 412a–b), týká se i rostlin." }
@@ -438,7 +449,13 @@ prameny:
   - { id: aristoteles-etika-stud, druh: pramen, nazev: "Etika Nikomachova IV, 9 (1128b10–21)", autor: Aristotelés, dilo: "Ethica Nicomachea, řecky I. Bywater, angl. H. Rackham (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0086/tlg010/tlg0086.tlg010.perseus-grc2.xml", overeno: 2026-11-17, poznamka: "Stud (αἰδώς) není ctnost, ale cit: je to jakýsi strach ze ztráty dobrého jména; kdo se stydí, zčervená. Nehodí se ke každému věku, jen k mladému: mladí žijí citem a často chybují, stud je zdrží; mladé, kteří se stydí, chválíme, staršího by za to nikdo nechválil, protože nemá dělat nic, zač by se musel stydět. 21. 11. 2026 (herna-v1, O, ověřeno na Perseu, Rackham): stud je cit vyvolaný špatnými činy, a ty musí být dobrovolné; ctnostný se proto nestydí, protože špatné dobrovolně nedělá (1128b21–29)." }
   - { id: nasscal-pavel-seneca, druh: encyklopedie, nazev: "Epistles of Paul and Seneca", autor: "Chance Bonar", dilo: "e-Clavis: Christian Apocrypha (NASSCAL)", url: "https://www.nasscal.com/e-clavis-christian-apocrypha/epistles-of-paul-and-seneca/", overeno: 2026-11-17, poznamka: "Četl nástroj WebFetch, stránku jsem sám neviděl. Čtrnáct dopisů, osm pod Senekovým jménem Pavlovi a šest Pavlových Senekovi, poslaných pod cizím jménem (pseudonymously); první zmínka u Jeronýma (O slavných mužích 12), dále Augustin (List 153) a Pseudo-Linus; většina badatelů je klade do 4. století; za pravé platily až do renesance." }
   - { id: augustin-vyznani-ii, druh: pramen, nazev: "Vyznání II", autor: Augustin, dilo: "Confessiones II, latinsky (The Latin Library), angl. J. G. Pilkington (Nicene and Post-Nicene Fathers I/1, 1887; New Advent)", url: "https://www.thelatinlibrary.com/augustine/conf2.shtml", overeno: 2026-11-24, poznamka: "Četl jsem celou knihu latinsky a anglicky (film-0, P6; docs/podklady/film-0-hrusky.md). II, 3, 5 otec měšťan Thagaste, studia v Madauře a Kartágu; II, 3, 6 v šestnáctém roce (sexto et decimo anno) doma u rodičů bez školy; II, 4, 9 hrušeň u naší vinice, plody nelákaly vzhledem ani chutí, v hluboké noci po hrách venku, ohromné náklady, něco snědli, třeba jen pro prasata, lákalo to, co se nesmělo, měl dost lepších; II, 5, 11 i Catilina měl důvod; II, 6, 12 noční čin šestnáctého roku, otrhané zahodil; II, 6, 14 zmrzačená svoboda zajatce; II, 8, 16 a II, 9, 17 sám bych to neudělal, smích nad oklamanými majiteli, ‚eamus, faciamus‘ a stud nebýt nestoudný; II, 10, 18 uzel, který nerozplete. Český překlad (M. Levý, Kalich; M. Kyralová, P. Mareš a O. Koupil 2015; J. Šubrt, OIKOYMENH 2019) jsem neotevřel; převody vlastní." }
-  - { id: sep-augustine, druh: encyklopedie, nazev: "Augustine of Hippo", autor: "Christian Tornau", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/augustine/", overeno: 2026-11-24, poznamka: "Rev. 26. 4. 2024, četl jsem text hesla (film-0, P6). 13. 11. 354 – 28. 8. 430; narozen v Thagaste v římské Africe (dnes Souk Ahras v Alžírsku); studia v Madauře a Kartágu; 391 kněz v Hippo Regiu (dnes Annaba), asi 396 biskup; Confessiones asi 396–400 (Toom 2020)." }
+  - { id: augustin-vyznani, druh: pramen, nazev: "Vyznání I a III–XI", autor: Augustin, dilo: "Confessiones, latinsky (J. J. O'Donnell, The Latin Library), angl. J. G. Pilkington (New Advent)", url: "https://www.thelatinlibrary.com/augustine/conf.shtml", overeno: 2026-11-29, poznamka: "Celek 11, P6 (docs/podklady/celek-11.md › d). Zatím použito v blocích Úryvek s otázkou (K1): VIII, 5, 10 spoutaný ne cizím železem, ale vlastní železnou vůlí; ze zvrácené vůle touha, ze služby touze zvyk, ze zvyku bez odporu nutnost; dvě vůle, stará a nová; VIII, 5, 11 výmluva nevědomosti padla; VIII, 5, 12 ‚modo, ecce modo, sine paululum‘; VIII, 8, 20 vlasy, čelo, koleno: chtěl a udělal; VIII, 9, 21 mysl rozkáže tělu a to poslechne, sama sobě a vzpírá se; nechce celá, proto celá nerozkazuje; nemoc mysli. Portrét (P7, 2. 12. 2026): I, 1, 1 nepokojné srdce; III, 1, 1 příchod do Kartága; III, 4, 7–8 Hortensius v devatenáctém roce změnil, co cítil, nepřesvědčil ho styl, ale co kniha říká; III, 6, 10 manichejci „pravda, pravda“; III, 11, 19 a III, 12, 21 Monika pláče, biskup: nech ho tam, sám čtením přijde na blud, syn těchto slz nezahyne; IV, 1, 1 devět let u manichejců; V, 8, 15 lež matce, noc v kapli svatého Cypriána, odplutí; V, 13, 23 Milán, Ambrož; V, 14, 24 krásně a pravdivě; VI, 3, 3 Ambrož čte potichu; VI, 6, 9 opilý žebrák a chvalořeč na císaře; VI, 15, 25 žena poslaná zpět do Afriky, slib, srdce rozseknuté a krvácející; VIII, 8, 19 zahrada; VIII, 11, 27 spor mě samého proti mně samému; VIII, 12, 28–29 fíkovník, „proč ne hned“, dětský hlas ze sousedního domu „tolle lege“, Pavlův list; IX, 6, 14 křest; IX, 10, 23–24 okno v Ostii, dotkli se jí na okamžik; IX, 11, 27–28 horečka, devátý den, „nic není daleko od Boha“, 56. rok matky a 33. rok syna; XI, 14, 17 co je čas. Obrat (P9, 4. 12. 2026; podklady › l), čteny celé knihy V až VIII latinsky: V, 10, 18 nehřešíme my, ale jiná přirozenost v nás, lichotilo to pýše; VI, 11, 18–19 skoro třicet, v témže blátě, ‚cras inveniam‘, ale počkej, i tohle je sladké, místodržitelství, žena s penězi; VI, 12, 21 Alypius zrazuje od ženění, táhl jsem svůj řetěz a bál se vysvobození; VI, 13, 23 nevěsta, čeká se dva roky; VI, 14, 24 společný život deseti přátel ztroskotal na ženách; VII, 9, 13 a VII, 10, 16 knihy platoniků, neměnné světlo nad myslí; VII, 20, 26 a VII, 21, 27 vidět kam, ne kudy, vlast z lesnatého vrcholu; VIII, 2, 3–5 Simplicianus o Mariu Victorinovi: zdi dělají křesťany?, veřejné vyznání, ‚Victorinus, Victorinus‘; VIII, 5, 10 zahořel jsem, že ho napodobím; VIII, 6, 13–15 Ponticianus, Antonius, klášter u Milána, dva agentes in rebus v Trevíru, ‚amicus autem dei, si voluero, ecce nunc fio‘; VIII, 7, 16–18 před vlastní tváří, ‚da mihi castitatem … sed noli modo‘, skoro dvanáct let od Hortensia, výmluva nejistoty padla; VIII, 8, 19 nevzdělaní berou nebe, útěk do zahrady; VIII, 11, 26–27 staré radosti a zvyk: myslíš, že bez nich vydržíš?, zástupy těch, kdo to dokázali. Převody vlastní." }
+  - { id: sep-augustine, druh: encyklopedie, nazev: "Augustine of Hippo", autor: "Christian Tornau", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/augustine/", overeno: 2026-11-24, poznamka: "Rev. 26. 4. 2024, četl jsem text hesla (film-0, P6). 13. 11. 354 – 28. 8. 430; narozen v Thagaste v římské Africe (dnes Souk Ahras v Alžírsku); studia v Madauře a Kartágu; 391 kněz v Hippo Regiu (dnes Annaba), asi 396 biskup; Confessiones asi 396–400 (Toom 2020). Znovu čteno 2. 12. 2026 pro portrét (celek 11, P7): studia v Madauře a Kartágu měla otevřít kariéru ve státní správě; družka asi 14 let, syn Adeodatus; manicheismus devět let, dualistické náboženství; léto 386 se vzdal katedry i kariéry; Monika domlouvá výhodnou svatbu kvůli kariéře (Vyznání VI, 23); 5.1 Contra Academicos 386, nejstarší dochované dílo: po rozchodu s manichejci se rozhodl zdržet souhlasu (Vyznání V, 25), o skepticích věděl z Ciceronovy Academiky a Hortensia; jistota: co se mi zdá (bílé), formální a matematické struktury; 8 Boží obec: kritériem je správná, nebo špatná láska (XIV, 28), obě obce se v dějinách i v církvi mísí a rozliší je jen Bůh; 10 čas (Vyznání XI, 17–41): minulost už není, budoucnost ještě není, přítomnost nemá trvání; čas je přítomen jako vzpomínka, pozornost a očekávání, báseň nazpaměť, „roztažení duše“; 391 kněz v Hippo, podle všeho proti své vůli, asi 396 biskup; Possidius 28, 11: zemřel prý s Plótínovým slovem." }
+  - { id: odonnell-augustine, druh: monografie, nazev: "Augustine", autor: "James J. O'Donnell", dilo: "Twayne 1985, kapitola 1, web Arizona State University", url: "https://www.asu.edu/lib/jod/twayne/aug1.html", overeno: 2026-11-29, poznamka: "Četl nástroj WebFetch (celek 11, P6). Kartágo asi v sedmnácti, učil v Thagaste asi v jednadvaceti, sedm let v Kartágu, Milán koncem 384, léto 386 vzdal se místa, zima v Cassiciacu, jaro 387 křest o Velikonocích, Monika zemřela v Ostii, 389 usazen v Thagaste, o dva roky později kněz v Hippo, 395 biskup po Valeriovi, 410 Alarich v Římě, léto 430 smrt při obléhání Vandaly." }
+  - { id: augustin-bozi-obec, druh: pramen, nazev: "Boží obec IX, 4; XIV, 9 a 28; XIX, 4", autor: Augustin, dilo: "De civitate Dei, latinsky (vyd. B. Dombart a A. Kalb, The Latin Library)", url: "https://www.thelatinlibrary.com/augustine/civ14.shtml", overeno: 2026-11-29, poznamka: "Celek 11, P6. IX, 4: Gelliův příběh o stoikovi v bouři a Epiktétova kniha; dojmy nejsou v naší moci, souhlas ano. XIV, 9: apatheia patří až k životu bez hříchu. XIV, 28: dvě lásky vytvořily dvě obce; v nebeské si lidé slouží v lásce, ti, kdo vedou, radou, ti, kdo jsou vedeni, poslušností. XIX, 4: stoikové chtějí být blažení sami ze sebe. Převody vlastní." }
+  - { id: augustin-o-svobodne-vuli, druh: pramen, nazev: "O svobodné vůli III, 3, 7", autor: Augustin, dilo: "De libero arbitrio, latinsky (augustinus.it)", url: "https://www.augustinus.it/latino/libero_arbitrio/index2.htm", overeno: 2026-11-29, poznamka: "Celek 11, P6 (docs/podklady/celek-11.md › e). Dialog s Evodiem, začatý 388, dokončený snad až 395 (SEP). III, 3, 7: nic není tolik v naší moci jako vůle sama, je tu hned, jakmile chceme; nestárneme ani neumíráme z vůle, ale z nutnosti." }
+  - { id: augustin-retractationes, druh: pramen, nazev: "Revize II, 43", autor: Augustin, dilo: "Retractationes, latinsky (augustinus.it)", url: "https://www.augustinus.it/latino/ritrattazioni/index2.htm", overeno: 2026-11-29, poznamka: "Celek 11, P6. II, 43, 1: Řím vyvrácen vpádem Gótů pod králem Alarichem; ctitelé mnoha bohů to přičítali křesťanství, proto začal psát Boží obec; dílo ho drželo několik let a má 22 knih." }
+  - { id: possidius-vita, druh: pramen, nazev: "Život Augustinův 28–29", autor: Possidius, dilo: "Sancti Augustini vita, lat. a angl. H. T. Weiskotten (Princeton 1919), Internet Archive", url: "https://archive.org/details/sanctiaugustiniv00possrich", overeno: 2026-11-29, poznamka: "Celek 11, P6, latinský text v OCR. 28: Vandalové pustoší Afriku, utěšoval se větou jednoho mudrce: nebude velký, kdo má za velkou věc, že padá dřevo a kamení a umírají smrtelní (Plótína Possidius nejmenuje); Hippo obléháno skoro čtrnáct měsíců. 29: ve třetím měsíci obléhání onemocněl horečkou." }
   - { id: melia-kriticke-mysleni, druh: monografie, nazev: "Dovednosti kritického myšlení. Příručka pro studenty středních škol", dilo: "projekt MELIA Observatory (Interreg Danube, ERDF, IPA, ENI)", url: "https://dtp.interreg-danube.eu/uploads/media/approved_project_public/0001/54/e724aa9189e6b3d1f5237ba502c2874f554be98b.pdf", overeno: 2026-11-17, poznamka: "Česká příručka pro střední školy; četl nástroj WebFetch, PDF jsem sám neviděl. České názvy faulů s definicemi: osobní útok (nesouvisející výhrady vůči osobě, argument se přehlíží), chybné dilema (dvě řešení jako jediná možná), šikmá plocha (drobná změna musí vést k řetězci nežádoucích důsledků), důraz na rozšířený názor (pravdivé, protože to sdílí většina), důraz na tradici, apel na soucit, apel na strach, apel na posměch, logický kruh (závěr je stejný jako některý předpoklad), důraz na nevhodnou autoritu; v obsahu i útok na osobu, důraz na autoritu, všechno, nebo nic. Autor ani rok v textu nejsou." }
   - { id: qi-mysl-ohen, druh: data, nazev: "The Mind Is Not a Vessel That Needs Filling, But Wood That Needs Igniting", autor: "Garson O’Toole", dilo: "Quote Investigator (2013)", url: "https://quoteinvestigator.com/2013/03/28/mind-fire/", overeno: 2026-11-17, poznamka: "Četl nástroj WebFetch. Věta koluje se jménem Sókrata („Education is the kindling of a flame, not the filling of a vessel“) i W. B. Yeatse („Education is not the filling of a pail, but the lighting of a fire“); QI nenašel žádný doklad, že by ji řekl Sókratés nebo Yeats. Nejstarší podoba se slovy vzdělání a vědro je v knize J. J. Sweeneyho Vision and Image (1968), tam s Plútarchovým jménem. Zdroj myšlenky je Plútarchos, O poslouchání (48C)." }
   - { id: qi-laskavy-boj, druh: data, nazev: "Be Kind; Everyone You Meet is Fighting a Hard Battle", autor: "Garson O’Toole", dilo: "Quote Investigator (2010)", url: "https://quoteinvestigator.com/2010/06/29/be-kind/", overeno: 2026-11-17, poznamka: "Četl nástroj WebFetch. Weby ThinkExist, Quotations Page a BrainyQuote mají větu pod Platónovým jménem, jiní ji dávají Filónovi Alexandrijskému. Nejstarší doklad: 6. 1. 1898, The Congregationalist (Boston): „Be pitiful, for every man is fighting a hard battle“, vánoční poselství Iana Maclarena (pseudonym reverenda Johna Watsona) čtenářům The British Weekly. Slovo „kind“ v původní podobě nebylo." }
@@ -450,6 +467,21 @@ prameny:
   - { id: wist-marcus-pomsta, druh: data, nazev: "Marcus Aurelius, Meditations 6.6", dilo: "WIST Quotations", url: "https://wist.info/marcus-aureleus/78624/", overeno: 2026-11-17, poznamka: "Jen výtah z vyhledávače: věta koluje jako „The best revenge is not to be like that“ (G. Hays) a v mnoha starších překladech; řecky Ἄριστος τρόπος τοῦ ἀμύνεσθαι τὸ μὴ ἐξομοιοῦσθαι." }
   - { id: wikipedia-protagoras-meritko, druh: data, nazev: "Protagoras", dilo: "Wikipedia (anglicky)", url: "https://en.wikipedia.org/wiki/Protagoras", overeno: 2026-11-21, poznamka: "Jen výtah z vyhledávače (herna-v1, O): heslo uvádí celé znění z Theaitéta a dodává, že se obvykle podává zkráceně jako „Man is the measure of all things“; tak věta koluje i v infoboxu hesla. Doklad, že věta koluje jen jako začátek, ne pramen." }
   - { id: okdiario-seneca-13, druh: data, nazev: "Seneca: „We suffer more often in imagination than in reality“", dilo: "OKDIARIO (16. 7. 2026)", url: "https://okdiario.com/metabolic/en/psychology/seneca-philosopher-and-orator-we-suffer-more-often-in-imagination-than-in-reality-which-is-why-your-worst-fears-rarely-come-true-29080/", overeno: 2026-11-17, poznamka: "Jen výtah z vyhledávače: článek z roku 2026 cituje větu se Senekovým jménem a správně ji klade do Dopisu 13." }
+  # Období 3, kotvy a stránka Středověk (celek 11, K2; docs/podklady/celek-11.md › h)
+  - { id: britannica-sack-of-rome, druh: encyklopedie, nazev: "Sack of Rome (410)", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/event/Sack-of-Rome-410", overeno: 2026-11-29, poznamka: "Přes WebFetch. Alarichovi Vizigóti vstoupili do Říma 24. 8. 410, tři dny plenili; Augustinova Boží obec (od 413) dala události symbolický význam." }
+  - { id: britannica-leo-iii, druh: encyklopedie, nazev: "Saint Leo III", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Saint-Leo-III", overeno: 2026-11-29, poznamka: "Přes WebFetch. Korunoval Karla Velikého císařem 25. 12. 800 v bazilice svatého Petra." }
+  - { id: britannica-bayt-al-hikmah, druh: encyklopedie, nazev: "Bayt al-Hikmah", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/place/Bayt-al-Hikmah", overeno: 2026-11-29, poznamka: "Přes WebFetch. Královská knihovna abbásovských chalífů v Bagdádu, opisovači a knihaři; vrchol za al-Ma'múna (813–833), s knihovnou spojen al-Chwárizmí." }
+  - { id: britannica-crusades, druh: encyklopedie, nazev: "Crusades", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/event/Crusades", overeno: 2026-11-29, poznamka: "Přes WebFetch. Koncil v Clermontu 18. 11. 1095; mezi 1095 a 1291 mnoho výprav; 1291 vyhnání latinských křesťanů ze Sýrie; Jeruzalém dobyt v červenci 1099." }
+  - { id: britannica-university, druh: encyklopedie, nazev: "University", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/university", overeno: 2026-11-29, poznamka: "Přes WebFetch. Bologna koncem 11. století, první pravá univerzita na Západě; Paříž 1150–1170; Oxford ustálený do konce 12. století. Rok 1088 viz unibo-historie." }
+  - { id: unibo-historie, druh: encyklopedie, nazev: "Nine centuries of history", dilo: "Università di Bologna (unibo.it)", url: "https://www.unibo.it/en/university/who-we-are/our-history/nine-centuries-of-history", overeno: 2026-12-02, poznamka: "Přes WebSearch. Rok 1088 univerzita sama uvádí jako konvenční rok založení studia (stanovila ho v 19. století komise historiků vedená Carduccim); přesné datum určit nejde, studium vzniklo z iniciativy studentů. Odtud od: 1088 u kotvy prvni-univerzity (celek 11, K2)." }
+  - { id: britannica-black-death, druh: encyklopedie, nazev: "Black Death", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/event/Black-Death", overeno: 2026-11-29, poznamka: "Přes WebFetch. Pandemie v Evropě 1347–1351, poměrně víc obětí než kterákoli známá epidemie nebo válka do té doby." }
+  - { id: sep-arabic-greek, druh: encyklopedie, nazev: "Greek Sources in Arabic and Islamic Philosophy", autor: "Cristina D'Ancona", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/arabic-islamic-greek/", overeno: 2026-11-29, poznamka: "Rev. 23. 3. 2026, přes WebFetch. Dvorní knihovna nebyla institučním střediskem překladů; Hunajn ibn Isháq (zemř. 873), nestoriánský křesťan a lékař, se synem Isháqem (zemř. 911); O vyjadřování: otec do syrštiny, syn do arabštiny; syrské překlady hlavně v Bagdádu." }
+  - { id: sep-shankara, druh: encyklopedie, nazev: "Śaṅkara", autor: "Neil Dalal", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/shankara/", overeno: 2026-11-29, poznamka: "4. 10. 2021, přes WebFetch. Působil v 8. století; átman je čisté vědomí, totožné s brahmanem; svět je skutečný jev, ale méně než skutečnost, ne druhá skutečnost." }
+  # Krajiny výřezu středověku (celek 11, P7; src/data/krajiny.yaml). Britannica nešla otevřít (403), proto hesla SEP.
+  - { id: sep-ibn-rushd, druh: encyklopedie, nazev: "Ibn Rushd [Averroes]", autor: "Fouad Ben Ahmed", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/ibn-rushd/", overeno: 2026-12-02, poznamka: "Rev. 20. 8. 2025. Andaluský filozof, lékař a soudce (1126–1198), narozen v Córdobě v andaluské rodině; Almohadové v západním Maghrebu a Andalusii; vyhnanství v Luceně, smrt v Marrákeši. Pro popisek Al-Andalus." }
+  - { id: sep-byzantine-philosophy, druh: encyklopedie, nazev: "Byzantine Philosophy", autor: "Katerina Ierodiakonou", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/byzantine-philosophy/", overeno: 2026-12-02, poznamka: "Filozofie v řečtině asi 730–1453, „raně byzantské“ období asi 330–730; Byzantská říše, císařské školy v Konstantinopoli. Pro popisek Byzantská říše." }
+  - { id: sep-anselm, druh: encyklopedie, nazev: "Saint Anselm", autor: "Thomas Williams", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/anselm/", overeno: 2026-12-02, poznamka: "Z Aosty přes Burgundsko a Francii do Normandie (Bec, 1059); 1093 arcibiskup canterburský, v čele anglické církve. Pro popisek Anglie." }
+  - { id: sep-abelard, druh: encyklopedie, nazev: "Peter Abelard", autor: "Peter King", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/abelard/", overeno: 2026-12-02, poznamka: "Přednášel v Melunu a Corbeilu, do Paříže se vrátil mezi 1108 a 1113; z Francie odešel po odsouzení. Pro popisek Francie." }
 
 citaty:
   - id: obrana-38a
@@ -1004,6 +1036,18 @@ citaty:
     preklad:
       druh: vlastni
       podle: "řecký text (H. Schenkl) a anglický překlad G. Longa"
+    zdroj: epiktetos-rozpravy
+  - id: rozpravy-i-28-6
+    osoba: epiktetos
+    autor: Epiktétos
+    dilo: Rozpravy
+    misto: "I, 28, 6"
+    cesky: "Může si někdo myslet, že je mu něco k užitku, a přitom to nezvolit? Nemůže."
+    oCem: Proč podle Epiktéta nikdo nejedná proti tomu, co považuje za dobré pro sebe.
+    original: "οὐ δύναται οὖν τις δοκεῖν μέν, ὅτι συμφέρει αὐτῷ, μὴ αἱρεῖσθαι δʼ αὐτό; οὐ δύναται."
+    preklad:
+      druh: vlastni
+      podle: "řecký text (H. Schenkl, PerseusDL) a anglický překlad G. Longa"
     zdroj: epiktetos-rozpravy
   # Slova senátora Helvidia Priska císaři Vespasianovi, jak je vypráví Epiktétos; věta před citátem to musí říct.
   - id: rozpravy-i-2-21
@@ -4338,6 +4382,85 @@ citaty:
       druh: vlastni
       podle: "hebrejský text (Torat Emet) a anglický překlad J. Kulpa (Sefaria)"
     zdroj: sefaria-avot
+  # Celek 11, P6N (29. 11. 2026): křesťanství. Bible v ČEP (obohu.cz, čteno v celých kapitolách), Tacitus ve vlastním
+  # převodu z latiny (docs/podklady/krestanstvi.md › e).
+  - id: mk-1-15
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Evangelium podle Marka
+    misto: "1, 15"
+    cesky: "Naplnil se čas a přiblížilo se království Boží. Čiňte pokání a věřte evangeliu."
+    preklad:
+      druh: publikovany
+      prekladatel: "Český ekumenický překlad"
+      podle: "vydání 2001"
+    zdroj: cep
+  - id: mk-12-29-31
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Evangelium podle Marka
+    misto: "12, 29–31"
+    cesky: "První je toto: ‚Slyš, Izraeli, Hospodin, Bůh náš, jest jediný pán; miluj Hospodina, Boha svého, z celého svého srdce, z celé své duše, z celé své mysli a z celé své síly!‘ Druhé je toto: ‚Miluj svého bližního jako sám sebe!‘ Většího přikázání nad tato dvě není."
+    preklad:
+      druh: publikovany
+      prekladatel: "Český ekumenický překlad"
+      podle: "vydání 2001"
+    zdroj: cep
+  - id: l-10-36
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Evangelium podle Lukáše
+    misto: "10, 36"
+    cesky: "Kdo z těch tří, myslíš, byl bližním tomu, který upadl mezi lupiče?"
+    preklad:
+      druh: publikovany
+      prekladatel: "Český ekumenický překlad"
+      podle: "vydání 2001"
+    zdroj: cep
+  - id: mt-5-44
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Evangelium podle Matouše
+    misto: "5, 44"
+    cesky: "Milujte své nepřátele a modlete se za ty, kdo vás pronásledují."
+    preklad:
+      druh: publikovany
+      prekladatel: "Český ekumenický překlad"
+      podle: "vydání 2001"
+    zdroj: cep
+  - id: j-1-1
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Evangelium podle Jana
+    misto: "1, 1"
+    cesky: "Na počátku bylo Slovo, to Slovo bylo u Boha, to Slovo bylo Bůh."
+    preklad:
+      druh: publikovany
+      prekladatel: "Český ekumenický překlad"
+      podle: "vydání 2001"
+    zdroj: cep
+  - id: sk-17-32
+    tradice: krestanstvi
+    autor: Nový zákon
+    dilo: Skutky apoštolů
+    misto: "17, 32"
+    cesky: "Jakmile uslyšeli o vzkříšení z mrtvých, jedni se mu začali smát a druzí řekli: ‚Rádi si tě poslechneme, ale až někdy jindy.‘"
+    preklad:
+      druh: publikovany
+      prekladatel: "Český ekumenický překlad"
+      podle: "vydání 2001"
+    zdroj: cep
+  - id: tacitus-annales-15-44
+    bezOsoby: true
+    autor: Tacitus
+    dilo: Letopisy
+    misto: "XV, 44"
+    cesky: "Ten, od něhož mají jméno, Kristus, byl za vlády Tiberia popraven místodržitelem Pontiem Pilátem."
+    original: "auctor nominis eius Christus Tibero imperitante per procuratorem Pontium Pilatum supplicio adfectus erat"
+    preklad:
+      druh: vlastni
+      podle: "latinský text C. D. Fishera (The Latin Library)"
+    zdroj: tacitus-annales-krestane
   # Větev antika-doplnky, krok T1 (1. 11. 2026): Co je filozofie?, období 1, směry, pokusy a otázky 2 a 8.
   - id: metafyzika-983b
     osoba: aristoteles
@@ -4674,6 +4797,261 @@ citaty:
       druh: vlastni
       podle: "řecký text (First1KGreek); vydání nemá Bekkerovo číslování, místo je kapitola"
     zdroj: aristoteles-sofisticke-dukazy
+
+  # Celek 11, P7 (2. 12. 2026): Augustin, portrét, video a hlasy (docs/podklady/celek-11.md › a, c, f). Převody vlastní (odpověď 11 po P6).
+  - id: vyznani-i-1-1
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "I, 1, 1"
+    cesky: "Stvořil jsi nás pro sebe a naše srdce je nepokojné, dokud nespočine v tobě."
+    oCem: Čím Augustin otevírá Vyznání a kde podle něj člověk najde klid.
+    original: "fecisti nos ad te et inquietum est cor nostrum donec requiescat in te"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona; „pro sebe“ (ad te) jako starší český překlad"
+    zdroj: augustin-vyznani
+  - id: vyznani-ii-3-7
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "II, 3, 7"
+    cesky: "Předstíral jsem, že jsem udělal, co jsem neudělal, abych nevypadal tím ubožejší, čím jsem byl nevinnější."
+    oCem: Jak se šestnáctiletý chlubil před vrstevníky věcmi, které neudělal.
+    original: "fingebam me fecisse quod non feceram, ne viderer abiectior quo eram innocentior"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani-ii
+  - id: vyznani-ii-9-17
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "II, 9, 17"
+    cesky: "Když se řekne ‚Pojďme, udělejme to!‘, stydíme se nebýt nestoudní."
+    oCem: Proč šel s partou krást hrušky, které nechtěl.
+    original: "sed cum dicitur, ‚eamus, faciamus‘, et pudet non esse impudentem."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona („we are ashamed not to be shameless“)"
+    zdroj: augustin-vyznani-ii
+  - id: vyznani-iii-4-7
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "III, 4, 7"
+    cesky: "Ta kniha změnila, co jsem cítil."
+    oCem: Co s devatenáctiletým studentem udělal Ciceronův Hortensius.
+    original: "ille vero liber mutavit affectum meum"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona; affectus jako to, co člověk cítí a kam ho to táhne"
+    zdroj: augustin-vyznani
+  - id: vyznani-iii-6-10
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "III, 6, 10"
+    cesky: "Říkali ‚pravda, pravda‘, pořád mi ji říkali, a nikde v nich nebyla."
+    oCem: Proč se Augustin po letech rozešel se sektou, u které hledal pravdu.
+    original: "et dicebant, ‚veritas et veritas‘, et multum eam dicebant mihi, et nusquam erat in eis"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: vyznani-v-8-15
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "V, 8, 15"
+    cesky: "A lhal jsem matce, a jaké matce!"
+    oCem: Jak v noci odplul do Říma a matku nechal v kapli u přístavu.
+    original: "et mentitus sum matri, et illi matri"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: vyznani-v-14-24
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "V, 14, 24"
+    cesky: "Když jsem otvíral srdce tomu, jak krásně mluví, vcházelo do něj spolu s tím i to, jak pravdivě mluví, pomalu, krok za krokem."
+    oCem: Jak v Miláně chodil poslouchat biskupa kvůli řečnictví a začal poslouchat obsah.
+    original: "dum cor aperirem ad excipiendum quam diserte diceret, pariter intrabat et quam vere diceret, gradatim quidem"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona; diserte jako „krásně“"
+    zdroj: augustin-vyznani
+  - id: vyznani-vi-6-9
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VI, 6, 9"
+    cesky: "On se radoval a já byl plný úzkosti, on byl bez starosti a já se třásl."
+    oCem: Opilý žebrák v milánské ulici a slavný řečník cestou na chvalořeč císaři.
+    original: "et certe ille laetabatur, ego anxius eram, securus ille, ego trepidus"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: vyznani-viii-11-25
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VIII, 11, 25"
+    cesky: "Víc ve mně zmohlo horší, na které jsem byl zvyklý, než lepší, na které zvyklý nebyl."
+    oCem: Proč Augustin nedokázal žít tak, jak už dávno chtěl.
+    original: "plusque in me valebat deterius inolitum quam melius insolitum"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: vyznani-viii-11-27
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VIII, 11, 27"
+    cesky: "Ten spor v mém srdci byl jen spor mě samého proti mně samému."
+    oCem: S kým se Augustin přetahoval v milánské zahradě.
+    original: "ista controversia in corde meo non nisi de me ipso adversus me ipsum"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: vyznani-viii-12-28
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VIII, 12, 28"
+    cesky: "Jak dlouho ještě? Zítra a zase zítra? Proč ne hned?"
+    oCem: Co si Augustin říkal pod fíkovníkem, když pořád odkládal změnu.
+    original: "quamdiu, quamdiu, ‚cras et cras‘? quare non modo?"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona; modo jako „hned, teď“"
+    zdroj: augustin-vyznani
+  - id: vyznani-viii-12-29
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VIII, 12, 29"
+    cesky: "Vezmi, čti! Vezmi, čti!"
+    oCem: Dětský hlas ze sousedního domu, který Augustin slyšel v zahradě.
+    original: "tolle lege, tolle lege"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona; stejně zní starší český překlad"
+    zdroj: augustin-vyznani
+  - id: vyznani-ix-10-24
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "IX, 10, 24"
+    cesky: "A zatímco jsme o ní mluvili a toužili po ní, dotkli jsme se jí na okamžik celým úderem srdce."
+    oCem: Rozhovor matky a syna u okna v Ostii, pár dní před její smrtí.
+    original: "et dum loquimur et inhiamus illi, attingimus eam modice toto ictu cordis"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona; mluví se o moudrosti"
+    zdroj: augustin-vyznani
+  - id: vyznani-ix-11-28
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "IX, 11, 28"
+    cesky: "Nic není daleko od Boha."
+    oCem: Co odpověděla Monika přátelům, když se jí ptali, jestli se nebojí zemřít daleko od domova.
+    original: "nihil longe est deo"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona; slova Moniky, jak je Augustin slyšel od přátel"
+    zdroj: augustin-vyznani
+  - id: vyznani-xi-14-17
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "XI, 14, 17"
+    cesky: "Co je tedy čas? Když se mě nikdo neptá, vím to. Když to chci vysvětlit tomu, kdo se ptá, nevím."
+    oCem: Otázka, na kterou zná odpověď každý, dokud ji nemá vysvětlit.
+    original: "quid est ergo tempus? si nemo ex me quaerat, scio; si quaerenti explicare velim, nescio."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: bozi-obec-xiv-28
+    osoba: augustin
+    autor: Augustin
+    dilo: Boží obec
+    misto: "XIV, 28"
+    cesky: "Dvě lásky tedy vytvořily dvě obce: pozemskou láska k sobě až k pohrdání Bohem, nebeskou láska k Bohu až k pohrdání sebou."
+    oCem: Co podle Augustina dělí lidi, když po vyplenění Říma hledali viníka.
+    original: "Fecerunt itaque civitates duas amores duo, terrenam scilicet amor sui usque ad contemptum Dei, caelestem vero amor Dei usque ad contemptum sui."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (vyd. B. Dombart a A. Kalb, The Latin Library)"
+    zdroj: augustin-bozi-obec
+  - id: vyznani-viii-9-21
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VIII, 9, 21"
+    cesky: "Mysl rozkáže tělu, a to hned poslechne; mysl rozkáže sama sobě, a vzpírá se."
+    oCem: Co Augustin zjistil o vůli, když se v milánské zahradě nemohl rozhodnout.
+    original: "imperat animus corpori, et paretur statim; imperat animus sibi, et resistitur."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  # Celek 11, P9 (4. 12. 2026): obrat v portrétu (docs/podklady/celek-11.md › l). Převody vlastní.
+  - id: vyznani-viii-7-17
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VIII, 7, 17"
+    cesky: "Dej mi čistotu a zdrženlivost, ale ještě ne."
+    oCem: Za co se Augustin modlil jako mladík a proč se bál, že ho Bůh vyslyší hned.
+    original: "da mihi castitatem et continentiam, sed noli modo"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: vyznani-vii-21-27
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VII, 21, 27"
+    cesky: "Jedna věc je vidět z lesnatého vrcholu zemi pokoje a nenacházet k ní cestu. Jiná věc je jít po cestě, která tam vede."
+    oCem: Co Augustinovi daly knihy platoniků a co mu chybělo.
+    original: "aliud est de silvestri cacumine videre patriam pacis et iter ad eam non invenire … et aliud tenere viam illuc ducentem"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: vyznani-viii-7-16
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "VIII, 7, 16"
+    cesky: "Bral jsi mě zpoza mých vlastních zad, kam jsem se schoval, abych se nemusel vidět, a stavěl jsi mě před mou vlastní tvář."
+    oCem: Co s Augustinem udělal příběh dvou úředníků, kteří odešli ze dvora.
+    original: "auferens me a dorso meo, ubi me posueram dum nollem me attendere, et constituebas me ante faciem meam"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library) a anglický překlad J. G. Pilkingtona"
+    zdroj: augustin-vyznani
+  - id: o-svobodne-vuli-iii-3-7
+    osoba: augustin
+    autor: Augustin
+    dilo: O svobodné vůli
+    misto: "III, 3, 7"
+    cesky: "Nic není tolik v naší moci jako vůle sama. Je tu hned, jakmile chceme."
+    oCem: Co si o vůli myslel mladý Augustin krátce po křtu.
+    original: "quapropter nihil tam in nostra potestate, quam ipsa voluntas est. ea enim prorsus nullo intervallo, mox ut volumus praesto est."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (augustinus.it)"
+    zdroj: augustin-o-svobodne-vuli
 
 obrazky:
   - id: sokrates-louvre

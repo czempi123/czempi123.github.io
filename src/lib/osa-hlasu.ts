@@ -192,8 +192,8 @@ function znackyLet(od: number, do_: number, x: (a: number) => number, R: Rozmery
   const pul = (z: { text: string }) => sirkaTextu(z.text, R.pismo) / 2;
   // Značky, které vyjedou z měřítka (přelom zůstane, i kdyby přesahoval), a sousedé, kteří se potkají.
   const ven = (s: ReturnType<typeof popis>) => s.filter((z) => z.r !== 1 && (z.x - pul(z) < 0 || z.x + pul(z) > konec + 4));
-  const blizko = (s: ReturnType<typeof popis>) =>
-    s.findIndex((z, j) => j > 0 && (z.x - s[j - 1].x < R.pismo * 6 || z.x - pul(z) - (s[j - 1].x + pul(s[j - 1])) < R.pismo * 2));
+  const blizko = (s: ReturnType<typeof popis>, mezera = R.pismo * 2) =>
+    s.findIndex((z, j) => j > 0 && (z.x - s[j - 1].x < R.pismo * 6 || z.x - pul(z) - (s[j - 1].x + pul(s[j - 1])) < mezera));
   let vybrane = roky;
   for (let i = 0; i < 12; i++) {
     const s = popis(vybrane);
@@ -208,12 +208,14 @@ function znackyLet(od: number, do_: number, x: (a: number) => number, R: Rozmery
     vybrane = vybrane.filter((r) => r !== (s[b].r === 1 ? s[b - 1].r : s[b].r));
   }
   // Osa přes přelom bez jediného roku př. n. l. (úzká kresba, kde kulatý krok padl těsně před přelom):
-  // nejstarší kulatá stovka př. n. l., která se vejde.
-  if (prelom && !vybrane.some((r) => r < 0)) {
+  // nejstarší kulatá stovka př. n. l., která se vejde. Když se nevejde žádná, smí mezera k sousedovi klesnout
+  // na šířku jednoho písmena (osa otázky 4 od Aristotela po Augustina na telefonu, celek 11).
+  for (const mezera of [R.pismo * 2, R.pismo]) {
+    if (!prelom || vybrane.some((r) => r < 0)) break;
     for (let c = Math.ceil(zAstro(od) / 100) * 100; c < 0; c += 100) {
       const zkus = [c, ...vybrane];
       const s = popis(zkus);
-      if (naAstro(c) >= od && !ven(s).length && blizko(s) === -1) {
+      if (naAstro(c) >= od && !ven(s).length && blizko(s, mezera) === -1) {
         vybrane = zkus;
         break;
       }

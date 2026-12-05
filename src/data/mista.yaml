@@ -34,6 +34,7 @@
 - { id: klazomenai, nazev: Klazomeny, kde: "v Klazomenách", dnes: "u Urly, Turecko", souradnice: [26.77, 38.36] }
 - { id: lampsakos, nazev: Lampsakos, kde: "v Lampsaku", dnes: "Lapseki, Turecko", souradnice: [26.69, 40.35] }
 - { id: kyzikos, nazev: Kyzikos, kde: "v Kyziku", dnes: "u Erdeku, Turecko", souradnice: [27.89, 40.39] }
+- { id: konstantinopol, nazev: Konstantinopol, kde: "v Konstantinopoli", dobovy: Byzantion, dnes: "Istanbul, Turecko", souradnice: [28.98, 41.01] }
 - { id: chalkedon, nazev: Chalkédón, kde: "v Chalkédónu", dnes: "Kadıköy (Istanbul), Turecko", souradnice: [29.03, 40.99] }
 - { id: sinope, nazev: Sinópé, kde: "v Sinópě", dnes: "Sinop, Turecko", souradnice: [35.15, 42.02] }
 - { id: soloi, nazev: Soloi, kde: "v Solech", dnes: "u Mersinu, Turecko", souradnice: [34.54, 36.74] }
@@ -52,6 +53,8 @@
 - { id: rim, nazev: Řím, kde: "v Římě", dnes: "Řím, Itálie", souradnice: [12.48, 41.89] }
 - { id: minturnae, nazev: Minturnae, kde: "v Minturnách", dnes: "u Minturna, Itálie", souradnice: [13.77, 41.24] }
 - { id: volsinii, nazev: Volsinie, kde: "ve Volsiniích", dobovy: Volsinii, dnes: "Bolsena, Itálie", souradnice: [11.99, 42.64] }
+- { id: milan, nazev: Milán, dobovy: Mediolanum, kde: "v Miláně", dnes: "Milán, Itálie", souradnice: [9.188, 45.464], pleiades: "383706" }
+- { id: ostia, nazev: Ostia, kde: "v Ostii", dnes: "Ostia Antica u Říma, Itálie", souradnice: [12.289, 41.754], pleiades: "422995" }
 - { id: korsika, nazev: Korsika, kde: "na Korsice", dnes: "Korsika, Francie", souradnice: [9.10, 42.15], oblast: true }
 
 # Podunají
@@ -60,6 +63,11 @@
 # Afrika a západ
 - { id: kyrene, nazev: Kyréné, kde: "v Kyréně", dnes: "Šaḥḥát, Libye", souradnice: [21.86, 32.82] }
 - { id: alexandrie, nazev: Alexandrie, kde: "v Alexandrii", dnes: "Alexandrie, Egypt", souradnice: [29.92, 31.20] }
+# Římská Afrika (celek 11, P7; reprPoint z Pleiad 2. 12. 2026).
+- { id: thagaste, nazev: Thagaste, kde: "v Thagaste", dnes: "Souk Ahras, Alžírsko", souradnice: [8.005, 36.238], pleiades: "315198" }
+- { id: madaura, nazev: Madaura, dobovy: Madauros, kde: "v Madauře", dnes: "M'Daourouch, Alžírsko", souradnice: [7.902, 36.078], pleiades: "315065" }
+- { id: kartago, nazev: Kartágo, kde: "v Kartágu", dnes: "Kartágo u Tunisu, Tunisko", souradnice: [10.323, 36.853], pleiades: "314921" }
+- { id: hippo, nazev: Hippo Regius, kde: "v Hippo Regiu", dnes: "Annaba, Alžírsko", souradnice: [7.750, 36.883], pleiades: "305090" }
 - { id: corduba, nazev: Corduba, kde: "v Cordubě", dnes: "Córdoba, Španělsko", souradnice: [-4.78, 37.88] }
 
 # Blízký východ (judaismus, docs/podklady/nabozenstvi-uvod.md › Kde a kdy; souřadnice reprPoint z Pleiad).

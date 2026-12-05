@@ -4,6 +4,7 @@
 // kroku cesty je jen to, co student o sobě napíše. Deník ho ukáže u cesty (zápisník) a v Moje filozofie
 // pod odpověďmi Na začátku × Teď. Čisté funkce bez DOM. Texty bez rodu studenta.
 import type { Zapis } from './denik';
+import { SLOVA_ZAVERU, type DruhZaveru } from './zaver';
 
 export type CastSebehodnoceni = 'umim' | 'nejsem';
 
@@ -16,7 +17,9 @@ export const OTAZKY_SEBEHODNOCENI: Record<CastSebehodnoceni, string> = {
 
 /** Nadpis a věta nad poli (atlas-psani: řekne, k čemu to je, bez hodnocení). */
 export const NADPIS_SEBEHODNOCENI = 'Kam tě cesta dovedla?';
-export const UVOD_SEBEHODNOCENI = 'Dvě poznámky jen pro tebe, bez známky a bez správné odpovědi. Za pár týdnů je najdeš v deníku vedle svého pravidla.';
+export const uvodSebehodnoceni = (zaver: DruhZaveru = 'pravidlo'): string =>
+  `Dvě poznámky jen pro tebe, bez známky a bez správné odpovědi. Za pár týdnů je najdeš v deníku ${SLOVA_ZAVERU[zaver].vedle}.`;
+export const UVOD_SEBEHODNOCENI = uvodSebehodnoceni();
 
 /** Id zápisu v deníku: „kdy-mam-dobry-duvod-verit-umim“ (slug cesty a část). */
 export const idSebehodnoceni = (slug: string, cast: CastSebehodnoceni): string => `${slug}-${cast}`;

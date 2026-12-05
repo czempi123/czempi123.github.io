@@ -8,6 +8,7 @@
 import { rok as fmtRok } from './casy';
 import { prekryv, radkyPopisku, sirkaTextu, type Obdelnik, type UmisteniPopisku } from './mapa';
 import type { Zastavka } from './zivot-na-mape';
+import type { TrasaCteni } from './mapa-pri-cteni';
 
 const NBSP = '\u00a0';
 
@@ -57,6 +58,42 @@ const bodKrivky = (a: [number, number], c: [number, number], b: [number, number]
 ];
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
+export interface Oblouk {
+  /** začátek a konec oblouku kousek od bodů, řídicí bod křivky a normála doprava ve směru cesty */
+  A2: [number, number];
+  C: [number, number];
+  B2: [number, number];
+  n: [number, number];
+  /** oblouk (kvadratická křivka) a šipka na konci */
+  d: string;
+  sipka: string;
+}
+
+/**
+ * Oblouk z bodu A do bodu B (jednotky výřezu): vyklene se doprava ve směru cesty (tam a zpět tak leží na dvou
+ * stranách), začíná a končí kousek od bodu, aby šipka nezakryla razítko místa. Body blíž než 24 jednotek: null.
+ * Sdílí ho mini mapa v Době a lidech (trasyMiniMapy) i Mapa při čtení (src/lib/mapa-pri-cteni.ts).
+ */
+export function obloukTrasy(A: [number, number], B: [number, number]): Oblouk | null {
+  const ab: [number, number] = [B[0] - A[0], B[1] - A[1]];
+  const d = delka(ab);
+  if (d < 24) return null;
+  // Normála doprava ve směru cesty (osa y dolů): tam a zpět se vyklenou na opačné strany.
+  const n = jednotka([-ab[1], ab[0]]);
+  const h = Math.min(60, Math.max(12, d * 0.22));
+  const C: [number, number] = [(A[0] + B[0]) / 2 + n[0] * h, (A[1] + B[1]) / 2 + n[1] * h];
+  const uA = jednotka([C[0] - A[0], C[1] - A[1]]);
+  const uB = jednotka([C[0] - B[0], C[1] - B[1]]);
+  const A2: [number, number] = [A[0] + uA[0] * 10, A[1] + uA[1] * 10];
+  const B2: [number, number] = [B[0] + uB[0] * 12, B[1] + uB[1] * 12];
+  // Šipka: hrot na konci oblouku, směr tečny v koncovém bodě (B2 − C).
+  const t = jednotka([B2[0] - C[0], B2[1] - C[1]]);
+  const p: [number, number] = [-t[1], t[0]];
+  const zakl: [number, number] = [B2[0] - t[0] * 8, B2[1] - t[1] * 8];
+  const sipka = `M${r1(B2[0])} ${r1(B2[1])}L${r1(zakl[0] + p[0] * 4)} ${r1(zakl[1] + p[1] * 4)}L${r1(zakl[0] - p[0] * 4)} ${r1(zakl[1] - p[1] * 4)}Z`;
+  return { A2, C, B2, n, d: `M${r1(A2[0])} ${r1(A2[1])}Q${r1(C[0])} ${r1(C[1])} ${r1(B2[0])} ${r1(B2[1])}`, sipka };
+}
+
 export interface VstupTras {
   zastavky: readonly Zastavka[];
   /** poloha míst ve výřezu (jen viditelná místa) */
@@ -94,24 +131,9 @@ export function trasyMiniMapy(v: VstupTras): TrasaMapy[] {
   const uvnitr = (o: Obdelnik) => o[0] >= okraj && o[1] >= okraj && o[2] <= v.sirka - okraj && o[3] <= v.vyska - okraj;
   const out: TrasaMapy[] = [];
   for (const s of skupiny.values()) {
-    const A = v.xy.get(s.od)!;
-    const B = v.xy.get(s.kam)!;
-    const ab: [number, number] = [B[0] - A[0], B[1] - A[1]];
-    const d = delka(ab);
-    if (d < 24) continue;
-    // Normála doprava ve směru cesty (osa y dolů): tam a zpět se vyklenou na opačné strany.
-    const n = jednotka([-ab[1], ab[0]]);
-    const h = Math.min(60, Math.max(12, d * 0.22));
-    const C: [number, number] = [(A[0] + B[0]) / 2 + n[0] * h, (A[1] + B[1]) / 2 + n[1] * h];
-    const uA = jednotka([C[0] - A[0], C[1] - A[1]]);
-    const uB = jednotka([C[0] - B[0], C[1] - B[1]]);
-    const A2: [number, number] = [A[0] + uA[0] * 10, A[1] + uA[1] * 10];
-    const B2: [number, number] = [B[0] + uB[0] * 12, B[1] + uB[1] * 12];
-    // Šipka: hrot na konci oblouku, směr tečny v koncovém bodě (B2 − C).
-    const t = jednotka([B2[0] - C[0], B2[1] - C[1]]);
-    const p: [number, number] = [-t[1], t[0]];
-    const zakl: [number, number] = [B2[0] - t[0] * 8, B2[1] - t[1] * 8];
-    const sipka = `M${r1(B2[0])} ${r1(B2[1])}L${r1(zakl[0] + p[0] * 4)} ${r1(zakl[1] + p[1] * 4)}L${r1(zakl[0] - p[0] * 4)} ${r1(zakl[1] - p[1] * 4)}Z`;
+    const o = obloukTrasy(v.xy.get(s.od)!, v.xy.get(s.kam)!);
+    if (!o) continue;
+    const { A2, C, B2, n, sipka } = o;
     const rok = rokyTrasy(s.z);
     // Popisek: u vrcholu oblouku na vnější straně, jinak posunutý po oblouku, jinak uvnitř oblouku, pak o kus dál.
     let popisek: TrasaMapy['popisek'] = null;
@@ -131,7 +153,17 @@ export function trasyMiniMapy(v: VstupTras): TrasaMapy[] {
         }
       }
     }
-    out.push({ od: s.od, kam: s.kam, d: `M${r1(A2[0])} ${r1(A2[1])}Q${r1(C[0])} ${r1(C[1])} ${r1(B2[0])} ${r1(B2[1])}`, sipka, rok, popisek });
+    out.push({ od: s.od, kam: s.kam, d: o.d, sipka, rok, popisek });
   }
   return out;
+}
+
+/** Oblouky tras ve výřezu (Mapa při čtení, src/lib/mapa-pri-cteni.ts); trasa mezi body moc blízko u sebe se nekreslí. */
+export function obloukyCteni(trasy: readonly TrasaCteni[], xy: ReadonlyMap<string, [number, number]>): (TrasaCteni & Oblouk)[] {
+  return trasy.flatMap((t) => {
+    const a = xy.get(t.od);
+    const b = xy.get(t.kam);
+    const o = a && b ? obloukTrasy(a, b) : null;
+    return o ? [{ ...t, ...o }] : [];
+  });
 }

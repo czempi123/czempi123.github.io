@@ -31,7 +31,7 @@
   pigment: lapis lazuli
   barva: --p-3
   ornament: { index: 2, nazev: gotická okna a rozeta }
-  mapa: { popis: "Evropa, Blízký východ, severní Afrika, Al-Andalus", stred: [16, 40], meritko: 720, rovnobezky: [30, 55], stav: navrh }
+  mapa: { popis: "Evropa, Blízký východ, severní Afrika, Al-Andalus", stred: [16, 40], meritko: 720, rovnobezky: [30, 55], stav: schvaleny }
 
 - id: 4
   slug: renesance-a-rany-novovek
