@@ -173,7 +173,10 @@ const vstupy = [
   </section>
 
   <section class="stul stranka" aria-labelledby="na-stole">
-    <h2 class="vizualne-skryte" id="na-stole">Co si vzít ze stolu</h2>
+    <div class="sekce-hlavicka">
+      <h2 class="t-h2" id="na-stole">Na stole</h2>
+      <p class="poznamka">Každý den tu leží něco jiného.</p>
+    </div>
     <ul class="stul__veci">
       {pokusy.length > 0 && (
         <li class="stul__vec stul__vec--pokus" data-stridani>
@@ -311,7 +314,8 @@ const vstupy = [
 
 
   /* Stůl: věci položené na tečkovaném papíře, každá jiný předmět a každá někam vede. */
-  .stul { padding-bottom: var(--s-7); }
+  /* Rytmus Domů: úvod, vstupy, stůl, období, na začátek; mezi oddíly stejný krok, oddíly s nadpisem mají poznámku rukou. */
+  .stul { padding-bottom: var(--s-9); }
   .stul__veci { display: grid; gap: var(--s-6) var(--s-5); margin: 0; padding: 0; list-style: none; }
   .stul__vec { min-width: 0; }
   /* Střídané věci (dnešní pokus, pohlednice) a prázdný pruh zápisníku: hidden musí vyhrát nad display předmětu. */
@@ -359,10 +363,10 @@ const vstupy = [
   .sekce-hlavicka { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-7); margin-bottom: var(--s-5); }
   .sekce-hlavicka h2 { margin: 0; }
   .poznamka { margin: 0; font-family: var(--font-ruka); font-size: var(--fs-ruka); line-height: var(--lh-ruka); color: var(--ruka); rotate: calc(-.8deg * var(--natoceni)); }
-  .obdobi { margin-bottom: var(--s-8); }
+  .obdobi { margin-bottom: var(--s-9); }
   /* Tři vstupy jako karty: ležící listy, každý jinak natočený, po najetí se narovnají a zvednou. */
   /* Vstupy hned pod úvodem (redesign-v4): navigace z Domů bez posouvání, čtyři ležící karty. */
-  .rozcestnik { padding-bottom: var(--s-8); }
+  .rozcestnik { padding-bottom: var(--s-9); }
   .rozcestnik ul { display: grid; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
   /* Ikona vlevo, název se šipkou a věta vpravo: karta je nízká jako lístek, ne prázdný rám se šipkou v rohu,
      a věta je tiskem čtení (Newsreader) jako na ostatních věcech stolu. */
@@ -417,9 +421,9 @@ const vstupy = [
     .stul__veci { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
     .stul__vec--zapisnik { grid-column: 1 / -1; }
     .rozcestnik ul { grid-template-columns: repeat(2, 1fr); }
-    .na-zacatek { grid-template-columns: repeat(2, minmax(0, 380px)); }
+    .na-zacatek { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (min-width: 1200px) { .rozcestnik ul { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 1200px) { .rozcestnik ul { grid-template-columns: repeat(4, 1fr); } .na-zacatek { max-width: calc(50% - var(--s-5) / 2); } }
   /* Telefon: vstupy jako dlaždice dva vedle sebe, jen obraz a název (věta by kartu natáhla). */
   @media (max-width: 699px) {
     .rozcestnik ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
