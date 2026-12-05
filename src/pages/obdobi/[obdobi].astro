@@ -3,6 +3,7 @@
 // v src/content/obdobi/<slug>.mdx) → Co se dělo (kotvy z udalosti.yaml) a Mezitím jinde → Otázky doby →
 // Lidé a směry → Cesty → Na mapě (výřez s odkazem do Mapy a času) → Kam dál → Prameny.
 // Kromě scény, perexu, odstavců k otázkám a Mezitím jinde se všechno skládá z dat; prázdný oddíl se neukáže.
+import UchytCitaty from '../../components/ui/UchytCitaty.astro';
 import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 import Zakladni from '../../layouts/Zakladni.astro';
 import HlavickaStranky from '../../components/stranka/HlavickaStranky.astro';
@@ -73,7 +74,7 @@ const okno = rozpeti(o.okno.od, o.okno.do, o.id === 8);
     <OkrajObdobi oddily={[{ kotva: ODDIL_UVOD.kotva, nazev: ODDIL_UVOD.nazev }, ...oddily.map((x) => ({ kotva: x.kotva, nazev: x.nazev }))]} mista={mistaMapy} obdobi={o.id} mapa={odkazMapy} />
 
     <section class="ctenarsky uvod" id={ODDIL_UVOD.kotva} aria-label={ODDIL_UVOD.nazev} data-oddil={ODDIL_UVOD.nazev}>
-      <Content />
+      <UchytCitaty><Content /></UchytCitaty>
     </section>
 
     {ma('osa') && (

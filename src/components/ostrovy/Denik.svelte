@@ -138,7 +138,8 @@
 {#if denik}
   {#if prazdny}
     <p class="t-perex prazdny">Zatím je prázdný. Když v cestě, u osobnosti nebo u otázky napíšeš vlastní odpověď nebo přijmeš výzvu, najdeš ji tady.</p>
-    {#if prvniCesta}<p class="t-ovladani"><a class="prvni" href={prvniCesta.adresa}>Začít cestou {prvniCesta.nazev}</a></p>{/if}
+    <!-- Prázdný deník je začátek, ne slepá ulička: jedno hlavní tlačítko jako na Domů. -->
+    {#if prvniCesta}<p class="zacatek"><a class="blok__tl blok__tl--hlavni prvni" href={prvniCesta.adresa}>Začít cestou {prvniCesta.nazev}</a></p>{/if}
     {@render nabidka_tydnu()}
   {:else}
     {#if nabidka}
@@ -348,7 +349,8 @@
 
 <style>
   .prazdny { margin-top: var(--s-5); }
-  .prvni { display: inline-flex; align-items: center; min-height: var(--dotyk); }
+  .zacatek { margin: var(--s-5) 0 0; }
+  .prvni { display: inline-flex; align-items: center; min-height: var(--dotyk); text-decoration: none; text-wrap: balance; }
   .nadpis { margin: var(--s-7) 0 var(--s-4); }
   .navrat .nadpis { margin-top: var(--s-5); }
   .nabidka__kde { margin: 0 0 var(--s-1); font-family: var(--font-sans); font-size: var(--fs-popisek); color: var(--ink-2); }

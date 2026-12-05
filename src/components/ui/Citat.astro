@@ -73,9 +73,9 @@ if (!c) throw new Error(`Citát „${id}“ není v zdroje.yaml`);
   /* Vlepené věci se nelepí stejně (K3 dodatek, bod 7). Uchycení dává ListyProfilu.astro podle pořadí citátu na stránce,
      takže se stránka při načtení nemění. Platí jen pro citát přímo na čistém listu kapitoly nebo v úvodu a pro samostatný
      citát mezi kapitolami; vnořený citát (myšlenka, Zkus to žít) zůstává lepicím lístkem. Páska patří listu. */
-  :global(:is(.cisty-list, .obsah > .ctenarsky)) > .citat:is(.citat--sponka, .citat--spendlik, .citat--roh, .citat--okraj) .paska { display: none; }
+  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat:is(.citat--sponka, .citat--spendlik, .citat--roh, .citat--okraj) .paska { display: none; }
   /* Sponka: drátek přes horní hranu, kreslený tužkou (maska z SVG, barva --tuzka). */
-  :global(:is(.cisty-list, .obsah > .ctenarsky)) > .citat--sponka::before {
+  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--sponka::before {
     content: "";
     position: absolute;
     /* Drátek končí nad prvním řádkem, ať nepřekrývá písmena (i na telefonu s okrajem 18 px). */
@@ -90,8 +90,8 @@ if (!c) throw new Error(`Citát „${id}“ není v zdroje.yaml`);
     filter: drop-shadow(1px 2px 1px rgb(60 50 40 / .25));
   }
   /* Špendlík: hlavička v inkoustu období s odleskem a stínem. */
-  :global(:is(.cisty-list, .obsah > .ctenarsky)) > .citat--spendlik { rotate: calc(.7deg * var(--natoceni)); }
-  :global(:is(.cisty-list, .obsah > .ctenarsky)) > .citat--spendlik::before {
+  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--spendlik { rotate: calc(.7deg * var(--natoceni)); }
+  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--spendlik::before {
     content: "";
     position: absolute;
     top: -6px;
@@ -103,9 +103,9 @@ if (!c) throw new Error(`Citát „${id}“ není v zdroje.yaml`);
     box-shadow: 2px 4px 4px -1px rgb(60 50 40 / .45);
   }
   /* Zastrčený roh: list zasunutý do dvou rohových kapsiček v inkoustu období (levý horní a pravý dolní). */
-  :global(:is(.cisty-list, .obsah > .ctenarsky)) > .citat--roh { rotate: calc(.4deg * var(--natoceni)); }
-  :global(:is(.cisty-list, .obsah > .ctenarsky)) > .citat--roh::before,
-  :global(:is(.cisty-list, .obsah > .ctenarsky)) > .citat--roh::after {
+  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--roh { rotate: calc(.4deg * var(--natoceni)); }
+  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--roh::before,
+  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--roh::after {
     content: "";
     position: absolute;
     width: 34px;
@@ -114,11 +114,11 @@ if (!c) throw new Error(`Citát „${id}“ není v zdroje.yaml`);
     background: linear-gradient(135deg, color-mix(in srgb, var(--p) 78%, var(--list)) 0 50%, transparent 50%);
     filter: drop-shadow(1px 1px 1px rgb(60 50 40 / .3));
   }
-  :global(:is(.cisty-list, .obsah > .ctenarsky)) > .citat--roh::before { top: -5px; left: -5px; }
-  :global(:is(.cisty-list, .obsah > .ctenarsky)) > .citat--roh::after { bottom: -5px; right: -5px; rotate: 180deg; }
+  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--roh::before { top: -5px; left: -5px; }
+  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--roh::after { bottom: -5px; right: -5px; rotate: 180deg; }
   /* Rukou na okraji: krátký citát opsaný tužkou (Kalam). Na notebooku v okraji vedle listu, jinak v textu
      s linkou tužkou vlevo; bez papíru a bez pásky. */
-  :global(:is(.cisty-list, .obsah > .ctenarsky)) > .citat--okraj {
+  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--okraj {
     margin: var(--s-6) 0;
     padding: 2px 0 2px var(--s-4);
     background: none;
@@ -126,13 +126,13 @@ if (!c) throw new Error(`Citát „${id}“ není v zdroje.yaml`);
     border-left: 2px solid var(--tuzka);
     rotate: calc(-.8deg * var(--natoceni));
   }
-  :global(:is(.cisty-list, .obsah > .ctenarsky)) > .citat--okraj blockquote p {
+  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--okraj blockquote p {
     font-family: var(--font-ruka);
     font-size: var(--fs-ruka);
     line-height: var(--lh-ruka);
     color: var(--ruka);
   }
-  :global(:is(.cisty-list, .obsah > .ctenarsky)) > .citat--okraj figcaption { color: var(--ink-3); }
+  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--okraj figcaption { color: var(--ink-3); }
   /* Do okraje jen tam, kde vedle listu místo opravdu je: ne při promítání hodiny (písmo o polovinu větší)
      a nikdy širší než okraj vedle listu (list stojí uprostřed stránky). */
   @media (min-width: 1240px) {
