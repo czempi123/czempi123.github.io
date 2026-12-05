@@ -1,6 +1,6 @@
 # Plán větve celek-11: Po P6 až P8
 
-Část plánu `docs/plany/celek-11.md` (rozdělený, aby šel nahrát do Projektu): co P6, P6N, K1, K2, P7 a P8 zvažovaly a co je po nich potřeba rozhodnout. Odpovědi autora tu platí dál.
+Část plánu `docs/archiv/plany/celek-11.md` (rozdělený, aby šel nahrát do Projektu): co P6, P6N, K1, K2, P7 a P8 zvažovaly a co je po nich potřeba rozhodnout. Odpovědi autora tu platí dál.
 
 ## Po P6
 

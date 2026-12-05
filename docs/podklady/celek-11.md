@@ -1,6 +1,6 @@
 # Podklady: celek 11 „Proč dělám, co nechci?“
 
-Ověřeno 29. 11. 2026 (P6 větve `celek-11`). Celek: cesta 10, portrét Augustina (zpověď), hlasy na otázkách 4 a 8, stránka období Středověk. Plán: `docs/plany/celek-11.md`. Krok přežije přerušení: každý oddíl má v nadpisu stav; pokračuje se prvním, který není hotový.
+Ověřeno 29. 11. 2026 (P6 větve `celek-11`). Celek: cesta 10, portrét Augustina (zpověď), hlasy na otázkách 4 a 8, stránka období Středověk. Plán: `docs/archiv/plany/celek-11.md`. Krok přežije přerušení: každý oddíl má v nadpisu stav; pokračuje se prvním, který není hotový.
 
 **Jak se ověřovalo.** Latinský text Vyznání (knihy II až XI), Boží obce (IX, XIV, XIX) a Gelliovy zprávy v Boží obci IX, 4 jsem četl na The Latin Library (`augustine/confN.shtml`, `augustine/civN.shtml`; vydání J. J. O'Donnella, číslování kniha, kapitola, odstavec). O svobodné vůli III a Retractationes II na augustinus.it (latinsky, číslování kniha, kapitola, odstavec). Possidiův Život Augustinův v latinském vydání H. T. Weiskottena (Princeton 1919, Internet Archive, OCR). Epiktétovy Rozpravy I, 28 řecky (PerseusDL, Schenkl) a anglicky (G. Long, PerseusDL). Životopis: SEP „Augustine of Hippo“ (C. Tornau, rev. 26. 4. 2024, četl jsem text hesla), J. J. O'Donnell, *Augustine* (Twayne 1985, web ASU; četl nástroj WebFetch), Britannica „Saint Augustine“ (WebFetch). Místa: Pleiades (JSON, souřadnice). Texty jsem stahoval jen do `/tmp` na Macu, do repozitáře nic.
 

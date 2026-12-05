@@ -1,6 +1,6 @@
 # Plán větve celek-11: Po P6 až K3
 
-Druhá část podkladů plánu `docs/plany/celek-11.md` (rozdělený, aby šel nahrát do Projektu; první část je `docs/plany/celek-11-podklady.md`): co kroky P6 až K3 zvažovaly a co bylo po nich potřeba rozhodnout (Po P9 nahoře, starší oddíly přesunuté v kroku O pod ním). Odpovědi autora tu platí dál.
+Druhá část podkladů plánu `docs/archiv/plany/celek-11.md` (rozdělený, aby šel nahrát do Projektu; první část je `docs/archiv/plany/celek-11-podklady.md`): co kroky P6 až K3 zvažovaly a co bylo po nich potřeba rozhodnout (Po P9 nahoře, starší oddíly přesunuté v kroku O pod ním). Odpovědi autora tu platí dál.
 
 ## Po P9
 
@@ -30,7 +30,7 @@ Prázdná odpověď znamená souhlas s doporučením. Nové osoby ani stahován�
 
 ## Po P6 až P8
 
-Oddíly Po P6, P6N, K1, K2, P7 a P8 a Co rozhodnout po každém z nich jsou v `docs/plany/celek-11-podklady.md`, Po P9 a Co rozhodnout po P9 v `docs/plany/celek-11-podklady-2.md` (plán přerostl 35 kB, CLAUDE.md › Co číst a jak šetřit). Odpovědi v nich platí dál; prázdné odpovědi po K1, K2 a P7 jsou souhlas, odpovědi po P8 čekají.
+Oddíly Po P6, P6N, K1, K2, P7 a P8 a Co rozhodnout po každém z nich jsou v `docs/archiv/plany/celek-11-podklady.md`, Po P9 a Co rozhodnout po P9 v `docs/archiv/plany/celek-11-podklady-2.md` (plán přerostl 35 kB, CLAUDE.md › Co číst a jak šetřit). Odpovědi v nich platí dál; prázdné odpovědi po K1, K2 a P7 jsou souhlas, odpovědi po P8 čekají.
 
 ## Připomínky autora po P8 (3. 12. 2026)
 
