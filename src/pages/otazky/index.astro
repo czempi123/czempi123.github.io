@@ -27,12 +27,12 @@ const cesty = (await getCollection('cesty')).map((c) => ({ slug: c.id, ...c.data
     </header>
     <ol class="otazky">
       {otazky.map((o) => (
-        <li id={o.id}>
+        <li id={o.id} class:list={['otazka', { 'otazka--bez': !maStranku(o.data) }]}>
           <span class="cislo t-letopocet">{o.data.cislo}</span>
           <span class="text">
             {maStranku(o.data)
-              ? <a class="t-h3" href={`/otazka/${o.id}/`}>{o.data.otazka}</a>
-              : <span class="t-h3">{o.data.otazka}</span>}
+              ? <a class="otazka__nazev" href={`/otazka/${o.id}/`}>{o.data.otazka}<Ikona id="dal" velikost={22} /></a>
+              : <span class="otazka__nazev">{o.data.otazka}</span>}
             <span class="t-popisek">{o.data.disciplina}</span>
             {cestyOtazky(o.data.cislo, cesty).length > 0 && (
               <ul class="cesty" aria-label={`Cesty k otázce ${o.data.cislo}`}>
@@ -64,13 +64,20 @@ const cesty = (await getCollection('cesty')).map((c) => ({ slug: c.id, ...c.data
   .uvodni:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .uvodni__nad { color: var(--ink-2); }
   .uvodni__nazev { font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 600; }
-  /* Otázky jako řádky zápisníku: číslo rukou, linky tužkou, cesty jako lístky s pahýlem (K6). */
-  .otazky { display: grid; gap: 0 var(--s-7); margin: 0; padding: 0; list-style: none; }
-  .otazky > li { display: flex; gap: var(--s-4); align-items: baseline; padding: var(--s-5) 0; border-top: 1px dashed var(--tuzka); }
+  /* Otázky jako listy na stole (redesign-v4): každá otázka je vytržený list s číslem rukou, otázka velkým písmem
+     a cesty k ní jako lístky s pahýlem. Otázka bez stránky leží čárkovaně, bez stínu. */
+  .otazky { display: grid; gap: var(--s-6) var(--s-6); margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+  .otazka { position: relative; display: flex; gap: var(--s-4); align-items: baseline; padding: var(--s-5) var(--s-5) var(--s-6); background: var(--list); box-shadow: var(--lezi); rotate: calc(-.5deg * var(--natoceni)); }
+  .otazka:nth-child(2n) { rotate: calc(.6deg * var(--natoceni)); }
+  .otazka:nth-child(3n) { rotate: calc(-.2deg * var(--natoceni)); }
+  .otazka--bez { background: transparent; box-shadow: none; outline: 1.5px dashed var(--tuzka); outline-offset: -1.5px; rotate: 0deg; }
   .cislo { flex: none; width: 2ch; font-family: var(--font-ruka); font-size: var(--fs-ruka-l); line-height: 1; color: var(--ink-2); }
   .text { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
-  .text > a { color: var(--ink); text-decoration-color: var(--tuzka); text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+  .otazka__nazev { display: block; font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); color: var(--ink); text-decoration: none; text-wrap: balance; }
+  a.otazka__nazev :global(.ikona) { display: inline-block; margin-left: .25em; vertical-align: .08em; color: var(--ink-3); }
+  @media (hover: hover) { a.otazka__nazev:hover { text-decoration: underline; text-decoration-color: var(--tuzka); text-decoration-thickness: 2px; text-underline-offset: .12em; } }
+  .otazka--bez .otazka__nazev { color: var(--ink-2); }
   .text > .t-popisek { color: var(--ink-2); }
-  .cesty { display: flex; flex-wrap: wrap; gap: var(--s-4); margin: var(--s-3) 0 0; padding: 0; list-style: none; }
-  @media (min-width: 900px) { .otazky { grid-template-columns: 1fr 1fr; } }
+  .cesty { display: flex; flex-wrap: wrap; gap: var(--s-4); margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+  @media (min-width: 900px) { .otazky { grid-template-columns: 1fr 1fr; gap: var(--s-7) var(--s-6); } }
 </style>

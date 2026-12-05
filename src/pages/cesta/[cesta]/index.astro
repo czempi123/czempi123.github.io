@@ -73,6 +73,7 @@ const kamDal = [
   ]}
 >
   <article class={`cesta stranka obdobi-${c.obdobi}`}>
+    <div class="cesta__obalka">
     <header class="cesta__hlava ctenarsky">
       <p class="t-nadtitulek nadtitulek">Cesta{c.minut && <> · asi {c.minut} minut</>} · {kroky.length} kroků</p>
       <div class="titulek"><div class="titulek__list"><h1 class="titulek__jmeno">{c.nazev}</h1></div></div>
@@ -82,10 +83,11 @@ const kamDal = [
       </p>
     </header>
     <div class="ctenarsky uvod"><Content /></div>
-    <section class="ctenarsky" aria-labelledby="kroky-nadpis">
+    <section class="ctenarsky cesta__trasa" aria-labelledby="kroky-nadpis">
       <ListekCesty slug={cesta.id} nazev={c.nazev} kroky={kroky.map((k) => ({ n: k.krok, nazev: k.nazev }))} minut={c.minut} />
       <PostupCesty client:load varianta="prehled" slug={cesta.id} nazev={c.nazev} kroky={seznam} />
     </section>
+    </div>
     <section class="ctenarsky kam-dal" id="hotovo" aria-labelledby="kam-dal">
       <KamDal odkazy={kamDal} />
       {tydny.map((t) => <TydenKarta tyden={t} uroven={3} />)}
@@ -132,4 +134,15 @@ const kamDal = [
   /* Nadpis ve stejném stupni jako Kroky nad ním. */
   .kam-dal :global(.kamdal h2) { margin-bottom: var(--s-4); font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); }
   @media (min-width: 700px) { .kam-dal :global(.kamdal ul) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* Notebook (redesign-v4): obálka cesty vlevo, trasa kroků vpravo na listu (jízdní řád), Kam dál pod nimi přes
+     celou šířku. Úzký sloupec uprostřed nechával dvě třetiny obrazovky prázdné. */
+  @media (min-width: 1100px) {
+    .cesta__obalka { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; grid-template-areas: "hlava trasa" "uvod trasa"; column-gap: var(--s-8); align-items: start; max-width: 1200px; margin-inline: auto; }
+    .cesta__obalka > :global(*) { max-width: none; margin-inline: 0; }
+    .cesta__hlava { grid-area: hlava; }
+    .uvod { grid-area: uvod; }
+    .cesta__trasa { grid-area: trasa; position: sticky; top: calc(var(--hlavicka) + var(--s-5)); margin-top: var(--s-7); padding: var(--s-6) var(--s-6) var(--s-4); background: var(--list); box-shadow: var(--lezi); rotate: calc(.6deg * var(--natoceni)); }
+    .kam-dal { max-width: 1200px; }
+    .kam-dal :global(.kamdal ul) { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  }
 </style>

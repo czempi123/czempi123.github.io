@@ -44,8 +44,9 @@ const ceka = blokKroku(zaznam.body ?? '', bezUkladani);
   <CestaHlavicka slot="pod-hlavickou" slug={cesta.id} nazev={c.nazev} obdobi={c.obdobi} kroky={seznam} aktualni={k.krok} minut={c.minut} ceka={ceka} />
   <article class={`krok stranka obdobi-${c.obdobi}`}>
     <header class="krok__hlava">
+      <span class="krok__cislo" aria-hidden="true">{k.krok}</span>
       <p class="t-nadtitulek nadtitulek">Krok {k.krok} · {c.nazev}</p>
-      <h1 class="t-h2">{k.nazev}</h1>
+      <h1 class="t-h1 krok__nazev">{k.nazev}</h1>
       {k.kdeJsme && <p class="kde t-ovladani"><span class="t-popisek">Kde jsme:</span> {nezlomitelne(k.kdeJsme)}</p>}
     </header>
     <div class="krok__obsah"><ListyKroku><Content /></ListyKroku></div>
@@ -61,7 +62,13 @@ const ceka = blokKroku(zaznam.body ?? '', bezUkladani);
 
 <style>
   .krok { padding-bottom: var(--s-6); }
-  .krok__hlava { max-width: var(--ctenarsky-sloupec); margin-inline: auto; padding: var(--s-6) 0 var(--s-2); }
+  .krok__hlava { position: relative; max-width: var(--ctenarsky-sloupec); margin-inline: auto; padding: var(--s-7) 0 var(--s-3); }
+  /* Číslo kroku jako velká obrysová číslice tužkou v barvě období za nadpisem (redesign-v4): kde v cestě jsem,
+     je vidět na první pohled; čtečka ho má v nadtitulku. */
+  .krok__cislo { position: absolute; z-index: -1; right: 0; top: calc(-1 * var(--s-2)); font-family: var(--font-serif); font-size: calc(var(--meritko) * clamp(140px, calc(140px + 100 * (100vw - 390px) / 1050), 240px)); line-height: 1; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--p) 55%, transparent); rotate: calc(-4deg * var(--natoceni)); pointer-events: none; user-select: none; }
+  .krok__hlava { isolation: isolate; }
+  .krok__nazev { max-width: 14ch; }
+  @media (min-width: 1100px) { .krok__cislo { right: -140px; } }
   .nadtitulek { margin: 0 0 var(--s-3); color: var(--p); }
   h1 { margin-bottom: var(--s-3); }
   .kde { margin: 0; color: var(--ink-2); }
