@@ -103,11 +103,12 @@ const vstupy = [
   { href: '/mapa/', ikona: 'mapa', nazev: 'Mapa a čas', text: 'Kdo žil kdy, kde a s kým. Na mapě jsou jen ti, kdo ve zvoleném roce žijí.' },
   { href: '/otazky/', ikona: 'otazky', nazev: 'Otázky', text: 'Deset otázek, na které každá doba odpovídá po svém, a cesty, které k nim vedou. Začni tou, která tě pálí.' },
   { href: '/lide/', ikona: 'lide', nazev: 'Lidé a směry', text: 'Filozofové jako lidé: jejich příběhy, přátelé, učitelé a spory.' },
+  { href: '/denik/', ikona: 'denik', nazev: 'Můj deník', text: 'Tvoje odpovědi, stanoviska a výzvy. Nikdo jiný je nevidí a nic se nehodnotí.' },
 ];
 ---
 <Zakladni titulek="Agora" sekce="domu">
   <section class="uvod stranka" aria-labelledby="domu-titul">
-    <div class="titulek prichod-titulek"><div class="titulek__list"><h1 class="titulek__jmeno" id="domu-titul">Velké otázky mají<br class="zlom-siroky" /> dlouhé dějiny.</h1></div></div>
+    <div class="titulek prichod-titulek"><div class="titulek__list"><h1 class="titulek__jmeno titulek__jmeno--display" id="domu-titul">Velké otázky mají<br class="zlom-siroky" /> dlouhé dějiny.</h1></div></div>
     <div class="obdobi-1"><div class="titulek-pruh prichod-pruh"><p class="titulek-pruh__papir"><span class="titulek-pruh__text">Filozofie od Thaléta po dnešek.</span></p></div></div>
     <div class="uvod__dole">
       <div class="uvod__text">
@@ -125,6 +126,21 @@ const vstupy = [
 
       <CestaKarta slug={PRVNI} href={`/cesta/${PRVNI}/1/`} nadtitulek={`První cesta · ${prvni.data.nazev}`} titulek="Nikdo není *moudřejší.*" velka class="prvni-cesta" />
     </div>
+  </section>
+
+  <section class="rozcestnik stranka" aria-labelledby="tri-vstupy">
+    <h2 class="vizualne-skryte" id="tri-vstupy">Kudy do atlasu</h2>
+    <ul>
+      {vstupy.map((v) => (
+        <li>
+          <a class="karta-vstupu lezi-odkaz" href={v.href}>
+            <Ikona id={v.ikona} velikost={28} />
+            <span class="karta-vstupu__nazev">{v.nazev}<span class="karta-vstupu__sipka" aria-hidden="true"><Ikona id="dal" velikost={20} /></span></span>
+            <span class="karta-vstupu__text">{v.text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section class="stul stranka" aria-labelledby="na-stole">
@@ -194,19 +210,7 @@ const vstupy = [
     <PasObdobi odkaz={odkazObdobi} />
   </section>
 
-  <section class="rozcestnik stranka" aria-labelledby="tri-vstupy">
-    <h2 class="vizualne-skryte" id="tri-vstupy">Kudy do atlasu</h2>
-    <ul>
-      {vstupy.map((v) => (
-        <li>
-          <a class="karta-vstupu lezi-odkaz" href={v.href}>
-            <Ikona id={v.ikona} velikost={28} />
-            <span class="karta-vstupu__nazev">{v.nazev}<span class="karta-vstupu__sipka" aria-hidden="true"><Ikona id="dal" velikost={20} /></span></span>
-            <span class="karta-vstupu__text">{v.text}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+  <section class="zacatky stranka" aria-label="Na začátek">
     <ul class="na-zacatek" aria-label="Na začátek">
       {naZacatek.map((u, i) => (
         <li>
@@ -293,12 +297,15 @@ const vstupy = [
   .poznamka { margin: 0; font-family: var(--font-ruka); font-size: var(--fs-ruka); line-height: var(--lh-ruka); color: var(--ruka); rotate: calc(-.8deg * var(--natoceni)); }
   .obdobi { margin-bottom: var(--s-8); }
   /* Tři vstupy jako karty: ležící listy, každý jinak natočený, po najetí se narovnají a zvednou. */
+  /* Vstupy hned pod úvodem (redesign-v4): navigace z Domů bez posouvání, čtyři ležící karty. */
+  .rozcestnik { padding-bottom: var(--s-8); }
   .rozcestnik ul { display: grid; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
   /* Ikona vlevo, název se šipkou a věta vpravo: karta je nízká jako lístek, ne prázdný rám se šipkou v rohu,
      a věta je tiskem čtení (Newsreader) jako na ostatních věcech stolu. */
   .karta-vstupu { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: var(--s-1) var(--s-4); height: 100%; padding: 22px 24px 20px; color: var(--ink); text-decoration: none; }
   .rozcestnik li:nth-child(2) .karta-vstupu { --nat: .6deg; }
   .rozcestnik li:nth-child(3) .karta-vstupu { --nat: -.4deg; }
+  .rozcestnik li:nth-child(4) .karta-vstupu { --nat: .4deg; }
   .karta-vstupu :global(.ikona) { color: var(--ink-2); }
   .karta-vstupu > :global(.ikona) { grid-row: 1 / span 2; margin-top: 2px; }
   .karta-vstupu__nazev, .karta-vstupu__text { grid-column: 2; }
@@ -309,7 +316,8 @@ const vstupy = [
   .karta-vstupu:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   /* Dvě vstupní stránky nad otázkami a náboženstvím (autor 15. 11. 2026: řádek odkazů nesedl): menší lístky
      s páskou pod třemi vstupy, ať nesoupeří se začátkem; název a první věta perexu. */
-  .rozcestnik .na-zacatek { display: grid; gap: var(--s-6); margin: var(--s-8) 0 0; padding: 0; list-style: none; }
+  .zacatky { padding-bottom: var(--s-8); }
+  .na-zacatek { display: grid; gap: var(--s-6); margin: 0; padding: 0; list-style: none; }
   /* Ležící lístek (.lezi-odkaz): stín najetí jen přes průhlednost vrstev, natočení násobí --natoceni. */
   .listek-zacatku { --nat: .5deg; display: flex; flex-direction: column; gap: 4px; padding: 22px 22px 16px; background: var(--listek); color: var(--ink); text-decoration: none; }
   .na-zacatek li:nth-child(2) .listek-zacatku { --nat: -.6deg; }
@@ -330,15 +338,18 @@ const vstupy = [
   .listek-zacatku__nazev { font-size: var(--fs-titulek); line-height: 1.2; }
   .listek-zacatku__veta { font-size: var(--fs-maly); line-height: 1.5; color: var(--ink-2); }
   .listek-zacatku:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  /* Titul Domů ve stupni display: jeden silný moment stránky (awwwards), list se stáhne k nadpisu. */
+  .titulek__jmeno--display { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--ls-display); }
   @media (min-width: 900px) {
     .uvod { padding-top: var(--s-7); }
     .uvod__dole { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); column-gap: var(--s-8); align-items: start; }
     .uvod__dole :global(.prvni-cesta) { margin-top: var(--s-4); }
     .stul__veci { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
     .stul__vec--zapisnik { grid-column: 1 / -1; }
-    .rozcestnik ul { grid-template-columns: repeat(3, 1fr); }
-    .rozcestnik .na-zacatek { grid-template-columns: repeat(2, minmax(0, 380px)); }
+    .rozcestnik ul { grid-template-columns: repeat(2, 1fr); }
+    .na-zacatek { grid-template-columns: repeat(2, minmax(0, 380px)); }
   }
+  @media (min-width: 1200px) { .rozcestnik ul { grid-template-columns: repeat(4, 1fr); } }
   @media (max-width: 699px) {
     .zacatek :global(.tlacitko--hlavni) { width: 100%; justify-content: center; }
     .zacatek__hlavni { width: 100%; }
