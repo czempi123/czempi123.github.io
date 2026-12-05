@@ -172,3 +172,19 @@ Pracuješ v repozitáři atlas na mém Macu (/Users/vojtechczempka/Atlas), pří
 
 3. Do plánu celku zapiš stav R, oddíl „Po R“, „Co rozhodnout po R“ a zadání O (opravy po revizi, poučení do referencí skillů, celé npm test; Opus 5.5 · high). Zadání R přesuň do docs/archiv/zadani/celek-11.md; když plán přeroste 35 kB, přesuň starší oddíly Po… do docs/plany/celek-11-podklady.md. Plán nahraj do knihovny projektu jako celek-11.md a celek-11-podklady.md (každý pod 35 kB), pokud k ní máš přístup, a napiš, pod jakým jménem soubory skončily. Nic neposílej na GitHub a nic nesluč. Pak se zastav a krátce mi napiš, co jsi udělal a co je potřeba rozhodnout; přilož hotový prompt dalšího kroku.
 ```
+
+## Zadání O: opravy po revizi (provedeno 5. 12. 2026)
+
+V novém sezení na Macu v repozitáři (`/Users/vojtechczempka/Atlas`, terminál přímo). **Opus 5.5 · high**, skilly `atlas-overeni` (latina arény), `atlas-psani` a `atlas-komponenta` (lišta).
+
+```text
+Pracuješ v repozitáři atlas na mém Macu (/Users/vojtechczempka/Atlas), přímo v repozitáři, ne v kopii. Krok O celku 11 „Proč dělám, co nechci?“: opravy po revizi (nálezy 1 až 8), poučení do referencí skillů, celé npm test. Plán celku je docs/plany/celek-11.md (tabulka kroků, Po R a Co rozhodnout po R s odpověďmi; prázdná odpověď = souhlas s doporučením), záznam revize docs/revize/celek-11.md. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit); archiv nečti.
+
+0. git switch celek-11, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, v plánu tabulku kroků, Po R a Co rozhodnout po R a celý záznam revize.
+
+1. Ověř latinu Vyznání VI, 8, 13 (Alypius v aréně: „audacior quam valentior … praesumpserat de se“) skillem atlas-overeni a zapiš ji do docs/podklady/celek-11.md › e (řádek 7). Pak oprav nálezy 1 až 7 podle odpovědí v Co rozhodnout po R a nález 8 (test mapy měří v expect.poll; ověř --repeat-each 5), se skillem atlas-psani (věty do 25 slov). U nálezu 3 zjisti, kde ZaverCesty, Návrat a deník říkají „pravidlo“ napevno, a uprav jen to, co patří k cestě 10. Lištu Mapy při čtení (nález 6) se skillem atlas-komponenta: snímky 390 px ve světlém i tmavém režimu (node scripts/snimky-mapa-cteni.mjs 390 light "Claude outputs/o"). Než změníš větu, najdi ji v tests/.
+
+2. Poučení: aréna a datace patří do skills/atlas-overeni/references (výklad historické osoby ber z jejího textu u téže scény; datum citátu, ne začátku díla), závěr do skills/atlas-cesta/references/aktivity.md (pravidlo 9 zkontrolovat proti ZaverCesty všech cest), vrstva s pointer-events: none do skills/atlas-komponenta/references; každé jednou větou i do části poučení se značkou domova.
+
+3. Dotčené testy po npm run build s PW_BEZ_BUILDU=1, pak celé npm test jednou na pozadí s výstupem do souboru. Commit. Do plánu stav O, oddíl „Po O“, „Co rozhodnout po O“ a zadání Uzavření (schválení autorem, sloučení do hlavní větve a hlavní větev na GitHub až na můj pokyn, návrh skillů nástrojem propose_skills, plán a zadání do archivu; Opus 5.5 · medium). Zadání O přesuň do docs/archiv/zadani/celek-11.md, plán drž pod 35 kB (starší oddíly Po… do docs/plany/celek-11-podklady-2.md) a nahraj ho do knihovny projektu, pokud k ní máš přístup. Nic neposílej na GitHub a nic nesluč. Pak se zastav a krátce mi napiš, co jsi udělal a co je potřeba rozhodnout; přilož hotový prompt dalšího kroku.
+```

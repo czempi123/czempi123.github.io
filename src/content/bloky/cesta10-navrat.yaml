@@ -14,6 +14,6 @@ scena: >-
 
   Ostatní to tak udělají. Ve skupině se tě ptají, jestli jedeš, a čekají na odpověď.
 po:
-  ano: Co ti tvoje pravidlo v tu chvíli radí napsat?
-  upravim: Co do něj připíšeš, když tu nejde o cizí škodu, ale o to, co řekneš doma?
+  ano: Jak ji napíšeš do skupiny?
+  upravim: Co na ní změníš, když tu nejde o cizí škodu, ale o to, co řekneš doma?
   nevim: "Na čem to vázne: na koncertu, na partě, nebo na tom, co řekneš doma?"

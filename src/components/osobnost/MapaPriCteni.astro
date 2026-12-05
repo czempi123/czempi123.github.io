@@ -203,17 +203,30 @@ const json = JSON.stringify(doSkriptu).replace(/</g, '\\u003c');
     :global(html[data-mapa-cteni]) .mapa-cteni {
       position: fixed;
       z-index: 40;
-      left: var(--okraj);
-      right: var(--okraj);
-      bottom: calc(env(safe-area-inset-bottom, 0px) + var(--s-3));
+      left: 0;
+      right: 0;
+      bottom: 0;
       display: flex;
       justify-content: center;
+      padding: var(--s-2) var(--okraj) calc(env(safe-area-inset-bottom, 0px) + var(--s-2));
       pointer-events: none;
     }
+    /* Pás papíru na celou šířku pod lištou, jako u spodní lišty: řádek textu pod lištou se neusekne
+       uprostřed, schová se celý (revize celku 11, nález 6). Kliky jím projdou. */
+    .mapa-cteni::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-color: var(--papir);
+      background-image: radial-gradient(circle at 1px 1px, var(--tecka) 1.1px, transparent 1.4px);
+      background-size: var(--tecky-krok) var(--tecky-krok);
+      box-shadow: var(--lista-stin);
+    }
     .mapa-cteni:not([data-aktivni]) { visibility: hidden; }
-    /* Pod lištou leží blok nebo kresba: lišta ustoupí (zmizí), aby nezakryla jejich tlačítka. */
-    .mapa-cteni__lista { transition: opacity var(--d-listek) var(--k-papir), visibility 0s; }
-    .mapa-cteni[data-ustup] .mapa-cteni__lista { opacity: 0; visibility: hidden; transition: opacity var(--d-listek) var(--k-papir), visibility 0s var(--d-listek); }
+    /* Pod lištou leží blok nebo kresba: lišta i pás ustoupí (zmizí), aby nezakryly jejich tlačítka. */
+    .mapa-cteni__lista, .mapa-cteni::before { transition: opacity var(--d-listek) var(--k-papir), visibility 0s; }
+    .mapa-cteni[data-ustup] .mapa-cteni__lista, .mapa-cteni[data-ustup]::before { opacity: 0; visibility: hidden; transition: opacity var(--d-listek) var(--k-papir), visibility 0s var(--d-listek); }
     .mapa-cteni__lista {
       display: flex;
       align-items: center;
@@ -248,7 +261,9 @@ const json = JSON.stringify(doSkriptu).replace(/</g, '\\u003c');
     .mapa-cteni :global(.minimapa) { --zobrazeno: 340; }
   }
   @media (max-width: 899px) {
-    :global(html[data-mapa-cteni]) .mapa-cteni { bottom: calc(var(--spodni-lista) + env(safe-area-inset-bottom, 0px) + var(--s-3)); }
+    :global(html[data-mapa-cteni]) .mapa-cteni { bottom: calc(var(--spodni-lista) + env(safe-area-inset-bottom, 0px)); padding-bottom: var(--s-2); }
+    /* Nad spodní lištou pás stín nevrhá: lišta má vlastní a dva stíny nad sebou by tvořily rýhu. */
+    .mapa-cteni::before { box-shadow: none; }
   }
   @media print { .mapa-cteni { display: none !important; } }
 </style>

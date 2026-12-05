@@ -10,9 +10,10 @@
   import { najdiZapis, ulozZapis, smazZapis, stavBloku, ulozStavBloku } from '../../lib/denik';
   import { odstavce, radek } from '../../lib/bloky';
   import {
-    OTAZKA_NAVRATU, ODPOVEDI_NAVRATU, platnyStavNavratu, zapisNavratu, otazkaZapisuNavratu,
+    odpovediNavratu, platnyStavNavratu, zapisNavratu, otazkaZapisuNavratu,
     type NavratDeniku, type OdpovedNavratu,
   } from '../../lib/navrat';
+  import { SLOVA_ZAVERU } from '../../lib/zaver';
   import RamAktivity from './RamAktivity.svelte';
 
   interface Props {
@@ -22,6 +23,9 @@
   }
   let { navrat, ukazka }: Props = $props();
   const { id, blok } = navrat;
+  // Cesta 10 končí větou na odchod, ne pravidlem: podle toho mluví i Návrat.
+  const slova = SLOVA_ZAVERU[navrat.zaver ?? 'pravidlo'];
+  const odpovedi = odpovediNavratu(navrat.zaver);
 
   let pravidlo = $state(ukazka ?? '');
   let vyber = $state<OdpovedNavratu | null>(null);
@@ -46,7 +50,7 @@
     zapsano = true;
     cerstve = true;
     ulozStav();
-    ulozZapis({ id, otazka: otazkaZapisuNavratu(blok.nazev), odpoved: zapisNavratu(vyber, duvod), odkaz: navrat.odkaz, druh: 'navrat' });
+    ulozZapis({ id, otazka: otazkaZapisuNavratu(blok.nazev, navrat.zaver), odpoved: zapisNavratu(vyber, duvod, navrat.zaver), odkaz: navrat.odkaz, druh: 'navrat' });
     await tick();
     oblast?.focus();
   }
@@ -65,7 +69,7 @@
 
 {#snippet odpovedNavratu()}
   {#if zapsano && vyber}
-    <p class="blok__zpetna-titulek">Tvoje odpověď: <span class="blok__ruka">{ODPOVEDI_NAVRATU.find((o) => o.id === vyber)?.text}</span>.</p>
+    <p class="blok__zpetna-titulek">Tvoje odpověď: <span class="blok__ruka">{odpovedi.find((o) => o.id === vyber)?.text}</span>.</p>
     {#if duvod.trim()}<p class="duvod"><span class="t-popisek">Tvůj důvod:</span> <span class="blok__ruka">{duvod}</span></p>{/if}
     <p>{@html radek(blok.po[vyber])}</p>
   {/if}
@@ -86,22 +90,22 @@
   vazbaPopisek="Tvoje odpověď"
   {cerstve}
   bind:vazbaPrvek={oblast}
-  ulozeno={zapsano && vyber ? 'Odpověď je v deníku. Tvoje pravidlo zůstává beze změny.' : undefined}
+  ulozeno={zapsano && vyber ? `Odpověď je v deníku. ${slova.zustava}` : undefined}
   znovu={zapsano && vyber ? znovu : undefined}
   hlavni={!zapsano ? akce : undefined}
 >
   {#if pravidlo}
-    <p class="blok__popis pravidlo__popis">Tvoje pravidlo</p>
+    <p class="blok__popis pravidlo__popis">{slova.tvoje}</p>
     <p class="pravidlo">{pravidlo}</p>
   {:else}
-    <p class="blok__scena">Své pravidlo si zapíšeš <a href={navrat.odkaz}>na konci cesty</a>.</p>
+    <p class="blok__scena">{slova.zapises} <a href={navrat.odkaz}>na konci cesty</a>.</p>
   {/if}
   {#each odstavce(blok.scena) as o, i (i)}<p class="pripad">{@html o}</p>{/each}
-  <h3 class="t-h3 blok__otazka" id={`${id}-otazka`}>{OTAZKA_NAVRATU}</h3>
+  <h3 class="t-h3 blok__otazka" id={`${id}-otazka`}>{slova.otazka}</h3>
 
   {#if !zapsano}
     <div class="moznosti" role="radiogroup" aria-labelledby={`${id}-otazka`}>
-      {#each ODPOVEDI_NAVRATU as o (o.id)}
+      {#each odpovedi as o (o.id)}
         <label class={['karta', 'vystouple', vyber === o.id && 'karta--vybrana vystouple--zvoleno']}>
           <input class="vizualne-skryte" type="radio" name={`${id}-odpoved`} value={o.id} bind:group={vyber} onchange={ulozStav} />
           <span class="karta__bod" aria-hidden="true"></span>

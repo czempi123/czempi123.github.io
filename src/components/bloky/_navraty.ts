@@ -34,6 +34,7 @@ export async function nactiNavraty(sNeoverenymi = false): Promise<NavratDeniku[]
       cesta: n.cesta,
       pravidlo: n.pravidlo,
       nazevCesty: cesta(n.cesta).data.nazev,
+      zaver: cesta(n.cesta).data.zaver,
       odkaz: adresaKroku(n.cesta, krokyCesty(kroky, n.cesta).length),
       blok: { obdobi: n.obdobi, nazev: n.nazev, scena: n.scena, po: n.po },
     }));

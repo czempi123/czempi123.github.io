@@ -56,6 +56,7 @@ Co se v textu pro studenty nepovedlo: shrnutí pramenů a formulace, stavba celk
   → `skills/atlas-cesta/references/stranky.md`
 - Stránka období neříká o mýtu a filozofii nic jiného než Co je filozofie?: „začali se ptát po důvodech tam, kde dřív stačil příběh“ dělá z příběhu stupeň před rozumem (antika-doplnky, R).
   → `skills/atlas-obdobi/references/obsah-obdobi.md`
+- Výklad scény připisuj osobě z jejího textu u téže scény a citát dataci jeho knihy, ne začátku díla (aréna a O svobodné vůli, celek 11) (→ `skills/atlas-overeni/references/pasti-overeni.md`).
 
 ## Celek
 

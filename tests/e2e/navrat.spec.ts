@@ -13,6 +13,7 @@ const CESTY = {
   c1: { slug: 'kdy-mam-dobry-duvod-verit', nazev: 'Kdy mám dobrý důvod věřit?', pocet: 7, pravidlo: 'cesta1-moje-pravidlo', navrat: 'cesta1-navrat', text: 'Věřím tomu, co obstojí, i když hledám, co by to vyvrátilo.' },
   c6: { slug: 'kolik-je-dost', nazev: 'Kolik je dost?', pocet: 7, pravidlo: 'cesta6-moje-pravidlo', navrat: 'cesta6-navrat', text: 'Dost je, když mi nic nechybí, i když nic nepřibývá.' },
   c5: { slug: 'co-mam-ve-svych-rukou', nazev: 'Co mám ve svých rukou?', pocet: 8, pravidlo: 'cesta5-moje-pravidlo', navrat: 'cesta5-navrat', text: 'V rukou mám to, co udělám. Na zbytku mi záleží, ale nestojím na něm.' },
+  c10: { slug: 'proc-delam-co-nechci', nazev: 'Proč dělám, co nechci?', pocet: 8, pravidlo: 'cesta10-moje-pravidlo', navrat: 'cesta10-navrat', text: 'Dneska ne, jdu domů.' },
 } as const;
 type Klic = keyof typeof CESTY;
 
@@ -391,3 +392,21 @@ for (const { sirka, vyska } of [{ sirka: 390, vyska: 844 }, { sirka: 1440, vyska
     });
   }
 }
+
+test('cesta 10 končí větou na odchod: nabídka i Návrat mluví o větě, ne o pravidle', async ({ page }) => {
+  await pripravDenik(page, { c10: { dokonceno: 4 } });
+  const n = nabidka(page);
+  await expect(n).toContainText('Tuhle cestu máš za sebou. Zkusíš svou větu na jednom novém případu?');
+  await n.getByRole('button', { name: 'Zkusit' }).click();
+  const blok = page.locator('#cesta10-navrat');
+  await expect(blok.locator('.pravidlo__popis')).toHaveText('Tvoje věta');
+  await expect(blok.locator('.pravidlo')).toHaveText(CESTY.c10.text);
+  await expect(blok.getByRole('heading', { name: 'Hodí se tvoje věta i sem?' })).toBeVisible();
+  await blok.locator('label', { hasText: 'Upravím ji' }).click();
+  await expect(blok.getByRole('radio', { name: 'Upravím ji' })).toBeChecked();
+  await blok.getByRole('button', { name: 'Zapsat do deníku' }).click();
+  await expect(blok).toContainText('Odpověď je v deníku. Tvoje věta zůstává beze změny.');
+  const zapis = (await denik(page)).zapisy.find((z: { id: string }) => z.id === 'cesta10-navrat');
+  expect(zapis.otazka).toBe('Návrat · Spím u kamaráda: hodí se moje věta i sem?');
+  expect(zapis.odpoved).toBe('Upravím ji.');
+});

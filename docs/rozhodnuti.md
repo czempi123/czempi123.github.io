@@ -6,6 +6,15 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 5. 12. 2026: Opravy po revizi celku 11 (krok O)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Cesta 10 končí větou na odchod („Parta řekne „Pojďme!“ a ty nechceš. Jakou větou odejdeš?“), ne pravidlem. Přehled cesty má nové pole `zaver: veta` (výchozí `pravidlo`); podle něj Návrat, nabídka v deníku a sebehodnocení mluví o „větě“ (`src/lib/zaver.ts › SLOVA_ZAVERU`) | Pravidlo pestrosti 9; odpověď 3 po R. Pole místo textu v každém bloku: forma závěru je vlastnost cesty a další formy přibudou jedním řádkem ve slovech |
+| Id zápisu `cesta10-moje-pravidlo` zůstává | Přejmenování by smazalo vazbu na zápisy, které už v deníku jsou; id student nevidí |
+| Na telefonu leží pod lištou Mapy při čtení pás papíru na celou šířku až ke spodní liště; s lištou ustoupí | Odpověď 5 po R: řádek textu se neusekne vedle lišty |
+| Aréna končí Augustinovým vlastním výkladem z VI, 8, 13 včetně „a ne na Boha“; O svobodné vůli se datuje 388 až asi 395 a „mladý Augustin“ z textu zmizel | Odpovědi 1 a 2 po R; latina ověřena v O (podklady › e, řádek 7) |
+
 ## 4. 12. 2026: Mapa při čtení a nálada stránky (celek 11, K3)
 
 | Rozhodnutí | Důvod |

@@ -4,9 +4,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'yaml';
 import {
   DEN, NAVRAT_PO_DNECH, ODKLAD_DNI, ODPOVEDI_NAVRATU,
-  casDokonceni, nabidkaNavratu, platnyStavNavratu, zapisNavratu, otazkaZapisuNavratu, chybyNavratu,
+  casDokonceni, nabidkaNavratu, odpovediNavratu, platnyStavNavratu, zapisNavratu, otazkaZapisuNavratu, chybyNavratu,
 } from '../../src/lib/navrat';
 import { BlokNavrat } from '../../src/lib/bloky-schema';
+import { uvodSebehodnoceni } from '../../src/lib/sebehodnoceni';
 import type { Denik, Zapis } from '../../src/lib/denik';
 
 const TED = Date.parse('2026-10-10T12:00:00.000Z');
@@ -96,6 +97,14 @@ describe('Návrat: stav a zápis', () => {
     expect(zapisNavratu('upravim', 'neřeší, co dělat večer')).toBe('Upravím ho. Proč: neřeší, co dělat večer.');
     expect(zapisNavratu('nevim', '  ')).toBe('Nevím.');
     expect(otazkaZapisuNavratu('Nový telefon')).toBe('Návrat · Nový telefon: platí moje pravidlo i tady?');
+  });
+  it('cesta, která končí větou (cesta 10), mluví o větě, ne o pravidle', () => {
+    expect(odpovediNavratu('veta').map((o) => o.text)).toEqual(['Ano', 'Upravím ji', 'Nevím']);
+    expect(odpovediNavratu().map((o) => o.text)).toEqual(ODPOVEDI_NAVRATU.map((o) => o.text));
+    expect(zapisNavratu('upravim', '', 'veta')).toBe('Upravím ji.');
+    expect(otazkaZapisuNavratu('Spím u kamaráda', 'veta')).toBe('Návrat · Spím u kamaráda: hodí se moje věta i sem?');
+    expect(uvodSebehodnoceni('veta')).toMatch(/vedle své věty\.$/);
+    expect(uvodSebehodnoceni()).toMatch(/vedle svého pravidla\.$/);
   });
 });
 

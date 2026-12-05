@@ -8,6 +8,7 @@
   import { onMount, tick } from 'svelte';
   import { nacti, exportuj, stavBloku, ulozStavBloku, type Denik } from '../../lib/denik';
   import { nabidkaNavratu, platnyStavNavratu, type NavratDeniku } from '../../lib/navrat';
+  import { SLOVA_ZAVERU } from '../../lib/zaver';
   import { prehledObdobi, type KatalogObdobi, type OtazkaPrehledu } from '../../lib/tvoje-obdobi';
   import {
     potkaniFilozofove, pripomenutiZalohy, kapitolyDeniku, otevreneKapitoly, rozeberStavKapitol, KLIC_KAPITOL,
@@ -149,7 +150,7 @@
           <div class="nabidka listek-paska obdobi-{nabidka.blok.obdobi}">
             <span class="paska paska--mala paska--nahore" aria-hidden="true"></span>
             <p class="nabidka__kde">návrat ke cestě <span class="nabidka__cesta">{nabidka.nazevCesty}</span></p>
-            <p class="nabidka__text">Tuhle cestu máš za sebou. Zkusíš své pravidlo na jednom novém případu?</p>
+            <p class="nabidka__text">Tuhle cestu máš za sebou. {SLOVA_ZAVERU[nabidka.zaver ?? 'pravidlo'].nabidka}</p>
             <div class="blok__akce">
               <button class="blok__tl blok__tl--hlavni" type="button" onclick={zkusit}>Zkusit</button>
               <button class="blok__tl blok__tl--tiche" type="button" onclick={() => odloz(false)}>Později</button>

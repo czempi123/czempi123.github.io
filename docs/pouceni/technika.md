@@ -187,3 +187,4 @@ Co se nepovedlo v kódu, testech, skriptech a nástrojích: rozvržení a pohyb,
 - Konec videa ze zpráv přehrávače ber jen jednou a jen po přehrávání (stav 1 nebo 3): po `onStateChange` 0 chodí i `infoDelivery` s `playerState: 0` a úvodní `initialDelivery` nese stav, který nic neznamená. Logika je v `src/lib/video.ts › poZprave` (film-0, Uzavření).
   → `skills/atlas-komponenta/references/video.md`
 - Nové pole bloku s výchozí hodnotou čti v ostrovu tak, aby chybějící pole znamenalo výchozí chování (`!== false`): mezipaměť obsahu drží nezměněné YAML bez něj (→ `skills/atlas-komponenta/references/caste-pasti.md`).
+- Vrstvu s `pointer-events: none` kontrola překryvu nepočítá jako lištu a polohu lepkavého prvku po posunu měř v `expect.poll` (→ `skills/atlas-komponenta/references/pasti-testu.md`).

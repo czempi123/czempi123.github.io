@@ -17,7 +17,7 @@ const CESTY = [
   { slug: 'proc-se-bat-smrti', kroku: 9, pravidlo: 'cesta8-moje-pravidlo', spor: 'cesta8-epikuros-plutarchos', zacatek: 'Krok 1 · Dopis' },
   { slug: 'jsem-porad-tentyz-kdyz-se-menim', kroku: 8, pravidlo: 'cesta2-moje-pravidlo', spor: 'cesta2-seneca-plutarchos', zacatek: 'Krok 1 · Loď' },
   // Cesta 10 (celek 11): video v kroku 1 je čtení (blok Video není section.blok), citlivá Volba v kroku 3 nic nezapíše.
-  { slug: 'proc-delam-co-nechci', kroku: 8, pravidlo: 'cesta10-moje-pravidlo', spor: 'cesta10-vule-spor', zacatek: 'Krok 3 · Kdo si troufne?' },
+  { slug: 'proc-delam-co-nechci', kroku: 8, pravidlo: 'cesta10-moje-pravidlo', spor: 'cesta10-vule-spor', zacatek: 'Krok 3 · Kdo si troufne?', zaver: /Jakou větou odejdeš/ },
 ];
 
 // Společná příprava (tests/e2e/strany.ts): okamžitý posun, ostrovy do okna přes prvního potomka.
@@ -219,7 +219,8 @@ for (const c of CESTY) {
     const panel = page.getByRole('region', { name: 'Na začátku a teď' });
     await expect(panel.locator('.zacatek')).toContainText(c.zacatek);
     await expect(panel.locator('.zacatek .cast').first()).not.toBeEmpty();
-    await panel.getByRole('textbox', { name: /Napiš svoje pravidlo/ }).fill('Moje pravidlo po cestě.');
+    // Cesta 10 končí větou na odchod, ostatní pravidlem (pravidlo pestrosti 9).
+    await panel.getByRole('textbox', { name: 'zaver' in c ? c.zaver : /Napiš svoje pravidlo/ }).fill('Moje pravidlo po cestě.');
     await expect(panel.getByRole('textbox', { name: /Co se změnilo/ })).toBeVisible();
     // Pod závěrem sebehodnocení (herna-v1, K5): dvě nepovinná pole, průchod je nechá prázdná.
     const sebe = page.getByRole('region', { name: 'Kam tě cesta dovedla?' });

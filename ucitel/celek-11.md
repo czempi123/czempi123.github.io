@@ -6,7 +6,7 @@ Podklady pro toho, kdo s celkem pracuje ve třídě. Patří k němu cesta 10 �
 
 **Jádro (45 minut):** kroky 1 až 3 cesty. Video Augustinovy hrušky s tipem mezi částmi „Proč to udělali?“, úryvek z Vyznání II („Kde se opraví“) a Parta u benzinky. Jádro stačí na otázku, kterou si student odnese: když jdu s partou, můžu chtít, co bych sám nechtěl.
 
-**Rozšíření (druhá hodina nebo doma):** Řetěz z Vyznání VIII (krok 4), Spor Epiktétos × Augustin (krok 5), aréna (krok 6), propiska v 10:15 (krok 7), zastánci a pravidlo (krok 8). Portrét Augustina (zahrada, Ostia, vyplenění Říma) a hlasy na otázkách 4 a 8 se hodí jako samostatná práce.
+**Rozšíření (druhá hodina nebo doma):** Řetěz z Vyznání VIII (krok 4), Spor Epiktétos × Augustin (krok 5), aréna (krok 6), propiska v 10:15 (krok 7), zastánci a věta na odchod (krok 8). Portrét Augustina (zahrada, Ostia, vyplenění Říma) a hlasy na otázkách 4 a 8 se hodí jako samostatná práce.
 
 ## Do hodiny
 
@@ -38,7 +38,7 @@ Druhá otázka třetího kroku („Stalo se ti někdy, že jsi s partou udělal 
 
 - **Převody** citátů a úryvků z Vyznání, Boží obce, O svobodné vůli a z Epiktéta jsou vlastní, z latiny a řečtiny s anglickým překladem po ruce (podklady › a, d, e). Publikovaný český překlad (M. Levý; M. Kyralová, P. Mareš a O. Koupil 2015; J. Šubrt) atlas necituje.
 - **Úryvky** vynechávají místa, která by bez výkladu nedávala smysl: ve Vyznáních VIII, 5, 10 „mé chtění držel nepřítel“ (ďábel) a „jedna tělesná, druhá duchovní“ (o dvou vůlích). Latina k jednotlivým větám je v podkladech › d.
-- **Spor Epiktétos × Augustin** není jejich polemika. Augustin Epiktéta znal jen z Gelliových Attických nocí (XIX, 1), jak sám převypráví v Boží obci IX, 4, a na tom místě se stoikem v jádru souhlasí. Spor staví vedle sebe dvě odpovědi na tutéž otázku a Augustin prošel oběma: v O svobodné vůli (od roku 388) psal skoro jako Epiktétos, ve Vyznáních (asi 396–400) popsal, jak vůle neposlechla sama sebe. Třetí argument Epiktétovy strany (rozdělená vůle jako nejasný úsudek) je domyšlený z Rozprav I, 28 a ze stoického učení o souhlasu.
+- **Spor Epiktétos × Augustin** není jejich polemika. Augustin Epiktéta znal jen z Gelliových Attických nocí (XIX, 1), jak sám převypráví v Boží obci IX, 4, a na tom místě se stoikem v jádru souhlasí. Spor staví vedle sebe dvě odpovědi na tutéž otázku a Augustin prošel oběma: v O svobodné vůli (388 až asi 395) psal skoro jako Epiktétos, ve Vyznáních (asi 396–400) popsal, jak vůle neposlechla sama sebe. Třetí argument Epiktétovy strany (rozdělená vůle jako nejasný úsudek) je domyšlený z Rozprav I, 28 a ze stoického učení o souhlasu.
 - **Aréna** (krok 6): příběh Alypia, Augustinova přítele, z Vyznání VI, 8, 13. Cesta ho nejmenuje. Na otázku, co viděl, stačí říct, že šlo o zápasy gladiátorů a že Augustin to líčí jako chvíli, kdy předsevzetí nevydrželo jediný výkřik davu.
 - **Případy** u benzinky, s propiskou a pro Návrat jsou vymyšlené, bez skutečných osob.
 - **Pelagius**, mnich, který za Augustinova života tvrdil, že člověk dobro zvládne vlastní vůlí, v cestě není. Hodí se jako třetí hlas, když třída chce vědět, s kým se Augustin přel.
@@ -57,7 +57,7 @@ Druhá otázka třetího kroku („Stalo se ti někdy, že jsi s partou udělal 
 1. **Co si student odnese do života?** Když jdu s partou, můžu chtít, co bych sám nechtěl. Když to vím a mám připravenou větu, dá se odejít.
 2. **Kompetence:** sociální a personální (vlastní úsudek proti tlaku party, kroky 3, 7 a 8); komunikativní (najít v textu větu, která odpovídá, a obhájit volbu, kroky 2 a 4); k řešení problémů (je vůle v mé moci? Spor v kroku 5 a jeho zkouška v aréně, krok 6).
 3. **S někým:** Do hodiny ve dvojici, otázka pro třídu po videu, Zeptej se tří lidí.
-4. **Ví student na začátku, k čemu to je, a na konci, kam došel?** Přehled cesty říká, o čem je a co si odnese. Na konci stojí jeho odpověď u benzinky vedle vlastního pravidla a pod ním sebehodnocení.
+4. **Ví student na začátku, k čemu to je, a na konci, kam došel?** Přehled cesty říká, o čem je a co si odnese. Na konci stojí jeho odpověď u benzinky vedle jeho věty na odchod a pod ní sebehodnocení.
 5. **Jádro a rozšíření:** viz oddíl Na jednu hodinu, nebo na dvě.
 6. **Výstupy RVP G** (Člověk ve společnosti): „posuzuje lidské jednání z hlediska etických norem a svědomí jednotlivce“ (celá cesta); „porovná řešení základních filozofických otázek v jednotlivých etapách“ (Spor stoika s Augustinem přes víc než dvě stě let); stránka Křesťanství slouží výstupu „rozlišuje významné náboženské systémy“.
 7. **Práce se zdrojem:** úryvky mají nad sebou, kdo píše, kdy a komu (biskup o třicet let později, v řeči k Bohu). Krok 2 učí všimnout si, že autor sám sebe opravuje; Spor ukazuje, že Augustin Epiktéta znal jen z cizí knihy.

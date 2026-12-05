@@ -128,10 +128,12 @@ test('notebook: mapa stojí vedle sloupce a s koncem kapitol odjede', async ({ p
       const h = document.getElementById('hippo')!;
       scrollTo({ top: h.getBoundingClientRect().bottom + scrollY - 200, behavior: 'instant' });
     });
-    await page.waitForTimeout(100);
-    const panel = await page.locator('.mapa-cteni__panel').boundingBox();
-    const konec = await page.locator('#hippo').evaluate((e) => e.getBoundingClientRect().bottom);
-    expect(panel!.y + panel!.height).toBeLessThanOrEqual(konec + 1);
+    // Lepkavá mapa po posunu ještě dojíždí: měří se, dokud nedojede (revize celku 11, nález 8).
+    await expect.poll(async () => {
+      const panel = await page.locator('.mapa-cteni__panel').boundingBox();
+      const konec = await page.locator('#hippo').evaluate((e) => e.getBoundingClientRect().bottom);
+      return panel!.y + panel!.height - konec;
+    }, { message: `${sirka}: mapa za koncem kapitol` }).toBeLessThanOrEqual(1);
   }
 });
 
@@ -145,6 +147,16 @@ test('telefon: lišta mapy jen klávesnicí, Escape zavře a vrátí fokus', asy
   // Nad spodní lištou telefonu, ne přes ni.
   const spodni = await page.locator('nav.lista').boundingBox();
   expect(r!.y + r!.height).toBeLessThanOrEqual(spodni!.y);
+  // Pod lištou leží pás papíru na celou šířku až ke spodní liště: řádek textu se neusekne vedle lišty (nález 6).
+  const pas = await page.locator('.mapa-cteni').evaluate((e) => {
+    const b = getComputedStyle(e, '::before');
+    const r = e.getBoundingClientRect();
+    return { barva: b.backgroundColor, sirka: r.width, dole: r.bottom, nahore: r.top };
+  });
+  expect(pas.barva).not.toBe('rgba(0, 0, 0, 0)');
+  expect(pas.sirka).toBe(390);
+  expect(Math.abs(pas.dole - spodni!.y)).toBeLessThanOrEqual(1);
+  expect(pas.nahore).toBeLessThan(r!.y);
   await lista.focus();
   await page.keyboard.press('Enter');
   await expect(lista).toHaveAttribute('aria-expanded', 'true');

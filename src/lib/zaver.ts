@@ -2,6 +2,35 @@
 // Čisté funkce nad zápisem z deníku. Počáteční odpověď se ukazuje tak, jak ji student tehdy uložil:
 // nic se neukládá podruhé a nic se nedomýšlí. Když zápis chybí, panel není.
 
+/** Co student na konci cesty napíše: pravidlo, nebo větu (pole `zaver` v přehledu cesty). */
+export type DruhZaveru = 'pravidlo' | 'veta';
+
+/** Jak o závěru mluví Návrat, nabídka v deníku a sebehodnocení. Rod se mění se slovem („ho“, „ji“). */
+export const SLOVA_ZAVERU: Record<DruhZaveru, {
+  tvoje: string; zapises: string; zustava: string; otazka: string; upravim: string; otazkaZapisu: string; nabidka: string; vedle: string;
+}> = {
+  pravidlo: {
+    tvoje: 'Tvoje pravidlo',
+    zapises: 'Své pravidlo si zapíšeš',
+    zustava: 'Tvoje pravidlo zůstává beze změny.',
+    otazka: 'Platí tvoje pravidlo i tady?',
+    upravim: 'Upravím ho',
+    otazkaZapisu: 'platí moje pravidlo i tady?',
+    nabidka: 'Zkusíš své pravidlo na jednom novém případu?',
+    vedle: 'vedle svého pravidla',
+  },
+  veta: {
+    tvoje: 'Tvoje věta',
+    zapises: 'Svou větu si zapíšeš',
+    zustava: 'Tvoje věta zůstává beze změny.',
+    otazka: 'Hodí se tvoje věta i sem?',
+    upravim: 'Upravím ji',
+    otazkaZapisu: 'hodí se moje věta i sem?',
+    nabidka: 'Zkusíš svou větu na jednom novém případu?',
+    vedle: 'vedle své věty',
+  },
+};
+
 /** Z jakého bloku počáteční odpověď je; podle toho se zápis rozloží na části. */
 export type DruhZacatku = 'volba' | 'roztrid' | 'jiny';
 
