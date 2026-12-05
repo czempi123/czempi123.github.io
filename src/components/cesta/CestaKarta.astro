@@ -91,7 +91,7 @@ const lide = c.data.filozofove.map(osoba);
     justify-content: center;
     gap: 2px;
     padding: 0 6px;
-    border-left: 2px dashed var(--linka);
+    border-left: 1.5px dashed var(--tuzka);
     border-radius: 0 var(--r-ovladani) var(--r-ovladani) 0;
     font-family: var(--font-sans);
     font-size: var(--fs-popisek);
@@ -101,10 +101,7 @@ const lide = c.data.filozofove.map(osoba);
     transform-origin: 0 0;
   }
   .cesta-karta__pahyl b { font-family: var(--font-serif); font-size: var(--fs-titulek); font-weight: 500; color: var(--p); }
-  .cesta-karta__pahyl::before,
-  .cesta-karta__pahyl::after { content: ""; position: absolute; left: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--papir); }
-  .cesta-karta__pahyl::before { top: -10px; }
-  .cesta-karta__pahyl::after { bottom: -10px; }
+  /* Bez kroužků u perforace (autor: na papíře se zrnem kontrastovaly); perforaci nese čárkovaná hrana. */
   .cesta-karta__hl::after,
   .cesta-karta__trh {
     content: "";
