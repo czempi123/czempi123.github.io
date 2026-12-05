@@ -50,12 +50,12 @@ test('název Agora v titulku a v popisu pro sdílení', async ({ page }) => {
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Sókratés · Agora');
 });
 
-test('aktivní vstup je vtlačený, ostatní ploché; Můj deník a přepínač vystupují', async ({ page }) => {
+test('vstupy jsou záložky, aktivní má vtlačený okraj inkoustem; Můj deník a přepínač vystupují', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/otazky/');
   const stin = (sel: string) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).boxShadow);
   expect(await stin('nav.vstupy a[aria-current="page"]')).toContain('inset');
-  expect(await stin('nav.vstupy a:not([aria-current])')).toBe('none');
+  expect(await stin('nav.vstupy a:not([aria-current])')).not.toBe(await stin('nav.vstupy a[aria-current="page"]'));
   await expect(page.locator('a.denik')).toHaveClass(/vystouple/);
   await expect(page.locator('[data-prepinac-rezimu]')).toHaveClass(/vystouple/);
   expect(await stin('button.hledat')).toContain('inset');

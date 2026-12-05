@@ -387,7 +387,7 @@ const vstupy = [
   .rozcestnik li:nth-child(2) .karta-vstupu { --nat: .6deg; }
   .rozcestnik li:nth-child(3) .karta-vstupu { --nat: -.4deg; }
   .rozcestnik li:nth-child(4) .karta-vstupu { --nat: .4deg; }
-  .karta-vstupu :global(.ikona) { color: var(--ink-2); }
+  .karta-vstupu__nazev :global(svg) { color: var(--ink-2); }
   /* Obraz karty: každý vstup je jiný předmět (výřez mapy, otazník tužkou, razítka lidí, linky deníku). */
   .karta-vstupu__obraz { position: relative; display: grid; place-items: center; height: 96px; margin-bottom: var(--s-2); overflow: hidden; background-color: var(--papir); background-image: radial-gradient(circle at 1px 1px, var(--tecka) 1.1px, transparent 1.4px); background-size: 14px 14px; box-shadow: var(--vtla-mele); }
   .karta-vstupu__obraz svg { width: 86%; height: 80%; overflow: visible; }
@@ -404,7 +404,7 @@ const vstupy = [
   .kv-radky { position: absolute; inset: 0; background: var(--list) repeating-linear-gradient(transparent 0 23px, var(--linka) 23px 24px); background-position: 0 10px; }
   .kv-radky::before { content: ""; position: absolute; top: 0; bottom: 0; left: 28px; border-left: 1.5px solid color-mix(in srgb, var(--cervena-tuzka) 45%, transparent); }
   .kv-ruka { position: absolute; left: 40px; top: 36px; white-space: nowrap; font-family: var(--font-ruka); font-size: var(--fs-ruka); color: var(--pero); rotate: calc(-2deg * var(--natoceni)); }
-  .karta-vstupu__nazev :global(.ikona) { flex: none; color: var(--ink-2); }
+  .karta-vstupu__nazev :global(svg) { flex: none; }
   .karta-vstupu__nazev, .karta-vstupu__text { padding-inline: var(--s-2); }
   .karta-vstupu__nazev { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-size: var(--fs-titulek); line-height: 1.15; }
   .karta-vstupu__text { font-size: var(--fs-maly); line-height: 1.5; color: var(--ink-2); }
@@ -454,7 +454,7 @@ const vstupy = [
     .kv-tvar { width: 40px; height: 50px; }
     .kv-ruka { left: 34px; top: 26px; font-size: var(--fs-maly); }
     .karta-vstupu__nazev { font-size: var(--fs-listek); padding-inline: 2px; }
-    .karta-vstupu__nazev :global(.ikona), .karta-vstupu__sipka { display: none; }
+    .karta-vstupu__nazev :global(svg), .karta-vstupu__sipka { display: none; }
     .karta-vstupu__text { display: none; }
   }
   @media (max-width: 699px) {
