@@ -676,6 +676,29 @@ em, i { font-style: italic; }
   --vy-zved: 4px 5px 0 0 var(--hrana-p), var(--mekky-ink-zved);
 }
 @media print { .vystouple--ink, .blok__tl--hlavni { --vy-stin: none; --vy-zved: none; } }
+/* Čin uvnitř karty (redesign-v4): řádek „Vyzkoušet na sobě →“ na kartě, která celá vede jinam, vypadá jako malé
+   vedlejší tlačítko z kartonu, ať je vidět, že se karta dá vzít. Po najetí na kartu se obrys ztmaví a hrana povyroste. */
+.cin {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--s-2);
+  min-height: 40px;
+  padding: 7px 14px 7px 16px;
+  border-radius: var(--r-plne);
+  background: var(--plocha);
+  box-shadow: var(--vyst-m);
+  font-family: var(--font-sans);
+  font-size: var(--fs-ovladani);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform var(--d-stisk) var(--k-stisk);
+}
+@media (hover: hover) { a:hover .cin { box-shadow: var(--zved); transform: translateY(-1px); } }
+a:active .cin { box-shadow: var(--vtla-hl); transform: translateY(1px); }
+
 /* Šipka v odkazu a tlačítku ukáže směr: po najetí se posune o 3 px (jen bez omezeného pohybu a mimo Klidný režim). */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   :root:not([data-klidny]) :is(a, button):hover svg.ikona--sipka,
