@@ -136,10 +136,11 @@ const TYP_CARY: Record<TVztah['typ'], string> = { ucitel: 'plna', 'znali-se': 't
      přes lístek) a po najetí se lístek zvedne; kdo stránku nemá, leží tiše bez stínu. */
   .lide { display: flex; flex-direction: column; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
   .lide li { position: relative; display: flex; align-items: center; gap: var(--s-4); padding: 10px 14px 10px 10px; background: color-mix(in srgb, var(--list) 55%, transparent); outline: 1px dashed color-mix(in srgb, var(--tuzka) 50%, transparent); outline-offset: -1px; }
-  .lide li:has(.jmeno-odkaz) { background: var(--list); outline: 0; box-shadow: var(--lezi); transition: transform var(--d-stisk) var(--k-stisk); }
+  .lide li:has(.jmeno-odkaz) { background: var(--list); outline: 0; box-shadow: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), var(--lezi); transition: transform var(--d-stisk) var(--k-stisk); }
+  .lide .jmeno-odkaz { text-decoration: none; }
   .lide li:nth-child(2n):has(.jmeno-odkaz) { rotate: calc(.4deg * var(--natoceni)); }
   .lide li:nth-child(2n+1):has(.jmeno-odkaz) { rotate: calc(-.3deg * var(--natoceni)); }
-  @media (hover: hover) { .lide li:has(.jmeno-odkaz):hover { rotate: 0deg; transform: translateY(-2px); } }
+  @media (hover: hover) { .lide li:has(.jmeno-odkaz):hover { rotate: 0deg; transform: translateY(-2px); box-shadow: 0 0 0 1.5px var(--ink), 3px 5px 0 0 var(--karton), var(--lezi-zved); } }
   .lide .jmeno-odkaz::after { content: ""; position: absolute; inset: 0; }
   .lide .jmeno-odkaz:focus-visible { outline: none; }
   .lide li:has(.jmeno-odkaz:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }

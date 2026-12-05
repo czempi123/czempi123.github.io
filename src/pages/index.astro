@@ -161,7 +161,7 @@ const vstupy = [
               {v.ikona === 'lide' && tvareLidi.map((o) => <img class="kv-tvar" src={`/${o.soubor}`} alt="" width="64" height="80" loading="lazy" />)}
               {v.ikona === 'denik' && <span class="kv-radky"><span class="kv-ruka">a co si myslím já…</span></span>}
             </span>
-            <span class="karta-vstupu__nazev"><Ikona id={v.ikona} velikost={22} />{v.nazev}<span class="karta-vstupu__sipka" aria-hidden="true"><Ikona id="dal" velikost={20} /></span></span>
+            <span class="karta-vstupu__nazev"><Ikona id={v.ikona} velikost={22} />{v.nazev}</span>
             <span class="karta-vstupu__text">{v.text}</span>
           </a>
         </li>
@@ -408,8 +408,6 @@ const vstupy = [
   .karta-vstupu__nazev, .karta-vstupu__text { padding-inline: var(--s-2); }
   .karta-vstupu__nazev { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-size: var(--fs-titulek); line-height: 1.15; }
   .karta-vstupu__text { font-size: var(--fs-maly); line-height: 1.5; color: var(--ink-2); }
-  .karta-vstupu__sipka { display: inline-flex; transition: transform var(--d-stisk) var(--k-stisk); }
-  @media (hover: hover) { .karta-vstupu:hover .karta-vstupu__sipka { transform: translateX(3px); } }
   .karta-vstupu:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   /* Dvě vstupní stránky nad otázkami a náboženstvím (autor 15. 11. 2026: řádek odkazů nesedl): menší lístky
      s páskou pod třemi vstupy, ať nesoupeří se začátkem; název a první věta perexu. */
@@ -454,7 +452,7 @@ const vstupy = [
     .kv-tvar { width: 40px; height: 50px; }
     .kv-ruka { left: 34px; top: 26px; font-size: var(--fs-maly); }
     .karta-vstupu__nazev { font-size: var(--fs-listek); padding-inline: 2px; }
-    .karta-vstupu__nazev :global(svg), .karta-vstupu__sipka { display: none; }
+    .karta-vstupu__nazev :global(svg) { display: none; }
     .karta-vstupu__text { display: none; }
   }
   @media (max-width: 699px) {

@@ -3,7 +3,6 @@
 // nabozenstvi podle pole `poradi`. Nová tradice se tu objeví sama. Použití v MDX: <SeznamTradic />, nebo s krátkým
 // textem nad kartami: <SeznamTradic>Odstavec…</SeznamTradic>
 import { getCollection } from 'astro:content';
-import Ikona from '../ui/Ikona.astro';
 import { nezlomitelne } from '../../lib/sazba.js';
 
 const tradice = (await getCollection('nabozenstvi')).sort((a, b) => a.data.poradi - b.data.poradi);
@@ -19,7 +18,6 @@ const tradice = (await getCollection('nabozenstvi')).sort((a, b) => a.data.porad
             <span class="t-nadtitulek karta__nad">Náboženství</span>
             <span class="t-h3 karta__nazev">{t.data.nazev}</span>
             <span class="karta__perex">{nezlomitelne(t.data.perex)}</span>
-            <Ikona id="dal" velikost={22} class="karta__sipka" />
           </a>
         </li>
       ))}

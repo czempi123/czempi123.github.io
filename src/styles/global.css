@@ -765,7 +765,7 @@ a.cin:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   position: relative;
   isolation: isolate;
   background: var(--list);
-  box-shadow: var(--lezi-tlak);
+  box-shadow: 0 0 0 1.5px var(--ink), var(--lezi-tlak);
   rotate: calc(var(--nat, -.8deg) * var(--natoceni));
   transition: transform var(--d-stisk) var(--k-stisk), rotate var(--d-stisk) var(--k-stisk);
 }
@@ -778,8 +778,10 @@ a.cin:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   pointer-events: none;
   transition: opacity var(--d-stisk) var(--k-stisk);
 }
-.lezi-odkaz::before { box-shadow: var(--lezi); }
-.lezi-odkaz::after { opacity: 0; box-shadow: var(--lezi-zved); }
+/* Redesign-v4: karta, která vede jinam, je z kartonu jako ovládání (obrys tužkou, hrana kartonu, pod ní ležící stín),
+   takže je klikací už svým tvarem, ne šipkou (autor). Po najetí obrys inkoustem a vyšší hrana. */
+.lezi-odkaz::before { box-shadow: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), var(--lezi); }
+.lezi-odkaz::after { opacity: 0; box-shadow: 0 0 0 1.5px var(--ink), 3px 5px 0 0 var(--karton), var(--lezi-zved); }
 @media (hover: hover) {
   .lezi-odkaz:hover { rotate: 0deg; transform: translateY(-3px); }
   .lezi-odkaz:hover::after { opacity: 1; }

@@ -53,6 +53,8 @@ Po první verzi (autor 5. 12. 2026: „takový 5/10“, úvod Domů se mu nelíb
 - **Telefon:** spodní lišta jako záložky rostoucí ze spodní hrany, zrcadlově k hlavičce.
 - **Mapa a čas** převzala systém beze změny skladby: je to nástroj, ne stránka ke čtení, a výstřižek mapy s páskami už koncept nese.
 
+- **Po R7 (připomínky autora):** lístky cest menší a bez kroužků u perforace, velké otázky v hlavičce osoby jako visačky; všechno klikací je z kartonu (obrys a hrana), šipky z karet pryč, list otázky je celý klikací.
+
 ## Nad čím jsem váhal
 
 - **Karton, nebo tisk:** redesign-v3 zkoušel tisk (obrys inkoustem a plný posunutý stín). Karton je tišší (obrys tužkou, hrana v barvě kartonu), drží papírový styl a stále dává hranici, kterou neumorfismus neměl. Tisk zůstal jen v hraně hlavního tlačítka.
