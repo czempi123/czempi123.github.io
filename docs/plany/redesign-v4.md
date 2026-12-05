@@ -52,6 +52,7 @@ Po první verzi (autor 5. 12. 2026: „takový 5/10“, úvod Domů se mu nelíb
 - **Úvody, tradice, směry:** úzký oddíl (`Oddil.astro`) leží celý na čistém listu, nadpis i text.
 - **Telefon:** spodní lišta jako záložky rostoucí ze spodní hrany, zrcadlově k hlavičce.
 - **Mapa a čas** (po připomínce autora, že ji redesign minul): rok je velká obrysová číslice v rohu mapy (na notebooku jediné místo, kde je rok vidět; číslo u posuvníku zůstává pro čtečku, na telefonu naopak), posuvník roku je papírové pravítko z kartonu s ryskami, letopočet ve Fraunces.
+- **Mapa a čas, druhá přestavba** (autor: „chce větší redesign, ne polish“): pás, mapa, posuvník a řeka leží na jednom listu stránky atlasu (pseudo-prvek v mřížce `MapaACas.svelte`), karta a výprava vedle jako lístky; kartuše s názvem a rozpětím období; mapa bez pásek. Měřené velikosti písma v mapě (`Mapa.svelte`, `Reka.svelte`, `PasObdobi.svelte`, `Posuvnik.svelte`) vrácené na pixely: lib je měří a se stupni se lístečky zkracovaly.
 - **Pojmy:** lístky pojmů z kartonu ve třech sloupcích, celé klikací, vlnovka pod slovem zůstává.
 - **Prázdný deník, Tvoje antika, Co ti zůstalo:** pozvánka na cestu je visačka.
 
@@ -72,6 +73,8 @@ Po první verzi (autor 5. 12. 2026: „takový 5/10“, úvod Domů se mu nelíb
 - „Můžeš změnit všechno krom funkčnosti“ a „cesta má vést k redesignu celé stránky“: písmo Fraunces, teplejší paleta, nový rám, titulky na papíře, visačky, dvojí proklik na Sókrata pryč, silnější papír.
 
 ## Co zůstává na později
+
+- Převod velikostí písma na stupně (krok 3) narazil u komponent, které text měří v JavaScriptu (mapa). Před dalším podobným převodem zkontrolovat, kde knihovna počítá šířku textu (mini mapa, osy, hry).
 
 - Test Přehrát období (`herna-k4.spec.ts:230`) občas padá na zaokrouhlení roku v historii přehrávání (−430 → −431); padal už před redesignem, s ním nesouvisí.
 
