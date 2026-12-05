@@ -13,7 +13,7 @@
 :root {
   /* Papír, plochy, inkousty (den) */
   --papir: #EFEDE6;       /* pozadí stránky; také vtlačená plocha (liší ji jen stín) */
-  --tecka: #D3CCBF;       /* tečky papíru, jen ozdoba (redesign-v4 tišší, zrno nese papír) */
+  --tecka: #C9C1B2;       /* tečky papíru, jen ozdoba */
   --list: #FBFAF6;        /* vytržený list, citát, rám fotky, karta */
   --plocha: #F8F6F1;      /* vystouplé: lístek cesty, možnost, vedlejší tlačítko */
   --plocha-m: #F3F1EB;    /* malé vystouplé: Můj deník, zpět, přepínač */
@@ -76,8 +76,10 @@
 
   /* Tečkovaný papír: tečka po 22 px (na telefonu 20 px). */
   --tecky-krok: 22px;
+  /* Světlo lampy na stole (redesign-v4): papír je u horního okraje světlejší a k okrajům okna tmavne, jako list pod lampou. */
+  --svetlo: radial-gradient(ellipse 90% 70% at 35% 0%, rgb(255 252 244 / .75), transparent 70%), radial-gradient(ellipse 140% 120% at 50% 40%, transparent 55%, rgb(120 100 70 / .14));
   /* Zrno papíru pod tečkou (redesign-v4): jemný šum v teplém tónu, v noci stejný obrázek (na tmavém papíře skoro mizí). */
-  --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .37 0 0 0 0 .3 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
+  --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .34 0 0 0 0 .26 0 0 0 .95 -.3'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
   /* Vytržený okraj listu a pruhu, zubaté konce pásky (clip-path). */
   --trh: polygon(0 3px, 6% 0, 12% 4px, 19% 1px, 26% 5px, 33% 0, 40% 4px, 47% 1px, 54% 5px, 61% 0, 68% 4px, 75% 1px, 82% 5px, 89% 0, 95% 4px, 100% 1px, 100% calc(100% - 3px), 94% 100%, 88% calc(100% - 4px), 81% calc(100% - 1px), 74% calc(100% - 5px), 67% 100%, 60% calc(100% - 4px), 53% calc(100% - 1px), 46% calc(100% - 5px), 39% 100%, 32% calc(100% - 4px), 25% calc(100% - 1px), 18% calc(100% - 5px), 11% 100%, 5% calc(100% - 4px), 0 calc(100% - 1px));
   --paska-tvar: polygon(3% 0, 97% 0, 100% 20%, 97% 40%, 100% 60%, 97% 80%, 100% 100%, 3% 100%, 0 80%, 3% 60%, 0 40%, 3% 20%);
@@ -171,13 +173,14 @@
 /* Noční zápisník. Stejné hodnoty dvakrát: podle systému (když student nezvolil den) a ručně. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --papir: #1D1B18; --tecka: #302C27; --list: #2A2723; --plocha: #27241F; --plocha-m: #23211D; --listek: #3A3426;
+    --papir: #1D1B18; --tecka: #38332D; --list: #2A2723; --plocha: #27241F; --plocha-m: #23211D; --listek: #3A3426;
     --papir-cisty: #1D1B18; --list-cisty: #2A2723; --papir-nalada: #322D27; --list-nalada: #3A342C; --tuzka-cisty: #8C8476; --tuzka-nalada: #8C8476; --nalada-okraj: #5A4C3A; --nalada-mix: screen;
     --linka: #3D3832; --tuzka: #8C8476; --ink: #EEE8DD; --ink-2: #D3CBBE; --ruka: #C6BDAE; --ink-3: #A89F90;
     --na-inkoustu: #1D1B18;
     --pero-modra: #9DB7F5; --pero-fialova: #D2A6EE; --pero-sepiova: #E0AE7C; --cervena-tuzka: #F08A7E;
     --p-1: #E48B68; --p-2: #D48DBF; --p-3: #95ACEE; --p-4: #E0B359; --p-5: #6DBFCE; --p-6: #93C486; --p-7: #F0848F; --p-8: #B5A8F0;
     --karton: #0D0C0A;
+    --svetlo: radial-gradient(ellipse 90% 70% at 35% 0%, rgb(255 225 180 / .07), transparent 70%), radial-gradient(ellipse 140% 120% at 50% 40%, transparent 55%, rgb(0 0 0 / .35));
     --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
     --vyst: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), 2px 8px 14px -8px rgb(0 0 0 / .7);
     --vyst-m: 0 0 0 1px var(--tuzka), 1.5px 2px 0 0 var(--karton), 1px 5px 9px -6px rgb(0 0 0 / .65);
@@ -206,13 +209,14 @@
 }
 
 :root[data-theme='dark'] {
-  --papir: #1D1B18; --tecka: #302C27; --list: #2A2723; --plocha: #27241F; --plocha-m: #23211D; --listek: #3A3426;
+  --papir: #1D1B18; --tecka: #38332D; --list: #2A2723; --plocha: #27241F; --plocha-m: #23211D; --listek: #3A3426;
   --papir-cisty: #1D1B18; --list-cisty: #2A2723; --papir-nalada: #322D27; --list-nalada: #3A342C; --tuzka-cisty: #8C8476; --tuzka-nalada: #8C8476; --nalada-okraj: #5A4C3A; --nalada-mix: screen;
   --linka: #3D3832; --tuzka: #8C8476; --ink: #EEE8DD; --ink-2: #D3CBBE; --ruka: #C6BDAE; --ink-3: #A89F90;
   --na-inkoustu: #1D1B18;
   --pero-modra: #9DB7F5; --pero-fialova: #D2A6EE; --pero-sepiova: #E0AE7C; --cervena-tuzka: #F08A7E;
   --p-1: #E48B68; --p-2: #D48DBF; --p-3: #95ACEE; --p-4: #E0B359; --p-5: #6DBFCE; --p-6: #93C486; --p-7: #F0848F; --p-8: #B5A8F0;
   --karton: #0D0C0A;
+  --svetlo: radial-gradient(ellipse 90% 70% at 35% 0%, rgb(255 225 180 / .07), transparent 70%), radial-gradient(ellipse 140% 120% at 50% 40%, transparent 55%, rgb(0 0 0 / .35));
   --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
   --vyst: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), 2px 8px 14px -8px rgb(0 0 0 / .7);
   --vyst-m: 0 0 0 1px var(--tuzka), 1.5px 2px 0 0 var(--karton), 1px 5px 9px -6px rgb(0 0 0 / .65);
@@ -243,7 +247,7 @@
    Selektory s html:root mají větší váhu než noční režim výš, takže platí bez ohledu na pořadí. */
 @media print {
   html:root, html:root:not([data-theme="light"]), html:root[data-theme="dark"] {
-    --papir: #FFFFFF; --tecka: transparent; --zrno: none; --list: #FFFFFF; --plocha: #FFFFFF; --plocha-m: #FFFFFF; --listek: #FFFFFF;
+    --papir: #FFFFFF; --tecka: transparent; --zrno: none; --svetlo: none; --list: #FFFFFF; --plocha: #FFFFFF; --plocha-m: #FFFFFF; --listek: #FFFFFF;
     --linka: #CFC5B4; --tuzka: #8A8277; --ink-3: #5E554A; --ruka: #3F3830; --ink-2: #3F3830; --ink: #14110D;
     --na-inkoustu: #FFFFFF;
     --vyst: none; --vyst-m: none; --zved: none; --vtla: none; --vtla-mele: none; --vtla-hl: none;
