@@ -158,6 +158,14 @@ const deska = !!(osoba.obrazek || osoba.atribut);
   .data a { color: inherit; text-underline-offset: 0.18em; }
   /* List v hlavičce vedle desky: na telefonu bez přesahu k okraji obrazovky (jako kapitola), ať hlavička drží jednu hranu. */
   .jadro-list { margin: var(--s-6) 0 0; max-width: var(--ctenarsky-sloupec); }
+  /* Kdo a proč jako kartotéční lístek (redesign-v4, R7): linky tužkou, okraj červenou tužkou, lehce natočený. */
+  .medailonek .jadro-list { position: relative; padding: 22px 26px 22px 46px; background: var(--list) repeating-linear-gradient(transparent 0 29px, color-mix(in srgb, var(--tuzka) 28%, transparent) 29px 30px); background-position: 0 14px; box-shadow: var(--lezi); rotate: calc(.6deg * var(--natoceni)); }
+  .medailonek .jadro dd { font-size: var(--fs-listek); line-height: 30px; }
+  .medailonek .jadro dt { line-height: 30px; margin: 0; }
+  .medailonek .jadro { gap: 0; }
+  .medailonek .jadro-list { padding-top: 14px; padding-bottom: 16px; background-position: 0 14px; }
+  .data { justify-self: start; }
+  .medailonek .jadro-list::before { content: ""; position: absolute; top: 0; bottom: 0; left: 30px; border-left: 1.5px solid color-mix(in srgb, var(--cervena-tuzka) 50%, transparent); }
   .jadro { display: grid; gap: var(--s-4); margin: 0; }
   .jadro dt { margin-bottom: var(--s-1); color: var(--ink-3); }
   .jadro dd { margin: 0; }
@@ -171,6 +179,13 @@ const deska = !!(osoba.obrazek || osoba.atribut);
   /* Na telefonu je deska bez obrazu jen razítko na papíře: nízká, ať nepřebije jméno a dvě věty nad ní. */
   @media (max-width: 899px) {
     .medailonek__deska :global(.deska__plocha) { aspect-ratio: 2 / 1 !important; }
+  }
+  /* Bez desky: jméno a razítko vlevo, lístek Kdo a proč vpravo, vstupy pod nimi přes celou šířku (ne prázdná pravá půlka). */
+  @media (min-width: 900px) {
+    .medailonek__hlavicka:not(.medailonek__hlavicka--deska) .medailonek__titulek { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); column-gap: var(--s-8); align-items: start; }
+    .medailonek__hlavicka:not(.medailonek__hlavicka--deska) .medailonek__titulek > * { grid-column: 1; }
+    .medailonek__hlavicka:not(.medailonek__hlavicka--deska) .medailonek__titulek > .jadro-list { grid-column: 2; grid-row: 1 / span 3; margin-top: var(--s-5); }
+    .medailonek__hlavicka:not(.medailonek__hlavicka--deska) .medailonek__titulek > :global(.vstupy-osoby) { grid-column: 1 / -1; }
   }
   @media (min-width: 900px) {
     .medailonek__hlavicka--deska { grid-template-columns: 1fr 300px; }

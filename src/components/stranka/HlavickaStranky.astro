@@ -36,7 +36,7 @@ const nazev = /[.?!…]\**$/.test(titulek.trim()) ? titulek : `${titulek}.`;
           <path class="odtrzeny__s" d={orn.solid} />
           <path class="odtrzeny__l" d={orn.line} />
         </svg>
-        <b>období {o.id}</b><span>{o.kratce}</span>
+        <b>období {o.id}</b>{o.kratce.replace(/\.$/, '') !== titulek.replace(/[.*]+$/, '').trim() && <span>{o.kratce}</span>}
       </p>
     ) : (
       <p class="t-nadtitulek hlavicka-stranky__nad">{nadtitulek}</p>
