@@ -9,6 +9,7 @@ Systematický redesign vzhledu po prvcích, ne po stránkách (zadání R6 v `do
 | 3 | Komponenty po skupinách | hotovo 5. 12. 2026 |
 | 4 | Stránky se snímky před a po | hotovo 5. 12. 2026 |
 | 5 | Kontrola, testy, referenční snímky, zápis | hotovo 5. 12. 2026 |
+| R7 | Dokončení redesignu celého webu: rám aktivity, profil, medailonek, období, otázka, deník, úvody, telefon | hotovo 5. 12. 2026 |
 | 6 | Schválení autorem a sloučení | čeká na autora |
 
 ## Vizuální jazyk
@@ -40,12 +41,25 @@ Po první verzi (autor 5. 12. 2026: „takový 5/10“, úvod Domů se mu nelíb
 - **404:** Domů a tři vstupy jako tlačítka.
 - Profil, medailonek, období, otázka, Mapa a čas, deník a úvody převzaly systém z tokenů beze změny skladby.
 
+## Krok R7
+
+- **Rám aktivity** (`global.css` › Rám aktivity jako pracovní list): samostatný blok je čtverečkovaný pracovní list (mřížka 22 px z tužky 19 %, plocha listu, ležící stín), rodina aktivit je štítek v papíru období přilepený přes horní hranu (Kalam), pata je oddělená perforací tužkou. Čte se na čistém listu, hraje na čtverečkovaném. Blok uvnitř jiného papíru zůstává rámem s rohy.
+- **Profil:** lidé v Době a lidech jsou lístky s razítkem; kdo má stránku, má lístek celý klikací (odkaz se jménem roztažený přes lístek, `jmeno-odkaz` zůstává), kdo ji nemá, leží čárkovaně bez stínu. Řetěz Kdo navazoval má jména jako visačky.
+- **Medailonek:** bez desky stojí lístek Kdo a proč vpravo vedle jména jako kartotéční karta (linky tužkou, okraj červenou tužkou).
+- **Stránka období:** lístek období v hlavičce neopakuje název, když je stejný jako titulek.
+- **Stránka otázky:** Proč takhle? u hlasů je visačka.
+- **Deník:** obsah leží na listu kroužkového sešitu (kroužky vlevo, okraj červenou tužkou).
+- **Úvody, tradice, směry:** úzký oddíl (`Oddil.astro`) leží celý na čistém listu, nadpis i text.
+- **Telefon:** spodní lišta jako záložky rostoucí ze spodní hrany, zrcadlově k hlavičce.
+- **Mapa a čas** převzala systém beze změny skladby: je to nástroj, ne stránka ke čtení, a výstřižek mapy s páskami už koncept nese.
+
 ## Nad čím jsem váhal
 
 - **Karton, nebo tisk:** redesign-v3 zkoušel tisk (obrys inkoustem a plný posunutý stín). Karton je tišší (obrys tužkou, hrana v barvě kartonu), drží papírový styl a stále dává hranici, kterou neumorfismus neměl. Tisk zůstal jen v hraně hlavního tlačítka.
 - **Plovoucí lišta** z redesign-v3: nevzal jsem. Průsvitná lišta s rozostřením je sklo, ne papír; hlavička zůstává pruhem papíru a aktivní vstup je teď zřetelně zatlačený s obrysem.
 - **Velké jméno v patě a obří čísla období:** nevzal jsem, autor nechtěl čísla atlasu; obrysovou číslici jsem použil jen u kroku cesty, kde říká, kde v cestě student je.
-- **Profil** jsem skladbou nechal: titulek s pruhem a deska jsou už koláž. Silný moment profilu nese větší jméno na listu; odvážnější profil by stál za samostatný krok.
+- **Profil:** hlavičku (jméno, deska, cesty jako lístky, otázky jako záložky) jsem nechal, už je koláží; přestavěl jsem Dobu a lidi a kapitoly (obrysová číslice).
+- **Mapa a čas:** bez nové skladby; zkrácené popisky lístečků (Chalké…) jsou ze starší verze.
 
 ## Průběh s autorem
 
@@ -60,12 +74,8 @@ Po první verzi (autor 5. 12. 2026: „takový 5/10“, úvod Domů se mu nelíb
 
 ## Zadání dalšího kroku
 
-Opus 5.5 · high.
+Opus 5.5 · medium.
 
 ```text
-Redesign v4, krok R7: dokončit redesign celého webu. Pracuj v repozitáři na mém Macu (/Users/vojtechczempka/Atlas) na větvi redesign-v4. Přečti CLAUDE.md, docs/styl.md, docs/plany/redesign-v4.md (celý, hlavně Průběh s autorem) a v docs/design.md oddíly Tokeny, Papír a Rozvržení; archiv nečti. Nic neposílej na GitHub. Skilly awwwards, landing-page-design (jen vizuální část B), motionsites-web-builder a atlas-komponenta.
-
-Měřítko: atlas má z konceptu (papír, inkoust, páska, barvy období, stůl s věcmi) vyrůst v opravdu uhlazený web, ne v drobné úpravy; funkce bloků a stránek zůstávají, měnit se smí vše ostatní (písmo, barvy, překryvy, skladba). Nikdy prodejní stránka, žádná čísla atlasu, žádné tabulkové oddíly, nic nepřekrývá tvář, žádný grafický prvek dvakrát na jedné obrazovce, každý odkaz jako předmět nebo visačka, ne holý text.
-
-Hotové jsou: rám (záložky v hlavičce, tiráž), Domů, přehled a krok cesty, Otázky, Lidé a směry, titulky na papíře, visačky, Fraunces. Zbývá stejně odvážně: rám aktivity a bloky v kroku (pata, zpětná vazba, hlava bloku), profil celý (hlavička: cesty a otázky jako předměty, Doba a lidé, Kam dál), medailonek, stránka období (dvakrát „Středověk“ v hlavičce), stránka otázky (hlasy), Mapa a čas, deník, úvody a tradice, hlavička a spodní lišta na telefonu. U každé snímky před a po (node scripts/snimky-listy.mjs) na 390 a 1440 px ve dne i v noci, po každé stránce krátkou zprávu se snímky. Pak node scripts/kontrola-stranek.mjs (žádný nový nález), dotčené testy, celé npm test jednou na pozadí, referenční snímky obnov a prohlédni. Zapiš do docs/plany/redesign-v4.md a pošli mi snímky před a po, nad čím jsi váhal a prompt dalšího kroku (sloučení po mém schválení).
+Redesign v4: sloučení po schválení autorem. Pracuj v repozitáři na mém Macu (/Users/vojtechczempka/Atlas). Přečti CLAUDE.md a docs/plany/redesign-v4.md › Krok R7 a Co zůstává na později; archiv nečti. Nejdřív se zeptej, zda mám schválený i design-pruchod (redesign-v4 na něm stojí). Po mém ano: git switch main, git merge --no-ff design-pruchod (zpráva „Sloučení větve design-pruchod: designový průchod“), git merge --no-ff redesign-v4 (zpráva „Sloučení větve redesign-v4: redesign celého webu“), celé npm test po částech, v docs/plan-vetve.md u obou větví „schváleno a sloučeno“ s datem, docs/plany/design-pruchod.md, docs/plany/redesign-v3.md (z větve redesign-v3, jen plán) a docs/plany/redesign-v4.md do docs/archiv/plany/, commit a git push origin main. Větev redesign-v3 nesmaž bez mého pokynu. Pak mi napiš, co je na webu nového, a prompt dalšího kroku (Z12 podle docs/plany/stredovek.md).
 ```
