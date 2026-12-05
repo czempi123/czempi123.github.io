@@ -41,6 +41,8 @@ Schválené 7. 11. 2026 ze tří směrů na plátně:
 - **Z B:** záhlaví (aktivní vstup a hledání vtlačené, Můj deník vystouplý) a Proč kalich (ikona ve vtlačeném kolečku).
 - **Z C:** jméno na vytrženém listu a pod ním pruh papíru v barvě období s větou o člověku (titulek s pruhem).
 
+**Titulky** (redesign-v4): `.titulek` se tiskne přímo na papír stolu bez vytrženého listu, `.titulek-pruh` se přelepí pod něj.
+
 **Hlavní třídy** (`global.css`): `.cisty-list` (souvislý text na listu), `.listek-paska` (lístek zpětné vazby s páskou), `.paska` s `--nahore`, `--vlevo`, `--vpravo`, `--mala`, `.vystouple` a `.vystouple--m` (vrstvy stínu najetí a stisku), `.lezi-odkaz` (ležící karta, která se po najetí zvedne), `.titulek` a `.titulek-pruh` (jméno na listu a pruh), `.rozlozit` (lístek se rozloží), `.blok` a `.blok__*` (rám aktivity). Deska s fotkou je `ui/Deska.astro`, razítko člověka `ui/RazitkoCloveka.astro`.
 
 **Den** (redesign-v4): teplejší krémový papír `#EEE8DA`, list `#FCF9F1`, pod tečkou zrno a světlo lampy (`--zrno`, `--svetlo`).
@@ -131,7 +133,7 @@ Kresby s pohybem a pohyb bloků po činu studenta zůstávají; výjimka je hern
 
 ## Rozvržení
 
-- **Hlavička** (`rozvrzeni/Hlavicka.astro`): logo Agora, vstupy (aktivní vtlačený), hledání ve vtlačené drážce (`/`), Můj deník s tichou tečkou, když čeká Návrat, Klidný režim a přepínač dne a noci. Na telefonu Zpět místo loga a spodní lišta s pěti vstupy (`SpodniLista.astro`).
+- **Hlavička** (`rozvrzeni/Hlavicka.astro`): logo Agora, vstupy jako záložky zápisníku visící od horního okraje (aktuální delší, papír lístku, proužek období; redesign-v4), hledání ve vtlačené drážce (`/`), Můj deník s tichou tečkou, když čeká Návrat, Klidný režim a přepínač dne a noci. Na telefonu Zpět místo loga a spodní lišta s pěti vstupy (`SpodniLista.astro`).
 - **Čtenářský sloupec** 680 px na středové ose; přes celou šířku jen hlavičky s deskou a oddíly na mřížce (Doba a lidé, Velké myšlenky, Zkus to žít, Kam dál). Blok v profilu má 680 px, v kroku cesty až 960 px.
 - **Pevné lišty** (telefon, krok cesty, lišta hodiny) nesmějí zakrýt prvek s fokusem: `scroll-padding` a dorovnání po fokusu z klávesnice v `Zakladni.astro` (test `fokus-lista.spec.ts`). Nová pevná lišta patří do jeho selektoru.
 - **Čin na kartě** (`.cin`): řádek s činem uvnitř karty, která celá vede jinam, je malé tlačítko z kartonu; po najetí na kartu se zvedne (redesign-v4).

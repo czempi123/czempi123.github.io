@@ -31,6 +31,11 @@ Po první verzi (autor 5. 12. 2026: „takový 5/10“, úvod Domů se mu nelíb
 - **Krok cesty:** nadpis ve stupni h1 a za ním velká obrysová číslice kroku tužkou v barvě období.
 - **Otázky:** každá otázka je list na stole, otázka velkým písmem se šipkou, cesty k ní jako lístky; otázka bez stránky leží čárkovaně.
 - **Lidé a směry:** název období na pruhu papíru období s vytrženým okrajem; směry se stránkou a úvodní odkazy jako tlačítka z kartonu.
+- **Rám (po pokynu „redesign celého webu, ne maličkosti“):** vstupy v hlavičce jsou záložky zápisníku visící od horního okraje (aktuální delší, v papíru lístku s proužkem období a obrysem inkoustu); hlavička má zrno a světlo jako stránka. Pata je tiráž na vytrženém listu s poznámkou rukou „Ptej se dál.“ a visačkami Pojmy a Pro učitele.
+- **Titulky všech stránek** se tisknou přímo na papír (bez vytrženého listu), pruh v papíru období se přelepí pod ně. List zůstává jen pro čtení.
+- **Činy** („Vydat se na cestu“, „Vyzkoušet na sobě“, „Pokračuj“) jsou visačky z kartonu s dírkou (`.cin`); po najetí se zhoupnou.
+- **Profil:** jedna velká obrysová číslice kapitoly na levém okraji (od 1100 px), jako číslo kroku cesty.
+- **Domů:** jeden proklik na Sókrata (busta s názvem Poznat Sókrata), tlačítko Poznat Sókrata zmizelo.
 - **Kam dál:** na telefonu nízké lístky se šipkou vpravo.
 - **404:** Domů a tři vstupy jako tlačítka.
 - Profil, medailonek, období, otázka, Mapa a čas, deník a úvody převzaly systém z tokenů beze změny skladby.
@@ -46,6 +51,7 @@ Po první verzi (autor 5. 12. 2026: „takový 5/10“, úvod Domů se mu nelíb
 
 - 5/10 po první verzi: úvod Domů, odkazy jako holý text, moc konzervativní, ale ne prodejní stránka. Odpověď: koláž, předměty, činy jako tlačítka, odvážnější přehled cesty, krok, Otázky, Lidé.
 - 6/10 po druhé: slabé pozadí, divně překrytý Sókratés, titul „nic moc“, opakované grafické prvky. Odpověď: osa dějin v titulu, busta volně, sytější papír se světlem, vstupy s vlastními obrazy.
+- „Můžeš změnit všechno krom funkčnosti“ a „cesta má vést k redesignu celé stránky“: písmo Fraunces, teplejší paleta, nový rám, titulky na papíře, visačky, dvojí proklik na Sókrata pryč, silnější papír.
 
 ## Co zůstává na později
 
@@ -57,7 +63,9 @@ Po první verzi (autor 5. 12. 2026: „takový 5/10“, úvod Domů se mu nelíb
 Opus 5.5 · high.
 
 ```text
-Redesign v4, krok R7: dotažení zbylých stránek a schválení. Pracuj v repozitáři na mém Macu (/Users/vojtechczempka/Atlas) na větvi redesign-v4. Přečti CLAUDE.md, docs/styl.md, docs/plany/redesign-v4.md (celý) a v docs/design.md oddíly Tokeny, Papír a Rozvržení; archiv nečti. Nic neposílej na GitHub. Skilly awwwards, landing-page-design (jen vizuální část B), motionsites-web-builder a atlas-komponenta.
+Redesign v4, krok R7: dokončit redesign celého webu. Pracuj v repozitáři na mém Macu (/Users/vojtechczempka/Atlas) na větvi redesign-v4. Přečti CLAUDE.md, docs/styl.md, docs/plany/redesign-v4.md (celý, hlavně Průběh s autorem) a v docs/design.md oddíly Tokeny, Papír a Rozvržení; archiv nečti. Nic neposílej na GitHub. Skilly awwwards, landing-page-design (jen vizuální část B), motionsites-web-builder a atlas-komponenta.
 
-Domů, přehled cesty, krok, Otázky a Lidé už mají novou skladbu. Stejně odvážně (koláž, předměty místo holých odkazů, nic nepřekrývá tvář, žádná opakovaná grafika na jedné obrazovce, žádná čísla atlasu ani tabulkové oddíly) projdi profil osoby a medailonek (hlavička: jméno, deska, cesty a otázky; na telefonu cesty jako lístky, ne podtržený text), stránku období, stránku otázky, Mapu a čas, deník a úvody. U každé snímky před a po (node scripts/snimky-listy.mjs) na 390 a 1440 px ve dne i v noci, oprav blokující a dvě nejslabší místa. Pak node scripts/kontrola-stranek.mjs (žádný nový nález), dotčené testy, celé npm test jednou na pozadí, referenční snímky obnov a prohlédni. Zapiš do docs/plany/redesign-v4.md a pošli mi snímky před a po, nad čím jsi váhal a prompt dalšího kroku (sloučení po mém schválení).
+Měřítko: atlas má z konceptu (papír, inkoust, páska, barvy období, stůl s věcmi) vyrůst v opravdu uhlazený web, ne v drobné úpravy; funkce bloků a stránek zůstávají, měnit se smí vše ostatní (písmo, barvy, překryvy, skladba). Nikdy prodejní stránka, žádná čísla atlasu, žádné tabulkové oddíly, nic nepřekrývá tvář, žádný grafický prvek dvakrát na jedné obrazovce, každý odkaz jako předmět nebo visačka, ne holý text.
+
+Hotové jsou: rám (záložky v hlavičce, tiráž), Domů, přehled a krok cesty, Otázky, Lidé a směry, titulky na papíře, visačky, Fraunces. Zbývá stejně odvážně: rám aktivity a bloky v kroku (pata, zpětná vazba, hlava bloku), profil celý (hlavička: cesty a otázky jako předměty, Doba a lidé, Kam dál), medailonek, stránka období (dvakrát „Středověk“ v hlavičce), stránka otázky (hlasy), Mapa a čas, deník, úvody a tradice, hlavička a spodní lišta na telefonu. U každé snímky před a po (node scripts/snimky-listy.mjs) na 390 a 1440 px ve dne i v noci, po každé stránce krátkou zprávu se snímky. Pak node scripts/kontrola-stranek.mjs (žádný nový nález), dotčené testy, celé npm test jednou na pozadí, referenční snímky obnov a prohlédni. Zapiš do docs/plany/redesign-v4.md a pošli mi snímky před a po, nad čím jsi váhal a prompt dalšího kroku (sloučení po mém schválení).
 ```

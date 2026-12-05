@@ -15,6 +15,7 @@ Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `
 | Komponenty berou velikost písma ze stupňů (`--fs-titulek`, `--fs-listek`, `--fs-maly`, `--fs-drobny`…), ne v pixelech | 25 různých velikostí (9 až 34 px) dělalo atlas poskládaným; stupně drží jeden hlas a rostou s `--meritko` při promítání. |
 | Vstupy (Mapa a čas, Otázky, Lidé a směry, Můj deník) stojí na Domů hned pod úvodem | Autor: navigace musí být dobrá hned z Domů. |
 | Bez plovoucí průsvitné lišty, velkého jména v patě a obřích čísel | Sklo není papír; čísla a strukturované oddíly autor odmítl u redesign-v3. |
+| Titulky přímo na papíře, vstupy jako záložky zápisníku, činy jako visačky, nadpisy ve Fraunces, teplejší papír | Autor: „můžeš změnit všechno krom funkčnosti“ a redesign má být celého webu; titul na papíře sjednocuje stránky s Domů, záložky a visačky jsou předměty z konceptu zápisníku místo obecných tlačítek a odkazů. |
 | Titul Domů s osou dějin, busta Sókrata v koláži, papír se zrnem a světlem lampy | Autor po druhé verzi: slabé pozadí, titul „nic moc“, Sókratés divně překrytý; koncept titulu řekne „dlouhé dějiny“ obrazem a obrázky se nepřekrývají. |
 
 ## 5. 12. 2026: Opravy po revizi celku 11 (krok O)
