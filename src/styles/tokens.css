@@ -94,7 +94,7 @@
   /* Redesign-v4: titulky nesou stránku (větší skok h1 → h2, těsnější prostrkání ve velkých stupních) a drobné písmo
      má vlastní stupně, aby komponenty nebraly velikost v pixelech: drobný 14, malý 16, lístek 17–19, titulek karty 20–24. */
   --fs-display: calc(var(--meritko) * clamp(54px, calc(54px + 74 * (100vw - 390px) / 1050), 128px)); --lh-display: 0.9; --ls-display: -0.04em;
-  --fs-jmeno: calc(var(--meritko) * clamp(56px, calc(56px + 60 * (100vw - 390px) / 1050), 116px)); --lh-jmeno: 0.9; --ls-jmeno: -0.038em;
+  --fs-jmeno: calc(var(--meritko) * clamp(56px, calc(56px + 52 * (100vw - 390px) / 1050), 108px)); --lh-jmeno: 0.9; --ls-jmeno: -0.038em;
   --fs-h1: calc(var(--meritko) * clamp(42px, calc(42px + 30 * (100vw - 390px) / 1050), 72px)); --lh-h1: 0.98; --ls-h1: -0.028em;
   --fs-h2: calc(var(--meritko) * clamp(31px, calc(31px + 17 * (100vw - 390px) / 1050), 48px)); --lh-h2: 1.04; --ls-h2: -0.02em;
   --fs-h3: calc(var(--meritko) * clamp(24px, calc(24px + 6 * (100vw - 390px) / 1050), 30px)); --lh-h3: 1.12; --ls-h3: -0.01em;

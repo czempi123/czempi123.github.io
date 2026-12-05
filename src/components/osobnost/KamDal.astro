@@ -58,7 +58,11 @@ const NAZEV = ODDILY.kamDal.nazev;
   .polozka :global(.sipka) { margin-top: auto; align-self: flex-end; color: var(--ink-2); }
   /* Stránka, která teprve vznikne: čárkovaný okraj a bez šipky, aby rozdíl nestál jen na barvě. */
   .polozka--ceka .t-nadtitulek { color: inherit; }
-  @media (max-width: 699px) { .polozka { min-height: 96px; } .text { font-size: var(--fs-titulek); } }
+  /* Telefon (redesign-v4): nízký lístek, šipka vpravo u názvu místo vlastního řádku. */
+  @media (max-width: 699px) {
+    .polozka { min-height: 0; padding: var(--s-4) calc(var(--s-5) + 28px) var(--s-4) var(--s-5); }
+    .polozka :global(.sipka) { position: absolute; right: var(--s-4); top: 50%; margin: -11px 0 0; }
+  }
   @media (min-width: 700px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1100px) { ul { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
 </style>
