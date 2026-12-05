@@ -16,7 +16,7 @@ Systematický redesign vzhledu po prvcích, ne po stránkách (zadání R6 v `do
 - **Ovládání je výřez z tužšího papíru (karton).** Obrys tužkou (hranice 3 : 1 i bez stínu), pod hranou ostrý stín jako tloušťka kartonu (`--karton`), pod ním měkký stín. Najetí: obrys inkoustem a vyšší hrana, −1 px. Stisk: hrana zmizí, výřez přitisknutý. Zvolené: zatlačené s obrysem inkoustu 2 px a ✓, kroužkem nebo tečkou. Drážky a pole: obrys tužkou (`--vtla-mele`).
 - **Hlavní tlačítko** zůstává inkoustové, hranu má v barvě období (`--hrana-p` v `global.css`, protože `--p` se vyhodnocuje až na prvku).
 - **Sazba:** větší titulky (h1 42–72 px, h2 31–48 px, jméno 56–108 px, nový stupeň display 54–128 px pro titul Domů) s těsnějším prostrkáním; stupně titulek (20–24), lístek (17–19), malý (16), drobný (14); ovládání 16 px. 212 velikostí v pixelech v komponentách převedeno na stupně. Verzálky jedním prostrkáním `.1em`.
-- **Papír:** tišší tečka, pod ní zrno (`--zrno`, SVG šum, v noci tmavý), v tisku nic.
+- **Papír:** tečka, pod ní zrno (`--zrno`, SVG šum, v noci tmavý) a světlo lampy (`--svetlo`: u horního okraje světlejší, k okrajům okna tmavne, pevně k oknu); v tisku nic.
 - **Odkazy v textu:** podtržení tužkou 1,5 px, po najetí inkoustem 2 px. Šipka `dal` se po najetí posune o 3 px (ne při omezeném pohybu a v Klidném režimu).
 - **Karty, které vedou jinam,** jsou všude `.lezi-odkaz` (nově tradice, odpovědi na stránce otázky, karty v Lidé a směry); hry bez přechodu `box-shadow`.
 
@@ -24,7 +24,7 @@ Systematický redesign vzhledu po prvcích, ne po stránkách (zadání R6 v `do
 
 Po první verzi (autor 5. 12. 2026: „takový 5/10“, úvod Domů se mu nelíbil, odkazy jsou jen zvýrazněný text, jsem moc konzervativní) šel druhý průchod odvážněji ve skladbě, ne jen v prvcích:
 
-- **Domů:** úvod jako koláž na stole. Titul vysázený přímo na papír ve stupni display (bez vytrženého listu), „otázky“ zakroužkované tužkou (tah se dokreslí jednou při příchodu, při omezeném pohybu a v Klidném režimu je hned celý), pruh období přelepený přes konec titulu. Vpravo busta Sókrata na listu s páskou a razítkem (vede na Sókrata) a přes ni lístek první cesty. Pod úvodem čtyři vstupy jako předměty s obrazem (výřez mapy, otazník, razítka lidí, linky deníku), na telefonu dlaždice 2 × 2. Poznat Sókrata je vedlejší tlačítko.
+- **Domů:** úvod jako koláž na stole. Titul vysázený přímo na papír ve stupni display (bez vytrženého listu); mezi „dlouhé“ a „dějiny.“ se natáhne čárkovaná osa s osmi tečkami období (jednou se protáhne zleva, při omezeném pohybu a v Klidném režimu stojí). Pruh období pod titulem. Pod ním perex se začátkem a vedle busta Sókrata na listu s páskou (vede na Sókrata) a lístek první cesty, vedle sebe a bez překrytí. Pod úvodem čtyři vstupy jako předměty s vlastním obrazem (pravítko let s jezdcem, otazník, tři busty jako výstřižky, linky deníku), na telefonu dlaždice 2 × 2. Oddíl Na stole má nadpis s poznámkou rukou jako Osm období. Licence obrázků pod lístky na začátek.
 - **Činy na kartách** („Vyzkoušet na sobě“, „Dočíst, jak to bylo“, „Rozložit mapu“, „Vydat se na cestu“) jsou malá tlačítka z kartonu (`.cin` v `global.css`); karta celá vede jinam, čin ukazuje, že se dá vzít.
 - **Přehled cesty:** na notebooku dva sloupce, vlevo obálka cesty, vpravo trasa kroků na listu (lepí se pod hlavičkou); kroky jsou zastávky na čárkované linii tužkou. Kam dál přes celou šířku.
 - **Krok cesty:** nadpis ve stupni h1 a za ním velká obrysová číslice kroku tužkou v barvě období.
@@ -41,7 +41,22 @@ Po první verzi (autor 5. 12. 2026: „takový 5/10“, úvod Domů se mu nelíb
 - **Velké jméno v patě a obří čísla období:** nevzal jsem, autor nechtěl čísla atlasu; obrysovou číslici jsem použil jen u kroku cesty, kde říká, kde v cestě student je.
 - **Profil** jsem skladbou nechal: titulek s pruhem a deska jsou už koláž. Silný moment profilu nese větší jméno na listu; odvážnější profil by stál za samostatný krok.
 
+## Průběh s autorem
+
+- 5/10 po první verzi: úvod Domů, odkazy jako holý text, moc konzervativní, ale ne prodejní stránka. Odpověď: koláž, předměty, činy jako tlačítka, odvážnější přehled cesty, krok, Otázky, Lidé.
+- 6/10 po druhé: slabé pozadí, divně překrytý Sókratés, titul „nic moc“, opakované grafické prvky. Odpověď: osa dějin v titulu, busta volně, sytější papír se světlem, vstupy s vlastními obrazy.
+
 ## Co zůstává na později
 
 - Pořadí nadpisů h1 → h3 na 107 stránkách (bloky mají h3 bez h2 nad sebou) a malé cíle u jmen v razítkách Doby a lidí: stav před redesignem, strojová kontrola je hlásí (`node scripts/kontrola-stranek.mjs`).
 - Popisky mini mapy v širokém pásu stránky období jsou větší než text (z designového průchodu).
+
+## Zadání dalšího kroku
+
+Opus 5.5 · high.
+
+```text
+Redesign v4, krok R7: dotažení zbylých stránek a schválení. Pracuj v repozitáři na mém Macu (/Users/vojtechczempka/Atlas) na větvi redesign-v4. Přečti CLAUDE.md, docs/styl.md, docs/plany/redesign-v4.md (celý) a v docs/design.md oddíly Tokeny, Papír a Rozvržení; archiv nečti. Nic neposílej na GitHub. Skilly awwwards, landing-page-design (jen vizuální část B), motionsites-web-builder a atlas-komponenta.
+
+Domů, přehled cesty, krok, Otázky a Lidé už mají novou skladbu. Stejně odvážně (koláž, předměty místo holých odkazů, nic nepřekrývá tvář, žádná opakovaná grafika na jedné obrazovce, žádná čísla atlasu ani tabulkové oddíly) projdi profil osoby a medailonek (hlavička: jméno, deska, cesty a otázky; na telefonu cesty jako lístky, ne podtržený text), stránku období, stránku otázky, Mapu a čas, deník a úvody. U každé snímky před a po (node scripts/snimky-listy.mjs) na 390 a 1440 px ve dne i v noci, oprav blokující a dvě nejslabší místa. Pak node scripts/kontrola-stranek.mjs (žádný nový nález), dotčené testy, celé npm test jednou na pozadí, referenční snímky obnov a prohlédni. Zapiš do docs/plany/redesign-v4.md a pošli mi snímky před a po, nad čím jsi váhal a prompt dalšího kroku (sloučení po mém schválení).
+```
