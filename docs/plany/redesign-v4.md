@@ -51,8 +51,9 @@ Po první verzi (autor 5. 12. 2026: „takový 5/10“, úvod Domů se mu nelíb
 - **Deník:** obsah leží na listu kroužkového sešitu (kroužky vlevo, okraj červenou tužkou).
 - **Úvody, tradice, směry:** úzký oddíl (`Oddil.astro`) leží celý na čistém listu, nadpis i text.
 - **Telefon:** spodní lišta jako záložky rostoucí ze spodní hrany, zrcadlově k hlavičce.
-- **Mapa a čas** (po připomínce autora, že ji redesign minul): rok je velká obrysová číslice v rohu mapy (na notebooku jediné místo, kde je rok vidět; číslo u posuvníku zůstává pro čtečku, na telefonu naopak), posuvník roku je papírové pravítko z kartonu s ryskami, letopočet ve Fraunces.
+- **Mapa a čas** (po připomínce autora, že ji redesign minul): posuvník roku je papírové pravítko z kartonu s ryskami, letopočet ve Fraunces.
 - **Mapa a čas, druhá přestavba** (autor: „chce větší redesign, ne polish“): pás, mapa, posuvník a řeka leží na jednom listu stránky atlasu (pseudo-prvek v mřížce `MapaACas.svelte`), karta a výprava vedle jako lístky; kartuše s názvem a rozpětím období; mapa bez pásek. Měřené velikosti písma v mapě (`Mapa.svelte`, `Reka.svelte`, `PasObdobi.svelte`, `Posuvnik.svelte`) vrácené na pixely: lib je měří a se stupni se lístečky zkracovaly.
+- **Mapa a čas, přehlednost** (autor: „ber hlavně funkční hledisko, je to nepřehledné“): rok jen jednou, velký u posuvníku (sloupec 260 px), obrysová číslice přes mapu pryč, název období bez rámečku, jména v řece celá.
 - **Pojmy:** lístky pojmů z kartonu ve třech sloupcích, celé klikací, vlnovka pod slovem zůstává.
 - **Prázdný deník, Tvoje antika, Co ti zůstalo:** pozvánka na cestu je visačka.
 
