@@ -512,9 +512,6 @@
   </div>
 
   <div class="mac__mapa">
-    <!-- Rok jako velká obrysová číslice přes roh mapy (redesign-v4): čas je vidět na mapě, ne jen u posuvníku.
-         Čtečka má rok v posuvníku, tady je jen obraz. -->
-    <p class="mac__rok" aria-hidden="true">{rokText(rok)}</p>
     <Mapa
       {podklad}
       lide={naMape}
@@ -635,7 +632,7 @@
 <style>
   /* Notebook: pás období, výstřižek mapy, posuvník a řeka vlevo, vpravo karta člověka (nebo výprava) na tečkách. */
   .mac {
-    --zlab: 208px;
+    --zlab: 260px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 420px;
     grid-template-rows: 66px minmax(240px, 1fr) 76px clamp(208px, calc(100dvh - var(--hlavicka) - 66px - 76px - 390px), 296px);
@@ -660,7 +657,7 @@
   .mac > * { position: relative; z-index: 1; }
   /* Mapa je vytištěná na stránce atlasu: pásky výstřižku na ní nejsou. */
   .mac__mapa :global(.vystrizek > .paska) { display: none; }
-  .mac__kartuse { flex: none; display: inline-flex; flex-direction: column; justify-content: center; gap: 2px; margin: -4px var(--s-3) 0 0; padding: 6px 16px 7px; border: 1.5px solid var(--p); outline: 1px solid var(--p); outline-offset: 2px; border-radius: 2px; background: var(--list); line-height: 1.05; }
+  .mac__kartuse { flex: none; display: inline-flex; flex-direction: column; justify-content: center; gap: 2px; margin: -2px var(--s-4) 0 0; padding: 0 var(--s-4) 0 0; border-right: 1.5px solid var(--linka); line-height: 1.05; }
   .mac__kartuse-nazev { font-family: var(--font-titul); font-size: var(--fs-listek); color: var(--ink); white-space: nowrap; }
   .mac__kartuse-okno { font-family: var(--font-sans); font-size: var(--fs-popisek); color: var(--p); font-weight: 600; white-space: nowrap; }
   .mac__pas { grid-area: pas; display: flex; align-items: flex-start; gap: var(--s-2); min-width: 0; padding: 20px var(--s-6) 0 var(--s-7); }
@@ -676,11 +673,8 @@
   .po:focus-visible .po__pilulka { outline: 2px solid var(--ink); outline-offset: 2px; }
   @media (hover: hover) { .po:not(:disabled):hover .po__pilulka { box-shadow: var(--vyst-m), 0 0 0 1px var(--tuzka); } }
   .mac__mapa { grid-area: mapa; position: relative; min-height: 0; padding: 14px var(--s-6) 8px var(--s-7); }
-  .mac__rok { position: absolute; z-index: 3; right: calc(var(--s-5) + 18px); bottom: 26px; margin: 0; font-family: var(--font-titul); font-size: clamp(40px, min(6vw, 10vh), 96px); line-height: .9; letter-spacing: -.03em; color: transparent; -webkit-text-stroke: 1.25px color-mix(in srgb, var(--p) 55%, transparent); text-shadow: none; pointer-events: none; user-select: none; white-space: nowrap; font-variant-numeric: lining-nums; }
-  /* Rok je na obrazovce jednou: na notebooku velký na mapě (číslo u posuvníku zůstává jen pro čtečku),
-     na telefonu u posuvníku (mapa je malá a velké číslo by zakrylo místa). */
-  @media (min-width: 900px) { .mac :global(.letopocet) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
-  @media (max-width: 899px) { .mac__rok { display: none; } }
+  /* Rok je na obrazovce jednou, velký u posuvníku (autor: u mapy hlavně přehlednost). */
+  .mac__posuvnik { --posuvnik-rok: 30px; }
   /* Posuvník má vpravo stejný okraj jako řeka pod ním: jezdec musí sedět na čáru roku v řece. */
   .mac__posuvnik { grid-area: posuvnik; padding: 0 var(--s-6) 0 var(--s-4); }
   .mac__reka { grid-area: reka; min-height: 0; margin: 0 var(--s-6) 14px var(--s-4); background: var(--list); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tuzka) 45%, transparent); }
@@ -739,7 +733,8 @@
   :global(:root[data-klidny]) .vyprava--cerstva .vyprava__razitko { animation: none; }
 
   @media (max-width: 1100px) and (min-width: 900px) {
-    .mac { --zlab: 176px; grid-template-columns: minmax(0, 1fr) 372px; }
+    .mac { --zlab: 220px; grid-template-columns: minmax(0, 1fr) 372px; }
+    .mac__posuvnik { --posuvnik-rok: 25px; }
   }
   @media (max-width: 899px) {
     .mac {
