@@ -20,8 +20,7 @@ import { prvniVeta, otazkaPokusu, pohledniceZObdobi, vyberDne } from '../lib/stu
 
 // První cesta atlasu: tlačítko vede rovnou na její krok 1, údaj pod ním se skládá z dat cesty.
 const PRVNI = 'kdy-mam-dobry-duvod-verit';
-// Koláž v úvodu: busta Sókrata na listu s páskou vede na jeho stránku (místo textového odkazu).
-const sokrates = osoba('sokrates');
+// Koláž v úvodu: busta Sókrata na listu s páskou vede na jeho stránku.
 const bustaSokrata = data.zdroje.obrazky.find((o) => o.id === 'sokrates-louvre');
 // Razítka na kartě Lidé a směry: tři lidé, kteří na sebe navazovali.
 const razitkaLidi = ['sokrates', 'platon', 'aristoteles'].map((id) => osoba(id)).filter((o) => o !== undefined);
@@ -142,7 +141,6 @@ const vstupy = [
             <img src={`/${bustaSokrata.soubor}`} alt="" width="520" height="650" />
           </span>
           <span class="kolaz-busta__popis" aria-hidden="true">Sókratés · nenapsal ani řádek</span>
-          {sokrates && <RazitkoCloveka osoba={sokrates} velikost={96} class="kolaz-busta__razitko" />}
         </a>
       )}
       <CestaKarta slug={PRVNI} href={`/cesta/${PRVNI}/1/`} nadtitulek={`První cesta · ${prvni.data.nazev}`} titulek="Nikdo není *moudřejší.*" velka class="prvni-cesta" />
@@ -290,8 +288,7 @@ const vstupy = [
   .kolaz-busta__list { position: relative; display: block; padding: 12px 12px 44px; background: var(--list); box-shadow: var(--deska); }
   .kolaz-busta__list .paska { z-index: 2; }
   .kolaz-busta img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; filter: var(--foto); }
-  .kolaz-busta__popis { position: absolute; left: 16px; right: 16px; bottom: 10px; font-family: var(--font-ruka); font-size: var(--fs-ruka); color: var(--ruka); }
-  .kolaz-busta :global(.kolaz-busta__razitko) { position: absolute; right: -34px; top: 26%; rotate: calc(-14deg * var(--natoceni)); }
+  .kolaz-busta__popis { position: absolute; left: 16px; right: 16px; bottom: 10px; white-space: nowrap; overflow: hidden; font-family: var(--font-ruka); font-size: var(--fs-ruka); color: var(--ruka); }
   @media (hover: hover) { .kolaz-busta:hover { rotate: calc(1deg * var(--natoceni)); transform: translateY(-4px); } }
   .kolaz-busta:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
   .uvod__kolaz :global(.prvni-cesta) { position: relative; flex: 1 1 340px; max-width: 460px; margin: var(--s-6) 0 0; rotate: calc(-1.5deg * var(--natoceni)); }
@@ -311,7 +308,6 @@ const vstupy = [
     .kolaz-busta__list { padding-bottom: 12px; }
     .kolaz-busta__popis { display: none; }
     .uvod__kolaz :global(.prvni-cesta) { margin-top: var(--s-2); }
-    .kolaz-busta :global(.kolaz-busta__razitko) { right: -14px; width: 72px; height: 72px; }
   }
   /* Údaj patří k hlavnímu tlačítku: stojí hned pod ním, i když se vedlejší odkaz zalomí na další řádek. */
   .zacatek { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s-2) var(--s-5); }
