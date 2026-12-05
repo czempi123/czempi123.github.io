@@ -172,7 +172,7 @@ const mapaCteni = !dvojice && krokyCteni(fm.kapitoly).length >= 2;
   .data a { color: inherit; text-underline-offset: 0.18em; }
   .data--dvojice { padding: 8px 16px 9px; list-style: none; }
   .data--dvojice li + li { margin-top: 2px; }
-  .data--dvojice .data__jmeno { font-size: 13px; }
+  .data--dvojice .data__jmeno { font-size: var(--fs-popisek); }
   /* Nadpis: jméno na vytrženém listu a pod ním pruh s pointou (třídy papíru v global.css). */
   .osobnost__h1 { margin: 0; font: inherit; }
   .osobnost__h1 :is(.titulek__list, .titulek-pruh__papir, .titulek__jmeno) { display: block; }
@@ -187,7 +187,7 @@ const mapaCteni = !dvojice && krokyCteni(fm.kapitoly).length >= 2;
     .osobnost__deska :global(.deska__plocha img) { object-position: var(--vyrez-sirka, var(--vyrez, 50% 25%)) !important; }
   }
   /* „Proč kalich?“ pod deskou: atribut ve vtlačeném kolečku a věta, pak popisek obrazu. */
-  .proc { display: block; margin-top: var(--s-4); font-family: var(--font-sans); font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+  .proc { display: block; margin-top: var(--s-4); font-family: var(--font-sans); font-size: var(--fs-drobny); line-height: 1.45; color: var(--ink-2); }
   .proc strong { color: var(--ink); font-weight: 600; }
   .proc--vlys { display: flex; gap: 14px; align-items: flex-start; }
   .proc + .proc { margin-top: var(--s-3); }
@@ -198,11 +198,11 @@ const mapaCteni = !dvojice && krokyCteni(fm.kapitoly).length >= 2;
     .osobnost--dvojice .osobnost__hlavicka { gap: var(--s-4); padding-top: var(--s-2); }
     .osobnost--dvojice .osobnost__nad { margin-bottom: var(--s-3); gap: var(--s-2); }
     .osobnost--dvojice .titulek__jmeno { font-size: 34px; line-height: 1.05; }
-    .osobnost--dvojice .titulek-pruh__papir { font-size: 20px; padding: 3px 12px 5px; }
+    .osobnost--dvojice .titulek-pruh__papir { font-size: var(--fs-titulek); padding: 3px 12px 5px; }
     .osobnost--dvojice :global(.titulek__list) { padding: 8px 14px 12px; }
-    .osobnost--dvojice .data--dvojice { padding: 5px 10px 6px; font-size: 12px; }
+    .osobnost--dvojice .data--dvojice { padding: 5px 10px 6px; font-size: var(--fs-popisek); }
     .osobnost--dvojice :global(.deska__list) { padding: 6px 6px 8px; }
-    .osobnost--dvojice .proc { font-size: 13px; line-height: 1.4; margin-top: var(--s-2); }
+    .osobnost--dvojice .proc { font-size: var(--fs-popisek); line-height: 1.4; margin-top: var(--s-2); }
     .osobnost--dvojice .proc :global(.vlys) { width: 36px; height: 36px; }
     .osobnost--dvojice .obraz-popisek { margin-top: var(--s-2); }
     .osobnost--dvojice .osobnost__deska :global(figcaption) { margin-top: var(--s-2); }
@@ -228,7 +228,7 @@ const mapaCteni = !dvojice && krokyCteni(fm.kapitoly).length >= 2;
     .osobnost--dvojice :global(.vstup--cesta .vstup__text) { padding: var(--s-2) var(--s-3); }
     .osobnost--dvojice :global(.vstup--otazka) { padding: var(--s-2) var(--s-3) 14px !important; border-radius: var(--r-ovladani) var(--r-ovladani) 0 0 !important; }
     .osobnost--dvojice :global(.vstup__pahyl) { display: none; }
-    .osobnost--dvojice :global(.vstup__nazev) { font-size: 17px !important; line-height: 1.2; }
+    .osobnost--dvojice :global(.vstup__nazev) { font-size: var(--fs-listek) !important; line-height: 1.2; }
   }
   /* „Pokračovat ve čtení“: tichý textový odkaz pod letopočty, vidět bez posouvání i na telefonu. */
   .cteni { margin: var(--s-4) 0 0; }
@@ -279,7 +279,7 @@ const mapaCteni = !dvojice && krokyCteni(fm.kapitoly).length >= 2;
     padding: var(--s-5);
     outline: 1.5px dashed var(--tuzka);
     font-family: var(--font-sans);
-    font-size: 15px;
+    font-size: var(--fs-maly);
   }
   @media (min-width: 900px) {
     /* Vlevo jméno s cestou a pod nimi otázky, vpravo deska přes oba řádky; pořadí je stejné jako na telefonu. */

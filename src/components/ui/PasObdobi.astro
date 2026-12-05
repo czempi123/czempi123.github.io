@@ -96,7 +96,7 @@ const okno = (o: (typeof data.obdobi)[number]) => rozpeti(o.okno.od, o.okno.do, 
   .pas__orn-s { fill: currentColor; opacity: .2; }
   .pas__orn-l { fill: none; stroke: currentColor; stroke-width: 1.3; opacity: .5; }
   .pas__c { font: 600 13px/1 var(--font-sans); }
-  .pas__n { font-size: 20px; line-height: 1.15; letter-spacing: -.005em; text-wrap: balance; }
+  .pas__n { font-size: var(--fs-titulek); line-height: 1.15; letter-spacing: -.005em; text-wrap: balance; }
   .pas__r { margin-top: auto; font: 13px/1.4 var(--font-sans); }
   .pas__r i { display: block; font-style: normal; opacity: .9; }
   @media (max-width: 899px) {
@@ -116,7 +116,7 @@ const okno = (o: (typeof data.obdobi)[number]) => rozpeti(o.okno.od, o.okno.do, 
     li:has(a:hover), li:nth-child(even):has(a:hover) { transform: translateX(5px) rotate(1.2deg); }
     .pas__a { display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 14px; row-gap: 2px; align-items: center; min-height: 76px; padding: 10px 16px 10px 0; }
     .pas__orn { grid-row: 1 / 4; width: 96px; height: 78px; margin: -10px 0; -webkit-mask-image: linear-gradient(90deg, #000 0, #000 55%, transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 55%, transparent 100%); }
-    .pas__n { font-size: 19px; }
+    .pas__n { font-size: var(--fs-listek); }
     .pas__r { margin-top: 0; }
     .pas__r i { display: inline; margin-left: .6em; }
   }

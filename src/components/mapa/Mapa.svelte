@@ -668,7 +668,6 @@
     border-radius: 1px 1px 6px 1px;
     transform: rotate(calc(var(--r) * var(--natoceni)));
     transform-origin: 13px 11px;
-    transition: box-shadow var(--d-stisk) var(--k-stisk);
   }
   .listek--vlevo { transform-origin: calc(100% - 13px) 11px; }
   .listek--nahoru { transform-origin: 13px calc(100% - 11px); }
@@ -708,9 +707,9 @@
     cursor: pointer;
   }
   .listek--vlevo .listek__hlava { padding: 10px 26px 6px 12px; }
-  .listek__nazev { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-ruka); font-weight: 700; font-size: 17px; line-height: 1.1; white-space: nowrap; }
+  .listek__nazev { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-ruka); font-weight: 700; font-size: var(--fs-listek); line-height: 1.1; white-space: nowrap; }
   .listek--vybrany .listek__nazev { text-decoration: underline; text-decoration-color: var(--p); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-  .listek__pocet { margin-left: auto; font-size: 12px; font-weight: 600; line-height: 1; color: var(--p); }
+  .listek__pocet { margin-left: auto; font-size: var(--fs-popisek); font-weight: 600; line-height: 1; color: var(--p); }
   .listek__hlava:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .listek__telo { padding: 0 10px 10px 22px; }
   .listek--vlevo .listek__telo { padding: 0 22px 10px 10px; }
@@ -725,7 +724,7 @@
     border: 0;
     background: none;
     font-family: var(--font-ruka);
-    font-size: 16px;
+    font-size: var(--fs-maly);
     line-height: 1.2;
     color: var(--ink-2);
     text-align: left;
@@ -735,7 +734,7 @@
   @media (hover: hover) { .listek__clovek:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--tuzka); text-underline-offset: 3px; } }
   .listek__clovek[aria-pressed='true'] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--p); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .listek__clovek:focus-visible, .listek__odkaz:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
-  .listek__drive { max-width: 220px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--tuzka); font-size: 13px; line-height: 1.35; color: var(--ink-2); }
+  .listek__drive { max-width: 220px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--tuzka); font-size: var(--fs-popisek); line-height: 1.35; color: var(--ink-2); }
   .listek__nadpis { margin: 0 0 2px; font-size: var(--fs-nadtitulek); font-weight: 600; letter-spacing: var(--ls-nadtitulek); text-transform: uppercase; color: var(--ink-3); }
   .listek__udalosti { margin: 0 0 2px; padding: 0; list-style: none; }
   .listek__dalsi { margin: 0; }
@@ -766,7 +765,7 @@
     box-shadow: var(--lezi-tlak);
     color: var(--ink);
     font-family: var(--font-ruka);
-    font-size: 15px;
+    font-size: var(--fs-maly);
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
@@ -796,7 +795,7 @@
     border-radius: var(--r-plne);
     background: var(--papir);
     box-shadow: var(--vtla-mele);
-    font-size: 13px;
+    font-size: var(--fs-popisek);
     font-weight: 500;
     color: var(--ink);
     cursor: pointer;
@@ -814,7 +813,7 @@
     background: var(--plocha);
     box-shadow: var(--vyst-m);
     color: var(--ink);
-    font-size: 15px;
+    font-size: var(--fs-maly);
     font-weight: 600;
     line-height: 1;
     cursor: pointer;
@@ -841,7 +840,7 @@
     border-radius: var(--r-plne);
     background: var(--ink);
     color: var(--na-inkoustu);
-    font-size: 14px;
+    font-size: var(--fs-drobny);
     font-weight: 500;
     white-space: nowrap;
     box-shadow: var(--lezi);
@@ -856,11 +855,11 @@
     .meritko { left: 60px; bottom: 18px; font-size: var(--fs-popisek); }
     .listek__hlava { min-height: 44px; padding: 12px 10px 6px 24px; }
     .listek--vlevo .listek__hlava { padding: 12px 24px 6px 10px; }
-    .listek__nazev { font-size: 14px; }
-    .listek__clovek { min-height: 44px; font-size: 15px; }
+    .listek__nazev { font-size: var(--fs-drobny); }
+    .listek__clovek { min-height: 44px; font-size: var(--fs-maly); }
     .listek__odkaz { min-height: 32px; }
     .stin-ovladani { left: 14px; top: 14px; }
-    .prepinac-stinu { font-size: 12px; }
+    .prepinac-stinu { font-size: var(--fs-popisek); }
     .zprava { top: auto; bottom: var(--s-6); }
     .zprava p { white-space: normal; text-align: center; max-width: 86vw; }
   }

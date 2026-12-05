@@ -18,7 +18,7 @@ const { cislo, disciplina } = Astro.props;
   }
   .myslenka:nth-child(2n) { rotate: calc(.5deg * var(--natoceni)); }
   .myslenka__nad { display: flex; align-items: baseline; gap: var(--s-3); margin: 0 0 var(--s-2); }
-  .myslenka__nad b { font-family: var(--font-ruka); font-size: 22px; font-weight: 700; line-height: 1; color: var(--p); }
+  .myslenka__nad b { font-family: var(--font-ruka); font-size: var(--fs-titulek); font-weight: 700; line-height: 1; color: var(--p); }
   .myslenka__nad .t-nadtitulek { color: var(--ink-3); }
   .myslenka__titulek { margin-bottom: var(--s-4); }
   .myslenka__titulek :global(em) { font-style: inherit; color: inherit; }

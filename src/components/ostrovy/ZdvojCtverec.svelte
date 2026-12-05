@@ -112,7 +112,7 @@
   .puvodni-vypln { fill: var(--listek); filter: var(--k-vystrih); }
   .puvodni { fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 4 3; opacity: 0.75; }
   /* Čísla mají okraj popisku (k-popisek): čtou se na výstřižku i na papíře, ve dne i v noci. */
-  .cislo { font-size: 14px; }
+  .cislo { font-size: var(--fs-drobny); }
   .cele { fill: var(--k-svetlo); opacity: 0.8; }
   .pulka { fill: var(--k-svetlo); opacity: 0.45; }
 </style>

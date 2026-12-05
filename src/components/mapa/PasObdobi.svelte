@@ -173,7 +173,7 @@
     display: grid;
     place-items: center;
     height: 100%;
-    font-size: 12px;
+    font-size: var(--fs-popisek);
     font-weight: 700;
     font-variant-numeric: lining-nums;
     white-space: nowrap;
@@ -190,7 +190,7 @@
   }
   .mseg--aktivni .mseg__stitek { padding: 0 8px; box-shadow: 0 0 5px 3px var(--pp); }
   @media (min-width: 900px) {
-    .mseg__text { font-size: 13px; }
+    .mseg__text { font-size: var(--fs-popisek); }
   }
   .mseg:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; z-index: 3; }
   .zavorka {
@@ -213,7 +213,7 @@
     box-shadow: var(--vyst-m);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: var(--fs-popisek);
     font-weight: 600;
     cursor: pointer;
   }
@@ -229,10 +229,10 @@
     box-shadow: var(--lezi);
     font-family: var(--font-sans);
   }
-  .prehled__nadpis { margin: 0 0 var(--s-2); font-size: 13px; color: var(--ink-2); }
+  .prehled__nadpis { margin: 0 0 var(--s-2); font-size: var(--fs-popisek); color: var(--ink-2); }
   .prehled__graf { width: 100%; height: 70px; cursor: pointer; }
   .prehled__prelom { position: absolute; translate: -50% 0; }
-  .prehled__osa { position: relative; display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-3); }
+  .prehled__osa { position: relative; display: flex; justify-content: space-between; font-size: var(--fs-popisek); color: var(--ink-3); }
   .prehled__stoleti { display: flex; flex-wrap: wrap; gap: 4px; margin: var(--s-3) 0 0; padding: 0; list-style: none; }
   .prehled__stoleti button {
     min-height: 32px;
@@ -242,7 +242,7 @@
     background: var(--papir);
     box-shadow: var(--vtla-mele);
     color: var(--ink);
-    font-size: 12px;
+    font-size: var(--fs-popisek);
     font-variant-numeric: lining-nums;
     cursor: pointer;
   }

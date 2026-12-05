@@ -230,7 +230,7 @@
     border-radius: var(--r-ovladani);
     color: var(--ink);
     font-family: var(--font-serif);
-    font-size: calc(var(--meritko) * 17px);
+    font-size: var(--fs-listek);
     line-height: 1.4;
     text-align: left;
     cursor: pointer;
@@ -250,7 +250,7 @@
     border: 1px dashed transparent;
     color: var(--ink-2);
     font-family: var(--font-serif);
-    font-size: calc(var(--meritko) * 17px);
+    font-size: var(--fs-listek);
     line-height: 1.4;
   }
   .zustalo__moznosti--kratke .zustalo__hotova { justify-content: center; font-family: var(--font-sans); font-size: var(--fs-ovladani-l); }
@@ -262,7 +262,7 @@
   .zustalo__znacka { flex: none; min-width: 1ch; font-family: var(--font-sans); font-weight: 700; color: var(--p); }
   .zustalo__moznosti--kratke .zustalo__znacka:empty { display: none; }
 
-  .zustalo__slovo { margin: 0 0 var(--s-2); font-family: var(--font-ruka); font-size: calc(var(--meritko) * 24px); line-height: 1.3; color: var(--ruka); }
+  .zustalo__slovo { margin: 0 0 var(--s-2); font-family: var(--font-ruka); font-size: var(--fs-titulek); line-height: 1.3; color: var(--ruka); }
   .zustalo__vysvetleni { margin: 0 0 var(--s-2); }
   .zustalo__zpet { margin: 0; font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 600; }
   .zustalo__zpet a, .zustalo__zopakuj a { display: inline-block; min-height: 24px; color: var(--ink); text-decoration-color: var(--tuzka); text-decoration-thickness: 1.5px; text-underline-offset: 5px; }

@@ -274,6 +274,6 @@
   /* Otisk vpravo nad pravítkem: dole se dotkne rysek, čísla nezakryje. */
   .pravitko__otisk { position: absolute; right: 4px; top: -46px; z-index: 4; }
 
-  .zkus { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-2); font-family: var(--font-ruka); font-size: calc(var(--meritko) * 22px); line-height: 1.3; color: var(--ruka); }
+  .zkus { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-2); font-family: var(--font-ruka); font-size: var(--fs-titulek); line-height: 1.3; color: var(--ruka); }
   .zkus__sipka { flex: none; fill: none; stroke: var(--tuzka); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 </style>

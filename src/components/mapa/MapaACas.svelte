@@ -651,7 +651,7 @@
   .mac__pasek { flex: 1; min-width: 0; height: 100%; }
   /* Přehrát období: tlačítko jako Přehled v pásu (pilulka 32 px), cíl dotyku 44 px kolem ní. */
   .prehrat-obdobi { display: flex; flex: none; margin-top: -6px; }
-  .po { position: relative; display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font-family: var(--font-sans); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .po { position: relative; display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font-family: var(--font-sans); font-size: var(--fs-popisek); font-weight: 600; cursor: pointer; }
   .po__pilulka { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 var(--s-3); border-radius: var(--r-plne); background: var(--plocha); box-shadow: var(--vyst-m); white-space: nowrap; }
   .po--hlavni .po__pilulka svg { fill: var(--p); }
   .po:disabled { cursor: default; }
@@ -680,22 +680,22 @@
   }
   .mezitim__nadpis { margin: 0 0 4px; font-size: var(--fs-nadtitulek); font-weight: 600; letter-spacing: var(--ls-nadtitulek); text-transform: uppercase; color: var(--ink-3); }
   .mezitim ul { margin: 0; padding: 0; list-style: none; }
-  .mezitim button { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 2px 0; border: 0; background: none; color: var(--ink); text-align: left; font-size: 14px; line-height: 1.25; cursor: pointer; }
+  .mezitim button { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 2px 0; border: 0; background: none; color: var(--ink); text-align: left; font-size: var(--fs-drobny); line-height: 1.25; cursor: pointer; }
   .mezitim button[aria-pressed='true'] strong { text-decoration: underline; text-decoration-color: var(--p); text-decoration-thickness: 2px; }
-  .mezitim small { display: block; font-size: 12px; color: var(--ink-3); }
+  .mezitim small { display: block; font-size: var(--fs-popisek); color: var(--ink-3); }
   @media (hover: hover) { .mezitim button:hover strong { text-decoration: underline; } }
 
   /* Výprava při první návštěvě: lístek s páskou, otázka, pokyn, po splnění razítko „Sedí“ (bez červené a zelené). */
   .vyprava { margin: var(--s-6) var(--s-4) var(--s-2); font-family: var(--font-sans); }
   .vyprava__nad { margin: 0 0 var(--s-1); font-size: var(--fs-nadtitulek); font-weight: 600; letter-spacing: var(--ls-nadtitulek); text-transform: uppercase; color: var(--ink-3); }
-  .vyprava__otazka { margin: 0; font-family: var(--font-serif); font-size: 26px; font-weight: 400; line-height: 1.15; color: var(--ink); }
+  .vyprava__otazka { margin: 0; font-family: var(--font-serif); font-size: var(--fs-h3); font-weight: 400; line-height: 1.15; color: var(--ink); }
   .vyprava__pocet { margin-left: .9em; letter-spacing: .02em; word-spacing: .12em; text-transform: none; font-weight: 500; }
   .vyprava__otazka:focus { outline: none; }
   .vyprava__otazka:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .vyprava__pokyn { margin: var(--s-2) 0 0; font-family: var(--font-ruka); font-size: var(--fs-ruka); line-height: var(--lh-ruka); color: var(--ruka); }
   /* Odpověď je vysvětlení z dat: tiskem, ne Kalamem (Kalamem jen pokyn a co píše student). */
   .vyprava__sedi { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 12px; margin: var(--s-3) 0 0; color: var(--ink); }
-  .vyprava__odpoved { flex: 1 1 220px; font-size: 15px; line-height: 1.45; }
+  .vyprava__odpoved { flex: 1 1 220px; font-size: var(--fs-maly); line-height: 1.45; }
   .vyprava__akce { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-4); }
   .vyprava__razitko {
     display: inline-block;
@@ -706,7 +706,7 @@
     border-radius: var(--r-razitko);
     color: var(--p);
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: var(--fs-drobny);
     font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -753,7 +753,7 @@
       box-shadow: var(--vyst-m);
       color: var(--ink-2);
       font-family: var(--font-sans);
-      font-size: 14px;
+      font-size: var(--fs-drobny);
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
@@ -770,6 +770,6 @@
     .mac__posuvnik { --posuvnik-rok: 22px; padding-right: 0; }
     .mezitim { right: calc(var(--s-4) + 14px); bottom: 22px; max-width: 200px; padding: 6px 10px; }
     .vyprava { margin: var(--s-5) var(--s-3) var(--s-2); }
-    .vyprava__otazka { font-size: 22px; }
+    .vyprava__otazka { font-size: var(--fs-titulek); }
   }
 </style>

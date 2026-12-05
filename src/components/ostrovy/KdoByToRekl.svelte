@@ -158,10 +158,10 @@
   .vystrizek-dnes__veta { margin: 0; }
   .vystrizek-dnes__veta p { margin: 0; font-family: var(--font-sans); font-weight: 600; line-height: 1.3; }
   .vystrizek-dnes--bublina { border-radius: 20px 20px 20px 4px; }
-  .vystrizek-dnes--bublina .vystrizek-dnes__veta p { font-size: calc(var(--meritko) * 20px); }
+  .vystrizek-dnes--bublina .vystrizek-dnes__veta p { font-size: var(--fs-titulek); }
   .vystrizek-dnes--bublina::after { content: ''; position: absolute; left: 0; bottom: -10px; width: 18px; height: 12px; background: var(--list); clip-path: polygon(0 0, 100% 0, 0 100%); }
   .vystrizek-dnes--plakat { background: var(--listek); text-align: center; padding: 20px 22px 26px; }
-  .vystrizek-dnes--plakat .vystrizek-dnes__veta p { font-size: calc(var(--meritko) * 30px); font-weight: 800; letter-spacing: -.01em; text-transform: uppercase; text-wrap: balance; }
+  .vystrizek-dnes--plakat .vystrizek-dnes__veta p { font-size: var(--fs-h3); font-weight: 800; letter-spacing: -.01em; text-transform: uppercase; text-wrap: balance; }
 
   .volby__pokyn { margin: 0 0 var(--s-3); font-family: var(--font-ruka); font-size: var(--fs-ruka); line-height: var(--lh-ruka); color: var(--ruka); }
   .volby { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); margin: 0 0 var(--s-4); padding: 0; list-style: none; }
@@ -184,7 +184,7 @@
   .razitko-volby :global(.razitko-cloveka) { flex: none; }
   .volba__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .volba__jmeno { font-size: var(--fs-ovladani); font-weight: 600; line-height: 1.2; }
-  .volba__myslenka { font-family: var(--font-serif); font-size: calc(var(--meritko) * 15px); line-height: 1.35; color: var(--ink-2); }
+  .volba__myslenka { font-family: var(--font-serif); font-size: var(--fs-maly); line-height: 1.35; color: var(--ink-2); }
   .razitko-volby:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   /* Zvolené je vtlačené s podtrženým jménem v barvě pera (stav nestojí jen na stínu). */
   .razitko-volby.razitko-volby--zvolene { box-shadow: var(--vtla); }

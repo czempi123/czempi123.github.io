@@ -98,7 +98,7 @@
     background: var(--plocha-m);
     box-shadow: var(--vyst-m);
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: var(--fs-popisek);
     color: var(--ink-2);
   }
   @media (min-width: 900px) {

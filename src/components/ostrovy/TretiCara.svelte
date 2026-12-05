@@ -74,7 +74,7 @@
 
   .bublina path { fill: var(--listek); filter: var(--k-vystrih); }
   /* Číslice v Instrument Sans: jednička Kalamem vypadá jako lomítko. */
-  .bublina text { font-family: var(--font-sans); font-size: 12.5px; font-weight: 700; fill: var(--ink); }
+  .bublina text { font-family: var(--font-sans); font-size: var(--fs-popisek); font-weight: 700; fill: var(--ink); }
   .bublina--ty path { fill: none; filter: none; stroke: var(--tuzka); stroke-dasharray: 3 2.5; stroke-width: 1.3; }
   .bublina--ty text { fill: var(--ink-2); }
 

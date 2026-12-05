@@ -322,9 +322,9 @@
     transition: translate var(--d-stisk) var(--k-stisk);
   }
   .par-listek--pojem { background: var(--listek); }
-  .par-listek--situace { font-family: var(--font-serif); font-size: calc(var(--meritko) * 16px); line-height: 1.4; }
+  .par-listek--situace { font-family: var(--font-serif); font-size: var(--fs-maly); line-height: 1.4; }
   .par-listek__nazev { font-family: var(--font-sans); font-size: var(--fs-ovladani-l); font-weight: 700; line-height: 1.2; }
-  .par-listek__vyklad { font-family: var(--font-serif); font-size: calc(var(--meritko) * 14.5px); line-height: 1.38; color: var(--ink-2); }
+  .par-listek__vyklad { font-family: var(--font-serif); font-size: var(--fs-drobny); line-height: 1.38; color: var(--ink-2); }
   @media (hover: hover) { .par-listek:not(:disabled):hover { translate: 0 -2px; } }
   .par-listek:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   /* Vybraný lístek čeká na druhý: obrys v barvě pera. Spojený je vtlačený s ✓ (stav nestojí jen na stínu). */
@@ -352,6 +352,6 @@
   .vety-paru__past { font-style: italic; }
   .vety-paru__titulek { margin: var(--s-3) 0 var(--s-1); font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 600; }
 
-  .zkus { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-2); font-family: var(--font-ruka); font-size: calc(var(--meritko) * 22px); line-height: 1.3; color: var(--ruka); }
+  .zkus { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-2); font-family: var(--font-ruka); font-size: var(--fs-titulek); line-height: 1.3; color: var(--ruka); }
   .zkus__sipka { flex: none; fill: none; stroke: var(--tuzka); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 </style>

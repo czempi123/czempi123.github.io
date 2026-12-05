@@ -110,7 +110,7 @@ const popisek = dalsi.length
   }
   .vstup--cesta .vstup__nad { color: var(--ink-3); }
   .vstup--cesta .vstup__meta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .vstup--cesta .vstup__nazev { font-size: 21px; line-height: 1.2; }
+  .vstup--cesta .vstup__nazev { font-size: var(--fs-titulek); line-height: 1.2; }
   .vstup__pahyl {
     position: relative;
     flex: none;
@@ -124,13 +124,13 @@ const popisek = dalsi.length
     border-left: 2px dashed var(--linka);
     border-radius: 0 var(--r-ovladani) var(--r-ovladani) 0;
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: var(--fs-popisek);
     line-height: 1.3;
     color: var(--ink-2);
     text-align: center;
     transform-origin: 0 0;
   }
-  .vstup__pahyl b { font-family: var(--font-serif); font-size: 20px; font-weight: 500; color: var(--p); }
+  .vstup__pahyl b { font-family: var(--font-serif); font-size: var(--fs-titulek); font-weight: 500; color: var(--p); }
   /* Výseky perforace nahoře a dole: papír stránky prosvítá. */
   .vstup__pahyl::before,
   .vstup__pahyl::after { content: ""; position: absolute; left: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--papir); }
@@ -148,13 +148,13 @@ const popisek = dalsi.length
   /* Úzká řada (tři lístky vedle sebe): menší název a užší pahýl. */
   @container listky (max-width: 980px) {
     .vstupy-osoby--cesty ul:has(> li:nth-child(3)) .vstup__text { padding: 12px 14px 13px; }
-    .vstupy-osoby--cesty ul:has(> li:nth-child(3)) .vstup__nazev { font-size: 18px; }
-    .vstupy-osoby--cesty ul:has(> li:nth-child(3)) .vstup__pahyl { width: 74px; font-size: 12px; }
+    .vstupy-osoby--cesty ul:has(> li:nth-child(3)) .vstup__nazev { font-size: var(--fs-listek); }
+    .vstupy-osoby--cesty ul:has(> li:nth-child(3)) .vstup__pahyl { width: 74px; font-size: var(--fs-popisek); }
   }
   @container listky (max-width: 620px) {
     .vstupy-osoby--cesty ul:has(> li:nth-child(2)) .vstup__text { padding: 12px 14px 13px; }
-    .vstupy-osoby--cesty ul:has(> li:nth-child(2)) .vstup__nazev { font-size: 17px; }
-    .vstupy-osoby--cesty ul:has(> li:nth-child(2)) .vstup__pahyl { width: 66px; font-size: 12px; }
+    .vstupy-osoby--cesty ul:has(> li:nth-child(2)) .vstup__nazev { font-size: var(--fs-listek); }
+    .vstupy-osoby--cesty ul:has(> li:nth-child(2)) .vstup__pahyl { width: 66px; font-size: var(--fs-popisek); }
   }
 
   /* Záložky velkých otázek: papír období zastrčený pod jedním okrajem listu (ul::after), každá trochu jinak.
@@ -189,8 +189,8 @@ const popisek = dalsi.length
     box-shadow: inset 1.5px 1.5px 0 rgb(255 255 255 / .16), 2px 0 4px rgb(0 0 0 / .12);
     transition: transform var(--d-stisk) var(--k-stisk);
   }
-  .vstup--otazka .vstup__nad { font-family: var(--font-ruka); font-size: 15px; line-height: 1.1; }
-  .vstup--otazka .vstup__nazev { font-family: var(--font-sans); font-size: 14px; font-weight: 500; line-height: 1.3; }
+  .vstup--otazka .vstup__nad { font-family: var(--font-ruka); font-size: var(--fs-maly); line-height: 1.1; }
+  .vstup--otazka .vstup__nazev { font-family: var(--font-sans); font-size: var(--fs-drobny); font-weight: 500; line-height: 1.3; }
   .vstup--otazka:hover .vstup__nazev { text-decoration-color: currentColor; }
   /* Fokus z klávesnice: záložka vyleze nad okraj listu, aby byl rámeček vidět celý. */
   .vstup--otazka:focus-visible { z-index: 2; }
@@ -213,7 +213,7 @@ const popisek = dalsi.length
     .vstupy-osoby--otazky ul:has(> li:nth-child(5))::after { top: auto; left: 0; bottom: 0; width: auto; height: 24px; clip-path: var(--trh); }
     .vstupy-osoby--otazky ul:has(> li:nth-child(5)) li { flex: 1 1 0; min-width: 0; margin-left: 0; }
     .vstupy-osoby--otazky ul:has(> li:nth-child(5)) .vstup--otazka { min-height: 64px; padding: 8px 10px 22px; border-radius: var(--r-ovladani) var(--r-ovladani) 0 0; }
-    .vstupy-osoby--otazky ul:has(> li:nth-child(5)) .vstup__nazev { font-size: 13px; hyphens: auto; }
+    .vstupy-osoby--otazky ul:has(> li:nth-child(5)) .vstup__nazev { font-size: var(--fs-popisek); hyphens: auto; }
     .vstupy-osoby--otazky ul:has(> li:nth-child(5)) li:nth-child(3n + 2) .vstup--otazka { margin-bottom: 6px; }
     .vstupy-osoby--otazky ul:has(> li:nth-child(5)) li:nth-child(3n) .vstup--otazka { margin-bottom: -4px; }
     @media (hover: hover) { .vstupy-osoby--otazky ul:has(> li:nth-child(5)) .vstup--otazka:hover { transform: translateY(-6px); } }

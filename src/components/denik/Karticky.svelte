@@ -154,8 +154,8 @@
 <style>
   .karticky { margin-top: var(--s-7); outline: none; }
   .karticky__nadpis { margin: 0 0 var(--s-3); }
-  .karticky__text { margin: 0; font-size: 19px; line-height: 1.5; outline: none; }
-  .karticky__stacilo { font-family: var(--font-serif); font-size: 22px; }
+  .karticky__text { margin: 0; font-size: var(--fs-listek); line-height: 1.5; outline: none; }
+  .karticky__stacilo { font-family: var(--font-serif); font-size: var(--fs-titulek); }
   .karticky .blok__akce { margin-top: var(--s-4); }
   .karticky__uvod { margin: 0 0 var(--s-4); color: var(--ink-2); }
   /* Hromádka: kartička na lístku; když za ní v dnešní hromádce leží další, vykoukne pod ní okraj druhé (bez počtu). */
@@ -175,16 +175,16 @@
   .karta__lic { cursor: pointer; }
   .karta__strana p { margin: 0 0 var(--s-2); }
   .karta__nad { font-family: var(--font-sans); font-size: var(--fs-popisek); color: var(--ink-2); }
-  .karta__nazev { font-family: var(--font-serif); font-weight: 500; font-size: 26px; line-height: 1.2; color: var(--ink); }
-  .karta__nazev--rub { font-size: 19px; }
+  .karta__nazev { font-family: var(--font-serif); font-weight: 500; font-size: var(--fs-h3); line-height: 1.2; color: var(--ink); }
+  .karta__nazev--rub { font-size: var(--fs-listek); }
   .karta__pod { color: var(--ink-2); }
   .karta__obraz { display: block; max-width: 20rem; margin: var(--s-2) 0 var(--s-3); }
   .karta__obraz img { display: block; width: 100%; height: auto; box-shadow: var(--lezi); }
-  .karta__podnet, .karta__text { font-size: 19px; line-height: 1.5; }
+  .karta__podnet, .karta__text { font-size: var(--fs-listek); line-height: 1.5; }
   .karta__otazka { margin-top: var(--s-3) !important; font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-ovladani); }
-  .karta__odpoved { font-family: var(--font-serif); font-weight: 600; font-size: 21px; line-height: 1.35; }
+  .karta__odpoved { font-family: var(--font-serif); font-weight: 600; font-size: var(--fs-titulek); line-height: 1.35; }
   .karta__citat { margin: 0; }
-  .karta__citat p { font-family: var(--font-serif); font-size: 20px; line-height: 1.45; }
+  .karta__citat p { font-family: var(--font-serif); font-size: var(--fs-titulek); line-height: 1.45; }
   /* Co student napsal, jeho perem. */
   .karta__pero { font-family: var(--font-ruka); font-size: var(--fs-ruka); line-height: var(--lh-ruka); color: var(--pero); white-space: pre-line; overflow-wrap: anywhere; }
   .karta__zpet a { display: inline-flex; align-items: center; min-height: var(--dotyk); color: var(--ink); text-decoration-color: var(--tuzka); text-underline-offset: 4px; }
@@ -205,6 +205,6 @@
   }
   @media (max-width: 699px) {
     .karta__strana { padding: 16px 16px 12px; }
-    .karta__nazev { font-size: 23px; }
+    .karta__nazev { font-size: var(--fs-titulek); }
   }
 </style>

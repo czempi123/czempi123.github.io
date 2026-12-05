@@ -97,7 +97,7 @@
   .cast + .cast { margin-top: var(--s-3); }
   .cast__nadpis { margin: 0 0 var(--s-1); color: var(--ink); }
   .cast ul { margin: 0; padding: 0; list-style: none; }
-  .cast p:not(.cast__nadpis), .cast li { margin: 0; font-family: var(--font-ruka); font-size: calc(var(--meritko) * 19px); line-height: 1.4; color: var(--pero); white-space: pre-line; overflow-wrap: anywhere; }
+  .cast p:not(.cast__nadpis), .cast li { margin: 0; font-family: var(--font-ruka); font-size: var(--fs-listek); line-height: 1.4; color: var(--pero); white-space: pre-line; overflow-wrap: anywhere; }
   .cast li + li { margin-top: var(--s-1); }
   .ted :global(.stanovisko), .zmena :global(.stanovisko) { margin-top: 0; }
   .ted .blok__zpetna-titulek { margin-bottom: var(--s-3); }

@@ -257,15 +257,15 @@ const vstupy = [
   .karticka { position: relative; display: flex; flex-direction: column; gap: var(--s-2); min-height: 200px; padding: 22px 22px 18px; background: var(--list); box-shadow: var(--lezi); rotate: calc(-1deg * var(--natoceni)); transition: transform var(--d-stisk) var(--k-stisk); }
   /* Kartotéční karta: nadpis karty nad linkou v inkoustu období, text na linkách tužkou. */
   .karticka__nad { padding-bottom: 6px; border-bottom: 1.5px solid color-mix(in srgb, var(--p) 70%, transparent); font-family: var(--font-ruka); font-size: var(--fs-ruka); color: var(--p); }
-  .karticka__nazev { margin-top: var(--s-1); font-size: 26px; line-height: 1.15; }
-  .karticka__text { font-size: 17px; line-height: 28px; color: var(--ink-2); background: repeating-linear-gradient(transparent 0 27px, color-mix(in srgb, var(--tuzka) 30%, transparent) 27px 28px); }
+  .karticka__nazev { margin-top: var(--s-1); font-size: var(--fs-h3); line-height: 1.15; }
+  .karticka__text { font-size: var(--fs-listek); line-height: 28px; color: var(--ink-2); background: repeating-linear-gradient(transparent 0 27px, color-mix(in srgb, var(--tuzka) 30%, transparent) 27px 28px); }
   /* Pohlednice: text vlevo, vpravo adresní řádky tužkou a razítko člověka jako poštovní razítko. */
   .pohlednice { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s-4); min-height: 200px; padding: 22px 22px 18px; background: var(--listek); box-shadow: var(--lezi); rotate: 0deg; transition: transform var(--d-stisk) var(--k-stisk); }
   .pohlednice__text { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; padding-right: var(--s-4); border-right: 1px solid color-mix(in srgb, var(--tuzka) 50%, transparent); }
   .pohlednice__kde { font-family: var(--font-ruka); font-size: var(--fs-ruka); color: var(--p); }
-  .pohlednice__nazev { font-size: 24px; line-height: 1.15; }
+  .pohlednice__nazev { font-size: var(--fs-titulek); line-height: 1.15; }
   .pohlednice__nazev :global(em) { font-style: italic; }
-  .pohlednice__veta { font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+  .pohlednice__veta { font-size: var(--fs-maly); line-height: 1.5; color: var(--ink-2); }
   .pohlednice__adresa { display: flex; flex-direction: column; align-items: flex-end; gap: 18px; padding-top: 4px; }
   .pohlednice__adresa :global(.pohlednice__razitko) { margin-bottom: var(--s-2); }
   .pohlednice__adresa i { display: block; width: 100%; border-bottom: 1px solid color-mix(in srgb, var(--tuzka) 60%, transparent); }
@@ -277,8 +277,8 @@ const vstupy = [
   .slozena-mapa__papir circle { fill: var(--p); }
   .slozena-mapa__text { display: flex; flex-direction: column; gap: var(--s-1); }
   .slozena-mapa__nad { font-family: var(--font-ruka); font-size: var(--fs-ruka); color: var(--ink-2); }
-  .slozena-mapa__nazev { font-size: 24px; line-height: 1.15; }
-  .slozena-mapa__veta { font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+  .slozena-mapa__nazev { font-size: var(--fs-titulek); line-height: 1.15; }
+  .slozena-mapa__veta { font-size: var(--fs-maly); line-height: 1.5; color: var(--ink-2); }
   /* Pruh z zápisníku: proužek linkovaného papíru s posledním zápisem studentovým perem. */
   .pruh-zapisniku { display: flex; flex-direction: column; gap: var(--s-1); padding: 18px 22px 14px; background: var(--list); box-shadow: var(--lezi); rotate: calc(-.4deg * var(--natoceni)); transition: transform var(--d-stisk) var(--k-stisk); }
   .pruh-zapisniku__nad { font-family: var(--font-ruka); font-size: var(--fs-ruka); color: var(--ink-2); }
@@ -302,8 +302,8 @@ const vstupy = [
   .karta-vstupu :global(.ikona) { color: var(--ink-2); }
   .karta-vstupu > :global(.ikona) { grid-row: 1 / span 2; margin-top: 2px; }
   .karta-vstupu__nazev, .karta-vstupu__text { grid-column: 2; }
-  .karta-vstupu__nazev { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-size: 24px; line-height: 1.15; }
-  .karta-vstupu__text { font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+  .karta-vstupu__nazev { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-size: var(--fs-titulek); line-height: 1.15; }
+  .karta-vstupu__text { font-size: var(--fs-maly); line-height: 1.5; color: var(--ink-2); }
   .karta-vstupu__sipka { display: inline-flex; transition: transform var(--d-stisk) var(--k-stisk); }
   @media (hover: hover) { .karta-vstupu:hover .karta-vstupu__sipka { transform: translateX(3px); } }
   .karta-vstupu:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
@@ -327,8 +327,8 @@ const vstupy = [
     filter: drop-shadow(1px 2px 1px rgb(60 50 40 / .25));
   }
   .listek-zacatku__nad { font-family: var(--font-ruka); font-size: var(--fs-ruka); color: var(--ruka); }
-  .listek-zacatku__nazev { font-size: 21px; line-height: 1.2; }
-  .listek-zacatku__veta { font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+  .listek-zacatku__nazev { font-size: var(--fs-titulek); line-height: 1.2; }
+  .listek-zacatku__veta { font-size: var(--fs-maly); line-height: 1.5; color: var(--ink-2); }
   .listek-zacatku:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   @media (min-width: 900px) {
     .uvod { padding-top: var(--s-7); }

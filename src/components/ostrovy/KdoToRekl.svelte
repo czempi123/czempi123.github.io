@@ -242,13 +242,13 @@
   }
   .kartka__strana blockquote { margin: 0; }
   .kartka__strana blockquote p { margin: 0; font-size: var(--fs-perex); line-height: 1.4; text-wrap: balance; }
-  .kartka__otaznik { position: absolute; right: 16px; top: 8px; font-family: var(--font-ruka); font-size: 30px; line-height: 1; color: var(--ruka); }
+  .kartka__otaznik { position: absolute; right: 16px; top: 8px; font-family: var(--font-ruka); font-size: var(--fs-h3); line-height: 1; color: var(--ruka); }
   /* Rub: papír lístku; nahoře, o čem věta je (tiskem, velké), pod tím věta menší a jméno s dílem a místem. */
   .otocna__rub { background: var(--listek); }
   .otocna__rub:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .kartka__pointa { margin: 0 0 var(--s-3); font-family: var(--font-serif); font-size: var(--fs-perex); line-height: 1.35; color: var(--ink); text-wrap: pretty; }
   .kartka__vztah { margin: calc(-1 * var(--s-2)) 0 var(--s-3); font-family: var(--font-sans); font-size: var(--fs-popisek); line-height: 1.35; color: var(--ink-2); }
-  .kartka__veta { margin: 0 0 var(--s-2); font-style: italic; font-size: calc(var(--meritko) * 16px); line-height: 1.45; color: var(--ink-2); }
+  .kartka__veta { margin: 0 0 var(--s-2); font-style: italic; font-size: var(--fs-maly); line-height: 1.45; color: var(--ink-2); }
   .kartka__akce { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-1); }
   .kartka__akce .kartka__odkaz { margin-top: 0; }
   .kartka__kdo { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s-2); margin: 0; }
@@ -282,7 +282,7 @@
   .razitko-odpoved :global(.razitko-cloveka) { flex: none; }
   .odpoved__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .odpoved__jmeno { font-size: var(--fs-ovladani); font-weight: 600; line-height: 1.2; }
-  .odpoved__myslenka { font-family: var(--font-serif); font-size: calc(var(--meritko) * 15px); font-weight: 400; line-height: 1.35; color: var(--ink-2); }
+  .odpoved__myslenka { font-family: var(--font-serif); font-size: var(--fs-maly); font-weight: 400; line-height: 1.35; color: var(--ink-2); }
   .razitko-odpoved:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   /* Trefa po otočení: vtlačená (zvolené je vtlačené) s tučným jménem; ostatní jen zakázané. */
   .razitko-odpoved.razitko-odpoved--trefa:disabled { outline: 0; box-shadow: var(--vtla); color: var(--ink); cursor: default; }
@@ -296,6 +296,6 @@
   .souhrn__kdo { font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 600; color: var(--ink); }
   .souhrn__kdo::before { content: '· '; color: var(--ink-3); }
 
-  .zkus { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-2); font-family: var(--font-ruka); font-size: calc(var(--meritko) * 22px); line-height: 1.3; color: var(--ruka); }
+  .zkus { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-2); font-family: var(--font-ruka); font-size: var(--fs-titulek); line-height: 1.3; color: var(--ruka); }
   .zkus__sipka { flex: none; fill: none; stroke: var(--tuzka); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 </style>

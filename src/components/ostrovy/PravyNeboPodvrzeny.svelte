@@ -207,7 +207,7 @@
   .ustrizek__lista { display: flex; justify-content: space-between; gap: var(--s-3); margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--linka); font-family: var(--font-sans); font-size: var(--fs-popisek); color: var(--ink-2); }
   .ustrizek__tecky { letter-spacing: .1em; }
   .ustrizek__veta { margin: var(--s-4) 0 var(--s-2); }
-  .ustrizek__veta p { margin: 0; font-family: var(--font-sans); font-size: calc(var(--meritko) * 22px); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+  .ustrizek__veta p { margin: 0; font-family: var(--font-sans); font-size: var(--fs-titulek); font-weight: 700; line-height: 1.3; text-wrap: balance; }
   .ustrizek__kdo { margin: 0; font-family: var(--font-sans); font-size: var(--fs-ovladani); color: var(--ink-2); }
   /* Otisk studenta v barvě pera (jeho ruka): tvar razítka, které zvolil, přes pravý horní roh ústřižku,
      aby nezakryl větu. */
@@ -223,7 +223,7 @@
     border: 2.5px solid var(--pero);
     color: var(--pero);
     font-family: var(--font-sans);
-    font-size: calc(var(--meritko) * 15px);
+    font-size: var(--fs-maly);
     font-weight: 700;
     letter-spacing: .05em;
     text-transform: uppercase;
@@ -256,7 +256,7 @@
   .pripisuje :global(.razitko-cloveka) { flex: none; }
   .pripisuje p { margin: 0; }
   .pripisuje__jmeno { font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 600; }
-  .pripisuje__myslenka { font-family: var(--font-serif); font-size: calc(var(--meritko) * 15px); line-height: 1.35; color: var(--ink-2); }
+  .pripisuje__myslenka { font-family: var(--font-serif); font-size: var(--fs-maly); line-height: 1.35; color: var(--ink-2); }
 
   .razitka__pokyn { margin: 0 0 var(--s-3); font-family: var(--font-ruka); font-size: var(--fs-ruka); line-height: var(--lh-ruka); color: var(--ruka); }
   .razitka { display: flex; flex-wrap: wrap; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
@@ -278,7 +278,7 @@
     border: 2.5px solid currentColor;
     box-shadow: inset 0 0 0 3px var(--plocha, transparent), inset 0 0 0 4.5px currentColor;
     font-family: var(--font-sans);
-    font-size: calc(var(--meritko) * 15px);
+    font-size: var(--fs-maly);
     font-weight: 700;
     letter-spacing: .05em;
     text-transform: uppercase;

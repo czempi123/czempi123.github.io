@@ -71,7 +71,7 @@ const HLOUBKY = [
                     const Tag = stranka ? 'a' : 'div';
                     return (
                       <li id={l.id}>
-                        <Tag class:list={['karta', { 'karta--odkaz': stranka }]} href={stranka}>
+                        <Tag class:list={['karta', { 'karta--odkaz lezi-odkaz': stranka }]} href={stranka}>
                           <RazitkoCloveka osoba={l} velikost={h.id === 'medailonek' ? 48 : h.id === 'profil' ? 64 : 72} />
                           <span class="karta__text">
                             <span class="karta__jmeno">{l.jmeno}</span>
@@ -136,22 +136,24 @@ const HLOUBKY = [
     text-decoration: none;
     transition: transform var(--d-stisk) var(--k-stisk);
   }
-  .karta--odkaz:hover { transform: translateY(-3px); box-shadow: var(--lezi-zved); }
+  .karta--odkaz { --nat: 0deg; box-shadow: none; }
   .karta--odkaz:hover .karta__jmeno { text-decoration-color: var(--ink); }
   .karta--odkaz:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .karta--odkaz .karta__jmeno { text-decoration: underline; text-decoration-color: var(--tuzka); text-decoration-thickness: 1.5px; text-underline-offset: 0.15em; }
   .karta__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 4px; }
-  .karta__jmeno { font-size: 21px; line-height: 1.25; }
+  .karta__jmeno { font-size: var(--fs-titulek); line-height: 1.25; }
   .skupina--portret .karta__jmeno { font-size: var(--fs-h3); }
-  .karta__kdo { font-size: 16px; line-height: 1.45; color: var(--ink-2); margin-top: var(--s-1); }
+  .karta__kdo { font-size: var(--fs-maly); line-height: 1.45; color: var(--ink-2); margin-top: var(--s-1); }
   .karta__proc { margin-top: var(--s-2); }
   .karta__cesta { margin-top: var(--s-2); font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 600; line-height: 1.35; color: var(--p); }
   /* Medailonky: řádky v zápisníku bez listu, oddělené čárkovanou linkou tužkou. */
   .skupina--medailonek .karty { gap: 0; }
   .skupina--medailonek .karta { padding: var(--s-3) 0; background: none; box-shadow: none; border-bottom: 1px dashed var(--tuzka); }
-  .skupina--medailonek .karta--odkaz:hover { transform: none; box-shadow: none; }
-  .skupina--medailonek .karta__jmeno { font-size: 19px; }
-  .skupina--medailonek .karta__kdo { font-size: 15px; }
+  .skupina--medailonek .karta--odkaz { background: none; }
+  .skupina--medailonek .karta--odkaz::before, .skupina--medailonek .karta--odkaz::after { display: none; }
+  @media (hover: hover) { .skupina--medailonek .karta--odkaz:hover { transform: none; } }
+  .skupina--medailonek .karta__jmeno { font-size: var(--fs-listek); }
+  .skupina--medailonek .karta__kdo { font-size: var(--fs-maly); }
   @media (min-width: 700px) {
     .karty { grid-template-columns: repeat(2, 1fr); }
     .skupina--medailonek .karty { column-gap: var(--s-6); }

@@ -345,7 +345,7 @@
     -webkit-user-select: none;
     /* Kartu vede prst; stránka se posouvá všude kolem ní. */
     touch-action: none;
-    transition: rotate var(--d-stisk) var(--k-stisk), box-shadow var(--d-stisk) var(--k-stisk);
+    transition: rotate var(--d-stisk) var(--k-stisk);
   }
   .karta:active, .karta--tazena { rotate: 0deg; box-shadow: var(--lezi-zved); outline: 2px solid var(--pero); outline-offset: 3px; cursor: grabbing; }
   .karta__uchyt { flex: none; fill: var(--tuzka); }
@@ -443,7 +443,7 @@
     background: transparent;
     color: var(--pero);
     font-family: var(--font-ruka);
-    font-size: calc(var(--meritko) * 19px);
+    font-size: var(--fs-listek);
   }
   .vlastni__pole:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-bottom-color: var(--ink); }
   /* Popisek se na telefonu láme; „Nepovinné“ pak stojí na novém řádku od kraje, ne odsazené. */

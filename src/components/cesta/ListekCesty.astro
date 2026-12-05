@@ -82,20 +82,20 @@ const skript = `(function () {
     padding: 10px 16px 12px;
     border-radius: var(--r-ovladani) 0 0 var(--r-ovladani);
   }
-  .listek-cesty__nazev { margin: 0; overflow: hidden; font-size: 19px; line-height: 1.2; white-space: nowrap; text-overflow: ellipsis; }
+  .listek-cesty__nazev { margin: 0; overflow: hidden; font-size: var(--fs-listek); line-height: 1.2; white-space: nowrap; text-overflow: ellipsis; }
   .listek-cesty__radek { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
   .listek-cesty__mista { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .postup-text { margin: 0; color: var(--ink-2); white-space: nowrap; }
 
   /* Místo kroku: číslo v kruhu tužkou; běžící krok zakroužkovaný perem; prošlý krok vyštípnutá dírka. */
   .misto { position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-plne); box-shadow: inset 0 0 0 1px var(--tuzka); }
-  .misto__cislo { font-family: var(--font-sans); font-size: 12px; line-height: 1; color: var(--ink-3); }
+  .misto__cislo { font-family: var(--font-sans); font-size: var(--fs-popisek); line-height: 1; color: var(--ink-3); }
   /* Kroužek na střed čísla: pozice od středu, ne insety (ty by mřížka místa posunula o 7 px doleva, jako ve Volbě v K4a). */
   .misto__kruh { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: calc(100% + 14px); height: calc(100% + 12px); opacity: 0; fill: none; stroke: var(--pero); stroke-width: 1.8; stroke-linecap: round; overflow: visible; }
   .misto__kruh path { stroke-dasharray: 1; stroke-dashoffset: 0; }
   .misto__dirka { position: absolute; inset: 0; border-radius: inherit; background: var(--papir); box-shadow: var(--vtla-hl); scale: 0; }
   .misto[data-misto='ted'] { box-shadow: none; }
-  .misto[data-misto='ted'] .misto__cislo { font-family: var(--font-ruka); font-size: 15px; color: var(--pero); }
+  .misto[data-misto='ted'] .misto__cislo { font-family: var(--font-ruka); font-size: var(--fs-maly); color: var(--pero); }
   .misto[data-misto='ted'] .misto__kruh { opacity: 1; }
   .misto[data-misto='dirka'] { box-shadow: none; }
   .misto[data-misto='dirka'] .misto__cislo { opacity: 0; }
@@ -121,13 +121,13 @@ const skript = `(function () {
     border-left: 2px dashed var(--linka);
     border-radius: 0 var(--r-ovladani) var(--r-ovladani) 0;
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: var(--fs-popisek);
     line-height: 1.3;
     color: var(--ink-2);
     text-align: center;
     transform-origin: 0 0;
   }
-  .listek-cesty__pahyl b { font-family: var(--font-serif); font-size: 20px; font-weight: 500; line-height: 1.1; color: var(--p); }
+  .listek-cesty__pahyl b { font-family: var(--font-serif); font-size: var(--fs-titulek); font-weight: 500; line-height: 1.1; color: var(--p); }
   /* Výseky perforace nahoře a dole: papír stránky prosvítá. */
   .listek-cesty__pahyl::before,
   .listek-cesty__pahyl::after { content: ""; position: absolute; left: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--papir); }
@@ -171,10 +171,10 @@ const skript = `(function () {
     .listek-cesty--krok .listek-cesty__mista { gap: 2px; }
     .listek-cesty--krok .misto { width: 18px; height: 18px; }
     .listek-cesty--krok .misto__cislo { font-size: 10px; }
-    .listek-cesty--krok .misto[data-misto='ted'] .misto__cislo { font-size: 12px; }
-    .listek-cesty--krok .postup-text { font-size: 12px; line-height: 1.1; }
+    .listek-cesty--krok .misto[data-misto='ted'] .misto__cislo { font-size: var(--fs-popisek); }
+    .listek-cesty--krok .postup-text { font-size: var(--fs-popisek); line-height: 1.1; }
     .listek-cesty--krok .listek-cesty__pahyl { width: 44px; padding: 0 2px; font-size: 10px; }
-    .listek-cesty--krok .listek-cesty__pahyl b { font-size: 17px; }
+    .listek-cesty--krok .listek-cesty__pahyl b { font-size: var(--fs-listek); }
     .listek-cesty--krok .pahyl__minut { display: none; }
     .listek-cesty--krok .listek-cesty__pahyl::before,
     .listek-cesty--krok .listek-cesty__pahyl::after { left: -8px; width: 14px; height: 14px; }

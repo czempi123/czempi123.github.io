@@ -204,7 +204,7 @@
     display: grid;
     place-items: center;
     font-family: var(--font-ruka);
-    font-size: calc(var(--meritko) * 18px);
+    font-size: var(--fs-listek);
     color: var(--ruka);
   }
   /* Kroužek perem studenta: tah tužky (stroke-dashoffset), jediná výjimka z transform a opacity (Po D3). */

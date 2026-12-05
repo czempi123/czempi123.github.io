@@ -113,12 +113,12 @@ const cary = krivky.map((k, i) => {
   .graf__bod--2 { fill: var(--ink); }
   .graf__text {
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: var(--fs-popisek);
     font-variant-numeric: lining-nums tabular-nums;
     fill: var(--ink-2);
   }
   .graf__text--osa { font-weight: 600; fill: var(--ink); }
-  .graf__text--maly { font-size: 12px; fill: var(--ink-3); }
+  .graf__text--maly { font-size: var(--fs-popisek); fill: var(--ink-3); }
   .graf__text--znacka { font-weight: 600; fill: var(--ink); }
   /* Popisek křivky smí ležet přes značku: světlý obrys ho od ní oddělí. */
   .graf__text--krivka { font-weight: 600; fill: var(--ink); stroke: var(--papir); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }

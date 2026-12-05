@@ -62,12 +62,14 @@ h1, h2, h3, h4 {
 
 p { margin: 0 0 var(--s-4); text-wrap: pretty; }
 
+/* Odkaz v textu (redesign-v4): podtržení tužkou (3 : 1), po najetí inkoustem a silnější; barva textu se nemění. */
 a {
   color: inherit;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-decoration-color: var(--tuzka);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
 }
-a:hover { text-decoration-thickness: 2px; }
+a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 
 :focus { outline: none; }
 :focus-visible {
@@ -202,7 +204,7 @@ em, i { font-style: italic; }
   margin: 0;
   padding-top: var(--s-1);
   font-family: var(--font-sans);
-  font-size: calc(var(--meritko) * 13px);
+  font-size: var(--fs-popisek);
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0;
@@ -210,12 +212,12 @@ em, i { font-style: italic; }
   color: var(--p);
 }
 .blok__nadtitulek::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--p); }
-.blok__nazev { margin: 0; font-family: var(--font-serif); font-size: calc(var(--meritko) * 28px); font-weight: 400; line-height: 1.15; }
+.blok__nazev { margin: 0; font-family: var(--font-serif); font-size: var(--fs-h3); font-weight: 400; line-height: 1.15; }
 .blok__mince { display: flex; flex: none; gap: var(--s-1); }
 /* Zadání: scéna a otázka. Bez názvu je otázka nadpisem rámu (t-h3), s názvem menší. */
-.blok__scena { margin: 0 0 var(--s-3); font-size: calc(var(--meritko) * 19px); line-height: 1.55; color: var(--ink-2); }
+.blok__scena { margin: 0 0 var(--s-3); font-size: var(--fs-listek); line-height: 1.55; color: var(--ink-2); }
 .blok__otazka { margin: 0 0 var(--s-5); }
-.blok__nazev ~ .blok__otazka, .blok__otazka--mala { font-size: calc(var(--meritko) * 21px); line-height: 1.4; letter-spacing: 0; }
+.blok__nazev ~ .blok__otazka, .blok__otazka--mala { font-size: var(--fs-titulek); line-height: 1.4; letter-spacing: 0; }
 .blok__plocha { margin-top: 20px; }
 /* Pole na psaní: studentova ruka (bod 3). Kalam v barvě pera na linkách, spodní linka tužkou (3 : 1). */
 .blok__pole {
@@ -232,7 +234,7 @@ em, i { font-style: italic; }
   background-attachment: local;
   color: var(--pero);
   font-family: var(--font-ruka);
-  font-size: calc(var(--meritko) * 19px);
+  font-size: var(--fs-listek);
   line-height: var(--radek-pole);
   resize: vertical;
 }
@@ -243,7 +245,7 @@ em, i { font-style: italic; }
 .blok__pole:disabled::placeholder { color: var(--ink-3); -webkit-text-fill-color: var(--ink-3); }
 .blok__popis { display: block; margin-bottom: var(--s-2); font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 500; color: var(--ink-2); }
 /* Co student napsal nebo zvolil, ukázané po tahu: jeho perem. */
-.blok__ruka { font-family: var(--font-ruka); font-size: calc(var(--meritko) * 19px); line-height: 1.4; color: var(--pero); }
+.blok__ruka { font-family: var(--font-ruka); font-size: var(--fs-listek); line-height: 1.4; color: var(--pero); }
 .blok__akce { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-4); }
 /* Tlačítka podle design systému: hlavní na plném inkoustu, vedlejší vystouplé, tiché podtržené tužkou;
    vrstvy stínu (najetí, stisk) dává oddíl Vrstvy stínu níž, zakázané je čárkované tužkou. */
@@ -280,7 +282,7 @@ em, i { font-style: italic; }
 .blok__tl--tiche:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 /* Zpětná vazba: lístek s páskou tiskem (Newsreader, ne Kalam: má dvě až tři věty). Rozloží se při vložení
    (.rozlozit), jen po činu studenta; po obnovení stránky leží rovnou. */
-.blok__vazba { margin-top: var(--s-5); font-size: calc(var(--meritko) * 19px); line-height: 1.5; color: var(--ink-2); }
+.blok__vazba { margin-top: var(--s-5); font-size: var(--fs-listek); line-height: 1.5; color: var(--ink-2); }
 .blok__vazba p { margin: 0 0 var(--s-3); }
 .blok__vazba > :last-child, .blok__vazba > astro-slot > :last-child { margin-bottom: 0; }
 /* Uvnitř jiného přilepeného papíru (myšlenka, Zkus to žít, lístek): lepicí lístek v barvě období bez pásky (Po K3).
@@ -370,7 +372,7 @@ em, i { font-style: italic; }
 /* Lísteček s páskou (KresbaListek.svelte): repliky Kalamem. */
 .kresba .k-listek__papir { fill: var(--listek); }
 .kresba .k-listek__paska { fill: color-mix(in srgb, var(--pp) 55%, transparent); }
-.kresba .k-listek__text { font-family: var(--font-ruka); font-size: 13.5px; fill: var(--ink); }
+.kresba .k-listek__text { font-family: var(--font-ruka); font-size: var(--fs-drobny); fill: var(--ink); }
 /* Posuvník kresby (snippet ovladani): popisek, posuvník s cílem 44 px a řádek „3 z 5 · název stupně“. */
 .kresba .k-posuvnik { font-family: var(--font-sans); font-size: var(--fs-ovladani); }
 .kresba .k-posuvnik label { display: block; font-weight: 600; color: var(--ink); }
@@ -477,13 +479,13 @@ em, i { font-style: italic; }
   border-radius: var(--r-razitko);
   color: var(--p);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: var(--fs-popisek);
   line-height: 1.35;
   rotate: -3deg;
   /* Plátno má 0,92; s ní má období 4 ve dne a 1, 2 a 7 na lístku v noci text pod 4,5 : 1. */
   opacity: .96;
 }
-.razitko-mista :is(b, strong) { font-size: 16px; font-weight: 700; }
+.razitko-mista :is(b, strong) { font-size: var(--fs-maly); font-weight: 700; }
 
 /* Titulek s pruhem: jméno na vytrženém listu a pod ním pruh rukou v papíru období
    (bez období v inkoustu: .bez-obdobi). Na telefonu jméno 56 px a pruh 26 px. */
@@ -796,7 +798,7 @@ em, i { font-style: italic; }
   color: var(--p, var(--ink));
   font-family: var(--font-sans);
   /* 19 px tučně je velký text (mez 3 : 1): inkoust období drží i na tmavém rubu karty. */
-  font-size: calc(var(--meritko) * 19px);
+  font-size: var(--fs-listek);
   font-weight: 700;
   letter-spacing: .04em;
   text-transform: lowercase;

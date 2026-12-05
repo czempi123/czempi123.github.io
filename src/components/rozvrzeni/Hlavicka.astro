@@ -124,7 +124,7 @@ const navraty = JSON.stringify(await g.__navratyTecky);
     background: var(--list);
     color: var(--ink);
     font-family: var(--font-serif);
-    font-size: 19px;
+    font-size: var(--fs-listek);
     line-height: 1;
     clip-path: polygon(4% 6%, 30% 0, 62% 5%, 96% 1%, 100% 40%, 95% 72%, 100% 96%, 64% 100%, 34% 94%, 3% 100%, 0 62%, 5% 30%);
     transition: rotate var(--d-stisk) var(--k-stisk), translate var(--d-stisk) var(--k-stisk);
@@ -136,7 +136,7 @@ const navraty = JSON.stringify(await g.__navratyTecky);
     margin-left: 0;
     background: var(--pp);
     color: var(--na-pp);
-    font-size: 21px;
+    font-size: var(--fs-titulek);
     rotate: -6deg;
     translate: 0 -1px;
   }
@@ -170,8 +170,8 @@ const navraty = JSON.stringify(await g.__navratyTecky);
     .hlavicka__vnitrek { gap: var(--s-4); }
     .zpet { display: none; }
     .logo, .logo--se-zpet { display: inline-flex; margin-right: var(--s-3); }
-    .lz { min-width: 23px; height: 30px; padding: 0 4px 2px; font-size: 23px; }
-    .lz1 { min-width: 27px; height: 33px; font-size: 26px; }
+    .lz { min-width: 23px; height: 30px; padding: 0 4px 2px; font-size: var(--fs-titulek); }
+    .lz1 { min-width: 27px; height: 33px; font-size: var(--fs-h3); }
     .vstupy { display: block; flex: 1; min-width: 0; }
     .vstupy ul { display: flex; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
     /* Ploché odkazy; aktivní je vtlačený do papíru. */
