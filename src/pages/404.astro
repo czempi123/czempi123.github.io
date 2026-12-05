@@ -12,7 +12,12 @@ import Tlacitko from '../components/ui/Tlacitko.astro';
     <div><div class="titulek-pruh"><p class="titulek-pruh__papir">Stránka nenalezena</p></div></div>
     <div class="ctenarsky">
       <p class="t-perex perex">Tahle stránka v atlasu neexistuje. Zkus hledání, nebo se vrať domů.</p>
-      <Tlacitko href="/">Domů</Tlacitko>
+      <div class="kam">
+        <Tlacitko href="/" ikona="dal">Domů</Tlacitko>
+        <Tlacitko href="/otazky/" varianta="vedlejsi">Otázky</Tlacitko>
+        <Tlacitko href="/lide/" varianta="vedlejsi">Lidé a směry</Tlacitko>
+        <Tlacitko href="/mapa/" varianta="vedlejsi">Mapa a čas</Tlacitko>
+      </div>
     </div>
   </div>
 </Zakladni>
@@ -21,6 +26,8 @@ import Tlacitko from '../components/ui/Tlacitko.astro';
   .chyba { padding-top: var(--s-8); }
   .titulek-pruh__papir { margin: 0; }
   .perex { margin: var(--s-6) 0 var(--s-5); }
+  /* Cesta zpátky do atlasu: domů a tři vstupy (redesign-v4, landing B10: z každé stránky se dá vrátit). */
+  .kam { display: flex; flex-wrap: wrap; gap: var(--s-3); }
   @media (max-width: 699px) {
     .chyba { padding-top: var(--s-6); }
   }
