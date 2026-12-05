@@ -1,5 +1,6 @@
 ---
 // Písma uložená lokálně z balíčků @fontsource (jen podmnožiny latin a latin-ext), bez Google Fonts.
+// Fraunces (redesign-v4, titulky): variabilní osy opsz 9–144 a wght 100–900, licence OFL.
 // Newsreader: variabilní osy opsz 6–72 a wght 200–800, s kurzívou. Instrument Sans: wght 400–700.
 // Kalam (písmo ruky: pruh se jménem, poznámky, lístky): statické řezy 400 a 700 z @fontsource/kalam;
 // řez 700 latin se přednačítá na stránkách osob, kde je pruh na první obrazovce.
@@ -7,6 +8,8 @@ import nLatin from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-
 import nLatinExt from '@fontsource-variable/newsreader/files/newsreader-latin-ext-opsz-normal.woff2?url';
 import nLatinI from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2?url';
 import nLatinExtI from '@fontsource-variable/newsreader/files/newsreader-latin-ext-opsz-italic.woff2?url';
+import fLatin from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
+import fLatinExt from '@fontsource-variable/fraunces/files/fraunces-latin-ext-opsz-normal.woff2?url';
 import iLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import iLatinExt from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-ext-wght-normal.woff2?url';
 import k400 from '@fontsource/kalam/files/kalam-latin-400-normal.woff2?url';
@@ -32,6 +35,8 @@ const css = [
   face('Newsreader', nLatinExt, 'normal', '200 800', LATIN_EXT),
   face('Newsreader', nLatinI, 'italic', '200 800', LATIN),
   face('Newsreader', nLatinExtI, 'italic', '200 800', LATIN_EXT),
+  face('Fraunces', fLatin, 'normal', '100 900', LATIN),
+  face('Fraunces', fLatinExt, 'normal', '100 900', LATIN_EXT),
   face('Instrument Sans', iLatin, 'normal', '400 700', LATIN),
   face('Instrument Sans', iLatinExt, 'normal', '400 700', LATIN_EXT),
   staticky('Kalam', k400, 400, LATIN),

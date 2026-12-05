@@ -23,7 +23,7 @@ Všechno v `src/styles/tokens.css`; komponenta bere barvy, stíny, písma i dél
 | Pero studenta | `--pero` (modré, fialové, sépiové podle `data-pero` na `<html>`), `--cervena-tuzka` | co student napíše nebo zvolí; červená tužka jen v Najdi slabé místo |
 | Stíny | `--karton` (tloušťka výřezu), `--vyst`, `--vyst-m`, `--zved`, `--vtla` (zvolené: obrys inkoustu 2 px), `--vtla-mele` (drážka a pole: obrys tužkou), `--vtla-hl` (stisk), `--vyst-ink`, `--zved-ink`, `--vtla-ink`, `--mekky-ink`, `--mekky-ink-zved`, `--lezi`, `--lezi-zved`, `--lezi-tlak`, `--deska`, `--odlep`, `--lista-stin`, `--hlavicka-stin` | výřez z kartonu, zvednutý při najetí, zatlačený, ležící papír. Hranu hlavního tlačítka v barvě období skládá `global.css` z `--p` (`--hrana-p`) |
 | Tvary | `--trh` (vytržený okraj), `--paska-tvar`, `--paska-a`, `--paska-b`, `--foto` (filtr fotky), `--tecky-krok`, `--zrno` (šum papíru pod tečkou), `--natoceni` | `--natoceni` násobí malá natočení papíru (Klidný režim ho dá na 0) |
-| Písma | `--font-serif` Newsreader (nadpisy, čtení), `--font-sans` Instrument Sans (ovládání, popisky), `--font-ruka` Kalam (poznámky, pruh se jménem, studentova ruka) | všechna lokálně (`Pisma.astro`) |
+| Písma | `--font-titul` Fraunces (nadpisy h1 až h3, titul, jméno na listu; redesign-v4), `--font-serif` Newsreader (čtení), `--font-sans` Instrument Sans (ovládání, popisky), `--font-ruka` Kalam (poznámky, pruh se jménem, studentova ruka) | všechna lokálně (`Pisma.astro`) |
 | Stupnice | `--fs-display` (titul Domů), `--fs-jmeno`, `--fs-h1` až `--fs-h3`, `--fs-titulek` (karta, lístek, 20–24), `--fs-citat`, `--fs-perex`, `--fs-text`, `--fs-listek` (text lístku a zpětné vazby, 17–19), `--fs-maly` 16, `--fs-drobny` 14, `--fs-ruka-l`, `--fs-ruka`, `--fs-ovladani-l` 17, `--fs-ovladani` 16, `--fs-popisek`, `--fs-nadtitulek` (prostrkání `.1em`) (s `--lh-*`, `--ls-*`); třídy `.t-display`, `.t-titulek`, `.t-listek`, `.t-maly`, `.t-drobny` | plynule mezi 390 a 1440 px; `--meritko` zvětší vše (promítání 1,5). Komponenta nebere velikost v pixelech, ale stupeň (redesign-v4) |
 | Mezery a rozvržení | `--s-1` až `--s-10` (4 až 96 px), `--okraj`, `--ctenarsky-sloupec` 680 px, `--hlavicka`, `--spodni-lista`, `--dotyk` 44 px, `--hodina` | |
 | Zaoblení | `--r-papir` 0, `--r-razitko` 3 px, `--r-ovladani` 10 px, `--r-plne` | papír se nezaobluje |
@@ -42,6 +42,8 @@ Schválené 7. 11. 2026 ze tří směrů na plátně:
 - **Z C:** jméno na vytrženém listu a pod ním pruh papíru v barvě období s větou o člověku (titulek s pruhem).
 
 **Hlavní třídy** (`global.css`): `.cisty-list` (souvislý text na listu), `.listek-paska` (lístek zpětné vazby s páskou), `.paska` s `--nahore`, `--vlevo`, `--vpravo`, `--mala`, `.vystouple` a `.vystouple--m` (vrstvy stínu najetí a stisku), `.lezi-odkaz` (ležící karta, která se po najetí zvedne), `.titulek` a `.titulek-pruh` (jméno na listu a pruh), `.rozlozit` (lístek se rozloží), `.blok` a `.blok__*` (rám aktivity). Deska s fotkou je `ui/Deska.astro`, razítko člověka `ui/RazitkoCloveka.astro`.
+
+**Den** (redesign-v4): teplejší krémový papír `#EEE8DA`, list `#FCF9F1`, pod tečkou zrno a světlo lampy (`--zrno`, `--svetlo`).
 
 **Noc** (`data-theme="dark"` nebo nastavení systému): papír `#1D1B18`, list o stupeň světlejší, pruh a páska stejný papír období, fotka ztlumená. Tisk: bílý papír bez teček a stínů.
 

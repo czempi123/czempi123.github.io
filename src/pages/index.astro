@@ -276,7 +276,7 @@ const vstupy = [
   /* „Dlouhé dějiny“ doslova: mezi „dlouhé“ a „dějiny.“ se natáhne osa tužkou s osmi tečkami období a vyplní
      celou šířku stránky. Jednou při příchodu se osa protáhne zleva (jen transform), při omezeném pohybu
      a v Klidném režimu stojí hotová. Na telefonu se osa s „dějiny.“ zalomí na další řádek. */
-  .uvod__radek--osa { display: flex; flex-wrap: wrap; align-items: center; column-gap: .22em; }
+  .uvod__radek--osa { display: flex; flex-wrap: wrap; align-items: center; column-gap: .22em; row-gap: .06em; }
   .uvod__slovo { flex: none; }
   .osa-titulu { position: relative; display: flex; flex: 1 1 2.2em; justify-content: space-between; align-items: center; min-width: 2.2em; height: .3em; margin-top: .12em; transform-origin: left center; }
   .osa-titulu::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: max(2px, .035em) dashed var(--tuzka); }

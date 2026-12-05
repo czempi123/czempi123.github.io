@@ -219,7 +219,7 @@ test('Klidný režim: papír bez nálady; stránka bez míst kapitol nemá mapu 
   await kKapitole(page, 'milan');
   await expect.poll(() => nalada(page)).toBeGreaterThan(0.5);
   const papir = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(papir).toBe('rgb(239, 237, 230)');
+  expect(papir).toBe('rgb(238, 232, 218)');
   // Mapa při čtení zůstává i v Klidném režimu (nic se samo nehýbe, trasy jen po posunu).
   await expect(page.locator('.mapa-cteni')).toHaveAttribute('data-aktivni', '');
 

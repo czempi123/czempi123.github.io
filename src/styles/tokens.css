@@ -12,19 +12,19 @@
 
 :root {
   /* Papír, plochy, inkousty (den) */
-  --papir: #EFEDE6;       /* pozadí stránky; také vtlačená plocha (liší ji jen stín) */
-  --tecka: #C9C1B2;       /* tečky papíru, jen ozdoba */
-  --list: #FBFAF6;        /* vytržený list, citát, rám fotky, karta */
-  --plocha: #F8F6F1;      /* vystouplé: lístek cesty, možnost, vedlejší tlačítko */
-  --plocha-m: #F3F1EB;    /* malé vystouplé: Můj deník, zpět, přepínač */
+  --papir: #EEE8DA;       /* pozadí stránky; také vtlačená plocha (liší ji jen stín) */
+  --tecka: #C8BEAA;       /* tečky papíru, jen ozdoba */
+  --list: #FCF9F1;        /* vytržený list, citát, rám fotky, karta */
+  --plocha: #FAF6EE;      /* vystouplé: lístek cesty, možnost, vedlejší tlačítko */
+  --plocha-m: #F5F0E5;    /* malé vystouplé: Můj deník, zpět, přepínač */
   --listek: #F6EFD9;      /* lístek pojmu, lístek zpětné vazby, poznámka na okraji */
   /* Nálada stránky (celek 11, K3; NaladaStranky.astro): papír a list v nejtemnější kapitole (nálada 1). Stránka
      s náladou je s čistým papírem, listem a tužkou (--papir-cisty, --list-cisty, --tuzka-cisty) míchá podle polohy čtení (global.css › Nálada).
      Ve dne papír tmavne, v noci se naopak zesvětlí; všechen text na nich drží AA (tests/data/kontrast.test.ts). */
-  --papir-cisty: #EFEDE6; --list-cisty: #FBFAF6;
+  --papir-cisty: #EEE8DA; --list-cisty: #FCF9F1;
   --papir-nalada: #E5DFD3; --list-nalada: #ECE6D9; --tuzka-cisty: #8A8277; --tuzka-nalada: #7A7266;
   --nalada-okraj: #7A6A55; --nalada-mix: multiply; /* okraje okna na notebooku v nejtemnější kapitole (násobí) */
-  --linka: #D8D1C3;       /* řádky pole, perforace, dělicí linky; nikdy jediná hranice ovládání */
+  --linka: #D9CFBC;       /* řádky pole, perforace, dělicí linky; nikdy jediná hranice ovládání */
   --tuzka: #8A8277;       /* jen hranice (3 : 1): vlnovka pojmu, linka pole, čárkovaný okraj zakázaného */
   --ink: #24211D;         /* nadpisy, text, hlavní tlačítko, rámeček fokusu */
   --ink-2: #3F3A33;       /* perexy, text lístků a štítků, popisky polí */
@@ -86,6 +86,8 @@
   color-scheme: light;
 
   /* Písma */
+  /* Titulky (redesign-v4): Fraunces, teplé měkké patkové písmo s charakterem; čtení zůstává v Newsreaderu. */
+  --font-titul: 'Fraunces', 'Newsreader', Georgia, serif;
   --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
   --font-sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-ruka: 'Kalam', 'Bradley Hand', 'Segoe Print', cursive;

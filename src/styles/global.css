@@ -56,7 +56,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 h1, h2, h3, h4 {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-titul);
   font-weight: 400;
   text-wrap: balance;
 }
@@ -1169,3 +1169,5 @@ html.promitani :is(.citat__nuzky, .nuzky__plna) { display: none; }
 .obdobi-7 .razitko-mista { border: 2px dashed var(--p); outline: 0; letter-spacing: .08em; }
 .obdobi-8 .razitko-mista { border: 2px dotted var(--p); border-radius: 10px; outline: 0; }
 
+/* Titulkové písmo i u tříd stupňů a jména na listu (redesign-v4). */
+:is(.t-display, .t-h1, .t-h2, .t-h3, .titulek__jmeno) { font-family: var(--font-titul); }
