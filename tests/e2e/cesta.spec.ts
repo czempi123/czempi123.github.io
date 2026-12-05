@@ -506,7 +506,8 @@ test('cesta na notebooku: obsah stojí na středové ose, ne u levého okraje', 
   }
   await page.goto(CESTA6);
   await page.evaluate(() => document.fonts.ready);
-  for (const vyber of ['.cesta__hlava', '.cesta .uvod', '#hotovo']) {
+  // Přehled cesty má na notebooku dva sloupce (obálka a trasa, redesign-v4): na ose stojí celá obálka a Kam dál.
+  for (const vyber of ['.cesta__obalka', '#hotovo']) {
     const o = await osa(vyber);
     expect(Math.abs(o.vlevo - o.vpravo), vyber).toBeLessThanOrEqual(2);
   }

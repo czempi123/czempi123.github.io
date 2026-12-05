@@ -25,7 +25,8 @@ for (const vyska of [900, 920]) {
     await page.goto('/cesta/je-to-co-vidim-cela-skutecnost/4/');
     await page.evaluate(() => document.fonts.ready);
     await tabNa(page, '#cesta3-ctverec-sam-pole');
-    expect(await mezera(page, '#cesta3-ctverec-sam-pole', '.cesta-lista')).toBeGreaterThanOrEqual(0);
+    // Dorovnání po fokusu posouvá plynule: měří se, dokud posun nedoběhne (poučení z celku 11, expect.poll).
+    await expect.poll(() => mezera(page, '#cesta3-ctverec-sam-pole', '.cesta-lista'), { timeout: 3000 }).toBeGreaterThanOrEqual(0);
   });
 }
 
