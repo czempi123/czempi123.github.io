@@ -123,7 +123,7 @@ Přepínač v záhlaví (`src/components/rozvrzeni/KlidnyRezim.astro`, ikona `kl
 
 - **krátké přechody** i bez nastavení systému: každý příchod typ `kratky` (i mezi kroky cesty), bez příchodu na profil a bez letu fotky;
 - **čistý papír:** `--tecka: transparent` a `--natoceni: 0` (`:root[data-klidny][data-klidny]`, dvojitý atribut drží váhu nad nočním režimem);
-- **poznámky pojmů na okraji tiskem** (Newsreader 15 px, `ui/Pojem.astro`); přepnutí rozmístí poznámky znovu (`resize`).
+- **poznámky pojmů na okraji tiskem** (Newsreader 16 px, `ui/Pojem.astro`); přepnutí rozmístí poznámky znovu (`resize`).
 
 Kresby s pohybem a pohyb bloků po činu studenta zůstávají; výjimka je herní pohyb (rozdání, otočení kartičky, otisk „sedí“), který stojí na konci stejně jako při omezeném pohybu. Ovládá se klávesnicí (tlačítko s `aria-pressed`). Test `tests/e2e/klidny-rezim.spec.ts` (390 a 1440 px, den a noc, axe, bez probliknutí, krátký přechod, poznámky tiskem).
 

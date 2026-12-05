@@ -90,7 +90,7 @@
   /* Půlky jsou z jednoho listu: dokud je karta celá, mají stejnou barvu i obrys a šev není vidět. */
   .pulka { transform-box: fill-box; transform-origin: center; transition: transform var(--d-kamera) var(--k-papir); }
   .list { fill: var(--list); stroke: var(--list); stroke-width: 1; stroke-linejoin: round; transition: fill var(--d-listek), stroke var(--d-listek); }
-  .veta { font-family: var(--font-serif); font-size: var(--fs-maly); font-style: italic; fill: var(--ink); }
+  .veta { font-family: var(--font-serif); font-size: 15px; font-style: italic; fill: var(--ink); }
   .stitek { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; fill: var(--ink-2); opacity: 0; transition: opacity var(--d-listek); }
   .paska-karty { fill: color-mix(in srgb, var(--pp) 60%, transparent); opacity: 0; transition: opacity var(--d-listek); }
   .paska-karty.je { opacity: 1; }

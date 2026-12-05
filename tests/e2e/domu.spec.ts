@@ -36,8 +36,8 @@ for (const { sirka, vyska } of [{ sirka: 1280, vyska: 720 }, { sirka: 390, vyska
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
-    // Nadpis je titulek na vytrženém listu (K6): třída a velikost z global.css, žádná vlastní.
-    await expect(page.locator('main h1')).toHaveClass(/(^|\s)titulek__jmeno(\s|$)/);
+    // Nadpis je titul s osou dějin přímo na papíře (redesign-v4).
+    await expect(page.locator('main h1')).toHaveClass(/(^|\s)uvod__h1(\s|$)/);
     const m = await hrany(page);
     expect(m.posun).toBe(0);
     expect(m.nadpis.nahore).toBeGreaterThanOrEqual(m.okno.nahore);
@@ -153,6 +153,9 @@ test('Domů: celý úvod jde projít klávesnicí ve smysluplném pořadí', asy
   await expect(page.locator('.uvod').getByRole('link', { name: 'Poznat Sókrata' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.locator('.prvni-cesta')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.kolaz-busta')).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Enter');

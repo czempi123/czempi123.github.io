@@ -22,8 +22,9 @@ import { prvniVeta, otazkaPokusu, pohledniceZObdobi, vyberDne } from '../lib/stu
 const PRVNI = 'kdy-mam-dobry-duvod-verit';
 // Koláž v úvodu: busta Sókrata na listu s páskou vede na jeho stránku.
 const bustaSokrata = data.zdroje.obrazky.find((o) => o.id === 'sokrates-louvre');
-// Razítka na kartě Lidé a směry: tři lidé, kteří na sebe navazovali.
-const razitkaLidi = ['sokrates', 'platon', 'aristoteles'].map((id) => osoba(id)).filter((o) => o !== undefined);
+// Tváře na kartě Lidé a směry (busty jako výstřižky); razítka a trasa mapy už jsou jinde na stránce.
+const obrazkyDomu = () => [bustaSokrata, ...tvareLidi].filter((o) => o !== undefined);
+const tvareLidi = ['epikuros-met', 'platon-smk', 'aristoteles-smk'].map((id) => data.zdroje.obrazky.find((o) => o.id === id)).filter((o) => o !== undefined);
 const vsechnyCesty = await getCollection('cesty');
 // Dvě úvodní stránky (Co je filozofie?, Co je náboženství?) jako lístky pod vstupy: název a první věta perexu.
 const uvody = await getCollection('uvody');
@@ -114,8 +115,8 @@ const vstupy = [
   <section class="uvod stranka" aria-labelledby="domu-titul">
     <div class="uvod__titul">
       <h1 class="uvod__h1" id="domu-titul">
-        <span class="uvod__radek">Velké otázky</span>
-        <span class="uvod__radek uvod__radek--osa"><span class="uvod__slovo">mají dlouhé</span><span class="osa-titulu" aria-hidden="true">{[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <i style={`--b: var(--p-${n}); --i: ${n}`}></i>)}</span><span class="uvod__slovo">dějiny.</span></span>
+        <span class="uvod__radek">Velké otázky</span>{' '}
+        <span class="uvod__radek uvod__radek--osa"><span class="uvod__slovo">mají dlouhé</span>{' '}<span class="osa-titulu" aria-hidden="true">{[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <i style={`--b: var(--p-${n}); --i: ${n}`}></i>)}</span>{' '}<span class="uvod__slovo">dějiny.</span></span>
       </h1>
       <div class="obdobi-1 uvod__pruh"><div class="titulek-pruh prichod-pruh"><p class="titulek-pruh__papir"><span class="titulek-pruh__text">Filozofie od Thaléta po dnešek.</span></p></div></div>
     </div>
@@ -134,6 +135,7 @@ const vstupy = [
     </div>
 
     <div class="uvod__kolaz">
+      <CestaKarta slug={PRVNI} href={`/cesta/${PRVNI}/1/`} nadtitulek={`První cesta · ${prvni.data.nazev}`} titulek="Nikdo není *moudřejší.*" velka class="prvni-cesta" />
       {bustaSokrata && (
         <a class="kolaz-busta obdobi-1" href="/osobnost/sokrates/" aria-label="Sókratés: celý příběh">
           <span class="kolaz-busta__list">
@@ -143,7 +145,6 @@ const vstupy = [
           <span class="kolaz-busta__popis" aria-hidden="true">Sókratés · nenapsal ani řádek</span>
         </a>
       )}
-      <CestaKarta slug={PRVNI} href={`/cesta/${PRVNI}/1/`} nadtitulek={`První cesta · ${prvni.data.nazev}`} titulek="Nikdo není *moudřejší.*" velka class="prvni-cesta" />
     </div>
   </section>
 
@@ -155,10 +156,10 @@ const vstupy = [
           <a class={`karta-vstupu karta-vstupu--${v.ikona} lezi-odkaz`} href={v.href}>
             <span class="karta-vstupu__obraz" aria-hidden="true">
               {v.ikona === 'mapa' && (
-                <svg viewBox="0 0 200 80" focusable="false"><path class="kv-cesta" d="M14 62c20-6 28-30 52-32s36 22 60 14 26-30 60-30" /><circle class="kv-bod" cx="14" cy="62" r="4.5" /><circle class="kv-bod" cx="126" cy="44" r="4.5" /><circle class="kv-bod" cx="186" cy="14" r="4.5" /></svg>
+                <svg viewBox="0 0 200 80" focusable="false"><g class="kv-pravitko"><line x1="6" y1="60" x2="194" y2="60" /><line x1="10" y1="44" x2="10" y2="60" /><line x1="20" y1="52" x2="20" y2="60" /><line x1="30" y1="52" x2="30" y2="60" /><line x1="40" y1="52" x2="40" y2="60" /><line x1="50" y1="52" x2="50" y2="60" /><line x1="60" y1="44" x2="60" y2="60" /><line x1="70" y1="52" x2="70" y2="60" /><line x1="80" y1="52" x2="80" y2="60" /><line x1="90" y1="52" x2="90" y2="60" /><line x1="100" y1="52" x2="100" y2="60" /><line x1="110" y1="44" x2="110" y2="60" /><line x1="120" y1="52" x2="120" y2="60" /><line x1="130" y1="52" x2="130" y2="60" /><line x1="140" y1="52" x2="140" y2="60" /><line x1="150" y1="52" x2="150" y2="60" /><line x1="160" y1="44" x2="160" y2="60" /><line x1="170" y1="52" x2="170" y2="60" /><line x1="180" y1="52" x2="180" y2="60" /><line x1="190" y1="52" x2="190" y2="60" /></g><path class="kv-jezdec" d="M118 36l-8-14h16z" /><line class="kv-ryska" x1="118" y1="36" x2="118" y2="64" /></svg>
               )}
               {v.ikona === 'otazky' && <span class="kv-otaznik">?</span>}
-              {v.ikona === 'lide' && razitkaLidi.map((o) => <RazitkoCloveka osoba={o} velikost={58} class="kv-razitko" />)}
+              {v.ikona === 'lide' && tvareLidi.map((o) => <img class="kv-tvar" src={`/${o.soubor}`} alt="" width="64" height="80" loading="lazy" />)}
               {v.ikona === 'denik' && <span class="kv-radky"><span class="kv-ruka">a co si myslím já…</span></span>}
             </span>
             <span class="karta-vstupu__nazev"><Ikona id={v.ikona} velikost={22} />{v.nazev}<span class="karta-vstupu__sipka" aria-hidden="true"><Ikona id="dal" velikost={20} /></span></span>
@@ -255,6 +256,13 @@ const vstupy = [
       ))}
     </ul>
   </section>
+  <section class="obrazky-domu stranka" aria-label="Obrázky na této stránce">
+    <p class="t-popisek">
+      Obrázky: {obrazkyDomu().map((o, i) => (
+        <>{i > 0 && ' · '}{o.popisek.split('.')[0]} ({o.autor}{o.instituce && `, ${o.instituce}`}, <a href={o.url}>{o.licence}</a>)</>
+      ))}
+    </p>
+  </section>
 </Zakladni>
 
 <style>
@@ -293,11 +301,12 @@ const vstupy = [
   .kolaz-busta:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
   .uvod__kolaz :global(.prvni-cesta) { position: relative; flex: 1 1 340px; max-width: 460px; margin: var(--s-6) 0 0; rotate: calc(-1.5deg * var(--natoceni)); }
   @media (min-width: 900px) {
-    .uvod { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-areas: "titul titul" "text kolaz"; column-gap: var(--s-8); row-gap: var(--s-7); padding-top: var(--s-8); }
+    .uvod { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-areas: "titul titul" "text kolaz"; column-gap: var(--s-8); row-gap: var(--s-5); padding-top: var(--s-6); }
     .uvod__titul { grid-area: titul; }
     .uvod__text { grid-area: text; }
     .uvod__kolaz { grid-area: kolaz; align-self: start; justify-content: flex-end; }
-    .uvod__text { align-self: center; }
+    .kolaz-busta { order: -1; }
+    .uvod__text { align-self: start; padding-top: var(--s-6); }
     .uvod__pruh { margin-left: 8%; margin-top: var(--s-2); }
     .perex { font-size: var(--fs-perex); }
   }
@@ -383,11 +392,16 @@ const vstupy = [
   /* Obraz karty: každý vstup je jiný předmět (výřez mapy, otazník tužkou, razítka lidí, linky deníku). */
   .karta-vstupu__obraz { position: relative; display: grid; place-items: center; height: 96px; margin-bottom: var(--s-2); overflow: hidden; background-color: var(--papir); background-image: radial-gradient(circle at 1px 1px, var(--tecka) 1.1px, transparent 1.4px); background-size: 14px 14px; box-shadow: var(--vtla-mele); }
   .karta-vstupu__obraz svg { width: 86%; height: 80%; overflow: visible; }
-  .kv-cesta { fill: none; stroke: var(--tuzka); stroke-width: 1.8; stroke-dasharray: 5 6; stroke-linecap: round; }
-  .kv-bod { fill: var(--p-1); }
+  /* Mapa a čas: pravítko let s jezdcem (posuvník roku), ne trasa, ta je na složené mapě na stole. */
+  .kv-pravitko line { stroke: var(--tuzka); stroke-width: 1.5; }
+  .kv-jezdec { fill: var(--p-1); }
+  .kv-ryska { stroke: var(--p-1); stroke-width: 2; }
+  /* Lidé a směry: tři busty jako výstřižky, každá jinak natočená. */
+  .kv-tvar { width: 52px; height: 66px; margin: 0 -4px; object-fit: cover; object-position: 50% 25%; border: 3px solid var(--list); box-shadow: var(--lezi-tlak); filter: var(--foto); rotate: calc(-6deg * var(--natoceni)); }
+  .kv-tvar:nth-child(2) { rotate: calc(3deg * var(--natoceni)); translate: 0 -4px; }
+  .kv-tvar:nth-child(3) { rotate: calc(7deg * var(--natoceni)); }
   .kv-otaznik { font-size: 92px; line-height: 1; color: var(--p-3); rotate: calc(-8deg * var(--natoceni)); translate: 0 8px; }
   .karta-vstupu--lide .karta-vstupu__obraz { display: flex; justify-content: center; gap: 0; }
-  .karta-vstupu--lide .karta-vstupu__obraz :global(.kv-razitko) { margin: 0 -6px; }
   .kv-radky { position: absolute; inset: 0; background: var(--list) repeating-linear-gradient(transparent 0 23px, var(--linka) 23px 24px); background-position: 0 10px; }
   .kv-radky::before { content: ""; position: absolute; top: 0; bottom: 0; left: 28px; border-left: 1.5px solid color-mix(in srgb, var(--cervena-tuzka) 45%, transparent); }
   .kv-ruka { position: absolute; left: 40px; top: 36px; white-space: nowrap; font-family: var(--font-ruka); font-size: var(--fs-ruka); color: var(--pero); rotate: calc(-2deg * var(--natoceni)); }
@@ -401,6 +415,9 @@ const vstupy = [
   /* Dvě vstupní stránky nad otázkami a náboženstvím (autor 15. 11. 2026: řádek odkazů nesedl): menší lístky
      s páskou pod třemi vstupy, ať nesoupeří se začátkem; název a první věta perexu. */
   .zacatky { padding-bottom: var(--s-8); }
+  /* Licence obrázků koláže a vstupů (každý obrázek nese licenci na stránce, kde je). */
+  .obrazky-domu { padding-bottom: var(--s-6); }
+  .obrazky-domu p { max-width: 90ch; margin: 0; color: var(--ink-2); }
   .na-zacatek { display: grid; gap: var(--s-6); margin: 0; padding: 0; list-style: none; }
   /* Ležící lístek (.lezi-odkaz): stín najetí jen přes průhlednost vrstev, natočení násobí --natoceni. */
   .listek-zacatku { --nat: .5deg; display: flex; flex-direction: column; gap: 4px; padding: 22px 22px 16px; background: var(--listek); color: var(--ink); text-decoration: none; }
@@ -435,7 +452,7 @@ const vstupy = [
     .karta-vstupu { padding: 10px 10px 14px; }
     .karta-vstupu__obraz { height: 72px; }
     .kv-otaznik { font-size: 68px; }
-    .karta-vstupu--lide .karta-vstupu__obraz :global(.kv-razitko) { width: 44px; height: 44px; margin: 0 -5px; }
+    .kv-tvar { width: 40px; height: 50px; }
     .kv-ruka { left: 34px; top: 26px; font-size: var(--fs-maly); }
     .karta-vstupu__nazev { font-size: var(--fs-listek); padding-inline: 2px; }
     .karta-vstupu__nazev :global(.ikona), .karta-vstupu__sipka { display: none; }
