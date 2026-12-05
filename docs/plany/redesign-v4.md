@@ -22,15 +22,24 @@ Systematický redesign vzhledu po prvcích, ne po stránkách (zadání R6 v `do
 
 ## Stránky
 
-- **Domů:** čtyři vstupy (Mapa a čas, Otázky, Lidé a směry, Můj deník) hned pod úvodem jako ležící karty, na notebooku v jedné řadě; titul ve stupni display; lístky „na začátek“ pod pásem období.
-- **Kam dál** (přehled cesty, profil, medailonek): na telefonu nízké lístky se šipkou vpravo.
-- Ostatní stránky převzaly systém z tokenů a stupňů písma beze změny skladby.
+Po první verzi (autor 5. 12. 2026: „takový 5/10“, úvod Domů se mu nelíbil, odkazy jsou jen zvýrazněný text, jsem moc konzervativní) šel druhý průchod odvážněji ve skladbě, ne jen v prvcích:
+
+- **Domů:** úvod jako koláž na stole. Titul vysázený přímo na papír ve stupni display (bez vytrženého listu), „otázky“ zakroužkované tužkou (tah se dokreslí jednou při příchodu, při omezeném pohybu a v Klidném režimu je hned celý), pruh období přelepený přes konec titulu. Vpravo busta Sókrata na listu s páskou a razítkem (vede na Sókrata) a přes ni lístek první cesty. Pod úvodem čtyři vstupy jako předměty s obrazem (výřez mapy, otazník, razítka lidí, linky deníku), na telefonu dlaždice 2 × 2. Poznat Sókrata je vedlejší tlačítko.
+- **Činy na kartách** („Vyzkoušet na sobě“, „Dočíst, jak to bylo“, „Rozložit mapu“, „Vydat se na cestu“) jsou malá tlačítka z kartonu (`.cin` v `global.css`); karta celá vede jinam, čin ukazuje, že se dá vzít.
+- **Přehled cesty:** na notebooku dva sloupce, vlevo obálka cesty, vpravo trasa kroků na listu (lepí se pod hlavičkou); kroky jsou zastávky na čárkované linii tužkou. Kam dál přes celou šířku.
+- **Krok cesty:** nadpis ve stupni h1 a za ním velká obrysová číslice kroku tužkou v barvě období.
+- **Otázky:** každá otázka je list na stole, otázka velkým písmem se šipkou, cesty k ní jako lístky; otázka bez stránky leží čárkovaně.
+- **Lidé a směry:** název období na pruhu papíru období s vytrženým okrajem; směry se stránkou a úvodní odkazy jako tlačítka z kartonu.
+- **Kam dál:** na telefonu nízké lístky se šipkou vpravo.
+- **404:** Domů a tři vstupy jako tlačítka.
+- Profil, medailonek, období, otázka, Mapa a čas, deník a úvody převzaly systém z tokenů beze změny skladby.
 
 ## Nad čím jsem váhal
 
 - **Karton, nebo tisk:** redesign-v3 zkoušel tisk (obrys inkoustem a plný posunutý stín). Karton je tišší (obrys tužkou, hrana v barvě kartonu), drží papírový styl a stále dává hranici, kterou neumorfismus neměl. Tisk zůstal jen v hraně hlavního tlačítka.
 - **Plovoucí lišta** z redesign-v3: nevzal jsem. Průsvitná lišta s rozostřením je sklo, ne papír; hlavička zůstává pruhem papíru a aktivní vstup je teď zřetelně zatlačený s obrysem.
-- **Velké jméno v patě a obří čísla období:** nevzal jsem, autor nechtěl čísla atlasu a příliš strukturované oddíly; silný moment Domů nese titul.
+- **Velké jméno v patě a obří čísla období:** nevzal jsem, autor nechtěl čísla atlasu; obrysovou číslici jsem použil jen u kroku cesty, kde říká, kde v cestě student je.
+- **Profil** jsem skladbou nechal: titulek s pruhem a deska jsou už koláž. Silný moment profilu nese větší jméno na listu; odvážnější profil by stál za samostatný krok.
 
 ## Co zůstává na později
 

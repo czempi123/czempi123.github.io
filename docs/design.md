@@ -132,8 +132,9 @@ Kresby s pohybem a pohyb bloků po činu studenta zůstávají; výjimka je hern
 - **Hlavička** (`rozvrzeni/Hlavicka.astro`): logo Agora, vstupy (aktivní vtlačený), hledání ve vtlačené drážce (`/`), Můj deník s tichou tečkou, když čeká Návrat, Klidný režim a přepínač dne a noci. Na telefonu Zpět místo loga a spodní lišta s pěti vstupy (`SpodniLista.astro`).
 - **Čtenářský sloupec** 680 px na středové ose; přes celou šířku jen hlavičky s deskou a oddíly na mřížce (Doba a lidé, Velké myšlenky, Zkus to žít, Kam dál). Blok v profilu má 680 px, v kroku cesty až 960 px.
 - **Pevné lišty** (telefon, krok cesty, lišta hodiny) nesmějí zakrýt prvek s fokusem: `scroll-padding` a dorovnání po fokusu z klávesnice v `Zakladni.astro` (test `fokus-lista.spec.ts`). Nová pevná lišta patří do jeho selektoru.
+- **Čin na kartě** (`.cin`): řádek s činem uvnitř karty, která celá vede jinam, je malé tlačítko z kartonu; po najetí na kartu se zvedne (redesign-v4).
 - **Ležící karta** (`.lezi-odkaz`) je jediný způsob, jak udělat papír, který vede jinam: natočení `--nat` násobí `--natoceni`, stín najetí jen průhledností vrstev. Rozcestník a lístky „na začátek“ na Domů i Kam dál na přehledu cesty ho používají (designový průchod 5. 12. 2026).
-- **Domů** je stůl s věcmi k vzetí: jeden začátek (Začít první cestu), první lístek cesty, dnešní pokus a pohlednice (střídají se po dnech, `vyberDne`), složená mapa, pruh zápisníku, pás období a lístky „na začátek“.
+- **Domů** je stůl s věcmi k vzetí: jeden začátek (Začít první cestu), první lístek cesty, úvod jako koláž (titul ve stupni display přímo na papíře, zakroužkované „otázky“, busta Sókrata s páskou a lístek první cesty), hned pod ním čtyři vstupy jako předměty s obrazem (Mapa a čas, Otázky, Lidé a směry, Můj deník; redesign-v4), dnešní pokus a pohlednice (střídají se po dnech, `vyberDne`), složená mapa, pruh zápisníku, pás období a lístky „na začátek“.
 
 ## Bloky a aktivity
 

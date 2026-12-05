@@ -6,6 +6,16 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 5. 12. 2026: Systematický redesign (redesign-v4)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Ovládání je výřez z tužšího papíru: obrys tužkou, pod hranou tloušťka kartonu (`--karton`), zvolené zatlačené s obrysem inkoustu 2 px | Měkký neumorfismus neměl hranici 3 : 1 a v noci se tlačítka slévala s papírem; karton papírový styl zesiluje a hranici dává i bez stínu. |
+| Hlavní tlačítko má hranu v barvě období | Hlavní čin patří do doby, ve které student je; tisk z redesign-v3 zůstal jen tady. |
+| Komponenty berou velikost písma ze stupňů (`--fs-titulek`, `--fs-listek`, `--fs-maly`, `--fs-drobny`…), ne v pixelech | 25 různých velikostí (9 až 34 px) dělalo atlas poskládaným; stupně drží jeden hlas a rostou s `--meritko` při promítání. |
+| Vstupy (Mapa a čas, Otázky, Lidé a směry, Můj deník) stojí na Domů hned pod úvodem | Autor: navigace musí být dobrá hned z Domů. |
+| Bez plovoucí průsvitné lišty, velkého jména v patě a obřích čísel | Sklo není papír; čísla a strukturované oddíly autor odmítl u redesign-v3. |
+
 ## 5. 12. 2026: Opravy po revizi celku 11 (krok O)
 
 | Rozhodnutí | Důvod |
