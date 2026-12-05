@@ -312,11 +312,46 @@ em, i { font-style: italic; }
 .blok__filozof { display: flex; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-2); }
 .blok__filozof .blok__zpetna-titulek { margin: 0; }
 .blok-sloupec { max-width: 960px; }
+/* Rám aktivity jako pracovní list (redesign-v4, R7): samostatný blok leží na stole jako čtverečkovaný list
+   (čtení je na čistém listu, hraní na čtverečkovaném), rodina aktivit je štítek v papíru období přilepený přes horní
+   hranu a pata je oddělená perforací tužkou. Blok uvnitř jiného papíru (myšlenka, lístek) zůstává rámem s rohy. */
+.blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) {
+  --mrizka: color-mix(in srgb, var(--tuzka) 19%, transparent);
+  margin-top: calc(var(--s-7) + 14px);
+  padding: 38px 28px 24px;
+  background-color: var(--list);
+  background-image: linear-gradient(var(--mrizka) 1px, transparent 1px), linear-gradient(90deg, var(--mrizka) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: -1px -1px;
+  background-repeat: repeat;
+  box-shadow: var(--lezi);
+}
+.blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__hlava .blok__nadtitulek {
+  position: absolute;
+  top: -15px;
+  left: 20px;
+  z-index: 2;
+  padding: 5px 16px 7px 14px;
+  background: var(--pp);
+  color: var(--na-pp);
+  font-family: var(--font-ruka);
+  font-size: var(--fs-ruka);
+  font-weight: 700;
+  line-height: 1.2;
+  clip-path: var(--trh);
+  rotate: calc(-1.5deg * var(--natoceni));
+  filter: var(--odlep-m);
+}
+.blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__hlava .blok__nadtitulek::before { background: var(--na-pp); width: 7px; height: 7px; }
+.blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__pata { padding-top: var(--s-4); border-top: 1.5px dashed var(--tuzka); }
+@media print { .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) { background-image: none; } }
+
 /* Telefon: rám od okraje k okraji (rohové značky u hran obrazovky). Pata s vlastním činem bloku (Tohle je můj tah,
    Porovnat; v patě je tlačítko) drží u spodní hrany nad spodní lištou, v dosahu palce, v jednom řádku se Začít znovu.
    Pata s Kam dál nebo jen se Začít znovu nedrží: další krok nabízí lišta cesty. Rám uvnitř jiného papíru (myšlenka, lístek) zůstává ve svém papíru. */
 @media (max-width: 699px) {
-  .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) { margin-inline: calc(-1 * var(--okraj)); padding: 24px var(--okraj) var(--s-4); }
+  .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) { margin-inline: calc(-1 * var(--okraj)); padding: 34px var(--okraj) var(--s-4); }
+  .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__hlava .blok__nadtitulek { left: var(--okraj); }
   .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__pata:has(> .blok__pata-hlavni > button) {
     position: sticky;
     bottom: var(--pata-dole, 0px);
