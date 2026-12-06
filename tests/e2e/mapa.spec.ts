@@ -561,3 +561,17 @@ for (const { sirka, vyska } of SIRKY) {
     });
   }
 }
+
+// Redesign-v4: stránka atlasu skládá vrstvy mřížky; rozbalený Přehled dějin musí ležet nad mapou (autor: „nejede přehled“).
+test('mapa · Přehled dějin se otevře nad mapou a dá se v něm klepnout na rok', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/mapa/');
+  await pripravit(page);
+  await page.getByRole('button', { name: 'Přehled' }).click();
+  const prehled = page.locator('#prehled-dejin');
+  await expect(prehled).toBeVisible();
+  const r = (await prehled.boundingBox())!;
+  expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('#prehled-dejin'), [r.x + r.width / 2, r.y + r.height / 2])).toBe(true);
+  await prehled.getByRole('button', { name: /^200 př\. n\. l\./ }).click();
+  await expect(page).toHaveURL(/rok=-200/);
+});

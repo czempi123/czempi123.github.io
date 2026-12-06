@@ -656,6 +656,8 @@
   .mac { position: relative; }
   .mac::before { content: ""; grid-column: 1; grid-row: 1 / -1; z-index: 0; margin: 10px 6px 12px 14px; background: var(--list); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tuzka) 40%, transparent), var(--deska); pointer-events: none; }
   .mac > * { position: relative; z-index: 1; }
+  /* Pás nese rozbalovací Přehled dějin: musí ležet nad mapou a posuvníkem pod ním. */
+  .mac > .mac__pas { z-index: 10; }
   /* Mapa je vytištěná na stránce atlasu: pásky výstřižku na ní nejsou. */
   .mac__mapa :global(.vystrizek > .paska) { display: none; }
   .mac__kartuse { flex: none; display: inline-flex; flex-direction: column; justify-content: center; gap: 2px; margin: -2px var(--s-4) 0 0; padding: 0 var(--s-4) 0 0; border-right: 1.5px solid var(--linka); line-height: 1.05; }
