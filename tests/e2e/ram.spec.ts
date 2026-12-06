@@ -125,7 +125,7 @@ test('kde otočení listu trhalo, je přechod krátký a bez rubu listu', async 
     return vt === undefined ? undefined : vt === null ? 'zadny' : [...vt.types].join(',');
   });
   await page.goto('/otazky/');
-  await page.evaluate(() => localStorage.setItem('atlas-plynulost', JSON.stringify({ mereni: [22, 25], kratky: true })));
+  await page.evaluate(() => localStorage.setItem('atlas-plynulost', JSON.stringify({ mereni: [22, 25], kratky: true, od: Date.now() })));
   await page.getByRole('navigation', { name: 'Hlavní navigace' }).first().getByRole('link', { name: 'Lidé a směry' }).click();
   await expect(page).toHaveURL(/\/lide\/$/);
   // Headless Chromium přechod mezi dokumenty občas vynechá (docs/pouceni.md); typ se ověří, jen když přechod nastal.

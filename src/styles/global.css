@@ -38,8 +38,9 @@ body {
   background-color: var(--papir);
   /* Redesign-v4: pod tečkou zrno papíru (SVG šum, stejný ve dne i v noci, tisk ho nemá). */
   background-image: radial-gradient(circle at 1px 1px, var(--tecka) 1.1px, transparent 1.4px), var(--zrno), var(--svetlo);
-  background-size: var(--tecky-krok) var(--tecky-krok), 240px 240px, 100% 100%;
-  background-attachment: scroll, scroll, fixed;
+  /* Světlo lampy leží jen nahoře stránky (ne pevně k oknu): pevné pozadí zdražuje každé překreslení a otočení listu. */
+  background-size: var(--tecky-krok) var(--tecky-krok), 240px 240px, 100% 100vh;
+  background-repeat: repeat, repeat, no-repeat;
   color: var(--ink);
   font-family: var(--font-serif);
   font-size: var(--fs-text);

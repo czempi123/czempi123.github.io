@@ -79,7 +79,7 @@ const navraty = JSON.stringify(await g.__navratyTecky);
     background-color: var(--papir);
     background-image: radial-gradient(circle at 1px 1px, var(--tecka) 1.1px, transparent 1.4px), var(--zrno), var(--svetlo);
     background-size: var(--tecky-krok) var(--tecky-krok), 240px 240px, 100vw 100vh;
-    background-attachment: scroll, scroll, fixed;
+    background-repeat: repeat, repeat, no-repeat;
     /* Při přechodu mezi stránkami hlavička stojí a otočí se jen list pod ní (global.css › Přechody). */
     view-transition-name: hlavicka;
   }
