@@ -646,7 +646,8 @@
   }
   /* První návštěva: bez řeky, mapa je vyšší. Před hydratací to pozná skript na stránce (data-mapa-prvni). */
   .mac--prvni, :global(html[data-mapa-prvni]) .mac {
-    grid-template-rows: 66px minmax(240px, 1fr) 76px;
+    grid-template-rows: 66px minmax(240px, min(56vh, 560px)) 76px;
+    align-content: start;
     grid-template-areas: 'pas karta' 'mapa karta' 'posuvnik karta';
   }
   :global(html[data-mapa-prvni]) .mac :is(.mac__reka, .mac__zalozky) { display: none; }
