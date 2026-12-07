@@ -1,4 +1,4 @@
-// Cesta po K5 (design-v2): lístek cesty, který se štípe, tichý Další krok, lišta pod záhlavím a na telefonu nahoře,
+// Cesta po K5 (design-v2): lístek cesty, který se štípe, čekající Další krok, lišta pod záhlavím a na telefonu nahoře,
 // pahýl, který se po posledním kroku odtrhne do deníku, a kroužek perem na středu čísla.
 import { test, expect, type Page } from '@playwright/test';
 import { pripravitStranku } from './strany';
@@ -47,18 +47,18 @@ for (const [sirka, vyska] of [[390, 844], [1440, 900]]) {
   });
 }
 
-test('Další krok je tichý, dokud student neodpoví; krok bez bloku ho má hlavní hned; obnovení si odpověď pamatuje', async ({ page }) => {
+test('Další krok je vedlejší karton, dokud student neodpoví; krok bez bloku ho má hlavní hned; obnovení si odpověď pamatuje', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${CESTA}1/`);
   await pripravitStranku(page);
   await expect(dalsi(page)).toHaveClass(/blok__tl--hlavni/);
   await page.goto(`${CESTA}2/`);
   await pripravitStranku(page);
-  await expect(dalsi(page)).toHaveClass(/blok__tl--tiche/);
+  await expect(dalsi(page)).toHaveClass(/blok__tl--vedlejsi/);
   await expect(dalsi(page)).not.toHaveClass(/blok__tl--hlavni/);
   const volba = page.locator('#cesta1-jak-zjistit');
   await volba.getByText('Najdu lidi').click();
-  await expect(dalsi(page)).toHaveClass(/blok__tl--tiche/);
+  await expect(dalsi(page)).toHaveClass(/blok__tl--vedlejsi/);
   await volba.getByRole('button', { name: 'Tohle je můj tah' }).click();
   await expect(dalsi(page)).toHaveClass(/blok__tl--hlavni/);
   // Pata bloku Další krok neopakuje.
@@ -69,10 +69,10 @@ test('Další krok je tichý, dokud student neodpoví; krok bez bloku ho má hla
   }));
   await page.reload();
   expect(await page.evaluate(() => (window as unknown as { __dalsi: string }).__dalsi)).toMatch(/blok__tl--hlavni/);
-  // Začít znovu: blok zase čeká na tah a Další krok ztichne.
+  // Začít znovu: blok zase čeká na tah a Další krok zase čeká (karton).
   await pripravitStranku(page);
   await volba.getByRole('button', { name: 'Začít znovu' }).click();
-  await expect(dalsi(page)).toHaveClass(/blok__tl--tiche/);
+  await expect(dalsi(page)).toHaveClass(/blok__tl--vedlejsi/);
   // Tichý Další krok jde stisknout: krok tím student výslovně přeskočí.
   await dalsi(page).click();
   await expect(page).toHaveURL(`${CESTA}3/`);
@@ -84,7 +84,7 @@ test('po posledním kroku se pahýl odtrhne a přistane v deníku; po obnovení 
   await pripravitStranku(page);
   const listek = page.locator('.cesta-hlavicka .listek-cesty');
   await expect(listek).not.toHaveAttribute('data-cely');
-  await expect(dalsi(page)).toHaveClass(/blok__tl--tiche/);
+  await expect(dalsi(page)).toHaveClass(/blok__tl--vedlejsi/);
   // Nad závěrem stojí od kroku T větve herna-v1 Pravý, nebo podvržený?: krok je hotový, až je odehraný i on.
   const pravy = page.locator('#cesta1-pravy');
   for (let i = 0; i < 20; i++) {
@@ -94,7 +94,7 @@ test('po posledním kroku se pahýl odtrhne a přistane v deníku; po obnovení 
     await r.first().click();
   }
   await expect(pravy.locator('.souhrn')).toBeVisible();
-  await expect(dalsi(page)).toHaveClass(/blok__tl--tiche/);
+  await expect(dalsi(page)).toHaveClass(/blok__tl--vedlejsi/);
   await page.getByRole('textbox', { name: /Napiš svoje pravidlo/ }).fill('Když obstojí i proti protipříkladu.');
   await expect(dalsi(page)).toHaveClass(/blok__tl--hlavni/);
   await expect(listek).toHaveAttribute('data-cely', '');

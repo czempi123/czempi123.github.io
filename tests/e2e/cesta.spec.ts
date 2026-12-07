@@ -88,9 +88,9 @@ test('cesta: průchod, Kam dál z bloku, lišta Další, Pokračuj na Domů a v 
   await expect(page).toHaveURL(`${CESTA}2/`);
   await pripravit(page);
   const volba = page.locator('#cesta1-jak-zjistit');
-  // Do tahu je Další krok tichý (podtržený tužkou); hlavní je čin bloku.
+  // Do tahu je Další krok vedlejší karton; hlavní je čin bloku.
   const tichy = page.locator('.cesta-lista [data-dalsi-krok]');
-  await expect(tichy).toHaveClass(/blok__tl--tiche/);
+  await expect(tichy).toHaveClass(/blok__tl--vedlejsi/);
   await volba.getByText('Najdu lidi').click();
   await volba.getByRole('button', { name: 'Tohle je můj tah' }).click();
   // Po tahu se rozsvítí Další krok v liště; blok tentýž odkaz neopakuje.

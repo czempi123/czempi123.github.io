@@ -15,7 +15,7 @@ interface Props {
   minut?: number;
   /** krok, na kterém student je; 0 na přehledu cesty */
   aktualni?: number;
-  /** id bloku, na který krok čeká (Další krok tichý, dokud není hotový) */
+  /** id bloku, na který krok čeká (Další krok vedlejší, dokud není hotový) */
   ceka?: string;
 }
 const { slug, nazev, kroky, minut, aktualni = 0, ceka = '' } = Astro.props;

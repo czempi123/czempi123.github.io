@@ -1,9 +1,9 @@
 // Postup v cestě (design-v2, K5; plátno Zlepseni.dc.html › 4 a KrokCesty.dc.html): lístek cesty, který se štípe,
-// tichý Další krok a typ přechodu mezi kroky. Funkce stavKroku, pouzijStavKroku a typPrechoduKroku sahají jen na své
+// vedlejší (čekající) Další krok a typ přechodu mezi kroky. Funkce stavKroku, pouzijStavKroku a typPrechoduKroku sahají jen na své
 // parametry a globální document: vkládají se jako text do skriptů před vykreslením (CestaLista.astro, Zakladni.astro).
 
 /**
- * Bloky, ve kterých student odpovídá. Krok s některým z nich má Další krok tichý, dokud poslední z nich v kroku
+ * Bloky, ve kterých student odpovídá. Krok s některým z nich má Další krok vedlejší (karton), dokud poslední z nich v kroku
  * není hotový (deník: aktivita bloku, u závěrečného pravidla zápis). Kresby, Příběh a zastánci odpověď nečekají.
  */
 export const BLOKY_S_ODPOVEDI = ['Volba', 'Odkryj', 'Roztrid', 'ZmenJednuVec', 'Spor', 'SlozArgument', 'KdoZilDriv', 'SeradNaOse', 'KdoToRekl', 'TipniSi', 'KdeToBylo', 'DoplnCitat', 'Pary', 'PravyNeboPodvrzeny', 'NajdiSlabeMisto', 'KdoByToRekl', 'ZaverCesty'] as const;
@@ -63,7 +63,7 @@ export function stavKroku(d: unknown, slug: string, krok: number, pocet: number,
 
 /**
  * Promítne stav do stránky: místa na lístcích (`[data-listek-cesty]`, data-misto a věta pro čtečku), odtržený pahýl
- * (data-cely) a v liště kroku Další krok hlavní, nebo tichý (`[data-dalsi-krok]`). Bez závislostí, jako stavKroku.
+ * (data-cely) a v liště kroku Další krok hlavní, nebo vedlejší (`[data-dalsi-krok]`). Bez závislostí, jako stavKroku.
  */
 export function pouzijStavKroku(s: StavKroku, doc: Document): void {
   var STAV: Record<string, string> = { dirka: ' (prošel jsi)', ted: ' (teď)', volne: '' };
@@ -81,7 +81,7 @@ export function pouzijStavKroku(s: StavKroku, doc: Document): void {
   var dal = doc.querySelector('[data-dalsi-krok]');
   if (dal) {
     dal.classList.toggle('blok__tl--hlavni', s.hotovy);
-    dal.classList.toggle('blok__tl--tiche', !s.hotovy);
+    dal.classList.toggle('blok__tl--vedlejsi', !s.hotovy);
   }
 }
 
