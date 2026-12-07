@@ -93,7 +93,9 @@ const skript = `(function () {
   /* Kroužek na střed čísla: pozice od středu, ne insety (ty by mřížka místa posunula o 7 px doleva, jako ve Volbě v K4a). */
   .misto__kruh { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: calc(100% + 14px); height: calc(100% + 12px); opacity: 0; fill: none; stroke: var(--pero); stroke-width: 1.8; stroke-linecap: round; overflow: visible; }
   .misto__kruh path { stroke-dasharray: 1; stroke-dashoffset: 0; }
-  .misto__dirka { position: absolute; inset: 0; border-radius: inherit; background: var(--papir); box-shadow: var(--vtla-hl); scale: 0; }
+  /* Vyštípnutá dírka je menší než místo a jen mělce vtlačená (oprava-dal): s plným obrysem inkoustem přes celé místo
+     četla jako tučný prázdný kroužek, ne jako díra v lístku. */
+  .misto__dirka { position: absolute; inset: 3px; border-radius: inherit; background: var(--papir); box-shadow: var(--vtla-mele); scale: 0; }
   .misto[data-misto='ted'] { box-shadow: none; }
   .misto[data-misto='ted'] .misto__cislo { font-family: var(--font-ruka); font-size: var(--fs-maly); color: var(--pero); }
   .misto[data-misto='ted'] .misto__kruh { opacity: 1; }
@@ -118,7 +120,7 @@ const skript = `(function () {
     justify-content: center;
     gap: 2px;
     padding: 0 6px;
-    border-left: 2px dashed var(--linka);
+    border-left: 1.5px dashed var(--tuzka);
     border-radius: 0 var(--r-ovladani) var(--r-ovladani) 0;
     font-family: var(--font-sans);
     font-size: var(--fs-popisek);
@@ -128,11 +130,8 @@ const skript = `(function () {
     transform-origin: 0 0;
   }
   .listek-cesty__pahyl b { font-family: var(--font-serif); font-size: var(--fs-titulek); font-weight: 500; line-height: 1.1; color: var(--p); }
-  /* Výseky perforace nahoře a dole: papír stránky prosvítá. */
-  .listek-cesty__pahyl::before,
-  .listek-cesty__pahyl::after { content: ""; position: absolute; left: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--papir); }
-  .listek-cesty__pahyl::before { top: -10px; }
-  .listek-cesty__pahyl::after { bottom: -10px; }
+  /* Bez kroužků u perforace (oprava-dal, jako CestaKarta a VstupyOsoby): kroužky v barvě papíru stránky ležely
+     na liště a na kartě přehledu jako cizí skvrny. Perforaci nese čárkovaná hrana tužkou. */
   /* Natržené okraje u perforace (proužky se zubatým ořezem), vidět po odtržení. */
   .listek-cesty__hl::after,
   .listek-cesty__trh {
@@ -176,9 +175,5 @@ const skript = `(function () {
     .listek-cesty--krok .listek-cesty__pahyl { width: 44px; padding: 0 2px; font-size: 10px; }
     .listek-cesty--krok .listek-cesty__pahyl b { font-size: var(--fs-listek); }
     .listek-cesty--krok .pahyl__minut { display: none; }
-    .listek-cesty--krok .listek-cesty__pahyl::before,
-    .listek-cesty--krok .listek-cesty__pahyl::after { left: -8px; width: 14px; height: 14px; }
-    .listek-cesty--krok .listek-cesty__pahyl::before { top: -7px; }
-    .listek-cesty--krok .listek-cesty__pahyl::after { bottom: -7px; }
   }
 </style>
