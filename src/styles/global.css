@@ -666,7 +666,7 @@ em, i { font-style: italic; }
   isolation: isolate;
   background: var(--list);
   box-shadow: var(--lezi-tlak);
-  rotate: var(--nat, -.8deg);
+  rotate: calc(var(--nat, -.8deg) * var(--natoceni));
   transition: transform var(--d-stisk) var(--k-stisk), rotate var(--d-stisk) var(--k-stisk);
 }
 .lezi-odkaz::before,

@@ -1,0 +1,8 @@
+---
+// Citáty v textu stránky se nelepí všechny páskou (pravidlo střídmosti: nejvýš jedna páska na obrazovce).
+// Obal doplní citátům uchycení podle pořadí (sponka, špendlík, roh, okraj) stejně jako ListyProfilu a ListyKroku.
+// Použití: <UchytCitaty><Content /></UchytCitaty>
+import { uchytCitaty } from '../../lib/listy';
+const html = uchytCitaty(await Astro.slots.render('default'));
+---
+<Fragment set:html={html} />

@@ -11,6 +11,7 @@ import { adresaOtazky } from '../../../lib/otazky';
 import { adresaStranekOsob, medailonky } from '../../../lib/stranky-osob';
 import { nezlomitelne } from '../../../lib/sazba.js';
 import TydenKarta from '../../../components/tyden/TydenKarta.astro';
+import KamDal from '../../../components/osobnost/KamDal.astro';
 
 export async function getStaticPaths() {
   const cesty = await getCollection('cesty');
@@ -47,6 +48,19 @@ const dalsi = poradiDalsichCest(cesta.id, (await getCollection('cesty')).map((x)
 const seznam = kroky.map((k) => ({ n: k.krok, nazev: k.nazev, href: adresaKroku(cesta.id, k.krok) }));
 // Týdny cvičení, které se po této cestě nabízejí (pole nabizet.cesty v src/content/tydny/<id>.yaml): karta v Kam dál.
 const tydny = (await getCollection('tydny')).filter((t) => t.data.nabizet.cesty.includes(cesta.id));
+// Kam dál jako ležící karty (KamDal), stejné jako na konci profilu a období: nadtitulek říká, kam karta vede.
+const kamDal = [
+  ...(dalsi[0] ? [{ href: `/cesta/${dalsi[0].slug}/`, nadtitulek: 'Další cesta', text: dalsi[0].nazev,
+    atributy: { 'data-dalsi-cesta': JSON.stringify(dalsi) }, atributyTextu: { 'data-dalsi-nazev': '' } }] : []),
+  ...profilyCesty.map((p) => ({ href: p.href, nadtitulek: p.medailonek ? 'Medailonek' : 'Celý příběh', text: p.jmena })),
+  ...(c.mapa ? [{ href: `/mapa/?rok=${c.mapa.rok}&osoba=${c.mapa.osoba}`, nadtitulek: 'Mapa a čas', text: nezlomitelne(c.mapa.text) }] : []),
+  ...(otazka ? [{ href: odkazOtazky, nadtitulek: `Velká otázka ${otazka.data.cislo}`, text: otazka.data.otazka }] : []),
+  // Text „Stránka: co na ní je“ se rozdělí na nadtitulek a název karty.
+  ...c.kamDal.map((o) => {
+    const [nad, ...zbytek] = o.text.split(': ');
+    return zbytek.length ? { href: o.href, nadtitulek: nad, text: nezlomitelne(zbytek.join(': ')) } : { href: o.href, nadtitulek: 'Kam dál', text: nezlomitelne(o.text) };
+  }),
+];
 ---
 <Zakladni obdobi={c.obdobi}
   titulek={c.nazev}
@@ -61,7 +75,7 @@ const tydny = (await getCollection('tydny')).filter((t) => t.data.nabizet.cesty.
   <article class={`cesta stranka obdobi-${c.obdobi}`}>
     <header class="cesta__hlava ctenarsky">
       <p class="t-nadtitulek nadtitulek">Cesta{c.minut && <> · asi {c.minut} minut</>} · {kroky.length} kroků</p>
-      <h1 class="t-h1">{c.nazev}</h1>
+      <div class="titulek"><div class="titulek__list"><h1 class="titulek__jmeno">{c.nazev}</h1></div></div>
       <p class="t-perex">{nezlomitelne(c.vstup)}</p>
       <p class="lide t-ovladani">
         {lide.map((o) => <span class="clovek"><RazitkoCloveka osoba={o} velikost={44} /> {adresa(o.id) ? <a href={adresa(o.id)}>{o.jmeno}</a> : <span>{o.jmeno}</span>}</span>)}
@@ -72,15 +86,8 @@ const tydny = (await getCollection('tydny')).filter((t) => t.data.nabizet.cesty.
       <ListekCesty slug={cesta.id} nazev={c.nazev} kroky={kroky.map((k) => ({ n: k.krok, nazev: k.nazev }))} minut={c.minut} />
       <PostupCesty client:load varianta="prehled" slug={cesta.id} nazev={c.nazev} kroky={seznam} />
     </section>
-    <section class="ctenarsky kam-dal" id="hotovo" aria-labelledby="kam-dal-nadpis">
-      <h2 class="t-h3" id="kam-dal-nadpis">Kam dál</h2>
-      <ul>
-        {dalsi[0] && <li data-dalsi-cesta={JSON.stringify(dalsi)}><a href={`/cesta/${dalsi[0].slug}/`}>Další cesta: <span data-dalsi-nazev>{dalsi[0].nazev}</span></a></li>}
-        {profilyCesty.map((p) => <li><a href={p.href}>{p.jmena}: {p.medailonek ? 'medailonek' : 'celý příběh'}</a></li>)}
-        {c.mapa && <li><a href={`/mapa/?rok=${c.mapa.rok}&osoba=${c.mapa.osoba}`}>Mapa a čas: {nezlomitelne(c.mapa.text)}</a></li>}
-        {otazka && <li><a href={odkazOtazky}>Velká otázka {otazka.data.cislo}: {otazka.data.otazka}</a></li>}
-        {c.kamDal.map((o) => <li><a href={o.href}>{nezlomitelne(o.text)}</a></li>)}
-      </ul>
+    <section class="ctenarsky kam-dal" id="hotovo" aria-labelledby="kam-dal">
+      <KamDal odkazy={kamDal} />
       {tydny.map((t) => <TydenKarta tyden={t} uroven={3} />)}
     </section>
   </article>
@@ -111,11 +118,18 @@ const tydny = (await getCollection('tydny')).filter((t) => t.data.nabizet.cesty.
   .cesta :global(.ctenarsky) { margin-inline: auto; }
   .cesta__hlava { padding: var(--s-6) 0 var(--s-4); }
   .nadtitulek { margin: 0 0 var(--s-3); color: var(--p); }
-  h1 { margin-bottom: var(--s-4); }
+  /* Název cesty na vytrženém listu jako otázka na stránce velké otázky: obálka cesty, ne další nadpis.
+     Velikost nadpisu h1, ne jména: název cesty je delší než jméno člověka. */
+  .titulek { margin: 0 0 var(--s-5) calc(-1 * var(--s-2)); }
+  .titulek__jmeno { font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--ls-h1); }
+  .titulek__list { padding: 18px 28px 24px; }
   .lide { display: flex; flex-wrap: wrap; gap: var(--s-4); margin: 0; }
   .clovek { display: inline-flex; align-items: center; gap: var(--s-2); }
   .uvod { margin-bottom: var(--s-6); }
-  .kam-dal { margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1.5px dashed var(--linka); }
-  .kam-dal ul { margin: var(--s-3) 0 0; padding-left: var(--s-5); font-family: var(--font-sans); font-size: var(--fs-ovladani-l); }
-  .kam-dal li { padding: var(--s-2) 0; }
+  .kam-dal { margin-top: var(--s-7); padding-top: var(--s-2); border-top: 1.5px dashed var(--linka); }
+  /* KamDal má okraje pro konec profilu; v přehledu cesty ho drží čárkovaná linka nad ním. */
+  .kam-dal :global(.kamdal) { margin: var(--s-6) 0 var(--s-6); }
+  /* Nadpis ve stejném stupni jako Kroky nad ním. */
+  .kam-dal :global(.kamdal h2) { margin-bottom: var(--s-4); font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); }
+  @media (min-width: 700px) { .kam-dal :global(.kamdal ul) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

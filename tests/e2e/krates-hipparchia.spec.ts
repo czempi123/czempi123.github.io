@@ -141,6 +141,6 @@ test('odkazy na společný profil: Lidé a směry, Mapa a čas, přehled cesty',
 
   // Přehled cesty skládá adresy stejnou funkcí (cesta 7 s Kratétem a Hipparchií přibude v P8).
   await page.goto('/cesta/kolik-je-dost/');
-  await expect(page.locator('.kam-dal').getByRole('link', { name: 'Diogenés: celý příběh' })).toHaveAttribute('href', '/osobnost/diogenes/');
+  await expect(page.locator('.kam-dal a[href="/osobnost/diogenes/"] .text')).toHaveText('Diogenés');
   await expect(page.locator('a[href^="/osobnost/"]:not([href$="/"])')).toHaveCount(0);
 });

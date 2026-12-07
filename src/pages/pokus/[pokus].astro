@@ -3,6 +3,7 @@
 // (src/content/pokusy/<slug>.mdx: úvod, Volba předem, Změň jednu věc nebo kresba) → Co řekli filozofové
 // (hlasy z frontmatteru na časové ose jako u velké otázky) → Kam dál → Prameny.
 // Blok nebo kresba z jiné stránky se vkládá se stejným id: stav bloku a zápis v deníku jsou pak jeden.
+import UchytCitaty from '../../components/ui/UchytCitaty.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Zakladni from '../../layouts/Zakladni.astro';
 import HlavickaStranky from '../../components/stranka/HlavickaStranky.astro';
@@ -56,7 +57,7 @@ const stranka = `/pokus/${slug}/`;
       mince={fm.osoby.map(najdiOsobu)}
     />
     <div class="obsah">
-      <Content />
+      <UchytCitaty><Content /></UchytCitaty>
     </div>
 
     {hlasy.length > 0 && (

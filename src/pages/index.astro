@@ -107,7 +107,7 @@ const vstupy = [
 ---
 <Zakladni titulek="Agora" sekce="domu">
   <section class="uvod stranka" aria-labelledby="domu-titul">
-    <div class="titulek prichod-titulek"><div class="titulek__list"><h1 class="titulek__jmeno" id="domu-titul">Velké otázky mají dlouhé dějiny.</h1></div></div>
+    <div class="titulek prichod-titulek"><div class="titulek__list"><h1 class="titulek__jmeno" id="domu-titul">Velké otázky mají<br class="zlom-siroky" /> dlouhé dějiny.</h1></div></div>
     <div class="obdobi-1"><div class="titulek-pruh prichod-pruh"><p class="titulek-pruh__papir"><span class="titulek-pruh__text">Filozofie od Thaléta po dnešek.</span></p></div></div>
     <div class="uvod__dole">
       <div class="uvod__text">
@@ -199,11 +199,10 @@ const vstupy = [
     <ul>
       {vstupy.map((v) => (
         <li>
-          <a class="karta-vstupu" href={v.href}>
+          <a class="karta-vstupu lezi-odkaz" href={v.href}>
             <Ikona id={v.ikona} velikost={28} />
-            <span class="karta-vstupu__nazev">{v.nazev}</span>
+            <span class="karta-vstupu__nazev">{v.nazev}<span class="karta-vstupu__sipka" aria-hidden="true"><Ikona id="dal" velikost={20} /></span></span>
             <span class="karta-vstupu__text">{v.text}</span>
-            <span class="karta-vstupu__sipka" aria-hidden="true"><Ikona id="dal" velikost={20} /></span>
           </a>
         </li>
       ))}
@@ -211,7 +210,7 @@ const vstupy = [
     <ul class="na-zacatek" aria-label="Na začátek">
       {naZacatek.map((u, i) => (
         <li>
-          <a class="listek-zacatku" href={u.href}>
+          <a class="listek-zacatku lezi-odkaz" href={u.href}>
             {i === 0
               ? <span class="paska paska--mala paska--nahore" aria-hidden="true"></span>
               : <span class="listek-zacatku__sponka" aria-hidden="true"></span>}
@@ -227,6 +226,10 @@ const vstupy = [
 
 <style>
   .uvod { padding-top: var(--s-6); padding-bottom: var(--s-6); }
+  /* Zlom v nadpisu tam, kde se láme myšlenka: list se na širokém displeji stáhne k nadpisu (jako na Otázkách)
+     a nezůstane prázdná pravá půlka. Na telefonu láme balance sám, zlom by tam nechal „mají“ samotné. */
+  .zlom-siroky { display: none; }
+  @media (min-width: 900px) { .zlom-siroky { display: inline; } }
   .uvod__dole { display: grid; gap: var(--s-5); margin-top: var(--s-2); }
   .perex { max-width: 36ch; margin: var(--s-5) 0 var(--s-5); }
   /* Údaj patří k hlavnímu tlačítku: stojí hned pod ním, i když se vedlejší odkaz zalomí na další řádek. */
@@ -291,21 +294,25 @@ const vstupy = [
   .obdobi { margin-bottom: var(--s-8); }
   /* Tři vstupy jako karty: ležící listy, každý jinak natočený, po najetí se narovnají a zvednou. */
   .rozcestnik ul { display: grid; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
-  .karta-vstupu { position: relative; display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 124px; padding: 24px 24px 20px; background: var(--list); box-shadow: var(--lezi); color: var(--ink); text-decoration: none; rotate: var(--nat, -.8deg); transition: transform var(--d-stisk) var(--k-stisk), rotate var(--d-stisk) var(--k-stisk); }
+  /* Ikona vlevo, název se šipkou a věta vpravo: karta je nízká jako lístek, ne prázdný rám se šipkou v rohu,
+     a věta je tiskem čtení (Newsreader) jako na ostatních věcech stolu. */
+  .karta-vstupu { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: var(--s-1) var(--s-4); height: 100%; padding: 22px 24px 20px; color: var(--ink); text-decoration: none; }
   .rozcestnik li:nth-child(2) .karta-vstupu { --nat: .6deg; }
   .rozcestnik li:nth-child(3) .karta-vstupu { --nat: -.4deg; }
   .karta-vstupu :global(.ikona) { color: var(--ink-2); }
-  .karta-vstupu__nazev { font-size: 22px; line-height: 1.2; }
-  .karta-vstupu__text { font: 15px/1.5 var(--font-sans); color: var(--ink-2); }
-  .karta-vstupu__sipka { margin-top: auto; align-self: flex-end; color: var(--ink-2); }
-  .karta-vstupu:hover { rotate: 0deg; transform: translateY(-3px); box-shadow: var(--lezi-zved); }
-  .karta-vstupu:active { transform: none; box-shadow: var(--lezi-tlak); }
+  .karta-vstupu > :global(.ikona) { grid-row: 1 / span 2; margin-top: 2px; }
+  .karta-vstupu__nazev, .karta-vstupu__text { grid-column: 2; }
+  .karta-vstupu__nazev { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-size: 24px; line-height: 1.15; }
+  .karta-vstupu__text { font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+  .karta-vstupu__sipka { display: inline-flex; transition: transform var(--d-stisk) var(--k-stisk); }
+  @media (hover: hover) { .karta-vstupu:hover .karta-vstupu__sipka { transform: translateX(3px); } }
   .karta-vstupu:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   /* Dvě vstupní stránky nad otázkami a náboženstvím (autor 15. 11. 2026: řádek odkazů nesedl): menší lístky
      s páskou pod třemi vstupy, ať nesoupeří se začátkem; název a první věta perexu. */
   .rozcestnik .na-zacatek { display: grid; gap: var(--s-6); margin: var(--s-8) 0 0; padding: 0; list-style: none; }
-  .listek-zacatku { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 22px 22px 16px; background: var(--listek); box-shadow: var(--lezi); color: var(--ink); text-decoration: none; rotate: calc(.5deg * var(--natoceni)); transition: transform var(--d-stisk) var(--k-stisk), rotate var(--d-stisk) var(--k-stisk); }
-  .na-zacatek li:nth-child(2) .listek-zacatku { rotate: calc(-.6deg * var(--natoceni)); }
+  /* Ležící lístek (.lezi-odkaz): stín najetí jen přes průhlednost vrstev, natočení násobí --natoceni. */
+  .listek-zacatku { --nat: .5deg; display: flex; flex-direction: column; gap: 4px; padding: 22px 22px 16px; background: var(--listek); color: var(--ink); text-decoration: none; }
+  .na-zacatek li:nth-child(2) .listek-zacatku { --nat: -.6deg; }
   /* Jedna páska na obrazovku (revize R, otázka 1): druhý lístek drží sponka jako citát na stránce osoby. */
   .listek-zacatku__sponka {
     position: absolute;
@@ -321,8 +328,7 @@ const vstupy = [
   }
   .listek-zacatku__nad { font-family: var(--font-ruka); font-size: var(--fs-ruka); color: var(--ruka); }
   .listek-zacatku__nazev { font-size: 21px; line-height: 1.2; }
-  .listek-zacatku__veta { font: 15px/1.5 var(--font-sans); color: var(--ink-2); }
-  @media (hover: hover) { .listek-zacatku:hover { rotate: 0deg; transform: translateY(-3px); box-shadow: var(--lezi-zved); } }
+  .listek-zacatku__veta { font-size: 16px; line-height: 1.5; color: var(--ink-2); }
   .listek-zacatku:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   @media (min-width: 900px) {
     .uvod { padding-top: var(--s-7); }

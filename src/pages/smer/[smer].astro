@@ -2,6 +2,7 @@
 // Stránka směru /smer/<id>/ (větev antika-doplnky, K1). Jen směr s perexem v src/content/smery/<id>.mdx; ostatní
 // zůstávají štítkem v Lidech a směrech. Hlavička z frontmatteru, pak text MDX: založení (<Oddil>), tři myšlenky
 // (<Myslenky>), rodokmen z vztahy.yaml (<Rodokmen>), spor (<Oddil>), Zkus to žít (karta výzvy nebo týdne) a Kam dál.
+import UchytCitaty from '../../components/ui/UchytCitaty.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Zakladni from '../../layouts/Zakladni.astro';
 import HlavickaStranky from '../../components/stranka/HlavickaStranky.astro';
@@ -47,7 +48,7 @@ const stranka = `/smer/${id}/`;
       mince={zakladatel ? [zakladatel] : []}
     />
     <div class="obsah">
-      <Content smer={id} />
+      <UchytCitaty><Content smer={id} /></UchytCitaty>
     </div>
     <div class="ctenarsky">
       <Prameny prameny={prameny.prameny} citaty={prameny.citaty} obrazky={prameny.obrazky} />
