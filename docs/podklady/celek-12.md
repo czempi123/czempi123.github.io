@@ -337,6 +337,8 @@ Plán celku ve třetí kapitole jmenuje písaře Volmara (jen v textu, ne v date
 | Hildegard von Bingen.jpg | Hildegarda přijímá vidění (plameny) a diktuje písaři | Rupertsberský kodex Sciviasu (originál ztracen 1945; snímek podle faksimile) | volné dílo (PD) | 1354 × 1980, 1,08 MB | commons.wikimedia.org/wiki/File:Hildegard_von_Bingen.jpg |
 | Hildegard von Bingen Liber Divinorum Operum.jpg | „Vesmírný člověk“ z Liber divinorum operum, opis 13. století | Biblioteca Statale Lucca, Cod. 1942 (lepší snímek: Library of Congress, World Digital Library) | volné dílo (PD) | 768 × 1133, 490 kB | commons.wikimedia.org/wiki/File:Hildegard_von_Bingen_Liber_Divinorum_Operum.jpg |
 
+**Staženo 7. 12. 2026 se souhlasem autora:** oba doporučené soubory, zmenšené na 1280 px, v `public/obrazky/` a v `zdroje.yaml › obrazky`. Na kresbě z BSB stojí nahoře nápis „CARCER IN PAPIA CIVITATE“ (vězení v městě Pavii), vězeň drží tabulku s prvním veršem Útěchy („Flebilis heu maestos…“, I, báseň 1, 2) a Filozofie má na rouchu stupně jako žebřík (I, p1). Středověká tradice tedy vězení kladla přímo do Pavie; text atlasu zůstává u „u Pavie“ (kronika), popisek obrázku nápis jen překládá.
+
 **Doporučení:** Boëthius = BSB Clm 2599 (Filozofie u vězně, nejstarší a nejčistší obraz; nese i cestu); Hildegarda = Rupertsberský kodex (vidění a písař). Kolo Štěstěny z rukopisu Útěchy jsem v Commons rychlým hledáním nenašel; kresba K2 je vlastní, iluminaci kola není třeba. U Glasgowa a BSB P7 ověří u instituce, že snímek je jejich a že podmínky sedí (BSB dává digitalizáty pod CC BY-NC-SA nebo volně podle stáří; Commons uvádí PD-Art).
 
 ## j) Návrh dat · hotovo

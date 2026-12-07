@@ -5295,6 +5295,21 @@ obrazky:
     autor: "Vojtěch Czempka, vlastní video pro Atlas myšlení, 2026"
     licence: "CC BY-NC-SA 4.0"
     url: "https://www.youtube.com/watch?v=QkHUZwcoXDY"
+  # Celek 12 (P6, 7. 12. 2026, stažení schválil autor): iluminace z Wikimedia Commons, volné dílo; soubory zmenšeny na 1280 px.
+  - id: boethius-filozofie-bsb
+    soubor: obrazky/boethius-filozofie-bsb.jpg
+    popisek: "Filozofie přichází k Boëthiovi do vězení. Kresba v rukopisu Útěchy filozofií, kolem roku 1200; nápis nahoře zní „vězení v městě Pavii“."
+    autor: "neznámý iluminátor, kolem roku 1200"
+    instituce: "Bayerische Staatsbibliothek, Mnichov, Clm 2599, f. 106v"
+    licence: "volné dílo (Public Domain)"
+    url: "https://commons.wikimedia.org/wiki/File:Boethius-philosophia-bsb-cod-lat-2599-f106v-c1200.jpg"
+  - id: hildegarda-scivias
+    soubor: obrazky/hildegarda-scivias.jpg
+    popisek: "Hildegarda přijímá vidění a zapisuje ho na voskovou tabulku, vedle ní písař. Iluminace Rupertsberského rukopisu Sciviasu, 12. století."
+    autor: "neznámý iluminátor, Rupertsberg, 12. století"
+    instituce: "Rupertsberský kodex Sciviasu (originál ztracen roku 1945, snímek podle faksimile z opatství Eibingen)"
+    licence: "volné dílo (Public Domain)"
+    url: "https://commons.wikimedia.org/wiki/File:Hildegard_von_Bingen.jpg"
 
 # Věty, které kolují pod jménem antických filozofů (formát Pravý, nebo podvržený?; herna-v1, P6, 17. 11. 2026).
 # osoba = komu větu připisuje internet; verdikt = řekl to, nebo ne; druh = pravy (skutečný citát), prepsany
