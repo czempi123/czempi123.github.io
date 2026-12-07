@@ -1,6 +1,6 @@
 # Podklady: Návštěva (film celku 12, krok V)
 
-Napsáno 7. 12. 2026 (krok V větve `celek-12`). Celek: vstup do cesty 12 „Kde je štěstí, když o všechno přijdu?“ (`docs/plany/celek-12.md` › Cesta 12). Scéna podle doporučení v `docs/podklady/celek-12.md` › h, námět 3 „Návštěva“ se třemi záběry ze dne konzulátu synů (námět 1); autor jinou nevybral. Tady stojí scénář po záběrech, titulky a mluvené slovo, volba mezi částmi a návrh bloku. Video vyrobí a nahraje autor; blok `src/content/bloky/boethius-navsteva.yaml` vznikne, až bude id videa (oddíl h).
+Napsáno 7. 12. 2026 (krok V větve `celek-12`). Celek: vstup do cesty 12 „Kde je štěstí, když o všechno přijdu?“ (`docs/plany/celek-12.md` › Cesta 12). Scéna podle doporučení v `docs/podklady/celek-12.md` › h, námět 3 „Návštěva“ se třemi záběry ze dne konzulátu synů (námět 1); autor jinou nevybral. Tady stojí scénář po záběrech s titulky, volba mezi částmi a návrh bloku. Video vyrobí a nahraje autor; blok `src/content/bloky/boethius-navsteva.yaml` vznikne, až bude id videa (oddíl h).
 
 **Z čeho film stojí.** Všechno kromě záběrů 2 až 5 je scéna z Útěchy filozofií, kterou Boëthius napsal ve vězení o sobě: vězeň v knize je on sám. Proto vypravěč říká „Boëthius napsal, že…“, ne „vypráví se“. Přímá řeč jsou jen místa z tabulky v `docs/podklady/celek-12.md` › b (č. 1, 2, 8, 12) a věta I, p6 ověřená v tomto kroku (oddíl a). Den konzulátu stojí na Útěše II, p3 (slovy Filozofie) a na konzulských seznamech (podklady celku 12, oddíl a, č. 6).
 
@@ -36,7 +36,7 @@ Celkem asi dvě a půl minuty. Titulek se drží pod 90 znaky (dva řádky na 39
 
 ## c) Co smí být v obraze
 
-Navrhuji stejnou techniku jako film-0: výstřižky z černého papíru bez tváří, barevná je jen jedna věc. V části 1 zlatá barva darů a konzulských křesel (to, co dává Štěstěna), v části 2 Filozofiino roucho. Spojí to film s kresbou Kola Štěstěny (K2), ale rozhodne autor.
+Technika jako film-0: výstřižky z černého papíru bez tváří, barevná je jen jedna věc. V části 1 zlatá barva darů a konzulských křesel (to, co dává Štěstěna), v části 2 Filozofiino roucho. Spojí to film s kresbou Kola Štěstěny (K2).
 
 | Záběr | V obraze smí být | Nesmí být nebo změnit | Opora |
 | --- | --- | --- | --- |
@@ -53,13 +53,13 @@ Navrhuji stejnou techniku jako film-0: výstřižky z černého papíru bez tvá
 
 Tváře ani výrazy nemá nikdo. Synové nemají jména (`docs/styl.md`, pravidlo 6); Symmachus do filmu nepatří.
 
-## d) Scénář: titulky a mluvené slovo
+## d) Scénář: obrazy a titulky
 
-Mluvené slovo čte titulek slovo od slova. Kdo mluví: **V** vypravěč, **F** Filozofie (ženský hlas), **B** vězeň (mužský hlas). Přímá řeč jen z pramene a v uvozovkách; všechno ostatní je popis. Když autor mluvené slovo nenahraje, stačí titulky; zvuk smí nést jen hudba bez slov a ruchy (dav, dveře).
+Film nemá mluvené slovo, jen titulky, hudbu bez slov a ruchy (dav, dveře), stejně jako film-0. Sloupec Mluví říká, čí je titulek: **V** vypravěč, **F** Filozofie, **B** vězeň; podle toho smí mít přímá řeč jiný řez písma nebo stát u postavy. Přímá řeč jen z pramene a v uvozovkách; všechno ostatní je popis.
 
 ### Část 1
 
-| Záběr | Obraz | Mluví | Titulek a mluvené slovo | Znaků | Opora |
+| Záběr | Obraz | Mluví | Titulek | Znaků | Opora |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Do černé desky se vyřezává název Návštěva, pod ním zlatá mince. | — | Útěcha filozofií, kniha I | 25 | — |
 | 2 | Řím. Z domu vycházejí dva mladí muži ve slavnostních tógách, kolem nich dav. | V | Řím, roku 522. Oba Boëthiovi synové se týž den stali konzuly. | 61 | II, p3; konzulské seznamy |
@@ -80,7 +80,7 @@ Otázka „Co mu ve vězení zůstalo?“ a čtyři tipy (oddíl e).
 
 ### Část 2
 
-| Záběr | Obraz | Mluví | Titulek a mluvené slovo | Znaků | Opora |
+| Záběr | Obraz | Mluví | Titulek | Znaků | Opora |
 | --- | --- | --- | --- | --- | --- |
 | 9 | Nad lůžkem se zjeví žena. Roste, až hlavou prorazí strop a zmizí v nebi. | V | Boëthius napsal, že se nad ním zjevila žena. Někdy byla jako člověk, jindy sahala do nebe. | 90 | I, p1 |
 | 10 | Detail roucha: Π dole, Θ nahoře, stupně mezi nimi, utržené kusy látky. Knížky a žezlo. | V | Šaty si utkala sama. Násilníci z nich urvali, kdo co mohl. | 58 | I, p1; b, č. 5 |
@@ -137,10 +137,12 @@ Použití v MDX: `<Video id="boethius-navsteva" />` v kroku 1 cesty 12 před Dia
 - **„Řeč na počest krále“:** latinské „regiae laudis orator“ je chvalořeč na krále; „na počest“ zní česky přirozeně a nic nepřidává.
 - **Výška Filozofie:** pramen „nedalo se říct, jak je vysoká“ a „hlavou pronikala nebem“. Titulek „Někdy byla jako člověk, jindy sahala do nebe“ drží obojí bez „hlavou proráží nebe“, které by na 390 px přetáhlo dva řádky.
 - **Π a Θ** jen v obraze, ne v titulku: student je nepřečte a vysvětlení (praktická a teoretická filozofie) patří do profilu.
-- **Mluvené slovo:** navrhuji tři hlasy, ale film jde i bez nich. O hlasech rozhodne autor podle toho, jak film vyrobí.
+- **Bez mluveného slova** (rozhodnuto 7. 12. 2026, autor nechal na Claudovi): ve třídě se film často pouští bez zvuku nebo z jednoho reproduktoru, titulky nesou všechno a Video slovy je pak přesný přepis. Tři hlasy by navíc daly skutečným lidem hlas, který pramen nemá; přímou řeč z knihy nese písmo.
 
 ## Otevřené otázky pro autora
 
-1. **Technika a barva:** výstřižky jako film-0, zlatá v části 1 a roucho v části 2 (oddíl c)? Prázdná odpověď = ano.
-2. **Mluvené slovo:** tři hlasy, nebo jen titulky a hudba jako film-0?
-3. **Dovětek v Dialogu, uzel 3.2 a):** zkrátit v P8 na odkaz na film (oddíl f)? Prázdná odpověď = ano.
+Žádné. Tři body z prvního znění rozhodl Claude 7. 12. 2026 na pokyn autora („Zkus to zvolit podle svého uvážení.“):
+
+1. **Technika a barva:** výstřižky jako film-0, zlatá v části 1, roucho v části 2 (oddíl c). Drží film v řadě s Augustinem a barva nese myšlenku: zlato je Štěstěnino, roucho Filozofiino.
+2. **Mluvené slovo:** žádné, jen titulky a hudba (Rozpory a rozhodnutí).
+3. **Dovětek v Dialogu, uzel 3.2 a):** P8 ho zkrátí na odkaz na film (oddíl f), aby student nečetl odpověď knihy podruhé.
