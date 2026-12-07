@@ -48,6 +48,8 @@ Co se nepovedlo v blocích knihovny (Volba, Odkryj, Roztřiď, Spor, hry, Video)
   → `skills/atlas-komponenta/references/video.md`
 - Kritérium, jehož nejdůležitější otázku smí odpovědět jen autor (chtěl bys to pustit znovu?), připomeň autorovi před krokem, který podle něj rozhoduje. Když odpověď chybí, rozhodnutí zapiš i s tím, co platí, když autor později odpoví jinak (film-0, Uzavření).
   → `skills/atlas-komponenta/references/video.md`
+- Dialog ukládá nejvýš jeden uzel, a jen ten, na který se závěr vrátí; citlivé uzly nikdy, mezi uzly jednoho bloku nestojí jiný blok a repliky jsou převyprávění, citát jen z tabulky míst (celek 12, K1).
+  → `skills/atlas-cesta/references/bloky-uvazovani.md`
 - Formu závěru cesty vyber podle otázek `<ZaverCesty>` všech cest a jinou než pravidlo zapiš do pole `zaver` přehledu cesty (→ `skills/atlas-cesta/references/aktivity.md`).
 
 ## Co se skládá z dat

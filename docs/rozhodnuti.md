@@ -6,6 +6,15 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 7. 12. 2026: Blok Dialog (celek 12, K1)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Dialog je scénář napsaný předem, bez AI a bez pole na psaní; větvení na jednu úroveň s jedním doplňkem u volby a návratem do jedné linie | Podklady P6 (oddíl b, devět požadavků); AI chat s filozofy do atlasu zatím nepatří (`CLAUDE.md`). |
+| Nic se neukládá, ani stav bloku a aktivita; výslovně označený uzel (nejvýš jeden v bloku) jde do deníku jako zápis `dialog` | Většina uzlů je odpověď za vězně, ne za studenta, a některé jsou citlivé; závěr cesty potřebuje připomenout jen jednu odpověď. Rozhovor se proto po obnovení stránky začíná znovu. |
+| Přepis jako scénář hry na čistém listu: jméno mluvčího vlevo (pod 520 px nad replikou), student „Ty“ perem studenta, popis děje kurzívou | Mluvčí se pozná jménem, ne barvou; co student zvolí, je v atlasu vždy jeho perem. |
+| Kresba mezi uzly se neřeší slotem; krok se rozdělí na dva Dialogy s kresbou mezi nimi | Doporučení P6 (požadavek 9): jednodušší blok, stejný účinek. |
+
 ## 5. 12. 2026: Systematický redesign (redesign-v4)
 
 | Rozhodnutí | Důvod |

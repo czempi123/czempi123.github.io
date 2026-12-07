@@ -31,6 +31,11 @@ async function odpovez(blok: Locator): Promise<string> {
     await tlacitko('Tohle je můj tah').click();
     return 'volba';
   }
+  if (await blok.locator('.dialog__volba').count()) {
+    // Dialog: v každém uzlu první volba, dokud rozhovor na nějakou čeká (doplňující otázka taky).
+    for (let i = 0; (await blok.locator('.dialog__volba').count()) > 0 && i < 12; i++) await blok.locator('.dialog__volba').first().click();
+    return 'dialog';
+  }
   if (await tlacitko('Tohle je moje věta').count()) {
     // Úryvek s otázkou: první věta, důvod přeskočit, odkrýt odpovídající věty.
     await blok.locator('.veta').first().click();

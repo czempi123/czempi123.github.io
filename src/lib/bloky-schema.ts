@@ -672,11 +672,82 @@ export const BlokUryvek = z
   .refine((b) => !b.vety.at(-1)?.vypustka, { message: 'Úryvek nekončí výpustkou: poslední věta nemá vypustka: true.' })
   .refine((b) => b.zdroje.length > 0, { message: 'Úryvek s otázkou potřebuje pramen (zdroje).' });
 
-export const Blok = z.union([BlokVolba, BlokUryvek, BlokZmena, BlokSpor, BlokRoztrid, BlokArgument, BlokNavrat, BlokSerad, BlokKdoRekl, BlokTipni, BlokKde, BlokDoplnit, BlokPary, BlokPravy, BlokSlabe, BlokKdoBy, BlokVideo]);
+/**
+ * Dialog (celek 12, K1; podklady docs/podklady/celek-12.md › b › Co musí blok Dialog umět): rozhovor napsaný předem,
+ * který se na jednu úroveň větví. Uzel je replika mluvčího (Filozofie, Štěstěna) a dvě až čtyři volby studenta; ke každé
+ * volbě odpověď mluvčího s volitelným „proč“ a po ní společný návrat, kterým se rozhovor vrací do jedné linie.
+ * Replika je text, nebo citát s místem ({ text, misto }); citát jen z tabulky míst v podkladech.
+ */
+const Repl = z.union([Text, z.object({ text: Text, misto: Text }).strict()]);
+
+const VolbaDoplnku = z
+  .object({
+    text: Text,
+    odpoved: Repl,
+    proc: Text.optional(),
+  })
+  .strict();
+
+export const VolbaDialogu = z
+  .object({
+    /** co student odpoví (tlačítko a jeho řádek v přepisu) */
+    text: Text,
+    /** jak volba stojí v přepisu místo řádku „Ty“ (mlčení: „Mlčíš.“) */
+    scena: Text.optional(),
+    /** popis děje před odpovědí („Sedne si na kraj lůžka…“) */
+    predOdpovedi: Text.optional(),
+    /** odpověď mluvčího: 1 až 3 věty, žádné hodnocení správně/špatně */
+    odpoved: Repl.optional(),
+    /** jiný mluvčí odpovědi (Filozofie přeruší Štěstěnu) */
+    mluvci: Text.optional(),
+    /** řádek „proč“: důvod odpovědi, místo v díle */
+    proc: Text.optional(),
+    /** jedna doplňující otázka u volby („A nic jiného?“); hlubší větvení blok nemá */
+    doplnek: z.object({ replika: Repl, volby: z.array(VolbaDoplnku).min(2).max(4) }).strict().optional(),
+  })
+  .strict()
+  .refine((v) => v.odpoved || v.doplnek || v.predOdpovedi, { message: 'Volba dialogu potřebuje odpověď, doplněk, nebo popis děje.' });
+
+export const UzelDialogu = z
+  .object({
+    /** id uzlu v bloku (malá písmena a pomlčky) */
+    id: Id,
+    /** kdo mluví: jméno, ne jen barva */
+    mluvci: Text,
+    /** popis děje před replikou (nepovinný) */
+    scena: Text.optional(),
+    replika: Repl,
+    volby: z.array(VolbaDialogu).min(2).max(4),
+    /** společná replika po volbě: rozhovor se vrací do jedné linie */
+    navrat: Repl,
+    /** jediný uzel bloku, jehož volba jde do deníku (výchozí false: nic se neukládá) */
+    ukladat: z.boolean().default(false),
+    /**
+     * Připomenutí uložené odpovědi z dřívějšího bloku (závěr rozhovoru): `blok` je id bloku s uzlem ukladat: true,
+     * `uvod` stojí před uloženou odpovědí, `bez` platí, když student nic uloženého nemá.
+     */
+    pripomen: z.object({ blok: Id, uvod: Text, bez: Text }).strict().optional(),
+  })
+  .strict();
+
+export const BlokDialog = z
+  .object({
+    druh: z.literal('dialog'),
+    ...zaklad,
+    uzly: z.array(UzelDialogu).min(1).max(3),
+  })
+  .strict()
+  .refine((b) => b.uzly.filter((u) => u.ukladat).length <= 1, { message: 'Dialog ukládá nejvýš jeden uzel (ukladat: true).' })
+  .refine((b) => new Set(b.uzly.map((u) => u.id)).size === b.uzly.length, { message: 'Id uzlů dialogu se nesmí opakovat.' });
+
+export const Blok = z.union([BlokVolba, BlokUryvek, BlokDialog,BlokZmena, BlokSpor, BlokRoztrid, BlokArgument, BlokNavrat, BlokSerad, BlokKdoRekl, BlokTipni, BlokKde, BlokDoplnit, BlokPary, BlokPravy, BlokSlabe, BlokKdoBy, BlokVideo]);
 
 export type TBlokVolba = z.infer<typeof BlokVolba>;
 export type TBlokZmena = z.infer<typeof BlokZmena>;
 export type TBlokUryvek = z.infer<typeof BlokUryvek>;
+export type TBlokDialog = z.infer<typeof BlokDialog>;
+export type TUzelDialogu = z.infer<typeof UzelDialogu>;
+export type TVolbaDialogu = z.infer<typeof VolbaDialogu>;
 export type TVetaUryvku = z.infer<typeof VetaUryvku>;
 export type TBlokSpor = z.infer<typeof BlokSpor>;
 export type TBlokRoztrid = z.infer<typeof BlokRoztrid>;

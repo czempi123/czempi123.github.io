@@ -30,3 +30,20 @@ Krok P6 větve celek-12: podklady celku 12 „Kde je štěstí, když o všechno
 
 4. Pak se zastav a napiš mi krátce, co podklady přinesly, nad čím jsi váhal a co rozhodnout; přilož hotový prompt dalšího kroku s modelem a úsilím.
 ```
+
+## Zadání K1: blok Dialog (provedeno 7. 12. 2026)
+
+Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta`. Pusť v novém chatu v Projektu Atlas filozofie; nemusí čekat na V.
+
+```text
+Krok K1 větve celek-12: nový blok Dialog pro cestu 12 „Kde je štěstí, když o všechno přijdu?“. Pracuj přímo v repozitáři na mém Macu (/Users/vojtechczempka/Atlas). Použij skill atlas-komponenta (a atlas-psani u textů ukázky). Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. git switch celek-12, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, z plánu větve docs/plany/celek-12.md tabulku kroků, Po P6 a Co rozhodnout po P6 (s mými odpověďmi; když v repozitáři nejsou, vezmi je z Projektu Claude), z docs/podklady/celek-12.md oddíl b (místa Útěchy, Osnova scénáře Dialogu a Co musí blok Dialog umět) a oddíl g. Z docs/design.md jen oddíly, které skill pro nový blok jmenuje. Jako vzor ostrova s volbou a bez ukládání stačí src/components/ostrovy/Uryvek.svelte, bloky/Uryvek.astro a ukázka src/content/bloky/dilna-volba-bez-ukladani.yaml.
+
+1. Postav blok Dialog podle devíti požadavků v podkladech (oddíl b › Co musí blok Dialog umět): uzel s mluvčím, volitelným citátem s místem a 2 až 4 volbami; odpověď mluvčího s volitelným „proč“; návrat do jedné linie; volitelná doplňující otázka u volby; 1 až 3 uzly v bloku; nový uzel až po volbě, přepis zůstává, „Odpovědět jinak“; výchozí ukladat: false, ukládá jen výslovně označený uzel a závěrečný uzel umí ukázat uloženou odpověď z dřívějšího bloku; žádné textové pole ani animace psaní; přístupnost (skupina tlačítek, zaměření na novou repliku, role="log" a aria-live="polite", omezený pohyb, mluvčí jménem, ne jen barvou). Schéma dat v YAML se zod schématem, blok Astro a ostrov Svelte, styl redesignu (tokeny v src/styles/).
+2. Ukázka v dílně: src/content/bloky/dilna-dialog.yaml s kroky 1 a 3 osnovy (Návštěva, Co je člověk?) podle podkladů; repliky převyprávěné z Útěchy, citáty jen z tabulky míst. Druhá ukázka se závěrečným uzlem, který připomene uloženou odpověď.
+3. Testy v Playwrightu (volba, návrat, Odpovědět jinak, klávesnice, uložení jen označeného uzlu, nic v deníku z neoznačených) a kontrola dat; snímky 390 a 1440 px ve světlém i tmavém režimu (node scripts/snimky-prvek.mjs), prohlédni je. Po přidání bloku restartuj náhled podle CLAUDE.md.
+4. Pravidla nového bloku zapiš do reference skillu atlas-cesta (bloky) a jednou větou do docs/pouceni/bloky-a-data.md se značkou domova.
+5. Do plánu větve přidej oddíl Po K1 (co je hotové, nad čím jsi váhal, co by šlo jinak), uprav tabulku kroků, přidej zadání K2 v plném znění a zadání K1 přesuň do docs/archiv/zadani/celek-12.md. Dotčené testy, pak celé npm test po částech. Commit v celek-12, česky a stručně. Na GitHub nic neposílej. V Projektu Claude aktualizuj docs/plany/celek-12.md.
+6. Pak se zastav a napiš mi krátce, co je hotové, nad čím jsi váhal a co rozhodnout; přilož snímky a hotový prompt dalšího kroku (K2) s modelem a úsilím.
+```

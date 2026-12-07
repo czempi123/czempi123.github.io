@@ -31,6 +31,9 @@ async function odpovez(blok) {
   if (await tl('Tohle je můj tah').count()) {
     await blok.locator('.karta').nth(1).click();
     await tl('Tohle je můj tah').click();
+  } else if (await blok.locator('.dialog__volba').count()) {
+    // Dialog: v každém uzlu první volba, dokud rozhovor na nějakou čeká.
+    for (let i = 0; (await blok.locator('.dialog__volba').count()) > 0 && i < 12; i++) await blok.locator('.dialog__volba').first().click();
   } else if (await tl('Tohle je moje věta').count()) {
     // Úryvek s otázkou: první věta, důvod přeskočit, odkrýt odpovídající věty.
     await blok.locator('.veta').first().click();
