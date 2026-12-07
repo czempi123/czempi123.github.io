@@ -38,7 +38,7 @@ Revize celého hotového webu třemi čočkami, o které autor požádal: `awwwa
 4. **Opraveno · Prázdný deník končil podtrženým odkazem.** Hlavní tlačítko jako na Domů (stav „prázdno“ je začátek, ne slepá ulička).
 5. **Navrženo · Hierarchie nadpisů.** V krocích cest, na medailoncích a na stránkách úvodů stojí nadpis bloku (`h3`) hned pod `h1` bez `h2` (144 výskytů). Čtečka obrazovky skok ohlásí; axe ho jako „best practice“ v testech nehlídá. Bloky mají `h3` napevno ve 32 souborech, proto oprava patří do vlastního kroku (zadání níž).
 6. **Ponecháno · Široký pás Lidé a mini mapa na stránce období** s jedním člověkem a jedním místem (Středověk). S celky 12 až 15 se zaplní.
-7. **Opraveno v první vlně:** hlavička Domů, rozcestník, obálka a Kam dál přehledu cesty, natočení ležících karet v Klidném režimu (`docs/plany/design-pruchod.md`).
+7. **Opraveno v první vlně:** hlavička Domů, rozcestník, obálka a Kam dál přehledu cesty, natočení ležících karet v Klidném režimu (`docs/archiv/plany/design-pruchod.md`).
 
 ## Co jsme ze skillů vědomě nevzali
 

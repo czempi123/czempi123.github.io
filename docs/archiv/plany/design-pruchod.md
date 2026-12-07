@@ -6,7 +6,7 @@ Doladění hotového vzhledu před celkem 12, ne přestavba (zadání autora 4. 
 | --- | --- | --- |
 | D1 | Prohlídka Domů, přehledu cesty, kroku, profilu Augustina, Středověku a Otázek na 390 a 1440 px, den i noc | hotovo 5. 12. 2026 |
 | D2 | Úpravy (níž) a testy | hotovo 5. 12. 2026 |
-| D3 | Schválení autorem a sloučení do `main` | čeká na autora |
+| D3 | Schválení autorem a sloučení do `main` | schváleno a sloučeno 7. 12. 2026 |
 
 ## Co se změnilo
 

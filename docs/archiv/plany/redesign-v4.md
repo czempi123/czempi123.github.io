@@ -10,7 +10,7 @@ Systematický redesign vzhledu po prvcích, ne po stránkách (zadání R6 v `do
 | 4 | Stránky se snímky před a po | hotovo 5. 12. 2026 |
 | 5 | Kontrola, testy, referenční snímky, zápis | hotovo 5. 12. 2026 |
 | R7 | Dokončení redesignu celého webu: rám aktivity, profil, medailonek, období, otázka, deník, úvody, telefon | hotovo 5. 12. 2026 |
-| 6 | Schválení autorem a sloučení | čeká na autora |
+| 6 | Schválení autorem a sloučení | schváleno a sloučeno 7. 12. 2026 |
 
 ## Vizuální jazyk
 
