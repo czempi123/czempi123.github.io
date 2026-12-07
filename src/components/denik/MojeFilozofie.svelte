@@ -48,7 +48,7 @@
   </div>
   {#if prehled.length === 0}
     <p class="mf-prazdna">Tady se poskládá, co si myslíš o velkých otázkách: tvoje první odpověď, ta dnešní a kdo z filozofů stál s tebou. Zatím tu nic není.</p>
-    {#if prvniCesta}<p class="t-ovladani netisk"><a href={prvniCesta.adresa}>Začít cestou {prvniCesta.nazev}</a></p>{/if}
+    {#if prvniCesta}<p class="t-ovladani netisk"><a class="cin" href={prvniCesta.adresa}>Začít cestou {prvniCesta.nazev}</a></p>{/if}
   {:else}
     <ol class="mf-otazky">
       {#each prehled as o (o.slug)}
@@ -176,7 +176,7 @@
   .mf-odpurce { display: grid; grid-template-columns: 56px 1fr; gap: var(--s-3); align-items: start; margin-top: var(--s-2); }
   .mf-jmeno { margin: 6px 0 0; font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-ovladani-l); }
   .mf-kde { margin: var(--s-1) 0 0; font-family: var(--font-sans); font-size: var(--fs-popisek); color: var(--ink-2); }
-  .mf-duvod { margin: var(--s-2) 0 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+  .mf-duvod { margin: var(--s-2) 0 0; font-size: var(--fs-listek); line-height: 1.5; color: var(--ink-2); }
   .mf-upravit { margin: var(--s-4) 0 0; }
   .mf-upravit a { display: inline-flex; align-items: center; min-height: var(--dotyk); }
   @media (max-width: 699px) {

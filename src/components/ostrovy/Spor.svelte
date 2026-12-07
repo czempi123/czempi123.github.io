@@ -376,7 +376,7 @@
     background: var(--list);
     box-shadow: var(--lezi);
     rotate: calc(-1deg * var(--natoceni));
-    font-size: calc(var(--meritko) * 19px);
+    font-size: var(--fs-listek);
     line-height: 1.35;
   }
   .postoj + .postoj { rotate: calc(.8deg * var(--natoceni)); }
@@ -454,14 +454,14 @@
     box-shadow: var(--lezi), inset 0 0 0 2px var(--pero), inset 0 0 0 5px var(--list), inset 0 0 0 6px var(--pero);
     color: var(--pero);
     font-family: var(--font-ruka);
-    font-size: calc(var(--meritko) * 17px);
+    font-size: var(--fs-listek);
     font-weight: 700;
     line-height: 1;
     transform: translate(calc(var(--t) * 100cqw - 23px), calc(var(--y) - 1px));
   }
   :global(.spor--ziva) .mince-pera { transition: transform var(--d-presun) var(--k-papir); }
   .skala__stav { margin: var(--s-1) 0 0; text-align: center; font-family: var(--font-sans); font-size: var(--fs-ovladani); color: var(--ink-2); }
-  .skala__stav strong { font-family: var(--font-ruka); font-size: calc(var(--meritko) * 19px); font-weight: 400; color: var(--pero); }
+  .skala__stav strong { font-family: var(--font-ruka); font-size: var(--fs-listek); font-weight: 400; color: var(--pero); }
 
   .argumenty { margin-top: var(--s-3); outline: none; }
   .argumenty:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
@@ -474,7 +474,7 @@
   .strana { padding: var(--s-4) var(--s-5) var(--s-5); background: var(--list); box-shadow: var(--lezi); }
   .strana > :last-child { margin-bottom: 0; }
   .strana p { font-size: var(--fs-ovladani-l); line-height: 1.55; }
-  @media (min-width: 900px) { .strana p { font-size: calc(var(--meritko) * 19px); } }
+  @media (min-width: 900px) { .strana p { font-size: var(--fs-listek); } }
   .strana__hlava { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-3); }
   .strana__jmeno { margin: 0; font-family: var(--font-sans); font-size: var(--fs-ovladani-l); font-weight: 600; color: var(--p); }
   .posunout { margin: 0 0 var(--s-3); }

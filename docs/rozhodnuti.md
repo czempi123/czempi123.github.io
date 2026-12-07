@@ -6,6 +6,19 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 5. 12. 2026: Systematický redesign (redesign-v4)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Ovládání je výřez z tužšího papíru: obrys tužkou, pod hranou tloušťka kartonu (`--karton`), zvolené zatlačené s obrysem inkoustu 2 px | Měkký neumorfismus neměl hranici 3 : 1 a v noci se tlačítka slévala s papírem; karton papírový styl zesiluje a hranici dává i bez stínu. |
+| Hlavní tlačítko má hranu v barvě období | Hlavní čin patří do doby, ve které student je; tisk z redesign-v3 zůstal jen tady. |
+| Komponenty berou velikost písma ze stupňů (`--fs-titulek`, `--fs-listek`, `--fs-maly`, `--fs-drobny`…), ne v pixelech | 25 různých velikostí (9 až 34 px) dělalo atlas poskládaným; stupně drží jeden hlas a rostou s `--meritko` při promítání. |
+| Vstupy (Mapa a čas, Otázky, Lidé a směry, Můj deník) stojí na Domů hned pod úvodem | Autor: navigace musí být dobrá hned z Domů. |
+| Bez plovoucí průsvitné lišty, velkého jména v patě a obřích čísel | Sklo není papír; čísla a strukturované oddíly autor odmítl u redesign-v3. |
+| Hraní na čtverečkovaném pracovním listu, čtení na čistém listu; deník jako kroužkový sešit; lidé v Době a lidech jako lístky | Krok R7: každá stránka dostala předmět z konceptu stolu místo holých seznamů a rámů; rozdíl čtení a hraní je vidět na první pohled (princip 3 v docs/design.md). |
+| Titulky přímo na papíře, vstupy jako záložky zápisníku, činy jako visačky, nadpisy ve Fraunces, teplejší papír | Autor: „můžeš změnit všechno krom funkčnosti“ a redesign má být celého webu; titul na papíře sjednocuje stránky s Domů, záložky a visačky jsou předměty z konceptu zápisníku místo obecných tlačítek a odkazů. |
+| Titul Domů s osou dějin, busta Sókrata v koláži, papír se zrnem a světlem lampy | Autor po druhé verzi: slabé pozadí, titul „nic moc“, Sókratés divně překrytý; koncept titulu řekne „dlouhé dějiny“ obrazem a obrázky se nepřekrývají. |
+
 ## 5. 12. 2026: Opravy po revizi celku 11 (krok O)
 
 | Rozhodnutí | Důvod |

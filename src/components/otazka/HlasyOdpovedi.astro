@@ -14,13 +14,13 @@ const { hlasy } = Astro.props;
 <ul class="odpovedi">
   {hlasy.map((h) => (
     <li class={`odpoved obdobi-${h.osoba.obdobi}`}>
-      <a class="odpoved__odkaz" href={`#hlas-${h.osoba.id}`}>
+      <a class="odpoved__odkaz lezi-odkaz" href={`#hlas-${h.osoba.id}`}>
         <span class="odpoved__hlava">
           <RazitkoCloveka osoba={h.osoba} velikost={64} />
           <span class="odpoved__jmeno t-ovladani-l">{h.osoba.jmeno}</span>
         </span>
         <span class="odpoved__text" set:html={radek(h.odpoved)} />
-        <span class="odpoved__dal t-ovladani">Proč takhle? <Ikona id="dal" velikost={16} /></span>
+        <span class="odpoved__dal cin">Proč takhle? <Ikona id="dal" velikost={16} /></span>
       </a>
     </li>
   ))}
@@ -34,21 +34,16 @@ const { hlasy } = Astro.props;
     gap: var(--s-3);
     height: 100%;
     padding: 22px 22px 20px;
-    background: var(--list);
-    box-shadow: var(--lezi);
+    --nat: -.6deg;
     color: var(--ink);
     text-decoration: none;
-    rotate: var(--nat, -.6deg);
-    transition: transform var(--d-stisk) var(--k-stisk), rotate var(--d-stisk) var(--k-stisk);
   }
   .odpoved:nth-child(2n) .odpoved__odkaz { --nat: .7deg; }
-  .odpoved__odkaz:hover { rotate: 0deg; transform: translateY(-3px); box-shadow: var(--lezi-zved); }
-  .odpoved__odkaz:hover .odpoved__dal { text-decoration: underline; text-decoration-color: var(--tuzka); text-underline-offset: 0.15em; }
   .odpoved__odkaz:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .odpoved__hlava { display: flex; align-items: center; gap: var(--s-3); }
   .odpoved__jmeno { font-weight: 600; }
   .odpoved__text { font-family: var(--font-serif); font-size: var(--fs-text); line-height: 1.5; }
-  .odpoved__dal { display: inline-flex; align-items: center; gap: var(--s-1); margin-top: auto; color: var(--ink-2); }
+  .odpoved__dal { margin-top: auto; }
   @media (min-width: 700px) {
     .odpovedi { grid-template-columns: 1fr 1fr; }
   }

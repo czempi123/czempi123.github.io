@@ -403,7 +403,7 @@
     rotate: calc(var(--nat, 0deg) * var(--natoceni));
     color: var(--ink);
     font-family: var(--font-serif);
-    font-size: calc(var(--meritko) * 18px);
+    font-size: var(--fs-listek);
     line-height: 1.25;
     text-align: left;
     cursor: grab;
@@ -411,7 +411,7 @@
     -webkit-user-select: none;
     /* Kartu vede prst; stránka se posouvá všude kolem šňůry. */
     touch-action: none;
-    transition: rotate var(--d-stisk) var(--k-stisk), translate var(--d-stisk) var(--k-stisk), box-shadow var(--d-stisk) var(--k-stisk);
+    transition: rotate var(--d-stisk) var(--k-stisk), translate var(--d-stisk) var(--k-stisk);
   }
   @media (hover: hover) { .karta-osy:not([aria-disabled]):hover { translate: 0 -2px; box-shadow: var(--lezi-zved); } }
   .karta-osy:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -421,9 +421,9 @@
   .karta-osy--tazena { z-index: 6; cursor: grabbing; transition: none; }
   .karta-osy[aria-disabled] { cursor: default; }
   /* Napověda pod jménem (revize R): tiskem jako věta proc pod razítkem v Kdo to řekl? */
-  .karta-osy__napoveda { font-family: var(--font-serif); font-size: calc(var(--meritko) * 14px); line-height: 1.35; color: var(--ink-2); text-wrap: pretty; }
+  .karta-osy__napoveda { font-family: var(--font-serif); font-size: var(--fs-drobny); line-height: 1.35; color: var(--ink-2); text-wrap: pretty; }
   /* Roky jsou jen drobný údaj pod jménem (zásada Pointa není paměť). */
-  .karta-osy__rok { font-family: var(--font-sans); font-size: calc(var(--meritko) * 12.5px); font-weight: 500; color: var(--ink-2); }
+  .karta-osy__rok { font-family: var(--font-sans); font-size: var(--fs-popisek); font-weight: 500; color: var(--ink-2); }
   /* Co spojuje sousedy: drobně tiskem v mezeře mezi kartami, na provázku. Tradovaný vztah „· vypráví se“. */
   .osa--vazby .snura { gap: 40px; }
   .vazba-osy {
@@ -460,7 +460,7 @@
     box-shadow: inset 0 0 0 1.5px var(--ink-2);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: var(--fs-popisek);
     font-weight: 700;
     line-height: 1;
   }
@@ -493,6 +493,6 @@
     .osa__otisk { top: -58px; bottom: auto; }
   }
 
-  .zkus { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-2); font-family: var(--font-ruka); font-size: calc(var(--meritko) * 22px); line-height: 1.3; color: var(--ruka); }
+  .zkus { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-2); font-family: var(--font-ruka); font-size: var(--fs-titulek); line-height: 1.3; color: var(--ruka); }
   .zkus__sipka { flex: none; fill: none; stroke: var(--tuzka); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 </style>

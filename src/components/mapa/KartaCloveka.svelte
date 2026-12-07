@@ -333,28 +333,28 @@
 {/if}
 
 <style>
-  .karta { position: relative; display: flex; flex-direction: column; gap: var(--s-3); margin: var(--s-5) var(--s-3) var(--s-5) var(--s-2); padding: var(--s-5) 20px var(--s-5); font-family: var(--font-sans); font-size: 15px; line-height: 1.45; rotate: calc(.4deg * var(--natoceni)); }
+  .karta { position: relative; display: flex; flex-direction: column; gap: var(--s-3); margin: var(--s-5) var(--s-3) var(--s-5) var(--s-2); padding: var(--s-5) 20px var(--s-5); font-family: var(--font-sans); font-size: var(--fs-maly); line-height: 1.45; rotate: calc(.4deg * var(--natoceni)); }
   .karta--prazdna { rotate: none; margin-top: var(--s-3); }
   .karta__hlava { display: flex; align-items: center; gap: var(--s-4); }
   .karta__titul { flex: 1; min-width: 0; }
   .karta__jmeno { font-family: var(--font-serif); font-size: 34px; font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; }
-  .karta--prazdna .karta__jmeno { font-size: 28px; }
-  .karta__zivot { margin: 4px 0 0; font-size: 13px; color: var(--ink-3); font-variant-numeric: lining-nums; }
+  .karta--prazdna .karta__jmeno { font-size: var(--fs-h3); }
+  .karta__zivot { margin: 4px 0 0; font-size: var(--fs-popisek); color: var(--ink-3); font-variant-numeric: lining-nums; }
   .zavrit { display: grid; place-items: center; width: 44px; height: 44px; flex: none; align-self: flex-start; border: 0; border-radius: var(--r-plne); background: none; color: var(--ink-2); cursor: pointer; }
   @media (hover: hover) { .zavrit:hover { background: var(--papir); box-shadow: var(--vtla-mele); } }
-  .karta__kdo { margin: 0; font-family: var(--font-serif); font-size: 18px; line-height: 1.5; }
-  .karta__proc { margin: 0; font-family: var(--font-serif); font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+  .karta__kdo { margin: 0; font-family: var(--font-serif); font-size: var(--fs-listek); line-height: 1.5; }
+  .karta__proc { margin: 0; font-family: var(--font-serif); font-size: var(--fs-listek); line-height: 1.5; color: var(--ink-2); }
   .atribut { border-top: 1px dashed var(--tuzka); border-bottom: 1px dashed var(--tuzka); padding: var(--s-2) 0; }
   .atribut summary { min-height: 32px; font-weight: 600; cursor: pointer; color: var(--p); }
   @media (hover: hover) { .atribut summary:hover { text-decoration: underline; } }
   .atribut p { margin: var(--s-1) 0 0; }
   /* „V roce…“ vtlačené do papíru (plátno .k-box). */
-  .box { padding: var(--s-3) var(--s-4); border-radius: var(--r-ovladani); background: var(--papir); box-shadow: var(--vtla); }
+  .box { padding: var(--s-3) var(--s-4); border-radius: var(--r-ovladani); background: var(--papir); box-shadow: var(--vtla-mele); }
   .box p { margin: 0; }
-  .box__vek { font-family: var(--font-serif); font-size: 18px; line-height: 1.4; }
+  .box__vek { font-family: var(--font-serif); font-size: var(--fs-listek); line-height: 1.4; }
   .box__misto { margin-top: 4px !important; }
-  .box__misto span, .box__cesta { color: var(--ink-2); font-size: 14px; }
-  .box__udalost { margin-top: 4px !important; font-size: 14px; font-weight: 600; }
+  .box__misto span, .box__cesta { color: var(--ink-2); font-size: var(--fs-drobny); }
+  .box__udalost { margin-top: 4px !important; font-size: var(--fs-drobny); font-weight: 600; }
   .nadtitulek { margin: var(--s-2) 0 var(--s-1); font-family: var(--font-sans); font-size: var(--fs-nadtitulek); font-weight: 600; letter-spacing: var(--ls-nadtitulek); text-transform: uppercase; color: var(--ink-2); }
   .vztahy ul { margin: 0; padding: 0; list-style: none; }
   .vztahy li { display: flex; gap: var(--s-2); align-items: flex-start; padding: 5px 0; border-bottom: 1px dashed color-mix(in srgb, var(--tuzka) 60%, transparent); }
@@ -363,13 +363,13 @@
   .cara--znali-se { stroke-dasharray: 1.5 3.5; stroke-linecap: round; }
   .cara--vliv-textem { stroke-dasharray: 6 4; }
   .vztah { display: flex; flex-wrap: wrap; column-gap: 6px; }
-  .vztah__role { font-size: 13px; color: var(--ink-3); }
+  .vztah__role { font-size: var(--fs-popisek); color: var(--ink-3); }
   .vztah__jmeno { padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-decoration-color: var(--p); text-underline-offset: 3px; cursor: pointer; }
-  .vztah__pozn { flex-basis: 100%; font-size: 13px; color: var(--ink-2); }
+  .vztah__pozn { flex-basis: 100%; font-size: var(--fs-popisek); color: var(--ink-2); }
   .zmer__pole { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .zmer select { flex: 1; min-width: 160px; min-height: 44px; padding: 0 10px; border: 0; border-radius: var(--r-ovladani); background: var(--papir); box-shadow: var(--vtla-mele); color: var(--ink); }
-  .zmer__vysledek { margin: var(--s-2) 0 0; font-family: var(--font-serif); font-size: 19px; line-height: 1.3; }
-  .zmer__data { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-3); }
+  .zmer__vysledek { margin: var(--s-2) 0 0; font-family: var(--font-serif); font-size: var(--fs-listek); line-height: 1.3; }
+  .zmer__data { margin: 2px 0 0; font-size: var(--fs-popisek); color: var(--ink-3); }
   .tlacitka { display: flex; gap: var(--s-2); margin-top: var(--s-2); }
   /* Život na mapě (plátno .zastavky): prošlé zastávky plné tužkou, aktuální v inkoustu období, budoucí prázdné.
      Oddíl je umístěný, aby skrytá oblast aria-live (vizualne-skryte, absolutní) zůstala v posuvné kartě;
@@ -401,17 +401,17 @@
   .zastavka--ted .zastavka__bod { width: 14px; height: 14px; border: 0; background: var(--p); }
   .zastavka__misto { font-weight: 600; line-height: 1.25; color: var(--ink-2); }
   .zastavka--ted .zastavka__misto { color: var(--ink); }
-  .zastavka__radek { grid-column: 2; font-size: 13px; line-height: 1.3; color: var(--ink-2); }
+  .zastavka__radek { grid-column: 2; font-size: var(--fs-popisek); line-height: 1.3; color: var(--ink-2); }
   /* Předchozí, Přehrát a Další v jedné řadě: krajní podle textu, Přehrát vyplní zbytek. */
   .zivot__ovladani { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; margin-top: var(--s-2); }
   .zivot__ovladani:not(:has(.zivot__tl--hlavni)) { grid-template-columns: auto auto; justify-content: space-between; }
-  .zivot__tl { gap: 6px; min-width: 0; min-height: 44px; padding: 10px 10px; font-size: 14px; white-space: nowrap; }
+  .zivot__tl { gap: 6px; min-width: 0; min-height: 44px; padding: 10px 10px; font-size: var(--fs-drobny); white-space: nowrap; }
   .zivot__tl--hlavni { overflow: hidden; text-overflow: ellipsis; }
   .zivot__tl--hlavni svg { fill: currentColor; }
   .zivot__vpravo { transform: scaleX(-1); }
   .karta--prazdna section { margin-top: var(--s-2); }
-  .delo { margin: 0; padding: 0 0 0 18px; font-family: var(--font-serif); font-size: 17px; line-height: 1.45; }
-  .prazdna__pokyn { margin: 0 0 var(--s-2); font-size: 14px; color: var(--ink-2); }
+  .delo { margin: 0; padding: 0 0 0 18px; font-family: var(--font-serif); font-size: var(--fs-listek); line-height: 1.45; }
+  .prazdna__pokyn { margin: 0 0 var(--s-2); font-size: var(--fs-drobny); color: var(--ink-2); }
   .zijici { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 0; padding: 0; list-style: none; }
   .zijici button {
     display: grid;
@@ -429,10 +429,10 @@
   }
   @media (hover: hover) { .zijici button:hover { background: var(--papir); box-shadow: var(--vtla-mele); } }
   .zijici__prazdne { width: 30px; height: 30px; margin: 3px; border: 1.5px dashed var(--tuzka); border-radius: 50%; }
-  .zijici__jmeno { font-family: var(--font-serif); font-size: 17px; }
-  .zijici__kde { font-size: 13px; color: var(--ink-3); }
+  .zijici__jmeno { font-family: var(--font-serif); font-size: var(--fs-listek); }
+  .zijici__kde { font-size: var(--fs-popisek); color: var(--ink-3); }
   @media (max-width: 899px) {
     .karta { margin: var(--s-4) var(--s-3); padding: var(--s-5) var(--s-4) var(--s-4); rotate: none; }
-    .karta__jmeno { font-size: 28px; }
+    .karta__jmeno { font-size: var(--fs-h3); }
   }
 </style>

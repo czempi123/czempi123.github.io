@@ -50,36 +50,40 @@
 
 <style>
   .kroky-nadpis { margin: 0 0 var(--s-4); }
-  .seznam { display: grid; margin: 0; padding: 0; list-style: none; }
-  /* Kroky jako řádky v zápisníku: mezi nimi čárkovaná linka tužkou, číslo v kruhu tužkou, prošlý ve vyštípnuté dírce. */
-  .seznam li + li { border-top: 1.5px dashed var(--linka); }
+  /* Kroky jako trasa (redesign-v4): zastávky na čárkované linii tužkou, číslo v kroužku jako razítko zastávky,
+     prošlá zastávka vyštípnutá (zatlačená). */
+  .seznam { position: relative; display: grid; margin: 0; padding: 0; list-style: none; }
+  .seznam::before { content: ""; position: absolute; left: 19px; top: 24px; bottom: 24px; border-left: 2px dashed var(--tuzka); }
   .seznam a {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--s-4);
-    min-height: 56px;
-    padding: var(--s-2) var(--s-2);
-    border-radius: var(--r-ovladani);
+    min-height: 60px;
+    padding: var(--s-2) var(--s-2) var(--s-2) 0;
     color: var(--ink);
     text-decoration: none;
   }
   @media (hover: hover) {
     .seznam a:hover .nazev { text-decoration: underline; text-decoration-color: var(--tuzka); text-decoration-thickness: 1.5px; text-underline-offset: 0.14em; }
+    .seznam a:hover .cislo { box-shadow: inset 0 0 0 2px var(--p); color: var(--p); }
   }
   .cislo {
     flex: none;
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
     border-radius: var(--r-plne);
+    background: var(--papir);
     box-shadow: inset 0 0 0 1.5px var(--tuzka);
     color: var(--ink-2);
-    font-family: var(--font-sans);
-    font-weight: 600;
+    font-family: var(--font-serif);
+    font-size: var(--fs-listek);
+    font-weight: 500;
   }
   .prosel .cislo { background: var(--papir); box-shadow: var(--vtla-hl); color: var(--ink-3); }
-  .nazev { font-size: var(--fs-perex); line-height: 1.3; }
+  .nazev { font-size: var(--fs-titulek); line-height: 1.25; }
   .akce { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); margin-bottom: var(--s-6); }
   .hotovo { margin: 0; }
 </style>

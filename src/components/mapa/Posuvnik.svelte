@@ -211,9 +211,9 @@
   .zije { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.2; color: var(--ink-2); text-align: center; }
   .letopocet {
     flex: 1;
-    font-family: var(--font-ruka);
-    font-size: var(--posuvnik-rok, 21px);
-    font-weight: 700;
+    font-family: var(--font-titul);
+    font-size: var(--posuvnik-rok, 24px);
+    font-weight: 500;
     line-height: 1;
     color: var(--p);
     text-align: center;
@@ -311,7 +311,8 @@
   }
   /* Drážka vtlačená do papíru (plátno .rozsah) a jezdec jako razítko: plocha vystoupí, dva kruhy v inkoustu období. */
   .stopa { position: absolute; left: 0; right: var(--s-4); bottom: 4px; height: 36px; touch-action: none; cursor: pointer; }
-  .stopa__draha { position: absolute; left: 0; right: 0; top: 11px; height: 14px; border-radius: var(--r-plne); background: var(--papir); box-shadow: var(--vtla); }
+  /* Dráha jako papírové pravítko z kartonu (redesign-v4): ryska po malém kroku, delší po pěti, obrys tužkou a hrana kartonu. */
+  .stopa__draha { position: absolute; left: 0; right: 0; top: 9px; height: 18px; border-radius: 3px; background-color: var(--list); background-image: repeating-linear-gradient(90deg, var(--tuzka) 0 1px, transparent 1px 50px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--tuzka) 70%, transparent) 0 1px, transparent 1px 10px); background-size: 100% 9px, 100% 5px; background-position: 0 100%, 0 100%; background-repeat: no-repeat; box-shadow: 0 0 0 1px var(--tuzka), 1.5px 2px 0 0 var(--karton); }
   .stopa__uplynulo { display: none; }
   .jezdec {
     position: absolute;

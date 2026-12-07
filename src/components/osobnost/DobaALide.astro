@@ -93,7 +93,7 @@ const TYP_CARY: Record<TVztah['typ'], string> = { ucitel: 'plna', 'znali-se': 't
         <ul class="lide">
           {s.lide.map((v) => (
             <li>
-              <RazitkoCloveka osoba={v.druhy} velikost={72} />
+              <RazitkoCloveka osoba={v.druhy} velikost={60} />
               <span class="lide__text">
                 <span class="lide__jmeno">{odkaz(v.druhy.id) ? <a class="jmeno-odkaz" href={odkaz(v.druhy.id)}>{v.druhy.jmeno}</a> : v.druhy.jmeno}</span>
                 <span class="t-popisek">
@@ -132,10 +132,20 @@ const TYP_CARY: Record<TVztah['typ'], string> = { ucitel: 'plna', 'znali-se': 't
   .doba__vystrizek { padding: 10px; rotate: calc(.6deg * var(--natoceni)); }
   .doba__dva { margin-top: var(--s-7); }
   .doba__vztahy { display: grid; gap: var(--s-6); margin-top: var(--s-8); }
+  /* Lidé jako lístky s razítkem (redesign-v4, R7): kdo má stránku, má lístek celý klikací (odkaz se jménem se roztáhne
+     přes lístek) a po najetí se lístek zvedne; kdo stránku nemá, leží tiše bez stínu. */
   .lide { display: flex; flex-direction: column; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
-  .lide li { display: flex; align-items: center; gap: var(--s-4); }
+  .lide li { position: relative; display: flex; align-items: center; gap: var(--s-4); padding: 10px 14px 10px 10px; background: color-mix(in srgb, var(--list) 55%, transparent); outline: 1px dashed color-mix(in srgb, var(--tuzka) 50%, transparent); outline-offset: -1px; }
+  .lide li:has(.jmeno-odkaz) { background: var(--list); outline: 0; box-shadow: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), var(--lezi); transition: transform var(--d-stisk) var(--k-stisk); }
+  .lide .jmeno-odkaz { text-decoration: none; }
+  .lide li:nth-child(2n):has(.jmeno-odkaz) { rotate: calc(.4deg * var(--natoceni)); }
+  .lide li:nth-child(2n+1):has(.jmeno-odkaz) { rotate: calc(-.3deg * var(--natoceni)); }
+  @media (hover: hover) { .lide li:has(.jmeno-odkaz):hover { rotate: 0deg; transform: translateY(-2px); box-shadow: 0 0 0 1.5px var(--ink), 3px 5px 0 0 var(--karton), var(--lezi-zved); } }
+  .lide .jmeno-odkaz::after { content: ""; position: absolute; inset: 0; }
+  .lide .jmeno-odkaz:focus-visible { outline: none; }
+  .lide li:has(.jmeno-odkaz:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
   .lide__text { display: flex; flex-direction: column; }
-  .lide__jmeno { font-size: 19px; line-height: 1.3; }
+  .lide__jmeno { font-family: var(--font-titul); font-size: var(--fs-titulek); line-height: 1.2; }
   .lide__text .t-popisek { color: var(--ink-2); }
   .cara { display: inline-block; width: 22px; margin-right: 6px; vertical-align: middle; border-top: 2px solid var(--ink-2); }
   .cara--teckovana { border-top-style: dotted; }
@@ -143,8 +153,12 @@ const TYP_CARY: Record<TVztah['typ'], string> = { ucitel: 'plna', 'znali-se': 't
   .cara--vlnovka { border-top-style: double; border-top-width: 3px; }
   .navazovali { margin-top: var(--s-7); }
   .navazovali ul { margin: 0; padding: 0; list-style: none; }
-  .navazovali li { display: flex; flex-wrap: wrap; align-items: baseline; row-gap: var(--s-1); padding: var(--s-2) 0; border-bottom: 1px solid var(--linka); font-size: 19px; }
+  .navazovali li { display: flex; flex-wrap: wrap; align-items: baseline; row-gap: var(--s-1); padding: var(--s-2) 0; border-bottom: 1px solid var(--linka); font-size: var(--fs-listek); }
   .sipka { margin: 0 var(--s-2); color: var(--p); font-family: var(--font-sans); }
+  /* Řetěz Kdo navazoval: jména se stránkou jako malé visačky z kartonu, ten, o kom stránka je, tučně. */
+  .navazovali .jmeno-odkaz { padding: 3px 10px 4px; border-radius: 3px 7px 7px 3px; background: var(--listek); box-shadow: 0 0 0 1px var(--tuzka), 1.5px 2px 0 0 var(--karton); text-decoration: none; }
+  @media (hover: hover) { .navazovali .jmeno-odkaz:hover { box-shadow: 0 0 0 1.5px var(--ink), 2px 3px 0 0 var(--karton); } }
+  .navazovali li { border-bottom-style: dashed; border-bottom-color: var(--tuzka); }
   .ja { font-weight: 600; }
   /* Odkaz na stránku člověka: tenké podtržení v barvě období, text zůstává inkoustový, takže je tišší
      než nadpis. Inline-block s 2px nahoře a dole dá cíl dotyku aspoň 24 px (19 px × 1,3). */

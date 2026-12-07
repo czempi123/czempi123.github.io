@@ -2,7 +2,6 @@
 // Otázky: deset velkých otázek atlasu a cesty, které k nim vedou.
 import { getCollection } from 'astro:content';
 import Zakladni from '../../layouts/Zakladni.astro';
-import Ikona from '../../components/ui/Ikona.astro';
 import CestaKarta from '../../components/cesta/CestaKarta.astro';
 import { maStranku } from '../../lib/otazky';
 import { cestyOtazky } from '../../lib/vstupy';
@@ -17,22 +16,20 @@ const cesty = (await getCollection('cesty')).map((c) => ({ slug: c.id, ...c.data
       <a class="uvodni" href="/co-je-filozofie/">
         <span class="t-nadtitulek uvodni__nad">Na začátek</span>
         <span class="uvodni__nazev">Co je filozofie?</span>
-        <Ikona id="dal" velikost={20} />
       </a>
       <a class="uvodni uvodni--druhy" href="/argumentacni-klamy/">
         <span class="t-nadtitulek uvodni__nad">Do každého sporu</span>
         <span class="uvodni__nazev">Argumentační klamy a manipulace</span>
-        <Ikona id="dal" velikost={20} />
       </a>
     </header>
     <ol class="otazky">
       {otazky.map((o) => (
-        <li id={o.id}>
+        <li id={o.id} class:list={['otazka', { 'otazka--bez': !maStranku(o.data) }]}>
           <span class="cislo t-letopocet">{o.data.cislo}</span>
           <span class="text">
             {maStranku(o.data)
-              ? <a class="t-h3" href={`/otazka/${o.id}/`}>{o.data.otazka}</a>
-              : <span class="t-h3">{o.data.otazka}</span>}
+              ? <a class="otazka__nazev" href={`/otazka/${o.id}/`}>{o.data.otazka}</a>
+              : <span class="otazka__nazev">{o.data.otazka}</span>}
             <span class="t-popisek">{o.data.disciplina}</span>
             {cestyOtazky(o.data.cislo, cesty).length > 0 && (
               <ul class="cesty" aria-label={`Cesty k otázce ${o.data.cislo}`}>
@@ -54,23 +51,37 @@ const cesty = (await getCollection('cesty')).map((c) => ({ slug: c.id, ...c.data
   /* Úvod jako lístek k vzetí, ne rámeček. */
   .uvodni {
     display: inline-flex; align-items: center; gap: var(--s-3); min-height: var(--dotyk); margin-top: var(--s-5); padding: 12px 18px;
-    background: var(--listek); box-shadow: var(--lezi); color: var(--ink); text-decoration: none; rotate: calc(-.8deg * var(--natoceni));
+    background: var(--listek); box-shadow: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), var(--lezi); color: var(--ink); text-decoration: none; rotate: calc(-.8deg * var(--natoceni));
     transition: transform var(--d-stisk) var(--k-stisk);
   }
   /* Druhý lístek vedle prvního, natočený na druhou stranu (na telefonu pod ním). */
   .uvodni--druhy { margin-left: var(--s-4); rotate: calc(.6deg * var(--natoceni)); }
   @media (max-width: 699px) { .uvodni--druhy { margin-left: 0; } }
-  .uvodni:hover { transform: translateY(-2px); }
+  @media (hover: hover) { .uvodni:hover { transform: translateY(-2px); box-shadow: 0 0 0 1.5px var(--ink), 3px 5px 0 0 var(--karton), var(--lezi-zved); } }
   .uvodni:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .uvodni__nad { color: var(--ink-2); }
   .uvodni__nazev { font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 600; }
-  /* Otázky jako řádky zápisníku: číslo rukou, linky tužkou, cesty jako lístky s pahýlem (K6). */
-  .otazky { display: grid; gap: 0 var(--s-7); margin: 0; padding: 0; list-style: none; }
-  .otazky > li { display: flex; gap: var(--s-4); align-items: baseline; padding: var(--s-5) 0; border-top: 1px dashed var(--tuzka); }
-  .cislo { flex: none; width: 2ch; font-family: var(--font-ruka); font-size: var(--fs-ruka-l); line-height: 1; color: var(--ink-2); }
+  /* Otázky jako listy na stole (redesign-v4): každá otázka je vytržený list s číslem rukou, otázka velkým písmem
+     a cesty k ní jako lístky s pahýlem. Otázka bez stránky leží čárkovaně, bez stínu. */
+  .otazky { display: grid; align-items: start; gap: var(--s-5) var(--s-5); margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+  /* List otázky se stránkou je z kartonu a celý klikací (odkaz otázky roztažený přes list, cesty leží nad ním). */
+  .otazka { position: relative; display: flex; gap: var(--s-3); align-items: baseline; padding: var(--s-4) var(--s-5) var(--s-5); background: var(--list); box-shadow: var(--lezi); rotate: calc(-.5deg * var(--natoceni)); }
+  .otazka:nth-child(2n) { rotate: calc(.6deg * var(--natoceni)); }
+  .otazka:nth-child(3n) { rotate: calc(-.2deg * var(--natoceni)); }
+  .otazka:not(.otazka--bez) { box-shadow: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), var(--lezi); transition: transform var(--d-stisk) var(--k-stisk); }
+  @media (hover: hover) { .otazka:not(.otazka--bez):hover { box-shadow: 0 0 0 1.5px var(--ink), 3px 5px 0 0 var(--karton), var(--lezi-zved); transform: translateY(-2px); } }
+  a.otazka__nazev::after { content: ""; position: absolute; inset: 0; }
+  a.otazka__nazev:focus-visible { outline: none; }
+  .otazka:has(a.otazka__nazev:focus-visible) { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .cesty { position: relative; z-index: 1; }
+  .otazka--bez { background: transparent; box-shadow: none; outline: 1.5px dashed var(--tuzka); outline-offset: -1.5px; rotate: 0deg; }
+  .cislo { flex: none; width: 2ch; font-family: var(--font-ruka); font-size: var(--fs-titulek); line-height: 1; color: var(--ink-2); }
   .text { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
-  .text > a { color: var(--ink); text-decoration-color: var(--tuzka); text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+  .otazka__nazev { display: block; padding-block: 6px; font-size: var(--fs-titulek); line-height: var(--lh-titulek); letter-spacing: var(--ls-titulek); font-family: var(--font-titul); color: var(--ink); text-decoration: none; text-wrap: balance; }
+  a.otazka__nazev :global(svg) { display: inline-block; margin-left: .25em; vertical-align: .08em; color: var(--ink-3); }
+  .otazka--bez .otazka__nazev { color: var(--ink-2); }
   .text > .t-popisek { color: var(--ink-2); }
-  .cesty { display: flex; flex-wrap: wrap; gap: var(--s-4); margin: var(--s-3) 0 0; padding: 0; list-style: none; }
-  @media (min-width: 900px) { .otazky { grid-template-columns: 1fr 1fr; } }
+  .cesty { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); margin: var(--s-3) 0 0; padding: 0; list-style: none; }
+  @media (min-width: 900px) { .otazky { grid-template-columns: 1fr 1fr; gap: var(--s-5); } }
+  @media (min-width: 1300px) { .otazky { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>

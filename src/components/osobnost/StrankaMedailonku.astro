@@ -9,6 +9,7 @@ import { getCollection } from 'astro:content';
 import Zakladni from '../../layouts/Zakladni.astro';
 import Deska from '../ui/Deska.astro';
 import Ikona from '../ui/Ikona.astro';
+import RazitkoCloveka from '../ui/RazitkoCloveka.astro';
 import Prameny from './Prameny.astro';
 import VstupyOsoby from './VstupyOsoby.astro';
 import DobaALide from './DobaALide.astro';
@@ -86,50 +87,57 @@ const deska = !!(osoba.obrazek || osoba.atribut);
   ]}
 >
   <article class={`osobnost medailonek stranka obdobi-${osoba.obdobi}`} data-navsteva={adresaStranky} data-nazev={osoba.jmeno}>
+    {/* Medailonek jako katalogový lístek (redesign-v4): profil je portrét s deskou, medailonek karta z kartotéky.
+        Na jedné kartě jméno, razítko místa a času, kdo a proč na linkách a v rohu razítko člověka s atributem;
+        cesty a otázky leží pod kartou. Od 1100 px stojí malá hra vedle karty (žádná prázdná pravá půlka; nápad
+        z vlákna sloučení). Deska s obrazem zůstává jen tomu, kdo má obraz. */}
+    <div class="medailonek__uvod">
     <header class:list={['medailonek__hlavicka', { 'medailonek__hlavicka--deska': deska }]}>
-      <div class="medailonek__titulek">
-        <p class="t-nadtitulek nadtitulek">{castiNadtitulku.map((c, i) => <>{i > 0 && ' · '}{c.href ? <a href={c.href}>{c.text}</a> : c.text}</>)}</p>
-        {/* Jméno na vytrženém listu (bez pruhu: medailonek nemá pointu) a razítko místa a času. */}
-        <h1 class="medailonek__h1"><span class="titulek prichod-titulek"><span class="titulek__list"><span class="titulek__jmeno">{osoba.jmeno}</span></span></span></h1>
-        <p class="razitko-mista data">
-          {misto && <b>{misto}</b>}
-          <span>{zivot(osoba)}</span>
-          <a href={adresaObdobi}>období {obdobi.id} · {obdobi.nazev}</a>
-        </p>
-        {/* Kdo a proč: dvě věty z dat. Na telefonu stojí hned pod jménem, aby byly na první obrazovce.
-            Souvislý text medailonku leží na čistém listu (K3 dodatek, bod 1), bez pásky: vedle desky se dvěma
-            páskami by byly na obrazovce tři (odpověď 5 po K3 dodatku). */}
-        <div class="cisty-list jadro-list">
-        <dl class="jadro">
-          <div>
-            <dt class="t-nadtitulek">{zena ? 'Kdo byla' : 'Kdo byl'}</dt>
-            <dd class="jadro__kdo">{nezlomitelne(osoba.kdo)}</dd>
+      <div class="katalog">
+        <span class="katalog__dirka" aria-hidden="true"></span>
+        <div class="medailonek__titulek">
+          <p class="t-nadtitulek nadtitulek">{castiNadtitulku.map((c, i) => <>{i > 0 && ' · '}{c.href ? <a href={c.href}>{c.text}</a> : c.text}</>)}</p>
+          <h1 class="medailonek__h1"><span class="titulek prichod-titulek"><span class="titulek__list"><span class="titulek__jmeno">{osoba.jmeno}</span></span></span></h1>
+          <p class="razitko-mista data">
+            {misto && <b>{misto}</b>}
+            <span>{zivot(osoba)}</span>
+            <a href={adresaObdobi}>období {obdobi.id} · {obdobi.nazev}</a>
+          </p>
+          <div class="jadro-list">
+          <dl class="jadro">
+            <div>
+              <dt class="t-nadtitulek">{zena ? 'Kdo byla' : 'Kdo byl'}</dt>
+              <dd class="jadro__kdo">{nezlomitelne(osoba.kdo)}</dd>
+            </div>
+            <div>
+              <dt class="t-nadtitulek">{zena ? 'Proč si ji pamatujeme' : 'Proč si ho pamatujeme'}</dt>
+              <dd class="jadro__proc">{nezlomitelne(osoba.proc)}</dd>
+            </div>
+          </dl>
           </div>
-          <div>
-            <dt class="t-nadtitulek">{zena ? 'Proč si ji pamatujeme' : 'Proč si ho pamatujeme'}</dt>
-            <dd class="jadro__proc">{nezlomitelne(osoba.proc)}</dd>
-          </div>
-        </dl>
         </div>
+        {deska && <div class="medailonek__deska">
+          {osoba.obrazek ? (
+            <Deska osoba={osoba} osobni>
+              {osoba.atribut && <span class="proc"><span class="vlys" aria-hidden="true"><Ikona sada="atributy" id={osoba.atribut.ikona} velikost={22} /></span><span><strong>Proč {osoba.atribut.nazev}?</strong> {nezlomitelne(osoba.atribut.proc)}</span></span>}
+            </Deska>
+          ) : (
+            <>
+              <div id="deska-osoby" data-deska-osoby><RazitkoCloveka osoba={osoba} velikost={150} popis class="katalog__razitko" /></div>
+              {osoba.atribut && <p class="proc"><span><strong>Proč {osoba.atribut.nazev}?</strong> {nezlomitelne(osoba.atribut.proc)}</span></p>}
+            </>
+          )}
+        </div>}
+      </div>
+      <div class="medailonek__vstupy">
         <VstupyOsoby osoba={osoba} cast="cesty" />
         <VstupyOsoby osoba={osoba} cast="otazky" />
       </div>
-      {/* Deska jen s obrazem nebo atributem: prázdné razítko by vypadalo jako chybějící obrázek (razítko nikdy nenese iniciálu). */}
-      {deska && <div class="medailonek__deska">
-        {/* Čtverec místo 4 : 5 jako u profilu: vedle jména a dvou vět by vysoká deska nechala vlevo prázdné místo. */}
-        <Deska osoba={osoba} pomer={osoba.obrazek ? undefined : '1 / 1'} osobni>
-          {osoba.atribut && (
-            <span class="proc">
-              {osoba.obrazek && <span class="vlys" aria-hidden="true"><Ikona sada="atributy" id={osoba.atribut.ikona} velikost={22} /></span>}
-              <span><strong>Proč {osoba.atribut.nazev}?</strong> {nezlomitelne(osoba.atribut.proc)}</span>
-            </span>
-          )}
-        </Deska>
-      </div>}
     </header>
 
     {/* Malá hra z dat (herna-v1, K4) stojí nad Dobou a lidmi: mini osa a mapa pod ní by odpověď prozradily. */}
     <HraOsoby osoba={osoba.id} />
+    </div>
 
     <DobaALide osoba={osoba} />
 
@@ -148,33 +156,46 @@ const deska = !!(osoba.obrazek || osoba.atribut);
 </script>
 
 <style>
-  .medailonek__hlavicka { display: grid; gap: var(--s-6); padding-top: var(--s-5); }
-  .nadtitulek { margin: 0 0 var(--s-4); color: var(--p); }
-  /* Směr se stránkou v nadtitulku: odkaz v barvě období; svislá výplň zvětší dotykový cíl a řádek neposune. */
+  .medailonek__hlavicka { display: grid; gap: var(--s-5); padding-top: var(--s-5); }
+  /* Katalogový lístek: list s linkami tužkou a okrajem červenou tužkou, dírka na tyč kartotéky dole uprostřed. */
+  .katalog { position: relative; display: grid; gap: var(--s-5); min-width: 0; max-width: 1040px; padding: var(--s-6) var(--s-6) var(--s-8) calc(var(--s-6) + 22px); background: var(--list) repeating-linear-gradient(transparent 0 31px, color-mix(in srgb, var(--tuzka) 22%, transparent) 31px 32px); background-position: 0 18px; box-shadow: var(--lezi); }
+  .katalog::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--s-6) - 4px); border-left: 1.5px solid color-mix(in srgb, var(--cervena-tuzka) 45%, transparent); }
+  .katalog__dirka { position: absolute; left: 50%; bottom: 16px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: var(--papir); box-shadow: inset 0 1px 3px rgb(60 50 40 / .35), 0 0 0 1px color-mix(in srgb, var(--tuzka) 50%, transparent); }
+  .medailonek__titulek { min-width: 0; }
+  .nadtitulek { margin: 0 0 var(--s-2); color: var(--p); }
   .nadtitulek a { color: inherit; text-underline-offset: 0.2em; padding: 14px 0; }
-  .medailonek__h1 { margin: 0 0 var(--s-5); font: inherit; }
+  .medailonek__h1 { margin: 0 0 var(--s-4); font: inherit; }
   .medailonek__h1 :is(.titulek__list, .titulek__jmeno) { display: block; }
-  .data { margin: 0 0 0 6px; }
+  .data { justify-self: start; margin: 0; }
   .data a { color: inherit; text-underline-offset: 0.18em; }
-  /* List v hlavičce vedle desky: na telefonu bez přesahu k okraji obrazovky (jako kapitola), ať hlavička drží jednu hranu. */
-  .jadro-list { margin: var(--s-6) 0 0; max-width: var(--ctenarsky-sloupec); }
-  .jadro { display: grid; gap: var(--s-4); margin: 0; }
-  .jadro dt { margin-bottom: var(--s-1); color: var(--ink-3); }
-  .jadro dd { margin: 0; }
-  /* „Kdo“ nese stránku jako perex, „proč“ je o stupeň tišší, ale pořád čtecí písmo. */
-  .jadro__kdo { font-size: var(--fs-perex); line-height: var(--lh-perex); }
-  .jadro__proc { font-size: var(--fs-text); line-height: 1.55; }
-  .medailonek__titulek :global(.vstupy-osoby--otazky) { margin-top: var(--s-6); }
-  .medailonek__deska { max-width: 420px; padding-inline: 6px; }
-  .proc { display: flex; gap: 14px; align-items: flex-start; margin-top: var(--s-4); font-family: var(--font-sans); color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+  .jadro-list { margin: var(--s-5) 0 0; max-width: var(--ctenarsky-sloupec); }
+  .jadro { display: grid; gap: 0; margin: 0; }
+  .jadro dt { margin: 0; line-height: 32px; color: var(--ink-3); }
+  .jadro dd { margin: 0; line-height: 32px; }
+  .jadro__kdo { font-size: var(--fs-perex); }
+  .jadro__proc { font-size: var(--fs-listek); }
+  .medailonek__deska { display: flex; flex-direction: column; align-items: center; gap: var(--s-3); max-width: 300px; }
+  .medailonek__deska :global(.katalog__razitko) { rotate: calc(-8deg * var(--natoceni)); }
+  .proc { display: flex; gap: 14px; align-items: flex-start; margin: 0; font-family: var(--font-sans); color: var(--ink-2); font-size: var(--fs-drobny); line-height: 1.45; text-align: left; }
   .proc strong { color: var(--ink); font-weight: 600; }
-  /* Na telefonu je deska bez obrazu jen razítko na papíře: nízká, ať nepřebije jméno a dvě věty nad ní. */
+  .medailonek__vstupy { display: grid; gap: var(--s-4); }
+  .medailonek__vstupy :global(.vstupy-osoby--otazky) { margin-top: 0; }
   @media (max-width: 899px) {
-    .medailonek__deska :global(.deska__plocha) { aspect-ratio: 2 / 1 !important; }
+    .medailonek__h1 :global(.titulek__jmeno) { font-size: clamp(40px, 11.5vw, 56px); }
+    .katalog { padding: var(--s-5) var(--s-4) var(--s-8) calc(var(--s-4) + 18px); }
+    .katalog::before { left: calc(var(--s-4) + 4px); }
+    .medailonek__deska { flex-direction: row; align-items: center; max-width: none; }
+    .medailonek__deska :global(.katalog__razitko) { width: 96px; height: 96px; flex: none; }
   }
   @media (min-width: 900px) {
-    .medailonek__hlavicka--deska { grid-template-columns: 1fr 300px; }
-    .medailonek__hlavicka { align-items: start; gap: 0 var(--s-8); padding-top: var(--s-7); }
-    .medailonek__deska { justify-self: end; width: 100%; }
+    .medailonek__hlavicka { padding-top: var(--s-7); }
+    .medailonek__hlavicka--deska .katalog { grid-template-columns: minmax(0, 1fr) 240px; align-items: start; column-gap: var(--s-6); }
+    .medailonek__hlavicka--deska .medailonek__deska { padding-top: var(--s-6); }
+  }
+  /* Od 1100 px hra vedle karty: karta vlevo, malá hra vpravo nahoře (bez hry karta sama). */
+  @media (min-width: 1100px) {
+    .medailonek__uvod:has(> :nth-child(2)) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); column-gap: var(--s-7); align-items: start; }
+    .medailonek__uvod:has(> :nth-child(2)) > :nth-child(2) { margin-top: calc(var(--s-7) + 30px); }
+    .medailonek__uvod:has(> :nth-child(2)) > :nth-child(2) :global(.blok) { margin-top: 0; }
   }
 </style>

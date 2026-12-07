@@ -110,8 +110,8 @@
     width: 6px;
     background: radial-gradient(circle at 0 50%, var(--papir) 0 2.4px, transparent 2.9px) 0 3px / 6px 10px repeat-y;
   }
-  .sb-pahyl b { font-family: var(--font-serif); font-size: 26px; font-weight: 500; line-height: 1; color: var(--p, var(--ink)); }
-  .sb-pahyl__nazev { margin-top: var(--s-2); font-family: var(--font-serif); font-size: 16px; line-height: 1.2; color: var(--ink); }
+  .sb-pahyl b { font-family: var(--font-serif); font-size: var(--fs-h3); font-weight: 500; line-height: 1; color: var(--p, var(--ink)); }
+  .sb-pahyl__nazev { margin-top: var(--s-2); font-family: var(--font-serif); font-size: var(--fs-maly); line-height: 1.2; color: var(--ink); }
   .sb-pahyl__kdy { margin-top: var(--s-1); color: var(--ink-3); }
   .sb-pahyl:hover .sb-pahyl__nazev { text-decoration: underline; text-decoration-color: var(--tuzka); text-underline-offset: 3px; }
   .sb-pahyl:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }

@@ -604,23 +604,22 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    /* Moře šrafované tužkou: vodorovné tahy po 7 px na papíře listu. */
-    background:
-      repeating-linear-gradient(0deg, color-mix(in srgb, var(--tuzka) 38%, transparent) 0 0.7px, transparent 0.7px 7px),
-      var(--list);
+    /* Redesign-v4 (přehlednost): moře klidným tónem papíru bez šraf, pevnina světlá, jedna vlnka kolem pobřeží. */
+    background: color-mix(in srgb, var(--tuzka) 17%, var(--list));
     font-family: var(--font-sans);
     contain: strict;
   }
   .podklad { position: absolute; inset: 0; width: 100%; height: 100%; }
   .linka { fill: none; stroke: var(--tuzka); stroke-linejoin: round; }
-  .mezera { fill: none; stroke: var(--list); stroke-linejoin: round; }
+  .mezera { fill: none; stroke: color-mix(in srgb, var(--tuzka) 17%, var(--list)); stroke-linejoin: round; }
+  .linka--1, .mezera--1, .linka--2, .mezera--2 { display: none; }
   .linka--1 { stroke-width: calc(30px * var(--k)); opacity: 0.16; }
   .mezera--1 { stroke-width: calc(25px * var(--k)); }
   .linka--2 { stroke-width: calc(19px * var(--k)); opacity: 0.24; }
   .mezera--2 { stroke-width: calc(14.5px * var(--k)); }
   .linka--3 { stroke-width: calc(9px * var(--k)); opacity: 0.34; }
   .mezera--3 { stroke-width: calc(5.5px * var(--k)); }
-  .pevnina { fill: var(--listek); stroke: var(--ink-2); stroke-width: calc(1.2px * var(--k)); stroke-linejoin: round; }
+  .pevnina { fill: var(--list); stroke: var(--ink-2); stroke-width: calc(1.2px * var(--k)); stroke-linejoin: round; }
   .krajina { font-family: var(--font-sans); font-size: calc(11px * var(--k)); font-weight: 500; letter-spacing: 0.18em; fill: var(--ink-3); }
   .krajina--more { font-family: var(--font-serif); font-style: italic; font-size: calc(16px * var(--k)); font-weight: 400; letter-spacing: 0.08em; fill: var(--ink-2); }
   .krajina { transition: opacity var(--d-listek); }
@@ -645,7 +644,7 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    font-size: var(--fs-popisek);
+    font-size: 13px;
     color: var(--ink-2);
     pointer-events: none;
   }
@@ -663,12 +662,12 @@
     z-index: 2;
     /* Zavřený lísteček má šířku z rozmístění (src/lib/mapa-listky.ts), otevřený roste podle jmen. */
     width: var(--w);
-    background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 5%, var(--listek)) 0 9px, var(--listek) 9px);
-    box-shadow: var(--lezi);
-    border-radius: 1px 1px 6px 1px;
-    transform: rotate(calc(var(--r) * var(--natoceni)));
+    /* Redesign-v4: štítek místa jako vlaječka z kartonu (rovně, obrys tužkou, hrana kartonu), ne natočený post-it. */
+    background: var(--list);
+    box-shadow: 0 0 0 1px var(--tuzka), 1.5px 2px 0 0 var(--karton);
+    border-radius: 3px;
+    transform: none;
     transform-origin: 13px 11px;
-    transition: box-shadow var(--d-stisk) var(--k-stisk);
   }
   .listek--vlevo { transform-origin: calc(100% - 13px) 11px; }
   .listek--nahoru { transform-origin: 13px calc(100% - 11px); }
@@ -680,7 +679,8 @@
   .listek--otevren .listek__telo { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 8px, #000 calc(100% - 10px), transparent); mask-image: linear-gradient(180deg, transparent 0, #000 8px, #000 calc(100% - 10px), transparent); }
   .listek--otevren.listek--nahoru .listek__hlava { order: 2; }
   .listek--otevren.listek--nahoru .listek__telo { order: 1; padding-top: 12px; }
-  @media (hover: hover) { .listek:hover { box-shadow: var(--lezi-zved); } }
+  @media (hover: hover) { .listek:hover { box-shadow: 0 0 0 1.5px var(--ink), 2px 3px 0 0 var(--karton); } }
+  .listek--otevren { box-shadow: 0 0 0 1.5px var(--ink), 2px 3px 0 0 var(--karton), var(--lezi-zved); }
   .spendlik {
     position: absolute;
     left: 6px;
@@ -708,9 +708,9 @@
     cursor: pointer;
   }
   .listek--vlevo .listek__hlava { padding: 10px 26px 6px 12px; }
-  .listek__nazev { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-ruka); font-weight: 700; font-size: 17px; line-height: 1.1; white-space: nowrap; }
+  .listek__nazev { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-sans); font-weight: 600; font-size: 14px; line-height: 1.1; white-space: nowrap; }
   .listek--vybrany .listek__nazev { text-decoration: underline; text-decoration-color: var(--p); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-  .listek__pocet { margin-left: auto; font-size: 12px; font-weight: 600; line-height: 1; color: var(--p); }
+  .listek__pocet { margin-left: auto; font-size: 12px; font-weight: 600; line-height: 1; color: var(--ink-3); font-variant-numeric: tabular-nums; }
   .listek__hlava:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .listek__telo { padding: 0 10px 10px 22px; }
   .listek--vlevo .listek__telo { padding: 0 22px 10px 10px; }
@@ -796,7 +796,7 @@
     border-radius: var(--r-plne);
     background: var(--papir);
     box-shadow: var(--vtla-mele);
-    font-size: 13px;
+    font-size: var(--fs-popisek);
     font-weight: 500;
     color: var(--ink);
     cursor: pointer;
@@ -856,8 +856,8 @@
     .meritko { left: 60px; bottom: 18px; font-size: var(--fs-popisek); }
     .listek__hlava { min-height: 44px; padding: 12px 10px 6px 24px; }
     .listek--vlevo .listek__hlava { padding: 12px 24px 6px 10px; }
-    .listek__nazev { font-size: 14px; }
     .listek__clovek { min-height: 44px; font-size: 15px; }
+    .listek__clovek { min-height: 44px; font-size: var(--fs-maly); }
     .listek__odkaz { min-height: 32px; }
     .stin-ovladani { left: 14px; top: 14px; }
     .prepinac-stinu { font-size: 12px; }

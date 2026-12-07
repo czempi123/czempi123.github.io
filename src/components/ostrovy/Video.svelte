@@ -466,7 +466,7 @@
   .video__zdroj { margin: var(--s-3) 0 0; font-family: var(--font-sans); font-size: var(--fs-popisek); color: var(--ink-2); }
   .video__zdroj a { text-decoration-color: var(--tuzka); text-underline-offset: 0.18em; }
   .video__citat { margin: 0 0 var(--s-2); padding: 0 0 0 var(--s-3); border-left: 2px solid var(--p, var(--linka)); }
-  .video__citat p { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: calc(var(--meritko) * 18px); line-height: 1.4; color: var(--ink); }
+  .video__citat p { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: var(--fs-listek); line-height: 1.4; color: var(--ink); }
   .video__udaj { margin-top: 2px; font-family: var(--font-sans); font-size: var(--fs-popisek); color: var(--ink-2); }
 
   /* Prostor na zamyšlení: otázka, tipy klepnutím, pole; zvolený tip má tečku perem a tučný řez. */
@@ -506,7 +506,7 @@
   .video__muj-odhad:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .video__muj { margin: 0 0 var(--s-2); }
   .video__citat--vedle { margin: var(--s-4) 0 var(--s-3); }
-  .video__vazba { font-size: calc(var(--meritko) * 18px); line-height: 1.5; }
+  .video__vazba { font-size: var(--fs-listek); line-height: 1.5; }
   .video__vazba p { margin: 0 0 var(--s-3); }
   .video__jinak { margin-top: var(--s-3); }
   .video__jinak ul { margin: var(--s-3) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s-4); }

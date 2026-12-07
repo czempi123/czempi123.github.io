@@ -63,7 +63,7 @@ const popisZnacky = (r: number) => (r === 0 ? '' : smisena && r < 0 ? `${Math.ab
     top: 0;
     transform: translateX(-50%);
     white-space: nowrap;
-    font-size: 12px;
+    font-size: var(--fs-popisek);
     color: var(--ink-3);
   }
   .osa__radky { margin: 0; padding: 0; list-style: none; }
@@ -78,7 +78,7 @@ const popisZnacky = (r: number) => (r === 0 ? '' : smisena && r < 0 ? `${Math.ab
   .osa__radek--ja { position: relative; z-index: 1; border-bottom-color: transparent; background: var(--listek); box-shadow: var(--lezi-tlak); }
   .osa__jmeno { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); padding: var(--s-1) var(--s-2) var(--s-1) 0; }
   .osa__radek--ja .osa__jmeno { padding-left: var(--s-2); }
-  .jmeno { font-size: 16px; line-height: 1.25; }
+  .jmeno { font-size: var(--fs-maly); line-height: 1.25; }
   .osa__radek--ja .jmeno { font-weight: 600; }
   .osa__draha { position: relative; height: 10px; }
   .osa__pruh {

@@ -127,7 +127,7 @@
     border-left: 1.5px dashed var(--tuzka);
     color: var(--pero);
     font-family: var(--font-ruka);
-    font-size: calc(var(--meritko) * 19px);
+    font-size: var(--fs-listek);
     line-height: 1.4;
     white-space: pre-line;
     overflow-wrap: anywhere;

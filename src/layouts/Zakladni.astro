@@ -64,7 +64,7 @@ const plnyTitulek = titulek === NAZEV_WEBU ? titulek : `${titulek} · ${NAZEV_WE
     {/* Do konce zkoušky se studenty: celý zveřejněný atlas mimo vyhledávače. Po zkoušce smaž tento řádek a vrať původní podmínku `noindex &&` (dílna zůstane mimo vyhledávače). */}
     {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="noindex" />}
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#EFEDE6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#EEE8DA" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1D1B18" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
@@ -219,8 +219,11 @@ const plnyTitulek = titulek === NAZEV_WEBU ? titulek : `${titulek} · ${NAZEV_WE
     </main>
     {!aplikace && (
       <footer class:list={['paticka', 'stranka', 't-popisek', { 'paticka--lista': Astro.slots.has('lista') }]} data-pagefind-ignore>
-        <p>{NAZEV_WEBU} · Vojtěch Czempka · texty a data CC BY-NC-SA 4.0, kód MIT</p>
-        <p><a class="paticka__pojmy" href="/pojmy/">Pojmy</a> · <a class="paticka__ucitel" href="/hodina/nova/">Pro učitele: připravit hodinu</a></p>
+        <div class="paticka__list">
+          <p class="paticka__pozn" aria-hidden="true">Ptej se dál.</p>
+          <p class="paticka__odkazy"><a class="paticka__pojmy cin" href="/pojmy/">Pojmy</a> <a class="paticka__ucitel cin" href="/hodina/nova/">Pro učitele: připravit hodinu</a></p>
+          <p class="paticka__tiraz">{NAZEV_WEBU} · Vojtěch Czempka · texty a data CC BY-NC-SA 4.0, kód MIT</p>
+        </div>
       </footer>
     )}
     {Astro.slots.has('lista') ? <slot name="lista" /> : <SpodniLista sekce={sekce} />}
@@ -244,18 +247,30 @@ const plnyTitulek = titulek === NAZEV_WEBU ? titulek : `${titulek} · ${NAZEV_WE
 <style>
   main { display: block; outline: none; }
   main.aplikace { overflow: hidden; }
+  /* Pata jako tiráž na vytrženém listu (redesign-v4): poznámka rukou, Pojmy a Pro učitele jako visačky, licence drobně. */
   .paticka {
     margin-top: var(--s-9);
-    padding-top: var(--s-5);
     padding-bottom: calc(var(--spodni-lista) + var(--s-6));
-    border-top: 1px solid var(--linka);
     color: var(--ink-3);
   }
+  .paticka__list {
+    display: grid;
+    gap: var(--s-3) var(--s-6);
+    padding: var(--s-6) var(--s-5) var(--s-5);
+    background: var(--list);
+    clip-path: var(--trh);
+    filter: var(--odlep-m);
+  }
   .paticka p { margin: 0; }
-  .paticka__ucitel { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); }
-  .paticka__ucitel:hover { color: var(--ink); }
+  .paticka__pozn { font-family: var(--font-ruka); font-size: var(--fs-ruka-l); line-height: 1; color: var(--ruka); rotate: calc(-2deg * var(--natoceni)); }
+  .paticka__odkazy { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .paticka__odkazy a { min-height: var(--dotyk); }
+  .paticka__tiraz { color: var(--ink-2); }
   @media (min-width: 900px) {
-    .paticka { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--s-5); padding-bottom: var(--s-6); }
+    .paticka { padding-bottom: var(--s-6); }
+    .paticka__list { grid-template-columns: auto 1fr; align-items: center; padding: var(--s-6) var(--s-7) var(--s-5); }
+    .paticka__odkazy { justify-content: flex-end; }
+    .paticka__tiraz { grid-column: 1 / -1; }
   }
   /* Vlastní spodní lišta (krok cesty) je vidět i na notebooku. */
   .paticka--lista, .paticka--lista:is(*) { padding-bottom: calc(var(--spodni-lista) + var(--s-7)); }

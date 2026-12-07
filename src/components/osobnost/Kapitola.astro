@@ -17,7 +17,8 @@ const casti = useky(html);
 const prvni = casti[0]?.druh === 'text' ? casti.shift()!.html : '';
 ---
 <section class:list={['kapitola', { 'kapitola--predmet': predmet }]} id={kotva} aria-labelledby={`${kotva}-titulek`} data-oddil={nazev} data-oddil-cislo={cislo}>
-  <div class="ctenarsky">
+  <div class="ctenarsky kapitola__sloupec">
+    <span class="kapitola__velke-cislo" aria-hidden="true">{cislo}</span>
     <div class="cisty-list kapitola__list">
       <span class="paska paska--mala" aria-hidden="true"></span>
       {predmet && (
@@ -39,6 +40,13 @@ const prvni = casti[0]?.druh === 'text' ? casti.shift()!.html : '';
 
 <style>
   .kapitola { margin: var(--s-9) 0 var(--s-7); }
+  /* Číslo kapitoly jako velká obrysová číslice tužkou v barvě období na okraji vlevo (redesign-v4, jako číslo
+     kroku cesty). Jen kde je okraj: od 1100 px; čtečka má číslo v řádku nad titulkem. */
+  .kapitola__sloupec { position: relative; }
+  .kapitola__velke-cislo { display: none; }
+  @media (min-width: 1100px) {
+    .kapitola__velke-cislo { position: absolute; right: calc(100% + var(--s-5)); top: -.08em; display: block; font-family: var(--font-titul); font-size: calc(var(--meritko) * 150px); line-height: 1; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--p) 55%, transparent); rotate: calc(-4deg * var(--natoceni)); pointer-events: none; user-select: none; }
+  }
   /* Pod deskou osoby se dvěma páskami je první list kapitoly bez pásky: jedna páska na obrazovku (revize R, otázka 1). */
   .kapitola:first-of-type .kapitola__list > .paska { display: none; }
   .kapitola__list { isolation: isolate; }
@@ -48,12 +56,12 @@ const prvni = casti[0]?.druh === 'text' ? casti.shift()!.html : '';
     gap: var(--s-3);
     margin: 0 0 var(--s-3);
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: var(--fs-drobny);
     font-weight: 600;
     line-height: 1.3;
     color: var(--ink-2);
   }
-  .kapitola__cislo b { font-family: var(--font-ruka); font-size: 22px; font-weight: 700; color: var(--p); }
+  .kapitola__cislo b { font-family: var(--font-ruka); font-size: var(--fs-titulek); font-weight: 700; color: var(--p); }
   .kapitola__titulek { margin-bottom: var(--s-6); max-width: 16ch; }
   .kapitola__titulek :global(em) { font-style: inherit; color: inherit; }
   @media (min-width: 900px) { .kapitola__titulek { max-width: 20ch; } }

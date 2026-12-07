@@ -301,7 +301,7 @@
     top: 4px;
     padding-left: 4px;
     border-left: 1px solid var(--linka);
-    font-size: var(--fs-popisek);
+    font-size: 13px;
     line-height: 16px;
     color: var(--ink-3);
     white-space: nowrap;
@@ -332,7 +332,7 @@
     gap: 6px;
     padding: 0 var(--s-2) 0 var(--s-3);
     overflow: hidden;
-    font-size: 13px;
+    font-size: var(--fs-popisek);
     line-height: 1;
     white-space: nowrap;
   }

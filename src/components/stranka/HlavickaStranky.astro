@@ -36,7 +36,7 @@ const nazev = /[.?!…]\**$/.test(titulek.trim()) ? titulek : `${titulek}.`;
           <path class="odtrzeny__s" d={orn.solid} />
           <path class="odtrzeny__l" d={orn.line} />
         </svg>
-        <b>období {o.id}</b><span>{o.kratce}</span>
+        <b>období {o.id}</b>{o.kratce.replace(/\.$/, '') !== titulek.replace(/[.*]+$/, '').trim() && <span>{o.kratce}</span>}
       </p>
     ) : (
       <p class="t-nadtitulek hlavicka-stranky__nad">{nadtitulek}</p>
@@ -93,7 +93,7 @@ const nazev = /[.?!…]\**$/.test(titulek.trim()) ? titulek : `${titulek}.`;
   .odtrzeny__s { fill: currentColor; opacity: .26; }
   .odtrzeny__l { fill: none; stroke: currentColor; stroke-width: 1.4; opacity: .62; }
   .odtrzeny b { font: 600 13px var(--font-sans); }
-  .odtrzeny span { font-size: 20px; line-height: 1.15; }
+  .odtrzeny span { font-size: var(--fs-titulek); line-height: 1.15; }
   @media (min-width: 900px) { .hlavicka-stranky { padding-top: var(--s-7); } }
   @media (max-width: 699px) { .odtrzeny { width: 190px; } }
 </style>

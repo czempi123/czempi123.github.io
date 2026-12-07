@@ -77,8 +77,9 @@ const navraty = JSON.stringify(await g.__navratyTecky);
     z-index: 40;
     /* Tečkovaný papír: u horního okraje sedí na tečky stránky. */
     background-color: var(--papir);
-    background-image: radial-gradient(circle at 1px 1px, var(--tecka) 1.1px, transparent 1.4px);
-    background-size: var(--tecky-krok) var(--tecky-krok);
+    background-image: radial-gradient(circle at 1px 1px, var(--tecka) 1.1px, transparent 1.4px), var(--zrno), var(--svetlo);
+    background-size: var(--tecky-krok) var(--tecky-krok), 240px 240px, 100vw 100vh;
+    background-repeat: repeat, repeat, no-repeat;
     /* Při přechodu mezi stránkami hlavička stojí a otočí se jen list pod ní (global.css › Přechody). */
     view-transition-name: hlavicka;
   }
@@ -124,7 +125,7 @@ const navraty = JSON.stringify(await g.__navratyTecky);
     background: var(--list);
     color: var(--ink);
     font-family: var(--font-serif);
-    font-size: 19px;
+    font-size: var(--fs-listek);
     line-height: 1;
     clip-path: polygon(4% 6%, 30% 0, 62% 5%, 96% 1%, 100% 40%, 95% 72%, 100% 96%, 64% 100%, 34% 94%, 3% 100%, 0 62%, 5% 30%);
     transition: rotate var(--d-stisk) var(--k-stisk), translate var(--d-stisk) var(--k-stisk);
@@ -136,7 +137,7 @@ const navraty = JSON.stringify(await g.__navratyTecky);
     margin-left: 0;
     background: var(--pp);
     color: var(--na-pp);
-    font-size: 21px;
+    font-size: var(--fs-titulek);
     rotate: -6deg;
     translate: 0 -1px;
   }
@@ -170,24 +171,36 @@ const navraty = JSON.stringify(await g.__navratyTecky);
     .hlavicka__vnitrek { gap: var(--s-4); }
     .zpet { display: none; }
     .logo, .logo--se-zpet { display: inline-flex; margin-right: var(--s-3); }
-    .lz { min-width: 23px; height: 30px; padding: 0 4px 2px; font-size: 23px; }
-    .lz1 { min-width: 27px; height: 33px; font-size: 26px; }
-    .vstupy { display: block; flex: 1; min-width: 0; }
-    .vstupy ul { display: flex; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
-    /* Ploché odkazy; aktivní je vtlačený do papíru. */
+    .lz { min-width: 23px; height: 30px; padding: 0 4px 2px; font-size: var(--fs-titulek); }
+    .lz1 { min-width: 27px; height: 33px; font-size: var(--fs-h3); }
+    /* Vstupy jako záložky zápisníku (redesign-v4): lístky papíru visí od horního okraje okna, aktuální stránka
+       je delší záložka v papíru lístku s proužkem v inkoustu období a vtlačeným okrajem, ostatní se po najetí povytáhnou. */
+    .vstupy { display: block; flex: 1; align-self: stretch; min-width: 0; }
+    .vstupy ul { display: flex; align-items: flex-start; gap: 6px; height: 100%; margin: 0; padding: 0; list-style: none; }
     .vstupy a {
+      position: relative;
       display: inline-flex;
-      align-items: center;
-      min-height: var(--dotyk);
-      padding: 10px var(--s-4);
-      border-radius: var(--r-plne);
+      align-items: flex-end;
+      min-height: calc(var(--hlavicka) - 14px);
+      padding: 10px 18px 11px;
+      border-radius: 0 0 9px 9px;
+      background: var(--list);
+      box-shadow: var(--lezi-tlak), inset 0 0 0 1px color-mix(in srgb, var(--tuzka) 45%, transparent);
       color: var(--ink-2);
       text-decoration: none;
       white-space: nowrap;
+      transition: transform var(--d-stisk) var(--k-stisk);
     }
-    .vstupy a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--tuzka); text-underline-offset: 5px; }
-    .vstupy a[aria-current='page'] { background: var(--papir); box-shadow: var(--vtla); color: var(--ink); }
-    .vstupy a[aria-current='page']:hover { text-decoration: none; }
+    @media (hover: hover) { .vstupy a:hover { color: var(--ink); transform: translateY(3px); } }
+    .vstupy a[aria-current='page'] {
+      min-height: calc(var(--hlavicka) - 2px);
+      padding-bottom: 13px;
+      background: var(--listek);
+      box-shadow: var(--lezi), inset 0 0 0 1.5px var(--ink), inset 0 4px 0 0 var(--p, var(--ink));
+      color: var(--ink);
+      font-weight: 600;
+    }
+    @media (hover: hover) { .vstupy a[aria-current='page']:hover { transform: none; } }
     .denik {
       display: inline-flex;
       align-items: center;

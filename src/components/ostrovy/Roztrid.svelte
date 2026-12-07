@@ -345,7 +345,7 @@
     -webkit-user-select: none;
     /* Kartu vede prst; stránka se posouvá všude kolem ní. */
     touch-action: none;
-    transition: rotate var(--d-stisk) var(--k-stisk), box-shadow var(--d-stisk) var(--k-stisk);
+    transition: rotate var(--d-stisk) var(--k-stisk);
   }
   .karta:active, .karta--tazena { rotate: 0deg; box-shadow: var(--lezi-zved); outline: 2px solid var(--pero); outline-offset: 3px; cursor: grabbing; }
   .karta__uchyt { flex: none; fill: var(--tuzka); }
@@ -375,7 +375,7 @@
     padding: var(--s-3) var(--s-3) 34px;
     border-radius: 6px 6px 0 0;
     background: var(--papir);
-    box-shadow: var(--vtla);
+    box-shadow: var(--vtla-mele);
   }
   /* Kapsa čeká na kartu (najetí, tažení nad ní): čárkovaný okraj tužkou uvnitř ústí. */
   .kos__usti::after { content: ''; position: absolute; inset: 5px; border-radius: 4px; border: 1.5px dashed var(--tuzka); opacity: 0; transition: opacity var(--d-stisk) var(--k-stisk); pointer-events: none; }
@@ -443,7 +443,7 @@
     background: transparent;
     color: var(--pero);
     font-family: var(--font-ruka);
-    font-size: calc(var(--meritko) * 19px);
+    font-size: var(--fs-listek);
   }
   .vlastni__pole:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-bottom-color: var(--ink); }
   /* Popisek se na telefonu láme; „Nepovinné“ pak stojí na novém řádku od kraje, ne odsazené. */

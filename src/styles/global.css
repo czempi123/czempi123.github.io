@@ -36,8 +36,11 @@ body {
   min-height: 100vh;
   /* Tečkovaný papír jen v CSS: tečka 1,1 px po 22 px (na telefonu 20 px). */
   background-color: var(--papir);
-  background-image: radial-gradient(circle at 1px 1px, var(--tecka) 1.1px, transparent 1.4px);
-  background-size: var(--tecky-krok) var(--tecky-krok);
+  /* Redesign-v4: pod tečkou zrno papíru (SVG šum, stejný ve dne i v noci, tisk ho nemá). */
+  background-image: radial-gradient(circle at 1px 1px, var(--tecka) 1.1px, transparent 1.4px), var(--zrno), var(--svetlo);
+  /* Světlo lampy leží jen nahoře stránky (ne pevně k oknu): pevné pozadí zdražuje každé překreslení a otočení listu. */
+  background-size: var(--tecky-krok) var(--tecky-krok), 240px 240px, 100% 100vh;
+  background-repeat: repeat, repeat, no-repeat;
   color: var(--ink);
   font-family: var(--font-serif);
   font-size: var(--fs-text);
@@ -54,19 +57,21 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 h1, h2, h3, h4 {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-titul);
   font-weight: 400;
   text-wrap: balance;
 }
 
 p { margin: 0 0 var(--s-4); text-wrap: pretty; }
 
+/* Odkaz v textu (redesign-v4): podtržení tužkou (3 : 1), po najetí inkoustem a silnější; barva textu se nemění. */
 a {
   color: inherit;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-decoration-color: var(--tuzka);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
 }
-a:hover { text-decoration-thickness: 2px; }
+a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 
 :focus { outline: none; }
 :focus-visible {
@@ -80,7 +85,13 @@ a:hover { text-decoration-thickness: 2px; }
 /* Typografické třídy podle tokenů */
 .t-h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--ls-h1); }
 .t-h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); }
-.t-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+.t-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); }
+.t-display { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--ls-display); }
+/* Redesign-v4: titulek karty a lístku, text lístku, malý a drobný text (místo velikostí v pixelech v komponentách). */
+.t-titulek { font-size: var(--fs-titulek); line-height: var(--lh-titulek); letter-spacing: var(--ls-titulek); }
+.t-listek { font-size: var(--fs-listek); line-height: var(--lh-listek); }
+.t-maly { font-size: var(--fs-maly); line-height: var(--lh-maly); }
+.t-drobny { font-family: var(--font-sans); font-size: var(--fs-drobny); line-height: var(--lh-drobny); }
 .t-perex { font-size: var(--fs-perex); line-height: var(--lh-perex); color: var(--ink-2); }
 .t-ovladani-l { font-family: var(--font-sans); font-size: var(--fs-ovladani-l); line-height: var(--lh-ovladani-l); font-weight: 600; }
 .t-ovladani { font-family: var(--font-sans); font-size: var(--fs-ovladani); line-height: var(--lh-ovladani); font-weight: 500; }
@@ -195,7 +206,7 @@ em, i { font-style: italic; }
   margin: 0;
   padding-top: var(--s-1);
   font-family: var(--font-sans);
-  font-size: calc(var(--meritko) * 13px);
+  font-size: var(--fs-popisek);
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0;
@@ -203,12 +214,12 @@ em, i { font-style: italic; }
   color: var(--p);
 }
 .blok__nadtitulek::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--p); }
-.blok__nazev { margin: 0; font-family: var(--font-serif); font-size: calc(var(--meritko) * 28px); font-weight: 400; line-height: 1.15; }
+.blok__nazev { margin: 0; font-family: var(--font-serif); font-size: var(--fs-h3); font-weight: 400; line-height: 1.15; }
 .blok__mince { display: flex; flex: none; gap: var(--s-1); }
 /* Zadání: scéna a otázka. Bez názvu je otázka nadpisem rámu (t-h3), s názvem menší. */
-.blok__scena { margin: 0 0 var(--s-3); font-size: calc(var(--meritko) * 19px); line-height: 1.55; color: var(--ink-2); }
+.blok__scena { margin: 0 0 var(--s-3); font-size: var(--fs-listek); line-height: 1.55; color: var(--ink-2); }
 .blok__otazka { margin: 0 0 var(--s-5); }
-.blok__nazev ~ .blok__otazka, .blok__otazka--mala { font-size: calc(var(--meritko) * 21px); line-height: 1.4; letter-spacing: 0; }
+.blok__nazev ~ .blok__otazka, .blok__otazka--mala { font-size: var(--fs-titulek); line-height: 1.4; letter-spacing: 0; }
 .blok__plocha { margin-top: 20px; }
 /* Pole na psaní: studentova ruka (bod 3). Kalam v barvě pera na linkách, spodní linka tužkou (3 : 1). */
 .blok__pole {
@@ -225,7 +236,7 @@ em, i { font-style: italic; }
   background-attachment: local;
   color: var(--pero);
   font-family: var(--font-ruka);
-  font-size: calc(var(--meritko) * 19px);
+  font-size: var(--fs-listek);
   line-height: var(--radek-pole);
   resize: vertical;
 }
@@ -236,7 +247,7 @@ em, i { font-style: italic; }
 .blok__pole:disabled::placeholder { color: var(--ink-3); -webkit-text-fill-color: var(--ink-3); }
 .blok__popis { display: block; margin-bottom: var(--s-2); font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 500; color: var(--ink-2); }
 /* Co student napsal nebo zvolil, ukázané po tahu: jeho perem. */
-.blok__ruka { font-family: var(--font-ruka); font-size: calc(var(--meritko) * 19px); line-height: 1.4; color: var(--pero); }
+.blok__ruka { font-family: var(--font-ruka); font-size: var(--fs-listek); line-height: 1.4; color: var(--pero); }
 .blok__akce { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-4); }
 /* Tlačítka podle design systému: hlavní na plném inkoustu, vedlejší vystouplé, tiché podtržené tužkou;
    vrstvy stínu (najetí, stisk) dává oddíl Vrstvy stínu níž, zakázané je čárkované tužkou. */
@@ -273,7 +284,7 @@ em, i { font-style: italic; }
 .blok__tl--tiche:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 /* Zpětná vazba: lístek s páskou tiskem (Newsreader, ne Kalam: má dvě až tři věty). Rozloží se při vložení
    (.rozlozit), jen po činu studenta; po obnovení stránky leží rovnou. */
-.blok__vazba { margin-top: var(--s-5); font-size: calc(var(--meritko) * 19px); line-height: 1.5; color: var(--ink-2); }
+.blok__vazba { margin-top: var(--s-5); font-size: var(--fs-listek); line-height: 1.5; color: var(--ink-2); }
 .blok__vazba p { margin: 0 0 var(--s-3); }
 .blok__vazba > :last-child, .blok__vazba > astro-slot > :last-child { margin-bottom: 0; }
 /* Uvnitř jiného přilepeného papíru (myšlenka, Zkus to žít, lístek): lepicí lístek v barvě období bez pásky (Po K3).
@@ -302,11 +313,48 @@ em, i { font-style: italic; }
 .blok__filozof { display: flex; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-2); }
 .blok__filozof .blok__zpetna-titulek { margin: 0; }
 .blok-sloupec { max-width: 960px; }
+/* Rám aktivity jako pracovní list (redesign-v4, R7): samostatný blok leží na stole jako čtverečkovaný list
+   (čtení je na čistém listu, hraní na čtverečkovaném), rodina aktivit je štítek v papíru období přilepený přes horní
+   hranu a pata je oddělená perforací tužkou. Blok uvnitř jiného papíru (myšlenka, lístek) zůstává rámem s rohy. */
+.blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) {
+  --mrizka: color-mix(in srgb, var(--tuzka) 19%, transparent);
+  margin-top: calc(var(--s-7) + 14px);
+  padding: 38px 28px 24px;
+  background-color: var(--list);
+  background-image: linear-gradient(var(--mrizka) 1px, transparent 1px), linear-gradient(90deg, var(--mrizka) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: -1px -1px;
+  background-repeat: repeat;
+  box-shadow: var(--lezi);
+}
+.blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__hlava .blok__nadtitulek {
+  position: absolute;
+  top: -15px;
+  left: 20px;
+  z-index: 2;
+  padding: 5px 16px 7px 14px;
+  background: var(--pp);
+  color: var(--na-pp);
+  font-family: var(--font-ruka);
+  font-size: var(--fs-ruka);
+  font-weight: 700;
+  line-height: 1.2;
+  clip-path: var(--trh);
+  rotate: calc(-1.5deg * var(--natoceni));
+  filter: var(--odlep-m);
+}
+.blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__hlava .blok__nadtitulek::before { background: var(--na-pp); width: 7px; height: 7px; }
+/* Štítek je vytažený přes hranu; hlava si nechá nenulovou výšku, i když v ní nic dalšího není (promítání ji ukazuje). */
+.blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__hlava { min-height: 4px; }
+.blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__pata { padding-top: var(--s-4); border-top: 1.5px dashed var(--tuzka); }
+@media print { .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) { background-image: none; } }
+
 /* Telefon: rám od okraje k okraji (rohové značky u hran obrazovky). Pata s vlastním činem bloku (Tohle je můj tah,
    Porovnat; v patě je tlačítko) drží u spodní hrany nad spodní lištou, v dosahu palce, v jednom řádku se Začít znovu.
    Pata s Kam dál nebo jen se Začít znovu nedrží: další krok nabízí lišta cesty. Rám uvnitř jiného papíru (myšlenka, lístek) zůstává ve svém papíru. */
 @media (max-width: 699px) {
-  .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) { margin-inline: calc(-1 * var(--okraj)); padding: 24px var(--okraj) var(--s-4); }
+  .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) { margin-inline: calc(-1 * var(--okraj)); padding: 34px var(--okraj) var(--s-4); }
+  .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__hlava .blok__nadtitulek { left: var(--okraj); }
   .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__pata:has(> .blok__pata-hlavni > button) {
     position: sticky;
     bottom: var(--pata-dole, 0px);
@@ -363,7 +411,7 @@ em, i { font-style: italic; }
 /* Lísteček s páskou (KresbaListek.svelte): repliky Kalamem. */
 .kresba .k-listek__papir { fill: var(--listek); }
 .kresba .k-listek__paska { fill: color-mix(in srgb, var(--pp) 55%, transparent); }
-.kresba .k-listek__text { font-family: var(--font-ruka); font-size: 13.5px; fill: var(--ink); }
+.kresba .k-listek__text { font-family: var(--font-ruka); font-size: var(--fs-drobny); fill: var(--ink); }
 /* Posuvník kresby (snippet ovladani): popisek, posuvník s cílem 44 px a řádek „3 z 5 · název stupně“. */
 .kresba .k-posuvnik { font-family: var(--font-sans); font-size: var(--fs-ovladani); }
 .kresba .k-posuvnik label { display: block; font-weight: 600; color: var(--ink); }
@@ -470,18 +518,20 @@ em, i { font-style: italic; }
   border-radius: var(--r-razitko);
   color: var(--p);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: var(--fs-popisek);
   line-height: 1.35;
   rotate: -3deg;
   /* Plátno má 0,92; s ní má období 4 ve dne a 1, 2 a 7 na lístku v noci text pod 4,5 : 1. */
   opacity: .96;
 }
-.razitko-mista :is(b, strong) { font-size: 16px; font-weight: 700; }
+.razitko-mista :is(b, strong) { font-size: var(--fs-maly); font-weight: 700; }
 
 /* Titulek s pruhem: jméno na vytrženém listu a pod ním pruh rukou v papíru období
    (bez období v inkoustu: .bez-obdobi). Na telefonu jméno 56 px a pruh 26 px. */
-.titulek { display: inline-block; max-width: 100%; rotate: calc(-1.2deg * var(--natoceni)); filter: var(--odlep); }
-.titulek__list { padding: 24px 40px 30px; background: var(--list); clip-path: var(--trh); }
+/* Redesign-v4: titul se tiskne přímo na papír stolu ve stupni jména (jako titul Domů), list zůstal jen ke čtení;
+   pruh v papíru období se přelepí pod něj. */
+.titulek { display: inline-block; max-width: 100%; }
+.titulek__list { padding: 0; background: none; }
 .titulek__jmeno {
   margin: 0;
   font-family: var(--font-serif);
@@ -492,7 +542,7 @@ em, i { font-style: italic; }
   color: var(--ink);
   text-wrap: balance;
 }
-.titulek-pruh { display: inline-block; max-width: 100%; margin: -16px 0 0 60px; rotate: calc(1.8deg * var(--natoceni)); filter: var(--odlep); }
+.titulek-pruh { display: inline-block; max-width: 100%; margin: var(--s-2) 0 0 .8em; rotate: calc(-1.5deg * var(--natoceni)); filter: var(--odlep); }
 .titulek-pruh__papir {
   padding: 8px 26px 10px;
   background: var(--pp);
@@ -510,7 +560,6 @@ em, i { font-style: italic; }
    Kontrast se nemění: barvy písma i papíru zůstávají, mění se jen zrno a pokrytí. */
 .titulek__list,
 .titulek-pruh__papir { position: relative; isolation: isolate; }
-.titulek__list::after,
 .titulek-pruh__papir::after {
   content: "";
   position: absolute;
@@ -550,8 +599,7 @@ em, i { font-style: italic; }
 :root[data-theme='dark'] :is(.titulek__list, .titulek-pruh__papir)::after { mix-blend-mode: soft-light; opacity: .5; }
 @media print { .titulek__list::after, .titulek-pruh__papir::after { display: none; } }
 @media (max-width: 699px) {
-  .titulek__list { padding: 12px 18px 16px; }
-  .titulek-pruh { margin: -10px 0 0 26px; }
+  .titulek-pruh { margin: var(--s-2) 0 0 .6em; }
   .titulek-pruh__papir { padding: 6px 16px 8px; }
 }
 
@@ -659,13 +707,66 @@ em, i { font-style: italic; }
 /* Malé vystouplé (Můj deník, zpět, přepínač) a hlavní tlačítko na plném inkoustu. */
 .vystouple--m { --vy-plocha: var(--plocha-m); --vy-stin: var(--vyst-m); }
 .vystouple--ink, .blok__tl--hlavni { --vy-dno: var(--ink); --vy-plocha: var(--ink); --vy-stin: var(--vyst-ink); --vy-zved: var(--zved-ink); --vy-tlak: var(--vtla-ink); color: var(--na-inkoustu); }
+/* Redesign-v4: hrana hlavního tlačítka v barvě období (--p se tu teprve vyhodnotí, proto ne v tokens.css).
+   Bez období je --p inkoust a hrana je tmavě šedá. */
+.vystouple--ink, .blok__tl--hlavni {
+  --hrana-p: color-mix(in srgb, var(--p) 80%, var(--papir));
+  --vy-stin: 3px 3px 0 0 var(--hrana-p), var(--mekky-ink);
+  --vy-zved: 4px 5px 0 0 var(--hrana-p), var(--mekky-ink-zved);
+}
+@media print { .vystouple--ink, .blok__tl--hlavni { --vy-stin: none; --vy-zved: none; } }
+/* Čin (redesign-v4, po připomínce autora): „Vydat se na cestu“, „Vyzkoušet na sobě“, „Pokračovat“ jsou visačky
+   z kartonu. Papír lístku, obrys tužkou, vlevo dírka na provázek, šipka vpravo. Po najetí se visačka zhoupne
+   (natočení násobí --natoceni), po stisku se přitiskne. Jako řádek na kartě, která celá vede jinam, i jako samostatný odkaz. */
+.cin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--s-2);
+  min-height: 40px;
+  padding: 7px 14px 7px 30px;
+  border-radius: 3px 8px 8px 3px;
+  background: var(--listek);
+  box-shadow: 0 0 0 1px var(--tuzka), 1.5px 2px 0 0 var(--karton);
+  font-family: var(--font-sans);
+  font-size: var(--fs-ovladani);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: none;
+  transform-origin: 12px 50%;
+  transition: rotate var(--d-stisk) var(--k-stisk), transform var(--d-stisk) var(--k-stisk);
+}
+.cin::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--papir);
+  box-shadow: inset 0 0 0 1.5px var(--tuzka);
+}
+@media (hover: hover) { :is(a:hover .cin, a.cin:hover) { rotate: calc(-3deg * var(--natoceni)); transform: translateY(-1px); box-shadow: 0 0 0 1.5px var(--ink), 2px 3px 0 0 var(--karton); } }
+:is(a:active .cin, a.cin:active) { rotate: 0deg; transform: translateY(1px); box-shadow: 0 0 0 1.5px var(--ink); }
+a.cin:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Šipka v odkazu a tlačítku ukáže směr: po najetí se posune o 3 px (jen bez omezeného pohybu a mimo Klidný režim). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-klidny]) :is(a, button):hover svg.ikona--sipka,
+  :root:not([data-klidny]) :is(a, button):hover > .sipka { transform: translateX(3px); }
+}
+:is(a, button) :is(svg.ikona--sipka, span.sipka) { transition: transform var(--d-stisk) var(--k-stisk); }
 
 /* Ležící papír, který vede jinam (karta): po najetí se zvedne a srovná, po stisku přitiskne. */
 .lezi-odkaz {
   position: relative;
   isolation: isolate;
   background: var(--list);
-  box-shadow: var(--lezi-tlak);
+  box-shadow: 0 0 0 1.5px var(--ink), var(--lezi-tlak);
   rotate: calc(var(--nat, -.8deg) * var(--natoceni));
   transition: transform var(--d-stisk) var(--k-stisk), rotate var(--d-stisk) var(--k-stisk);
 }
@@ -678,8 +779,10 @@ em, i { font-style: italic; }
   pointer-events: none;
   transition: opacity var(--d-stisk) var(--k-stisk);
 }
-.lezi-odkaz::before { box-shadow: var(--lezi); }
-.lezi-odkaz::after { opacity: 0; box-shadow: var(--lezi-zved); }
+/* Redesign-v4: karta, která vede jinam, je z kartonu jako ovládání (obrys tužkou, hrana kartonu, pod ní ležící stín),
+   takže je klikací už svým tvarem, ne šipkou (autor). Po najetí obrys inkoustem a vyšší hrana. */
+.lezi-odkaz::before { box-shadow: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), var(--lezi); }
+.lezi-odkaz::after { opacity: 0; box-shadow: 0 0 0 1.5px var(--ink), 3px 5px 0 0 var(--karton), var(--lezi-zved); }
 @media (hover: hover) {
   .lezi-odkaz:hover { rotate: 0deg; transform: translateY(-3px); }
   .lezi-odkaz:hover::after { opacity: 1; }
@@ -775,7 +878,7 @@ em, i { font-style: italic; }
   color: var(--p, var(--ink));
   font-family: var(--font-sans);
   /* 19 px tučně je velký text (mez 3 : 1): inkoust období drží i na tmavém rubu karty. */
-  font-size: calc(var(--meritko) * 19px);
+  font-size: var(--fs-listek);
   font-weight: 700;
   letter-spacing: .04em;
   text-transform: lowercase;
@@ -1122,3 +1225,5 @@ html.promitani :is(.citat__nuzky, .nuzky__plna) { display: none; }
 .obdobi-7 .razitko-mista { border: 2px dashed var(--p); outline: 0; letter-spacing: .08em; }
 .obdobi-8 .razitko-mista { border: 2px dotted var(--p); border-radius: 10px; outline: 0; }
 
+/* Titulkové písmo i u tříd stupňů a jména na listu (redesign-v4). */
+:is(.t-display, .t-h1, .t-h2, .t-h3, .titulek__jmeno) { font-family: var(--font-titul); }

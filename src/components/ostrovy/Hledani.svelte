@@ -81,7 +81,7 @@
     border: 0;
     border-radius: var(--r-plne);
     background: var(--papir);
-    box-shadow: var(--vtla);
+    box-shadow: var(--vtla-mele);
     color: var(--ink-3);
     font-family: var(--font-sans);
     font-size: var(--fs-ovladani);
@@ -98,7 +98,7 @@
     background: var(--plocha-m);
     box-shadow: var(--vyst-m);
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: var(--fs-popisek);
     color: var(--ink-2);
   }
   @media (min-width: 900px) {

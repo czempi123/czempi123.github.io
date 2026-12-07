@@ -204,7 +204,7 @@
     padding: 0 .2em;
     vertical-align: baseline;
     border-radius: 3px;
-    box-shadow: var(--vtla);
+    box-shadow: var(--vtla-mele);
     background: var(--plocha);
   }
   .vzkaz__mezera--plna { min-width: 0; margin: 0; background: transparent; box-shadow: none; padding: 0; }
@@ -224,7 +224,7 @@
     border: 0;
     border-radius: 1px;
     color: var(--ink);
-    font-size: calc(var(--meritko) * 21px);
+    font-size: var(--fs-titulek);
     line-height: 1.1;
     rotate: calc(var(--nat, 0deg) * var(--natoceni));
     box-shadow: var(--lezi);
@@ -232,12 +232,12 @@
     user-select: none;
     -webkit-user-select: none;
     touch-action: none;
-    transition: translate var(--d-stisk) var(--k-stisk), box-shadow var(--d-stisk) var(--k-stisk);
+    transition: translate var(--d-stisk) var(--k-stisk);
     /* zubatý okraj ústřižku */
     clip-path: polygon(0 4%, 6% 0, 20% 3%, 38% 0, 55% 4%, 72% 0, 90% 3%, 100% 0, 98% 30%, 100% 62%, 97% 100%, 80% 96%, 62% 100%, 44% 97%, 26% 100%, 9% 96%, 0 100%, 3% 65%, 0 34%);
   }
   .vystrizek--0 { background: var(--list); font-family: var(--font-serif); font-style: italic; }
-  .vystrizek--1 { background: var(--listek); font-family: var(--font-sans); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: calc(var(--meritko) * 17px); }
+  .vystrizek--1 { background: var(--listek); font-family: var(--font-sans); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: var(--fs-listek); }
   .vystrizek--2 { background: var(--plocha); font-family: var(--font-serif); font-weight: 700; }
   @media (hover: hover) { .vystrizek:not(:disabled):hover { translate: 0 -2px; box-shadow: var(--lezi-zved); } }
   .vystrizek:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; clip-path: none; }
@@ -256,6 +256,6 @@
   .kdyby__slovo { font-family: var(--font-sans); font-weight: 700; }
   .kdyby__slovo::after { content: ':'; }
 
-  .zkus { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-2); font-family: var(--font-ruka); font-size: calc(var(--meritko) * 22px); line-height: 1.3; color: var(--ruka); }
+  .zkus { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-2); font-family: var(--font-ruka); font-size: var(--fs-titulek); line-height: 1.3; color: var(--ruka); }
   .zkus__sipka { flex: none; fill: none; stroke: var(--tuzka); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 </style>

@@ -87,7 +87,7 @@
   .vyst-citat__obal { position: relative; flex: 1; display: flex; flex-direction: column; filter: var(--odlep-m); }
   .vyst-citat--paska .vyst-citat__papir { padding-top: 26px; }
   blockquote { margin: 0; }
-  blockquote p { margin: 0 0 var(--s-2); font-family: var(--font-serif); font-size: 19px; line-height: 1.45; color: var(--ink); }
+  blockquote p { margin: 0 0 var(--s-2); font-family: var(--font-serif); font-size: var(--fs-listek); line-height: 1.45; color: var(--ink); }
   .vyst-citat__kde { margin: 0; color: var(--ink-2); }
   .vyst-citat__kde a { color: inherit; display: inline-flex; min-height: 24px; align-items: center; text-decoration-color: var(--tuzka); text-underline-offset: 3px; }
   .vyst-citat__poznamka { margin-top: var(--s-2); }

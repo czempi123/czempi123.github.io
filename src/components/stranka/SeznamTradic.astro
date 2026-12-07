@@ -3,7 +3,6 @@
 // nabozenstvi podle pole `poradi`. Nová tradice se tu objeví sama. Použití v MDX: <SeznamTradic />, nebo s krátkým
 // textem nad kartami: <SeznamTradic>Odstavec…</SeznamTradic>
 import { getCollection } from 'astro:content';
-import Ikona from '../ui/Ikona.astro';
 import { nezlomitelne } from '../../lib/sazba.js';
 
 const tradice = (await getCollection('nabozenstvi')).sort((a, b) => a.data.poradi - b.data.poradi);
@@ -15,11 +14,10 @@ const tradice = (await getCollection('nabozenstvi')).sort((a, b) => a.data.porad
     <ul>
       {tradice.map((t) => (
         <li class={`obdobi-${t.data.obdobi[0]}`}>
-          <a class="karta" href={`/nabozenstvi/${t.id}/`}>
+          <a class="karta lezi-odkaz" href={`/nabozenstvi/${t.id}/`}>
             <span class="t-nadtitulek karta__nad">Náboženství</span>
             <span class="t-h3 karta__nazev">{t.data.nazev}</span>
             <span class="karta__perex">{nezlomitelne(t.data.perex)}</span>
-            <Ikona id="dal" velikost={22} class="karta__sipka" />
           </a>
         </li>
       ))}
@@ -38,13 +36,11 @@ const tradice = (await getCollection('nabozenstvi')).sort((a, b) => a.data.porad
   .karta {
     position: relative; display: flex; flex-direction: column; gap: var(--s-2); height: 100%;
     padding: var(--s-5) var(--s-8) var(--s-5) var(--s-5);
-    background: var(--list); box-shadow: var(--lezi); color: var(--ink); text-decoration: none;
-    transition: transform var(--d-stisk) var(--k-stisk);
+    --nat: 0deg; color: var(--ink); text-decoration: none;
   }
-  .karta:hover { transform: translateY(-3px); box-shadow: var(--lezi-zved); }
   .karta:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .karta__nad { color: var(--p); }
-  .karta__perex { color: var(--ink-2); font-size: 17px; line-height: 1.5; }
+  .karta__perex { color: var(--ink-2); font-size: var(--fs-listek); line-height: 1.5; }
   .karta :global(.karta__sipka) { position: absolute; right: var(--s-5); top: 50%; translate: 0 -50%; color: var(--p); }
   @media (min-width: 900px) { ul { grid-template-columns: repeat(2, 1fr); } }
 </style>

@@ -8,6 +8,6 @@ interface Props {
 }
 const { id, sada = 'ui', velikost = 24, class: trida } = Astro.props;
 ---
-<svg class={trida} width={velikost} height={velikost} aria-hidden="true" focusable="false">
+<svg class:list={[trida, id === 'dal' && 'ikona--sipka']} width={velikost} height={velikost} aria-hidden="true" focusable="false">
   <use href={`/ikony/${sada}.svg#${id}`} />
 </svg>

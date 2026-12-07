@@ -1,0 +1,209 @@
+---
+// Vzorník (redesign-v4, krok 2): všechny vizuální prvky atlasu ve všech stavech na jedné stránce, aby se jazyk
+// dal posoudit naráz ve dne i v noci, na telefonu i notebooku. Najetí a stisk se tu ukazují třídami vz-najeti
+// a vz-stisk (napodobí :hover a :active přes stejné vrstvy stínu), ostatní stavy nesou skutečné atributy.
+import Dilna from '../../layouts/Dilna.astro';
+import Ikona from '../../components/ui/Ikona.astro';
+const frontmatter = {
+  titulek: 'Vzorník',
+  perex: 'Tlačítka, odkazy, karty, pole, štítky, nadpisy a papír ve všech stavech. Co jde zmáčknout, je výřez z tužšího papíru; co se čte, leží.',
+};
+const stavy = [
+  { t: 'Klid', c: '' },
+  { t: 'Najetí', c: 'vz-najeti' },
+  { t: 'Stisk', c: 'vz-stisk' },
+  { t: 'Fokus', c: 'vz-fokus' },
+];
+---
+<Dilna frontmatter={frontmatter}>
+  <section class="ukazka" aria-labelledby="vz-tl">
+    <h2 class="t-h2" id="vz-tl">Tlačítka</h2>
+    <p class="ukazka__popis">Hlavní je inkoust s hranou v barvě období, vedlejší výřez z kartonu s obrysem tužkou, tiché podtržené. Zvolené je zatlačené s obrysem inkoustu a ✓, zakázané čárkované.</p>
+    <div class="vz-mrizka">
+      {stavy.map((s) => (
+        <div class="vz-bunka">
+          <p class="t-popisek vz-stav">{s.t}</p>
+          <button type="button" class:list={['blok__tl blok__tl--hlavni', s.c]}>Zkontrolovat <Ikona id="dal" velikost={18} /></button>
+          <button type="button" class:list={['blok__tl blok__tl--vedlejsi', s.c]}>Porovnat se Sókratem</button>
+          <button type="button" class:list={['blok__tl blok__tl--tiche', s.c]}>Začít znovu</button>
+        </div>
+      ))}
+      <div class="vz-bunka">
+        <p class="t-popisek vz-stav">Zvoleno</p>
+        <button type="button" class="blok__tl blok__tl--vedlejsi" aria-pressed="true">✓ Souhlasím</button>
+        <a class="vystouple vystouple--m vz-male t-ovladani" href="#vz-tl" aria-current="page"><Ikona id="denik" velikost={20} />Můj deník</a>
+      </div>
+      <div class="vz-bunka">
+        <p class="t-popisek vz-stav">Zakázáno</p>
+        <button type="button" class="blok__tl blok__tl--hlavni" disabled>Zkontrolovat</button>
+        <button type="button" class="blok__tl blok__tl--vedlejsi" disabled>Porovnat</button>
+        <button type="button" class="blok__tl blok__tl--tiche" disabled>Začít znovu</button>
+      </div>
+    </div>
+    <h3 class="t-h3 vz-pod">V barvě období</h3>
+    <div class="vz-radek">
+      {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+        <div class={`obdobi-${n}`}><button type="button" class="blok__tl blok__tl--hlavni">Další krok</button></div>
+      ))}
+    </div>
+    <h3 class="t-h3 vz-pod">Malé a ikonové</h3>
+    <div class="vz-radek">
+      <a class="vystouple vystouple--m vz-male t-ovladani" href="#vz-tl"><Ikona id="zpet" velikost={20} />Zpět</a>
+      <a class="vystouple vystouple--m vz-male t-ovladani vz-najeti" href="#vz-tl"><Ikona id="denik" velikost={20} />Můj deník</a>
+      <button type="button" class="vystouple vystouple--m vz-kolecko" aria-label="Klidný režim"><Ikona id="klid" velikost={20} /></button>
+      <button type="button" class="vystouple vystouple--m vz-kolecko" aria-pressed="true" aria-label="Klidný režim zapnutý"><Ikona id="klid" velikost={20} /></button>
+      <button type="button" class="vystouple vystouple--m vz-kolecko vz-najeti" aria-label="Noc"><Ikona id="mesic" velikost={20} /></button>
+    </div>
+    <h3 class="t-h3 vz-pod">Přepínač v drážce</h3>
+    <div class="vz-drazka" role="group" aria-label="Pohled">
+      <button type="button" class="vystouple vystouple--m vz-volba" aria-pressed="true">Zepředu</button>
+      <button type="button" class="vystouple vystouple--m vz-volba">Z boku</button>
+      <button type="button" class="vystouple vystouple--m vz-volba vz-najeti">Shora</button>
+    </div>
+  </section>
+
+  <section class="ukazka" aria-labelledby="vz-odkazy">
+    <h2 class="t-h2" id="vz-odkazy">Odkazy</h2>
+    <p class="vz-text">Sókratés nenapsal ani řádek. Chodil po <a href="#vz-odkazy">athénském tržišti</a> a ptal se lidí na věci, kterým podle sebe rozuměli. Odkaz po najetí: <a class="vz-najeti-odkaz" href="#vz-odkazy">Platónova Obrana</a>.</p>
+    <div class="vz-radek">
+      <a class="blok__tl blok__tl--tiche" href="#vz-odkazy">Vydat se na cestu <Ikona id="dal" velikost={18} /></a>
+      <a class="blok__tl blok__tl--tiche vz-sipka-najeti" href="#vz-odkazy">Rozložit mapu <Ikona id="dal" velikost={18} /></a>
+    </div>
+  </section>
+
+  <section class="ukazka" aria-labelledby="vz-karty">
+    <h2 class="t-h2" id="vz-karty">Karty a lístky</h2>
+    <p class="ukazka__popis">Ležící karta vede jinam: po najetí se srovná a zvedne. Lístek s páskou nese zpětnou vazbu, čistý list text.</p>
+    <div class="vz-karty">
+      <a class="lezi-odkaz vz-karta" href="#vz-karty" style="--nat: -1deg">
+        <span class="t-nadtitulek vz-nad">Mapa a čas</span>
+        <span class="t-titulek vz-kartanazev">Kdo žil kdy a kde <Ikona id="dal" velikost={18} /></span>
+        <span class="t-drobny vz-kartatext">Mapu jsou jen tři, lidé a místa v čase.</span>
+      </a>
+      <a class="lezi-odkaz vz-karta vz-najeti-karta" href="#vz-karty" style="--nat: .8deg">
+        <span class="t-nadtitulek vz-nad">Najetí</span>
+        <span class="t-titulek vz-kartanazev">Otázky <Ikona id="dal" velikost={18} /></span>
+        <span class="t-drobny vz-kartatext">Deset otázek, na které každá doba odpovídá po svém.</span>
+      </a>
+      <span class="lezi-odkaz vz-karta" aria-disabled="true">
+        <span class="t-nadtitulek vz-nad">Připravujeme</span>
+        <span class="t-titulek vz-kartanazev">Renesance</span>
+        <span class="t-drobny vz-kartatext">Zakázaná karta je čárkovaná.</span>
+      </span>
+    </div>
+    <div class="listek-paska vz-listek">
+      <span class="paska paska--nahore" aria-hidden="true"></span>
+      <p class="blok__zpetna-titulek">Tady ti chybí jedna věc</p>
+      <p class="t-listek">Patnáct lidí, kteří souhlasí, může opakovat jedinou domněnku. Co by muselo platit, aby jejich souhlas něco dokazoval?</p>
+    </div>
+  </section>
+
+  <section class="ukazka" aria-labelledby="vz-pole">
+    <h2 class="t-h2" id="vz-pole">Pole a volby</h2>
+    <div class="vz-mrizka">
+      <div class="vz-bunka vz-bunka--siroka">
+        <p class="t-popisek vz-stav">Pole</p>
+        <label class="blok__popis" for="vz-p1">Proč zrovna tahle?</label>
+        <textarea id="vz-p1" class="blok__pole blok__pole--kratke" placeholder="Stačí pár slov."></textarea>
+        <label class="blok__popis" for="vz-p2">Odesláno</label>
+        <textarea id="vz-p2" class="blok__pole blok__pole--kratke" disabled>Protože se ptá na mě, ne na Sókrata.</textarea>
+      </div>
+      <div class="vz-bunka vz-bunka--siroka">
+        <p class="t-popisek vz-stav">Možnosti Volby</p>
+        <button type="button" class="vystouple vz-moznost"><span class="vz-pismeno">A</span> Zeptám se dalších lidí.</button>
+        <button type="button" class="vystouple vz-moznost vz-najeti"><span class="vz-pismeno">B</span> Najdu důvod, který obstojí.</button>
+        <button type="button" class="vystouple vz-moznost" aria-pressed="true"><span class="vz-pismeno">C</span> Věštírně uvěřím.</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ukazka" aria-labelledby="vz-stitky">
+    <h2 class="t-h2" id="vz-stitky">Štítky a nadtitulky</h2>
+    <div class="vz-radek">
+      <span class="t-nadtitulek">Velká otázka</span>
+      <span class="t-nadtitulek obdobi-3 vz-p">Středověk · 400–1450</span>
+      <span class="vz-stitek">Polemika</span>
+      <span class="vz-stitek vz-stitek--zvoleny"><span class="vz-tecka" aria-hidden="true"></span>Jak žít?</span>
+      <span class="t-popisek">Popisek: 469–399&nbsp;př.&nbsp;n.&nbsp;l.</span>
+    </div>
+  </section>
+
+  <section class="ukazka" aria-labelledby="vz-sazba">
+    <h2 class="t-h2" id="vz-sazba">Sazba</h2>
+    <div class="vz-sazba">
+      <p class="t-popisek">display</p><p class="t-display">Velké otázky</p>
+      <p class="t-popisek">jméno</p><p class="vz-jmeno">Sókratés</p>
+      <p class="t-popisek">h1</p><p class="t-h1">Kdy mám dobrý důvod věřit?</p>
+      <p class="t-popisek">h2</p><p class="t-h2">Velké myšlenky</p>
+      <p class="t-popisek">h3</p><p class="t-h3">Nikdo není moudřejší</p>
+      <p class="t-popisek">titulek</p><p class="t-titulek">Rok, kdy Athény soudily Sókrata</p>
+      <p class="t-popisek">perex</p><p class="t-perex">Lidé se dva a půl tisíce let ptají, jak žít a komu věřit.</p>
+      <p class="t-popisek">text</p><p>Věštkyně odpověděla, že nikdo. Sókratés tomu nevěřil. Věděl přece, že nic pořádně neví.</p>
+      <p class="t-popisek">lístek</p><p class="t-listek">Co by muselo platit, aby jejich souhlas něco dokazoval?</p>
+      <p class="t-popisek">malý</p><p class="t-maly">Pod jménem první věta toho, proč na něm záleží.</p>
+      <p class="t-popisek">drobný</p><p class="t-drobny">Šest kroků, asi dvacet minut.</p>
+      <p class="t-popisek">ovládání</p><p class="t-ovladani">Porovnat se Sókratem</p>
+      <p class="t-popisek">nadtitulek</p><p class="t-nadtitulek">První cesta</p>
+      <p class="t-popisek">ruka</p><p class="vz-ruka">mám to vyzkoušet</p>
+    </div>
+  </section>
+
+  <section class="ukazka" aria-labelledby="vz-papir">
+    <h2 class="t-h2" id="vz-papir">Papír a stíny</h2>
+    <div class="vz-karty">
+      <div class="vz-vzor" style="box-shadow: var(--lezi)"><span class="t-drobny">ležící (čte se)</span></div>
+      <div class="vz-vzor vz-vzor--plocha" style="box-shadow: var(--vyst)"><span class="t-drobny">vystouplé</span></div>
+      <div class="vz-vzor vz-vzor--plocha" style="box-shadow: var(--zved)"><span class="t-drobny">zvednuté</span></div>
+      <div class="vz-vzor vz-vzor--papir" style="box-shadow: var(--vtla-hl)"><span class="t-drobny">stisknuté</span></div>
+      <div class="vz-vzor vz-vzor--papir" style="box-shadow: var(--vtla)"><span class="t-drobny">zvolené</span></div>
+      <div class="vz-vzor vz-vzor--papir" style="box-shadow: var(--vtla-mele)"><span class="t-drobny">drážka</span></div>
+    </div>
+  </section>
+</Dilna>
+
+<style>
+  .vz-mrizka { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--s-6) var(--s-5); margin-top: var(--s-5); }
+  .vz-bunka { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
+  .vz-bunka--siroka { grid-column: span 2; align-items: stretch; }
+  @media (max-width: 599px) { .vz-bunka--siroka { grid-column: auto; } }
+  .vz-stav { margin: 0; text-transform: uppercase; letter-spacing: var(--ls-nadtitulek); font-weight: 600; }
+  .vz-pod { margin: var(--s-7) 0 var(--s-4); }
+  .vz-radek { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); margin-top: var(--s-4); }
+  .vz-male { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--dotyk); padding: 8px 16px; border-radius: var(--r-plne); text-decoration: none; color: var(--ink); }
+  .vz-kolecko { display: inline-grid; place-items: center; width: var(--dotyk); height: var(--dotyk); border-radius: 50%; color: var(--ink); }
+  .vz-drazka { display: inline-flex; gap: var(--s-2); padding: 5px; border-radius: var(--r-plne); background: var(--papir); box-shadow: var(--vtla-mele); }
+  .vz-volba { min-height: var(--dotyk); padding: 8px 16px; border-radius: var(--r-plne); font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 500; color: var(--ink); }
+  .vz-text { max-width: var(--ctenarsky-sloupec); }
+  .vz-karty { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--s-6); margin-top: var(--s-5); }
+  .vz-karta { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-5); text-decoration: none; color: var(--ink); }
+  .vz-nad { color: var(--ink-3); }
+  .vz-kartanazev { display: inline-flex; align-items: center; gap: var(--s-2); }
+  .vz-kartatext { color: var(--ink-2); }
+  .vz-listek { max-width: var(--ctenarsky-sloupec); margin-top: var(--s-7); }
+  .vz-moznost { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 52px; padding: 10px 16px; border-radius: var(--r-ovladani); text-align: left; font-size: var(--fs-listek); color: var(--ink); }
+  .vz-pismeno { font-family: var(--font-ruka); color: var(--ruka); }
+  .vz-p { color: var(--p); }
+  .vz-stitek { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 32px; padding: 4px 12px; border-radius: var(--r-plne); background: var(--papir); box-shadow: var(--vtla-mele); font-family: var(--font-sans); font-size: var(--fs-drobny); color: var(--ink-2); }
+  .vz-stitek--zvoleny { box-shadow: var(--vtla); font-weight: 600; color: var(--ink); }
+  .vz-tecka { width: 8px; height: 8px; border-radius: 50%; background: var(--p-1); }
+  .vz-sazba { display: grid; grid-template-columns: 90px 1fr; gap: var(--s-3) var(--s-5); align-items: baseline; margin-top: var(--s-5); }
+  .vz-sazba > p { margin: 0; }
+  .vz-jmeno { font-size: var(--fs-jmeno); line-height: var(--lh-jmeno); letter-spacing: var(--ls-jmeno); }
+  .vz-ruka { font-family: var(--font-ruka); font-size: var(--fs-ruka); color: var(--pero); }
+  .vz-vzor { display: grid; place-items: end start; min-height: 110px; padding: var(--s-4); background: var(--list); color: var(--ink-2); }
+  .vz-vzor--plocha { background: var(--plocha); border-radius: var(--r-ovladani); }
+  .vz-vzor--papir { background: var(--papir); border-radius: var(--r-ovladani); }
+
+  /* Napodobené stavy: totéž, co dělají :hover a :active ve vrstvách stínu (global.css › Vrstvy stínu). */
+  :global(.vz-najeti) { transform: translateY(var(--vy-y, -1px)); }
+  :global(.vz-najeti)::after { opacity: 1 !important; }
+  :global(.vz-stisk) { transform: translateY(1px); }
+  :global(.vz-stisk)::before, :global(.vz-stisk)::after { opacity: 0 !important; }
+  :global(.vz-fokus) { outline: 2px solid var(--ink); outline-offset: 3px; }
+  :global(.blok__tl--tiche.vz-najeti) { text-decoration-color: var(--ink); text-decoration-thickness: 2px; transform: none; }
+  :global(.blok__tl--tiche.vz-stisk) { color: var(--ink-2); }
+  :global(.vz-najeti-odkaz) { text-decoration-thickness: 2px; }
+  :global(.vz-sipka-najeti .ikona--sipka) { transform: translateX(3px); }
+  :global(.vz-najeti-karta) { rotate: 0deg !important; transform: translateY(-3px); }
+  :global(.vz-najeti-karta)::after { opacity: 1 !important; }
+</style>

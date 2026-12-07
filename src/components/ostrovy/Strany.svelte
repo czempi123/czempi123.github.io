@@ -72,7 +72,7 @@
     gap: var(--s-2);
     margin: 0 0 var(--s-2);
     font-family: var(--font-sans);
-    font-size: calc(var(--meritko) * 13px);
+    font-size: var(--fs-popisek);
     font-weight: 600;
     letter-spacing: 0;
     text-transform: none;

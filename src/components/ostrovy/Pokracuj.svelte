@@ -20,7 +20,7 @@
       {#each nabidky as n (n.odkaz)}
         <li>
           <span class="co">{n.nadtitulek}:</span>
-          <a href={n.odkaz}>{n.nazev}{#if n.popis}<span class="popis">&nbsp;· {n.popis}</span>{/if}</a>
+          <a class="cin" href={n.odkaz}>{n.nazev}{#if n.popis}<span class="popis">&nbsp;· {n.popis}</span>{/if}</a>
         </li>
       {/each}
     </ul>
@@ -28,7 +28,7 @@
 {/if}
 
 <style>
-  .pokracuj ul { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin: 0; padding: 0; list-style: none; }
+  .pokracuj ul { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; padding: 0; list-style: none; }
   .pokracuj li {
     display: flex;
     flex-wrap: wrap;
@@ -42,6 +42,6 @@
   }
   .co { color: var(--ink-2); }
   /* Odkaz má dotykový cíl 44 px a řádek je stejně vysoký jako místo, které mu Domů vyhradí předem. */
-  .pokracuj a { display: inline-flex; align-items: center; min-height: var(--dotyk); color: var(--ink); font-weight: 500; text-underline-offset: 0.2em; }
+  .pokracuj a { min-height: var(--dotyk); }
   .popis { color: var(--ink-2); font-weight: 400; }
 </style>

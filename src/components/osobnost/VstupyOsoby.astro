@@ -85,7 +85,7 @@ const popisek = dalsi.length
     box-shadow: var(--vyst);
     transition: transform var(--d-stisk) var(--k-stisk), rotate var(--d-stisk) var(--k-stisk);
   }
-  .vstup--cesta .vstup__text { position: relative; flex: 1 1 auto; min-width: 0; padding: 15px 20px 16px; border-radius: var(--r-ovladani) 0 0 var(--r-ovladani); }
+  .vstup--cesta .vstup__text { position: relative; flex: 1 1 auto; min-width: 0; padding: 10px 16px 11px; border-radius: var(--r-ovladani) 0 0 var(--r-ovladani); }
   /* Natržené okraje: proužky papíru se zubatým ořezem, vidět jen po odtržení. Zuby obou dílů do sebe zapadají. */
   .vstup--cesta .vstup__text::after,
   .vstup__trh {
@@ -110,32 +110,29 @@ const popisek = dalsi.length
   }
   .vstup--cesta .vstup__nad { color: var(--ink-3); }
   .vstup--cesta .vstup__meta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .vstup--cesta .vstup__nazev { font-size: 21px; line-height: 1.2; }
+  .vstup--cesta .vstup__nazev { font-size: var(--fs-listek); line-height: 1.25; }
   .vstup__pahyl {
     position: relative;
     flex: none;
-    width: 92px;
+    width: 82px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 2px;
     padding: 0 6px;
-    border-left: 2px dashed var(--linka);
+    border-left: 1.5px dashed var(--tuzka);
     border-radius: 0 var(--r-ovladani) var(--r-ovladani) 0;
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: var(--fs-popisek);
     line-height: 1.3;
     color: var(--ink-2);
     text-align: center;
     transform-origin: 0 0;
   }
-  .vstup__pahyl b { font-family: var(--font-serif); font-size: 20px; font-weight: 500; color: var(--p); }
+  .vstup__pahyl b { font-family: var(--font-serif); font-size: var(--fs-titulek); font-weight: 500; color: var(--p); }
   /* Výseky perforace nahoře a dole: papír stránky prosvítá. */
-  .vstup__pahyl::before,
-  .vstup__pahyl::after { content: ""; position: absolute; left: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--papir); }
-  .vstup__pahyl::before { top: -10px; }
-  .vstup__pahyl::after { bottom: -10px; }
+  /* Bez kroužků u perforace: na papíře se zrnem a světlem kroužek v barvě papíru svítil (autor). */
   /* Odtržení: pahýl odjede od perforace a lehce se stočí, mezi díly zubatá mezera; hlavní díl se nadzvedne. */
   @media (hover: hover) {
     .vstup--cesta:hover .vstup__text { transform: translateY(-2px); }
@@ -148,77 +145,40 @@ const popisek = dalsi.length
   /* Úzká řada (tři lístky vedle sebe): menší název a užší pahýl. */
   @container listky (max-width: 980px) {
     .vstupy-osoby--cesty ul:has(> li:nth-child(3)) .vstup__text { padding: 12px 14px 13px; }
-    .vstupy-osoby--cesty ul:has(> li:nth-child(3)) .vstup__nazev { font-size: 18px; }
-    .vstupy-osoby--cesty ul:has(> li:nth-child(3)) .vstup__pahyl { width: 74px; font-size: 12px; }
+    .vstupy-osoby--cesty ul:has(> li:nth-child(3)) .vstup__nazev { font-size: var(--fs-listek); }
+    .vstupy-osoby--cesty ul:has(> li:nth-child(3)) .vstup__pahyl { width: 74px; font-size: var(--fs-popisek); }
   }
   @container listky (max-width: 620px) {
     .vstupy-osoby--cesty ul:has(> li:nth-child(2)) .vstup__text { padding: 12px 14px 13px; }
-    .vstupy-osoby--cesty ul:has(> li:nth-child(2)) .vstup__nazev { font-size: 17px; }
-    .vstupy-osoby--cesty ul:has(> li:nth-child(2)) .vstup__pahyl { width: 66px; font-size: 12px; }
+    .vstupy-osoby--cesty ul:has(> li:nth-child(2)) .vstup__nazev { font-size: var(--fs-listek); }
+    .vstupy-osoby--cesty ul:has(> li:nth-child(2)) .vstup__pahyl { width: 66px; font-size: var(--fs-popisek); }
   }
 
-  /* Záložky velkých otázek: papír období zastrčený pod jedním okrajem listu (ul::after), každá trochu jinak.
-     Výchozí jsou pod sebou a vyčnívají zleva z okraje listu vpravo (telefon, úzký sloupec, mnoho otázek).
-     Do jedné řady se postaví, jen když se vejdou: do čtyř od 520 px šířky navigace, pět a víc od 860 px
-     (Aristotelés a Epikúros: osm a sedm). Dvě řady pod sebou by nechaly horní viset ve vzduchu. */
-  .vstupy-osoby--otazky { container: zalozky / inline-size; }
-  .vstupy-osoby--otazky ul { position: relative; flex-direction: column; flex-wrap: nowrap; gap: 6px; max-width: 460px; padding: 0 22px 0 0; }
-  .vstupy-osoby--otazky ul::after {
-    content: "";
-    position: absolute;
-    top: -6px;
-    bottom: -6px;
-    right: 0;
-    width: 28px;
-    z-index: 1;
-    background: var(--list);
-    box-shadow: var(--lezi);
-    pointer-events: none;
-  }
-  .vstupy-osoby--otazky li:nth-child(3n + 2) { margin-left: 12px; }
-  .vstupy-osoby--otazky li:nth-child(3n) { margin-left: 24px; }
+  /* Velké otázky jako visačky (redesign-v4, po připomínce autora): stejný předmět jako činy na kartách, číslo otázky
+     rukou v barvě období, otázka tiskem; v řadě pod lístky cest, po najetí se visačka zhoupne. */
+  .vstupy-osoby--otazky ul { flex-wrap: wrap; gap: 10px 12px; }
+  .vstupy-osoby--otazky li { flex: 0 1 auto; min-width: 0; }
   .vstup--otazka {
     position: relative;
-    display: flex;
-    flex: 1;
-    min-height: 56px;
-    padding: 9px 30px 10px 14px;
-    border-radius: var(--r-ovladani) 0 0 var(--r-ovladani);
-    background: linear-gradient(170deg, transparent, rgb(0 0 0 / .08)), var(--pp);
-    color: var(--na-pp);
-    box-shadow: inset 1.5px 1.5px 0 rgb(255 255 255 / .16), 2px 0 4px rgb(0 0 0 / .12);
-    transition: transform var(--d-stisk) var(--k-stisk);
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    min-height: var(--dotyk);
+    padding: 9px 14px 9px 30px;
+    border-radius: 3px 8px 8px 3px;
+    background: var(--listek);
+    box-shadow: 0 0 0 1px var(--tuzka), 1.5px 2px 0 0 var(--karton);
+    color: var(--ink);
+    transform-origin: 12px 50%;
+    transition: rotate var(--d-stisk) var(--k-stisk), transform var(--d-stisk) var(--k-stisk);
   }
-  .vstup--otazka .vstup__nad { font-family: var(--font-ruka); font-size: 15px; line-height: 1.1; }
-  .vstup--otazka .vstup__nazev { font-family: var(--font-sans); font-size: 14px; font-weight: 500; line-height: 1.3; }
-  .vstup--otazka:hover .vstup__nazev { text-decoration-color: currentColor; }
-  /* Fokus z klávesnice: záložka vyleze nad okraj listu, aby byl rámeček vidět celý. */
-  .vstup--otazka:focus-visible { z-index: 2; }
-  @media (hover: hover) { .vstup--otazka:hover { transform: translateX(-6px); } }
-  .vstup--otazka:active { transform: translateX(-1px); }
-
-  /* V jedné řadě: okraj listu leží pod záložkami přes celou šířku, záložky stojí každá trochu jinak vysoko. */
-  @container zalozky (min-width: 520px) {
-    .vstupy-osoby--otazky ul:not(:has(> li:nth-child(5))) { flex-direction: row; align-items: flex-end; width: fit-content; max-width: 100%; padding: 0 var(--s-4) 10px; }
-    .vstupy-osoby--otazky ul:not(:has(> li:nth-child(5)))::after { top: auto; left: 0; bottom: 0; width: auto; height: 24px; clip-path: var(--trh); }
-    .vstupy-osoby--otazky ul:not(:has(> li:nth-child(5))) li { flex: 0 1 230px; min-width: 0; margin-left: 0; }
-    .vstupy-osoby--otazky ul:not(:has(> li:nth-child(5))) .vstup--otazka { min-height: 64px; padding: 9px 14px 22px; border-radius: var(--r-ovladani) var(--r-ovladani) 0 0; }
-    .vstupy-osoby--otazky ul:not(:has(> li:nth-child(5))) li:nth-child(3n + 2) .vstup--otazka { margin-bottom: 6px; }
-    .vstupy-osoby--otazky ul:not(:has(> li:nth-child(5))) li:nth-child(3n) .vstup--otazka { margin-bottom: -4px; }
-    @media (hover: hover) { .vstupy-osoby--otazky ul:not(:has(> li:nth-child(5))) .vstup--otazka:hover { transform: translateY(-6px); } }
-    .vstupy-osoby--otazky ul:not(:has(> li:nth-child(5))) .vstup--otazka:active { transform: translateY(-1px); }
-  }
-  @container zalozky (min-width: 860px) {
-    .vstupy-osoby--otazky ul:has(> li:nth-child(5)) { flex-direction: row; align-items: flex-end; gap: 5px; max-width: none; padding: 0 var(--s-3) 10px; }
-    .vstupy-osoby--otazky ul:has(> li:nth-child(5))::after { top: auto; left: 0; bottom: 0; width: auto; height: 24px; clip-path: var(--trh); }
-    .vstupy-osoby--otazky ul:has(> li:nth-child(5)) li { flex: 1 1 0; min-width: 0; margin-left: 0; }
-    .vstupy-osoby--otazky ul:has(> li:nth-child(5)) .vstup--otazka { min-height: 64px; padding: 8px 10px 22px; border-radius: var(--r-ovladani) var(--r-ovladani) 0 0; }
-    .vstupy-osoby--otazky ul:has(> li:nth-child(5)) .vstup__nazev { font-size: 13px; hyphens: auto; }
-    .vstupy-osoby--otazky ul:has(> li:nth-child(5)) li:nth-child(3n + 2) .vstup--otazka { margin-bottom: 6px; }
-    .vstupy-osoby--otazky ul:has(> li:nth-child(5)) li:nth-child(3n) .vstup--otazka { margin-bottom: -4px; }
-    @media (hover: hover) { .vstupy-osoby--otazky ul:has(> li:nth-child(5)) .vstup--otazka:hover { transform: translateY(-6px); } }
-    .vstupy-osoby--otazky ul:has(> li:nth-child(5)) .vstup--otazka:active { transform: translateY(-1px); }
-  }
+  .vstup--otazka::before { content: ""; position: absolute; left: 11px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--papir); box-shadow: inset 0 0 0 1.5px var(--tuzka); }
+  .vstup--otazka .vstup__text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  .vstup--otazka .vstup__nad { font-family: var(--font-ruka); font-size: var(--fs-maly); font-weight: 700; line-height: 1.1; color: var(--p); }
+  .vstup--otazka .vstup__nazev { font-family: var(--font-sans); font-size: var(--fs-drobny); font-weight: 600; line-height: 1.3; }
+  .vstup--otazka:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  @media (hover: hover) { .vstup--otazka:hover { rotate: calc(-2.5deg * var(--natoceni)); transform: translateY(-1px); box-shadow: 0 0 0 1.5px var(--ink), 2px 3px 0 0 var(--karton); } }
+  .vstup--otazka:active { rotate: 0deg; transform: translateY(1px); box-shadow: 0 0 0 1.5px var(--ink); }
 
   /* Telefon: cesty jako řádek odkazů (nadtitulek a název, bez lístku, kroků a minut), deska a první odstavec
      zůstanou na první obrazovce. Společný profil má vlastní malé karty vedle otázky (StrankaProfilu). */

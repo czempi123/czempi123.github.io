@@ -52,14 +52,14 @@
     padding: 8px 16px 10px;
     border-radius: var(--r-ovladani);
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: var(--fs-drobny);
     line-height: 1.3;
     color: var(--ink-2);
   }
-  .volba-pera__tl b { font-family: var(--font-ruka); font-size: 22px; font-weight: 400; line-height: 1.1; }
+  .volba-pera__tl b { font-family: var(--font-ruka); font-size: var(--fs-titulek); font-weight: 400; line-height: 1.1; }
   .volba-pera__tl[aria-pressed='true'] span { color: var(--ink); font-weight: 600; }
   .volba-pera__tl b { white-space: nowrap; }
   .volba-pera--kompaktni .volba-pera__tl { min-width: 0; flex: 1 1 96px; padding-inline: 12px; }
-  .volba-pera--kompaktni .volba-pera__tl b { font-size: 19px; }
+  .volba-pera--kompaktni .volba-pera__tl b { font-size: var(--fs-listek); }
   .volba-pera__tl:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 </style>

@@ -95,5 +95,5 @@ test('poznámka pojmu na okraji je v Klidném režimu tiskem, jinak rukou', asyn
   expect(await pozn.evaluate((e) => getComputedStyle(e).fontFamily)).toContain('Kalam');
   await prepinac(page).click();
   await expect.poll(() => pozn.evaluate((e) => getComputedStyle(e).fontFamily)).toContain('Newsreader');
-  expect(await pozn.evaluate((e) => getComputedStyle(e).fontSize)).toBe('15px');
+  expect(await pozn.evaluate((e) => getComputedStyle(e).fontSize)).toBe('16px');
 });

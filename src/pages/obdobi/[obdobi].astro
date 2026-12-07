@@ -209,7 +209,7 @@ const okno = rozpeti(o.okno.od, o.okno.do, o.id === 8);
   .smery { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: 0 0 var(--s-6); padding: 0; list-style: none; }
   .smer {
     display: inline-flex; align-items: center; min-height: var(--dotyk); padding: 0 var(--s-4);
-    border-radius: var(--r-plne); background: var(--papir); box-shadow: var(--vtla); color: var(--ink-2); text-decoration: none;
+    border-radius: var(--r-plne); background: var(--papir); box-shadow: var(--vtla-mele); color: var(--ink-2); text-decoration: none;
   }
   .smer--odkaz:hover { box-shadow: var(--vtla-mele); color: var(--ink); }
   .smer--odkaz:hover .smer__nazev { text-decoration: underline; text-decoration-color: var(--tuzka); text-underline-offset: 4px; }
@@ -220,10 +220,10 @@ const okno = rozpeti(o.okno.od, o.okno.do, o.id === 8);
   .clovek { display: flex; align-items: flex-start; gap: var(--s-4); height: 100%; color: var(--ink); text-decoration: none; }
   .clovek:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .clovek__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 4px; }
-  .clovek__jmeno { font-size: 21px; line-height: 1.25; }
+  .clovek__jmeno { font-size: var(--fs-titulek); line-height: 1.25; }
   .clovek:hover .clovek__jmeno { text-decoration: underline; text-decoration-color: var(--tuzka); text-decoration-thickness: 1.5px; text-underline-offset: 0.15em; }
   .clovek__roky { color: var(--ink-2); }
-  .clovek__kdo { font-size: 16px; line-height: 1.45; color: var(--ink-2); margin-top: var(--s-1); }
+  .clovek__kdo { font-size: var(--fs-maly); line-height: 1.45; color: var(--ink-2); margin-top: var(--s-1); }
   .dalsi-lide { margin: var(--s-5) 0 0; }
   .dalsi-lide a, .mapa-odkaz a { display: inline-flex; align-items: center; min-height: var(--dotyk); }
   .mapa-odkaz { margin: var(--s-3) 0 0; }

@@ -65,7 +65,7 @@ const kotva = `pojem-${id}`;
     min-height: 44px;
     padding: 0 2px;
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: var(--fs-drobny);
     font-weight: 500;
     color: var(--ink);
     text-decoration: underline;
@@ -108,7 +108,7 @@ const kotva = `pojem-${id}`;
     z-index: 2;
     margin: 0;
     padding: 10px 14px 0;
-    font-size: 18px;
+    font-size: var(--fs-listek);
     line-height: 1.35;
     rotate: calc(1.5deg * var(--natoceni));
     transition: transform var(--d-stisk) var(--k-stisk);
@@ -129,7 +129,7 @@ const kotva = `pojem-${id}`;
   .pojem-pozn--okraj.pojem-pozn--aktivni::before { opacity: 1; }
   .pojem-pozn--okraj.pojem-pozn--aktivni .pojem-pozn__text { color: var(--ink-2); }
   /* Klidný režim (revize R, otázka 7): poznámka na okraji tiskem, ne rukou. Lístek pod odstavcem zůstává rukou. */
-  :root[data-klidny] .pojem-pozn--okraj { font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+  :root[data-klidny] .pojem-pozn--okraj { font-family: var(--font-serif); font-size: var(--fs-maly); line-height: 1.45; color: var(--ink-2); }
 
   @media print { .pojem-pozn { display: none !important; } button.pojem { text-decoration: none; } }
 </style>

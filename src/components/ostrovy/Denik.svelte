@@ -355,7 +355,7 @@
   .navrat .nadpis { margin-top: var(--s-5); }
   .nabidka__kde { margin: 0 0 var(--s-1); font-family: var(--font-sans); font-size: var(--fs-popisek); color: var(--ink-2); }
   .nabidka__cesta { font-weight: 600; color: var(--ink); }
-  .nabidka__text { margin: 0; font-size: 19px; line-height: 1.5; }
+  .nabidka__text { margin: 0; font-size: var(--fs-listek); line-height: 1.5; }
   .nabidka .blok__akce { margin-top: var(--s-4); }
   .navrat__blok { outline: none; }
   .navrat__blok :global(.blok) { margin: 0; }
@@ -385,7 +385,7 @@
   .rozpr__listek:focus-visible, .rozpr__zalozka:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .rozpr__hl { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 14px 18px 16px; }
   .rozpr__co { color: var(--ink-2); }
-  .rozpr__nazev { font-size: 21px; line-height: 1.2; }
+  .rozpr__nazev { font-size: var(--fs-titulek); line-height: 1.2; }
   .rozpr__listek:hover .rozpr__nazev { text-decoration: underline; text-decoration-color: var(--tuzka); text-underline-offset: 4px; }
   .rozpr__mista { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
   .rozpr__mista i { width: 16px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--tuzka) 35%, transparent); }
@@ -437,7 +437,7 @@
     transition: transform var(--d-stisk) var(--k-stisk);
   }
   .rozpr__zalozka:hover { transform: translateY(-4px); }
-  .rozpr__zal-c { font-family: var(--font-ruka); font-size: 15px; line-height: 1.1; }
+  .rozpr__zal-c { font-family: var(--font-ruka); font-size: var(--fs-maly); line-height: 1.1; }
   .rozpr__zal-t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font: 500 15px/1.3 var(--font-sans); }
   /* Záznamy jako lístky: kde (cesta, krok, datum) tiskem, co student napsal jeho perem. */
   .zaznamy { margin-top: var(--s-8); }
@@ -500,7 +500,7 @@
   .kapitola__listek:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .kapitola__hl { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
   .kapitola__nad { font-family: var(--font-ruka); font-size: var(--fs-ruka); line-height: 1.1; color: var(--p); }
-  .kapitola__nazev { margin: 0; font-family: var(--font-serif); font-weight: 500; font-size: 26px; line-height: 1.15; }
+  .kapitola__nazev { margin: 0; font-family: var(--font-serif); font-weight: 500; font-size: var(--fs-h3); line-height: 1.15; }
   .kapitola__pod { color: var(--ink-2); }
   .kapitola__znak { flex: none; position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--plocha); box-shadow: var(--vyst-m); }
   .kapitola__znak::before {
@@ -529,7 +529,7 @@
   .konec:hover .konec__nazev { text-decoration: underline; text-decoration-color: var(--tuzka); text-underline-offset: 4px; }
   .konec:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .konec__nad { font-family: var(--font-ruka); font-size: var(--fs-ruka); color: var(--p); }
-  .konec__nazev { font-family: var(--font-serif); font-size: 24px; line-height: 1.2; }
+  .konec__nazev { font-family: var(--font-serif); font-size: var(--fs-titulek); line-height: 1.2; }
   .konec__popis { color: var(--ink-2); }
   .seznam { margin: 0; padding: 0; list-style: none; }
   .seznam li { padding: var(--s-4) 0; border-top: 1px dashed var(--tuzka); }
@@ -540,6 +540,6 @@
   @media (max-width: 699px) {
     .listek-zaznamu, .vyzva { rotate: 0deg; }
     .kapitola__obsah { margin-left: 2px; padding-left: var(--s-3); }
-    .kapitola__nazev { font-size: 22px; }
+    .kapitola__nazev { font-size: var(--fs-titulek); }
   }
 </style>

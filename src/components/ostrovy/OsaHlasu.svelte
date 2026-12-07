@@ -243,7 +243,7 @@
   .ty__znacka { transition: transform var(--d-kamera) var(--k-list); }
   .ty__cara { fill: var(--ink); }
   .ty__stitek { fill: var(--ink); }
-  .ty__text { font-size: 13px; font-weight: 700; fill: var(--na-inkoustu); }
+  .ty__text { font-size: var(--fs-popisek); font-weight: 700; fill: var(--na-inkoustu); }
 
   .volba { margin-top: var(--s-5); }
   .volba__vyzva { margin: 0 0 var(--s-3); font-family: var(--font-serif); font-size: var(--fs-h3); line-height: var(--lh-h3); }

@@ -47,8 +47,8 @@ test('lístky cest s pahýlem a záložky otázek; na telefonu záložky pod seb
   await expect(page.locator('.osobnost__hlavicka')).not.toContainText('Sókratův portrét');
   const zalozky = page.locator('.vstup--otazka');
   await expect(zalozky).toHaveCount(3);
-  // Záložka v papíru období, popisek čte čtečka celý.
-  expect(await zalozky.first().evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(163, 67, 41)');
+  // Visačka v papíru lístku (redesign-v4), popisek čte čtečka celý.
+  expect(await zalozky.first().evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(246, 239, 217)');
   await expect(zalozky.first()).toHaveAccessibleName(/^Velká otázka 7\s*Jak poznám, co je pravda\?$/);
   // Notebook: záložky vedle sebe.
   const [a, b] = [(await zalozky.nth(0).boundingBox())!, (await zalozky.nth(1).boundingBox())!];
@@ -69,10 +69,8 @@ test('lístky cest s pahýlem a záložky otázek; na telefonu záložky pod seb
   const z = page.locator('.vstup--otazka');
   const boxy = await z.evaluateAll((e) => e.map((x) => x.getBoundingClientRect()).map((r) => ({ x: r.x, y: r.y, w: r.width, h: r.height })));
   expect(boxy.length).toBe(7);
-  // Pod sebou, každá trochu jinak odsazená zleva, všechny končí u okraje listu vpravo.
-  for (let i = 1; i < boxy.length; i++) expect(boxy[i].y).toBeGreaterThan(boxy[i - 1].y + boxy[i - 1].h - 1);
-  expect(new Set(boxy.map((r) => Math.round(r.x))).size).toBe(3);
-  expect(new Set(boxy.map((r) => Math.round(r.x + r.w))).size).toBe(1);
+  // Visačky se zalomí do řádků a nepřetečou z okna (redesign-v4: místo záložek pod sebou).
+  for (const r of boxy) expect(r.x + r.w).toBeLessThanOrEqual(390);
   // Deska je i se sedmi otázkami na první obrazovce; stránka nepřetéká do strany.
   const deska = (await page.locator('#deska-osoby').boundingBox())!;
   expect(deska.y).toBeLessThan(844 - 120);
@@ -263,7 +261,7 @@ test('čistý list: souvislý text kapitoly na listu s jednou páskou, aktivity 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   // Medailonek: kdo a proč na listu bez pásky (vedle desky se dvěma páskami; odpověď 5 po K3 dodatku).
   await page.goto('/osobnost/thales/');
-  await expect(page.locator('.cisty-list .jadro')).toHaveCount(1);
+  await expect(page.locator('.katalog .jadro')).toHaveCount(1);
   await expect(page.locator('.jadro-list > .paska')).toHaveCount(0);
 });
 

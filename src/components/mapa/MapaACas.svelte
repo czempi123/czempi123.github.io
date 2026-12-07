@@ -459,6 +459,7 @@
     };
   });
 
+  const obdobiNyni = $derived(vstup.obdobi.find((o) => o.id === obdobi));
   const vekKratce = (o: OsobaV) => {
     const v = vekVRoce(o, rok);
     return v === null ? '' : `${o.zena ? 'je jí' : 'je mu'} ${o.narozen?.priblizne ? 'asi ' : ''}${let_(v)}`;
@@ -467,6 +468,8 @@
 
 <div class="mac obdobi-{obdobi}" class:mac--prvni={!vic} data-zalozka={zalozka}>
   <div class="mac__pas">
+    <!-- Kartuše jako na staré mapě (redesign-v4): název a rozpětí zvoleného období vytištěné v rámečku na stránce atlasu. -->
+    {#if obdobiNyni}<p class="mac__kartuse"><span class="mac__kartuse-nazev">{obdobiNyni.nazev}</span> <span class="mac__kartuse-okno">{obdobiNyni.oknoText}</span></p>{/if}
     <div class="mac__pasek">
     <PasObdobi
       obdobi={vstup.obdobi}
@@ -629,10 +632,10 @@
 <style>
   /* Notebook: pás období, výstřižek mapy, posuvník a řeka vlevo, vpravo karta člověka (nebo výprava) na tečkách. */
   .mac {
-    --zlab: 208px;
+    --zlab: 260px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 420px;
-    grid-template-rows: 48px minmax(240px, 1fr) 76px clamp(196px, calc(100dvh - var(--hlavicka) - 48px - 76px - 400px), 296px);
+    grid-template-rows: 66px minmax(240px, 1fr) 76px clamp(208px, calc(100dvh - var(--hlavicka) - 66px - 76px - 390px), 296px);
     grid-template-areas:
       'pas karta'
       'mapa karta'
@@ -643,15 +646,28 @@
   }
   /* První návštěva: bez řeky, mapa je vyšší. Před hydratací to pozná skript na stránce (data-mapa-prvni). */
   .mac--prvni, :global(html[data-mapa-prvni]) .mac {
-    grid-template-rows: 48px minmax(240px, 1fr) 76px;
+    grid-template-rows: 66px minmax(240px, min(56vh, 560px)) 76px;
+    align-content: start;
     grid-template-areas: 'pas karta' 'mapa karta' 'posuvnik karta';
   }
   :global(html[data-mapa-prvni]) .mac :is(.mac__reka, .mac__zalozky) { display: none; }
-  .mac__pas { grid-area: pas; display: flex; align-items: flex-start; gap: var(--s-2); min-width: 0; padding: 10px var(--s-5) 0 var(--s-5); }
+  /* Stránka atlasu (redesign-v4): pás, mapa, posuvník a řeka leží na jednom velkém listu (pseudo-prvek v mřížce),
+     karta člověka a výprava vpravo jsou lístky položené vedle na stole. */
+  .mac { position: relative; }
+  .mac::before { content: ""; grid-column: 1; grid-row: 1 / -1; z-index: 0; margin: 10px 6px 12px 14px; background: var(--list); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tuzka) 40%, transparent), var(--deska); pointer-events: none; }
+  .mac > * { position: relative; z-index: 1; }
+  /* Pás nese rozbalovací Přehled dějin: musí ležet nad mapou a posuvníkem pod ním. */
+  .mac > .mac__pas { z-index: 10; }
+  /* Mapa je vytištěná na stránce atlasu: pásky výstřižku na ní nejsou. */
+  .mac__mapa :global(.vystrizek > .paska) { display: none; }
+  .mac__kartuse { flex: none; display: inline-flex; flex-direction: column; justify-content: center; gap: 2px; margin: -2px var(--s-4) 0 0; padding: 0 var(--s-4) 0 0; border-right: 1.5px solid var(--linka); line-height: 1.05; }
+  .mac__kartuse-nazev { font-family: var(--font-titul); font-size: var(--fs-listek); color: var(--ink); white-space: nowrap; }
+  .mac__kartuse-okno { font-family: var(--font-sans); font-size: var(--fs-popisek); color: var(--p); font-weight: 600; white-space: nowrap; }
+  .mac__pas { grid-area: pas; display: flex; align-items: flex-start; gap: var(--s-2); min-width: 0; padding: 20px var(--s-6) 0 var(--s-7); }
   .mac__pasek { flex: 1; min-width: 0; height: 100%; }
   /* Přehrát období: tlačítko jako Přehled v pásu (pilulka 32 px), cíl dotyku 44 px kolem ní. */
   .prehrat-obdobi { display: flex; flex: none; margin-top: -6px; }
-  .po { position: relative; display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font-family: var(--font-sans); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .po { position: relative; display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font-family: var(--font-sans); font-size: var(--fs-popisek); font-weight: 600; cursor: pointer; }
   .po__pilulka { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 var(--s-3); border-radius: var(--r-plne); background: var(--plocha); box-shadow: var(--vyst-m); white-space: nowrap; }
   .po--hlavni .po__pilulka svg { fill: var(--p); }
   .po:disabled { cursor: default; }
@@ -659,11 +675,13 @@
   .po:focus-visible { outline: none; }
   .po:focus-visible .po__pilulka { outline: 2px solid var(--ink); outline-offset: 2px; }
   @media (hover: hover) { .po:not(:disabled):hover .po__pilulka { box-shadow: var(--vyst-m), 0 0 0 1px var(--tuzka); } }
-  .mac__mapa { grid-area: mapa; position: relative; min-height: 0; padding: 18px var(--s-5) 8px var(--s-6); }
+  .mac__mapa { grid-area: mapa; position: relative; min-height: 0; padding: 14px var(--s-6) 8px var(--s-7); }
+  /* Rok je na obrazovce jednou, velký u posuvníku (autor: u mapy hlavně přehlednost). */
+  .mac__posuvnik { --posuvnik-rok: 30px; }
   /* Posuvník má vpravo stejný okraj jako řeka pod ním: jezdec musí sedět na čáru roku v řece. */
-  .mac__posuvnik { grid-area: posuvnik; padding-right: var(--s-4); }
-  .mac__reka { grid-area: reka; min-height: 0; margin: 0 var(--s-4) 0 0; background: var(--list); box-shadow: var(--lezi); }
-  .mac__karta { grid-area: karta; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding-bottom: var(--s-4); }
+  .mac__posuvnik { grid-area: posuvnik; padding: 0 var(--s-6) 0 var(--s-4); }
+  .mac__reka { grid-area: reka; min-height: 0; margin: 0 var(--s-6) 14px var(--s-4); background: var(--list); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tuzka) 45%, transparent); }
+  .mac__karta { grid-area: karta; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: var(--s-2) var(--s-2) var(--s-4); }
   .mac__zalozky { display: none; }
 
   .mezitim {
@@ -680,22 +698,22 @@
   }
   .mezitim__nadpis { margin: 0 0 4px; font-size: var(--fs-nadtitulek); font-weight: 600; letter-spacing: var(--ls-nadtitulek); text-transform: uppercase; color: var(--ink-3); }
   .mezitim ul { margin: 0; padding: 0; list-style: none; }
-  .mezitim button { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 2px 0; border: 0; background: none; color: var(--ink); text-align: left; font-size: 14px; line-height: 1.25; cursor: pointer; }
+  .mezitim button { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 2px 0; border: 0; background: none; color: var(--ink); text-align: left; font-size: var(--fs-drobny); line-height: 1.25; cursor: pointer; }
   .mezitim button[aria-pressed='true'] strong { text-decoration: underline; text-decoration-color: var(--p); text-decoration-thickness: 2px; }
-  .mezitim small { display: block; font-size: 12px; color: var(--ink-3); }
+  .mezitim small { display: block; font-size: var(--fs-popisek); color: var(--ink-3); }
   @media (hover: hover) { .mezitim button:hover strong { text-decoration: underline; } }
 
   /* Výprava při první návštěvě: lístek s páskou, otázka, pokyn, po splnění razítko „Sedí“ (bez červené a zelené). */
   .vyprava { margin: var(--s-6) var(--s-4) var(--s-2); font-family: var(--font-sans); }
   .vyprava__nad { margin: 0 0 var(--s-1); font-size: var(--fs-nadtitulek); font-weight: 600; letter-spacing: var(--ls-nadtitulek); text-transform: uppercase; color: var(--ink-3); }
-  .vyprava__otazka { margin: 0; font-family: var(--font-serif); font-size: 26px; font-weight: 400; line-height: 1.15; color: var(--ink); }
+  .vyprava__otazka { margin: 0; font-family: var(--font-serif); font-size: var(--fs-h3); font-weight: 400; line-height: 1.15; color: var(--ink); }
   .vyprava__pocet { margin-left: .9em; letter-spacing: .02em; word-spacing: .12em; text-transform: none; font-weight: 500; }
   .vyprava__otazka:focus { outline: none; }
   .vyprava__otazka:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .vyprava__pokyn { margin: var(--s-2) 0 0; font-family: var(--font-ruka); font-size: var(--fs-ruka); line-height: var(--lh-ruka); color: var(--ruka); }
   /* Odpověď je vysvětlení z dat: tiskem, ne Kalamem (Kalamem jen pokyn a co píše student). */
   .vyprava__sedi { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 12px; margin: var(--s-3) 0 0; color: var(--ink); }
-  .vyprava__odpoved { flex: 1 1 220px; font-size: 15px; line-height: 1.45; }
+  .vyprava__odpoved { flex: 1 1 220px; font-size: var(--fs-maly); line-height: 1.45; }
   .vyprava__akce { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-4); }
   .vyprava__razitko {
     display: inline-block;
@@ -706,7 +724,7 @@
     border-radius: var(--r-razitko);
     color: var(--p);
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: var(--fs-drobny);
     font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -718,7 +736,8 @@
   :global(:root[data-klidny]) .vyprava--cerstva .vyprava__razitko { animation: none; }
 
   @media (max-width: 1100px) and (min-width: 900px) {
-    .mac { --zlab: 176px; grid-template-columns: minmax(0, 1fr) 372px; }
+    .mac { --zlab: 220px; grid-template-columns: minmax(0, 1fr) 372px; }
+    .mac__posuvnik { --posuvnik-rok: 25px; }
   }
   @media (max-width: 899px) {
     .mac {
@@ -731,7 +750,11 @@
     }
     .mac[data-zalozka='reka'] { grid-template-rows: 46px 200px 80px 44px minmax(0, 1fr); }
     .mac--prvni, :global(html[data-mapa-prvni]) .mac { grid-template-rows: 46px 320px 80px minmax(0, 1fr); grid-template-areas: 'pas' 'mapa' 'posuvnik' 'list'; }
+    .mac::before, .mac__kartuse { display: none; }
     .mac__pas { padding: 8px var(--s-2) 0 var(--s-3); gap: 2px; }
+    .mac__posuvnik { padding: 0; }
+    .mac__reka { margin: 0; }
+    .mac__karta { padding: 0; }
     /* Na telefonu jen značky; název tlačítka zůstává pro čtečku. */
     .po__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .po__pilulka { padding: 0 11px; }
@@ -753,7 +776,7 @@
       box-shadow: var(--vyst-m);
       color: var(--ink-2);
       font-family: var(--font-sans);
-      font-size: 14px;
+      font-size: var(--fs-drobny);
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
@@ -770,6 +793,6 @@
     .mac__posuvnik { --posuvnik-rok: 22px; padding-right: 0; }
     .mezitim { right: calc(var(--s-4) + 14px); bottom: 22px; max-width: 200px; padding: 6px 10px; }
     .vyprava { margin: var(--s-5) var(--s-3) var(--s-2); }
-    .vyprava__otazka { font-size: 22px; }
+    .vyprava__otazka { font-size: var(--fs-titulek); }
   }
 </style>
