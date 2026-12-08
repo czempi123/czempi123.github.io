@@ -29,14 +29,14 @@ Dvě části jako film-0. Část 1 končí otázkou, mezi částmi student tipne
 
 | Část | Záběry | Délka (odhad) | Končí |
 | --- | --- | --- | --- |
-| 1 | 1–8 | asi 85 s | otázkou „Co mu ve vězení zůstalo?“ |
-| 2 | 9–16 | asi 70 s | citátem a otázkou „Co bys jí odpověděl ty?“, která vede do Dialogu v kroku 1 |
+| 1 | 1–8 | 58,5 s | otázkou „Co mu ve vězení zůstalo?“ |
+| 2 | 9–16 | 57 s | citátem a otázkou „Co bys jí odpověděl ty?“, která vede do Dialogu v kroku 1 |
 
-Celkem asi dvě a půl minuty. Titulek se drží pod 90 znaky (dva řádky na 390 px) a na obrazovce zůstane aspoň tak dlouho, kolik trvá ho dvakrát přečíst nahlas.
+Celkem necelé dvě minuty. Titulek se drží pod 90 znaky (dva řádky na 390 px) a na obrazovce zůstane aspoň tak dlouho, kolik trvá ho dvakrát přečíst nahlas.
 
 ## c) Co smí být v obraze
 
-Technika jako film-0: výstřižky z černého papíru bez tváří, barevná je jen jedna věc. V části 1 zlatá barva darů a konzulských křesel (to, co dává Štěstěna), v části 2 Filozofiino roucho. Spojí to film s kresbou Kola Štěstěny (K2).
+Technika jako film-0: dřevoryt, postavy jako černé výstřižky bez tváří, jediná barevná deska. Barva je zlato a putuje: v části 1 jsou zlaté dary a konzulská křesla (to, co dává Štěstěna), v cele zmizí a v části 2 se vrátí jako Filozofiino roucho. Výroba: `Claude outputs/film-12-video/` (`TREATMENT.md`, `build.sh`).
 
 | Záběr | V obraze smí být | Nesmí být nebo změnit | Opora |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Tváře ani výrazy nemá nikdo. Synové nemají jména (`docs/styl.md`, pravidl
 
 ## d) Scénář: obrazy a titulky
 
-Film nemá mluvené slovo, jen titulky, hudbu bez slov a ruchy (dav, dveře), stejně jako film-0. Sloupec Mluví říká, čí je titulek: **V** vypravěč, **F** Filozofie, **B** vězeň; podle toho smí mít přímá řeč jiný řez písma nebo stát u postavy. Přímá řeč jen z pramene a v uvozovkách; všechno ostatní je popis.
+Film je namluvený a titulky v něm zůstávají slovo od slova. Sloupec Mluví říká, čí je hlas: **V** vypravěč, **F** Filozofie (ženský hlas), **B** vězeň (jiný mužský hlas než vypravěč). Hlasy jsou syntetické (Gemini TTS); pod řečí je hudba ztlumená. Přímá řeč jen z pramene a v uvozovkách; všechno ostatní je popis.
 
 ### Část 1
 
@@ -67,7 +67,7 @@ Film nemá mluvené slovo, jen titulky, hudbu bez slov a ruchy (dav, dveře), st
 | 4 | Cirk. Otec stojí mezi syny, nad davem letí zlaté mince. | V | V cirku stál mezi nimi a rozdával lidu dary. Málokdo v Římě byl tehdy šťastnější. | 81 | II, p3; podklady celku 12, příběh 1 |
 | 5 | Střih do tmy. Malá místnost s lůžkem, tentýž muž sedí sám. | V | O dva roky později sedí ve vězení u Pavie. Odsoudili ho, aniž ho vyslechli. | 75 | I, p4; kronika 14 |
 | 6 | Píše rydlem do voskové tabulky. Kolem lůžka se k němu sklánějí ženské postavy. | V | Boëthius napsal, že tam skládal smutné písně a Múzy mu je diktovaly. | 68 | I, p1 |
-| 7 | Detail tabulky; písmo se rozmaže, jako by na ni kápla slza. | B | citát (níž); pod ním: Tak končí žalozpěv, který tam napsal. | 37 | I, báseň 1, 21–22 |
+| 7 | Detail tabulky; písmo se rozmaže, jako by na ni kápla slza. | B | citát (níž), pod ním jen údaj o díle | — | I, báseň 1, 21–22 |
 | 8 | Prázdná černá plocha, uprostřed lůžko. | V | Co mu ve vězení zůstalo? | 24 | otázka vypravěče |
 
 **Citát části 1 (záběr 7):** „Proč jste mě, přátelé, tolikrát nazývali šťastným? Kdo padl, nestál pevně.“ (Boëthius, Útěcha filozofií I, báseň 1, 21–22; vlastní převod, podklady celku 12, b, č. 2.)
@@ -137,12 +137,12 @@ Použití v MDX: `<Video id="boethius-navsteva" />` v kroku 1 cesty 12 před Dia
 - **„Řeč na počest krále“:** latinské „regiae laudis orator“ je chvalořeč na krále; „na počest“ zní česky přirozeně a nic nepřidává.
 - **Výška Filozofie:** pramen „nedalo se říct, jak je vysoká“ a „hlavou pronikala nebem“. Titulek „Někdy byla jako člověk, jindy sahala do nebe“ drží obojí bez „hlavou proráží nebe“, které by na 390 px přetáhlo dva řádky.
 - **Π a Θ** jen v obraze, ne v titulku: student je nepřečte a vysvětlení (praktická a teoretická filozofie) patří do profilu.
-- **Bez mluveného slova** (rozhodnuto 7. 12. 2026, autor nechal na Claudovi): ve třídě se film často pouští bez zvuku nebo z jednoho reproduktoru, titulky nesou všechno a Video slovy je pak přesný přepis. Tři hlasy by navíc daly skutečným lidem hlas, který pramen nemá; přímou řeč z knihy nese písmo.
+- **Namluvený film, každá postava svým hlasem** (autor 8. 12. 2026; mění rozhodnutí ze 7. 12. bez mluveného slova). Vypravěč čte titulky, přímou řeč z pramene čte hlas postavy: Filozofie ženský, Boëthius jiný mužský. Titulky zůstávají celé, takže film jde pustit i bez zvuku a Video slovy je dál přesný přepis. Pravidlo platí pro všechny filmy atlasu.
 
 ## Otevřené otázky pro autora
 
 Žádné. Tři body z prvního znění rozhodl Claude 7. 12. 2026 na pokyn autora („Zkus to zvolit podle svého uvážení.“):
 
-1. **Technika a barva:** výstřižky jako film-0, zlatá v části 1, roucho v části 2 (oddíl c). Drží film v řadě s Augustinem a barva nese myšlenku: zlato je Štěstěnino, roucho Filozofiino.
+1. **Technika a barva:** dřevoryt jako film-0, jediná barva zlato: dary v části 1, roucho v části 2 (oddíl c). Drží film v řadě s Augustinem a barva nese myšlenku: zlato je Štěstěnino, roucho Filozofiino.
 2. **Mluvené slovo:** žádné, jen titulky a hudba (Rozpory a rozhodnutí).
 3. **Dovětek v Dialogu, uzel 3.2 a):** P8 ho zkrátí na odkaz na film (oddíl f), aby student nečetl odpověď knihy podruhé.

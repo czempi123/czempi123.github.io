@@ -10,7 +10,7 @@ nazev: Návštěva
 zdroje: [boethius-utecha, sep-boethius]
 casti:
   - youtube: ""
-    delka: 85
+    delka: 58.5
     titulek: Návštěva, část 1
     nahled: boethius-navsteva-1
     slovy:
@@ -28,7 +28,6 @@ casti:
         titulek: "Boëthius napsal, že tam skládal smutné písně a Múzy mu je diktovaly."
       - obraz: "Detail tabulky. Písmo se rozmaže, jako by na ni kápla slza."
         citat: true
-        titulek: "Tak končí žalozpěv, který tam napsal."
       - obraz: "Prázdná černá plocha, uprostřed jen lůžko."
         titulek: "Co mu ve vězení zůstalo?"
     citat:
@@ -43,7 +42,7 @@ casti:
         podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
       zdroj: boethius-utecha
   - youtube: ""
-    delka: 70
+    delka: 57
     titulek: Návštěva, část 2
     nahled: boethius-navsteva-2
     slovy:
