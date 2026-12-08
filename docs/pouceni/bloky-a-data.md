@@ -118,3 +118,4 @@ Co se nepovedlo v blocích knihovny (Volba, Odkryj, Roztřiď, Spor, hry, Video)
 - Místa do sta kilometrů od sebe mají na mini mapě společný popisek jen se jmény; novou osobu s nimi přidej do testu mini mapy a vyfoť (→ `skills/atlas-data/references/caste-pasti.md`).
 - Rok mapy stránky období leží v okně období; lidé tradice jdou z pole `nabozenstvi`, ne z `tradice` (→ `skills/atlas-komponenta/references/stranky-z-dat.md`).
 - Stránka otázky jen s hlasy (`jenHlasy`) otevírá otázkou, má `moznosti` se zastánci z hlasů a hlas dává jen lidem s vlastní stránkou; hlídá to sestavení (→ `skills/atlas-cesta/references/stranky.md`).
+- Nový citát přeskládá hry Kdo to řekl? na medailoncích a vytáhne citát bez `oCem`; profil bez vztahu patří mezi výjimky testu Doby a lidí (→ `skills/atlas-data/references/caste-pasti.md`).

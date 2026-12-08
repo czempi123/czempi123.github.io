@@ -17,6 +17,8 @@ const STRANKY: { cesta: string; nazev: string; nadpis: RegExp; preskocit?: strin
   { cesta: '/osobnost/epiktetos/', nazev: 'epiktetos', nadpis: /Epiktétos/ },
   { cesta: '/osobnost/marcus-aurelius/', nazev: 'marcus-aurelius', nadpis: /Marcus Aurelius/ },
   { cesta: '/osobnost/augustin/', nazev: 'augustin', nadpis: /Augustin/ },
+  { cesta: '/osobnost/boethius/', nazev: 'boethius', nadpis: /Boëthius/ },
+  { cesta: '/osobnost/hildegarda/', nazev: 'hildegarda', nadpis: /Hildegarda z Bingenu/ },
   { cesta: '/osobnost/seneca/', nazev: 'seneca', nadpis: /Seneca/ },
   { cesta: '/osobnost/herakleitos/', nazev: 'herakleitos', nadpis: /Hérakleitos/ },
   { cesta: '/osobnost/parmenides/', nazev: 'parmenides', nadpis: /Parmenidés/ },

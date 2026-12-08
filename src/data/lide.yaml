@@ -1054,3 +1054,44 @@
     proc: Vyznání začínají větou, že lidské srdce je nepokojné, dokud nespočine v Bohu.
     zdroj: augustin-vyznani
   zdroje: [sep-augustine, odonnell-augustine, augustin-vyznani, augustin-vyznani-ii, augustin-bozi-obec, augustin-retractationes, possidius-vita]
+
+# Celek 12, P7 (8. 12. 2026): Boëthius a Hildegarda z Bingenu (docs/podklady/celek-12.md › a, e, j; obě osoby schválil
+# autor 29. 11. 2026). Atributy čekají na schválení (src/lib/cekajici.ts, docs/podklady/atributy.md › Celek 12).
+- id: boethius
+  jmeno: Boëthius
+  jmeno2: Boëthia
+  narozen: { rok: 477, priblizne: true, rozmezi: [475, 480] }
+  zemrel: { rok: 525, priblizne: true, rozmezi: [524, 526] }
+  obdobi: 3
+  hloubka: profil
+  nabozenstvi: [krestanstvi]
+  otazky: [3, 10]
+  linie: [vira-a-rozum]
+  mista:
+    - { misto: rim, role: narozeni, rok: 477, priblizne: true, zdroj: sep-boethius }
+    - { misto: rim, role: pusobeni, od: 500, do: 522, priblizne: true, zdroj: sep-boethius }
+    - { misto: ravenna, role: pusobeni, od: 522, do: 523, priblizne: true, zdroj: anonymus-valesianus }
+    - { misto: pavia, role: smrt, rok: 525, priblizne: true, zdroj: anonymus-valesianus }
+  kdo: Římský senátor a nejvyšší úředník gótského krále Theodoricha, který chtěl převést do latiny celého Platóna a Aristotela.
+  proc: Odsouzený bez slyšení napsal ve vězení Útěchu filozofií, rozhovor o tom, co člověku zůstane, když přijde o všechno.
+  obrazek: boethius-filozofie-bsb
+  zdroje: [sep-boethius, boethius-utecha, anonymus-valesianus, boethius-musica, boethius-de-trinitate]
+
+- id: hildegarda
+  jmeno: Hildegarda z Bingenu
+  jmeno2: Hildegardy z Bingenu
+  zena: true
+  narozen: { rok: 1098 }
+  zemrel: { rok: 1179 }
+  obdobi: 3
+  hloubka: profil
+  nabozenstvi: [krestanstvi]
+  otazky: [10]
+  mista:
+    - { misto: bermersheim, role: narozeni, rok: 1098, zdroj: vatikan-hildegarda }
+    - { misto: disibodenberg, role: pusobeni, od: 1112, do: 1150, priblizne: true, zdroj: kienzle-hildegarda }
+    - { misto: rupertsberg, role: pusobeni, od: 1150, do: 1179, priblizne: true, zdroj: vatikan-hildegarda }
+    - { misto: rupertsberg, role: smrt, rok: 1179, zdroj: vatikan-hildegarda }
+  kdo: Benediktinská představená z Porýní, která zapisovala svá vidění, psala o bylinách a nemocech a skládala zpěvy.
+  proc: Když jejímu klášteru zakázali zpívat, napsala preláty do Mohuče, že lidská duše je souzvučná a píseň jí připomíná nebe.
+  zdroje: [vatikan-hildegarda, kienzle-hildegarda, hildegarda-dopis-mohuc, morent-hildegarda-hudba]

@@ -80,4 +80,15 @@ describe('stránky osobností', () => {
     const ostia = a.data.kapitoly.find((k: { kotva: string }) => k.kotva === 'ostia');
     expect(Math.min(...a.data.kapitoly.map((k: { nalada: number }) => k.nalada))).toBe(ostia.nalada);
   });
+  it('Boëthius a Hildegarda (celek 12, P7): místo a rok u každé kapitoly, otázky Filozofie; nálada jen u Augustina', () => {
+    const kap = (id: string) => stranky.find((s) => s.data.osoba === id)!.data.kapitoly as { nazev: string; misto: string; rok: number }[];
+    expect(kap('boethius').map((k) => k.misto)).toEqual(['rim', 'rim', 'ravenna', 'pavia']);
+    expect(kap('hildegarda').map((k) => k.misto)).toEqual(['bermersheim', 'disibodenberg', 'rupertsberg', 'rupertsberg']);
+    expect([...kap('boethius'), ...kap('hildegarda')].every((k) => k.rok)).toBe(true);
+    // Kapitoly profilu Boëthia vedou otázky Filozofie (forma rozhovor).
+    expect(kap('boethius').every((k) => k.nazev.endsWith('?'))).toBe(true);
+    // Tmavnutí papíru nese jen Augustinův příběh (autor 8. 12. 2026, docs/rozhodnuti.md).
+    const sNaladou = stranky.filter((s) => (s.data.kapitoly as { nalada?: number }[]).some((k) => k.nalada !== undefined)).map((s) => s.data.osoba);
+    expect(sNaladou).toEqual(['augustin']);
+  });
 });

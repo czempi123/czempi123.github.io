@@ -4,8 +4,7 @@
 # aby ho závěr rozhovoru (dilna-dialog-zaver) mohl připomenout. Do cesty 12 rozhovor rozdělí P8 po krocích.
 druh: dialog
 obdobi: 3
-kOvereni:
-  - pramen boethius-utecha a citáty Útěchy přijdou do dat v P7
+zdroje: [boethius-utecha]
 scena: |-
   Sedíš ve vězení a skládáš smutné verše. Ještě nedávno ti lidé říkali šťastný člověk. Teď čekáš na rozsudek.
 

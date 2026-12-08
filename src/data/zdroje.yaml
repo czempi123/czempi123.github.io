@@ -483,6 +483,20 @@ prameny:
   - { id: sep-anselm, druh: encyklopedie, nazev: "Saint Anselm", autor: "Thomas Williams", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/anselm/", overeno: 2026-12-02, poznamka: "Z Aosty přes Burgundsko a Francii do Normandie (Bec, 1059); 1093 arcibiskup canterburský, v čele anglické církve. Pro popisek Anglie." }
   - { id: sep-abelard, druh: encyklopedie, nazev: "Peter Abelard", autor: "Peter King", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/abelard/", overeno: 2026-12-02, poznamka: "Přednášel v Melunu a Corbeilu, do Paříže se vrátil mezi 1108 a 1113; z Francie odešel po odsouzení. Pro popisek Francie." }
 
+  # Celek 12, P7 (8. 12. 2026): Boëthius, Hildegarda z Bingenu a hlasy otázky 10 (docs/podklady/celek-12.md › a, b, e, f, j).
+  - { id: sep-boethius, druh: encyklopedie, nazev: "Boethius", autor: "John Marenbon", dilo: "Stanford Encyclopedia of Philosophy, rev. 14. 10. 2026", url: "https://plato.stanford.edu/entries/boethius/", overeno: 2026-12-07, poznamka: "Narozen c. 475–7 v římské aristokracii, zemřel 526?; Theodorich vládne Itálii z Ravenny; magister officiorum; obžaloba ze zrady a magie, popraven pravděpodobně 526; plán přeložit a vyložit celého Platóna a Aristotela (druhý komentář k O vyjadřování, c. 516), přeložil a vyložil hlavně Aristotelovu logiku; učebnice aritmetiky a hudby na začátku díla; teologická pojednání navazují na Augustina." }
+  - { id: boethius-utecha, druh: pramen, nazev: "Útěcha filozofií I–IV", autor: Boëthius, dilo: "De philosophiae consolatione, latinsky (Wikisource), angl. H. R. James (Project Gutenberg 14328)", url: "https://la.wikisource.org/wiki/De_philosophiae_consolatione", overeno: 2026-12-07, poznamka: "Místa v podkladovém listu celku 12, oddíl b (I, 1–6; II, 1–4 a 8; III, 2; IV, 6). 8. 12. 2026 (P7) znovu latinsky na Wikisource: I, 4 se postavil udavači Cyprianovi, aby Albina nestihl trest bez slyšení; skoro pět set mil daleko, němí a bez obhajoby, odsouzeni k smrti a ke ztrátě majetku pro horlivost pro senát; II, 3 v sirotčím věku ho vzali do péče přední mužové, den, kdy viděl oba syny zároveň jako konzuly a stál v cirku mezi nimi." }
+  - { id: boethius-musica, druh: pramen, nazev: "De institutione musica I, 1", autor: Boëthius, dilo: "latinsky, ed. G. Friedlein (Teubner 1867), Wikisource", url: "https://la.wikisource.org/wiki/De_musica_(Boethius,_ed._Friedlein)/Liber_primus", overeno: 2026-12-07, poznamka: "Nadpis: hudba je nám přirozeně vrozená a mravy šlechtí, nebo kazí; nic není tak vlastní lidství jako být povolen sladkými nápěvy a napnut opačnými; Pýthagorás a mladík z Tauromenia rozpálený frygickým nápěvem, změna nápěvu ho uklidní (s odkazem na Cicerona)." }
+  - { id: boethius-de-trinitate, druh: pramen, nazev: "O Trojici, úvodní dopis Symmachovi", autor: Boëthius, dilo: "Quomodo Trinitas unus Deus ac non tres dii, latinsky (Wikisource)", url: "https://la.wikisource.org/wiki/De_Trinitate_(Boethius)", overeno: 2026-12-08, poznamka: "Úvodní dopis tchánovi Symmachovi: ať posoudí, zda semena myšlenek ze spisů svatého Augustina přinesla v jeho práci nějaký plod („an ex beati Augustini scriptis semina rationum aliquos in nos uenientia fructus extulerint“). Opora vztahu Augustin → Boëthius." }
+  - { id: anonymus-valesianus, druh: pramen, nazev: "Anonymus Valesianus II, kap. 14", autor: "neznámý kronikář", dilo: "Chronica Theodericiana, latinsky (The Latin Library)", url: "https://www.thelatinlibrary.com/valesianus2.html", overeno: 2026-12-08, poznamka: "Cyprianus obviní Albina z dopisů císaři Justinovi; Boëthius před králem: Cypriánovo udání je falešné, ale jestli to Albinus udělal, udělal jsem to i já a celý senát (ověřeno latinsky 8. 12. 2026); falešní svědci; vazba v baptisteriu, rozsudek prefekta Eusebia v Ticinu bez slyšení; poprava v ager Calventianus u Pavie (způsob do studentského textu nepatří). Kronika je k Theodorichovi nepřátelská: do textu jen to, co potvrzuje i Útěcha." }
+  - { id: vatikan-hildegarda, druh: pramen, nazev: "Apoštolský list o prohlášení sv. Hildegardy učitelkou církve", autor: "Benedikt XVI.", dilo: "vatican.va, 7. 10. 2012", url: "https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20121007_ildegarda-bingen.html", overeno: 2026-12-07, poznamka: "Bermersheim u Alzey 1098; Disibodenberg, slib 1115; magistra kolem 1136; Evžen III. jí 1147 povolil psát a mluvit veřejně; Rupertsberg kolem 1150 s asi dvaceti sestrami; Eibingen 1165; Symphonia; Physica, Causae et curae; kázání v Kolíně, Trevíru, Lutychu, Mohuči, Metách, Bamberku a Würzburgu; smrt 17. 9. 1179 na Rupertsbergu; rozšíření kultu 10. 5. 2012, učitelka církve 7. 10. 2012." }
+  - { id: kienzle-hildegarda, druh: encyklopedie, nazev: "Born for such a time", autor: "Beverly Mayne Kienzle", dilo: "Christian History 161 (2026)", url: "https://christianhistoryinstitute.org/magazine/article/ch161-born-for-such-a-time", overeno: 2026-12-07, poznamka: "S Juttou ze Sponheimu zazděna v poustevně u Disibodenbergu 1. 11. 1112 ve 14 nebo 15 letech; 1136 magistra a převorka, ne abatyše; 1141 vidění ve 43 letech, Scivias asi po deseti letech; interdikt 1178–1179 zakázal svátosti a zpěv, zrušen krátce před smrtí." }
+  - { id: hildegarda-dopis-mohuc, druh: pramen, nazev: "Dopis prelátům z Mohuče (1178)", autor: "Hildegarda z Bingenu", dilo: "Epistola XLVII, Patrologia Latina 197, sl. 218C–222A (clerus.org)", url: "https://www.clerus.org/bibliaclerusonline/de/esl.htm", overeno: 2026-12-07, poznamka: "Pohřbený šlechtic se před smrtí smířil s církví (zpověď, pomazání, přijímání), odmítnutí exhumace; podle zákazu přestaly zpívat, oficium jen potichu čtou (219A, 219D); Adam měl před pádem hlas jako andělé, proroci vymysleli zpěvy a nástroje (220A–C); než zavřete ústa církvi, prozkoumejte důvody (221A); tělo je oděv duše s živým hlasem (221B); duše je souzvučná (221C)." }
+  - { id: morent-hildegarda-hudba, druh: monografie, nazev: "Hildegard of Bingen: On Music, Introduction", autor: "Stefan Morent", dilo: "Stanford University, Bartholomew project", url: "https://bartholomew.stanford.edu/onmusichildegard/introtext.html", overeno: 2026-12-07, poznamka: "Asi 80 zpěvů (Symphonia) a hudební hra Ordo virtutum; rukopisy Dendermonde a Riesenkodex ve Wiesbadenu; dopis prelátům 1178/79 o interdiktu." }
+  - { id: aristoteles-poetika, druh: pramen, nazev: "Poetika 6", autor: Aristotelés, dilo: "De arte poetica, řecky R. Kassel (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0086/tlg034", overeno: 2026-12-07, poznamka: "Tragédie soucitem a strachem dovádí k očištění od takových citů (1449b24–28)." }
+  - { id: aristoteles-politika-viii, druh: pramen, nazev: "Politika VIII, 5", autor: Aristotelés, dilo: "Politica, řecky W. D. Ross (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0086/tlg035", overeno: 2026-12-07, poznamka: "Olympovy písně uvádějí duši do nadšení; posluchači napodobení všichni soucítí (1340a8–13)." }
+  - { id: platon-ustava-iii-x-hudba, druh: pramen, nazev: "Ústava III, 401d a X, 605c–d", autor: Platón, dilo: "Respublica, řecky J. Burnet (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg030/tlg0059.tlg030.perseus-grc2.xml", overeno: 2026-12-07, poznamka: "Mluví Sókratés. Rytmus a harmonie pronikají nejhlouběji do nitra duše (401d); i ti nejlepší z nás se při Homérovi a tragédii poddají žalu hrdiny a chválí básníka, který je nejvíc rozruší (605c–d)." }
+  - { id: platon-symposion-211, druh: pramen, nazev: "Symposion 211d", autor: Platón, dilo: "Symposium, řecky J. Burnet (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg011/tlg0059.tlg011.perseus-grc2.xml", overeno: 2026-12-07, poznamka: "Sókratés vypráví, co ho učila Diotima: tady, když vůbec někde, stojí člověku za to žít, když hledí na krásu samu (211d)." }
 citaty:
   - id: obrana-38a
     osoba: sokrates
@@ -1445,6 +1459,7 @@ citaty:
     dilo: Ústava
     misto: VII, 518b–c
     cesky: "Vzdělání není to, co o něm někteří prohlašují. Tvrdí, že do duše vkládají vědění, které v ní není, jako by slepým očím vkládali zrak."
+    oCem: Co podle Sókrata v Ústavě nedokáže ani nejlepší učitel.
     original: "τὴν παιδείαν οὐχ οἵαν τινὲς ἐπαγγελλόμενοί φασιν εἶναι τοιαύτην καὶ εἶναι. φασὶ δέ που οὐκ ἐνούσης ἐν τῇ ψυχῇ ἐπιστήμης σφεῖς ἐντιθέναι, οἷον τυφλοῖς ὀφθαλμοῖς ὄψιν ἐντιθέντες"
     preklad:
       druh: vlastni
@@ -2970,6 +2985,7 @@ citaty:
     dilo: Faidón
     misto: 107c
     cesky: "Je-li duše nesmrtelná, potřebuje péči nejen pro ten čas, kterému říkáme život, ale pro čas všechen."
+    oCem: Proč se má člověk o duši starat i po smrti.
     original: "εἴπερ ἡ ψυχὴ ἀθάνατος, ἐπιμελείας δὴ δεῖται οὐχ ὑπὲρ τοῦ χρόνου τούτου μόνον ἐν ᾧ καλοῦμεν τὸ ζῆν, ἀλλ’ ὑπὲρ τοῦ παντός"
     preklad:
       druh: vlastni
@@ -5053,6 +5069,392 @@ citaty:
       podle: "latinský text (augustinus.it)"
     zdroj: augustin-o-svobodne-vuli
 
+  # Celek 12, P7 (8. 12. 2026): Útěcha filozofií (podklady celek-12 › b, čísla 7–26), O základech hudby, kronika,
+  # Hildegardin dopis z Mohuče a hlasy otázky 10 (podklady › f). Převody vlastní; citát nejvýš dvakrát v celku.
+  - id: utecha-i-2-lek
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "I, 2"
+    cesky: "Je čas na lék, ne na nářek."
+    oCem: Čím Filozofie ukončí vězňův pláč.
+    original: "Sed medicinae, inquit, tempus est quam querelae."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-i-2-poznavas
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "I, 2"
+    cesky: "Poznáváš mě? Proč mlčíš? Mlčíš studem, nebo úžasem?"
+    oCem: Na co se Filozofie zeptá vězně, když k němu přijde.
+    original: "Agnoscisne me? Quid taces? Pudore an stupore siluisti?"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-i-4-rana
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "I, 4"
+    cesky: "Jestli čekáš, že tě budu léčit, musíš mi ukázat ránu."
+    oCem: Proč má vězeň Filozofii říct, co ho bolí.
+    original: "Si operam medicantis exspectas, oportet uulnus detegas."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-i-4-pet-set-mil
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "I, 4"
+    cesky: "Teď jsme skoro pět set mil daleko, němí a bez obhajoby, odsouzeni k smrti a ke ztrátě majetku za to, že jsme se horlivě zastávali senátu."
+    oCem: Jak se Boëthius dozvěděl o rozsudku nad sebou.
+    original: "nunc quingentis fere passuum milibus procul muti atque indefensi ob studium propensius in senatum morti proscriptionique damnamur."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-i-5-knihovna
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "I, 5"
+    cesky: "Nehledám stěny tvé knihovny zdobené slonovinou a sklem, ale sídlo tvé mysli."
+    oCem: Kde Filozofie hledá vězně, který přišel o všechno.
+    original: "nec bibliothecae potius comptos ebore ac uitro parietes quam tuae mentis sedem requiro"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-i-6-co-jsi
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "I, 6"
+    cesky: "Řekneš mi tedy, co je člověk? … A nic jiného? … Přestal jsi vědět, co sám jsi."
+    oCem: Jakou nemoc Filozofie najde u vězně, když se ho ptá, co je člověk.
+    original: "Quid igitur homo sit poterisne proferre? … nihilne aliud te esse nouisti? … quid ipse sis nosse desisti."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-1-kolo
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 1"
+    cesky: "Ty chceš zastavit rozjeté kolo? Kdyby štěstí začalo zůstávat, přestalo by být štěstím."
+    oCem: Proč si nikdo nemůže nechat štěstí, které přišlo zvenku.
+    original: "Tu uero uoluentis rotae impetum retinere conaris? … si manere incipit fors esse desistit."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-2-stestena
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 2"
+    cesky: "Bohatství, pocty a všechno takové patří mně. Služebné znají svou paní: přicházejí se mnou a se mnou odcházejí."
+    oCem: Čím se Štěstěna hájí, když ji vězeň obviní z křivdy.
+    original: "Opes, honores ceteraque talium mei sunt iuris. Dominam famulae cognoscunt: me cum ueniunt, me abeunte discedunt."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-2-tvoje
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 2"
+    cesky: "Kdyby to, nad čím naříkáš, bylo tvoje, nemohl bys o to přijít."
+    oCem: Co Štěstěna odpoví tomu, kdo si stěžuje, že o všechno přišel.
+    original: "si tua forent quae amissa conquereris, nullo modo perdidisses."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-2-hra
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 2"
+    cesky: "Točím kolem a baví mě obracet nejnižší nahoru a nejvyšší dolů. Vylez nahoru, jestli chceš. Jen s podmínkou, že to nebudeš mít za křivdu, až tě má hra pošle zase dolů."
+    oCem: Jaká pravidla dává Štěstěna každému, kdo nastoupí na její kolo.
+    original: "rotam uolubili orbe uersamus, infima summis, summa infimis mutare gaudemus. Ascende si placet, sed ea lege, ne uti cum ludicri mei ratio poscet descendere iniuriam putes."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-3-pece
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 3"
+    cesky: "Když jsi přišel o otce, vzali tě do péče přední mužové."
+    oCem: Jak Filozofie připomíná vězni, kdo se o něj postaral v dětství.
+    original: "desolatum parente summorum te uirorum cura suscepit"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-3-konzulove
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 3"
+    cesky: "Viděl jsi, jak oba tvé syny zároveň vyprovázejí z domu jako konzuly, v zástupu senátorů a za jásotu lidu. V cirku jsi stál mezi dvěma konzuly a vítězným darem nasytil dav, který tě obklopil."
+    oCem: Na který den štěstí Filozofie vězni připomene.
+    original: "cum duos pariter consules liberos tuos domo prouehi sub frequentia patrum sub plebis alacritate uidisti, cum in circo duorum medius consulum circumfusae multitudinis exspectationem triumphali largitione satiasti"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-4-byval-stastny
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 4"
+    cesky: "Ze všech neštěstí je nejhorší to, že člověk býval šťastný."
+    oCem: Co vězeň odpoví, když mu Filozofie připomíná, jak šťastný kdysi byl.
+    original: "in omni aduersitate fortunae infelicissimum est genus infortunii fuisse felicem"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-4-kotvy
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 4"
+    cesky: "Kotvy pevně drží a nedovolí, abys přišel o útěchu v přítomnosti ani o naději do budoucna."
+    oCem: Co vězni zůstalo, když mu Filozofie připomene tchána, ženu a syny.
+    original: "tenaces haerent ancorae quae nec praesentis solamen nec futuri spem temporis abesse patiantur."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-4-v-sobe
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 4"
+    cesky: "Proč tedy, smrtelníci, hledáte venku štěstí, které máte v sobě? Je pro tebe něco cennějšího než ty sám? Nic, řekneš. Když tedy budeš sám sebe mít ve své moci, budeš mít něco, o co bys nikdy nechtěl přijít a co ti Štěstěna nemůže vzít."
+    oCem: Kde podle Filozofie hledat štěstí, které nejde ztratit.
+    original: "Quid igitur, o mortales, extra petitis intra uos positam felicitatem? … Estne aliquid tibi te ipso pretiosius? Nihil, inquies. Igitur si tui compos fueris, possidebis quod nec tu amittere umquam uelis nec fortuna possit auferre."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-4-strach
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 4"
+    cesky: "Kdo ví, že o štěstí může přijít, musí se bát, že o ně přijde. A ten ustavičný strach mu nedá být šťastný."
+    oCem: Proč štěstí, o které jde přijít, nikdy není celé.
+    original: "si scit, metuat necesse est ne amittat… quare continuus timor non sinit esse felicem"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-8-pratele
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 8"
+    cesky: "Tahle krutá Štěstěna ti ukázala, kdo jsou tví věrní přátelé… Když odcházela, vzala s sebou své a nechala ti tvé… Našel jsi nejcennější druh bohatství: přátele."
+    oCem: Co vězni přinesla nepřízeň osudu.
+    original: "amicorum tibi fidelium mentes haec aspera… fortuna detexit… discedens suos abstulit, tuos reliquit… quod pretiosissimum diuitiarum genus est, amicos inuenisti."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-iii-2-omyl
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "III, 2"
+    cesky: "Touhu po pravém dobru mají lidé v mysli od přírody, jen je omyl svádí k falešnému."
+    oCem: Proč lidé hledají štěstí na špatných místech.
+    original: "est enim mentibus hominum ueri boni naturaliter inserta cupiditas, sed ad falsa deuius error abducit."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-iv-6-kruhy
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "IV, 6"
+    cesky: "Jako u kruhů, které se otáčejí kolem téhož středu: nejvnitřnější se blíží klidu středu, ten nejvzdálenější obíhá tím větší dráhu, čím je dál od středu. Stejně tak je něco tím volnější od osudu, čím blíž se drží středu všech věcí."
+    oCem: Proč je ten, kdo se drží středu, méně vydaný osudu.
+    original: "ut orbium circa eundem cardinem sese uertentium qui est intimus ad simplicitatem medietatis accedit…, extimus uero maiore ambitu rotatus quanto a puncti media indiuiduitate discedit tanto amplioribus spatiis explicatur… simili ratione… tanto aliquid fato liberum est quanto illum rerum cardinem uicinius petit."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: de-musica-i-1
+    osoba: boethius
+    autor: Boëthius
+    dilo: O základech hudby
+    misto: "I, 1"
+    cesky: "Nic není tak vlastní lidství jako to, že nás sladké nápěvy povolí a opačné napnou."
+    oCem: Proč s člověkem hudba hýbe víc než skoro cokoli jiného.
+    original: "Nihil est enim tam proprium humanitatis, quam remitti dulcibus modis, adstringi contrariis"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (ed. G. Friedlein, Wikisource)"
+    zdroj: boethius-musica
+  - id: valesianus-14-albinus
+    osoba: boethius
+    autor: Anonymus Valesianus
+    dilo: Kronika o Theodorichovi
+    misto: "kap. 14"
+    cesky: "Cypriánovo udání je falešné. Jestli to ale Albinus udělal, udělal jsem to i já a celý senát jedním rozhodnutím. Je to lež, pane králi."
+    oCem: Čím se Boëthius před králem zastal obžalovaného senátora.
+    original: "Falsa est insinuatio Cypriani; sed si Albinus fecit, et ego et cunctus senatus uno consilio fecimus; falsum est, domne rex."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library)"
+    zdroj: anonymus-valesianus
+  - id: hildegarda-dopis-219d
+    osoba: hildegarda
+    autor: Hildegarda z Bingenu
+    dilo: Dopis prelátům z Mohuče
+    misto: "PL 197, 219D"
+    cesky: "Až dosud jsme podle zákazu přestaly zpívat při bohoslužbě a oficium jen potichu čteme."
+    oCem: Co se v klášteře změnilo, když mu preláti zakázali zpěv.
+    original: "hactenus a cantu diuini officii cessantes, illud tantummodo legentes remisse celebramus"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Patrologia Latina 197)"
+    zdroj: hildegarda-dopis-mohuc
+  - id: hildegarda-dopis-221a
+    osoba: hildegarda
+    autor: Hildegarda z Bingenu
+    dilo: Dopis prelátům z Mohuče
+    misto: "PL 197, 221A"
+    cesky: "Než rozsudkem zavřete ústa církvi, která zpívá Bohu chválu, pečlivě prozkoumejte důvody."
+    oCem: Co Hildegarda žádá od kněží, kteří jejímu klášteru zakázali zpívat.
+    original: "antequam os alicujus Ecclesiae, laudes Deo canentium, per sententiam claudatis… causas… diligentissime prius discutiendo uentiletis."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Patrologia Latina 197)"
+    zdroj: hildegarda-dopis-mohuc
+  - id: hildegarda-dopis-221b
+    osoba: hildegarda
+    autor: Hildegarda z Bingenu
+    dilo: Dopis prelátům z Mohuče
+    misto: "PL 197, 221B"
+    cesky: "Tělo je oděv duše, která má živý hlas. Proto se sluší, aby tělo zpívalo Bohu chválu spolu s duší."
+    oCem: Proč podle Hildegardy nestačí modlit se jen v duchu.
+    original: "corpus uero indumentum est animae, quae uiuam uocem habet, ideoque decet ut corpus cum anima per uocem Deo laudes decantet."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Patrologia Latina 197)"
+    zdroj: hildegarda-dopis-mohuc
+  - id: hildegarda-dopis-221c
+    osoba: hildegarda
+    autor: Hildegarda z Bingenu
+    dilo: Dopis prelátům z Mohuče
+    misto: "PL 197, 221C"
+    cesky: "Když člověk slyší nějakou píseň, často si povzdechne a zasténá, protože si vzpomíná na přirozenost své duše, na nebeskou harmonii. Duše je totiž souzvučná."
+    oCem: Proč člověka píseň dojme.
+    original: "in auditu alicujus cantionis interdum homo saepe suspirat et gemit, naturam animae coelestis harmoniae recolens… quia symphonialis est anima"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Patrologia Latina 197)"
+    zdroj: hildegarda-dopis-mohuc
+  - id: ustava-iii-401d
+    osoba: platon
+    autor: Platón
+    dilo: Ústava
+    misto: "III, 401d"
+    cesky: "Rytmus a harmonie pronikají nejhlouběji do nitra duše a nejsilněji se jí zmocňují."
+    oCem: Proč Sókratés v Ústavě tolik dbá na to, jakou hudbu slyší děti.
+    original: "μάλιστα καταδύεται εἰς τὸ ἐντὸς τῆς ψυχῆς ὅ τε ῥυθμὸς καὶ ἁρμονία, καὶ ἐρρωμενέστατα ἅπτεται αὐτῆς"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (PerseusDL)"
+    zdroj: platon-ustava-iii-x-hudba
+  - id: ustava-x-605c
+    osoba: platon
+    autor: Platón
+    dilo: Ústava
+    misto: "X, 605c–d"
+    cesky: "I ti nejlepší z nás, když poslouchají Homéra nebo tragika, jak předvádí hrdinu v žalu, mají radost, poddají se, prožívají to s ním a chválí jako dobrého básníka toho, kdo je takhle rozruší nejvíc."
+    oCem: Před čím Sókratés varuje diváky tragédie.
+    original: "οἱ γάρ που βέλτιστοι ἡμῶν ἀκροώμενοι Ὁμήρου ἢ ἄλλου τινὸς τῶν τραγῳδοποιῶν… χαίρομέν τε καὶ ἐνδόντες ἡμᾶς αὐτοὺς ἑπόμεθα συμπάσχοντες"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (PerseusDL)"
+    zdroj: platon-ustava-iii-x-hudba
+  - id: symposion-211d
+    osoba: platon
+    autor: Platón
+    dilo: Symposion
+    misto: "211d"
+    cesky: "Tady, milý Sókrate, když vůbec někde, stojí člověku za to žít: když hledí na krásu samu."
+    oCem: Kam podle Diotimy vede člověka láska ke kráse.
+    original: "ἐνταῦθα τοῦ βίου, ὦ φίλε Σώκρατες, … εἴπερ που ἄλλοθι, βιωτὸν ἀνθρώπῳ, θεωμένῳ αὐτὸ τὸ καλόν"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (PerseusDL)"
+    zdroj: platon-symposion-211
+  - id: poetika-6
+    osoba: aristoteles
+    autor: Aristotelés
+    dilo: Poetika
+    misto: "6, 1449b27–28"
+    cesky: "Tragédie soucitem a strachem dovádí k očištění od takových citů."
+    oCem: Co s divákem dělá tragédie.
+    original: "δι’ ἐλέου καὶ φόβου περαίνουσα τὴν τῶν τοιούτων παθημάτων κάθαρσιν"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (PerseusDL)"
+    zdroj: aristoteles-poetika
+  - id: politika-viii-5
+    osoba: aristoteles
+    autor: Aristotelés
+    dilo: Politika
+    misto: "VIII, 5, 1340a12–13"
+    cesky: "Když lidé poslouchají napodobení, všichni s nimi soucítí."
+    oCem: Proč hudba umí rozeznít city posluchačů.
+    original: "ἀκροώμενοι τῶν μιμήσεων γίγνονται πάντες συμπαθεῖς"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (PerseusDL)"
+    zdroj: aristoteles-politika-viii
+  - id: vyznani-x-33-49
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "X, 33, 49"
+    cesky: "Všechna hnutí našeho ducha mají podle své rozmanitosti ve hlase a ve zpěvu své vlastní nápěvy, které je probouzejí nevím jakou skrytou spřízněností."
+    oCem: Proč Augustina dojímá zpěv v kostele.
+    original: "omnes affectus spiritus nostri pro sui diuersitate habere proprios modos in uoce atque cantu, quorum nescio qua occulta familiaritate excitentur"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library)"
+    zdroj: augustin-vyznani
+  - id: vyznani-x-33-50
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "X, 33, 50"
+    cesky: "Tak kolísám mezi nebezpečím rozkoše a zkušeností, že to prospívá… Když se mi stane, že mě dojímá víc zpěv než to, co se zpívá, … raději bych zpěváka neslyšel."
+    oCem: Čeho se Augustin u krásného zpěvu bojí.
+    original: "ita fluctuo inter periculum uoluptatis et experimentum salubritatis… cum mihi accidit ut me amplius cantus quam res quae canitur moueat… mallem non audire cantantem"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library)"
+    zdroj: augustin-vyznani
 obrazky:
   - id: sokrates-louvre
     soubor: obrazky/sokrates-louvre.jpg

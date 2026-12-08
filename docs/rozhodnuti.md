@@ -65,6 +65,7 @@ Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `
 | --- | --- |
 | Stránka osobnosti má volitelné pole `myslenka` (ústřední myšlenka jednou větou) a kapitola volitelná pole `misto` (id z `mista.yaml`, jedno z míst osoby), `rok` a `nalada` (0 světlá až 1 nejtemnější). Schéma je v `src/lib/osobnost-schema.ts`, hlídá ho `tests/data/osobnosti.test.ts` | Odpověď 3 po připomínkách (pole `myslenka`); Mapa při čtení a nálada stránky (K3) potřebují místo, rok a náladu kapitoly z dat, ne z textu |
 | Nálada je buď u všech kapitol stránky, nebo u žádné; místo kapitoly musí mít i rok | Nálada se mění plynule mezi kapitolami a lišta Mapy při čtení ukazuje místo s rokem |
+| Nálada stránky (tmavnutí papíru) zůstává jen u Augustina, kde nese jeho příběh; další profily ji nemají a jejich stránky nesou interaktivní prvky (bloky, kresby). Profily Boëthia a Hildegardy ji v P7 celku 12 dostaly a zase ztratily | Autor 8. 12. 2026 ve vlákně P7: tmavnutí mělo podpořit jediný příběh, jinde by se z něj stal efekt |
 | Augustinův portrét drží šest kapitol: obrat (Victorinus, úředníci v Trevíru) nese kapitola Zahrada, ne nová kapitola | Skill `atlas-osobnost`: portrét má 4 až 6 kapitol; oba příběhy se Augustin dozvěděl těsně před zahradou a Ponticianus přišel týž den |
 | Slova lidí, o kterých Augustin vypráví (Victorinus, úředník v Trevíru), a zosobněné hlasy zvyku jsou v portrétu nepřímou řečí, ne citátem | `CLAUDE.md` › přímá řeč jen jako citát z pramene; autorova připomínka 3. 12. (krátká slova postavy do věty, ne citát bokem) |
 

@@ -26,3 +26,16 @@ Každý návrh je jedna věc z příběhu, kterou lze nakreslit jednou čarou a 
 
 - **Kolize s tabulkou v design.md:** svitek už má Isokratés, proto u Cicerona tribuna. Démokritos a Lucretius se nesmějí plést: Démokritos dostává zrnka, Lucretius zrcadlo.
 - **Portréty a profily dalších období** (Augustin, Descartes, Kant… z tabulky v design.md už atribut mají) doplním spolu s jejich daty, až se budou zakládat v P9 a plánovat skillem `atlas-obdobi`.
+
+## Celek 12 (P7, 8. 12. 2026)
+
+Oba profily mají zatím v `src/lib/cekajici.ts` stav „čeká na schválení“: navržené věci nemají ikonu v `docs/design/atributy-ikony.json` a ikona je práce pro `atlas-komponenta` a autora. Po schválení: ikona do JSONu, atribut do `lide.yaml`, osoba ze seznamu čekajících pryč.
+
+| Osobnost | Atribut | Proč (věta pro studenty) | Pramen | Ikona (klíč) |
+| --- | --- | --- | --- | --- |
+| Boëthius | kolo Štěstěny | V Útěše Štěstěna točí kolem a obrací nejnižší nahoru a nejvyšší dolů. | Útěcha filozofií II, 2 (`boethius-utecha`) | `wheel` (nová) |
+| Hildegarda z Bingenu | plameny vidění | Ve čtyřiceti třech letech měla vidění, které jí přikázalo zapsat, co vidí. | Kienzle 2026 (`kienzle-hildegarda`); iluminace Sciviasu | `flames` (nová) |
+
+- **Hildegarda: proč ne „zelenající se výhonek“.** Slovo viriditas jsem v přečtených zdrojích nedoložil (Vatikán i Kienzle mluví o vidění a harmonii), a ikonu `sprout` už atlas má. Záloha: „souzvučná duše“ (dopis z Mohuče, 221C) s ikonou struny.
+- **Boëthius má na desce iluminaci** (`boethius-filozofie-bsb`), atribut se tedy ukáže jen na mapě, v razítku a v kartách. Hildegarda obraz na desce nemá: iluminace Sciviasu stojí v kapitole o vidění.
+

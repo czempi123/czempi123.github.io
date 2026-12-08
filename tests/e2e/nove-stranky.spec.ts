@@ -112,7 +112,8 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   await expect(kamDal2).not.toContainText('připravujeme');
   // Středověk: kotvy od vyplenění Říma po černou smrt, Mezitím jinde, Kam dál na období 4 je jen „připravujeme“.
   await page.goto('/obdobi/stredovek/');
-  await expect(page.locator('.osa-udalosti li')).toHaveCount(8);
+  // Celek 12 (P7) přidal dvě životní události: Boëthiovu popravu a Hildegardin Rupertsberg.
+  await expect(page.locator('.osa-udalosti li')).toHaveCount(10);
   await expect(page.locator('.osa-udalosti li').first()).toContainText('Gótové vyplení Řím');
   await expect(page.locator('.osa-udalosti li').last()).toContainText('Černá smrt v Evropě');
   await expect(page.locator('.jinde')).toContainText('Šankara');
@@ -130,7 +131,9 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
 test('křesťanství: Lidé v atlasu z pole nabozenstvi, Augustin odkazem na portrét; portrét vede zpět na křesťanství', async ({ page }) => {
   await page.goto('/nabozenstvi/krestanstvi/');
   const lide = page.locator('#lide');
-  await expect(lide.getByRole('link')).toHaveCount(1);
+  // Celek 12 (P7): k Augustinovi přibyli Boëthius a Hildegarda z Bingenu.
+  await expect(lide.getByRole('link')).toHaveCount(3);
+  await expect(lide.getByRole('link', { name: /Boëthius/ })).toHaveAttribute('href', '/osobnost/boethius/');
   await expect(lide.getByRole('link', { name: /Augustin/ })).toHaveAttribute('href', '/osobnost/augustin/');
   await expect(lide).toContainText('354–430');
   await expect(page.locator('#cirkev').getByRole('link', { name: 'Augustin' })).toHaveAttribute('href', '/osobnost/augustin/');

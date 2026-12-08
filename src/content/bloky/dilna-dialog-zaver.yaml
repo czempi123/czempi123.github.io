@@ -3,8 +3,7 @@
 # Návrat je citát č. 23 (Útěcha filozofií II, 8). Nic se neukládá.
 druh: dialog
 obdobi: 3
-kOvereni:
-  - pramen boethius-utecha a citát č. 23 přijdou do dat v P7
+zdroje: [boethius-utecha]
 scena: Venku se stmívá. Filozofie se vrací k tomu, čím rozhovor začal.
 otazka: Co je člověk, podruhé
 uzly:

@@ -905,9 +905,9 @@ Podklady: `docs/podklady/celek-12.md`.
 | Rodiště Hildegardy | Vatikán (2012) Bermersheim u Alzey, Kienzle (2026) Niederhosenbach, Britannica (výtah) Böckelheim | Do dat Bermersheim; P7 může ověřit v Hildegardině životopise (Vita) nebo v novější monografii |
 | Hildegardin vstup na Disibodenberg | Kienzle 1. 11. 1112 ve 14 nebo 15 letech; Vatikán „v osmi letech oblátkou“ | Ve studentském textu 1112 a „ve čtrnácti“; „osm let“ nepoužívat |
 | Boëthiovo ohlášení, že přeloží celého Platóna a Aristotela | SEP a MacTutor to uvádějí, latinské znění (In De interpretatione, editio secunda II) jsem nečetl | P7 přečte v Meiserově vydání (Internet Archive), jinak jen převyprávět |
-| Augustin v úvodu De Trinitate (Boëthius) | SEP obecně; latinsky nečteno | P7 přečte úvod na Wikisource a zapíše místo do vztahu |
-| Viriditas jako atribut Hildegardy | V přečtených zdrojích nedoloženo | P7 doloží, nebo zvolí atribut ze zpěvu (souzvučná duše) |
-| Pozdější čtenáři Útěchy (Alfred Veliký, Chaucer, Alžběta I., Dante, Ráj X) | Neověřeno | Profil Boëthia jen s ověřeným, ostatní vynechat |
+| Augustin v úvodu De Trinitate (Boëthius) | **Ověřeno 8. 12. 2026 (P7):** úvodní dopis Symmachovi, „an ex beati Augustini scriptis semina rationum aliquos in nos uenientia fructus extulerint“ (la.wikisource, De Trinitate (Boethius)) | Pramen `boethius-de-trinitate`, vztah Augustin → Boëthius v datech |
+| Viriditas jako atribut Hildegardy | V přečtených zdrojích nedoloženo | P7 navrhl jiný atribut (plameny vidění, `docs/podklady/atributy.md` › Celek 12); viriditas nepoužito |
+| Pozdější čtenáři Útěchy (Alfred Veliký, Chaucer, Alžběta I., Dante, Ráj X) | Neověřeno | P7 je vynechal (profil bez kapitoly „Kdo tě četl?“); kdyby se ověřili, hodí se do kapitoly 04 profilu nebo do listu pro učitele |
 | Útěcha jako „nejčtenější kniha středověku po Bibli“ | Obecně tradované, nedoloženo | Nepoužít bez zdroje |
 | Rukopisy obrázků (Glasgow MS Hunter 374, f. 4r; BSB Clm 2599, f. 106v) | Commons uvádí volné dílo, instituci jsem neotevřel | Před stažením ověřit u instituce |
 | Boëthiovo dětství v domě Symmacha | Útěcha II, p3 říká jen „přední muži“, Symmacha jmenuje jako tchána | Ve studentském textu „přední muži Říma“, Symmachus jako tchán |
