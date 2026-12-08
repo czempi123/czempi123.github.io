@@ -1,5 +1,5 @@
 ---
-// Stránka velké otázky: otázka a úvod scénou → Tvůj první názor → odpovědi myslitelů na úvodní případ →
+// Stránka velké otázky: otázka a úvod scénou (stránka jen s hlasy otázkou, s možnostmi úvodního případu) → Tvůj první názor → odpovědi myslitelů na úvodní případ →
 // proč to tak viděli (osa hlasů s volbou „Kdo z nich je ti nejblíž?“, pak hlasy pod sebou) → cesty k otázce → Změnil se? → Kam dál (pole kamDal) → Prameny. Obsah v src/content/otazky/<slug>.mdx (frontmatter hlasy, text = úvod).
 // Hlasy, cesty a návrat se ukážou až po prvním názoru nebo po „Přeskočit“; bez JavaScriptu jsou vidět hned.
 import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
@@ -14,7 +14,7 @@ import Prameny from '../../components/osobnost/Prameny.astro';
 import KamDal from '../../components/osobnost/KamDal.astro';
 import HraStranky from '../../components/bloky/HraStranky.astro';
 import { osoba as najdiOsobu, osoby, citatyPodleId, pramenyPodleId } from '../../lib/data';
-import { maStranku, seradHlasy, chybyHlasu, klicOtazky } from '../../lib/otazky';
+import { maStranku, seradHlasy, chybyHlasu, chybyJenHlasy, chybyMoznosti, klicOtazky } from '../../lib/otazky';
 import { adresaStranekOsob } from '../../lib/stranky-osob';
 import { KLIC_DENIKU, KLIC_PROMITANI } from '../../lib/denik';
 
@@ -26,14 +26,18 @@ interface Props { zaznam: CollectionEntry<'otazky'> }
 const { zaznam } = Astro.props;
 const slug = zaznam.id;
 const o = zaznam.data;
-const chyby = chybyHlasu(slug, o.hlasy, osoby, citatyPodleId, pramenyPodleId);
+const adresaProfilu = await adresaStranekOsob();
+// Stránka jen s hlasy (jenHlasy) i stránka s možnostmi úvodního případu se kontrolují při sestavení (src/lib/otazky.ts).
+const chyby = [
+  ...chybyHlasu(slug, o.hlasy, osoby, citatyPodleId, pramenyPodleId),
+  ...(o.jenHlasy ? chybyJenHlasy(slug, o, zaznam.body ?? '', (id) => !!adresaProfilu(id)) : o.moznosti ? chybyMoznosti(slug, o.moznosti, o.hlasy) : []),
+];
 if (chyby.length) throw new Error(chyby.join('\n'));
 
 const { Content } = await render(zaznam);
-const hlasy = seradHlasy(o.hlasy, osoby).map((h) => ({ ...h, osoba: najdiOsobu(h.osoba) }));
+const hlasy = seradHlasy(o.hlasy, osoby).map((h) => ({ ...h, osoba: najdiOsobu(h.osoba), drzi: (o.moznosti ?? []).filter((m) => m.zastanci.includes(h.osoba)).map((m) => m.text) }));
 const POCET = ['', 'jeden', 'dva', 'tři', 'čtyři', 'pět', 'šest', 'sedm', 'osm', 'devět', 'deset'];
 const kolik = POCET[hlasy.length] ?? String(hlasy.length);
-const adresaProfilu = await adresaStranekOsob();
 const cesty = (await getCollection('cesty')).filter((c) => c.data.otazka === o.cislo).sort((a, b) => a.data.cislo - b.data.cislo);
 
 const citatyNaStrance = [
@@ -77,7 +81,7 @@ const klic = klicOtazky(slug);
     </script>
 
     <div class="ctenarsky prvni">
-      <PrvniNazor client:load slug={slug} otazka={o.otazka} odkaz={`${adresa}#prvni-nazor`} />
+      <PrvniNazor client:load slug={slug} otazka={o.otazka} odkaz={`${adresa}#prvni-nazor`} moznosti={o.moznosti?.map((m) => m.text)} />
     </div>
 
     <div class="po" id={`${slug}-po`}>

@@ -11,8 +11,8 @@ Celek 12 staví cestu 12 z katalogu (`docs/architektura.md`): Boëthius, nejvyš
 | P6 | Podklady: Boëthiova data, místa a vztahy, scéna ve vězení, Útěcha filozofií I až IV s překladem a místem, Aristotelés pro Spor, Hildegarda, hlasy otázky 10, současný případ, náměty scény filmu, scénář Dialogu v osnově, návrh cesty a profilů | Opus 5.5 · high s vyhledáváním, skill `atlas-overeni` | hotovo 7. 12. 2026 (`docs/podklady/celek-12.md`) |
 | V | Film: Claude navrhne dvě až tři scény z podkladů, autor vybere, scénář napíšou spolu, video vyrobí a nahraje autor; pak YAML bloku Video a dva náhledy | Opus 5.5 · medium se skillem `atlas-psani`; video autor | čeká na výběr scény (zadání níže) |
 | K1 | Blok Dialog: rozhovor, který se větví, scénář psaný předem (bez AI); student odpovídá volbou, Filozofie reaguje podle volby a rozhovor se vrací do jedné linie; ukázka v dílně, testy, snímky 390 a 1440 px ve světlém i tmavém režimu, klávesnice | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | hotovo 7. 12. 2026 (dílna, Po K1) |
-| K2 | Kresba Kolo Štěstěny (student posouvá člověka od obvodu ke středu a výkyvy se zmenšují; jde zastavit a ukáže stav omezeného pohybu; autor ji vidí dřív, než je hotová) a šablona stránky otázky 10 se stránkou jen s hlasy | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | čeká (zadání níže) |
-| P7 | Boëthius a Hildegarda do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi`), profil Boëthia jako rozhovor, profil Hildegardy obrazem a zvukem, Mapa při čtení s místy kapitol, nálada stránky podle uvážení | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | čeká na K2 |
+| K2 | Kresba Kolo Štěstěny (student posouvá člověka od obvodu ke středu a výkyvy se zmenšují; jde zastavit a ukáže stav omezeného pohybu; autor ji vidí dřív, než je hotová) a šablona stránky otázky 10 se stránkou jen s hlasy | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | hotovo 8. 12. 2026 (dílna, otázka 10, Po K2) |
+| P7 | Boëthius a Hildegarda do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi`), profil Boëthia jako rozhovor, profil Hildegardy obrazem a zvukem, Mapa při čtení s místy kapitol, nálada stránky podle uvážení | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | čeká (zadání níže) |
 | P8 | Cesta 12 jako Dialog s Filozofií, Kolem Štěstěny, Sporem a Návratem, blok Video; stránka otázky 10 a hlasy Platóna, Aristotela, Augustina, Boëthia a Hildegardy; hlas Boëthia na otázce 3; list pro učitele; celé `npm test` po hlasech | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | čeká na P7 |
 | R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; kontrola kurikula a pravidel pestrosti, osa hlasů na 390 px | Opus 5.5 · high se skillem `atlas-revize` | čeká |
 | O | Opravy po revizi, poučení do referencí skillů, celé `npm test` | Opus 5.5 · high | čeká |
@@ -28,15 +28,7 @@ Celek 12 staví cestu 12 z katalogu (`docs/architektura.md`): Boëthius, nejvyš
 
 ## Co už atlas má (7. 12. 2026)
 
-Výpis z repozitáře:
-
-- **Z celku 11:** Úryvek s otázkou (`src/components/ostrovy/Uryvek.svelte`, `bloky/Uryvek.astro`), Řetěz, Volba bez ukládání do deníku (`ukladat: false`, ukázka `dilna-volba-bez-ukladani.yaml`), Mapa při čtení a nálada stránky u portrétů a profilů (`osobnost/MapaPriCteni.astro`, `osobnost/NaladaStranky.astro`, `src/lib/mapa-pri-cteni.ts`, místo, rok a nálada kapitoly v `src/lib/osobnost-schema.ts`), pole `zaver` v přehledu cesty (věta na odchod). Stránka období Středověk (`src/content/obdobi/stredovek.mdx`) a křesťanství (`src/content/nabozenstvi/krestanstvi.mdx`, pole `nabozenstvi` u osoby, `LideTradice.astro`).
-- **Video:** `bloky/Video.astro`, `ostrovy/Video.svelte`, vzor `src/content/bloky/augustin-hrusky.yaml`; náhledy v `zdroje.yaml`.
-- **Kresby s pohybem:** společný rám `ostrovy/Kresba.svelte` (zastavení, stav omezeného pohybu, popis pro čtečky, styl koláže z papíru; global.css › Kresba s pohybem). Kolo Štěstěny bude další kresba v tomto rámu.
-- **Bloky** (`src/components/bloky/`): mimo jiné Příběh, Volba, Odkryj, Roztřiď, Spor, Slož argument, Kdo by to řekl?, Najdi slabé místo, Tipni si, Páry, Do hodiny, Návrat, Závěr cesty, Úryvek. **Dialog chybí.**
-- **Otázky:** `ma-zivot-smysl.mdx` (otázka 3, pět hlasů; cesty 8 „Proč se bát smrti?“ a 33 „Co když přijde to nejhorší?“), `proc-nas-neco-dojima.md` (otázka 10, jen záhlaví: číslo, otázka, disciplína).
-- **Lidé:** Platón, Aristotelés (portréty, EN v `zdroje.yaml`: `aristoteles-etika`, `aristoteles-etika-i-6`, `aristoteles-etika-vii` a další), Augustin (portrét). Boëthius ani Hildegarda v datech nejsou.
-- **Redesign** (`redesign-v4`, sloučený 7. 12. 2026): nový blok a kresba vznikají rovnou ve stylu redesignu (`docs/design.md`, tokeny v `src/styles/`).
+Přesunuto do `docs/plany/celek-12-zaklad.md`.
 
 ## Obsah větve
 
@@ -103,25 +95,7 @@ Dialog přes celou cestu (nový, K1), Kolo Štěstěny (nová kresba, K2), Spor 
 
 ## Co rozhodnout před prvním krokem
 
-Prázdná odpověď znamená souhlas s doporučením. U bodu 6 ne.
-
-1. **Celá cesta 12 jako Dialog** s vloženým Kolem Štěstěny, Sporem a Návratem? Doporučuji ano (plán období, kostra rozhovor).
-   Odpověď: (prázdná, 7. 12. 2026 = souhlas s doporučením)
-
-2. **Spor Boëthius × Aristotelés** (Priamos, EN I, 10, a člověk na mučidle, EN VII, 13)? Doporučuji ano; P6 ověří místa a když nesedí, navrhne jiného protivníka z lidí v datech.
-   Odpověď: (prázdná, 7. 12. 2026 = souhlas s doporučením)
-
-3. **Profil Boëthia jako rozhovor** (kapitoly vedené otázkami Filozofie, odpovědi jeho citáty) a **profil Hildegardy obrazem a hudbou slovy, zatím bez zvuku**? Doporučuji ano.
-   Odpověď: (prázdná, 7. 12. 2026 = souhlas s doporučením)
-
-4. **Stránka otázky 10 jen s hlasy** (Platón, Aristotelés, Augustin, Boëthius, Hildegarda), bez cesty? Doporučuji ano (bod 4 plánu období).
-   Odpověď: (prázdná, 7. 12. 2026 = souhlas s doporučením)
-
-5. **Film:** v kroku V navrhnu dvě až tři scény (návrh z plánu období: Boëthius v cele v Pavii, k lůžku přijde Filozofie, zvrat „Co ti vlastně vzali?“). Doporučuji počkat s výběrem na P6, aby scény stály na ověřených podkladech.
-   Odpověď: (prázdná, 7. 12. 2026 = souhlas s doporučením)
-
-6. **Obrázky:** P6 navrhne obraz Boëthia (doporučuji iluminaci z rukopisu Útěchy, třeba Filozofie u vězně nebo kolo Štěstěny) a Hildegardy (iluminace ze Sciviasu nebo Rupertsberský kodex), každý se zdrojem a licencí. **Stahuje se až s tvým výslovným souhlasem po P6; prázdná odpověď tady souhlas není.**
-   Odpověď: (prázdná, 7. 12. 2026; souhlas ke stažení nedán, nic se nestahovalo; návrh v Co rozhodnout po P6)
+Přesunuto do `docs/plany/celek-12-zaklad.md` (odpovědi autora ze 7. 12. 2026).
 
 ## Po P6 (7. 12. 2026)
 
@@ -190,6 +164,40 @@ Prázdná odpověď znamená souhlas s doporučením.
 2. **Do deníku jde odpověď na „Co je člověk?“** (uzel 3.2) a závěr cesty ji připomene. Doporučuji ano.
    Odpověď:
 
+## Po K2 (8. 12. 2026)
+
+**Hotovo.** Kresba Kolo Štěstěny (`<KoloStesteny id="…" obdobi={3} />`): logika a texty `src/lib/kolo-stesteny.ts`, ostrov `src/components/ostrovy/KoloStesteny.svelte`, obal `src/components/bloky/KoloStesteny.astro`, řádek v `src/lib/kresby.ts` a `bloky/index.ts`, ukázka v dílně (Kresby s pohybem). Kolo se točí, postavičky drží hlavu nahoře, měřák vpravo ukazuje výkyv a tečka jede s postavičkou; posuvník „Posuň ke středu“ po čtvrtinách poloměru (šipky, Home, End, `aria-valuetext`); „Zastavit kolo“ a omezený pohyb ukážou tři postavičky na paprsku (okraj, půl, střed) se šipkami výkyvu, postavička studenta v barvě období. Rám `Kresba.svelte` dostal `tlacitkoPohybu` (vlastní text tlačítka). Šablona stránky jen s hlasy: ve frontmatteru otázky `jenHlasy` a `moznosti` (se zastánci), kontroly při sestavení `chybyJenHlasy` a `chybyMoznosti` v `src/lib/otazky.ts` (úvod otázkou, ne „Představ si…“; každá možnost má zastánce s hlasem; každý hlas drží možnost; hlas jen pro lidi s vlastní stránkou). Tvůj první názor nabídne možnosti jako proužky s písmenem a nepovinná vlastní slova; zápis nese možnost i slova, volba vydrží obnovení. Karta odpovědi myslitele nese Kalamem možnost, kterou drží. Otázka 10 stojí na `/otazka/proc-nas-neco-dojima/`. Testy `tests/data/kolo-stesteny.test.ts`, `tests/e2e/kolo-stesteny.spec.ts`, `tests/e2e/otazka10.spec.ts`, nové případy v `tests/data/otazky.test.ts`; upravené `osa-hlasu.test.ts` (devět stránek) a `platon.spec.ts` (otázka 10 v hlavičce). Snímky v `Claude outputs/snimky/k2/` (Kolo v pohybu a zastavené, obě šířky a režimy; otázka 10 zavřená a otevřená).
+
+**Pracovní znění, které P8 přepíše skillem `atlas-psani`:**
+
+- Kolo: pět textů pod kresbou (`POPISY_KOLA`, podle podkladů › c; otázka „Co je střed pro tebe?“ až ve středu), popisky okraj, půl, střed, výkyv, posuvník a řádek pod ním (`MISTA`, `VYKYVY`).
+- Otázka 10 (`src/content/otazky/proc-nas-neco-dojima.md`): úvod, `pripad` „Proč se ti u písně sevře hrdlo?“, čtyři možnosti z podkladů › f (možnost 3, struna, zatím drží Platón přes Ústavu III; možnost 5, Hildegarda, chybí), `odpoved` a `myslenka` Platóna, Aristotela a Augustina. Hlasy zatím nemají citáty a Aristotelés ani pramen: P7 dá do `zdroje.yaml` Ústavu III a X, Poetiku 6, Politiku VIII a Vyznání X, 33, P8 je připojí k hlasům.
+
+**Osa hlasů** (`npx vite-node scripts/osa-hlasu-rady.ts`). Teď se třemi hlasy: úzká 2 řady, 178 px, značky 300 př. n. l. | 1 n. l.; střední 2 řady, 224 px; široká 2 řady, 234 px. Zkusmo s pěti hlasy (Boëthius 480–524, Hildegarda 1098–1179): úzká 2 řady, 178 px, značky jen **1 n. l. | 1000**, bez značky př. n. l.; střední 300 př. n. l. | 1 n. l. | 500 | 1000; široká po dvou stech letech do 1000. Úzká osa tedy po P8 poruší pravidlo „aspoň jedna značka př. n. l.“ a `tests/data/osa-hlasu.test.ts` to chytí: P8 to musí opravit v `src/lib/osa-hlasu.ts` (krok značek na dlouhé ose), R zkontroluje osu na 390 px.
+
+**Nad čím jsem váhal**
+
+- **Otázka 10 na své adrese už v K2, ne v dílně.** Šablona se tak zkouší na skutečné stránce se vším, co na ni navazuje (hlavičky profilů, osa, katalog, deník); dílna by potřebovala druhou cestu vykreslení. Do hlavní větve jde až schválený celek, takže pracovní znění studenti neuvidí. Daň: pátá možnost a dva hlasy přibudou až v P8.
+- **Tvůj první názor s možnostmi** místo volného textu: student volí a vlastní slova jsou nepovinná. Stránka bez cesty nemá jiný blok, kde by se k možnostem vyjádřil, a „Kdo je na tvé straně“ pak čte z karet. Jde to i jinak: možnosti jen vypsat v úvodu a nechat pole na psaní.
+- **Zastánce na kartě** píšu Kalamem celou možností v uvozovkách; šlo by i písmenem (A až E), ale to by student musel listovat nahoru.
+- **„Zastavit kolo“**, ač Štěstěna říká, že kolo zastavit nejde (II, p1, řádek 14). Tlačítko je ovládání, ne obsah; P8 může tu ironii využít v textu kroku.
+- **Tři šedí spolujezdci na okraji** připomínají středověké iluminace kola Štěstěny. Cedulky s tím, co Štěstěna dává a bere (podklady › c, volitelně), jsem nedělal: na plátně 340 × 240 by kresba přeplnila a popisky by se na telefonu nepřečetly.
+
+**Co by šlo jinak.** Tažení postavičky prstem (podklady ho zmiňují): posuvník stačí a jde klávesnicí, tažení se dá přidat. Kolo začíná paprskem doprava, aby běh i zastavená kresba začínaly stejným obrazem.
+
+## Co rozhodnout po K2
+
+Prázdná odpověď znamená souhlas s doporučením.
+
+1. **Otázka 10 stojí na své adrese už teď** se třemi hlasy a čtyřmi možnostmi; P8 přidá Boëthia, Hildegardu a pátou možnost. Doporučuji ano.
+   Odpověď:
+
+2. **Tvůj první názor s možnostmi** (volba a nepovinná slova) a karta myslitele s možností, kterou drží. Doporučuji ano.
+   Odpověď:
+
+3. **Kolo Štěstěny se spolujezdci a měřákem, bez cedulek.** Doporučuji ano.
+   Odpověď:
+
 ## Zadání V
 
 Opus 5.5 · medium se skillem `atlas-psani`. Pusť v novém chatu v Projektu Atlas filozofie, až vybereš scénu (Co rozhodnout po P6, bod 2). Video vyrábíš a nahráváš ty; krok jde souběžně s K1.
@@ -206,19 +214,18 @@ Krok V větve celek-12: film k cestě 12 „Kde je štěstí, když o všechno p
 5. Pak se zastav a napiš mi krátce, co je hotové, nad čím jsi váhal a co rozhodnout; přilož hotový prompt dalšího kroku s modelem a úsilím.
 ```
 
-## Zadání K2
+## Zadání P7
 
-Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta`. Pusť v novém chatu v Projektu Atlas filozofie; souběžně smí běžet jen V.
+Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani`. Pusť v novém chatu v Projektu Atlas filozofie; souběžně smí běžet jen V.
 
 ```text
-Krok K2 větve celek-12: kresba Kolo Štěstěny a šablona stránky otázky 10 „Proč nás něco dojímá?“ se stránkou jen s hlasy. Pracuj přímo v repozitáři na mém Macu (/Users/vojtechczempka/Atlas). Použij skill atlas-komponenta (a atlas-psani u textů kresby). Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+Krok P7 větve celek-12: Boëthius a Hildegarda z Bingenu do dat a jejich profily. Pracuj přímo v repozitáři na mém Macu (/Users/vojtechczempka/Atlas). Použij skilly atlas-data, atlas-osobnost a atlas-psani. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
 
-0. git switch celek-12, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, z plánu větve docs/plany/celek-12.md tabulku kroků, Obsah větve (Cesta 12 a Stránka otázky 10), Po K1 a Co rozhodnout po K1 (s mými odpověďmi; když v repozitáři nejsou, vezmi je z Projektu Claude), z docs/podklady/celek-12.md oddíl c (Kolo Štěstěny), v oddílu b tabulku míst č. 14, 16, 20 a 26 a odstavec Pozor na kruhy, z oddílu f jen úvodní případ a seznam hlasů, z docs/plany/stredovek-obsah.md řádek Otázka 10 v oddílu 4. Ze skillu atlas-komponenta vzor-komponenty.md › Kresba s pohybem a caste-pasti.md. Jako vzor kresby s posuvníkem stačí src/components/ostrovy/JeskyneVen.svelte a KdeJeStred.svelte, jako vzor stránky otázky src/pages/otazka/ a jedna hotová otázka v src/content/otazky/.
+0. git switch celek-12, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, z plánu větve docs/plany/celek-12.md tabulku kroků, Obsah větve (Profil Boëthia, Profil Hildegardy, Hlasy na otázce 3 a vztahy, Mapa, čas a data), Co rozhodnout po P6, Po K2 a Co rozhodnout po K2 (s mými odpověďmi; když v repozitáři nejsou, vezmi je z Projektu Claude), z docs/podklady/celek-12.md oddíly a, e, i, j a k a v oddílu b tabulku míst. Jako vzor profilu stačí profil Augustina z celku 11 (src/content/osobnosti/) a jeho test.
 
-1. Kresba Kolo Štěstěny na rámu Kresba.svelte (ostrov src/components/ostrovy/KoloStesteny.svelte, obal bloky/KoloStesteny.astro, texty a geometrie v src/lib/kolo-stesteny.ts s testem): kolo s paprsky se pomalu otáčí, postavička na obvodu jezdí nahoru a dolů; student ji posouvá po paprsku ke středu posuvníkem (input range s aria-valuetext, šipky po čtvrtinách poloměru) a výkyv se zmenšuje úměrně vzdálenosti, ve středu se jen otáčí. Zastavit kolo / Pustit; stav omezeného pohybu a zastavená kresba: tři nehybné postavičky na jednom paprsku (obvod, půl, střed) se svislou šipkou délky výkyvu. Koláž z tokenů kresby (k-list, k-pp, k-tuzka, tři tóny světla), popisky do tří slov. Text pod kresbou pracovně podle podkladů › c (střed je pro Boëthia Bůh, otázka „Co je střed pro tebe?“); P8 ho dopíše. Než kresbu popíšeš jako hotovou, pošli mi ve vlákně snímek pohybu a stavu omezeného pohybu (autor ji vidí dřív, než je hotová) a pokračuj se šablonou.
-2. Šablona stránky otázky 10 se stránkou jen s hlasy (bez cesty): co šablona otázky potřebuje, aby stránka stála jen s hlasy lidí se stránkou a úvodní případ otevřel otázkou, ne „Představ si…“, a každá možnost úvodního případu měla zastánce (kontrola při sestavení). Texty a hlasy napíše P8; kde šablona text vyžaduje, napiš jen pracovní znění podle podkladů › f a v Po K2 ho vyjmenuj. Hlasy Boëthia a Hildegardy čekají na data (P7): stránka v K2 může stát v dílně nebo s hlasy, které v datech už jsou; zvol a napiš proč. Rozvržení osy hlasů vypiš (npx vite-node scripts/osa-hlasu-rady.ts).
-3. Ukázka kresby v dílně (src/pages/dilna/), testy v Playwrightu (pohyb běží a jde zastavit, posuvník klávesnicí, omezený pohyb, popisky se nepřekrývají, axe, obě šířky a režimy) a test dat; snímky 390 a 1440 px ve světlém i tmavém režimu (node scripts/snimky-prvek.mjs, POHYB=1 a POSUVNIK=n), prohlédni je. Po přidání bloku restartuj náhled podle CLAUDE.md.
-4. Nová poučení do referencí skillů (atlas-komponenta, atlas-cesta) a jednou větou do docs/pouceni/bloky-a-data.md se značkou domova; řádek do docs/design.md, zásadní volbu do docs/rozhodnuti.md.
-5. Do plánu větve přidej oddíl Po K2 (co je hotové, nad čím jsi váhal, co by šlo jinak) a Co rozhodnout po K2, uprav tabulku kroků, přidej zadání P7 v plném znění (Boëthius a Hildegarda do dat podle podkladů › j a Co rozhodnout po P6, profil Boëthia jako rozhovor, profil Hildegardy obrazem, Mapa při čtení; Opus 5.5 · high, skilly atlas-data, atlas-osobnost a atlas-psani) a zadání K2 přesuň do docs/archiv/zadani/celek-12.md. Dotčené testy, pak celé npm test po částech. Commit v celek-12, česky a stručně. Na GitHub nic neposílej. V Projektu Claude aktualizuj docs/plany/celek-12.md.
-6. Pak se zastav a napiš mi krátce, co je hotové, nad čím jsi váhal a co rozhodnout; přilož snímky a hotový prompt dalšího kroku (P7) s modelem a úsilím.
+1. Data podle podkladů › j a skillu atlas-data: Boëthius a Hildegarda do lide.yaml (roky, místa s rolí a časem, směr, věty kdo a proč, nabozenstvi), místa do mista.yaml, vztahy se zdrojem do vztahy.yaml (Augustin → Boëthius, Platón a Aristotelés → Boëthius jako vliv textem; další jen se zdrojem z podkladů), události druh zivot do udalosti.yaml, prameny a citáty do zdroje.yaml: pramen boethius-utecha s citáty, které bere cesta (podklady › b), a pro hlasy otázky 10 prameny a citáty z podkladů › f (Ústava III a X, Symposion 211d, Poetika 6, Politika VIII, 5, Vyznání X, 33, De institutione musica I, 1, dopis prelátům z Mohuče 1178). Obě osoby schválil autor (docs/rozhodnuti.md 29. 11. 2026). Po přidání osob hned celé npm test po částech (hlavičky profilů, katalog hodin, osa).
+2. Profil Boëthia jako rozhovor: kapitoly vedou otázky Filozofie, odpovědi nesou citáty z Útěchy, žádné vymyšlené výroky ani myšlenky; scénu ve vězení vyprávěj kratší s odkazem na cestu 12. Obrázek boethius-filozofie-bsb, Mapa při čtení Řím, Ravenna, Pavia. Profil Hildegardy obrazem: vize a Scivias s iluminací hildegarda-scivias, hudba slovy, lékařství a přírodověda, dopis z Mohuče; Mapa při čtení Bermersheim, Disibodenberg, Rupertsberg. Nálada stránky podle uvážení. Ukázky Dialogu v dílně (dilna-dialog, dilna-dialog-zaver) přepoj na pramen boethius-utecha a sundej kOvereni, kde to podklady dovolí.
+3. Testy profilů podle vzoru Augustina, snímky celé stránky na 390 a 1440 px ve světlém i tmavém režimu (node scripts/snimky-listy.mjs), prohlédni je. Po přidání dat restartuj náhled podle CLAUDE.md.
+4. Do plánu větve přidej oddíl Po P7 a Co rozhodnout po P7, uprav tabulku kroků, přidej zadání P8 v plném znění (cesta 12 jako Dialog s Kolem Štěstěny, Sporem a Návratem a blokem Video; stránka otázky 10: hlasy Boëthia a Hildegardy, pátá možnost, citáty a prameny hlasů, přepsat pracovní znění vyjmenované v Po K2, opravit úzkou osu hlasů, aby měla značku př. n. l.; hlas Boëthia na otázce 3; list pro učitele; Opus 5.5 · high, xhigh při zaseknutí, skilly atlas-cesta a atlas-psani) a zadání P7 přesuň do docs/archiv/zadani/celek-12.md. Celé npm test po částech. Commit v celek-12, česky a stručně. Na GitHub nic neposílej. V Projektu Claude aktualizuj docs/plany/celek-12.md.
+5. Pak se zastav a napiš mi krátce, co je hotové, nad čím jsi váhal a co rozhodnout; přilož snímky a hotový prompt dalšího kroku (P8) s modelem a úsilím.
 ```

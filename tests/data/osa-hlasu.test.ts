@@ -1,5 +1,5 @@
 // Osa hlasů na stránkách velkých otázek (src/lib/osa-hlasu.ts): poloha v poměru let, řádky mincí, zlom a dnešek,
-// věty po volbě a volba v deníku. Všech osm stránek otázek s hlasy z dat.
+// věty po volbě a volba v deníku. Všech devět stránek otázek s hlasy z dat.
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'yaml';
@@ -29,9 +29,9 @@ const OTAZKY = readdirSync(slozka)
 const SIRKY: SirkaOsy[] = ['uzka', 'stredni', 'siroka'];
 
 describe('osa hlasů: data', () => {
-  it('osm stránek otázek s hlasy', () => {
+  it('devět stránek otázek s hlasy', () => {
     expect(OTAZKY.map((o) => o.slug).sort()).toEqual([
-      'co-je-skutecne', 'co-je-spravne', 'jak-poznam-pravdu', 'jak-spolu-mame-zit', 'jak-zit', 'jsem-svobodny', 'kdo-vlastne-jsem', 'ma-zivot-smysl',
+      'co-je-skutecne', 'co-je-spravne', 'jak-poznam-pravdu', 'jak-spolu-mame-zit', 'jak-zit', 'jsem-svobodny', 'kdo-vlastne-jsem', 'ma-zivot-smysl', 'proc-nas-neco-dojima',
     ]);
   });
   it('žádná osoba v datech nemá id „nikdo“', () => {
@@ -172,7 +172,7 @@ describe('osa hlasů: letopočty, zlom a dnešek', () => {
       }
     }
     // Šest stránek sahá přes přelom (revize R: na telefonu u nich chyběl letopočet n. l.).
-    expect(presPrelom).toBe(6);
+    expect(presPrelom).toBe(7);
   });
   it('osa přes přelom letopočtu má éru dvakrát', () => {
     const o = OTAZKY.find((x) => x.slug === 'kdo-vlastne-jsem')!;

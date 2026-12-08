@@ -6,6 +6,15 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 8. 12. 2026: Kolo Štěstěny a stránka jen s hlasy (celek 12, K2)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Kolo Štěstěny spojuje kolo (Útěcha II) a kruhy kolem středu (IV, 6) do jednoho kola s paprsky; text pod kresbou ve středu říká, že pro Boëthia je střed Bůh, a ptá se studenta | Podklady P6 › c a Pozor na kruhy: most je náš, ne Boëthiův, a kresba ho nesmí vydávat za jeho. |
+| Zastavená kresba i omezený pohyb ukážou tři postavičky na jednom paprsku se šipkami výkyvu; postavička studenta je barevná | Zastavená kresba kreslí obsah, ne okamžik smyčky; srovnání okraje, půle a středu nese myšlenku i bez pohybu. |
+| Stránka jen s hlasy se hlídá při sestavení: úvod otázkou, možnosti úvodního případu se zastánci, hlas jen pro lidi s vlastní stránkou | Plán středověku (bod 4): otázka 10 stojí bez cesty, takže nic jiného ji nedrží pohromadě. |
+| Otázka 10 stojí v K2 na své adrese se třemi hlasy, které v datech už jsou (Platón, Aristotelés, Augustin), a čtyřmi možnostmi; Boëthius, Hildegarda a pátá možnost přibudou v P8 | Šablona se tak zkouší na skutečné stránce se všemi návaznostmi (hlavičky profilů, osa, deník); do hlavní větve jde až schválený celek, takže pracovní znění studenti neuvidí. |
+
 ## 7. 12. 2026: Blok Dialog (celek 12, K1)
 
 | Rozhodnutí | Důvod |

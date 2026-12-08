@@ -51,6 +51,7 @@ Co se nepovedlo v blocích knihovny (Volba, Odkryj, Roztřiď, Spor, hry, Video)
 - Dialog ukládá nejvýš jeden uzel, a jen ten, na který se závěr vrátí; citlivé uzly nikdy, mezi uzly jednoho bloku nestojí jiný blok a repliky jsou převyprávění, citát jen z tabulky míst (celek 12, K1).
   → `skills/atlas-cesta/references/bloky-uvazovani.md`
 - Formu závěru cesty vyber podle otázek `<ZaverCesty>` všech cest a jinou než pravidlo zapiš do pole `zaver` přehledu cesty (→ `skills/atlas-cesta/references/aktivity.md`).
+- Postava na točícím se kole se otáčí proti kolu kolem středu vlastního obrysu, který leží v bodě uchycení; běh a zastavení jsou dvě vrstvy přepínané `display` (→ `skills/atlas-komponenta/references/vzor-komponenty.md`).
 
 ## Co se skládá z dat
 
@@ -116,3 +117,4 @@ Co se nepovedlo v blocích knihovny (Volba, Odkryj, Roztřiď, Spor, hry, Video)
   → `skills/atlas-komponenta/references/stranky-z-dat.md`
 - Místa do sta kilometrů od sebe mají na mini mapě společný popisek jen se jmény; novou osobu s nimi přidej do testu mini mapy a vyfoť (→ `skills/atlas-data/references/caste-pasti.md`).
 - Rok mapy stránky období leží v okně období; lidé tradice jdou z pole `nabozenstvi`, ne z `tradice` (→ `skills/atlas-komponenta/references/stranky-z-dat.md`).
+- Stránka otázky jen s hlasy (`jenHlasy`) otevírá otázkou, má `moznosti` se zastánci z hlasů a hlas dává jen lidem s vlastní stránkou; hlídá to sestavení (→ `skills/atlas-cesta/references/stranky.md`).

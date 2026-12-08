@@ -33,6 +33,20 @@ const otazky = defineCollection({
     /** otázka úvodního případu, na kterou odpovídají všichni myslitelé („Komu věřit?“) */
     pripad: z.string().trim().min(1).optional(),
     /**
+     * Stránka jen s hlasy (celek-12, K2): otázka, ke které zatím nevede cesta. Úvod otevře otázkou (ne „Představ si…“),
+     * hlasy mají jen lidé s vlastní stránkou a každá možnost úvodního případu má zastánce (src/lib/otazky.ts › chybyJenHlasy).
+     */
+    jenHlasy: z.boolean().default(false),
+    /**
+     * Možnosti úvodního případu: Tvůj první názor je nabídne k volbě (vlastní slova nepovinně) a u odpovědí myslitelů
+     * stojí, kterou možnost kdo drží. Každá má aspoň jednoho zastánce z hlasů stránky.
+     */
+    moznosti: z
+      .array(z.object({ text: z.string().trim().min(1), zastanci: z.array(id).min(1) }).strict())
+      .min(2)
+      .max(6)
+      .optional(),
+    /**
      * Hlasy myslitelů na stránce /otazka/<slug>/ (pořadí podle narození dopočítá stránka).
      * `odpoved`: jedna až dvě věty, jak by myslitel naložil s úvodním případem (nahoře, vedle sebe).
      * `myslenka`: proč to tak viděl, 2–4 věty z podkladů; prázdný řádek dělí odstavce (časová osa).
