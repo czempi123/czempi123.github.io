@@ -6,6 +6,12 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 7. 12. 2026: Další krok v liště cesty (oprava-dal)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Čekající Další krok (krok s blokem, na který student ještě neodpověděl) je vedlejší karton jako Předchozí, ne tiché tlačítko podtržené tužkou; po odpovědi přejde na hlavní na inkoustu | Autor při proklikávání: od druhého kroku tlačítko nevypadalo jako předmět, ale jako podtržený text se šipkou. Karton drží pravidlo redesignu, že vše klikací je předmět, a hlavním činem zůstává blok. |
+
 ## 5. 12. 2026: Systematický redesign (redesign-v4)
 
 | Rozhodnutí | Důvod |

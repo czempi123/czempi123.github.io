@@ -400,14 +400,12 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    border-left: 2px dashed var(--linka);
+    border-left: 1.5px dashed var(--tuzka);
     font: 13px/1.3 var(--font-sans);
     color: var(--ink-2);
   }
   .rozpr__pahyl b { font: 500 22px/1 var(--font-serif); color: var(--p); }
-  .rozpr__pahyl::before, .rozpr__pahyl::after { content: ""; position: absolute; left: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--papir); }
-  .rozpr__pahyl::before { top: -10px; }
-  .rozpr__pahyl::after { bottom: -10px; }
+  /* Bez kroužků u perforace (jako lístek cesty): perforaci nese čárkovaná hrana tužkou. */
   /* Záložky v mřížce, všechny stejně vysoké a text uprostřed. Spodní hrana je ohyb záložky: tmavší pruh téže barvy
      a stín pod ním, takže záložka končí jako zastrčená, ne useknutá. Po najetí se povytáhne. */
   .rozpr-zalozky {
