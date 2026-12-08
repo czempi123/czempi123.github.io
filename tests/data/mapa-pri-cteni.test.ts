@@ -45,6 +45,7 @@ describe('kroky a trasy', () => {
     expect(popisKroku('Athény', -399)).toBe('Athény, 399 př. n. l.');
     expect(popisKroku('Řím', -1)).toBe('Řím, 1 př. n. l.');
     expect(popisKroku('Řím', 1)).toBe('Řím, 1');
+    expect(popisKroku('Lesbos', -345, true)).toBe(popisKroku('Lesbos', -345).replace(', ', ', asi\u00a0'));
   });
 });
 

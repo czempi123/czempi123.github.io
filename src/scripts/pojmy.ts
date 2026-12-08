@@ -43,7 +43,9 @@ function ovladani(p: Pojem) {
 let rozlozeno = false;
 function rozloz() {
   rozlozeno = true;
-  const naOkraj = !document.documentElement.classList.contains('promitani') && matchMedia('(min-width: 1100px)').matches;
+  // Pravý okraj vedle listu drží na stránce s Mapou při čtení lepkavá mapa (MapaPriCteni.astro): poznámky jsou tam lístky.
+  const mapaVOkraji = document.documentElement.hasAttribute('data-mapa-cteni') && !!document.querySelector('.osobnost--mapa-cteni');
+  const naOkraj = !document.documentElement.classList.contains('promitani') && !mapaVOkraji && matchMedia('(min-width: 1100px)').matches;
   const kandidati: { p: Pojem; levo: number; sirka: number; listRect: DOMRect }[] = [];
   for (const p of pojmy) {
     if (!naOkraj) { nastavOkraj(p, false); continue; }

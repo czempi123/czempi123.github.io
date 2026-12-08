@@ -20,7 +20,7 @@ import Ikona from '../ui/Ikona.astro';
 interface Props { osoba: TOsoba; kapitoly: KapitolaCteni[] }
 const { osoba, kapitoly } = Astro.props;
 const kroky = krokyCteni(kapitoly);
-const doSkriptu = kroky.map((k) => ({ ...k, kde: nezlomitelne(popisKroku(mistaPodleId.get(k.misto)!.nazev, k.rok)) }));
+const doSkriptu = kroky.map((k) => ({ ...k, kde: nezlomitelne(popisKroku(mistaPodleId.get(k.misto)!.nazev, k.rok, k.priblizne)) }));
 const json = JSON.stringify(doSkriptu).replace(/</g, '\\u003c');
 ---
 {kroky.length >= 2 && (

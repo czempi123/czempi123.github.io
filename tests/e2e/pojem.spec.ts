@@ -8,7 +8,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const PROFIL = '/osobnost/sokrates/';
+const PROFIL = '/osobnost/diogenes/'; // bez Mapy při čtení: pravý okraj je volný pro poznámky
 
 function soubory(slozka: string): string[] {
   return readdirSync(slozka, { withFileTypes: true }).flatMap((d) =>
@@ -44,8 +44,8 @@ test('notebook: vysvětlení stojí rukou na okraji vedle odstavce, čtečka ho 
   await expect(pozn).toBeVisible();
   await expect(pozn).toHaveAttribute('aria-hidden', 'true');
   await expect(pozn.locator('.pojem-pozn__text')).toHaveCSS('font-family', /Kalam/);
-  const list = await page.locator('#delfy .cisty-list').first().boundingBox();
-  const p = await page.locator('#delfy p', { has: slovo }).boundingBox();
+  const list = await page.locator('.ctenarsky', { has: slovo }).last().boundingBox();
+  const p = await page.locator('p', { has: slovo }).boundingBox();
   const b = await pozn.boundingBox();
   expect(b!.x).toBeGreaterThan(list!.x + list!.width);
   expect(b!.x + b!.width).toBeLessThanOrEqual(1440);
@@ -116,6 +116,7 @@ test('na stránkách s pojmy se poznámky na okraji nepřekrývají a stojí ved
   test.setTimeout(240_000);
   expect(STRANKY_S_POJMY.length).toBeGreaterThan(25);
   let naOkraji = 0;
+  let sMapou = 0;
   for (const { adresa, pocet } of STRANKY_S_POJMY) {
     await nacist(page, adresa, 1440, 900);
     const vysledek = await page.evaluate(() => {
@@ -133,15 +134,17 @@ test('na stránkách s pojmy se poznámky na okraji nepřekrývají a stojí ved
         pozn.slice(i + 1).forEach((b) => { if (kryje(a.r, b.r)) chyby.push(`${a.id} kryje ${b.id}`); });
         citaty.forEach((c) => { if (kryje(a.r, c)) chyby.push(`${a.id} kryje citát na okraji`); });
       });
-      return { chyby, pocet: pozn.length, vsech: document.querySelectorAll('button.pojem').length };
+      return { chyby, pocet: pozn.length, vsech: document.querySelectorAll('button.pojem').length, mapa: !!document.querySelector('.osobnost--mapa-cteni') };
     });
     expect(vysledek.chyby, adresa).toEqual([]);
+    // Vedle Mapy při čtení je pravý okraj zabraný: pojmy tam zůstanou lístky.
+    if (vysledek.mapa) { sMapou++; expect(vysledek.pocet, adresa).toBe(0); }
     // Každý pojem z MDX je na stránce jako tlačítko hned po načtení: žádný nezůstal v obsahu ostrovu (<template>).
     expect(vysledek.vsech, adresa).toBe(pocet);
     naOkraji += vysledek.pocet;
   }
   // Většina pojmů se na okraj vejde; co se nevejde, zůstane lístkem.
-  expect(naOkraji).toBeGreaterThan(STRANKY_S_POJMY.length);
+  expect(naOkraji).toBeGreaterThan(STRANKY_S_POJMY.length - sMapou);
 });
 
 test('stránka pojmu: odkazy „Kde v atlasu stojí“ vedou na existující stránky, seznam pojmů vede na každý pojem', async ({ page }) => {

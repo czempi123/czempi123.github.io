@@ -6,6 +6,16 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 8. 12. 2026: Mapa při čtení u dalších osobností (mapa-pri-cteni)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Místo a rok dostane jen kapitola, jejíž scéna se odehrává na doloženém místě osoby v doloženém roce (text nebo `lide.yaml`); kapitola o myšlence zůstane bez místa a mapa v ní drží předchozí místo | Mapa nesmí vymýšlet: rok bez opory by student četl jako fakt |
+| Mapu teď mají Sókratés (Délion, Athény), Platón (Athény, Syrákúsy), Aristotelés (Stageira, Lesbos, Athény), Marcus Aurelius (Řím, Carnuntum) a Seneca (Corduba, Korsika, Řím). Diogenés, Epikúros, Epiktétos, Hérakleitos, Parmenidés a Prótagorás ne: nemají dvě kapitoly s doloženým místem i rokem | Pravidlo z 4. 12.: mapa s jedním bodem nic neukazuje |
+| Přibližný rok kapitoly nese pole `priblizne: true`; lišta a popisek pak píšou „asi 345 př. n. l.“ jako jinde v atlasu | Rok z dat s `priblizne` nesmí na liště vypadat přesně |
+| Nálada stránky zůstává jen Augustinovi | Pokyn autora z 8. 12. (P7 celku 12) |
+| Na stránce s Mapou při čtení stojí poznámky pojmů jako lístky po klepnutí, ne rukou na pravém okraji (`src/scripts/pojmy.ts`) | Pravý okraj drží po celou dobu čtení lepkavá mapa a poznámky by ležely pod ní; citát rukou na okraji už stejně ustupuje doleva |
+
 ## 7. 12. 2026: Další krok v liště cesty (oprava-dal)
 
 | Rozhodnutí | Důvod |

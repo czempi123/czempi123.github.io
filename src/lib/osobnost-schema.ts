@@ -17,6 +17,8 @@ export const KapitolaOsobnosti = z.object({
   misto: Id.optional(),
   /** rok kapitoly pro lištu Mapy při čtení (záporný = př. n. l.) */
   rok: Rok.optional(),
+  /** rok kapitoly je přibližný (v datech osoby `priblizne`): lišta napíše „asi 345 př. n. l.“ */
+  priblizne: z.boolean().optional(),
   /** nálada stránky v kapitole: 0 světlá až 1 nejtemnější; jen u stránek, které náladu mají */
   nalada: z.number().min(0).max(1).optional(),
 });

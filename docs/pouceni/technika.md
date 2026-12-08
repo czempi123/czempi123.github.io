@@ -189,3 +189,4 @@ Co se nepovedlo v kódu, testech, skriptech a nástrojích: rozvržení a pohyb,
 - Nové pole bloku s výchozí hodnotou čti v ostrovu tak, aby chybějící pole znamenalo výchozí chování (`!== false`): mezipaměť obsahu drží nezměněné YAML bez něj (→ `skills/atlas-komponenta/references/caste-pasti.md`).
 - Vrstvu s `pointer-events: none` kontrola překryvu nepočítá jako lištu a polohu lepkavého prvku po posunu měř v `expect.poll` (→ `skills/atlas-komponenta/references/pasti-testu.md`).
 - Vytržený list s dlouhým nadpisem stáhni k nadpisu zlomem tam, kde se láme myšlenka, a natočení ležícího papíru vždy násob `--natoceni` (→ `skills/atlas-komponenta/references/pasti-stylu.md`).
+- Server na portu 4322 z jiné kopie repozitáře Playwright tiše převezme: v druhé kopii pusť testy s vlastním portem (→ `skills/atlas-komponenta/references/pasti-testu.md`).
