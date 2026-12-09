@@ -1,6 +1,6 @@
 # Rozpis aktivit
 
-Rozpis aktivit je povinná část plánu období: u každého celku řekne, co nese cestu, z jakých aktivit se složí a jaký film celek dostane, a pohlídá pestrost napříč celky. Čti ho v kroku 7 Postupu ve `skills/atlas-obdobi/SKILL.md`.
+Rozpis aktivit je povinná část plánu období: u každého celku řekne, co nese cestu a z jakých aktivit se složí, a pohlídá pestrost napříč celky. Čti ho v kroku 7 Postupu ve `skills/atlas-obdobi/SKILL.md`.
 
 ## Tvar rozpisu
 
@@ -8,7 +8,7 @@ Vzor je rozpis v `docs/plany/stredovek.md` › Po auditu › Rozpis aktivit. Tab
 
 | Celek | Kostra | Aktivity |
 | --- | --- | --- |
-| 13 Anselm | argument | Slož argument dvakrát (Bůh a ostrov), Najdi slabé místo, Ockhamova břitva, Tipni si, blok Video (návrh scény: mnich, kterého jeden argument nenechá spát, a Gaunilova odpověď ostrovem; zvrat „Je to důkaz?“) |
+| 13 Anselm | argument | Slož argument dvakrát (Bůh a ostrov), Najdi slabé místo, Ockhamova břitva, Tipni si |
 
 - **Kostra** jedním slovem řekne, co nese cestu (čtení, rozhovor, argument, mapa, soud), aby dvě cesty po sobě neměly stejnou.
 - **Aktivity** vyber z katalogu ve `skills/atlas-cesta/references/aktivity.md` › Katalog aktivit podle toho, co cvičí, ne podle toho, co je hotové. Hotové formáty jsou tam tučně; nehotový formát v rozpisu znamená krok K před cestou (`atlas-komponenta`).
@@ -16,13 +16,9 @@ Vzor je rozpis v `docs/plany/stredovek.md` › Po auditu › Rozpis aktivit. Tab
 - Pod tabulku patří forma portrétů podle života: zpověď, dopisy, námitka a odpověď, rozhovor.
 - Rozpis je návrh. Podklady celku (P6) ho smějí změnit, ne zrušit; kontrola pravidel je součástí revize celku (P10).
 
-## Film v každém celku
+## Bez filmů
 
-Každý celek dostane minutový film jako blok Video (`docs/rozhodnuti.md`, 28. 11. 2026, po `film-0`).
-
-- **Podoba:** dvě části s prostorem na zamyšlení (scéna do zvratu, otázka, tipy a vlastní slova, rozuzlení). Pod každou částí je Video slovy; část 2 patří na kanál jako neveřejná.
-- **V rozpisu** stojí u celku návrh scény se zvratem. Je to jen návrh: v kroku V Claude navrhne dvě až tři scény, autor vybere, scénář napíšou spolu a video vyrobí autor (pravidlo filmů osobností z 26. 11. 2026). Styl filmu má odpovídat energii scény, ne jednotné sérii.
-- **Co film stojí:** podklady, scénář, video, nahrání (pokračování jako neveřejné), dva náhledy a jeden YAML bloku; kód ne. Krok V patří do plánu celku mezi P6 a P8 (`skills/atlas-obdobi/SKILL.md` › Tvar plánu, bod 9).
+Celky filmy nedostávají (`docs/rozhodnuti.md`, 9. 12. 2026; ruší pravidlo z 28. 11. 2026). Blok Video zůstává jen pro hotový film Augustinovy hrušky v cestě 10; nový film do rozpisu ani do plánu celku nepatří.
 
 ## Pestrost napříč celky
 

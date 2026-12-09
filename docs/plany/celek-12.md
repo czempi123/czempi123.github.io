@@ -9,11 +9,11 @@ Celek 12 staví cestu 12 z katalogu (`docs/architektura.md`): Boëthius, nejvyš
 | Krok | Co | Model | Stav |
 | --- | --- | --- | --- |
 | P6 | Podklady: Boëthiova data, místa a vztahy, scéna ve vězení, Útěcha filozofií I až IV s překladem a místem, Aristotelés pro Spor, Hildegarda, hlasy otázky 10, současný případ, náměty scény filmu, scénář Dialogu v osnově, návrh cesty a profilů | Opus 5.5 · high s vyhledáváním, skill `atlas-overeni` | hotovo 7. 12. 2026 (`docs/podklady/celek-12.md`) |
-| V | Film: Claude navrhne dvě až tři scény z podkladů, autor vybere, scénář napíšou spolu, video vyrobí a nahraje autor; pak YAML bloku Video a dva náhledy | Opus 5.5 · medium se skillem `atlas-psani`; video autor | čeká na výběr scény (zadání níže) |
+| V | Film: Claude navrhne dvě až tři scény z podkladů, autor vybere, scénář napíšou spolu, video vyrobí a nahraje autor; pak YAML bloku Video a dva náhledy | Opus 5.5 · medium se skillem `atlas-psani`; video autor | zrušeno 9. 12. 2026: autor filmy zrušil (Po V) |
 | K1 | Blok Dialog: rozhovor, který se větví, scénář psaný předem (bez AI); student odpovídá volbou, Filozofie reaguje podle volby a rozhovor se vrací do jedné linie; ukázka v dílně, testy, snímky 390 a 1440 px ve světlém i tmavém režimu, klávesnice | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | hotovo 7. 12. 2026 (dílna, Po K1) |
 | K2 | Kresba Kolo Štěstěny (student posouvá člověka od obvodu ke středu a výkyvy se zmenšují; jde zastavit a ukáže stav omezeného pohybu; autor ji vidí dřív, než je hotová) a šablona stránky otázky 10 se stránkou jen s hlasy | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | hotovo 8. 12. 2026 (dílna, otázka 10, Po K2) |
 | P7 | Boëthius a Hildegarda do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi`), profil Boëthia jako rozhovor, profil Hildegardy obrazem a zvukem, Mapa při čtení s místy kapitol, bez nálady stránky (jen Augustin) | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | hotovo 8. 12. 2026 (data, dva profily, Po P7) |
-| P8 | Cesta 12 jako Dialog s Filozofií, Kolem Štěstěny, Sporem a Návratem, blok Video; stránka otázky 10 a hlasy Platóna, Aristotela, Augustina, Boëthia a Hildegardy; hlas Boëthia na otázce 3; list pro učitele; celé `npm test` po hlasech | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | hotovo 9. 12. 2026 (cesta 12, otázka 10, list pro učitele, Po P8); video vloží vlákno V |
+| P8 | Cesta 12 jako Dialog s Filozofií, Kolem Štěstěny, Sporem a Návratem; stránka otázky 10 a hlasy Platóna, Aristotela, Augustina, Boëthia a Hildegardy; hlas Boëthia na otázce 3; list pro učitele; celé `npm test` po hlasech | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | hotovo 9. 12. 2026 (cesta 12, otázka 10, list pro učitele, Po P8) |
 | R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; kontrola kurikula a pravidel pestrosti, osa hlasů na 390 px | Opus 5.5 · high se skillem `atlas-revize` | čeká (zadání níže) |
 | O | Opravy po revizi, poučení do referencí skillů, celé `npm test` | Opus 5.5 · high | čeká |
 | Uzavření | Schválení autorem, sloučení do hlavní větve, hlavní větev na GitHub, návrh skillů nástrojem `propose_skills`, plán a zadání do archivu | Opus 5.5 · medium | čeká |
@@ -35,7 +35,7 @@ Přesunuto do `docs/plany/celek-12-zaklad.md`.
 ### Cesta 12 „Kde je štěstí, když o všechno přijdu?“ (P6, K1, K2, P8)
 
 - **Stavba je rozhovor:** celá cesta je Dialog. Student je vězeň a Filozofie se ho ptá; jeho volby mění, co odpoví, a rozhovor se vrací do jedné linie (scénář předem, bez AI). Do rozhovoru jsou vložené Kolo Štěstěny, Spor a Návrat.
-- **Vstup:** blok Video (scénu vybere autor v kroku V) nebo, když video nebude, krátký Příběh ve vězení u Pavie. Žalozpěv a příchod Filozofie (Útěcha I). Doporučená scéna filmu: „Návštěva“ (podklady, oddíl h).
+- **Vstup:** krátký úvod textem ve vězení u Pavie (film odpadl, Po V). Žalozpěv a příchod Filozofie (Útěcha I). Doporučená scéna filmu: „Návštěva“ (podklady, oddíl h).
 - **Kolo Štěstěny** (Útěcha II): Štěstěna mluví sama za sebe: bohatství a pocty patří jí, kdyby byly tvoje, nemohl bys o ně přijít (II, p2). Blízcí lidé k jejímu majetku nepatří: „kotvy pevně drží“ (II, p4). Pak soustředné kruhy (IV, 6): kdo je blíž středu, toho kolo méně hází.
 - **Spor:** Boëthius × Aristotelés. Aristotelés: bez vnějších dober štěstí není, Priamos (EN I, 10), a kdo říká, že člověk na mučidle je šťastný, jen když je dobrý, mluví nesmysl (EN VII, 13). Boëthius: co ti může vzít Štěstěna, nebylo nikdy štěstí. Každý dostane svůj nejlepší argument.
 - **Odlišit od cesty 33** (otázka 3, stoici a to nejhorší) a cesty 8 (Epikúros a strach ze smrti): tam se člověk připravuje na ztrátu předem, tady už o všechno přišel a ptá se, co mu zůstalo. Názvy kroků a první bloky se s nimi neopakují.
@@ -69,7 +69,7 @@ Místa s rolí a časem pro Mapu při čtení: Boëthius (Řím, Ravenna, Pavia)
 
 ### Rozpis aktivit (plán období › Rozpis aktivit, kostra rozhovor)
 
-Dialog přes celou cestu (nový, K1), Kolo Štěstěny (nová kresba, K2), Spor s Aristotelem, blok Video (krok V). Poslechni si (báseň z Útěchy, Hildegardin zpěv) jen tehdy, když bude zvuk vyřešený; zatím ne. Kostra rozhovor se liší od kostry čtení celku 11 (pravidlo 2). P6 rozpis smí změnit, ne zrušit; R kontroluje pravidla pestrosti (`skills/atlas-cesta/references/aktivity.md`).
+Dialog přes celou cestu (nový, K1), Kolo Štěstěny (nová kresba, K2), Spor s Aristotelem. Poslechni si (báseň z Útěchy, Hildegardin zpěv) jen tehdy, když bude zvuk vyřešený; zatím ne. Kostra rozhovor se liší od kostry čtení celku 11 (pravidlo 2). P6 rozpis smí změnit, ne zrušit; R kontroluje pravidla pestrosti (`skills/atlas-cesta/references/aktivity.md`).
 
 ### Kurikulum (`skills/atlas-obdobi/references/kontrola-kurikula.md`)
 
@@ -101,29 +101,13 @@ Přesunuto do `docs/plany/celek-12-zaklad.md` (odpovědi autora ze 7. 12. 2026).
 
 Přesunuto do `docs/plany/celek-12-zaklad.md` (Po P6 a K1 8. 12. 2026 v P7, Po K2 a P7 9. 12. 2026 v P8: plán přerostl 35 kB pro Projekt).
 
-## Zadání V
-
-Opus 5.5 · medium se skillem `atlas-psani`. Pusť v novém chatu v Projektu Atlas filozofie, až vybereš scénu (Co rozhodnout po P6, bod 2). Video vyrábíš a nahráváš ty; krok jde souběžně s K1.
-
-```text
-Krok V větve celek-12: film k cestě 12 „Kde je štěstí, když o všechno přijdu?“. Pracuj přímo v repozitáři na mém Macu (/Users/vojtechczempka/Atlas). Použij skill atlas-psani. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti, kromě vzoru níže.
-
-0. git switch celek-12, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, z plánu větve docs/plany/celek-12.md tabulku kroků, Po P6 a Co rozhodnout po P6 (s mými odpověďmi; když v repozitáři nejsou, vezmi je z Projektu Claude), z docs/podklady/celek-12.md oddíly h (náměty filmu), b (místa Útěchy 1–12 a 15–16) a g (co nesmí zaznít). Jako vzor bloku Video stačí src/content/bloky/augustin-hrusky.yaml a nadpisy docs/podklady/film-0-hrusky.md (grep -n '^## ').
-
-1. Podle scény, kterou jsem vybral (bez odpovědi platí doporučená „Návštěva“ se třemi záběry ze dne konzulátu synů), napiš scénář: obrazy po záběrech, titulky a mluvené slovo, místo pro odhad mezi částmi (otázka a tři až čtyři možnosti, každá se zpětnou vazbou s důvodem). Přímá řeč jen z pramene (Útěcha podle podkladů, oddíl b), vše ostatní popis; vyprávěj jako „Boëthius napsal, že…“, kde jde o scénu z jeho knihy. Žádné přání smrti (I, báseň 1, 13–16), žádný způsob popravy. Délka do tří minut.
-2. Scénář zapiš do docs/podklady/film-12-navsteva.md (tvar jako film-0-hrusky.md) a pošli mi ho ve vlákně. Počkej, až ho upravím a video vyrobím a nahraju; mezitím připrav YAML bloku Video src/content/bloky/boethius-navsteva.yaml s prázdným id videa a dva náhledy jako návrh (popis obrázku, nic nestahuj).
-3. Až pošlu id videa, doplň ho, zkontroluj blok v dílně (npm run dev, restart náhledu podle CLAUDE.md), na 390 a 1440 px ve světlém i tmavém režimu, a pusť dotčené testy.
-4. Do plánu větve přidej oddíl Po V, uprav tabulku kroků a zadání V přesuň do docs/archiv/zadani/celek-12.md. Commit v celek-12, česky a stručně. Na GitHub nic neposílej. V Projektu Claude aktualizuj docs/plany/celek-12.md.
-5. Pak se zastav a napiš mi krátce, co je hotové, nad čím jsi váhal a co rozhodnout; přilož hotový prompt dalšího kroku s modelem a úsilím.
-```
-
 ## Po P8 (9. 12. 2026)
 
 **Hotovo.** Atributy: ikony `wheel` a `flames` v `docs/design/atributy-ikony.json` (`npm run ikony`), Boëthius = kolo Štěstěny, Hildegarda = plameny vidění v `lide.yaml`, `cekajiciAtributy` prázdné (souhlas s Co rozhodnout po P7 podle doporučení).
 
 Cesta 12 (`src/content/cesty/kde-je-stesti-kdyz-o-vsechno-prijdu.mdx`, sedm kroků, 2 041 slov, asi 22 minut): 1 Žena v roztrženém rouchu (Dialog `cesta12-navsteva`), 2 Ukaž ránu (`cesta12-rana`), 3 Co je člověk? (`cesta12-clovek`, ukládá jen uzel „Co je člověk?“; dovětek zkrácený podle kroku V), 4 Kolo, které nestojí (Dialog se Štěstěnou `cesta12-stestena`, kresba `cesta12-kolo`, citát II, 1, Dialog `cesta12-v-sobe`), 5 Priamův osud (Spor `cesta12-spor` Boëthius × Aristotelés), 6 Poslední zápas (útočnice s přetrženým vazem, Volba `cesta12-utocnice`, citlivá Volba `cesta12-ty` bez psaní a bez ukládání, řádek pomoci), 7 Co ti zůstalo (Dialog `cesta12-znovu` připomene uloženou odpověď, zastánci k útočnici i ke Sporu, závěr „Odpověz Filozofii podruhé“, Do hodiny). Návrat `cesta12-navrat` (Ukradený účet). Nový druh závěru `zaver: odpoved` (`src/lib/zaver.ts`): Návrat, deník a sebehodnocení mluví o odpovědi. `zacatek` přehledu smí být Dialog s uloženým uzlem (`src/lib/cesty.ts`, kontrola v `ZaverCesty.astro`). Kresba: nové `POPISY_KOLA` a `VYKYVY` (`src/lib/kolo-stesteny.ts`), náhled pro hry v `public/kresby/nahled/KoloStesteny-*.webp`. Vstupy: odkaz v kapitole 04 profilu Boëthia, cesta v Kam dál obou profilů; cesta se sama objeví u otázky 3, v Lidech a na Domů (zbývá 11 cest).
 
-Blok Video: id videa zatím není, krok 1 má proto krátký úvod textem a v MDX značku `{/* V: … */}`, kam vlákno V vloží `<Video id="boethius-navsteva" />` a přesune YAML z `docs/podklady/film-12-navsteva.yaml` do `src/content/bloky/`.
+Blok Video: krok 1 má krátký úvod textem; film odpadl (Po V) a značka `{/* V: … */}` je z MDX pryč.
 
 Otázka 10: pět hlasů (Platón, Aristotelés, Augustin, Boëthius, Hildegarda), pět možností (struna drží Boëthius s Platónem, vzpomínka Hildegarda), každý hlas s jedním citátem a prameny, nový úvod a druhý odstavec o filmu a skutečnosti. Otázka 3: šestý hlas Boëthius (`utecha-ii-4-v-sobe`). Citáty v celku: `utecha-ii-4-v-sobe` cesta a otázka 3, `utecha-ii-4-byval-stastny` profil a cesta, `de-musica-i-1` a `hildegarda-dopis-221c` profil a hlas, vše nejvýš dvakrát. Osa hlasů: když úzká osa nemá značku př. n. l., dostane nejstarší stovku př. n. l. o patro výš (`patro: 1` v `src/lib/osa-hlasu.ts`); otázka 10 na 390 px „200 př. n. l. | 1 n. l. | 1000“. Hry: Platónův hlas na otázce 10 má uvozovací větu (`zustalo-data.ts`), Theofrastova karta Kdo to řekl? teď vybírá větu z Poetiky.
 
@@ -139,6 +123,14 @@ Testy: nový `tests/e2e/cesta12.spec.ts`, cesta 12 v `pruchod.spec.ts` a `navrat
 - **Závěr jako odpověď podruhé**, ne pravidlo: student odpovídá na tutéž otázku jako ve třetím kroku a vidí obě odpovědi vedle sebe. Proto nový druh `odpoved`.
 - **Osa hlasů s dvoupatrovými popisky** jen tehdy, když chybí značka př. n. l.; šlo by i zúžit rozsah let, ale pak by Platón stál na kraji.
 
+## Po V (9. 12. 2026)
+
+**Film zrušený.** Návštěva vznikla celá: scénář s volbou mezi částmi (`docs/podklady/film-12-navsteva.md`), návrh bloku Video (`docs/podklady/film-12-navsteva.yaml`), dřevoryt jako `film-0`, dvě části (58,5 a 57 s) namluvené vypravěčem a vlastními hlasy Filozofie a Boëthia (Gemini TTS), titulky. Výroba leží mimo git v `Claude outputs/film-12-video/`. Autor po zhlédnutí rozhodl, že filmy atlas dál nedostává: zůstává jen Augustinovy hrušky v cestě 10 (`docs/rozhodnuti.md`, 9. 12. 2026). Blok `boethius-navsteva` proto nevznikl a z kroku 1 cesty 12 zmizela značka `{/* V: … */}`; krok 1 začíná úvodem textem a Dialogem.
+
+**Co se změnilo mimo plán:** list pro učitele bez filmu, skill `atlas-obdobi` (krok V a film v rozpisu pryč, kontrola plánu hlídá, že plán film nemá), katalog aktivit v `atlas-cesta`, rozpis aktivit středověku (návrhy scén pro celky 12 až 15 pryč), katalog větví (`filmy-osobnosti` zrušená).
+
+**Nad čím jsem váhal:** podklady filmu jsem nesmazal, jen je hlavička označuje jako nepoužité; mazání by bylo nevratné a jsou dobré jako doklad, co film stál. Hlasy postav (pokyn autora 8. 12. 2026) zůstávají v rozhodnutí pro případ, že by se film někdy vrátil.
+
 ## Co rozhodnout po P8
 
 Prázdná odpověď znamená souhlas s doporučením.
@@ -146,8 +138,7 @@ Prázdná odpověď znamená souhlas s doporučením.
 1. **Dialog šestkrát v cestě 12** jako výjimka z pravidla pestrosti, protože Útěcha je rozhovor. Doporučuji ano; R to posoudí očima studenta.
    Odpověď:
 
-2. **Video do kroku 1 vloží vlákno V**, až bude id (značka v MDX). Doporučuji ano; kdyby V nestihlo před R, revize projde cestu bez videa a krok 1 se po vložení jen zkrátí.
-   Odpověď:
+2. **Video do kroku 1** odpadá: autor filmy zrušil 9. 12. 2026 (Po V).
 
 3. **Závěr „Odpověz Filozofii podruhé“** s novým druhem `odpoved` místo pravidla. Doporučuji ano.
    Odpověď:
@@ -157,12 +148,12 @@ Prázdná odpověď znamená souhlas s doporučením.
 
 ## Zadání R
 
-Opus 5.5 · high se skillem `atlas-revize` (a `atlas-psani` pro perspektivu Lidský hlas). Pusť v novém chatu v Projektu Atlas filozofie, až odpovíš na Co rozhodnout po P8 (prázdná odpověď = souhlas). Může běžet, i když vlákno V ještě nevložilo video.
+Opus 5.5 · high se skillem `atlas-revize` (a `atlas-psani` pro perspektivu Lidský hlas). Pusť v novém chatu v Projektu Atlas filozofie, až odpovíš na Co rozhodnout po P8 (prázdná odpověď = souhlas). Cesta je bez filmu (Po V).
 
 ```text
 Krok R větve celek-12: revize celku 12 „Kde je štěstí, když o všechno přijdu?“. Pracuj přímo v repozitáři na mém Macu (/Users/vojtechczempka/Atlas). Použij skill atlas-revize (a atlas-psani pro perspektivu Lidský hlas a čtivost). Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
 
-0. git switch celek-12, git status (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být; necommitnuté soubory filmu z vlákna V nech být a necommituj je). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, z plánu větve docs/plany/celek-12.md tabulku kroků, Obsah větve, Po P8 a Co rozhodnout po P8 (s mými odpověďmi; když v repozitáři nejsou, vezmi je z Projektu Claude), z docs/podklady/celek-12.md oddíly b, d, f, g a k a z docs/plany/stredovek.md pravidla pestrosti (Po auditu).
+0. git switch celek-12, git status (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, z plánu větve docs/plany/celek-12.md tabulku kroků, Obsah větve, Po P8 a Co rozhodnout po P8 (s mými odpověďmi; když v repozitáři nejsou, vezmi je z Projektu Claude), z docs/podklady/celek-12.md oddíly b, d, f, g a k a z docs/plany/stredovek.md pravidla pestrosti (Po auditu).
 
 1. Revize podle skillu atlas-revize, pěti perspektivami (filozof, historik, student, učitel, uživatel) a Lidským hlasem: cesta 12 (src/content/cesty/kde-je-stesti-kdyz-o-vsechno-prijdu*, bloky src/content/bloky/cesta12-*.yaml, Do hodiny), profily Boëthia a Hildegardy z Bingenu, stránka otázky 10 a hlas Boëthia na otázce 3, kresba Kolo Štěstěny v kroku 4, list pro učitele ucitel/celek-12.md. Každé historické tvrzení a citát proti podkladům a zdroje.yaml; přímá řeč jen z pramene; citát nejvýš dvakrát v celku.
 2. Projdi cestu jako student na 390 px jen klávesnicí, jednou s odpověďmi a jednou bez odkrytí bloků (node scripts/snimky-cesta.mjs … odkryt i zavreno), i očima studenta, který s Boëthiem nesouhlasí, a studenta, který právě o někoho přišel (citlivá místa podle podkladů › g). Posuď, jestli šest Dialogů za sebou nudí (Co rozhodnout po P8, bod 1).

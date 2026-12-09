@@ -124,15 +124,15 @@ Audit atlasu a recenze obsahu antiky (`docs/revize/audit-2026-11-12.md`, `docs/r
 
 Návrh; podklady každého celku ho můžou změnit. Kostra říká, co nese cestu, aby dvě cesty po sobě neměly stejnou (pravidlo 2).
 
-**Film v každém celku** (rozhodnutí 28. 11. 2026 po `film-0`): blok Video o dvou částech s prostorem na zamyšlení. Scény níž jsou jen návrhy: autor vybere scénu, scénář píše s Claudem a teprve pak se video zadá (pravidlo filmů osobností, 26. 11. 2026). Film stojí podklady, scénář, video, nahrání (pokračování jako neveřejné), dva náhledy a jeden YAML bloku; kód ne. Krok na video patří do plánu celku mezi P6 a P8.
+**Bez filmů** (rozhodnutí 9. 12. 2026, ruší film v každém celku z 28. 11. 2026): blok Video má jen celek 11 (Augustinovy hrušky z `film-0`). Návrhy scén v řádcích 12 až 15 odpadly.
 
 | Celek | Kostra | Aktivity |
 | --- | --- | --- |
 | 11 Augustin | čtení | Úryvek s otázkou, Parta, Přehrát život, Kdo by to řekl? (Augustin, nebo Epiktétos), blok Video Augustinovy hrušky (hotový, `film-0`; první krok cesty 10) |
-| 12 Boëthius | rozhovor | Dialog přes celou cestu, Kolo Štěstěny, blok Video (návrh scény: Boëthius v cele v Pavii, k lůžku přijde Filozofie; zvrat „Co ti vlastně vzali?“, rozuzlení její odpovědí); Poslechni si (báseň z Útěchy, Hildegardin zpěv na otázce 10) jen tehdy, když bude zvuk do té doby vyřešený (odložený 12. 11. 2026) |
-| 13 Anselm | argument | Slož argument dvakrát (Bůh a ostrov), Najdi slabé místo, Ockhamova břitva, Tipni si, blok Video (návrh scény: mnich, kterého jeden argument nenechá spát, a Gaunilova odpověď ostrovem; zvrat „Je to důkaz?“) |
-| 14 Averroes | mapa | Cesta knihy, Dva životy, tři čtení jedné věty (Roztřiď), Létající člověk s časovačem, blok Video (návrh scény: chalífa se Averroa zeptá, jestli je nebe věčné, a Averroes se bojí odpovědět; zvrat „Co bys řekl ty?“) |
-| 15 Hus | soud | Porota v Kostnici, Páry (Abelárdovo Ano a ne), Pravý, nebo podvržený?, osa hlasů, blok Video (návrh scény: Hus před koncilem, „Odvoláš?“; film otevře Porotu, ne ji nahradí) |
+| 12 Boëthius | rozhovor | Dialog přes celou cestu, Kolo Štěstěny; Poslechni si (báseň z Útěchy, Hildegardin zpěv na otázce 10) jen tehdy, když bude zvuk do té doby vyřešený (odložený 12. 11. 2026) |
+| 13 Anselm | argument | Slož argument dvakrát (Bůh a ostrov), Najdi slabé místo, Ockhamova břitva, Tipni si |
+| 14 Averroes | mapa | Cesta knihy, Dva životy, tři čtení jedné věty (Roztřiď), Létající člověk s časovačem |
+| 15 Hus | soud | Porota v Kostnici, Páry (Abelárdovo Ano a ne), Pravý, nebo podvržený?, osa hlasů |
 | Medailonky | z dat | střídání malých aktivit podle člověka, Buridanův osel |
 | Konec období | deník | Co ti zůstalo?, kartičky s rozestupem, Tvoje středověk |
 

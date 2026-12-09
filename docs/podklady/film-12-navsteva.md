@@ -1,5 +1,7 @@
 # Podklady: Návštěva (film celku 12, krok V)
 
+**Nepoužito.** Autor 9. 12. 2026 filmy zrušil (`docs/rozhodnuti.md`); film se do atlasu nevložil. Podklady zůstávají jako záznam.
+
 Napsáno 7. 12. 2026 (krok V větve `celek-12`). Celek: vstup do cesty 12 „Kde je štěstí, když o všechno přijdu?“ (`docs/plany/celek-12.md` › Cesta 12). Scéna podle doporučení v `docs/podklady/celek-12.md` › h, námět 3 „Návštěva“ se třemi záběry ze dne konzulátu synů (námět 1); autor jinou nevybral. Tady stojí scénář po záběrech s titulky, volba mezi částmi a návrh bloku. Video vyrobí a nahraje autor; blok `src/content/bloky/boethius-navsteva.yaml` vznikne, až bude id videa (oddíl h).
 
 **Z čeho film stojí.** Všechno kromě záběrů 2 až 5 je scéna z Útěchy filozofií, kterou Boëthius napsal ve vězení o sobě: vězeň v knize je on sám. Proto vypravěč říká „Boëthius napsal, že…“, ne „vypráví se“. Přímá řeč jsou jen místa z tabulky v `docs/podklady/celek-12.md` › b (č. 1, 2, 8, 12) a věta I, p6 ověřená v tomto kroku (oddíl a). Den konzulátu stojí na Útěše II, p3 (slovy Filozofie) a na konzulských seznamech (podklady celku 12, oddíl a, č. 6).

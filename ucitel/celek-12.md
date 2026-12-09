@@ -4,7 +4,7 @@ Podklady pro toho, kdo s celkem pracuje ve třídě. Patří k němu cesta 12 �
 
 ## Na jednu hodinu, nebo na dvě
 
-**Jádro (45 minut):** kroky 1 až 4 cesty. Film Návštěva (krok 1), pak Dialog vězně s Filozofií: Ukaž ránu (krok 2), Co je člověk (krok 3) a Štěstěna s kolem (krok 4). Dialog se dobře čte nahlas ve dvojici, jeden za vězně, druhý za Filozofii; odpovědi vězně si volí ten, kdo ho čte. Kresba Kolo Štěstěny ve čtvrtém kroku se dá promítnout a posouvat postavičku ke středu před celou třídou. Jádro stačí na otázku, kterou si student odnese: co z toho, co mám, mi nikdo nevezme?
+**Jádro (45 minut):** kroky 1 až 4 cesty. Dialog vězně s Filozofií: Žena v roztrženém rouchu (krok 1), Ukaž ránu (krok 2), Co je člověk (krok 3) a Štěstěna s kolem (krok 4). Dialog se dobře čte nahlas ve dvojici, jeden za vězně, druhý za Filozofii; odpovědi vězně si volí ten, kdo ho čte. Kresba Kolo Štěstěny ve čtvrtém kroku se dá promítnout a posouvat postavičku ke středu před celou třídou. Jádro stačí na otázku, kterou si student odnese: co z toho, co mám, mi nikdo nevezme?
 
 **Rozšíření (druhá hodina nebo doma):** Spor Boëthius × Aristotelés (krok 5), útočnice ze šestého kroku a závěr s odpovědí podruhé (krok 7). Stránka otázky 10 je samostatná hodina estetiky: pět hlasů od Platóna po Hildegardu, každý s jednou odpovědí, proč nás píseň dojme. Profily Boëthia (věta před králem, kniha ve vězení) a Hildegardy (vidění, hudba, interdikt) se hodí jako samostatná práce.
 
@@ -44,7 +44,6 @@ Otázka „Přišel jsi někdy o něco, na čem jsi stavěl?“ v šestém kroku
 - **Kolo Štěstěny** je z Útěchy II, 1 a 2. Soustředné kruhy kolem středu jsou ze čtvrté knihy (IV, 6) a mluví o osudu, ne o Štěstěně; spojit obojí do jednoho kola s paprsky je náš most, ne Boëthiův. Text pod kresbou proto říká, že pro Boëthia je střed Bůh, a studenta se ptá, co je střed pro něj.
 - **Spor Boëthius × Aristotelés** není jejich polemika. Boëthius Aristotela překládal a vykládal jeho logiku, a ve třetí knize Útěchy (III, 2) přebírá jeho definici blaženosti jako stavu, kterému nic nechybí; jen ta dobra nehledá u Štěstěny. Spor se tedy nevede o to, jestli na vnějších věcech záleží, ale kde leží úplnost. Priamos, trojský král, který na stáří přišel o všechno, je Aristotelův příklad (Etika Níkomachova I, 9 a 10).
 - **Případy** útočnice (krok 6) a ukradeného účtu (Návrat) jsou vymyšlené, bez skutečných osob.
-- **Film Návštěva** vypráví první knihu Útěchy (I, 1 až 2 a I, 6). Mluví v něm jen vypravěč a postavy z knihy; Boëthius v něm neříká nic, co by sám nenapsal.
 
 ## Materiál navíc
 

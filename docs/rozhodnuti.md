@@ -6,6 +6,13 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 9. 12. 2026: Bez dalších filmů (celek 12, V)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Atlas další filmy nedostává; zůstává jen Augustinovy hrušky v cestě 10 (`film-0`). Ruší pravidlo z 28. 11. 2026, že film má každý celek, a filmy na stránkách osobností (`filmy-osobnosti`). Krok V se do plánů celků nedává. | Autor po zhlédnutí namluveného filmu Návštěva (celek 12): koncept se mu nelíbí. Film stojí den práce a výsledek nenese víc než text a Dialog. |
+| Kdyby se film někdy vrátil, vypravěč má svůj hlas a každá postava s přímou řečí svůj vlastní (autor 8. 12. 2026). | Rozhovor zní jako rozhovor; přímá řeč dál jen z pramene. |
+
 ## 8. 12. 2026: Kolo Štěstěny a stránka jen s hlasy (celek 12, K2)
 
 | Rozhodnutí | Důvod |
