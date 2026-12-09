@@ -278,11 +278,13 @@ test('vlepené věci se nelepí stejně: uchycení citátů podle pořadí, pás
     expect(await f.locator('.paska').evaluate((e) => getComputedStyle(e).display)).toBe('none');
   }
   expect(await page.locator('.citat--sponka').first().evaluate((e) => getComputedStyle(e, '::before').maskImage)).toContain('svg');
-  // Rukou na okraji: Kalam, bez papíru; na notebooku vedle listu, na telefonu v textu.
+  // Rukou na okraji: Kalam, bez papíru; na notebooku vedle listu (vpravo stojí Mapa při čtení, citát je proto vlevo),
+  // na telefonu v textu.
   const okraj = page.locator('.cisty-list > .citat--okraj').first();
   expect(await okraj.locator('blockquote p').evaluate((e) => getComputedStyle(e).fontFamily)).toContain('Kalam');
   const list = (await page.locator('.cisty-list:has(> .citat--okraj)').first().boundingBox())!;
-  expect((await okraj.boundingBox())!.x).toBeGreaterThan(list.x + list.width);
+  const o1 = (await okraj.boundingBox())!;
+  expect(o1.x + o1.width).toBeLessThanOrEqual(list.x);
   await page.setViewportSize({ width: 390, height: 844 });
   const l2 = (await page.locator('.cisty-list:has(> .citat--okraj)').first().boundingBox())!;
   const o2 = (await okraj.boundingBox())!;

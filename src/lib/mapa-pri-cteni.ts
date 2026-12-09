@@ -14,6 +14,7 @@ export interface KapitolaCteni {
   stav: 'hotovo' | 'osnova';
   misto?: string;
   rok?: number;
+  priblizne?: boolean;
   nalada?: number;
 }
 
@@ -24,13 +25,14 @@ export interface KrokCteni {
   nazev: string;
   misto: string;
   rok: number;
+  priblizne?: boolean;
 }
 
 /** Kapitoly, které Mapa při čtení ukáže: napsané, s místem i rokem. Bez nich se mapa neukáže vůbec. */
 export function krokyCteni(kapitoly: readonly KapitolaCteni[]): KrokCteni[] {
   return kapitoly
     .filter((k) => k.stav === 'hotovo' && k.misto && k.rok !== undefined)
-    .map((k) => ({ cislo: k.cislo, kotva: k.kotva, nazev: k.nazev, misto: k.misto!, rok: k.rok! }));
+    .map((k) => ({ cislo: k.cislo, kotva: k.kotva, nazev: k.nazev, misto: k.misto!, rok: k.rok!, ...(k.priblizne ? { priblizne: true } : {}) }));
 }
 
 /** Trasa mezi místy dvou kapitol za sebou; `krok` je index kapitoly, do které trasa vede. */
@@ -54,9 +56,9 @@ export function mistaCteni(kroky: readonly KrokCteni[]): string[] {
   return [...new Set(kroky.map((k) => k.misto))];
 }
 
-/** „Milán, 386“ a „Athény, 399 př. n. l.“: místo a rok kapitoly pro lištu a popisek mapy. */
-export function popisKroku(nazevMista: string, r: number): string {
-  return `${nazevMista}, ${fmtRok(r, 'jen-pnl')}`;
+/** „Milán, 386“, „Athény, 399 př. n. l.“ a „Lesbos, asi 345 př. n. l.“: místo a rok kapitoly pro lištu a popisek mapy. */
+export function popisKroku(nazevMista: string, r: number, priblizne = false): string {
+  return `${nazevMista}, ${priblizne ? 'asi\u00a0' : ''}${fmtRok(r, 'jen-pnl')}`;
 }
 
 /** Svislé hrany kapitoly v okně (px od horního okraje okna). */

@@ -179,7 +179,7 @@ test('Seneca: deska s hermou, licence v Pramenech a Doba a lidé', async ({ page
   await expect(page.locator('li').filter({ has: licence })).toContainText(['Staatliche Museen zu Berlin, Antikensammlung (fotograf neuveden); výřez z fotografie', 'Staatliche Museen zu Berlin, Antikensammlung (fotograf neuveden)']);
   // Doba a lidé: koho četl, a na mapě Řím bez holého řádku „působení“ vedle téhož s rokem.
   await expect(page.getByText('Koho četl', { exact: true })).toBeVisible();
-  const mapa = await page.locator('.minimapa svg').getAttribute('aria-label');
+  const mapa = await page.locator('.doba .minimapa svg').getAttribute('aria-label');
   expect(mapa!.replace(/\s/g, ' ')).toContain('Řím (působení 49 n. l., smrt 65 n. l.)');
   expect(mapa!.replace(/\s/g, ' ')).toContain('Korsika (vyhnanství 41 n. l.)');
   await page.setViewportSize({ width: 1440, height: 900 });

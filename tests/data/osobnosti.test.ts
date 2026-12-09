@@ -57,6 +57,7 @@ describe('stránky osobností', () => {
     for (const s of stranky) {
       const kap = s.data.kapitoly ?? [];
       for (const k of kap) if (k.misto && k.rok === undefined) chyby.push(`${s.soubor} ${k.cislo}: místo bez roku`);
+      for (const k of kap) if (k.priblizne && k.rok === undefined) chyby.push(`${s.soubor} ${k.cislo}: přibližný rok bez roku`);
       const sNaladou = kap.filter((k: { nalada?: number }) => k.nalada !== undefined).length;
       if (sNaladou && sNaladou !== kap.length) chyby.push(`${s.soubor}: nálada jen u ${sNaladou} z ${kap.length} kapitol`);
     }

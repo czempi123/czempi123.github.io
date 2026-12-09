@@ -223,7 +223,42 @@ test('Klidný režim: papír bez nálady; stránka bez míst kapitol nemá mapu 
   // Mapa při čtení zůstává i v Klidném režimu (nic se samo nehýbe, trasy jen po posunu).
   await expect(page.locator('.mapa-cteni')).toHaveAttribute('data-aktivni', '');
 
-  await page.goto('/osobnost/sokrates/');
+  await page.goto('/osobnost/diogenes/');
   await expect(page.locator('.mapa-cteni')).toHaveCount(0);
   await expect(page.locator('html')).not.toHaveAttribute('data-nalada', /.*/);
+});
+
+// Mapa při čtení u dalších osobností (větev mapa-pri-cteni): mapa jde s kapitolami, nálada zůstává jen Augustinovi,
+// přibližný rok kapitoly lišta napíše s „asi“. Na telefonu je text lišty vidět bez rozbalení.
+const DALSI = [
+  { osoba: 'sokrates', kotva: 'ustup-od-delia', kde: 'Délion, 424 př. n. l.', misto: 'delion' },
+  { osoba: 'platon', kotva: 'syrakusy', kde: 'Syrákúsy, asi 366 př. n. l.', misto: 'syrakusy' },
+  { osoba: 'aristoteles', kotva: 'delfin', kde: 'Lesbos, asi 345 př. n. l.', misto: 'lesbos' },
+  { osoba: 'marcus-aurelius', kotva: 'zapisky', kde: 'Carnuntum, asi 172', misto: 'carnuntum' },
+  { osoba: 'seneca', kotva: 'skala', kde: 'Korsika, 41', misto: 'korsika' },
+];
+for (const d of DALSI) {
+  test(`mapa při čtení bez nálady: ${d.osoba}`, async ({ page }) => {
+    const chyby: string[] = [];
+    page.on('pageerror', (e) => chyby.push(e.message));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/osobnost/${d.osoba}/`);
+    await kKapitole(page, d.kotva);
+    const lista = page.locator('.mapa-cteni__lista');
+    await expect(lista).toBeVisible();
+    await expect.poll(async () => (await lista.locator('.mapa-cteni__text').textContent())?.replace(/\u00a0/g, ' ')).toBe(d.kde);
+    await expect(page.locator(`.mapa-cteni [data-misto="${d.misto}"]`)).toHaveAttribute('data-stav', 'ted');
+    await expect(page.locator('html')).not.toHaveAttribute('data-nalada', /.*/);
+    expect(chyby).toEqual([]);
+  });
+}
+
+test('notebook: vedle Mapy při čtení nestojí poznámky pojmů, rozkládají se jako lístky', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/osobnost/sokrates/');
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('.mapa-cteni')).toHaveCount(1);
+  await expect(page.locator('.pojem-pozn--listek').first()).toBeAttached();
+  await expect(page.locator('.pojem-pozn--okraj')).toHaveCount(0);
 });

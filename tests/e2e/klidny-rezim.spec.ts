@@ -89,7 +89,7 @@ test('přechod mezi stránkami je krátký, bez rubu listu a bez příchodu na p
 
 test('poznámka pojmu na okraji je v Klidném režimu tiskem, jinak rukou', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(PROFIL);
+  await page.goto('/osobnost/diogenes/'); // bez Mapy při čtení: pravý okraj je volný pro poznámky
   const pozn = page.locator('.pojem-pozn--okraj').first();
   await expect(pozn).toBeVisible();
   expect(await pozn.evaluate((e) => getComputedStyle(e).fontFamily)).toContain('Kalam');
