@@ -1,9 +1,10 @@
 // Referenční snímky čtrnácti klíčových obrazovek (design-v2, O; hra herny od herna-v1, O): hlídají vzhled Spojení po každé změně, kterou jiné
-// testy neuvidí (barva, papír, rozvržení). Jen Chromium. Jeden snímek pro Mac i Linux na GitHubu: písma jsou
-// v atlasu lokální (stejné metriky, stejné zalomení), liší se jen vyhlazení hran, a na to stačí tolerance níž.
-// Snímky jsou v tests/e2e/snimky/ (playwright.config.ts › snapshotPathTemplate). Po záměrné změně vzhledu:
-//   PW_BEZ_BUILDU=1 npx playwright test tests/e2e/snimky.spec.ts --update-snapshots
-// a nové snímky si prohlédni dřív, než je commitneš.
+// testy neuvidí (barva, papír, rozvržení). Jen Chromium. Snímky zvlášť pro Mac (-darwin) a Linux na GitHubu (-linux):
+// písma jsou lokální, ale Chromium na Linuxu sází text o kousek šířeji a delší text se tam zalomí jinde.
+// Snímky jsou v tests/e2e/snimky/ (playwright.config.ts › snapshotPathTemplate). Po záměrné změně vzhledu
+// na Macu: PW_BEZ_BUILDU=1 npx playwright test tests/e2e/snimky.spec.ts --update-snapshots
+// a linuxové obnoví na GitHubu workflow Obnovit linuxové snímky (.github/workflows/snimky-linux.yml, ručně
+// nebo pushem do větve snimky-linux-*). Nové snímky si prohlédni dřív, než je commitneš.
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

@@ -278,7 +278,9 @@
   /* Legenda: na notebooku stále viditelný řádek pod řekou, na telefonu panel u tlačítka. */
   .reka__legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-3); min-height: 24px; padding: 0 var(--s-4) 0 var(--s-3); border-top: 1px solid var(--linka); }
   .reka__legenda-nadpis { flex: none; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
-  @media (max-width: 1279px) { .reka__legenda-nadpis { display: none; } }
+  /* Nadpis jen tam, kde vedle něj legenda čar s rezervou vyjde na jeden řádek: na 1280 px zbývalo 10 px a na Linuxu
+     (širší text bez subpixelového posunu) se legenda zalomila na tři řádky. */
+  @media (max-width: 1359px) { .reka__legenda-nadpis { display: none; } }
   .legenda-obal { position: relative; display: flex; }
   .legenda-panel {
     position: absolute;
