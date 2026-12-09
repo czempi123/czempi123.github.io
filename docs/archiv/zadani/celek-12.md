@@ -34,3 +34,20 @@ Krok V větve celek-12: film k cestě 12 „Kde je štěstí, když o všechno p
 4. Do plánu větve přidej oddíl Po V, uprav tabulku kroků a zadání V přesuň do docs/archiv/zadani/celek-12.md. Commit v celek-12, česky a stručně. Na GitHub nic neposílej. V Projektu Claude aktualizuj docs/plany/celek-12.md.
 5. Pak se zastav a napiš mi krátce, co je hotové, nad čím jsi váhal a co rozhodnout; přilož hotový prompt dalšího kroku s modelem a úsilím.
 ```
+
+## Zadání R
+
+Opus 5.5 · high se skillem `atlas-revize` (a `atlas-psani` pro perspektivu Lidský hlas). Pusť v novém chatu v Projektu Atlas filozofie, až odpovíš na Co rozhodnout po P8 (prázdná odpověď = souhlas). Cesta je bez filmu (Po V).
+
+```text
+Krok R větve celek-12: revize celku 12 „Kde je štěstí, když o všechno přijdu?“. Pracuj přímo v repozitáři na mém Macu (/Users/vojtechczempka/Atlas). Použij skill atlas-revize (a atlas-psani pro perspektivu Lidský hlas a čtivost). Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. git switch celek-12, git status (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, z plánu větve docs/plany/celek-12.md tabulku kroků, Obsah větve, Po P8 a Co rozhodnout po P8 (s mými odpověďmi; když v repozitáři nejsou, vezmi je z Projektu Claude), z docs/podklady/celek-12.md oddíly b, d, f, g a k a z docs/plany/stredovek.md pravidla pestrosti (Po auditu).
+
+1. Revize podle skillu atlas-revize, pěti perspektivami (filozof, historik, student, učitel, uživatel) a Lidským hlasem: cesta 12 (src/content/cesty/kde-je-stesti-kdyz-o-vsechno-prijdu*, bloky src/content/bloky/cesta12-*.yaml, Do hodiny), profily Boëthia a Hildegardy z Bingenu, stránka otázky 10 a hlas Boëthia na otázce 3, kresba Kolo Štěstěny v kroku 4, list pro učitele ucitel/celek-12.md. Každé historické tvrzení a citát proti podkladům a zdroje.yaml; přímá řeč jen z pramene; citát nejvýš dvakrát v celku.
+2. Projdi cestu jako student na 390 px jen klávesnicí, jednou s odpověďmi a jednou bez odkrytí bloků (node scripts/snimky-cesta.mjs … odkryt i zavreno), i očima studenta, který s Boëthiem nesouhlasí, a studenta, který právě o někoho přišel (citlivá místa podle podkladů › g). Posuď, jestli šest Dialogů za sebou nudí (Co rozhodnout po P8, bod 1).
+3. Kontrola kurikula (sedm otázek, skills/atlas-obdobi/references/kontrola-kurikula.md) proti ucitel/celek-12.md a kontrola pravidel pestrosti proti cestám 8, 10 a 33 (úvody, první věty kroků, závěry, názvy kroků). Osa hlasů na otázce 10 a na otázce 3 na 390 px: značky, popisky a mince se nepřekrývají (node scripts/snimky-listy.mjs s PRESKOCIT, prohlédni).
+4. Drobnosti oprav rovnou (s úpravou testů v tomtéž commitu); zásadní nálezy seřaď podle dopadu s hotovým návrhem opravy do docs/revize/celek-12.md podle formátu skillu. Dotčené testy pusť; celé npm test po částech (na Macu dělit přes awk, ne split -n).
+5. Do plánu větve přidej Po R a Co rozhodnout po R, uprav tabulku, přidej zadání O v plném znění a zadání R přesuň do docs/archiv/zadani/celek-12.md; plán drž pod 35 kB (starší Po … do docs/plany/celek-12-zaklad.md). Commit v celek-12, česky a stručně; jen své soubory. Na GitHub nic neposílej. V Projektu Claude aktualizuj docs/plany/celek-12.md.
+6. Pak se zastav a napiš mi krátce, co jsi opravil, co navrhuješ a co rozhodnout; přilož snímky a hotový prompt dalšího kroku (O) s modelem a úsilím.
+```

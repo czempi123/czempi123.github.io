@@ -5155,6 +5155,18 @@ citaty:
       druh: vlastni
       podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
     zdroj: boethius-utecha
+  - id: utecha-ii-2-krivda
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 2"
+    cesky: "Jakou křivdu jsem ti udělala? Které tvé statky jsem ti vzala?"
+    oCem: Čím Štěstěna začíná, když se hájí před vězněm, který ji viní ze ztráty.
+    original: "Quam tibi fecimus iniuriam? Quae tibi tua detraximus bona?"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
   - id: utecha-ii-2-stestena
     osoba: boethius
     autor: Boëthius

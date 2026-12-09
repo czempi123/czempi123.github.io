@@ -54,7 +54,7 @@ hlasy:
   - osoba: boethius
     odpoved: "Ta píseň tě naladila jako strunu: jedny tóny duši povolí, jiné napnou. Nikdo se tě neptá, děje se to samo, a proto má hudba takovou moc."
     myslenka: >-
-      Boëthius napsal o hudbě učebnici, ze které se ji pak učil celý středověk. Hudba v ní není jen zábava. Umí
+      Boëthius napsal o hudbě učebnici, ze které se ji pak učily středověké školy. Hudba v ní není jen zábava. Umí
       člověka vychovat, ale i zkazit.
 
 

@@ -20,5 +20,5 @@ uzly:
       - text: Ne.
         odpoved: I to je odpověď. Nikoho nenutím. Jen se ptám dál.
       - text: Nevím.
-        odpoved: To je poctivé. Poprvé přišla odpověď hned. Teď víš, že je těžší, než vypadala.
+        odpoved: Pak víš o té otázce víc než na začátku. Je těžší, než vypadala.
     navrat: { text: "Tahle krutá Štěstěna ti ukázala, kdo jsou tví věrní přátelé… Našel jsi nejcennější druh bohatství: přátele.", misto: "Útěcha filozofií II, 8" }
