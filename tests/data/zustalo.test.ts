@@ -165,7 +165,7 @@ describe('data antiky', () => {
   });
   it('Platónovo vysvětlení s citátem z dialogu řekne, kdo v dialogu mluví', () => {
     const platon = k.otazky.filter((x) => x.id.startsWith('hlas:') && x.spravna === 'platon');
-    expect(platon.map((x) => x.id.split(':')[1]).sort()).toEqual(['co-je-skutecne', 'co-je-spravne', 'jak-spolu-mame-zit', 'kdo-vlastne-jsem', 'ma-zivot-smysl']);
+    expect(platon.map((x) => x.id.split(':')[1]).sort()).toEqual(['co-je-skutecne', 'co-je-spravne', 'jak-spolu-mame-zit', 'kdo-vlastne-jsem', 'ma-zivot-smysl', 'proc-nas-neco-dojima']);
     for (const o of platon) {
       expect(o.vysvetleni, o.id).toMatch(/^V Platónově \S+ [^„]+: „/);
       expect(o.vysvetleni, o.id).toMatch(/\(Platón, /);

@@ -102,3 +102,70 @@ Prázdná odpověď znamená souhlas s doporučením.
 
 2. **Do deníku jde odpověď na „Co je člověk?“** (uzel 3.2) a závěr cesty ji připomene. Doporučuji ano.
    Odpověď:
+
+## Po K2 (8. 12. 2026)
+
+**Hotovo.** Kresba Kolo Štěstěny (`<KoloStesteny id="…" obdobi={3} />`): logika a texty `src/lib/kolo-stesteny.ts`, ostrov `src/components/ostrovy/KoloStesteny.svelte`, obal `src/components/bloky/KoloStesteny.astro`, řádek v `src/lib/kresby.ts` a `bloky/index.ts`, ukázka v dílně (Kresby s pohybem). Kolo se točí, postavičky drží hlavu nahoře, měřák vpravo ukazuje výkyv a tečka jede s postavičkou; posuvník „Posuň ke středu“ po čtvrtinách poloměru (šipky, Home, End, `aria-valuetext`); „Zastavit kolo“ a omezený pohyb ukážou tři postavičky na paprsku (okraj, půl, střed) se šipkami výkyvu, postavička studenta v barvě období. Rám `Kresba.svelte` dostal `tlacitkoPohybu` (vlastní text tlačítka). Šablona stránky jen s hlasy: ve frontmatteru otázky `jenHlasy` a `moznosti` (se zastánci), kontroly při sestavení `chybyJenHlasy` a `chybyMoznosti` v `src/lib/otazky.ts` (úvod otázkou, ne „Představ si…“; každá možnost má zastánce s hlasem; každý hlas drží možnost; hlas jen pro lidi s vlastní stránkou). Tvůj první názor nabídne možnosti jako proužky s písmenem a nepovinná vlastní slova; zápis nese možnost i slova, volba vydrží obnovení. Karta odpovědi myslitele nese Kalamem možnost, kterou drží. Otázka 10 stojí na `/otazka/proc-nas-neco-dojima/`. Testy `tests/data/kolo-stesteny.test.ts`, `tests/e2e/kolo-stesteny.spec.ts`, `tests/e2e/otazka10.spec.ts`, nové případy v `tests/data/otazky.test.ts`; upravené `osa-hlasu.test.ts` (devět stránek) a `platon.spec.ts` (otázka 10 v hlavičce). Snímky v `Claude outputs/snimky/k2/` (Kolo v pohybu a zastavené, obě šířky a režimy; otázka 10 zavřená a otevřená).
+
+**Pracovní znění, které P8 přepíše skillem `atlas-psani`:**
+
+- Kolo: pět textů pod kresbou (`POPISY_KOLA`, podle podkladů › c; otázka „Co je střed pro tebe?“ až ve středu), popisky okraj, půl, střed, výkyv, posuvník a řádek pod ním (`MISTA`, `VYKYVY`).
+- Otázka 10 (`src/content/otazky/proc-nas-neco-dojima.md`): úvod, `pripad` „Proč se ti u písně sevře hrdlo?“, čtyři možnosti z podkladů › f (možnost 3, struna, zatím drží Platón přes Ústavu III; možnost 5, Hildegarda, chybí), `odpoved` a `myslenka` Platóna, Aristotela a Augustina. Hlasy zatím nemají citáty a Aristotelés ani pramen: P7 dá do `zdroje.yaml` Ústavu III a X, Poetiku 6, Politiku VIII a Vyznání X, 33, P8 je připojí k hlasům.
+
+**Osa hlasů** (`npx vite-node scripts/osa-hlasu-rady.ts`). Teď se třemi hlasy: úzká 2 řady, 178 px, značky 300 př. n. l. | 1 n. l.; střední 2 řady, 224 px; široká 2 řady, 234 px. Zkusmo s pěti hlasy (Boëthius 480–524, Hildegarda 1098–1179): úzká 2 řady, 178 px, značky jen **1 n. l. | 1000**, bez značky př. n. l.; střední 300 př. n. l. | 1 n. l. | 500 | 1000; široká po dvou stech letech do 1000. Úzká osa tedy po P8 poruší pravidlo „aspoň jedna značka př. n. l.“ a `tests/data/osa-hlasu.test.ts` to chytí: P8 to musí opravit v `src/lib/osa-hlasu.ts` (krok značek na dlouhé ose), R zkontroluje osu na 390 px.
+
+**Nad čím jsem váhal**
+
+- **Otázka 10 na své adrese už v K2, ne v dílně.** Šablona se tak zkouší na skutečné stránce se vším, co na ni navazuje (hlavičky profilů, osa, katalog, deník); dílna by potřebovala druhou cestu vykreslení. Do hlavní větve jde až schválený celek, takže pracovní znění studenti neuvidí. Daň: pátá možnost a dva hlasy přibudou až v P8.
+- **Tvůj první názor s možnostmi** místo volného textu: student volí a vlastní slova jsou nepovinná. Stránka bez cesty nemá jiný blok, kde by se k možnostem vyjádřil, a „Kdo je na tvé straně“ pak čte z karet. Jde to i jinak: možnosti jen vypsat v úvodu a nechat pole na psaní.
+- **Zastánce na kartě** píšu Kalamem celou možností v uvozovkách; šlo by i písmenem (A až E), ale to by student musel listovat nahoru.
+- **„Zastavit kolo“**, ač Štěstěna říká, že kolo zastavit nejde (II, p1, řádek 14). Tlačítko je ovládání, ne obsah; P8 může tu ironii využít v textu kroku.
+- **Tři šedí spolujezdci na okraji** připomínají středověké iluminace kola Štěstěny. Cedulky s tím, co Štěstěna dává a bere (podklady › c, volitelně), jsem nedělal: na plátně 340 × 240 by kresba přeplnila a popisky by se na telefonu nepřečetly.
+
+**Co by šlo jinak.** Tažení postavičky prstem (podklady ho zmiňují): posuvník stačí a jde klávesnicí, tažení se dá přidat. Kolo začíná paprskem doprava, aby běh i zastavená kresba začínaly stejným obrazem.
+
+## Co rozhodnout po K2
+
+Prázdná odpověď znamená souhlas s doporučením.
+
+1. **Otázka 10 stojí na své adrese už teď** se třemi hlasy a čtyřmi možnostmi; P8 přidá Boëthia, Hildegardu a pátou možnost. Doporučuji ano.
+   Odpověď:
+
+2. **Tvůj první názor s možnostmi** (volba a nepovinná slova) a karta myslitele s možností, kterou drží. Doporučuji ano.
+   Odpověď:
+
+3. **Kolo Štěstěny se spolujezdci a měřákem, bez cedulek.** Doporučuji ano.
+   Odpověď:
+
+## Po P7 (8. 12. 2026)
+
+**Hotovo.** Data: Boëthius a Hildegarda z Bingenu v `lide.yaml` (roky s rozmezím u Boëthia, místa s rolí a časem, `nabozenstvi`, `otazky` 3 a 10, resp. 10, věty `kdo` a `proc`, Boëthius s `obrazek: boethius-filozofie-bsb`), Ravenna a Pavia (`dobovy: Ticinum`) a nová skupina Porýní (Bermersheim, Disibodenberg, Rupertsberg) v `mista.yaml`, vztahy Augustin, Aristotelés a Platón → Boëthius (`vliv-textem`; Augustin ověřen v úvodu De Trinitate, pramen `boethius-de-trinitate`), události `boethius-poprava` a `rupertsberg-zalozen`. V `zdroje.yaml` jedenáct nových pramenů (SEP Boethius, Útěcha, O základech hudby, De Trinitate, kronika, Vatikán, Kienzle, dopis z Mohuče, Morent, Poetika, Politika VIII, Ústava III a X, Symposion 211d) a 32 citátů: z Útěchy č. 7, 8, 10, 11, 12, 14, 15, 16, 18, 19, 20, 21, 23, 24 a 26 (podklady › b), dvakrát II, 3 a jednou I, 4 navíc pro profil, O základech hudby I, 1, kronika (věta před králem), čtyři místa dopisu z Mohuče (219D, 221A, 221B, 221C) a hlasy otázky 10 (Ústava 401d a 605c–d, Symposion 211d, Poetika 6, Politika VIII, 5, Vyznání X, 33, 49 a 50). Všechny převody vlastní; latinská znění I, 4, II, 3, De Trinitate a kroniky jsem 8. 12. znovu ověřil na Wikisource a The Latin Library. Dvěma starým citátům (`ustava-518c`, `faidon-107c`) přibyla věta `oCem`: nové Platónovy citáty přeskládaly hry na medailoncích Eudoxa a Plótína.
+
+Profily: `src/content/osobnosti/boethius.mdx` (rozhovor; čtyři kapitoly nadepsané otázkami Filozofie: Kdo tě vychoval?, Co jsi chtěl stihnout?, Proč ses jich zastal?, Co ti zůstalo?; Řím, Řím, Ravenna, Pavia; Odkryj s Pýthagorovým nápěvem a s Albinem; myšlenky Štěstí, o které se bojíš a Opilý, který neví kudy domů; Zkus to žít Co zbude) a `src/content/osobnosti/hildegarda.mdx` (obrazem; Domov, Plameny, Klášter nad Rýnem, Zavřená ústa; Bermersheim, Disibodenberg, Rupertsberg, Rupertsberg; iluminace Sciviasu jako Příběh v kapitole Plameny; Odkryj s viděním a s hrobem; myšlenky Tělo je oděv duše a Vzpomínka na harmonii; Zkus to žít Nahlas). Nálada stránky (tmavnutí) zůstala jen Augustinovi: autor ji u obou profilů 8. 12. 2026 zamítl, stránky nesou bloky (`docs/rozhodnuti.md`). Ukázky Dialogu v dílně mají `zdroje: [boethius-utecha]` místo `kOvereni`. Atributy obou čekají na schválení (`src/lib/cekajici.ts`, `docs/podklady/atributy.md` › Celek 12). Testy: `tests/e2e/celek12-profily.spec.ts`, nový případ v `tests/data/osobnosti.test.ts`, obě stránky v `prohlidka.spec.ts`, Hildegarda jako výjimka bez vztahu v `doba-odkazy.spec.ts`. Snímky v `Claude outputs/snimky/p7/` (390 a 1440 px, světlý i tmavý).
+
+**Citáty, které P8 hlídá (nejvýš dvakrát v celku):** `utecha-ii-4-strach` (profil, myšlenka 1; cesta podle osnovy jednou), `de-musica-i-1` (profil, kapitola 02; hlas Boëthia na otázce 10), `hildegarda-dopis-221c` (velký citát profilu; hlas Hildegardy na otázce 10), `utecha-ii-3-konzulove` a `utecha-ii-4-byval-stastny` (profil, kapitola 04). Den konzulátu synů je v úvodu profilu, v kapitole 04 a ve filmu: cesta ho znovu nevypráví. Pýthagorův příběh s mladíkem z Tauromenia patří profilu; hlas Boëthia na otázce 10 ho jen zmíní, nebo vůbec. Scénu interdiktu nese profil Hildegardy; hlas na otázce 10 cituje jen 221C. V kapitole 04 profilu Boëthia je místo pro odkaz na cestu 12 (`{/* P8: … */}`): P8 ho doplní a přidá cestu do Kam dál obou profilů.
+
+**Nad čím jsem váhal**
+
+- **Čtyři kapitoly místo šesti** z podkladů › i. Boëthiova kapitola „Kdo tě četl?“ by stála na neověřených čtenářích (Alfred, Chaucer, Dante), z ověřeného zbyl hrob a svatý Severinus; dal jsem je na konec kapitoly 04. U Hildegardy jsou zpěvy v kapitole Klášter nad Rýnem, ne samostatně: bez zvuku by kapitola o hudbě opakovala dopis. Šlo by to i na šest, ale profil by byl delší než Augustinův portrét.
+- **Hildegarda bez obrazu na desce.** Iluminace Sciviasu stojí v kapitole Plameny (Příběh), kde text vypráví právě tu scénu; na desce je zatím razítko bez atributu. Druhá cesta: iluminace na desce a v kapitole jen popis.
+- **Atributy navržené, ne zapsané.** Kolo Štěstěny i plameny vidění potřebují novou ikonu, a ty smí schválit jen autor. Viriditas z podkladů jsem v přečtených zdrojích nedoložil.
+- **Úvod Hildegardy z roku 1178** předbíhá kapitolu Zavřená ústa: úvod má jen zákaz a dopis, kapitola příběh hrobu. Velký citát (duše je souzvučná) tak odpovídá na otázku úvodu.
+- **Aristotelés v myšlence 1 Boëthia** mluví přes Etiku (lámaný kolem, 1153b) bez citátu: celý Spor patří cestě.
+- **Hildegarda nemá v datech vztah**, Doba a lidé u ní ukáže jen Současníky a Dva životy. Podklady žádný vztah se zdrojem nenašly; přibude s Bernardem nebo Abélardem.
+
+## Co rozhodnout po P7
+
+Prázdná odpověď znamená souhlas s doporučením.
+
+1. **Atributy:** Boëthius = kolo Štěstěny (nová ikona `wheel`), Hildegarda = plameny vidění (nová ikona `flames`); věty v `docs/podklady/atributy.md` › Celek 12. Doporučuji ano; ikony dokreslí P8 na začátku (dvě cesty v `docs/design/atributy-ikony.json`) a atributy přesune do `lide.yaml`.
+   Odpověď:
+
+2. **Čtyři kapitoly v každém profilu** (Boëthius bez „Kdo tě četl?“, Hildegardiny zpěvy v kapitole Klášter nad Rýnem). Doporučuji ano.
+   Odpověď:
+
+3. **Iluminace Sciviasu v kapitole Plameny**, ne na desce. Doporučuji ano.
+   Odpověď:
+
+4. **Pýthagorův příběh v profilu Boëthia**, hlas na otázce 10 jen citát o struně. Doporučuji ano.
+   Odpověď:

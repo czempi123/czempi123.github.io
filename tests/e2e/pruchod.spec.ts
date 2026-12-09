@@ -18,6 +18,9 @@ const CESTY = [
   { slug: 'jsem-porad-tentyz-kdyz-se-menim', kroku: 8, pravidlo: 'cesta2-moje-pravidlo', spor: 'cesta2-seneca-plutarchos', zacatek: 'Krok 1 · Loď' },
   // Cesta 10 (celek 11): video v kroku 1 je čtení (blok Video není section.blok), citlivá Volba v kroku 3 nic nezapíše.
   { slug: 'proc-delam-co-nechci', kroku: 8, pravidlo: 'cesta10-moje-pravidlo', spor: 'cesta10-vule-spor', zacatek: 'Krok 3 · Kdo si troufne?', zaver: /Jakou větou odejdeš/ },
+  // Cesta 12 (celek 12): začíná Dialogem (uložený uzel „Co je člověk?“ ve 3. kroku), citlivá Volba v kroku 6 nic nezapíše,
+  // závěr je odpověď podruhé (zaver: odpoved).
+  { slug: 'kde-je-stesti-kdyz-o-vsechno-prijdu', kroku: 7, pravidlo: 'cesta12-moje-odpoved', spor: 'cesta12-spor', zacatek: 'Krok 3 · Co je člověk?', zaver: /Odpověz Filozofii podruhé/ },
 ];
 
 // Společná příprava (tests/e2e/strany.ts): okamžitý posun, ostrovy do okna přes prvního potomka.
@@ -224,7 +227,7 @@ for (const c of CESTY) {
     const panel = page.getByRole('region', { name: 'Na začátku a teď' });
     await expect(panel.locator('.zacatek')).toContainText(c.zacatek);
     await expect(panel.locator('.zacatek .cast').first()).not.toBeEmpty();
-    // Cesta 10 končí větou na odchod, ostatní pravidlem (pravidlo pestrosti 9).
+    // Cesta 10 končí větou na odchod, cesta 12 odpovědí podruhé, ostatní pravidlem (pravidlo pestrosti 9).
     await panel.getByRole('textbox', { name: 'zaver' in c ? c.zaver : /Napiš svoje pravidlo/ }).fill('Moje pravidlo po cestě.');
     await expect(panel.getByRole('textbox', { name: /Co se změnilo/ })).toBeVisible();
     // Pod závěrem sebehodnocení (herna-v1, K5): dvě nepovinná pole, průchod je nechá prázdná.
@@ -240,6 +243,7 @@ for (const c of CESTY) {
     if (c.slug === 'kdy-mam-dobry-duvod-verit') expect(druhy).toContain('pravy');
     if (c.slug === 'kolik-je-dost') expect(druhy).toContain('slabe');
     if (c.slug === 'proc-delam-co-nechci') expect(druhy).toEqual(expect.arrayContaining(['uryvek', 'kdo-by', 'zmena']));
+    if (c.slug === 'kde-je-stesti-kdyz-o-vsechno-prijdu') expect(druhy.filter((d) => d === 'dialog')).toHaveLength(5);
     expect(druhy.filter((d) => d !== 'pribeh').length).toBeGreaterThanOrEqual(c.kroku - 3);
     expect(chyby).toEqual([]);
 
@@ -250,6 +254,10 @@ for (const c of CESTY) {
     if (c.slug === 'proc-delam-co-nechci') {
       expect(zapis('cesta10-sam-bych-nesel')).toBeUndefined();
       expect(d.bloky['cesta10-sam-bych-nesel']).toBeUndefined();
+    }
+    if (c.slug === 'kde-je-stesti-kdyz-o-vsechno-prijdu') {
+      expect(zapis('cesta12-ty')).toBeUndefined();
+      expect(d.bloky['cesta12-ty']).toBeUndefined();
     }
     // Nic nepovinného se nezapsalo: Spor má jen polohy, otázka o změně, sebehodnocení a návrat v deníku nejsou.
     expect(zapis(c.spor).odpoved).toMatch(/^Na začátku: [^.]+\. Po argumentech: [^.]+\.$/);

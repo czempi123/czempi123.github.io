@@ -1,0 +1,27 @@
+# Dialog · cesta 12, krok 2: Ukaž ránu (podklady celek-12 › b, Osnova, krok 2; Útěcha I, 4–6). Student odpovídá za
+# vězně, ne za sebe (podklady › g: otázka na vlastní ztrátu až v kroku 6, bez ukládání). Citát č. 10 jako replika;
+# knihovna (č. 11) jen převyprávěná, citát nese profil. Odpověď c) podle I, 6 („nequam homines… felices arbitraris“).
+# Citlivý uzel: nic se neukládá.
+druh: dialog
+obdobi: 3
+zdroje: [boethius-utecha]
+otazka: Co tě bolí nejvíc?
+uzly:
+  - id: rana
+    mluvci: Filozofie
+    scena: Vězeň jí dlouho vypráví, co se mu stalo. Filozofie ho nechá domluvit.
+    replika: { text: "Jestli čekáš, že tě budu léčit, musíš mi ukázat ránu.", misto: "Útěcha filozofií I, 4" }
+    volby:
+      - text: "Vzali mi všechno: úřad, majetek, dobré jméno."
+        odpoved: Přišel jsi o věci, které ti dala Štěstěna. Za chvíli se podíváme, čí vlastně byly.
+        proc: K Štěstěně se rozhovor vrátí ve druhé knize Útěchy (II, 1–2).
+      - text: Je to nespravedlivé. Byl jsem nevinný.
+        odpoved: Máš pravdu, odsoudili tě bez slyšení. Křivdu ti neberu. Jenže já nepřišla léčit tvou pověst, přišla jsem za tvou myslí.
+        proc: Filozofie křivdu nepopírá, jen jí nedá poslední slovo (I, 4–5).
+      - text: Že se dobře mají ti, kdo mi ublížili.
+        odpoved: Zdá se ti, že zlí lidé jsou mocní a šťastní. To proto, že jsi zapomněl, kam všechno směřuje.
+        proc: Tak to Filozofie vězni řekne v I, 6. Proč se zlým daří, rozebírá Útěcha až ve čtvrté knize.
+      - text: Že nevím, co bude.
+        odpoved: Strach přichází s každým štěstím, o které jde přijít. K tomu se ještě dostaneme.
+        proc: O štěstí a strachu mluví Filozofie ve druhé knize (II, 4).
+    navrat: Nejdřív mi ale odpověz na pár otázek. Chci vědět, jak na tom tvá mysl je.

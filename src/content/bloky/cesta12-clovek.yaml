@@ -1,0 +1,42 @@
+# Dialog · cesta 12, krok 3: Co je člověk? (podklady celek-12 › b, Osnova, krok 3; Útěcha I, 6, č. 12). Skutečný výslech
+# z knihy. Ukládá se jen uzel „clovek“ (ukladat: true): na něj se vrací závěr (cesta12-znovu, ZaverCesty, zacatek
+# přehledu). Dovětek u „Nic.“ je podle rozhodnutí kroku V zkrácený (docs/podklady/film-12-navsteva.md › f): diagnózu
+# „přestal jsi vědět, co sám jsi“ nese film a návrat ji říká převyprávěně, student ji tu nečte podruhé jako citát.
+druh: dialog
+obdobi: 3
+zdroje: [boethius-utecha]
+otazka: Co je člověk?
+uzly:
+  - id: rad
+    mluvci: Filozofie
+    replika: Myslíš, že svět řídí slepá náhoda, nebo je v něm nějaký řád?
+    volby:
+      - text: Náhoda.
+        odpoved: Pak ti chybí, čeho se chytit. Kdo si myslí, že všechno je jen náhoda, nemá proč čekat nic dobrého.
+      - text: Nějaký řád.
+        odpoved: To je jiskra, ze které jde rozdělat oheň. Jak to, že jsi nemocný, když víš tohle?
+        proc: Stejně se Filozofie diví vězni v knize (I, 6).
+      - text: Nevím.
+        odpoved: Nevadí. Zkusíme to od jiného konce.
+    navrat: Pamatuješ si, že jsi člověk?
+  - id: clovek
+    mluvci: Filozofie
+    ukladat: true
+    replika: Řekneš mi tedy, co je člověk?
+    volby:
+      - text: Rozumný a smrtelný živočich.
+        doplnek:
+          replika: { text: "A nic jiného?", misto: "Útěcha filozofií I, 6" }
+          volby:
+            - text: Nic.
+              odpoved: Přesně tak odpověděl i vězeň v knize.
+            - text: Asi ještě něco. Jen nevím co.
+              odpoved: Tím jsi o kus dál než vězeň v knize. Ten řekl „nic“.
+      - text: To, co dělá a co má.
+        odpoved: Pak by tě Štěstěna mohla vzít celého. Opravdu nejsi víc než to, o co můžeš přijít?
+      - text: Někdo, koho mají druzí rádi.
+        odpoved: To je blíž, než si myslíš. Lidi, kteří tě mají rádi, ti Štěstěna nevzala. A i ten, kdo je sám, je víc než to, co ztratil.
+        proc: Rodinu a přátele Filozofie ke Štěstěnině majetku nepočítá (II, 4 a II, 8).
+      - text: Nevím.
+        odpoved: Poctivá odpověď. Hledáme spolu.
+    navrat: Tvá nemoc má jméno. Zapomněl jsi, co jsi. Proto si myslíš, že tě okradli a vyhnali.

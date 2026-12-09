@@ -1,0 +1,24 @@
+# Dialog · cesta 12, krok 7: závěr rozhovoru (podklady celek-12 › b, Osnova, uzel 7.1). Připomene odpověď uloženou
+# v bloku cesta12-clovek; bez ní řekne jen, na co se Filozofie ptala. Návrat je citát č. 23 (utecha-ii-8-pratele,
+# Útěcha II, 8). Věty bez rodu studenta. Nic se neukládá: odpověď podruhé napíše student do ZaverCesty.
+druh: dialog
+obdobi: 3
+zdroje: [boethius-utecha]
+scena: Venku se stmívá. Filozofie se vrací k tomu, na co se tě ptala.
+otazka: Co je člověk, podruhé
+uzly:
+  - id: znovu
+    mluvci: Filozofie
+    pripomen:
+      blok: cesta12-clovek
+      uvod: "Ptala jsem se tě, co je člověk. Tvoje odpověď zněla:"
+      bez: Ptala jsem se tě, co je člověk.
+    replika: Je tvoje odpověď dnes jiná?
+    volby:
+      - text: Ano.
+        odpoved: Co se změnilo? Nemusíš to říkat nahlas. Stačí, když to víš ty.
+      - text: Ne.
+        odpoved: I to je odpověď. Nikoho nenutím. Jen se ptám dál.
+      - text: Nevím.
+        odpoved: To je poctivé. Poprvé přišla odpověď hned. Teď víš, že je těžší, než vypadala.
+    navrat: { text: "Tahle krutá Štěstěna ti ukázala, kdo jsou tví věrní přátelé… Našel jsi nejcennější druh bohatství: přátele.", misto: "Útěcha filozofií II, 8" }

@@ -1075,6 +1075,11 @@
   kdo: Římský senátor a nejvyšší úředník gótského krále Theodoricha, který chtěl převést do latiny celého Platóna a Aristotela.
   proc: Odsouzený bez slyšení napsal ve vězení Útěchu filozofií, rozhovor o tom, co člověku zůstane, když přijde o všechno.
   obrazek: boethius-filozofie-bsb
+  atribut:
+    ikona: wheel
+    nazev: kolo Štěstěny
+    proc: V Útěše Štěstěna točí kolem a obrací nejnižší nahoru a nejvyšší dolů.
+    zdroj: boethius-utecha
   zdroje: [sep-boethius, boethius-utecha, anonymus-valesianus, boethius-musica, boethius-de-trinitate]
 
 - id: hildegarda
@@ -1094,4 +1099,9 @@
     - { misto: rupertsberg, role: smrt, rok: 1179, zdroj: vatikan-hildegarda }
   kdo: Benediktinská představená z Porýní, která zapisovala svá vidění, psala o bylinách a nemocech a skládala zpěvy.
   proc: Když jejímu klášteru zakázali zpívat, napsala preláty do Mohuče, že lidská duše je souzvučná a píseň jí připomíná nebe.
+  atribut:
+    ikona: flames
+    nazev: plameny vidění
+    proc: Ve čtyřiceti třech letech měla vidění, které jí přikázalo zapsat, co vidí.
+    zdroj: kienzle-hildegarda
   zdroje: [vatikan-hildegarda, kienzle-hildegarda, hildegarda-dopis-mohuc, morent-hildegarda-hudba]

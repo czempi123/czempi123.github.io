@@ -1,0 +1,29 @@
+# Citlivá Volba · cesta 12, krok 6: jediná otázka na vlastní ztrátu (podklady celek-12 › g, Kde Volba bez pole na
+# psaní). Bez pole na psaní (bezDuvodu) a bez ukládání (ukladat: false): nic do deníku, stavu bloku ani aktivity.
+# Vazby bez rady a bez hodnocení; pod blokem řádek pomoci (RadekPomoci). Strany ji nepřijmou.
+druh: volba
+obdobi: 3
+nadtitulek: Jen pro tebe
+otazka: Přišel jsi někdy o něco, na čem jsi stavěl?
+bezDuvodu: true
+ukladat: false
+moznosti:
+  - text: Ano, a ještě to bolí.
+    tah: přiznat si to
+    zpetna: >-
+      Pak víš o téhle cestě víc než ten, kdo ji jen čte. Boëthius ve vězení nepsal, že jeho bolest nic neznamená.
+      Psal, aby zjistil, co mu zůstalo. Je někdo, s kým o tom můžeš mluvit?
+  - text: Ano, a už je to za mnou.
+    tah: ohlédnout se
+    zpetna: >-
+      Co ti tehdy pomohlo? Možná je to právě ta věc, o kterou se přijít nedá.
+  - text: Ne, ale bojím se toho.
+    tah: bát se dopředu
+    zpetna: >-
+      Ten strach Boëthius popsal přesně: kdo ví, že o štěstí může přijít, musí se bát. Je ve tvém životě něco,
+      o co se bát nemusíš?
+  - text: Teď to řešit nechci.
+    tah: nechat to být
+    zpetna: >-
+      V pořádku. Tahle otázka počká a odpovídat na ni nemusíš nikomu, ani sobě nahlas.
+zdroje: [boethius-utecha]

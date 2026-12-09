@@ -14,6 +14,7 @@ const CESTY = {
   c6: { slug: 'kolik-je-dost', nazev: 'Kolik je dost?', pocet: 7, pravidlo: 'cesta6-moje-pravidlo', navrat: 'cesta6-navrat', text: 'Dost je, když mi nic nechybí, i když nic nepřibývá.' },
   c5: { slug: 'co-mam-ve-svych-rukou', nazev: 'Co mám ve svých rukou?', pocet: 8, pravidlo: 'cesta5-moje-pravidlo', navrat: 'cesta5-navrat', text: 'V rukou mám to, co udělám. Na zbytku mi záleží, ale nestojím na něm.' },
   c10: { slug: 'proc-delam-co-nechci', nazev: 'Proč dělám, co nechci?', pocet: 8, pravidlo: 'cesta10-moje-pravidlo', navrat: 'cesta10-navrat', text: 'Dneska ne, jdu domů.' },
+  c12: { slug: 'kde-je-stesti-kdyz-o-vsechno-prijdu', nazev: 'Kde je štěstí, když o všechno přijdu?', pocet: 7, pravidlo: 'cesta12-moje-odpoved', navrat: 'cesta12-navrat', text: 'Člověk je to, co ví a koho má rád.' },
 } as const;
 type Klic = keyof typeof CESTY;
 
@@ -409,4 +410,23 @@ test('cesta 10 končí větou na odchod: nabídka i Návrat mluví o větě, ne 
   const zapis = (await denik(page)).zapisy.find((z: { id: string }) => z.id === 'cesta10-navrat');
   expect(zapis.otazka).toBe('Návrat · Spím u kamaráda: hodí se moje věta i sem?');
   expect(zapis.odpoved).toBe('Upravím ji.');
+});
+
+test('cesta 12 končí odpovědí podruhé: nabídka i Návrat mluví o odpovědi, ne o pravidle', async ({ page }) => {
+  await pripravDenik(page, { c12: { dokonceno: 4 } });
+  const n = nabidka(page);
+  await expect(n).toContainText('Tuhle cestu máš za sebou. Zkusíš svou odpověď na jednom novém případu?');
+  await n.getByRole('button', { name: 'Zkusit' }).click();
+  const blok = page.locator('#cesta12-navrat');
+  await expect(blok.locator('.pravidlo__popis')).toHaveText('Tvoje odpověď');
+  await expect(blok.locator('.pravidlo')).toHaveText(CESTY.c12.text);
+  await expect(blok).toContainText('čtyřiceti tisíci sledujícími');
+  await expect(blok.getByRole('heading', { name: 'Obstojí tvoje odpověď i tady?' })).toBeVisible();
+  await blok.locator('label', { hasText: 'Upravím ji' }).click();
+  await blok.getByRole('button', { name: 'Zapsat do deníku' }).click();
+  await expect(blok).toContainText('Tvoje odpověď zůstává beze změny.');
+  const zapis = (await denik(page)).zapisy.find((z: { id: string }) => z.id === 'cesta12-navrat');
+  expect(zapis.otazka).toBe('Návrat · Ukradený účet: obstojí moje odpověď i tady?');
+  expect(zapis.odpoved).toBe('Upravím ji.');
+  await axe(page);
 });

@@ -65,7 +65,7 @@ export const POPISKY_KOLA = { merak: 'výkyv', stred: 'střed' } as const;
 /** Popisek posuvníku a slovní hodnota pro čtečky a řádek pod ním. */
 export const POSUVNIK = 'Posuň ke středu';
 export const MISTA = ['na okraji', 'o čtvrtinu blíž', 'v půli', 'skoro ve středu', 've středu'] as const;
-export const VYKYVY = ['největší', 'tři čtvrtiny', 'poloviční', 'čtvrtinový', 'žádný'] as const;
+export const VYKYVY = ['největší', 'o čtvrtinu menší', 'poloviční', 'čtvrtinový', 'žádný'] as const;
 export const stavPosuvniku = (stupen: number) => {
   const m = MISTA[stupen];
   return `${m.charAt(0).toUpperCase()}${m.slice(1)} · výkyv ${VYKYVY[stupen]}`;
@@ -75,14 +75,14 @@ export const stavPosuvniku = (stupen: number) => {
 export const TLACITKO_POHYBU = { zastavit: 'Zastavit kolo', pustit: 'Pustit kolo' } as const;
 
 /**
- * Text pod kresbou: říká slovy totéž co kresba, ať se točí, nebo stojí. Pracovní znění podle podkladů › c;
- * P8 ho dopíše skillem atlas-psani. Věty do 25 slov. Otázka po Boëthiově středu až ve středu.
+ * Text pod kresbou: říká slovy totéž co kresba, ať se točí, nebo stojí (podklady › c; přepsáno v P8 skillem
+ * atlas-psani). Věty do 25 slov. Otázka po Boëthiově středu až ve středu.
  */
 export const POPISY_KOLA = [
-  'Štěstěna točí kolem a obrací nejnižší nahoru a nejvyšší dolů. Postavička na okraji jezdí vysoko nahoru a hluboko dolů. Posuň ji po paprsku ke středu.',
-  'Postavička je o čtvrtinu blíž ke středu. Kolo se točí stejně, ale hází jí méně: výkyv má tři čtvrtiny toho na okraji.',
-  'Postavička je v půli paprsku. Kolo se točí stejně, ale výkyv má už jen poloviční.',
-  'Postavička je skoro ve středu. Kolo s ní pohne jen o čtvrtinu toho, co na okraji.',
-  'Postavička je ve středu. Kolo se točí dál, ale ona nikam nepadá, jen se otáčí na místě. Pro Boëthia je ten střed Bůh. Co je střed pro tebe?',
+  'Kdo sedí na okraji, toho kolo vynese nejvýš a shodí nejhlouběji. Tak to Štěstěna chce. Posuň postavičku po paprsku blíž ke středu.',
+  'O čtvrtinu blíž ke středu. Kolo se točí stejně rychle, jen postavičkou hází o kus méně.',
+  'V půli paprsku. Nahoru i dolů jezdí postavička o polovinu méně než ten, kdo sedí na okraji.',
+  'Skoro u středu. Kolo se točí dál a postavičkou už sotva pohne.',
+  'Ve středu. Kolo se točí dál, ale postavička nikam nepadá, jen se otáčí na místě. Pro Boëthia je ten střed Bůh. Co je střed pro tebe?',
 ] as const;
 

@@ -27,5 +27,7 @@ test('Hildegarda: čtyři obrazy, iluminace Sciviasu v kapitole, Bermersheim, Di
   await expect(page.getByText('Duše je totiž souzvučná').first()).toBeVisible();
   await expect(page.getByText('Než rozsudkem zavřete ústa církvi')).toBeVisible();
   await expect(page.getByText('Hildegarda hrob nevykopala')).toBeHidden();
-  await expect(page.getByRole('navigation', { name: 'Kam dál' }).getByRole('link', { name: /Boëthius/ })).toHaveAttribute('href', '/osobnost/boethius/');
+  // Kam dál: profil Boëthia a cesta 12 (P8).
+  await expect(page.getByRole('navigation', { name: 'Kam dál' }).locator('a[href="/osobnost/boethius/"]')).toHaveCount(1);
+  await expect(page.getByRole('navigation', { name: 'Kam dál' }).locator('a[href="/cesta/kde-je-stesti-kdyz-o-vsechno-prijdu/"]')).toHaveCount(1);
 });

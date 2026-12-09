@@ -131,8 +131,9 @@ for (let n = 1; n < 20; n++) {
   await projed(page);
   // Poslední krok končí závěrečným pravidlem (jeho čas je v ovládání). Blok s odpovědí před ním se počítá
   // jako každý jiný (cesta 2 má v posledním kroku nový případ s Volbou).
-  const pravidlo = page.getByRole('textbox', { name: /Napiš svoje pravidlo/ });
-  const bloky = page.locator('.krok__obsah section.blok').filter({ hasNot: pravidlo });
+  // Závěr cesty poznáme podle třídy, ne podle otázky: cesta 12 končí odpovědí, ne pravidlem.
+  const pravidlo = page.locator('section.blok.zaver').getByRole('textbox').first();
+  const bloky = page.locator('.krok__obsah section.blok:not(.zaver)');
   const b = await bloky.count();
   for (let i = 0; i < b; i++) await odpovez(bloky.nth(i));
   if (await pravidlo.count()) await pravidlo.fill('Moje pravidlo po cestě.');

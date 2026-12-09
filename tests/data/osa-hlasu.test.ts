@@ -149,9 +149,14 @@ describe('osa hlasů: letopočty, zlom a dnešek', () => {
         // Popisky značek se nepotkají a nevyjedou za konec měřítka.
         const R = ROZMERY[s];
         const kon = rozlozeniOsy(o.hlasy, s).konec;
-        for (let i = 0; i < z.length; i++) {
-          expect(z[i].x + sirkaTextu(z[i].text, R.pismo) / 2).toBeLessThanOrEqual(kon + 4);
-          if (i) expect(z[i - 1].x + sirkaTextu(z[i - 1].text, R.pismo) / 2).toBeLessThan(z[i].x - sirkaTextu(z[i].text, R.pismo) / 2);
+        // Popisek o řádek výš (patro 1) se porovnává jen se svým řádkem a nesmí vyjet vlevo z kresby.
+        for (const patro of [undefined, 1]) {
+          const r = z.filter((x) => x.patro === patro);
+          for (let i = 0; i < r.length; i++) {
+            expect(r[i].x + sirkaTextu(r[i].text, R.pismo) / 2).toBeLessThanOrEqual(kon + 4);
+            if (patro) expect(r[i].x - sirkaTextu(r[i].text, R.pismo) / 2).toBeGreaterThanOrEqual(0);
+            if (i) expect(r[i - 1].x + sirkaTextu(r[i - 1].text, R.pismo) / 2).toBeLessThan(r[i].x - sirkaTextu(r[i].text, R.pismo) / 2);
+          }
         }
       }
     }
@@ -173,6 +178,14 @@ describe('osa hlasů: letopočty, zlom a dnešek', () => {
     }
     // Šest stránek sahá přes přelom (revize R: na telefonu u nich chyběl letopočet n. l.).
     expect(presPrelom).toBe(7);
+  });
+  it('dlouhá osa na telefonu (Platón až Hildegarda) dá rok př. n. l. o řádek výš a osu posune dolů', () => {
+    const o = OTAZKY.find((x) => x.slug === 'proc-nas-neco-dojima')!;
+    const r = rozlozeniOsy(o.hlasy, 'uzka');
+    const nahore = r.znacky.filter((z) => z.patro);
+    expect(nahore.map((z) => bezNb(z.text))).toEqual(['200 př. n. l.']);
+    expect(r.yOsa).toBe(30 + ROZMERY.uzka.pismo + 2);
+    expect(rozlozeniOsy(o.hlasy, 'stredni').znacky.some((z) => z.patro)).toBe(false);
   });
   it('osa přes přelom letopočtu má éru dvakrát', () => {
     const o = OTAZKY.find((x) => x.slug === 'kdo-vlastne-jsem')!;
@@ -227,11 +240,12 @@ describe('osa hlasů: věty po volbě', () => {
     const cekane: Record<string, string> = {
       'jak-zit': 'Nejdál od sebe tu žili Diogenés a Seneca: dělí je asi 320 let.',
       'kdo-vlastne-jsem': 'Nejdál od sebe tu žili Hérakleitos a Marcus Aurelius: dělí je asi 600 let.',
+      'proc-nas-neco-dojima': 'Nejdál od sebe tu žili Platón a Hildegarda z Bingenu: dělí je asi 1 450 let.',
     };
     for (const o of OTAZKY) {
       const v = bezNb(vetaONejdelsiVzdalenosti(o.hlasy));
       // Jedna věta, zaokrouhlená jako první (zaokrouhliLeta), bez druhého „To je … lidských životů“.
-      expect(v, o.slug).toMatch(/^Nejdál od sebe tu žili \S.* a \S.*: dělí je (asi )?\d+ (let|roky|rok)\.$/);
+      expect(v, o.slug).toMatch(/^Nejdál od sebe tu žili \S.* a \S.*: dělí je (asi )?\d+( \d{3})? (let|roky|rok)\.$/);
       if (cekane[o.slug]) expect(v, o.slug).toBe(cekane[o.slug]);
     }
   });

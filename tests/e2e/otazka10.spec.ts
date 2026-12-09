@@ -1,6 +1,6 @@
 // Stránka otázky 10 „Proč nás něco dojímá?“ (celek-12, K2): stránka jen s hlasy. Úvod otevírá otázkou, Tvůj první
 // názor nabízí možnosti úvodního případu (vlastní slova nepovinně), u odpovědí myslitelů stojí, kterou možnost drží.
-// Texty jsou pracovní (P8 je dopíše); test hlídá šablonu, ne znění.
+// P8: pět hlasů (Platón, Aristotelés, Augustin, Boëthius, Hildegarda) a pět možností, každá se zastáncem.
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
@@ -26,6 +26,8 @@ test('otázka 10: úvod otázkou, volba možnosti klávesnicí, zastánci u odpo
   await expect(page.locator('.uvod p').first()).toHaveText(/^[^.?!]*\?/);
   await expect(page.locator('.uvod')).not.toContainText('Představ si');
   await expect(page.locator(PO)).toBeHidden();
+  expect(fm.hlasy.map((h) => h.osoba)).toEqual(['platon', 'aristoteles', 'augustin', 'boethius', 'hildegarda']);
+  expect(fm.moznosti).toHaveLength(5);
 
   // Možnosti úvodního případu jako skupina voleb; uložit jde i bez vlastních slov.
   const skupina = page.getByRole('radiogroup', { name: 'Co si o tom myslíš ty?' });

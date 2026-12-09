@@ -25,6 +25,9 @@ if (cesta.data.zacatek) {
   const kde = zacatekCesty(kroky, k.slug, cesta.data.zacatek);
   // Bloky z YAML mají druh v datech; blok psaný přímo v MDX (Odkryj) se ukáže jako prostý text.
   const blok = (await getEntry('bloky', cesta.data.zacatek))?.data;
+  if (blok?.druh === 'dialog' && !blok.uzly.some((u) => u.ukladat)) {
+    throw new Error(`Cesta „${k.slug}“: Dialog „${cesta.data.zacatek}“ z pole zacatek nemá uzel s ukladat: true, do deníku nic nezapíše.`);
+  }
   zacatek = {
     id: cesta.data.zacatek,
     ...kde,

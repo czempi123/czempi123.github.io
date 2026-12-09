@@ -29,7 +29,7 @@ Každý návrh je jedna věc z příběhu, kterou lze nakreslit jednou čarou a 
 
 ## Celek 12 (P7, 8. 12. 2026)
 
-Oba profily mají zatím v `src/lib/cekajici.ts` stav „čeká na schválení“: navržené věci nemají ikonu v `docs/design/atributy-ikony.json` a ikona je práce pro `atlas-komponenta` a autora. Po schválení: ikona do JSONu, atribut do `lide.yaml`, osoba ze seznamu čekajících pryč.
+Schváleno (Co rozhodnout po P7, souhlas s doporučením). P8 9. 12. 2026 dokreslil ikony `wheel` a `flames` do `docs/design/atributy-ikony.json`, atributy zapsal do `lide.yaml` a seznam čekajících v `src/lib/cekajici.ts` vyprázdnil.
 
 | Osobnost | Atribut | Proč (věta pro studenty) | Pramen | Ikona (klíč) |
 | --- | --- | --- | --- | --- |

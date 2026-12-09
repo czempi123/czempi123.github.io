@@ -1,0 +1,43 @@
+# Spor · cesta 12, krok 5: Aristotelés × Boëthius „Může být šťastný ten, kdo přišel o všechno?“ (podklady celek-12 › d,
+# Nejsilnější verze obou). Aristotelés: EN I, 8, 1099a31–b2 (etika-1099a, citát v textu kroku), I, 9–10 (Priamos,
+# 1100a5–9 a 1101a6–8), I, 10, 1100b30–33 (krása prosvítá), VII, 13, 1153b19–21 (mluví naprázdno; lámání kolem
+# do textu nepatří, podklady › d a g). Boëthius: Útěcha II, 4 (č. 20, 21, 22, kotvy č. 19), III, 2 (č. 24).
+# Třetí argument každé strany odpovídá na námitku druhé; první strana svou odpověď uvádí námitkou (bloky-uvazovani › Spor).
+druh: spor
+obdobi: 3
+nadtitulek: Spor
+scena: >-
+  Aristotelés tvrdil, že bez přátel a prostředků se šťastně žít nedá. Boëthius psal ve vězení, kde přišel o všechno,
+  že štěstí, které jde vzít, nikdy nebylo celé.
+
+
+  Ti dva se nepotkali, dělí je osm set let. Kdo z nich má pravdu, rozhodni sám.
+otazka: Může být šťastný ten, kdo přišel o všechno?
+strany:
+  - osoba: aristoteles
+    postoj: Bez přátel a prostředků to nejde.
+    argumenty:
+      - >-
+        Štěstí je celý dobře prožitý život, ne nálada jednoho dne. K dobrým činům člověk potřebuje přátele,
+        prostředky a někdy i moc. Bez nich to nejde, nebo aspoň ne snadno.
+      - >-
+        Velké rány štěstí tísní. Kdo ve stáří dopadne jako Priamos, toho nikdo šťastným nenazve. I v neštěstí ale
+        prosvítá krása, když ho člověk nese klidně: ne proto, že nic necítí, ale protože je velkorysý.
+      - >-
+        Boëthius namítá, že co jde vzít, nikdy nebylo štěstí. Jenže to, že o přátele můžeš přijít, z nich nedělá
+        cizí věci. Ztráta bolí právě proto, že k dobrému životu patřili. Kdo tvrdí, že stižený neštěstím je šťastný,
+        jen když je dobrý, mluví naprázdno.
+  - osoba: boethius
+    postoj: Co jde vzít, nebylo štěstí.
+    argumenty:
+      - >-
+        Štěstí je nejvyšší dobro. Nejvyšší dobro ale nemůže být něco, co ti kdokoli vezme: úřad, majetek,
+        ani dobré jméno. To všechno patří Štěstěně a přichází a odchází s ní.
+      - >-
+        Kdo ví, že o štěstí může přijít, musí se bát, že o ně přijde. Štěstí postavené na prostředcích a úspěchu
+        je proto vždycky napůl strach.
+      - >-
+        Aristotelés říká, že bez přátel to nejde. Lidi, které má rád, ale Boëthius Štěstěně nikdy nepřipsal:
+        jsou to kotvy, které drží. A víme o mnoha lidech, kteří šli za nejvyšším dobrem i za cenu velké bolesti.
+        Štěstí, které člověka opustí, ho tedy nemůže udělat nešťastným.
+zdroje: [aristoteles-etika-stesti, boethius-utecha]

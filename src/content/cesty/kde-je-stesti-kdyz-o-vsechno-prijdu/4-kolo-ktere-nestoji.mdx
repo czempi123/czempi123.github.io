@@ -1,0 +1,42 @@
+---
+cesta: kde-je-stesti-kdyz-o-vsechno-prijdu
+krok: 4
+nazev: Kolo, které nestojí
+kdeJsme: Útěcha filozofií, kniha druhá. Filozofie půjčí hlas Štěstěně
+---
+import { Dialog, KoloStesteny } from '../../../components/bloky';
+import Citat from '../../../components/ui/Citat.astro';
+
+<div class="ctenarsky">
+
+Myslíš si, že se k tobě Štěstěna změnila? Tak se Filozofie vězně zeptá, když začne s léčením. Mýlí se prý: taková byla vždycky.
+
+Pak udělá něco zvláštního. Nechá promluvit samotnou Štěstěnu, bohyni, která rozdává a bere. Ať se vězni obhájí sama.
+
+</div>
+
+<Dialog id="cesta12-stestena" dal={{ href: '#kolo', text: 'Kolo' }} />
+
+<div class="ctenarsky">
+
+## Kolo
+
+Ve středověku malovali Štěstěnu s kolem, na kterém sedí lidé. Jeden nahoře jako král, druhý padá a třetí leží dole.
+
+O dvě knihy dál kreslí Boëthius jiný obraz: kruhy, které se točí kolem jednoho středu. Kdo je blíž středu, toho kolo hází méně. Zkus to.
+
+</div>
+
+<KoloStesteny id="cesta12-kolo" obdobi={3} />
+
+<div class="ctenarsky">
+
+Kolo v kresbě jde zastavit. Štěstěna by se tomu nejspíš zasmála. Vězni, který chtěl mít dobré časy navždy, řekla:
+
+<Citat id="utecha-ii-1-kolo" />
+
+Co tedy zbývá tomu, kdo nesedí ve středu? Filozofie se vězně zeptá na jedinou věc.
+
+</div>
+
+<Dialog id="cesta12-v-sobe" />

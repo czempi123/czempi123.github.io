@@ -140,7 +140,8 @@ for (let n = 1; n < 20; n++) {
   if (stav === 'odkryt') {
     // Poslední krok má místo bloků závěrečné pravidlo; hra herny pod ním (Pravý, nebo podvržený? v cestě 1,
     // herna-v1, T) se odehraje jako v jiných krocích, sebehodnocení zůstane prázdné.
-    const pravidlo = page.getByRole('textbox', { name: /Napiš svoje pravidlo/ });
+    // Závěr pozná podle oddílu, ne podle slova „pravidlo“: cesta 10 končí větou, cesta 12 odpovědí (pole zaver).
+    const pravidlo = page.getByRole('region', { name: 'Na začátku a teď' }).getByRole('textbox').first();
     const bloky = page.locator('.krok__obsah section.blok');
     const hry = page.locator('.krok__obsah section.blok:has(.razitko-verdikt, .veta-arg, .razitko-volby, .razitko-odpoved, .karta-osy, .pravitko, .slepa, .vystrizky, .par-listek)');
     if (await pravidlo.count()) {
