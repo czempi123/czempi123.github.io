@@ -9,7 +9,8 @@ const executablePath = process.env.PW_CHROMIUM_PATH || undefined;
 export default defineConfig({
   testDir: 'tests/e2e',
   // Referenční snímky (tests/e2e/snimky.spec.ts): jeden soubor pro Mac i Linux, bez jména systému v cestě.
-  snapshotPathTemplate: '{testDir}/snimky/{arg}{ext}',
+  // Referenční snímky zvlášť pro Mac (darwin) a Linux na GitHubu: Chromium na Linuxu sází text o kousek šířeji.
+  snapshotPathTemplate: '{testDir}/snimky/{arg}-{platform}{ext}',
   timeout: 60_000,
   // Na GitHubu jeden opakovaný pokus: prohlídka profilu na 390 px tam asi jednou za běh uvázne v projedStranku
   // (60 s, pokaždé jiný profil), na Macu ani v Linuxu s CI=1 se to nestalo. Opakovaný test zpráva ukáže jako flaky.

@@ -3,7 +3,7 @@ name: Sestavení a kontroly
 
 on:
   push:
-    branches: [main, restart, 'mapa-*']
+    branches: [main, restart, 'mapa-*', 'snimky-linux-*']
   pull_request:
 
 jobs:
