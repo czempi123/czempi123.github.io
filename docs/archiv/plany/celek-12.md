@@ -16,7 +16,7 @@ Celek 12 staví cestu 12 z katalogu (`docs/architektura.md`): Boëthius, nejvyš
 | P8 | Cesta 12 jako Dialog s Filozofií, Kolem Štěstěny, Sporem a Návratem; stránka otázky 10 a hlasy Platóna, Aristotela, Augustina, Boëthia a Hildegardy; hlas Boëthia na otázce 3; list pro učitele; celé `npm test` po hlasech | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | hotovo 9. 12. 2026 (cesta 12, otázka 10, list pro učitele, Po P8) |
 | R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; kontrola kurikula a pravidel pestrosti, osa hlasů na 390 px | Opus 5.5 · high se skillem `atlas-revize` | hotovo 9. 12. 2026 (`docs/revize/celek-12.md`) |
 | O | Opravy po revizi, poučení do referencí skillů, celé `npm test` | Opus 5.5 · high | hotovo 10. 12. 2026 |
-| Uzavření | Schválení autorem, sloučení do hlavní větve, hlavní větev na GitHub, návrh skillů nástrojem `propose_skills`, plán a zadání do archivu | Opus 5.5 · medium | čeká (zadání níže) |
+| Uzavření | Schválení autorem, sloučení do hlavní větve, hlavní větev na GitHub, návrh skillů nástrojem `propose_skills`, plán a zadání do archivu | Opus 5.5 · medium | hotovo 10. 12. 2026: schváleno, sloučeno a nasazeno |
 
 **Proč v tomhle pořadí**
 
@@ -193,17 +193,6 @@ Prázdná odpověď znamená souhlas s doporučením.
 2. **Aristotelés u dvou možností kroku 7** (A i D). Doporučuji nechat.
    Odpověď:
 
-## Zadání Uzavření
+## Po Uzavření (10. 12. 2026)
 
-Opus 5.5 · medium. Pusť v novém chatu v Projektu Atlas filozofie, až odpovíš na Co rozhodnout po O (prázdná odpověď = souhlas). Sloučení a push jdou jen s tvým výslovným souhlasem v bodě 1.
-
-```text
-Uzavření větve celek-12 (celek 12 „Kde je štěstí, když o všechno přijdu?“). Pracuj přímo v repozitáři na mém Macu (/Users/vojtechczempka/Atlas). Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
-
-0. git switch celek-12, git status (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, z plánu větve docs/plany/celek-12.md tabulku kroků, Po O a Co rozhodnout po O (s mými odpověďmi; když v repozitáři nejsou, vezmi je z Projektu Claude).
-1. Když jsem celek schválil: celé npm test po čtvrtinách (awk 'NR%4==k'), pak git switch main, git merge --no-ff celek-12 s českou zprávou, npm run build a git push origin main. Ověř, že workflow Pages doběhl (gh run list --workflow pages.yml) a že https://czempi123.github.io/cesta/kde-je-stesti-kdyz-o-vsechno-prijdu/ se načte. Když jsem neschválil, nic neslučuj a napiš mi, co chybí.
-2. Navrhni do účtu změny skillů z větve (skills/atlas-cesta, skills/atlas-obdobi a další, které větev změnila; git diff main...celek-12 --stat -- skills/) nástrojem propose_skills.
-3. Plán docs/plany/celek-12.md a docs/plany/celek-12-zaklad.md přesuň do docs/archiv/plany/, zadání Uzavření do docs/archiv/zadani/celek-12.md, v docs/plan-vetve.md označ celek-12 jako hotový a doplň další větev podle pořadí (celek 13 podle docs/plany/stredovek.md). Commit v main, push.
-4. V Projektu Claude odeber docs/plany/celek-12.md, nahraj aktualizovaný docs/plan-vetve.md a plán další větve, pokud už existuje.
-5. Pak se zastav a napiš mi krátce, co je sloučené a nasazené, a přilož hotový prompt prvního kroku další větve s modelem a úsilím.
-```
+Odpovědi po O zůstaly prázdné, platí doporučení: celek schválen, Aristotelés zůstává u možností A i D. Celé `npm test` na větvi prošlo (kontrola typů 0 chyb, 1 900 jednotkových, 1 025 v prohlížeči). Sloučeno do `main` (konflikt jen v `docs/rozhodnuti.md`, záznamy seřazené podle data), na GitHubu a nasazeno na Pages. Do účtu navržena změna `atlas-obdobi/SKILL.md` (bez filmů); ostatní změny skillů jsou v referencích a platí z repozitáře. Plán a zadání v archivu.

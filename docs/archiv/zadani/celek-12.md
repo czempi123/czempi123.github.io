@@ -68,3 +68,18 @@ Krok O větve celek-12: opravy po revizi celku 12 „Kde je štěstí, když o v
 6. Do plánu větve přidej Po O a Co rozhodnout po O, uprav tabulku, přidej zadání Uzavření v plném znění a zadání O přesuň do docs/archiv/zadani/celek-12.md; plán drž pod 35 kB. Commit v celek-12, česky a stručně. Na GitHub nic neposílej. V Projektu Claude aktualizuj docs/plany/celek-12.md.
 7. Pak se zastav a napiš mi krátce, co je opravené, nad čím jsi váhal a co rozhodnout; přilož snímky a hotový prompt Uzavření s modelem a úsilím.
 ```
+
+## Zadání Uzavření (provedeno 10. 12. 2026)
+
+Opus 5.5 · medium. Pusť v novém chatu v Projektu Atlas filozofie, až odpovíš na Co rozhodnout po O (prázdná odpověď = souhlas). Sloučení a push jdou jen s tvým výslovným souhlasem v bodě 1.
+
+```text
+Uzavření větve celek-12 (celek 12 „Kde je štěstí, když o všechno přijdu?“). Pracuj přímo v repozitáři na mém Macu (/Users/vojtechczempka/Atlas). Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. git switch celek-12, git status (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, z plánu větve docs/plany/celek-12.md tabulku kroků, Po O a Co rozhodnout po O (s mými odpověďmi; když v repozitáři nejsou, vezmi je z Projektu Claude).
+1. Když jsem celek schválil: celé npm test po čtvrtinách (awk 'NR%4==k'), pak git switch main, git merge --no-ff celek-12 s českou zprávou, npm run build a git push origin main. Ověř, že workflow Pages doběhl (gh run list --workflow pages.yml) a že https://czempi123.github.io/cesta/kde-je-stesti-kdyz-o-vsechno-prijdu/ se načte. Když jsem neschválil, nic neslučuj a napiš mi, co chybí.
+2. Navrhni do účtu změny skillů z větve (skills/atlas-cesta, skills/atlas-obdobi a další, které větev změnila; git diff main...celek-12 --stat -- skills/) nástrojem propose_skills.
+3. Plán docs/plany/celek-12.md a docs/plany/celek-12-zaklad.md přesuň do docs/archiv/plany/, zadání Uzavření do docs/archiv/zadani/celek-12.md, v docs/plan-vetve.md označ celek-12 jako hotový a doplň další větev podle pořadí (celek 13 podle docs/plany/stredovek.md). Commit v main, push.
+4. V Projektu Claude odeber docs/plany/celek-12.md, nahraj aktualizovaný docs/plan-vetve.md a plán další větve, pokud už existuje.
+5. Pak se zastav a napiš mi krátce, co je sloučené a nasazené, a přilož hotový prompt prvního kroku další větve s modelem a úsilím.
+```
