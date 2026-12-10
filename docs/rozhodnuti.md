@@ -6,6 +6,13 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 10. 12. 2026: Dialog víc než dvakrát v cestě z rozhovoru (celek 12, O)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Cesta 12 má Dialog šestkrát. Výjimka z pravidla pestrosti 1 platí pro cestu, která vypráví rozhovor z pramene: každý Dialog dělá jinou práci a mezi Dialogy stojí aspoň dva jiné bloky. | Útěcha filozofií je rozhovor; revize R (`docs/revize/celek-12.md`, nález 2) prošla cestu jako student a nudu nenašla. Autor souhlasil s doporučením po R. |
+| Možnost „Šance začít něco jiného“ v kroku 7 cesty 12 má zastánce Aristotela (EN I, 10, 1101a1–6) místo protiargumentu. | Revize R, nález 1: student, který věří v nový začátek, má najít myslitele na své straně. |
+
 ## 9. 12. 2026: Bez dalších filmů (celek 12, V)
 
 | Rozhodnutí | Důvod |

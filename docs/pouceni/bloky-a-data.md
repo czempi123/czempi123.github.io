@@ -50,6 +50,9 @@ Co se nepovedlo v blocích knihovny (Volba, Odkryj, Roztřiď, Spor, hry, Video)
   → `skills/atlas-komponenta/references/video.md`
 - Dialog ukládá nejvýš jeden uzel, a jen ten, na který se závěr vrátí; citlivé uzly nikdy, mezi uzly jednoho bloku nestojí jiný blok a repliky jsou převyprávění, citát jen z tabulky míst (celek 12, K1).
   → `skills/atlas-cesta/references/bloky-uvazovani.md`
+- Dialog smí nést celou cestu jen tehdy, když cesta vypráví rozhovor z pramene; každý pak dělá jinou práci a mezi nimi stojí aspoň dva jiné bloky (→ `skills/atlas-cesta/references/aktivity.md`).
+- Citát v Dialogu dostane ten, kdo ho v prameni říká, a má id v `zdroje.yaml` (→ `skills/atlas-cesta/references/bloky-uvazovani.md`).
+- Odpověď v posledním kroku bez zastánce nedostane protiargument; zastánce se nejdřív hledá i u filozofů, kteří v cestě už mluví (→ `skills/atlas-cesta/references/soubory.md`).
 - Formu závěru cesty vyber podle otázek `<ZaverCesty>` všech cest a jinou než pravidlo zapiš do pole `zaver` přehledu cesty (→ `skills/atlas-cesta/references/aktivity.md`).
 - Postava na točícím se kole se otáčí proti kolu kolem středu vlastního obrysu, který leží v bodě uchycení; běh a zastavení jsou dvě vrstvy přepínané `display` (→ `skills/atlas-komponenta/references/vzor-komponenty.md`).
 

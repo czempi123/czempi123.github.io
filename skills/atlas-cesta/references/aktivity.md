@@ -26,7 +26,7 @@ Tučně jsou hotové. Formáty se staví jednou a plní se z dat nebo z YAML; hr
 
 Platí od celku 11. Hotová antika se podle nich nepřepisuje; to je fáze 5 (`docs/plany/po-auditu.md`).
 
-1. Cesta má aspoň čtyři různé druhy aktivit a aspoň jednu hračku. Žádný formát víc než dvakrát.
+1. Cesta má aspoň čtyři různé druhy aktivit a aspoň jednu hračku. Žádný formát víc než dvakrát. Výjimka: Dialog smí nést celou cestu, když cesta vypráví rozhovor z pramene (cesta 12, Útěcha filozofií). Každý Dialog pak dělá jinou práci a mezi Dialogy stojí aspoň dva jiné bloky.
 2. Dvě cesty po sobě nemají stejnou kostru; Spor už není povinný v každé.
 3. Každé období přinese aspoň dva formáty, které předchozí nemělo.
 4. Stránka osoby nemá vždy totéž: malou aktivitu z dat vybírá atlas podle toho, co je u člověka zajímavé (překvapivý současník: Kdo žil dřív?; daleká cesta: Kde to bylo?; slavná věta: Kdo to řekl?), a sousední stránky se liší.

@@ -1,7 +1,7 @@
 # Volba · cesta 12, krok 6: hlavní současný případ (podklady celek-12 › g, Návrh hlavního případu; autor 7. 12. 2026).
 # Ptá se na útočnici, ne na studenta: vlastní ztrátu má až další blok bez ukládání. Žádná vazba neříká „nebylo to
 # tvoje“ o lidech a žádná neslibuje, že bude líp. Zastánci v kroku 7: A Aristotelés (EN I, 8–10), B Filozofie (kotvy
-# II, 4; přátelé II, 8), C Boëthius (II, 4), D bez zastánce (kolo, II, 2).
+# II, 4; přátelé II, 8), C Boëthius (II, 4), D Aristotelés (vojevůdce a švec, EN I, 10, 1101a1–6; revize R, nález 1).
 druh: volba
 obdobi: 3
 otazka: Co jí zůstalo?
@@ -24,6 +24,6 @@ moznosti:
   - text: Šance začít něco jiného.
     tah: dívat se dopředu
     zpetna: >-
-      Kolo se točí dál a co šlo dolů, může jít nahoru. S tím by Štěstěna souhlasila. Jenže to nové bude zase od ní
-      a zase půjde ztratit. Na čem by stála, kdyby skončilo i to?
+      Tady by ti dal za pravdu Aristotelés: dobrý člověk udělá z toho, co mu zbylo, to nejlepší. Boëthius by se
+      zeptal, na čem to nové bude stát. Co si z hřiště vezme s sebou, až začne jinde?
 zdroje: [boethius-utecha, aristoteles-etika-stesti]

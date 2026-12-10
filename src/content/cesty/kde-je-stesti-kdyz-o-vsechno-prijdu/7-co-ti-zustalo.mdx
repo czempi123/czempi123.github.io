@@ -5,6 +5,7 @@ nazev: Co ti zůstalo
 kdeJsme: Vězení u Pavie. Venku se stmívá
 ---
 import { Dialog, ZaverCesty, Strany, Strana, DoHodiny } from '../../../components/bloky';
+import Citat from '../../../components/ui/Citat.astro';
 
 <div class="ctenarsky">
 
@@ -40,9 +41,11 @@ Jestli jí zůstalo, co se naučila, stojí s tebou Boëthius. Co má v sobě, j
 
 </Strana>
 
-<Strana odpoved="D">
+<Strana odpoved="D" osoby="aristoteles">
 
-Jestli jí zůstala šance začít něco jiného, díváš se na kolo, které se točí dál. Co šlo dolů, může jít nahoru. Jen to nové bude zase stát na něčem, o co jde přijít.
+Jestli jí zůstala šance začít něco jiného, stojí s tebou Aristotelés. Ztráta podle něj bolí, ale nerozhoduje o tom, co člověk udělá dál:
+
+<Citat id="etika-1101a" />
 
 </Strana>
 

@@ -28,7 +28,7 @@ Ověřeno 7. 12. 2026 (P6 větve `celek-12`). Celek: cesta 12 jako Dialog s Filo
 | 1 | Narodil se kolem let 475–480 v římské aristokracii, v Římě nebo blízko něj | přibližný fakt | SEP oddíl 1 („c. 475–7“); MacTutor („about 480 in or near Rome“) | „Narodil se kolem roku 480 v Římě.“ Data: `narozen: { rok: 477, priblizne: true, rozmezi: [475, 480] }` |
 | 2 | Brzy ztratil otce a vychovali ho přední muži města; stal se zetěm Symmacha | doložený text | Útěcha II, p3 („desolatum parente summorum te uirorum cura suscepit delectusque in affinitatem principum ciuitatis“) | „Brzy přišel o otce. Vychoval ho dům senátora Symmacha a Symmachova dcera se stala jeho ženou.“ (že šlo o Symmachův dům, říká jen sekundární literatura; text Útěchy jmenuje Symmacha jako tchána, II, p4: proto „dům Symmacha“ do textu jen s výhradou P7, jinak „přední muži Říma“) |
 | 3 | Konzul roku 510 | doložený fakt | MacTutor („served a term as consul in 510“); konzulské seznamy (CCEL, chronologická tabulka k Útěše) | „Roku 510 byl konzulem.“ |
-| 4 | Chtěl přeložit a vyložit celého Platóna a Aristotela; ohlásil to v druhém komentáři k O vyjadřování (asi 516); přeložil a vyložil hlavně Aristotelovu logiku | doložený fakt | SEP oddíl 2; MacTutor | „Chtěl přeložit do latiny všechno od Platóna i od Aristotela. Stihl hlavně Aristotelovu logiku.“ Latinské znění ohlášení jsem nečetl (k ověření, P7) |
+| 4 | Chtěl přeložit a vyložit celého Platóna a Aristotela; ohlásil to v druhém komentáři k O vyjadřování (asi 516; Meiser s. 79–80, místo doplněno v O 10. 12. 2026); přeložil a vyložil hlavně Aristotelovu logiku | doložený fakt | SEP oddíl 2; MacTutor | „Chtěl přeložit do latiny všechno od Platóna i od Aristotela. Stihl hlavně Aristotelovu logiku.“ Latinské znění ohlášení jsem nečetl (k ověření, P7) |
 | 5 | Napsal učebnice aritmetiky a hudby (De institutione musica), podle řeckých předloh; hudební učebnice byla nejrozšířenějším hudebně teoretickým dílem středověku (přes 160 rukopisů) | doložený fakt | SEP oddíl 1; De inst. mus. (Friedlein 1867); stránka FF UK k českému překladu O základech hudby (2023) | „Jeho učebnici hudby se učily středověké školy celých tisíc let.“ Opatrněji: „učily se z ní středověké školy“ |
 | 6 | Oba synové konzuly týž rok 522; Boëthius pronesl chvalořeč na krále a v cirku rozdával dary | doložený fakt a text | MacTutor; Útěcha II, p3 | příběh 1 |
 | 7 | Magister officiorum (správce úřadů, jeden z nejvyšších úředníků) u Theodoricha | doložený fakt | SEP oddíl 1; kronika („magister officiorum erat“) | „stal se nejvyšším úředníkem královského dvora“. Rok: MacTutor „asi 520“, běžně 522: do textu bez roku nebo „kolem roku 522“ |
@@ -198,6 +198,7 @@ Cesta má šest až sedm kroků. Ne každý krok je celý rozhovor: Dialog nese 
 **Místa sedí.** Plán počítal s EN I, 10 a VII, 13; obě místa jsou v řečtině (Bywater) přesně taková, jak je plán popisuje, a citáty už jsou v datech jako vlastní převody (`zdroje.yaml › citaty`: `etika-1099a`, `etika-1100b`, `etika-1153b`, pramen `aristoteles-etika-stesti`). Upřesnění k číslování:
 
 - **Priamos dvakrát:** EN I, 9, 1100a5–9 (kdo má štěstí po celý život a ve stáří ho potkají velké pohromy jako Priama, toho nikdo šťastným nenazve) a I, 10, 1101a6–8 (šťastný člověk nikdy nebude ubohý, ale blažený také ne, „když upadne do Priamových osudů“). Plán „I, 10“ platí pro druhé místo.
+- **Vojevůdce a švec** (doplněno v kroku O, 10. 12. 2026): EN I, 10, 1101a1–6, řecky ověřeno na PerseusDL (Bywater), anglicky W. D. Ross („makes the best of circumstances… a good shoemaker makes the best shoes out of the hides that are given him“). Dobrý a rozumný člověk nese všechny osudy důstojně a z toho, co má, dělá vždy to nejlepší. Vlastní převod `etika-1101a`; nese zastánce možnosti „Šance začít něco jiného“ v kroku 7. Hned následuje věta o Priamovi (1101a6–8): blažený po takové ráně nebude, ubohý ale taky ne; text cesty proto nesmí slibovat, že nový začátek vrátí štěstí celé.
 - **Člověk na kole:** EN VII, 13, 1153b19–21, „τὸν τροχιζόμενον“ = lámaný kolem (mučicí kolo). Slovo „kolo“ spojuje Aristotela s kolem Štěstěny jen náhodou; v textu cesty slovní hříčku nestavět, mučení nepopisovat (Boëthiova poprava).
 - **Český překlad:** Antonína Kříže (vydání jsem neověřoval) jsem neměl v ruce; data drží vlastní převody, Spor je převezme.
 
@@ -472,7 +473,7 @@ Do dat jen ty, které stránky opravdu použijí, s `preklad.druh: vlastni` a `p
 
 1. Rok Boëthiovy popravy 524, 525, nebo 526.
 2. Rodiště Hildegardy (Bermersheim × Niederhosenbach × Böckelheim) a věk vstupu na Disibodenberg (8 × 14).
-3. Latinské znění Boëthiova ohlášení, že přeloží celého Platóna a Aristotela (In De int. II).
+3. Latinské znění Boëthiova ohlášení, že přeloží celého Platóna a Aristotela (In De int. II). **Vyřízeno 10. 12. 2026 (O):** Meiser s. 79–80, konec věty o Platónovi doložen citací (Rursus 2017, II, 79,23–80,1); text ohlášení jen převypráví, citát nedělá (`k-overeni.md`).
 4. Augustin v úvodu De Trinitate (Boëthius) jako opora vztahu.
 5. Viriditas jako atribut Hildegardy.
 6. Pozdější čtenáři Útěchy (Alfred, Chaucer, Alžběta I., Dante, Ráj X).

@@ -15,8 +15,8 @@ Celek 12 staví cestu 12 z katalogu (`docs/architektura.md`): Boëthius, nejvyš
 | P7 | Boëthius a Hildegarda do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi`), profil Boëthia jako rozhovor, profil Hildegardy obrazem a zvukem, Mapa při čtení s místy kapitol, bez nálady stránky (jen Augustin) | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | hotovo 8. 12. 2026 (data, dva profily, Po P7) |
 | P8 | Cesta 12 jako Dialog s Filozofií, Kolem Štěstěny, Sporem a Návratem; stránka otázky 10 a hlasy Platóna, Aristotela, Augustina, Boëthia a Hildegardy; hlas Boëthia na otázce 3; list pro učitele; celé `npm test` po hlasech | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | hotovo 9. 12. 2026 (cesta 12, otázka 10, list pro učitele, Po P8) |
 | R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; kontrola kurikula a pravidel pestrosti, osa hlasů na 390 px | Opus 5.5 · high se skillem `atlas-revize` | hotovo 9. 12. 2026 (`docs/revize/celek-12.md`) |
-| O | Opravy po revizi, poučení do referencí skillů, celé `npm test` | Opus 5.5 · high | čeká (zadání níže) |
-| Uzavření | Schválení autorem, sloučení do hlavní větve, hlavní větev na GitHub, návrh skillů nástrojem `propose_skills`, plán a zadání do archivu | Opus 5.5 · medium | čeká |
+| O | Opravy po revizi, poučení do referencí skillů, celé `npm test` | Opus 5.5 · high | hotovo 10. 12. 2026 |
+| Uzavření | Schválení autorem, sloučení do hlavní větve, hlavní větev na GitHub, návrh skillů nástrojem `propose_skills`, plán a zadání do archivu | Opus 5.5 · medium | čeká (zadání níže) |
 
 **Proč v tomhle pořadí**
 
@@ -169,19 +169,41 @@ Prázdná odpověď znamená souhlas s doporučením.
 3. **Návrat po kroku 3:** „…Proto si myslíš, že ti se vším vzali i tebe.“ místo „…že tě okradli a vyhnali.“ Doporučuji ano.
    Odpověď:
 
-## Zadání O
+## Po O (10. 12. 2026)
 
-Opus 5.5 · high se skilly `atlas-overeni` (citát Aristotela), `atlas-cesta` a `atlas-psani`. Pusť v novém chatu v Projektu Atlas filozofie, až odpovíš na Co rozhodnout po R (prázdná odpověď = souhlas).
+Odpovědi po R zůstaly prázdné, platí doporučení. Celé `npm test` prošlo (kontrola typů 0 chyb, 1 900 jednotkových, 1 024 v prohlížeči; test Přehrát období v `herna-k4` jednou neprošel o rok kvůli časování, samostatně třikrát prošel). Opraveno všech pět nálezů revize (`docs/revize/celek-12.md`):
+
+1. **Nový začátek má zastánce.** EN I, 10, 1101a1–6 ověřeno řecky (PerseusDL, Bywater) a anglicky (W. D. Ross), zapsáno do podkladů › d a jako `etika-1101a` (vlastní převod: vojevůdce s vojskem, které má, švec s kůží, kterou dostal). Krok 7: možnost D má Aristotela a jeho citát místo protiargumentu; zpětná vazba Volby `cesta12-utocnice` dává Aristotelovi za pravdu a Boëthius se jen ptá dál.
+2. **Dialog šestkrát** jako výjimka: `docs/rozhodnuti.md` (10. 12. 2026), pravidlo 1 v `skills/atlas-cesta/references/aktivity.md`, poučení v `docs/pouceni/bloky-a-data.md`.
+3. **Návrat po kroku 3:** „…Proto si myslíš, že ti se vším vzali i tebe.“
+4. **Profil Boëthia, Myšlenka 1:** Aristotelés jednou větou (přátelé a prostředky) a odkaz na krok Poslední zápas; obraz lámání kolem zůstává jen ve Sporu.
+5. **Ohlášení překladů:** místo In Peri hermeneias II, Meiser s. 79–80, v podkladech › a i › k; položka v `k-overeni.md` uzavřená s tím, že celé latinské znění Aristotelovy části jsem neviděl, takže text dál jen převypráví.
+
+**Poučení do skillů:** citát v Dialogu dostane ten, kdo ho v prameni říká, a má id v `zdroje.yaml` (`bloky-uvazovani.md`); odpověď bez zastánce nedostane protiargument a zastánce se hledá i u filozofů, kteří v cestě mluví (`soubory.md`). Obojí jednou větou v `docs/pouceni/bloky-a-data.md`.
+
+**Nad čím jsem váhal:** Aristotelés je teď zastáncem dvou možností (A i D). Je to poctivé, protože obojí říká v téže kapitole (ztráta bolí, a přece z toho, co zbylo, dělá dobrý člověk to nejlepší), ale student může zaváhat, kde Aristotelés stojí. Proto u D citát, aby viděl jeho vlastní slova. Celou latinskou větu Boëthiova ohlášení jsem nečetl, jen její konec v citaci; protože text ho jen převypráví, stačí to.
+
+## Co rozhodnout po O
+
+Prázdná odpověď znamená souhlas s doporučením.
+
+1. **Celek 12 je připravený ke schválení.** Doporučuji schválit a v Uzavření sloučit `celek-12` do `main` a poslat na GitHub.
+   Odpověď:
+
+2. **Aristotelés u dvou možností kroku 7** (A i D). Doporučuji nechat.
+   Odpověď:
+
+## Zadání Uzavření
+
+Opus 5.5 · medium. Pusť v novém chatu v Projektu Atlas filozofie, až odpovíš na Co rozhodnout po O (prázdná odpověď = souhlas). Sloučení a push jdou jen s tvým výslovným souhlasem v bodě 1.
 
 ```text
-Krok O větve celek-12: opravy po revizi celku 12 „Kde je štěstí, když o všechno přijdu?“. Pracuj přímo v repozitáři na mém Macu (/Users/vojtechczempka/Atlas). Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+Uzavření větve celek-12 (celek 12 „Kde je štěstí, když o všechno přijdu?“). Pracuj přímo v repozitáři na mém Macu (/Users/vojtechczempka/Atlas). Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
 
-0. git switch celek-12, git status (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, z plánu větve docs/plany/celek-12.md tabulku kroků, Po R a Co rozhodnout po R (s mými odpověďmi; když v repozitáři nejsou, vezmi je z Projektu Claude) a celý záznam docs/revize/celek-12.md.
-1. Nález 1 (krok 7, zastánce nového začátku): ověř skillem atlas-overeni EN I, 10, 1101a1–6 (řecký text, český překlad nebo vlastní překlad s oporou), zapiš do docs/podklady/celek-12.md › d a citát do src/data/zdroje.yaml. Pak uprav src/content/bloky/cesta12-utocnice.yaml (zastánci možnosti D, zpětná vazba) a odstavec v kroku 7 podle návrhu v revizi; přečti ho podle atlas-psani.
-2. Nález 2: výjimku pro Dialog zapiš do docs/rozhodnuti.md a do pravidla 1 v skills/atlas-cesta/references/aktivity.md, jednou větou i do části poučení se značkou domova.
-3. Nálezy 3 až 5: návrat v src/content/bloky/cesta12-clovek.yaml, Myšlenka 1 v src/content/osobnosti/boethius.mdx (bez opakování etika-1153b), místo plánu přeložit Aristotela do podkladů › a a uzavření položky v docs/podklady/k-overeni.md.
-4. Poučení z revize zapiš do referencí skillů, které je uplatní (citát připsaný jiné postavě v Dialogu; zastánce pro každou možnost závěrečné Volby), a do části poučení jednou větou se značkou domova.
-5. Před každou změnou věty ji najdi v tests/ a test uprav v tomtéž commitu. npm run build, dotčené testy, pak celé npm test po čtvrtinách (awk 'NR%4==k'). Snímky kroku 7 na 390 px (node scripts/snimky-cesta.mjs kde-je-stesti-kdyz-o-vsechno-prijdu 390 light odkryt, náhled npx astro preview --port 4323), prohlédni.
-6. Do plánu větve přidej Po O a Co rozhodnout po O, uprav tabulku, přidej zadání Uzavření v plném znění a zadání O přesuň do docs/archiv/zadani/celek-12.md; plán drž pod 35 kB. Commit v celek-12, česky a stručně. Na GitHub nic neposílej. V Projektu Claude aktualizuj docs/plany/celek-12.md.
-7. Pak se zastav a napiš mi krátce, co je opravené, nad čím jsi váhal a co rozhodnout; přilož snímky a hotový prompt Uzavření s modelem a úsilím.
+0. git switch celek-12, git status (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, z plánu větve docs/plany/celek-12.md tabulku kroků, Po O a Co rozhodnout po O (s mými odpověďmi; když v repozitáři nejsou, vezmi je z Projektu Claude).
+1. Když jsem celek schválil: celé npm test po čtvrtinách (awk 'NR%4==k'), pak git switch main, git merge --no-ff celek-12 s českou zprávou, npm run build a git push origin main. Ověř, že workflow Pages doběhl (gh run list --workflow pages.yml) a že https://czempi123.github.io/cesta/kde-je-stesti-kdyz-o-vsechno-prijdu/ se načte. Když jsem neschválil, nic neslučuj a napiš mi, co chybí.
+2. Navrhni do účtu změny skillů z větve (skills/atlas-cesta, skills/atlas-obdobi a další, které větev změnila; git diff main...celek-12 --stat -- skills/) nástrojem propose_skills.
+3. Plán docs/plany/celek-12.md a docs/plany/celek-12-zaklad.md přesuň do docs/archiv/plany/, zadání Uzavření do docs/archiv/zadani/celek-12.md, v docs/plan-vetve.md označ celek-12 jako hotový a doplň další větev podle pořadí (celek 13 podle docs/plany/stredovek.md). Commit v main, push.
+4. V Projektu Claude odeber docs/plany/celek-12.md, nahraj aktualizovaný docs/plan-vetve.md a plán další větve, pokud už existuje.
+5. Pak se zastav a napiš mi krátce, co je sloučené a nasazené, a přilož hotový prompt prvního kroku další větve s modelem a úsilím.
 ```

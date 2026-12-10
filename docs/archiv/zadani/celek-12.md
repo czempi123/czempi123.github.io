@@ -51,3 +51,20 @@ Krok R větve celek-12: revize celku 12 „Kde je štěstí, když o všechno p�
 5. Do plánu větve přidej Po R a Co rozhodnout po R, uprav tabulku, přidej zadání O v plném znění a zadání R přesuň do docs/archiv/zadani/celek-12.md; plán drž pod 35 kB (starší Po … do docs/plany/celek-12-zaklad.md). Commit v celek-12, česky a stručně; jen své soubory. Na GitHub nic neposílej. V Projektu Claude aktualizuj docs/plany/celek-12.md.
 6. Pak se zastav a napiš mi krátce, co jsi opravil, co navrhuješ a co rozhodnout; přilož snímky a hotový prompt dalšího kroku (O) s modelem a úsilím.
 ```
+
+## Zadání O
+
+Opus 5.5 · high se skilly `atlas-overeni` (citát Aristotela), `atlas-cesta` a `atlas-psani`. Pusť v novém chatu v Projektu Atlas filozofie, až odpovíš na Co rozhodnout po R (prázdná odpověď = souhlas).
+
+```text
+Krok O větve celek-12: opravy po revizi celku 12 „Kde je štěstí, když o všechno přijdu?“. Pracuj přímo v repozitáři na mém Macu (/Users/vojtechczempka/Atlas). Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. git switch celek-12, git status (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, z plánu větve docs/plany/celek-12.md tabulku kroků, Po R a Co rozhodnout po R (s mými odpověďmi; když v repozitáři nejsou, vezmi je z Projektu Claude) a celý záznam docs/revize/celek-12.md.
+1. Nález 1 (krok 7, zastánce nového začátku): ověř skillem atlas-overeni EN I, 10, 1101a1–6 (řecký text, český překlad nebo vlastní překlad s oporou), zapiš do docs/podklady/celek-12.md › d a citát do src/data/zdroje.yaml. Pak uprav src/content/bloky/cesta12-utocnice.yaml (zastánci možnosti D, zpětná vazba) a odstavec v kroku 7 podle návrhu v revizi; přečti ho podle atlas-psani.
+2. Nález 2: výjimku pro Dialog zapiš do docs/rozhodnuti.md a do pravidla 1 v skills/atlas-cesta/references/aktivity.md, jednou větou i do části poučení se značkou domova.
+3. Nálezy 3 až 5: návrat v src/content/bloky/cesta12-clovek.yaml, Myšlenka 1 v src/content/osobnosti/boethius.mdx (bez opakování etika-1153b), místo plánu přeložit Aristotela do podkladů › a a uzavření položky v docs/podklady/k-overeni.md.
+4. Poučení z revize zapiš do referencí skillů, které je uplatní (citát připsaný jiné postavě v Dialogu; zastánce pro každou možnost závěrečné Volby), a do části poučení jednou větou se značkou domova.
+5. Před každou změnou věty ji najdi v tests/ a test uprav v tomtéž commitu. npm run build, dotčené testy, pak celé npm test po čtvrtinách (awk 'NR%4==k'). Snímky kroku 7 na 390 px (node scripts/snimky-cesta.mjs kde-je-stesti-kdyz-o-vsechno-prijdu 390 light odkryt, náhled npx astro preview --port 4323), prohlédni.
+6. Do plánu větve přidej Po O a Co rozhodnout po O, uprav tabulku, přidej zadání Uzavření v plném znění a zadání O přesuň do docs/archiv/zadani/celek-12.md; plán drž pod 35 kB. Commit v celek-12, česky a stručně. Na GitHub nic neposílej. V Projektu Claude aktualizuj docs/plany/celek-12.md.
+7. Pak se zastav a napiš mi krátce, co je opravené, nad čím jsi váhal a co rozhodnout; přilož snímky a hotový prompt Uzavření s modelem a úsilím.
+```
