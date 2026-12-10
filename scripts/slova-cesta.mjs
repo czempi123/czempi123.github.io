@@ -22,6 +22,12 @@ async function odpovez(blok) {
   if (await tl('Tohle je můj tah').count()) {
     await blok.locator('.karta').nth(1).click();
     await tl('Tohle je můj tah').click();
+  } else if (await tl('Tohle je moje odpověď').count()) {
+    // Článek: první odpověď na hlavní námitku, pak odkrýt všechno.
+    await blok.getByRole('radio').first().check({ force: true });
+    await tl('Tohle je moje odpověď').click();
+    const naNamitku = tl(/^Ukázat odpověď na námitku/);
+    if (await naNamitku.count()) await naNamitku.click();
   } else if (await tl('Tohle je moje věta').count()) {
     // Úryvek s otázkou: první věta, důvod přeskočit, odkrýt odpovídající věty.
     await blok.locator('.veta').first().click();

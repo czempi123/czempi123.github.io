@@ -31,6 +31,15 @@ async function odpovez(blok: Locator): Promise<string> {
     await tlacitko('Tohle je můj tah').click();
     return 'volba';
   }
+  if (await tlacitko('Tohle je moje odpověď').count()) {
+    // Článek: první odpověď na hlavní námitku, odkrýt Naproti tomu a Odpovídám, pak odpověď na námitku.
+    await blok.getByRole('radio').first().check({ force: true });
+    await tlacitko('Tohle je moje odpověď').click();
+    const naNamitku = tlacitko(/^Ukázat odpověď na námitku/);
+    if (await naNamitku.count()) await naNamitku.click();
+    await expect(blok.locator('.blok__vazba')).toBeVisible();
+    return 'clanek';
+  }
   if (await tlacitko('Tohle je moje věta').count()) {
     // Úryvek s otázkou: první věta, důvod přeskočit, odkrýt odpovídající věty.
     await blok.locator('.veta').first().click();

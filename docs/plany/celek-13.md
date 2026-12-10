@@ -9,8 +9,8 @@ Celek 13 staví cestu 9 z katalogu (`docs/architektura.md`, Katalog cest): Ansel
 | Krok | Co | Model | Stav |
 | --- | --- | --- | --- |
 | P6 | Podklady: Anselm (scéna v Becu, Proslogion 2 až 4, Gaunilo a Anselmova odpověď), Tomáš (Summa I, q. 2, pět cest, odmítnutí důkazu z pojmu, vězení v Roccasecce, „sláma“ 1273), Ockham (břitva v jeho vlastních slovech, co rozum o Bohu dokázat neumí, univerzálie, útěk z Avignonu 1328), Avicenna jako třetí cesta, hlasy otázky 9 a hlas Ockhama na otázce 6, data, místa a vztahy, současný případ, zastánci, návrh cesty, profilů a portrétu, kontrola kurikula | Opus 5.5 · high s vyhledáváním, skill `atlas-overeni` | hotovo 10. 12. 2026 (`docs/podklady/celek-13.md` a dvě části) |
-| K1 | Blok Článek (námitka a odpověď): student nejdřív sám odpoví na námitku, pak odkryje Tomášovo „Naproti tomu“ a „Odpovídám“ a nakonec jeho odpověď na svou námitku; pro portrét Tomáše a jeden krok cesty; dílna, testy, snímky 390 a 1440 px ve světlém i tmavém režimu, klávesnice | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | čeká (zadání níže) |
-| K2 | Hračka Břitva (Ockham: student škrtá z vysvětlení předpoklady navíc a vidí, co z něj zbude; jde zastavit, autor ji vidí dřív, než je hotová), Slož argument podruhé s ostrovem (totéž znovu, vyměněná slova zvýrazněná; buď druhá instance, nebo volba v bloku, rozhodne K2), šablona stránky otázky 9 s cestou | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | čeká |
+| K1 | Blok Článek (námitka a odpověď): student nejdřív sám odpoví na námitku, pak odkryje Tomášovo „Naproti tomu“ a „Odpovídám“ a nakonec jeho odpověď na svou námitku; pro portrét Tomáše a jeden krok cesty; dílna, testy, snímky 390 a 1440 px ve světlém i tmavém režimu, klávesnice | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | hotovo 10. 12. 2026 (Po K1) |
+| K2 | Hračka Břitva (Ockham: student škrtá z vysvětlení předpoklady navíc a vidí, co z něj zbude; jde zastavit, autor ji vidí dřív, než je hotová), Slož argument podruhé s ostrovem (totéž znovu, vyměněná slova zvýrazněná; buď druhá instance, nebo volba v bloku, rozhodne K2), šablona stránky otázky 9 s cestou | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | čeká (zadání níže) |
 | Sloučení | Hlavní větev do `celek-13` po uzavření celku 12 (Boëthius, Dialog, Kolo Štěstěny a otázka 10 v datech a kódu) | Opus 5.5 · medium | čeká na uzavření celku 12 |
 | P7a | Anselm, Tomáš a Ockham do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi: [krestanstvi]`), profil Anselma, profil Ockhama, Mapa při čtení | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | čeká |
 | P7b | Portrét Tomáše Akvinského ve formě námitky a odpovědi (blok Článek z K1), s hračkou a bez nálady stránky | Opus 5.5 · high se skilly `atlas-osobnost` a `atlas-psani` | čeká |
@@ -203,5 +203,43 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
 3. Testy (vitest na schéma a data, Playwright na odkrývání a klávesnici), snímky 390 a 1440 px ve světlém i tmavém režimu (node scripts/snimky-prvek.mjs), kontrast a čtečka obrazovky. Pusť jen dotčené testy.
 4. Do plánu celku 13 oddíl Po K1 (co je hotové, nad čím jsi váhal, co šlo jinak), tabulka kroků: K1 hotovo s datem, a hotové zadání K2. Commit v celek-13, česky a stručně. Na GitHub nic neposílej.
 5. Pak se zastav a napiš mi krátce, co blok umí, odkaz na snímky, co je k rozhodnutí a hotové zadání K2 s modelem a úsilím.
+```
+
+## Po K1
+
+**Hotovo (10. 12. 2026).** Blok Článek (`<Clanek id="…" />`, druh `clanek`, nadtitulek „Námitka a odpověď“): ostrov `src/components/ostrovy/Clanek.svelte`, obal `src/components/bloky/Clanek.astro`, logika `src/lib/clanek.ts` (stav, fáze, pořadí částí `castiClanku`), schéma `BlokClanek` v `src/lib/bloky-schema.ts`. Na čistém listu stojí otázka článku, místo v díle, „Zdá se, že…“ a námitky v pořadí Summy: hlavní otevřená s okrajem v barvě období a štítkem „Na tuhle odpovídáš ty“, ostatní na rozbalení. Student vybere jednu ze tří odpovědí, nebo „Odpovím po svém“ s polem. „Tohle je moje odpověď“ ji zapíše do deníku a odkryje Naproti tomu a Odpovídám; „Ukázat odpověď na námitku 2“ odkryje odpovědi k námitkám v pořadí (k ostatním zavřené) a lístek se zpětnou vazbou k důvodu. Pod článkem dílo a převod. Dvě instance v dílně: `cesta9-clanek` (a. 1) a `tomas-clanek` (a. 3). Pramen `tomas-summa-i-2` v `zdroje.yaml`. Testy `tests/data/clanek.test.ts` (14) a `tests/e2e/clanek.spec.ts` (6: obě šířky v obou režimech s axe, klávesnice, deník, obnovení, Začít znovu) prošly; `bloky.test.ts` zná nový druh, `pruchod.spec.ts`, `slova-cesta.mjs` a `snimky-cesta.mjs` blok umějí projít. Snímky: `Claude outputs/clanek-k1/` (pokus, tělo, odpověď, portrét; 390 a 1440, světlý a tmavý).
+
+**Nad čím jsem váhal**
+
+- **Volba, nebo pole.** Zadání chce „napíše nebo vybere“, pravidlo 8 pole jen tam, kde nejde hra. Zvolil jsem tři odpovědi s vlastní zpětnou vazbou a jako čtvrtou „Odpovím po svém“ s polem a obecnou zpětnou vazbou. Kdyby pole vadilo, stačí v YAML vynechat `vlastni`.
+- **Kdy zpětná vazba.** Po volbě se ještě nic nehodnotí; lístek přijde až vedle Tomášovy odpovědi na tutéž námitku, aby student mohl porovnat důvod. Potvrzení zároveň odkryje Naproti tomu a Odpovídám (o klepnutí méně, nic předem).
+- **„Označit“, nebo „myslet“.** V námitce 2 stojí věrně „nad co nelze označit nic většího“ (significari), v odpovědi „myslet“ (cogitari), jako u Tomáše. Cesta 9 ve Slož argument má Anselmovo „myslet“; P8 rozhodne, jestli scéna kroku 5 rozdíl zmíní, nebo se sjednotí.
+- **Odpovídám v a. 3** je první věta a pět cest jednou větou (výčet a „a tomu všichni říkají Bůh“), ne celý text; podklady chtěly jen první větu a odkaz na cestu. Odkaz na cestu doplní P7b přes `dal`.
+- **Odpověď k první námitce a. 3** má i Tomášovu větu za Augustinem („…že zlo dopustí a vyvede z něj dobro“); ověřeno v Corpus Thomisticum.
+- **Scény obou instancí** jsou pracovní; P8 a P7b je přepíšou do kroku a kapitoly.
+
+**Co šlo jinak**
+
+- Blok umí i tvar bez Odpovídám a bez odpovědí k námitkám, s vlastními nadpisy částí (`nazvy`): Abelárdovo Ano a ne skončí po Naproti tomu. Hlídá to jen jednotkový test, instance v dílně zatím není.
+- Na portu 4322 běžel server souběžného testu hlavní kopie a na 4342 starý náhled z 7. 12. Playwright proto bere port z `PW_PORT` (výchozí 4322); volný port ověř přes `lsof`.
+- Celé `npm test` jsem nepouštěl (zadání: jen dotčené); `astro check` ano.
+
+**Co zůstává:** Článek v kroku 5 cesty 9 (P8) a v kapitole 3 portrétu (P7b), snímky na skutečné stránce; ověření VoiceOverem s autorem; skill `svelte` (autofixer) v sezení nebyl.
+
+## Zadání K2
+
+Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta`. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas). Může běžet souběžně s uzavřením celku 12.
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-13 (větev celek-13). Hlavní kopii /Users/vojtechczempka/Atlas ani worktree celek-14 neměň. Úkol: krok K2 celku 13 se skillem atlas-komponenta: hračka Břitva, Slož argument podruhé s ostrovem a šablona stránky otázky 9. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. Ve worktree git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skill atlas-komponenta a jeho reference, v docs/plany/celek-13.md tabulku kroků, oddíly Po P6, Co rozhodnout po P6 a Po K1 a toto zadání. Z podkladů jen docs/podklady/celek-13-tomas-ockham.md › d (Břitva v Ockhamových vlastních slovech, Co rozum o Bohu dokázat neumí) a › c (článek 3, námitka 2) a docs/podklady/celek-13-cesta.md › f (úvodní případ a hlasy otázky 9) a › h (krok 3, krok 6 a Slož argument v osnově). Vzory: jedna kresba s ovládáním (KolikJeDost.svelte nebo DvePulky.svelte), blok Slož argument a jeho test, jedna hotová stránka otázky, ne víc.
+
+1. Hračka Břitva (kresba s pohybem na rámu Kresba.svelte, nebo ostrov, podle toho, co sedí): student škrtá z vysvětlení předpoklady navíc (jak zmizel můj telefon, proč spadl strom, proč se svět řídí zákony), vidí, kolik mu jich zbylo, a že břitva řeže oběma směry. Dva hlasy z pramene: Ockhamova věta ze Summy logiky I, 12 a Tomášova námitka (Summa I, q. 2, a. 3, arg. 2). Pohyb jde zastavit, při omezeném pohybu stojí; texty a geometrie v src/lib/britva.ts s testem. Ukaž mi ji snímkem dřív, než ji označíš za hotovou, a dál pracuj.
+2. Slož argument podruhé s ostrovem (cesta 9, krok 3): totéž co krok 2 znovu, vyměněná slova zvýrazněná. Rozhodni, jestli stačí druhá instance bloku, nebo blok potřebuje pole v YAML, a zdůvodni to v Po K2. Gaunilův ostrov je v originále „lepší než všechny země“: zpětná vazba řekne obojí.
+3. Šablona stránky otázky 9 „Je Bůh?“ (src/content/otazky/je-buh.md) podle hotových stránek otázek, s místem pro cestu 9 a hlasy; texty hlasů napíše P8, Ockham na otázce 9 jen s ověřeným citátem.
+4. Testy (vitest na logiku a data, Playwright na ovládání, klávesnici a pohyb), snímky 390 a 1440 px ve světlém i tmavém režimu (node scripts/snimky-prvek.mjs), kontrast a čtečka obrazovky. Pusť jen dotčené testy; když port 4322 drží server jiné kopie (lsof), pusť Playwright s PW_PORT na volném portu.
+5. Do plánu celku 13 oddíl Po K2, tabulka kroků: K2 hotovo s datem, a hotové zadání dalšího kroku (Sloučení, je-li celek 12 uzavřený, jinak co může jít dřív). Commit v celek-13, česky a stručně. Na GitHub nic neposílej.
+6. Pak se zastav a napiš mi krátce, co je hotové, odkaz na snímky, co je k rozhodnutí a hotové zadání dalšího kroku s modelem a úsilím.
 ```
 

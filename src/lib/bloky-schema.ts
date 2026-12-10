@@ -672,11 +672,62 @@ export const BlokUryvek = z
   .refine((b) => !b.vety.at(-1)?.vypustka, { message: 'Úryvek nekončí výpustkou: poslední věta nemá vypustka: true.' })
   .refine((b) => b.zdroje.length > 0, { message: 'Úryvek s otázkou potřebuje pramen (zdroje).' });
 
-export const Blok = z.union([BlokVolba, BlokUryvek, BlokZmena, BlokSpor, BlokRoztrid, BlokArgument, BlokNavrat, BlokSerad, BlokKdoRekl, BlokTipni, BlokKde, BlokDoplnit, BlokPary, BlokPravy, BlokSlabe, BlokKdoBy, BlokVideo]);
+
+/**
+ * Článek (celek 13, K1): námitka a odpověď v pořadí Tomášovy Summy. Nadpis je otázka článku, pod ním „Zdá se, že…“
+ * a námitky v původním pořadí; jedna je hlavní (otevřená), ostatní se rozbalují. Student nejdřív vybere nebo napíše
+ * vlastní odpověď na hlavní námitku, pak odkryje Naproti tomu a Odpovídám a nakonec odpověď autora právě na tu
+ * námitku. Pořadí částí se nemění. Bez `odpovidam` a bez odpovědi k hlavní námitce (Abelárdovo Ano a ne) skončí
+ * blok po Naproti tomu. Logika: src/lib/clanek.ts.
+ */
+export const NamitkaClanku = z
+  .object({
+    /** krátký název námitky pro rozbalení a odpověď („Stačí rozumět slovu“) */
+    nazev: Text.max(60),
+    text: Text,
+    /** odpověď autora k námitce („K druhému“); u námitky na rozbalení se ukáže až na konci, zavřená */
+    odpoved: Text.optional(),
+    /** na tuhle námitku odpovídá student; právě jedna */
+    hlavni: z.boolean().default(false),
+  })
+  .strict();
+
+export const BlokClanek = z
+  .object({
+    druh: z.literal('clanek'),
+    ...zaklad,
+    /** otázka článku jako nadpis („Je samo sebou známé, že Bůh je?“) */
+    nadpis: Text,
+    /** autor, dílo a místo, vidět od začátku („Tomáš Akvinský, Summa theologiae I, q. 2, a. 1“) */
+    dilo: Text,
+    /** věta před námitkami („Zdá se, že…“) */
+    zdaSe: Text,
+    namitky: z.array(NamitkaClanku).min(1).max(8),
+    naprotiTomu: Text,
+    odpovidam: Text.optional(),
+    /** jiné nadpisy částí pro jiný tvar než Summa (Ano a ne) */
+    nazvy: z.object({ naprotiTomu: Text.optional(), odpovidam: Text.optional() }).strict().optional(),
+    /** odpovědi na hlavní námitku na výběr; zpětná vazba hodnotí důvod, ne souhlas s autorem */
+    moznosti: z.array(z.object({ text: Text.max(140), zpetna: Text }).strict()).min(2).max(4),
+    /** možnost „Odpovím po svém“ s polem na psaní a obecnou zpětnou vazbou */
+    vlastni: z.object({ zpetna: Text }).strict().optional(),
+    /** odkud je převod (vlastní převod z latiny, podle čeho) */
+    preklad: Text,
+  })
+  .strict()
+  .refine((b) => b.namitky.filter((n) => n.hlavni).length === 1, { message: 'Článek má právě jednu hlavní námitku (hlavni: true).' })
+  .refine((b) => b.zdroje.length > 0, { message: 'Článek potřebuje pramen (zdroje).' })
+  .refine((b) => !b.namitky.some((n) => n.odpoved) || !!b.odpovidam, {
+    message: 'Odpovědi k námitkám patří za Odpovídám: článek s odpovědí k námitce potřebuje odpovidam.',
+  });
+
+export const Blok = z.union([BlokVolba, BlokUryvek, BlokClanek, BlokZmena, BlokSpor, BlokRoztrid, BlokArgument, BlokNavrat, BlokSerad, BlokKdoRekl, BlokTipni, BlokKde, BlokDoplnit, BlokPary, BlokPravy, BlokSlabe, BlokKdoBy, BlokVideo]);
 
 export type TBlokVolba = z.infer<typeof BlokVolba>;
 export type TBlokZmena = z.infer<typeof BlokZmena>;
 export type TBlokUryvek = z.infer<typeof BlokUryvek>;
+export type TBlokClanek = z.infer<typeof BlokClanek>;
+export type TNamitkaClanku = z.infer<typeof NamitkaClanku>;
 export type TVetaUryvku = z.infer<typeof VetaUryvku>;
 export type TBlokSpor = z.infer<typeof BlokSpor>;
 export type TBlokRoztrid = z.infer<typeof BlokRoztrid>;

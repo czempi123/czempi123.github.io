@@ -6,6 +6,15 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 10. 12. 2026: Blok Článek (celek-13, K1)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Student na hlavní námitku nejdřív vybírá ze dvou až čtyř odpovědí; „Odpovím po svém“ s polem je jen jedna z možností | Pravidlo pestrosti 8: volba je hra a zpětná vazba může mířit na důvod; kdo chce psát, může |
+| Odkrývá se ve dvou krocích: s potvrzením odpovědi Naproti tomu a Odpovídám, pak odpovědi k námitkám a zpětná vazba | Student první a pořadí Summy; zpětná vazba až vedle Tomášovy odpovědi na tutéž námitku, aby šla porovnat |
+| Námitky i odpovědi k nim stojí vždy v původním pořadí; ty, na které student neodpovídá, jsou na místě zavřené | Pořadí je tvar článku; přeskládání by z něj udělalo jiný text |
+| Blok umí i tvar bez Odpovídám a bez odpovědí k námitkám, s vlastními nadpisy částí | Abelárdovo Ano a ne (celek 15) použije týž blok |
+
 ## 8. 12. 2026: Mapa při čtení u dalších osobností (mapa-pri-cteni)
 
 | Rozhodnutí | Důvod |

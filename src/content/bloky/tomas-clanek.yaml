@@ -1,0 +1,42 @@
+# Článek · portrét Tomáše Akvinského, kapitola 3 „Zdá se, že se nemá ptát, je-li Bůh“ (P7b doladí scénu). Podklad:
+# docs/podklady/celek-13-tomas-ockham.md › c › Summa theologiae I, q. 2, článek 3. Převod vlastní, zkrácený.
+# Hlavní námitka 2 je to, čemu se dnes říká břitva: Tomáš ji staví sám proti sobě (spojka ke kroku Břitva v cestě 9).
+# Odpovídám: první věta a pět cest jednou větou; pět cest vypráví cesta. Odpověď k první námitce cituje Augustina
+# (Enchiridion 11). Zpětné vazby hodnotí důvod, ne souhlas s Tomášem.
+druh: clanek
+obdobi: 3
+scena: Nejsilnější námitku proti Bohu si Tomáš napíše sám. Dnes se jí říká břitva.
+nadpis: Je Bůh?
+dilo: Tomáš Akvinský, Summa theologiae I, q. 2, a. 3
+zdaSe: Zdá se, že Bůh není.
+namitky:
+  - nazev: Ve světě je zlo
+    text: Kdyby jedno ze dvou protikladů bylo nekonečné, druhé by úplně zničilo. Slovem Bůh se míní nekonečné dobro. Kdyby tedy Bůh byl, nebylo by žádné zlo. Ve světě ale zlo je. Bůh tedy není.
+    odpoved: Augustin píše, že Bůh, protože je nejvýš dobrý, by ve svém díle žádné zlo nedopustil, kdyby nebyl tak mocný a dobrý, že dokáže i ze zla udělat dobro. K nekonečné dobrotě Boha tedy patří, že zlo dopustí a vyvede z něj dobro.
+  - nazev: Všechno se dá vysvětlit bez Boha
+    hlavni: true
+    text: |-
+      Co se dá vysvětlit menším počtem principů, nevzniká z většího.
+
+      Zdá se ale, že všechno, co ve světě vidíme, se dá vysvětlit i bez Boha. Přírodní věci vysvětlí příroda. To, co se děje úmyslně, vysvětlí lidský rozum a vůle. Není tedy nutné předpokládat, že Bůh je.
+    odpoved: |-
+      Příroda jedná k cíli proto, že ji vede vyšší příčina. I to, co se děje úmyslně, má příčinu vyšší než lidský rozum a vůli. Rozum a vůle se totiž mění a mohou selhat.
+
+      Všechno, co se mění a může selhat, je třeba vést k prvnímu principu, který se nemění a je nutný.
+naprotiTomu: Bůh o sobě říká „Já jsem, který jsem“ (Ex 3, 14).
+odpovidam: |-
+  To, že Bůh je, lze dokázat pěti cestami.
+
+  Vycházejí z toho, co vidí každý: z pohybu, z příčin, z věcí, které mohou být i nebýt, ze stupňů dokonalosti a z řízení světa. Každá končí u něčeho prvního, „a tomu všichni říkají Bůh“.
+otazka: Dá se všechno vysvětlit bez Boha? Co odpovíš na námitku 2?
+moznosti:
+  - text: Námitka drží. Když stačí jednodušší vysvětlení, Boha není potřeba.
+    zpetna: Tohle je břitva a Tomáš ji bere vážně, sám ji proti sobě postavil. Nepopírá, že příroda a lidé něco vysvětlují. Ptá se, co vysvětluje je samotné. Končí tvoje vysvětlení, nebo jen o krok dál?
+  - text: Příroda a rozum vysvětlují, jak věci fungují. Nevysvětlují, proč vůbec jsou.
+    zpetna: Tímhle směrem jde i Tomáš. Jeho důvod je ale konkrétnější. Rozum a vůle se mění a selhávají, a co se mění, potřebuje podle něj něco, co se nemění. Přesvědčuje tě tenhle krok?
+  - text: Bez Boha zůstane ve vysvětlení díra. Bůh vysvětlí, co věda neumí.
+    zpetna: Tenhle důvod má slabé místo. Co věda dnes neumí, může zítra vysvětlit, a Bůh by pak ustupoval. Tomáš Boha do mezer nedává. Netvrdí, že příroda něco neumí. Tvrdí, že celá příroda, i ta vysvětlená, potřebuje příčinu.
+vlastni:
+  zpetna: Porovnej svůj důvod s Tomášovým. Hájíš se tím, že vysvětlení bez Boha je neúplné? Nebo tím, že i úplné vysvětlení potřebuje první příčinu? To jsou dvě různé odpovědi.
+preklad: vlastní převod z latiny (Leonina, Corpus Thomisticum), zkrácený
+zdroje: [tomas-summa-i-2]
