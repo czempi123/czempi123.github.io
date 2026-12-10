@@ -1,0 +1,15 @@
+---
+// Kolo Štěstěny: kresba k Útěše filozofií (cesta 12). Kolo s paprsky se točí, student posouvá postavičku po paprsku
+// ke středu a výkyv se zmenšuje. Nic se neukládá a kresba nenabízí Kam dál.
+// Použití v MDX: <KoloStesteny id="kolo-stesteny" obdobi={3} />
+import Ostrov from '../ostrovy/KoloStesteny.svelte';
+
+interface Props {
+  /** kotva kresby */
+  id?: string;
+  /** barva období (1–8) */
+  obdobi?: number;
+}
+const { id = 'kolo-stesteny', obdobi = 1 } = Astro.props;
+---
+<Ostrov client:visible id={id} obdobi={obdobi} />

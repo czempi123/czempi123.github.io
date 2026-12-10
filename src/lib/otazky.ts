@@ -68,3 +68,62 @@ export function chybyHlasu(
   }
   return chyby;
 }
+
+/** Možnost úvodního případu a myslitelé, kteří ji drží (id osob z hlasů stránky). */
+export interface Moznost {
+  text: string;
+  zastanci: string[];
+}
+
+/**
+ * Chyby možností úvodního případu: zastánce, který na stránce nemá hlas, a hlas, který nedrží žádnou možnost.
+ * Že každá možnost zastánce má, hlídá schéma (aspoň jeden). Prázdný seznam = v pořádku.
+ */
+export function chybyMoznosti(otazka: string, moznosti: Moznost[], hlasy: Pick<Hlas, 'osoba'>[]): string[] {
+  const chyby: string[] = [];
+  const sHlasem = new Set(hlasy.map((h) => h.osoba));
+  const drzi = new Set<string>();
+  moznosti.forEach((m, i) => {
+    if (!m.zastanci.length) chyby.push(`Otázka „${otazka}“: možnost ${i + 1} „${m.text}“ nemá zastánce.`);
+    for (const z of m.zastanci) {
+      drzi.add(z);
+      if (!sHlasem.has(z)) chyby.push(`Otázka „${otazka}“: zastánce „${z}“ možnosti ${i + 1} nemá na stránce hlas.`);
+    }
+  });
+  for (const h of hlasy) if (!drzi.has(h.osoba)) chyby.push(`Otázka „${otazka}“: hlas „${h.osoba}“ nedrží žádnou možnost úvodního případu.`);
+  return chyby;
+}
+
+/** První odstavec úvodu bez značek Markdownu (MDX komponenty a komentáře vynechá). */
+export function prvniOdstavec(telo: string): string {
+  const odstavce = telo
+    .split(/\n\s*\n/)
+    .map((o) => o.trim())
+    .filter((o) => o && !o.startsWith('{/*') && !o.startsWith('import '))
+    .map((o) => o.replace(/<[^>]+>/g, '').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  return odstavce[0] ?? '';
+}
+
+/**
+ * Chyby stránky jen s hlasy (jenHlasy): úvod otevírá otázkou, ne „Představ si…“; možnosti úvodního případu jsou
+ * a každá má zastánce; hlas mají jen lidé s vlastní stránkou (portrét, profil nebo medailonek). Prázdný seznam = v pořádku.
+ */
+export function chybyJenHlasy(
+  otazka: string,
+  o: { hlasy: Pick<Hlas, 'osoba'>[]; moznosti?: Moznost[] },
+  telo: string,
+  maStrankuOsoba: (id: string) => boolean,
+): string[] {
+  const chyby: string[] = [];
+  const uvod = prvniOdstavec(telo);
+  if (/^představ si/i.test(uvod)) chyby.push(`Otázka „${otazka}“: stránka jen s hlasy otevírá otázkou, ne „Představ si…“.`);
+  const prvniVeta = uvod.match(/^[^.?!…]*[.?!…]/)?.[0] ?? uvod;
+  if (!prvniVeta.trim().endsWith('?')) chyby.push(`Otázka „${otazka}“: první věta úvodu stránky jen s hlasy je otázka.`);
+  if (!o.moznosti?.length) chyby.push(`Otázka „${otazka}“: stránka jen s hlasy potřebuje možnosti úvodního případu.`);
+  else chyby.push(...chybyMoznosti(otazka, o.moznosti, o.hlasy));
+  for (const h of o.hlasy) {
+    if (!maStrankuOsoba(h.osoba)) chyby.push(`Otázka „${otazka}“: „${h.osoba}“ nemá vlastní stránku, na stránce jen s hlasy hlas mít nesmí.`);
+  }
+  return chyby;
+}

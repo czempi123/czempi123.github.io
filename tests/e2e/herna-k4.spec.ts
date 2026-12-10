@@ -74,7 +74,7 @@ for (const { sirka, vyska } of SIRKY) {
       const rub = kdo.getByRole('group', { name: 'Rub karty' });
       await expect(rub).toContainText('Theofrastos se učil u Aristotela.');
       // Nahoře na rubu, o čem věta je (oCem ze zdroje.yaml, revize R), vztah drobně pod tím.
-      await expect(rub.locator('.kartka__pointa')).toContainText('Štěstí měří Aristotelés celým životem');
+      await expect(rub.locator('.kartka__pointa')).toContainText('Co s divákem dělá tragédie.');
       await expect(rub.locator('.kartka__vztah')).toHaveText('Theofrastos se učil u Aristotela.');
       await expect(rub).toContainText('Aristotelés');
       await expect(kdo.getByRole('region', { name: 'Otočené karty' })).toHaveCount(0);

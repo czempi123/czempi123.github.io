@@ -190,8 +190,8 @@ test('hodina, která v prohlížeči není, a filtry výběru', async ({ page })
   await page.locator('#vyber-druh').selectOption({ label: 'Hlasy u otázek' });
   const druhy = await page.locator('details.skupina[open] .polozka:not(.polozka--souvislost) > .polozka__radek .polozka__druh').allTextContents();
   expect(new Set(druhy)).toEqual(new Set(['Hlas']));
-  // Jedna skupina na každou otázku s hlasy: od T1 větve antika-doplnky jich je osm (přibyly otázky 2 a 8).
-  await expect(page.locator('details.skupina')).toHaveCount(8);
+  // Jedna skupina na každou otázku s hlasy: od K2 celku 12 jich je devět (otázky 2 a 8 z antika-doplnky, otázka 10).
+  await expect(page.locator('details.skupina')).toHaveCount(9);
 
   // Druh hlasů, období 2 a hledání: jen hlasy Epikúra, u otázek, kde mluví.
   await page.locator('#vyber-obdobi').selectOption('2');

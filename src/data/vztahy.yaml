@@ -96,3 +96,8 @@
 # Celek 11, P7 (2. 12. 2026): Augustin (docs/podklady/celek-11.md › b). S Epiktétem vztah ne (odpověď 1 po P6).
 - { od: cicero, k: augustin, typ: vliv-textem, poznamka: "Hortensius, výzva k filozofii, kterou Augustin četl v devatenácti", zdroj: augustin-vyznani }
 - { od: plotinos, k: augustin, typ: vliv-textem, poznamka: "knihy platoniků v latinském překladu", zdroj: sep-augustine }
+
+# Celek 12, P7 (8. 12. 2026): Boëthius (docs/podklady/celek-12.md › a, Vztahy). Hildegarda vztah k nikomu v datech nemá.
+- { od: augustin, k: boethius, typ: vliv-textem, poznamka: "na Augustinovy spisy navazuje v knize o Trojici", zdroj: boethius-de-trinitate }
+- { od: aristoteles, k: boethius, typ: vliv-textem, poznamka: "přeložil do latiny a vyložil jeho logiku", zdroj: sep-boethius }
+- { od: platon, k: boethius, typ: vliv-textem, poznamka: "Útěcha filozofií stojí na Platónovi", zdroj: boethius-utecha }

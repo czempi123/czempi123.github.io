@@ -12,7 +12,7 @@ Plán 3. období, Středověk (400–1450), podle `docs/architektura.md` a skill
 | `herna-v1`, `denik-v2`, `film-0`, `uklid-v1` | Po auditu (oddíl Po auditu): knihovna nových aktivit, deník se sbírkou a kvízem, zkouška filmu (zvuk později), úklid skillů a plánů s pravidly pestrosti | podle `docs/plan.md` › Plány větví | hotové: `herna-v1`, `denik-v2`, `film-0` 28. 11. 2026 (blok Video; film dostane každý celek, `docs/rozhodnuti.md` 28. 11. 2026), `uklid-v1` 29. 11. 2026 |
 | Z | Odpovědi k tomuto plánu, větev a plán celku 11 se zadáním P6 | Opus 5.5 · medium | hotovo 29. 11. 2026: odpovědi zapsané (oddíl Po odpovědích), větev a plán `celek-11` |
 | `celek-11` | „Proč dělám, co nechci?“: portrét Augustina, cesta 10, stránka období Středověk, křesťanství, blok Úryvek s otázkou; blok Video Augustinovy hrušky z `film-0` v prvním kroku cesty 10 (`<Video id="augustin-hrusky" />`; P6 převezme `docs/podklady/film-0-hrusky.md`, citát přejde do `zdroje.yaml` s osobou `augustin`) | P6 Opus 5.5 · high s vyhledáváním (`atlas-overeni`), P6N Opus 5.5 · high, K Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta`, P7 Opus 5.5 · high (`atlas-osobnost`, `atlas-psani`), P8 Opus 5.5 · high (`atlas-cesta`, `atlas-psani`), R a O Opus 5.5 · high (`atlas-revize`), Uzavření Opus 5.5 · medium | hotovo 5. 12. 2026: P6 až O, revize po opravách (`docs/archiv/revize/celek-11.md`); uzavření 5. 12. 2026: schváleno, sloučeno do hlavní větve, na GitHubu (plán `docs/archiv/plany/celek-11.md`) |
-| `celek-12` | „Kde je štěstí, když o všechno přijdu?“: profily Boëthia a Hildegardy z Bingenu, cesta 12, stránka otázky 10, blok Dialog, kresba Kolo Štěstěny | jako celek 11 | na řadě: krok Z12 (větev a plán, zadání níže) |
+| `celek-12` | „Kde je štěstí, když o všechno přijdu?“: profily Boëthia a Hildegardy z Bingenu, cesta 12, stránka otázky 10, blok Dialog, kresba Kolo Štěstěny | jako celek 11 | plán 7. 12. 2026 (krok Z12): větev a plán `docs/plany/celek-12.md`, na řadě P6 |
 | `antika-dluh` | Co antika dluží architektuře: devět profilů a pokusy Achilleus a želva a Karneadova deska | P6 Sonnet 5.5 · high s vyhledáváním, P7 Opus 5.5 · medium, K Opus 5.5 · high, R a O Opus 5.5 · high | čeká (mezi celky 12 a 13, odpověď 1) |
 | `celek-13` | „Může rozum dokázat Boha?“: profily Anselma z Canterbury a Viléma Ockhama, portrét Tomáše Akvinského, cesta 9, stránka otázky 9 | jako celek 11 | čeká |
 | `celek-14` | „Co když si víra a rozum odporují?“ (nová cesta 36): profily Avicenny, Averroa a Maimonida, islám, směr islámská filozofie, pokus Létající člověk | jako celek 11 | čeká (cesta 36 schválená odpovědí 3) |
@@ -124,15 +124,15 @@ Audit atlasu a recenze obsahu antiky (`docs/revize/audit-2026-11-12.md`, `docs/r
 
 Návrh; podklady každého celku ho můžou změnit. Kostra říká, co nese cestu, aby dvě cesty po sobě neměly stejnou (pravidlo 2).
 
-**Film v každém celku** (rozhodnutí 28. 11. 2026 po `film-0`): blok Video o dvou částech s prostorem na zamyšlení. Scény níž jsou jen návrhy: autor vybere scénu, scénář píše s Claudem a teprve pak se video zadá (pravidlo filmů osobností, 26. 11. 2026). Film stojí podklady, scénář, video, nahrání (pokračování jako neveřejné), dva náhledy a jeden YAML bloku; kód ne. Krok na video patří do plánu celku mezi P6 a P8.
+**Bez filmů** (rozhodnutí 9. 12. 2026, ruší film v každém celku z 28. 11. 2026): blok Video má jen celek 11 (Augustinovy hrušky z `film-0`). Návrhy scén v řádcích 12 až 15 odpadly.
 
 | Celek | Kostra | Aktivity |
 | --- | --- | --- |
 | 11 Augustin | čtení | Úryvek s otázkou, Parta, Přehrát život, Kdo by to řekl? (Augustin, nebo Epiktétos), blok Video Augustinovy hrušky (hotový, `film-0`; první krok cesty 10) |
-| 12 Boëthius | rozhovor | Dialog přes celou cestu, Kolo Štěstěny, blok Video (návrh scény: Boëthius v cele v Pavii, k lůžku přijde Filozofie; zvrat „Co ti vlastně vzali?“, rozuzlení její odpovědí); Poslechni si (báseň z Útěchy, Hildegardin zpěv na otázce 10) jen tehdy, když bude zvuk do té doby vyřešený (odložený 12. 11. 2026) |
-| 13 Anselm | argument | Slož argument dvakrát (Bůh a ostrov), Najdi slabé místo, Ockhamova břitva, Tipni si, blok Video (návrh scény: mnich, kterého jeden argument nenechá spát, a Gaunilova odpověď ostrovem; zvrat „Je to důkaz?“) |
-| 14 Averroes | mapa | Cesta knihy, Dva životy, tři čtení jedné věty (Roztřiď), Létající člověk s časovačem, blok Video (návrh scény: chalífa se Averroa zeptá, jestli je nebe věčné, a Averroes se bojí odpovědět; zvrat „Co bys řekl ty?“) |
-| 15 Hus | soud | Porota v Kostnici, Páry (Abelárdovo Ano a ne), Pravý, nebo podvržený?, osa hlasů, blok Video (návrh scény: Hus před koncilem, „Odvoláš?“; film otevře Porotu, ne ji nahradí) |
+| 12 Boëthius | rozhovor | Dialog přes celou cestu, Kolo Štěstěny; Poslechni si (báseň z Útěchy, Hildegardin zpěv na otázce 10) jen tehdy, když bude zvuk do té doby vyřešený (odložený 12. 11. 2026) |
+| 13 Anselm | argument | Slož argument dvakrát (Bůh a ostrov), Najdi slabé místo, Ockhamova břitva, Tipni si |
+| 14 Averroes | mapa | Cesta knihy, Dva životy, tři čtení jedné věty (Roztřiď), Létající člověk s časovačem |
+| 15 Hus | soud | Porota v Kostnici, Páry (Abelárdovo Ano a ne), Pravý, nebo podvržený?, osa hlasů |
 | Medailonky | z dat | střídání malých aktivit podle člověka, Buridanův osel |
 | Konec období | deník | Co ti zůstalo?, kartičky s rozestupem, Tvoje středověk |
 
@@ -175,21 +175,9 @@ Pracuješ v repozitáři atlas na mém Macu (/Users/vojtechczempka/Atlas). Termi
 
 Celek 11 je hotový, schválený, sloučený do hlavní větve a na GitHubu. Plán, obě části podkladů plánu a záznam revize jsou v `docs/archiv/plany/celek-11*.md` a `docs/archiv/revize/celek-11.md`. Celek 11 přinesl bloky a prvky, které celek 12 může použít: Úryvek s otázkou, Volbu bez ukládání (`ukladat: false`), Mapu při čtení a náladu stránky u portrétů a profilů, pole `zaver` v přehledu cesty (věta na odchod místo pravidla) a šablonu stránky období 3. Vedle celku 12 je na řadě designový průchod (polish, ne přestavba) se skilly `awwwards`, `motionsites-web-builder` a `landing-page-design` ve vlastní větvi; plán mu založí autor zvlášť.
 
-## Zadání Z12: větev a plán celku 12
+## Po Z12 (7. 12. 2026)
 
-Opus 5.5 · medium.
-
-```text
-Krok Z12 plánu středověku: větev a plán celku 12 „Kde je štěstí, když o všechno přijdu?“. Pracuj přímo v repozitáři na mém Macu (/Users/vojtechczempka/Atlas). Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti, kromě míst jmenovaných v kroku 1.
-
-0. git switch main, git status bez necommitnutých změn (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, v plánu období docs/plany/stredovek.md tabulku kroků, rozpis aktivit a pravidla pestrosti (oddíl Po auditu) a oddíl Po celku 11, z docs/plany/stredovek-obsah.md oddíly 2 (řádky Boëthius a Hildegarda), 3 (celek 12), 4 (otázky 3 a 10), 5, 7 a 8.
-
-1. git switch -c celek-12. Založ docs/plany/celek-12.md v tvaru plánu větve (skill atlas-obdobi › Tvar plánu). Jako vzor stačí z docs/archiv/plany/celek-11.md tabulka kroků a Proč v tomhle pořadí; zadání P6 piš nové. Obsah z plánu období › celek 12: profily Boëthia a Hildegardy z Bingenu (obě nové osoby z Kostry, souhlas autora 29. 11. 2026), cesta 12 „Kde je štěstí, když o všechno přijdu?“ na otázce 3 jako rozhovor s Filozofií (nový blok Dialog, scénář psaný předem, bez AI), kresba Kolo Štěstěny, Spor Boëthius × Aristotelés, stránka otázky 10 „Proč nás něco dojímá?“ s hlasy Platóna, Aristotela, Augustina, Boëthia a Hildegardy, blok Video (krok V mezi P6 a P8, scénu vybírá autor), kotvy a místa s časem pro Mapu při čtení. Kroky: P6 podklady, V film, K1 blok Dialog, K2 kresba Kolo Štěstěny a šablona stránky otázky 10, P7 profily, P8 cesta 12, stránka otázky 10 a hlasy, R, O, Uzavření; u každého model, úsilí a skilly. Dál Co už atlas má (bloky z celku 11: Úryvek s otázkou, Volba s ukladat: false, Mapa při čtení, nálada stránky, pole zaver), Obsah větve, Nad čím jsem váhal, Co zůstává na později, Co rozhodnout před prvním krokem (prázdná odpověď znamená souhlas; u stahování obrázků a nových osob ne) a kontrola kurikula (skills/atlas-obdobi/references/kontrola-kurikula.md). Zadání P6 v plném znění se skillem atlas-overeni (docs/podklady/celek-12.md; Opus 5.5 · high s vyhledáváním): Boëthiova data, místa (Řím, Ravenna, Pavia) a vztahy (Augustin → Boëthius, vliv textem); scéna ve vězení a Útěcha filozofií I až IV s českým překladem a místem (kolo Štěstěny II, soustředné kruhy IV, 6); Aristotelés EN I, 10 (Priamos) a VII, 13 pro Spor; Hildegarda (data, místa, hudba a vize) pro profil a hlas na otázce 10; současný případ (zhroucení toho, na čem člověk stavěl) s ohledem na studenta, který o někoho přišel; náměty scény pro film.
-
-2. Commit v celek-12, česky a stručně. Na GitHub nic neposílej. V Projektu Claude přidej docs/plany/celek-12.md a aktualizuj docs/plany/stredovek.md.
-
-3. Pak se zastav a napiš mi krátce, co je v plánu celku 12 k rozhodnutí; přilož hotový prompt kroku P6.
-```
+Celek 12 má větev `celek-12` a plán `docs/plany/celek-12.md` s tabulkou kroků (P6, V, K1, K2, P7, P8, R, O, Uzavření), kontrolou kurikula, šesti body k rozhodnutí a zadáním P6. Provedené zadání Z12 je v `docs/archiv/zadani/stredovek.md`. Další krok je P6 celku 12 v novém chatu.
 
 ## Uzavření plánu období
 

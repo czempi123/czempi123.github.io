@@ -1,0 +1,18 @@
+# Návrat · cesta 12 „Kde je štěstí, když o všechno přijdu?“: ukradený účet (podklady celek-12 › g, Nový případ;
+# autor 7. 12. 2026). Autorský případ bez historických osob. Neopakuje útočnici z kroku 6: tam šlo o tělo a budoucnost,
+# tady o publikum, které ani předtím nikdo nedržel v ruce. Závěr cesty je odpověď (zaver: odpoved).
+druh: navrat
+obdobi: 3
+cesta: kde-je-stesti-kdyz-o-vsechno-prijdu
+pravidlo: cesta12-moje-odpoved
+nazev: Ukradený účet
+scena: >-
+  Představ si, že kamarádce v noci ukradnou účet se čtyřiceti tisíci sledujícími. Ráno se jmenuje jinak a mluví
+  na něm někdo cizí. Pět let na něm stavěla.
+
+
+  Napíše ti, že bez účtu teď není nikdo. Čeká, co jí odpovíš.
+po:
+  ano: Co jí podle své odpovědi napíšeš?
+  upravim: Co tvé odpovědi chybělo, když tu nikdo nepřišel o tělo ani o lidi, jen o publikum?
+  nevim: "Na čem to vázne: na tom, čí ti sledující byli, nebo na tom, kým je ona bez nich?"

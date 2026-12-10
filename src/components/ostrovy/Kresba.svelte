@@ -39,8 +39,10 @@
     viewBox?: string;
     /** běží v kresbě něco samo? Kresba, kterou hýbe jen student (posuvník), tlačítko pohybu nemá. */
     maPohyb?: boolean;
+    /** popisky tlačítka pohybu, když kresba potřebuje vlastní (Kolo Štěstěny: Zastavit kolo / Pustit kolo) */
+    tlacitkoPohybu?: { zastavit: string; pustit: string };
   }
-  let { id, obdobi = 1, nadtitulek = 'Podívej se', nazev, pohledy, pohled = $bindable(), popis, kresba, ovladani, viewBox = '0 0 340 240', maPohyb = true }: Props = $props();
+  let { id, obdobi = 1, nadtitulek = 'Podívej se', nazev, pohledy, pohled = $bindable(), popis, kresba, ovladani, viewBox = '0 0 340 240', maPohyb = true, tlacitkoPohybu = { zastavit: 'Zastavit pohyb', pustit: 'Pustit pohyb' } }: Props = $props();
   /** Široká kresba (víc než 1,8 : 1): na plátně v podobě Jen kresba zůstane ovládání pod ní, ne vedle (src/styles/promitani.css). */
   let siroka = $derived.by(() => {
     const [, , w, h] = viewBox.split(/[\s,]+/).map(Number);
@@ -94,7 +96,7 @@
 
       {#if smiPohyb && maPohyb}
         <button type="button" class="blok__tl blok__tl--tiche kresba__pohyb" onclick={() => (bezi = !bezi)}>
-          {bezi ? 'Zastavit pohyb' : 'Pustit pohyb'}
+          {bezi ? tlacitkoPohybu.zastavit : tlacitkoPohybu.pustit}
         </button>
       {/if}
     </div>

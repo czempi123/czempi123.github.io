@@ -5,6 +5,7 @@
 export const VYCHOZI_NADTITULKY = {
   Volba: 'Co uděláš?',
   Uryvek: 'Najdi to v textu',
+  Dialog: 'Rozhovor',
   Roztrid: 'Roztřiď',
   ZmenJednuVec: 'Myšlenkový pokus',
   Spor: 'Spor',

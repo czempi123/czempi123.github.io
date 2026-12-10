@@ -18,7 +18,7 @@ Období jsou podklady, stránky, cesty a revize v osmi až deseti větvích za �
 4. **Náboženství doby a Mezitím jinde.**
 5. **Stránky ze šablon:** období, směry, pokusy, tradice, Tvoje <období>.
 6. **Pohyblivá myšlenka** ke každému celku.
-7. **Rozpis aktivit a film** ke každému celku, povinná část plánu: `skills/atlas-obdobi/references/rozpis-aktivit.md`. Zadání každého celku předepíše **kontrolu kurikula** (`skills/atlas-obdobi/references/kontrola-kurikula.md`); odpovědi patří do plánu celku (Tvar plánu, bod 8).
+7. **Rozpis aktivit** ke každému celku, povinná část plánu: `skills/atlas-obdobi/references/rozpis-aktivit.md`. Zadání každého celku předepíše **kontrolu kurikula** (`skills/atlas-obdobi/references/kontrola-kurikula.md`); odpovědi patří do plánu celku (Tvar plánu, bod 8).
 8. **Pořadí větví a kroky.** Plán napiš v ustáleném tvaru a projdi ho `kontrola-planu.md`.
 9. **Zastav se** u otázek pro autora. Po odpovědích zapiš rozhodnutí do `docs/rozhodnuti.md`, uprav plán a `docs/plan.md` v repozitáři i v Projektu Claude.
 
@@ -29,7 +29,7 @@ Období jsou podklady, stránky, cesty a revize v osmi až deseti větvích za �
 - Stránka období, směry se stránkou, pokusy, tradice a Tvoje <období> mají krok nejpozději v celku, který je poprvé potřebuje.
 - Výřez, kotvy, místa s časem a hlasy na ose mají krok v datech se zdrojem.
 - Na konci stojí souhrnná revize období (P11, Fable 5.1 · high), úprava skillů (P13) a jedna skutečná hodina nebo průchody se studenty. P13 zobecňuje opakované chyby ze záznamu task-observer (`skill-observations/`), pokud je k dispozici, ne z paměti sezení.
-- Každý celek má rozpis aktivit s návrhem scény filmu a krok V mezi P6 a P8; pestrost napříč celky drží. Zadání celků předepisují tvar plánu celku a krátký plán větve (Tvar plánu, body 8 až 10).
+- Každý celek má rozpis aktivit; pestrost napříč celky drží. Zadání celků předepisují tvar plánu celku a krátký plán větve (Tvar plánu, body 8 až 10).
 - Plán prošel `skills/atlas-obdobi/references/kontrola-planu.md` a každý otevřený bod je otázkou pro autora.
 
 ## Tvar plánu
@@ -44,7 +44,7 @@ Plán období i plán každé větve mají tvar, jak se ustálil v `antika-dopln
 6. **Po <krok>** za každým hotovým krokem: co je hotové, nad čím jsem váhal a co jsem zvolil, co by šlo jinak, výsledek testů; případně „Co rozhodnout po <krok>“ ve stejném tvaru otázek.
 7. **Zadání <další krok>** v plném znění: model a úsilí, kde ho pustit, blok `text` s kroky od 0 (větev, co číst a co ne) po „pak se zastav a napiš mi…“. Provedené zadání se přesune do `docs/archiv/zadani/<větev>.md`; v plánu zůstává jen to další.
 8. **Plán celku** navíc (`docs/plany/kurikulum.md` › Co se mění v plánu): řádek kompetencí (dvě až tři a kterou aktivitou), jedna společná aktivita, vyznačené jádro a rozšíření, list pro učitele s Otázkami do hodiny, odpovědi na sedm otázek kontroly kurikula a rozpis aktivit celku.
-9. **Film celku, krok V** mezi P6 a P8: Claude navrhne dvě až tři scény, autor vybere, scénář napíšou spolu, video vyrobí autor. Blok Video vloží P8; když video ještě není hotové, vloží ho krátký krok před revizí P10. Podoba filmu: `rozpis-aktivit.md` › Film v každém celku.
+9. **Bez filmu:** celky filmy nedostávají a krok V se neplánuje (`docs/rozhodnuti.md`, 9. 12. 2026). Jediný film atlasu je Augustinovy hrušky (`film-0`, cesta 10).
 10. **Krátký plán větve.** Když přibude Po …, předchozí delší než 3 kB jde do `docs/archiv/plany/<větev>-po-<krok>.md`; provedené zadání do `docs/archiv/zadani/<větev>.md` (bod 7). V plánu zůstanou body 1 až 5, poslední Po … a další zadání.
 11. **Uzavření:** otázka na schválení, kterou zodpoví jen autor; po ní plán a zadání do `docs/archiv/` a řádek v `docs/plan.md`.
 

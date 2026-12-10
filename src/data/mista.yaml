@@ -55,6 +55,8 @@
 - { id: volsinii, nazev: Volsinie, kde: "ve Volsiniích", dobovy: Volsinii, dnes: "Bolsena, Itálie", souradnice: [11.99, 42.64] }
 - { id: milan, nazev: Milán, dobovy: Mediolanum, kde: "v Miláně", dnes: "Milán, Itálie", souradnice: [9.188, 45.464], pleiades: "383706" }
 - { id: ostia, nazev: Ostia, kde: "v Ostii", dnes: "Ostia Antica u Říma, Itálie", souradnice: [12.289, 41.754], pleiades: "422995" }
+- { id: ravenna, nazev: Ravenna, kde: "v Ravenně", dnes: "Ravenna, Itálie", souradnice: [12.199, 44.418] }
+- { id: pavia, nazev: Pavia, dobovy: Ticinum, kde: "u Pavie", dnes: "Pavia, Itálie", souradnice: [9.158, 45.185] }
 - { id: korsika, nazev: Korsika, kde: "na Korsice", dnes: "Korsika, Francie", souradnice: [9.10, 42.15], oblast: true }
 
 # Podunají
@@ -79,3 +81,8 @@
 # Čína (okno „Mezitím jinde“)
 - { id: zou, nazev: Zou, kde: "v Zou", dnes: "Cou-čcheng, Šan-tung, Čína", souradnice: [116.97, 35.40] }
 - { id: lu, nazev: Lu, kde: "v Lu", dnes: "Čchü-fu, Šan-tung, Čína", souradnice: [116.99, 35.60], oblast: true }
+
+# Porýní (celek 12, P7: Hildegarda z Bingenu)
+- { id: bermersheim, nazev: Bermersheim, kde: "v Bermersheimu", dnes: "Bermersheim vor der Höhe, Německo", souradnice: [8.214, 49.773] }
+- { id: disibodenberg, nazev: Disibodenberg, kde: "na Disibodenbergu", dnes: "Disibodenberg u Odernheimu, Německo", souradnice: [7.665, 49.776] }
+- { id: rupertsberg, nazev: Rupertsberg, kde: "na Rupertsbergu", dnes: "Bingen-Bingerbrück, Německo", souradnice: [7.897, 49.966] }
