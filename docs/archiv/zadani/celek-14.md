@@ -33,3 +33,20 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
 
 3. Pak se zastav a napiš mi krátce, co jsi ověřil, co se nedalo ověřit, co je k rozhodnutí a hotové zadání P6N a K1 s modelem a úsilím.
 ```
+
+## Zadání P6N: islám a Maimonides (provedeno 12. 12. 2026)
+
+Opus 5.5 · high s vyhledáváním, skilly `atlas-overeni` a `atlas-psani`. Může běžet hned, souběžně s K1 a s kroky celku 13.
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-14 (větev celek-14). Hlavní kopii /Users/vojtechczempka/Atlas a worktree .claude/worktrees/celek-13 neměň; nikdy nespouštěj git worktree prune. Úkol: krok P6N celku 14, stránka tradice islám a doplnění judaismu o Maimonida. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. Ve worktree git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skilly atlas-overeni a atlas-psani a jejich reference, z docs/plany/celek-14.md oddíly Tradice islám a doplnění judaismu, Po P6 a Co rozhodnout po P6 (s mými odpověďmi; když v repozitáři nejsou, vezmi je z projektu, celek-14.md), z docs/podklady/celek-14-data.md oddíl g (rozcestník islámu, hidžra) a z docs/podklady/celek-14-navrh.md oddíl o (čtení očima čtyř tradic). Vzor stránky tradice: src/content/nabozenstvi/krestanstvi.mdx a jeho podklady docs/podklady/krestanstvi.md (jen tabulku obsahu a jeden oddíl). Šablona stránky tradice je v skills/atlas-cesta/references/stranky.md.
+
+1. Podklady docs/podklady/islam.md (pod 35 kB): Korán (vznik, súry, jak ho muslimové čtou; český překlad I. Hrbka, vydání ověř), Muhammad a hidžra 622 (kotva do udalosti.yaml se zdrojem; Britannica nebo odborné heslo, ne jen Wikipedie), pět pilířů, sunnité a šíité (proč se rozdělili, bez hodnocení), islám ve středověku jako civilizace, kde se překládal Aristotelés (navázat na stránku období a Cestu knihy, neopakovat je). Každé tvrzení se zdrojem, citáty Koránu s místem a překladem.
+2. Text stránky src/content/nabozenstvi/islam.mdx podle šablony tradice, bez odkazů na osoby, které ještě nejsou v datech (Avicenna, Averroes, al-Ghazálí, al-Fárábí přijdou v P7a; připrav pro ně místo, LideTradice je doplní z pole nabozenstvi). Bez obrazů osob, žádné zobrazení proroka. Prorok Muhammad (ne Mohamed). Čti každou obrazovku očima věřícího muslima i nevěřícího spolužáka: popis, ne obhajoba ani kritika; víra se neznámkuje.
+3. Judaismus: do src/content/nabozenstvi/judaismus.mdx doplň krátký text o Maimonidovi (Córdoba, útěk před almohadskými vládci, Fustát, Mišne tora, Průvodce zbloudilých) z docs/podklady/celek-14.md oddíl c; odkaz na jeho stránku doplní P7a. Do almohadských vládců nepiš „muslimové“.
+4. Kotva hidžra do src/data/udalosti.yaml (druh: kotva, obdobi: [3], zdroj do zdroje.yaml). Spusť dotčené testy (npx vitest run, po npm run build PW_BEZ_BUILDU=1 npx playwright test pro stránky náboženství) a vyfoť stránku islám na 390 a 1440 px ve světlém i tmavém režimu (node scripts/snimky-listy.mjs); prohlédni listy.
+5. Do plánu celku 14 přidej oddíl Po P6N (co je hotové, nad čím jsi váhal, co šlo jinak), tabulka kroků: P6N hotovo s datem. Commit v celek-14, česky a stručně. Na GitHub nic neposílej.
+6. Pak se zastav a napiš mi krátce, co je hotové, nad čím jsi váhal, a hotové zadání dalšího kroku s modelem a úsilím.
+```
