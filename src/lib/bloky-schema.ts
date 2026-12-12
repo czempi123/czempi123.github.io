@@ -233,6 +233,11 @@ export const BlokArgument = z
             vZaveru: Text.optional(),
             /** zpětná vazba, když tuhle premisu student zvolí jako tu, kterou by napadl (u premis povinné) */
             kdyzNapadnes: Text.optional(),
+            /**
+             * slova vyměněná proti předchozímu argumentu se stejnou stavbou (Gaunilův ostrov proti Anselmovi): blok je
+             * zvýrazní; každé musí stát v textu karty
+             */
+            vymena: z.array(z.string().min(1)).min(1).optional(),
           })
           .strict(),
       )
@@ -246,6 +251,8 @@ export const BlokArgument = z
         zpetna: Text,
         /** zpětná vazba, když ho student zvolí jako ten, který by napadl */
         kdyzNapadnes: Text,
+        /** vyměněná slova jako u karet */
+        vymena: z.array(z.string().min(1)).min(1).optional(),
       })
       .strict(),
     /** kde se dá argument napadnout: id premisy nebo „skryty“, a proč */

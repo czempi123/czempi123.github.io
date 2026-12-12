@@ -1,6 +1,7 @@
 // Názvy kreseb (blok Kresba): nadpis nad kresbou i název zastavení v katalogu hodin (src/lib/hodiny.ts).
 // Klíč je jméno komponenty bloku, jak se píše v MDX (<Lod id="…" />).
 export const NAZVY_KRESEB = {
+  Britva: 'Břitva',
   DvePulky: 'Roztrhni kartu',
   Jeskyne: 'Dva pohledy do jeskyně',
   JeskyneVen: 'Cesta ven',
@@ -21,6 +22,7 @@ export type Kresba = keyof typeof NAZVY_KRESEB;
 
 /** Nadtitulek nad kresbou (rám Kresba.svelte) i štítek zastavení u studenta na stránce hodiny. */
 export const NADTITULKY_KRESEB = {
+  Britva: 'Zkus si to',
   DvePulky: 'Zkus si to',
   Jeskyne: 'Podívej se',
   JeskyneVen: 'Podívej se',

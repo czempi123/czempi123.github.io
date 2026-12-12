@@ -6,6 +6,15 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 12. 12. 2026: Břitva a Slož argument s výměnou (celek-13, K2)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Břitva je kresba na rámu `Kresba.svelte`, ale s plátnem z HTML (nové pole `platno`) | Student klepe na předpoklady; v SVG s rolí obrázku by čtečka tlačítka neviděla. Rám (zastavení pohybu, text pod kresbou, přepínač) zůstal jeden |
+| Předpoklady jsou visačky z kartonu na provázcích (jazyk visaček činu), odříznuté leží dole a jdou vrátit | Klikatelné má vypadat klikatelně samo; vrácení dovolí zkoušet obě strany dvojice |
+| Ve třetím případě visí dvojice, která si odporuje (Bůh drží zákony × zákony prostě jsou); břitva uřízne kterýkoli, ale ne oba | Břitva řeže oběma směry a sama nerozhodne, co je navíc; hračka nesmí vyznít, že dokazuje, že Bůh není (podklady › l) |
+| Slož argument s ostrovem je druhá instance bloku s novým polem `vymena`, ne jiný blok | Druhá instance sama zvýraznit neumí; pole je malé, nepovinné a blok použije i další argument se stejnou stavbou |
+
 ## 10. 12. 2026: Blok Článek (celek-13, K1)
 
 | Rozhodnutí | Důvod |
