@@ -26,11 +26,12 @@ export const VYREZY_OBDOBI_1 = {
 
 export type DruhVyrezu = 'notebook' | 'telefon';
 
-/** Výřez období pro notebook (z obdobi.yaml) a telefon (u období 1 schválený, jinak odvozený). */
+/** Výřez období pro notebook (z obdobi.yaml) a telefon (u období 1 schválený, s polem mapa.telefon vlastní, jinak odvozený). */
 export function vyrezObdobi(o: Pick<TObdobi, 'id' | 'mapa'>, druh: DruhVyrezu): Vyrez {
   if (o.id === 1) return VYREZY_OBDOBI_1[druh];
   const notebook: Vyrez = { sirka: 1032, vyska: 456, stred: o.mapa.stred, meritko: o.mapa.meritko, rovnobezky: o.mapa.rovnobezky };
   if (druh === 'notebook') return notebook;
+  if (o.mapa.telefon) return { sirka: 390, vyska: 330, stred: o.mapa.telefon.stred, meritko: o.mapa.telefon.meritko, rovnobezky: o.mapa.rovnobezky };
   // Telefon: stejný střed, měřítko ve stejném poměru jako u schváleného výřezu období 1.
   const pomer = VYREZY_OBDOBI_1.telefon.meritko / VYREZY_OBDOBI_1.notebook.meritko;
   return { sirka: 390, vyska: 330, stred: o.mapa.stred, meritko: Math.round(o.mapa.meritko * pomer), rovnobezky: o.mapa.rovnobezky };

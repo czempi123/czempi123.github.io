@@ -66,3 +66,19 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
 4. Do plánu celku 14 přidej oddíl Po K1 (co je hotové, nad čím jsi váhal, co šlo jinak), tabulka kroků: K1 hotovo s datem. Commit v celek-14, česky a stručně. Na GitHub nic neposílej.
 5. Pak se zastav a napiš mi krátce, co je hotové, co mám vidět v dílně (adresa), nad čím jsi váhal, a hotové zadání K2 s modelem a úsilím.
 ```
+
+## Zadání K2: Minuta s časovačem a výřez mapy pro telefon (provedeno 12. 12. 2026)
+
+Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta`. Může běžet hned; s P7a se potká nejvýš v `src/data/mista.yaml` (Hamadán, Isfahán, Tús).
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-14 (větev celek-14). Hlavní kopii /Users/vojtechczempka/Atlas a worktree .claude/worktrees/celek-13 neměň; nikdy nespouštěj git worktree prune. Úkol: krok K2 celku 14, minuta s časovačem pro pokus Létající člověk a výřez mapy období 3 pro telefon. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. Ve worktree git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skill atlas-komponenta a jeho reference, z docs/plany/celek-14.md řádek K2 a oddíl Po K1, z docs/podklady/celek-14-navrh.md oddíl l (Pokus Létající člověk) a p (výřez mapy pro telefon), z docs/plany/stredovek.md bod 6 (výřez období 3 pro telefon). Vzor kresby s pohybem a tlačítka Zastavit pohyb: src/components/ostrovy/Kresba.svelte a Retez.svelte; vzor mapy: src/lib/mapa.ts (vyrezObdobi, vyrezPodleMist z K1).
+
+1. Minuta s časovačem (Svelte ostrov a obal v src/components/bloky/, registrace v index.ts): student zavře oči a nechá běžet minutu; odpočet jde zastavit a pustit, po zastavení i při prefers-reduced-motion ukáže klidový stav (zbývající čas číslem, nic se nehýbe). Na konci krátký zvuk ne, jen jemná změna stránky, kterou student uvidí, až otevře oči, a otázka do dalšího kroku pokusu. Čtečka slyší začátek a konec, ne každou sekundu. Nic se neukládá. Text zadání minuty z oddílu l podkladů, prošlý skillem atlas-psani. Ukaž mi ji dřív, než ji popíšeš jako hotovou (snímky a adresa v dílně v průběžné zprávě).
+2. Výřez mapy období 3 pro telefon: na 390 px mají být vidět Bagdád, Hamadán, Isfahán, Tús a Buchara. Navrhni vlastní telefonní výřez období 3 ve vyrezObdobi (nebo pole v obdobi.yaml), ověř ho v Mapě a čase na /mapa/ a na stránce období středověk a hlídej testem, že tato místa leží uvnitř. Místa Hamadán, Isfahán a Tús přidá P7a; pro test použij souřadnice z docs/podklady/celek-14-data.md › i.
+3. Dílna, testy v Playwrightu (časovač běží a jde zastavit, zastavený hned po načtení je ve stavu jako při omezeném pohybu, klávesnice, axe, 390 a 1440 px ve světlém i tmavém režimu), snímky (node scripts/snimky-prvek.mjs); prohlédni je sám. Testy pouštěj s vlastním portem (dočasný config, který přepíše baseURL a webServer; port ověř přes lsof), ne na 4322. Dotčené testy během práce, celé npm test jednou před posledním commitem.
+4. Do plánu celku 14 přidej oddíl Po K2 (co je hotové, nad čím jsi váhal, co šlo jinak), tabulka kroků: K2 hotovo s datem; zadání K2 přesuň do docs/archiv/zadani/celek-14.md. Commit v celek-14 jen tvých souborů, česky a stručně. Na GitHub nic neposílej.
+5. Pak se zastav a napiš mi krátce, co je hotové, co mám vidět v dílně (adresa), nad čím jsi váhal, a hotové zadání dalšího kroku s modelem a úsilím (Sloučení, pokud je celek 13 v hlavní větvi, jinak P7a).
+```
