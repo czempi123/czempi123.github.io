@@ -6,6 +6,14 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 12. 12. 2026: Blok Cesta knihy (celek 14, K1)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Cesta knihy je blok v rámu aktivity bez odpovědi: neukládá do deníku, krok cesty na něj nečeká; uloží se jen zastávka, kam student došel | Je to hračka, ne názor; po návratu do hodiny student nemá procházet deset zastávek znovu |
+| Mapa bloku má vlastní výřez podle zastávek (`vyrezPodleMist`), ne výřez období | Na 390 px musí být vidět Paříž, Bagdád i Buchara (podklady celku 14, oddíl p) |
+| Popisek jen u běžící a příští zastávky, prošlá místa jsou tečky | Blízká města (Córdoba a Toledo, Alexandrie a Fustát) by se na telefonu překrývala |
+
 ## 8. 12. 2026: Mapa při čtení u dalších osobností (mapa-pri-cteni)
 
 | Rozhodnutí | Důvod |

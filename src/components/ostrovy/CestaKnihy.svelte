@@ -357,6 +357,9 @@
   .trasa--pristi { stroke: var(--pero); stroke-width: 2px; stroke-dasharray: 7px 6px; opacity: 0.85; }
 
   .mer { transform: scale(var(--mer)); }
+  /* Polohu bodů a knihy nese atribut transform; omezený pohyb dává všemu přechod 0,01 ms, a ten by kroužek
+     a knihu nechal chvíli na staré zastávce (klepnutí by padlo vedle). Pohyb knihy řídí let, ne přechod. */
+  .cil, .ted, .kniha-obal { transition-property: none; }
   .bod--prosly { fill: var(--ink-2); }
   .bod__kruh { fill: var(--list); stroke: var(--p); stroke-width: 2.4; }
   .bod__stred { fill: var(--p); }

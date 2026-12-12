@@ -50,3 +50,19 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
 5. Do plánu celku 14 přidej oddíl Po P6N (co je hotové, nad čím jsi váhal, co šlo jinak), tabulka kroků: P6N hotovo s datem. Commit v celek-14, česky a stručně. Na GitHub nic neposílej.
 6. Pak se zastav a napiš mi krátce, co je hotové, nad čím jsi váhal, a hotové zadání dalšího kroku s modelem a úsilím.
 ```
+
+## Zadání K1
+
+Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta`. Může běžet hned, souběžně s P6N; obě větve se potkají nejvýš v `src/data/zdroje.yaml`.
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-14 (větev celek-14). Hlavní kopii /Users/vojtechczempka/Atlas a worktree .claude/worktrees/celek-13 neměň; nikdy nespouštěj git worktree prune. Úkol: krok K1 celku 14, nový blok Cesta knihy. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. Ve worktree git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skill atlas-komponenta a jeho reference, z docs/plany/celek-14.md řádek K1, oddíl Cesta 36, Po P6 a Co rozhodnout po P6 (s mými odpověďmi; když v repozitáři nejsou, vezmi je z projektu, celek-14.md), z docs/podklady/celek-14-data.md oddíl f (zastávky, data bloku) a oddíl i (nová místa), z docs/podklady/celek-14-navrh.md oddíl k (krok 2 cesty) a p (výřez mapy). Mapu atlasu najdeš v src/lib/mapa.ts a v hotových blocích, které ji používají (Kde to bylo?, Přehrát život); vezmi jeden jako vzor.
+
+1. Blok src/components/bloky/CestaKnihy.astro (Svelte ostrov, pokud je třeba tažení): student táhne Aristotelovu knihu po mapě ze zastávky na zastávku v pořadí (Athény, Alexandrie, Bagdád, Buchara, Bagdád, Córdoba, Toledo, Paříž 1210, Paříž 1277; Fustát jako boční zastávka). Na každé zastávce se ukáže rok, kdo a jedna věta, co se tam stalo s otázkou, jestli je svět věčný. Varianta bez tažení: tlačítko Další zastávka a ovládání klávesnicí (šipky, Enter); čtečka obrazovky slyší zastávku a větu. Výřez mapy podle zastávek, ne podle období, aby na 390 px byl vidět Bagdád, Buchara i Paříž (bod 7 v Co rozhodnout po P6 a oddíl p podkladů). Pohyb knihy jde zastavit a s prefers-reduced-motion skočí rovnou na zastávku. Nic se neukládá, nebo jen to, kam student došel (rozhodni podle vzoru a napiš proč).
+2. Data: zastávky v YAML se schématem (src/data/ nebo props bloku, podle toho, co je v atlasu zvykem), místa z mista.yaml. Nová místa (bagdad, buchara, cordoba, fustat, toledo, pariz) přidej s id a souřadnicemi z podkladů, oddíl i; do commitu napiš, že celek 13 má pro Paříž použít id pariz. Postavy jen v textu (Filoponos, Hunajn, Gerard z Cremony) do dat nepřidávej. Věty zastávek projdi skillem atlas-psani (do 25 slov, bez strojových obratů).
+3. Ukázka v dílně, registrace v src/components/bloky/index.ts, testy v Playwrightu (tažení, klávesnice, varianta bez tažení, reduced motion, 390 a 1440 px), snímky ve světlém i tmavém režimu (node scripts/snimky-prvek.mjs); prohlédni je sám a oprav, co nesedí. Dotčené testy během práce, celé npm test jednou před posledním commitem.
+4. Do plánu celku 14 přidej oddíl Po K1 (co je hotové, nad čím jsi váhal, co šlo jinak), tabulka kroků: K1 hotovo s datem. Commit v celek-14, česky a stručně. Na GitHub nic neposílej.
+5. Pak se zastav a napiš mi krátce, co je hotové, co mám vidět v dílně (adresa), nad čím jsi váhal, a hotové zadání K2 s modelem a úsilím.
+```
