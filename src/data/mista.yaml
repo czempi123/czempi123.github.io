@@ -76,6 +76,15 @@
 - { id: babylon, nazev: Babylón, kde: "v Babylónu", dnes: "u Hilly, Irák", souradnice: [44.425, 32.537], pleiades: "893951" }
 - { id: javne, nazev: Javne, kde: "v Javne", dobovy: Iamneia, dnes: "Javne, Izrael", souradnice: [34.738, 31.876], pleiades: "687925" }
 
+# Středověk: Cesta knihy (celek 14, K1; souřadnice z Wikidat, docs/podklady/celek-14-data.md › i).
+# Córdoba je táž poloha jako antická Corduba (Seneca): středověký Averroes a Maimonides dostali vlastní id.
+- { id: bagdad, nazev: Bagdád, kde: "v Bagdádu", dnes: "Bagdád, Irák", souradnice: [44.366, 33.315] }
+- { id: buchara, nazev: Buchara, kde: "v Buchaře", dnes: "Buchara, Uzbekistán", souradnice: [64.429, 39.775] }
+- { id: cordoba, nazev: Córdoba, kde: "v Córdobě", dnes: "Córdoba, Španělsko", souradnice: [-4.780, 37.890] }
+- { id: fustat, nazev: Fustát, kde: "ve Fustátu", dnes: "Káhira, Egypt", souradnice: [31.238, 30.005] }
+- { id: toledo, nazev: Toledo, kde: "v Toledu", dnes: "Toledo, Španělsko", souradnice: [-4.033, 39.867] }
+- { id: pariz, nazev: Paříž, kde: "v Paříži", dnes: "Paříž, Francie", souradnice: [2.352, 48.857] }
+
 # Čína (okno „Mezitím jinde“)
 - { id: zou, nazev: Zou, kde: "v Zou", dnes: "Cou-čcheng, Šan-tung, Čína", souradnice: [116.97, 35.40] }
 - { id: lu, nazev: Lu, kde: "v Lu", dnes: "Čchü-fu, Šan-tung, Čína", souradnice: [116.99, 35.60], oblast: true }

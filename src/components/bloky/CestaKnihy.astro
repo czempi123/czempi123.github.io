@@ -1,0 +1,30 @@
+---
+// Cesta knihy (celek 14, K1): student táhne knihu po mapě ze zastávky na zastávku (nebo tlačítkem Další zastávka,
+// šipkami a Enterem). Na každé zastávce rok, kdo a věta, co se tam stalo s otázkou. Obsah je v
+// src/content/bloky/<id>.yaml (druh: cesta-knihy), výřez mapy podle zastávek dává src/lib/cesta-knihy-mapa.ts.
+// Ukládá se jen to, kam student došel (bez zápisu do deníku): odpověď tu žádná není.
+// Použití v MDX: <CestaKnihy id="cesta-knihy" />  (volitelně dal={{ href, text }})
+import Ostrov from '../ostrovy/CestaKnihy.svelte';
+import { mapaCestyKnihy, chybyCestyKnihy } from '../../lib/cesta-knihy-mapa';
+import { VYCHOZI_NADTITULKY } from '../../lib/nadtitulky';
+import { nactiBlok, kamDal } from './_kontrola';
+import type { Dal } from '../ostrovy/bloky-typy';
+
+interface Props { id: string; dal?: Dal }
+const { id, dal } = Astro.props;
+const blok = await nactiBlok(id, 'cesta-knihy', Astro.url.pathname);
+const chyby = chybyCestyKnihy(id, blok);
+if (chyby.length) throw new Error(chyby.join('\n'));
+const dalsi = await kamDal(Astro.url.pathname, dal ?? blok.dal);
+const proOstrov = {
+  obdobi: blok.obdobi,
+  nadtitulek: blok.nadtitulek ?? VYCHOZI_NADTITULKY.CestaKnihy,
+  nazev: blok.nazev ?? 'Cesta knihy',
+  scena: blok.scena,
+  otazka: blok.otazka,
+  kniha: blok.kniha,
+  zaver: blok.zaver,
+  ...mapaCestyKnihy(blok),
+};
+---
+<Ostrov client:visible id={id} blok={proOstrov} dal={dalsi} />

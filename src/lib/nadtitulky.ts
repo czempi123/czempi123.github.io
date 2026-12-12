@@ -23,6 +23,8 @@ export const VYCHOZI_NADTITULKY = {
   // Názorové formáty herny (K3) nemají správnou odpověď: vlastní slovo místo „Hra“.
   NajdiSlabeMisto: 'Tvůj škrt',
   KdoByToRekl: 'Dnešní věta',
+  // Cesta knihy (celek 14, K1): hračka na mapě, bez správné odpovědi.
+  CestaKnihy: 'Na cestách',
 } as const;
 
 export type BlokSNadtitulkem = keyof typeof VYCHOZI_NADTITULKY;

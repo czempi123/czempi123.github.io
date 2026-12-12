@@ -425,6 +425,20 @@ prameny:
   - { id: ushmm-holocaust, druh: encyklopedie, nazev: "Introduction to the Holocaust", dilo: "United States Holocaust Memorial Museum, Holocaust Encyclopedia", url: "https://encyclopedia.ushmm.org/content/en/article/introduction-to-the-holocaust", overeno: 2026-11-01, poznamka: "Četl nástroj WebFetch (P6N). Šest milionů evropských Židů, nacistický režim, jeho spojenci a kolaboranti, 1933–1945; šoa = hebrejsky katastrofa." }
   - { id: sep-maimonides, druh: encyklopedie, nazev: "Maimonides", autor: "Kenneth Seeskin", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/maimonides/", overeno: 2026-11-01, poznamka: "Córdoba 1138, Egypt 1166; Průvodce zbloudilých 1190 jako dopis studentovi, který neví, jestli následovat filozofii, nebo učení svého náboženství; zemřel 1204." }
   - { id: sep-buber, druh: encyklopedie, nazev: "Martin Buber", autor: "Michael Zank", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/buber/", overeno: 2026-11-01, poznamka: "Já a Ty (1923): Já–Ty a Já–Ono, setkání proti užívání, vztah i k Božímu Ty." }
+  # Celek 14, P6N (12. 12. 2026): stránka Islám (docs/podklady/islam.md). Britannica čtena ve vestavěném prohlížeči
+  # (curl a WebFetch ji nepustí); Korán v překladu I. Hrbka z Tanzil.net; hadís v angl. překladu M. Muhsina Khana.
+  - { id: koran-hrbek, druh: pramen, nazev: "Korán", autor: "přeložil Ivan Hrbek", dilo: "Odeon, Praha 1972 (2. vyd. 1991); text podle Tanzil.net, překlad cs.hrbek", url: "https://tanzil.net/trans/cs.hrbek", overeno: 2026-12-12, poznamka: "Čteno: súry 1; 2, 177, 183, 185, 256; 3, 97; 5, 32; 9, 40; 22, 39–40; 49, 13; 96, 1–5; 109; 112. Kontrolně angl. Sahih International (api.quran.com). Vydání podle katalogu SNK; Tanzil neříká, ze kterého vydání text je." }
+  - { id: buchari-zjeveni, druh: pramen, nazev: "Sahíh al-Buchárí, Kniha zjevení", autor: "al-Buchárí", dilo: "angl. M. Muhsin Khan (searchtruth.com)", url: "https://www.searchtruth.com/book_display.php?book=1&translator=1", overeno: 2026-12-12, poznamka: "Hadís 3, vypráví Áiša: jeskyně Hirá, anděl a „Čti!“, první verše súry 96, „Přikryj mě!“, Chadídžina odpověď, Varaka ibn Naufal (křesťan, psal evangelium hebrejským písmem, starý a slepý): tentýž posel jako u Mojžíše, lid tě vyžene." }
+  - { id: britannica-muhammad, druh: encyklopedie, nazev: "Muhammad", autor: "Nicolai Sinai", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Muhammad", overeno: 2026-12-12, poznamka: "Rev. 23. 11. 2026. Narozen asi 570 v Mekce, zemřel 8. 6. 632 v Medíně; podle tradice ve 25 letech pro Chadídžu vede zboží do Sýrie; zjevení ve 40 letech na hoře u Mekky, verše súry 96; uklidní ho Chadídža a Varaka; 18 měsíců po hidžře modlitba ke Kaabě místo k Jeruzalému; 630 vojsko na Mekku; 632 Pouť na rozloučenou." }
+  - { id: britannica-hijrah, druh: encyklopedie, nazev: "Hijrah", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/event/Hijrah-Islam", overeno: 2026-12-12, poznamka: "Odchod z Mekky do Jathribu (Medíny) 622 na pozvání, aby unikli pronásledování; Ústava Medíny; letopočet zavedl chalífa Umar 639, rok 1 od 1. muharramu = 16. 7. 622 juliánsky; Muhammad sám datoval podle jiných událostí." }
+  - { id: britannica-koran, druh: encyklopedie, nazev: "Qurʾān", autor: "Nicolai Sinai", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/Quran", overeno: 2026-12-12, poznamka: "Rev. 10. 12. 2026. Podle islámské víry seslán skrze Gabriela v Mekce a Medíně 610–632; qaraʾa = číst, přednášet; 114 súr zhruba od nejdelší; první súra v každé z pěti modliteb; pro muslimy doslovná Boží řeč; raná klasická arabština." }
+  - { id: britannica-pilire-islamu, druh: encyklopedie, nazev: "Pillars of Islam", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/Pillars-of-Islam", overeno: 2026-12-12, poznamka: "Rev. 15. 10. 2026. Šaháda („There is no god but God; Muhammad is the Prophet of God“), salát pětkrát denně podle Slunce s omytím, zakát (1/40 úspor nad hranicí), půst v ramadánu od svítání do západu s výjimkami, hadždž jednou za život, pokud dovolí zdraví a peníze; pět pilířů je hlavně sunnitské uspořádání." }
+  - { id: britannica-siite, druh: encyklopedie, nazev: "Shiʿi", autor: "Andrew J. Newman", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/Shii", overeno: 2026-12-12, poznamka: "Rev. 7. 12. 2026. Muhammad formálně nástupce neurčil; Alí, bratranec a zeť; volba Abú Bakra; Umar, Usmán, Alí; šía = strana; Alí zemřel 661; Husajn zabit u Karbaly v říjnu 680." }
+  - { id: britannica-sunnite, druh: encyklopedie, nazev: "Sunni", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/Sunni", overeno: 2026-12-12, poznamka: "Většina muslimů; uznávají první čtyři chalífy; většinou ve všech zemích kromě Íránu, Iráku, Ázerbájdžánu, Bahrajnu a možná Libanonu." }
+  - { id: britannica-baghdad, druh: encyklopedie, nazev: "Baghdad", autor: "Phebe A. Marr a další", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/place/Baghdad", overeno: 2026-12-12, poznamka: "Založen 762 jako hlavní město abbásovských chalífů; dalších 500 let nejvýznamnější kulturní středisko arabské a islámské civilizace." }
+  - { id: britannica-cordoba, druh: encyklopedie, nazev: "Córdoba", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/place/Cordoba-Spain", overeno: 2026-12-12, poznamka: "711 dobyta muslimy; 756 hlavní město Abd ar-Rahmána I. (Umajjovci); 929 chalífát; kolem roku 1000 asi 100 000 obyvatel; 1236 ji dobyl Ferdinand III." }
+  - { id: pew-muslimove-2025, druh: data, nazev: "How the Global Muslim Population Changed From 2010 to 2020", dilo: "Pew Research Center, 9. 6. 2025", url: "https://www.pewresearch.org/religion/2025/06/09/muslim-population-change/", overeno: 2026-12-12, poznamka: "Přes WebFetch. 2010: 1,7 miliardy (24 %), 2020: 2,0 miliardy (26 %)." }
+  - { id: pew-muslimove-2009, druh: data, nazev: "Mapping the Global Muslim Population", dilo: "Pew Research Center, 7. 10. 2009", url: "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population/", overeno: 2026-12-12, poznamka: "Přes WebFetch. Sunnité 87–90 %, šíité 10–13 % muslimů; čísla méně přesná než celkový počet." }
   # Větev antika-doplnky, krok T1 (1. 11. 2026). Řecké texty čteny v PerseusDL (staženy na Mac mimo repozitář),
   # rozbor v docs/podklady/antika-doplnky.md.
   - { id: aristoteles-metafyzika-i, druh: pramen, nazev: "Metafyzika I, 2–3", autor: Aristotelés, dilo: "Metaphysica, řecky W. D. Ross, angl. H. Tredennick (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0086/tlg025/tlg0086.tlg025.perseus-grc2.xml", overeno: 2026-11-01, poznamka: "Kdo žasne a neví si rady, má za to, že neví, proto je i milovník mýtů svým způsobem filozof (982b12–19). Thalés, zakladatel tohoto druhu filozofie, říká, že počátkem je voda, a země prý plave na vodě; důvod snad (ísós) pozorování, že výživa všeho je vlhká a semena mají vlhkou přirozenost (983b6–27); básníci a Ókeanos, Aristotelés neví, jestli je to mínění staré (983b27–984a3)." }
@@ -481,6 +495,15 @@ prameny:
   - { id: sep-ibn-rushd, druh: encyklopedie, nazev: "Ibn Rushd [Averroes]", autor: "Fouad Ben Ahmed", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/ibn-rushd/", overeno: 2026-12-02, poznamka: "Rev. 20. 8. 2025. Andaluský filozof, lékař a soudce (1126–1198), narozen v Córdobě v andaluské rodině; Almohadové v západním Maghrebu a Andalusii; vyhnanství v Luceně, smrt v Marrákeši. Pro popisek Al-Andalus." }
   - { id: sep-byzantine-philosophy, druh: encyklopedie, nazev: "Byzantine Philosophy", autor: "Katerina Ierodiakonou", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/byzantine-philosophy/", overeno: 2026-12-02, poznamka: "Filozofie v řečtině asi 730–1453, „raně byzantské“ období asi 330–730; Byzantská říše, císařské školy v Konstantinopoli. Pro popisek Byzantská říše." }
   - { id: sep-anselm, druh: encyklopedie, nazev: "Saint Anselm", autor: "Thomas Williams", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/anselm/", overeno: 2026-12-02, poznamka: "Z Aosty přes Burgundsko a Francii do Normandie (Bec, 1059); 1093 arcibiskup canterburský, v čele anglické církve. Pro popisek Anglie." }
+  # Cesta knihy (celek 14, K1; zastávky v docs/podklady/celek-14-data.md › f, ověřeno v P6). Poznámky doplní P7a
+  # z míst, která použijí profily; tady jen to, co nesou zastávky bloku.
+  - { id: sep-philoponus, druh: encyklopedie, nazev: "John Philoponus", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/philoponus/", overeno: 2026-12-12, poznamka: "Rev. 31. 1. 2026, přes WebFetch. Oddíl 3.1: roku 529, kdy Justinián ukončil pohanskou výuku filozofie v Athénách, vydal Filoponos podrobnou odpověď O věčnosti světa proti Proklovi; Proti Aristotelovi asi 530–534 (3.2)." }
+  - { id: sep-al-ghazali, druh: encyklopedie, nazev: "al-Ghazali", autor: "Frank Griffel", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/al-ghazali/", overeno: 2026-12-12, poznamka: "P6 celku 14: Nesoudržnost filozofů vydaná kolem 1095 v Bagdádu (oddíly 2 a 4); věčnost světa mezi třemi naukami, za které prohlásí filozofy za nevěřící; Filoponovy argumenty v arabské debatě od 9. století." }
+  - { id: sep-ibn-sina-metafyzika, druh: encyklopedie, nazev: "Ibn Sina's Metaphysics", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/ibn-sina-metaphysics/", overeno: 2026-12-12, poznamka: "P6 celku 14, oddíl 5.3: svět je podle Avicenny věčný, a přesto ve všem závislý na Bohu jako příčině (stvořený). Autory hesla ověří P7a." }
+  - { id: sep-condemnation-1277, druh: encyklopedie, nazev: "Condemnation of 1277", autor: "Hans Thijssen", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/condemnation/", overeno: 2026-12-12, poznamka: "Rev. 18. 12. 2023, přes WebFetch. Biskup Štěpán Tempier 7. 3. 1277 zakázal učit 219 filozofických a teologických tezí (oddíl 1); věčnost světa články 80–89 v Mandonnetově číslování (oddíl 3). Zákaz z roku 1210 heslo nemá." }
+  - { id: avicenna-autobiografie, druh: pramen, nazev: "Autobiografie", autor: Avicenna, dilo: "angl. A. J. Arberry, Avicenna on Theology (1951), s. 9–13", url: "https://archive.org/details/in.gov.ignca.7274", overeno: 2026-12-12, poznamka: "P6 celku 14: Metafyziku přečetl přes čtyřicetkrát, až ji uměl nazpaměť, a stejně nerozuměl; pomohla mu knížka al-Fárábího za čtyři dirhamy (s. 12–13)." }
+  - { id: marrakusi-mudzib, druh: pramen, nazev: "Kniha obdivuhodného (al-Mu'džib)", autor: "Abd al-Wáhid al-Marrákuší", dilo: "franc. E. Fagnan, Histoire des Almohades, Alžír 1893, s. 209–211", url: "https://archive.org/details/histoiredesalmo00margoog", overeno: 2026-12-12, poznamka: "P6 celku 14: chalífa Abú Jakúb Júsuf se Averroa zeptá, jestli je nebe věčné, nebo stvořené; Averroes se zalekne a zapírá, že by se filozofií zabýval. Vyprávěl to sám Averroes svému žákovi." }
+  - { id: maimonides-pruvodce, druh: pramen, nazev: "Průvodce zbloudilých", autor: Maimonides, dilo: "angl. M. Friedländer (1904); česky Průvodce tápajících, přel. A. Kříž", url: "https://www.gutenberg.org/ebooks/73584", overeno: 2026-12-12, poznamka: "P6 celku 14, II, 25: věčnost světa nebyla dokázána, proto není důvod vykládat Písmo obrazně a stvoření se drží doslova." }
   - { id: sep-abelard, druh: encyklopedie, nazev: "Peter Abelard", autor: "Peter King", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/abelard/", overeno: 2026-12-02, poznamka: "Přednášel v Melunu a Corbeilu, do Paříže se vrátil mezi 1108 a 1113; z Francie odešel po odsouzení. Pro popisek Francie." }
 
 citaty:
@@ -4461,6 +4484,50 @@ citaty:
       druh: vlastni
       podle: "latinský text C. D. Fishera (The Latin Library)"
     zdroj: tacitus-annales-krestane
+  # Celek 14, P6N: stránka Islám (docs/podklady/islam.md › f). Korán v překladu I. Hrbka.
+  - id: koran-96-1-5
+    tradice: islam
+    autor: Korán
+    dilo: "súra al-Alak"
+    misto: "96, 1–5"
+    cesky: "Přednášej ve jménu Pána svého, který stvořil, člověka z kapky přilnavé stvořil! Přednášej, vždyť Pán tvůj je nadmíru štědrý, ten, jenž naučil perem, naučil člověka, co ještě neznal."
+    preklad:
+      druh: publikovany
+      prekladatel: "Ivan Hrbek"
+      podle: "Odeon 1972; text podle Tanzil.net"
+    zdroj: koran-hrbek
+  - id: buchari-3-chadidza
+    tradice: islam
+    autor: Sahíh al-Buchárí
+    dilo: Kniha zjevení
+    misto: "hadís 3"
+    cesky: "Bůh tě nikdy neponíží. Jsi dobrý k příbuzným, pomáháš chudým a opuštěným, štědře hostíš hosty a stojíš při těch, které stihlo neštěstí."
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad M. Muhsina Khana („Allah will never disgrace you. You keep good relations with your Kith and kin, help the poor and the destitute, serve your guests generously and assist the deserving calamity-afflicted ones“)"
+    zdroj: buchari-zjeveni
+  - id: koran-1
+    tradice: islam
+    autor: Korán
+    dilo: "súra al-Fátiha"
+    misto: "1, 1–7"
+    cesky: "Ve jménu Boha milosrdného, slitovného. Chvála Bohu, Pánu lidstva veškerého, Milosrdnému, Slitovnému, vládci dne soudného! Tebe uctíváme a Tebe o pomoc žádáme, veď nás stezkou přímou, stezkou těch, jež zahrnuls milostí Svou, ne těch, na něž jsi rozhněván, ani těch, kdo v bludu jsou."
+    preklad:
+      druh: publikovany
+      prekladatel: "Ivan Hrbek"
+      podle: "Odeon 1972; text podle Tanzil.net"
+    zdroj: koran-hrbek
+  - id: koran-2-177
+    tradice: islam
+    autor: Korán
+    dilo: "súra al-Bakara"
+    misto: "2, 177"
+    cesky: "Zbožnost nespočívá v tom, že obracíte tváře své směrem k východu či západu, nýbrž zbožný je ten, kdo uvěřil v Boha … a rozdává z majetku svého … příbuzným, sirotkům, nuzným, po cestě (Boží) jdoucímu, žebrákům a na otroků vykoupení."
+    preklad:
+      druh: publikovany
+      prekladatel: "Ivan Hrbek"
+      podle: "Odeon 1972; text podle Tanzil.net; začátek verše s výpustkami"
+    zdroj: koran-hrbek
   # Větev antika-doplnky, krok T1 (1. 11. 2026): Co je filozofie?, období 1, směry, pokusy a otázky 2 a 8.
   - id: metafyzika-983b
     osoba: aristoteles
