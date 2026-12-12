@@ -1,0 +1,35 @@
+# Provedená zadání větve celek-14
+
+Zadání kroků v pořadí, jak proběhly. Plán větve je v `docs/plany/celek-14.md`.
+
+## Zadání P6: podklady (provedeno 12. 12. 2026)
+
+Opus 5.5 · high s vyhledáváním. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas), až vyplníš odpovědi; může běžet souběžně s kroky celků 12 a 13.
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-14 (větev celek-14). Hlavní kopie /Users/vojtechczempka/Atlas je na větvi celek-12 a worktree .claude/worktrees/celek-13 patří celku 13: na ně nesahej. Vzdálené souborové nástroje pod .claude/ nezapisují, piš přes device_bash; git potřebuje jednou povolení mazat. Úkol: krok P6 celku 14, podklady se skillem atlas-overeni. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. Ve worktree git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skill atlas-overeni a jeho reference, z docs/plany/celek-14.md body 1 až 6 s mými odpověďmi a toto zadání, z docs/plany/stredovek-obsah.md oddíly 2 (řádky Avicenna, Maimonides, Averroes, al-Ghazálí, al-Fárábí), 3 (celek 14), 4 (otázky 5, 7 a 9), 5, 6 a 8. Když odpovědi v repozitáři nejsou, vezmi je z projektu (celek-14.md). Vzor podkladového listu: jen tabulka obsahu a jeden oddíl z docs/podklady/celek-11.md.
+
+1. Podkladový list docs/podklady/celek-14.md (když přeroste 35 kB, rozděl ho podle oddílů). Ověř se zdroji, s českým překladem a místem v díle (český překlad dohledej; kde není, přelož sám a napiš to):
+   a) Averroes: data, místa s rolí a časem (Córdoba, Sevilla, Marrákeš, Lucena), chalífova otázka (kdo ji vypráví: al-Marrákuší podle Averroova žáka, role Ibn Tufajla, rok, přesná slova), komentáře k Aristotelovi, Rozhodné pojednání (Fasl al-maqál: filozofie a zjevení si neodporují, odporuje-li zdání, vykládej), spálení knih a vyhnanství 1195, návrat a smrt 1198.
+   b) al-Ghazálí: data a místa (Tús, Bagdád, Damašek, Jeruzalém), krize 1095 a Vysvobození z bludu, Nesoudržnost filozofů (tři body, ve kterých filozofové bludaří, věčnost světa, příčinnost a bavlna s ohněm), dvě stejné datle; Averroes, Nesoudržnost Nesoudržnosti: odpověď na věčnost světa a na bavlnu. Nejsilnější verze obou.
+   c) Maimonides: data a místa (Córdoba, Fez, Fustát), útěk před Almohady, lékař, Průvodce zbloudilých (úvodní dopis žákovi, II, 25 o věčnosti světa, I, 58 o tom, co o Bohu říct nelze); jestli a kdy četl Averroa (zdroj), Dva životy s Averroem.
+   d) Avicenna: data a místa (Afšana u Buchary, Buchara, Hamadán, Isfahán), Metafyzika čtyřicetkrát a al-Fárábího knížka (autobiografie, Džúzdžání), létající člověk (Kniha duše v Šifá, I, 1 a V, 7, přesné znění), nutně jsoucí (pro cestu 9 a otázku 9).
+   e) al-Fárábí: data, místa, „druhý učitel“, co ověřitelně dal Avicennovi.
+   f) Cesta knihy: zastávky Aristotelových spisů z Athén do Paříže s roky a lidmi (Dům moudrosti a Hunajn ibn Isháq, Buchara, Córdoba, Toledo a Gerard z Cremony nebo Michael Scotus, Paříž 1210 a 1277), co se na které zastávce stalo s otázkou věčnosti světa. Jen ověřené zastávky; návrh dat bloku (zastávka, místo z mista.yaml nebo nové, rok, kdo, věta).
+   g) Islám pro P6N stačí rozcestník zdrojů; podklady píše P6N. Hidžra 622 jako kotva se zdrojem.
+   h) Hlasy: Avicenna na otázce 5, Averroes a al-Ghazálí na otázce 7, Avicenna a Maimonides na otázce 9 (podle mé odpovědi 2): citát s místem a věta kdo a proč; každá možnost úvodního případu stránky má zastánce.
+   i) Vztahy se zdrojem a typem podle plánu (oddíl Mapa, čas a data); Avicenna a Maimonides → Tomáš.
+   j) Současný případ (dva zdroje, kterým věříš, si odporují; víra doma a hodina biologie) a nový případ pro Návrat; zastánci odpovědí ze všech Voleb.
+   k) Návrh cesty 36 krok po kroku (kostra mapa: vstup s chalífou, Cesta knihy, tři čtení jedné věty v Roztřiď, Spor al-Ghazálí × Averroes, Maimonides v textu, závěr jinou formou než cesty 10, 12 a 9), kontrola pravidel pestrosti 1, 5, 6 a 7; názvy kroků a první blok jiné než v cestě 1.
+   l) Návrh profilů Avicenny, Averroa a Maimonida (bez nálady, malé aktivity z dat podle pravidla 4), medailonků al-Ghazálího a al-Fárábího, stránky směru islámská filozofie a pokusu Létající člověk s časovačem.
+   m) Obrázky Avicenny, Averroa a Maimonida a podklad pro Cestu knihy: návrh se zdrojem a licencí. Nic nestahuj.
+   n) Odpovědi na sedm otázek kontroly kurikula (skills/atlas-obdobi/references/kontrola-kurikula.md); výstup RVP G dohledej v docs/plany/kurikulum.md.
+   o) Čtení očima věřícího muslima, žida, křesťana i nevěřícího: které obrazovky to potřebují a jak.
+   p) Co z oddílu 8 plánu období platí pro celek 14.
+
+2. Do plánu celku 14 přidej oddíl Po P6 (co je hotové, nad čím jsi váhal, co šlo jinak) a Co rozhodnout po P6 (obrázky, sporné prameny, změny rozpisu). Tabulka kroků: P6 hotovo s datem. Commit v celek-14, česky a stručně. Na GitHub nic neposílej.
+
+3. Pak se zastav a napiš mi krátce, co jsi ověřil, co se nedalo ověřit, co je k rozhodnutí a hotové zadání P6N a K1 s modelem a úsilím.
+```
