@@ -1,0 +1,210 @@
+---
+osoba: hildegarda
+nadtitulek: Představená, která psala, co vidí · Hildegardin profil
+titulek: Hildegarda z Bingenu
+pointa: Žena za zdí, kterou slyšelo celé Porýní.
+myslenka: "Hildegarda prožila mládí za zdí poustevny, a přesto se nebála zapsat, co vidí, a hájit zpěv, když jí ho zakázali."
+citat: hildegarda-dopis-221c
+# Podklad: docs/podklady/celek-12.md › e (život, dopis z Mohuče), i (profil obrazem), k (co patří kam).
+# Forma obrazem (pravidlo pestrosti 11): kapitoly stojí na obrazech (domov, plameny z iluminace, klášter nad Rýnem,
+# zavřená ústa); iluminace Sciviasu je v kapitole 02, deska nese mince (atribut čeká na schválení). Zvuk je odložený
+# (12. 11. 2026): hudba slovy. Scéna interdiktu patří profilu, hlas na otázce 10 jen cituje dopis (221C).
+kapitoly:
+  - cislo: "01"
+    kotva: domov
+    nazev: Domov
+    stav: hotovo
+    misto: bermersheim
+    rok: 1098
+  - cislo: "02"
+    kotva: plameny
+    nazev: Plameny
+    stav: hotovo
+    misto: disibodenberg
+    rok: 1141
+  - cislo: "03"
+    kotva: klaster-nad-rynem
+    nazev: Klášter nad Rýnem
+    stav: hotovo
+    misto: rupertsberg
+    rok: 1150
+  - cislo: "04"
+    kotva: zavrena-usta
+    nazev: Zavřená ústa
+    stav: hotovo
+    misto: rupertsberg
+    rok: 1178
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { KdoZilDriv, Odkryj, Pribeh } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+Roku 1178 přestaly sestry v klášteře na Rupertsbergu zpívat. Zakázali jim to kněží z Mohuče. Bohoslužby od té doby jen potichu čtou.
+
+Představené kláštera je osmdesát let. Zapsala svá vidění, psala o bylinách a nemocech, kázala ve městech po celém Porýní a složila desítky zpěvů. Teď píše kněžím do Mohuče dopis.
+
+Proč by někomu mělo tolik záležet na zpěvu? Hildegarda v tom dopise vysvětluje, co se v člověku děje, když slyší píseň:
+
+</div>
+
+<div class="ctenarsky"><Citat id="hildegarda-dopis-221c" velky /></div>
+
+<Kapitola cislo="01" kotva="domov" nazev="Domov">
+  <Fragment slot="titulek">Ve čtrnácti <em>za zdí.</em></Fragment>
+
+Hildegarda se narodila roku 1098 v Bermersheimu, vesnici v Porýní, do šlechtické rodiny. Domov opustila ve čtrnácti a už se do něj nevrátila.
+
+Na svátek Všech svatých roku 1112 odešla s mladou poustevnicí Juttou ze Sponheimu ke klášteru mnichů na Disibodenbergu. Uzavřely se tam v poustevně přistavěné ke klášteru. Říkalo se tomu, že se daly zazdít. Kdo se takhle uzavřel, měl zůstat uvnitř až do smrti.
+
+Kolem Jutty se brzy sešly další ženy. Když roku 1136 Jutta zemřela, zvolily si sestry za představenou Hildegardu. Bylo jí osmatřicet.
+
+*Co bys musel chtít, abys kvůli tomu opustil všechno, co znáš?*
+</Kapitola>
+
+<Kapitola cislo="02" kotva="plameny" nazev="Plameny">
+  <Fragment slot="titulek">Napiš, co <em>vidíš.</em></Fragment>
+
+Roku 1141, ve čtyřiceti třech letech, měla Hildegarda vidění. Přikázalo jí zapsat, co vidí. Žena, která skoro třicet let žila za zdí poustevny, měla najednou mluvit k celému světu.
+
+<Odkryj
+  id="hildegarda-videni"
+  otazka="Vidíš něco, co nikdo jiný nevidí, a cítíš, že to máš říct. Lidé tě ale můžou mít za blázna. Co uděláš?"
+  tlacitko="Porovnat s Hildegardou"
+  filozof="hildegarda"
+  modelove={[
+    { text: 'Řeknu to jen pár lidem, kterým věřím. Ať mi řeknou, jestli nejsem mimo.', komentar: 'Hledáš oporu, a to je moudré. Co když ti ti nejbližší neuvěří? Budeš pak mlčet?' },
+    { text: 'Nechám si to pro sebe. Za blázna mě mít nebudou.', komentar: 'Chráníš se, a to se dá pochopit. Ale jestli to bylo důležité, kdo se to pak dozví?' },
+  ]}
+  sebekontrola={[
+    'Napsal jsem, čeho se bojím, když promluvím, a čeho, když budu mlčet.',
+    'Vím, komu bych to řekl jako prvnímu, a proč právě jemu.',
+  ]}
+>
+
+Hildegarda začala psát. Na knize Scivias, česky Poznej cesty, pracovala skoro deset let. Pomáhal jí přitom jeden z mnichů.
+
+</Odkryj>
+
+<Pribeh id="hildegarda-plameny" osoba="hildegarda" obrazek="hildegarda-scivias" pomer="2 / 3" nadtitulek="Rupertsberg, 12. století" titulek="Plameny nad *hlavou*" popisek="Hildegarda přijímá vidění a zapisuje ho na voskovou tabulku, vedle ní písař. Iluminace Rupertsberského rukopisu Sciviasu, 12. století.">
+
+Takhle ji namalovali v jejím vlastním klášteře. Sedí s voskovou tabulkou na kolenou a z nebe jí do hlavy šlehají plameny. Ve dveřích vedle stojí mnich s knihou a dívá se.
+
+Malíř nekreslí zázrak, na který se lidé chodí dívat. Kreslí práci: vidění, které je potřeba zapsat.
+
+</Pribeh>
+
+Roku 1147 se o jejím psaní dozvěděl papež Evžen III. Dovolil jí psát dál a mluvit veřejně. Hildegarda toho využila.
+
+*Kdy podle tebe stojí za to říct nahlas něco, čemu ostatní nemusí uvěřit?*
+</Kapitola>
+
+<Kapitola cislo="03" kotva="klaster-nad-rynem" nazev="Klášter nad Rýnem">
+  <Fragment slot="titulek">Byliny, kázání, <em>zpěvy.</em></Fragment>
+
+Kolem roku 1150 odešla Hildegarda s asi dvaceti sestrami z Disibodenbergu. Na Rupertsbergu u Bingenu nad Rýnem založily vlastní klášter. O patnáct let později přibyl druhý, v Eibingenu na druhém břehu řeky.
+
+Psala o bylinách, o kamenech a o nemocech a o tom, jak je léčit. Vydávala se i na cesty a kázala ve městech: v Kolíně, v Trevíru, v Mohuči, v Bamberku a ve Würzburgu.
+
+A skládala zpěvy. Dochovalo se jich přes sedmdesát, i s nápěvy. K nim napsala hudební hru o ctnostech.
+
+*Proč by žena, která umí léčit a kázat, potřebovala ještě skládat písně?*
+</Kapitola>
+
+<Kapitola cislo="04" kotva="zavrena-usta" nazev="Zavřená ústa">
+  <Fragment slot="titulek">Než nám zavřete <em>ústa.</em></Fragment>
+
+Roku 1178 pochovaly sestry na klášterním hřbitově jednoho šlechtice. Kněží z Mohuče tvrdili, že zemřel vyloučený z církve. Přikázali ho vykopat ze hřbitova.
+
+<Odkryj
+  id="hildegarda-hrob"
+  otazka="Úřad ti přikáže udělat něco, o čem jsi přesvědčený, že je špatně. Když neposlechneš, potrestají všechny, za které odpovídáš. Co uděláš?"
+  tlacitko="Porovnat s Hildegardou"
+  filozof="hildegarda"
+  modelove={[
+    { text: 'Poslechnu. Nemůžu kvůli sobě trestat ostatní.', komentar: 'Myslíš na ty, za které odpovídáš. Co ale uděláš s tím, že víš, že je to špatně?' },
+    { text: 'Neposlechnu a ponesu následky.', komentar: 'Stojíš za tím, co víš. Následky ale ponesou i ostatní. Smíš rozhodnout za ně?' },
+  ]}
+  sebekontrola={[
+    'Napsal jsem, komu by uškodilo, kdybych poslechl, a komu, kdybych neposlechl.',
+    'Vím, jestli bych se zeptal i těch, kterých se trest týká.',
+  ]}
+>
+
+Hildegarda hrob nevykopala. Ten muž se podle ní před smrtí s církví smířil: vyzpovídal se, dostal pomazání i přijímání.
+
+</Odkryj>
+
+Kněží potrestali celý klášter. Sestry nesměly k přijímání a nesměly zpívat. Hildegarda to v dopise do Mohuče popisuje střízlivě:
+
+<Citat id="hildegarda-dopis-219d" />
+
+Pak ale přidá varování, které míří přímo na její soudce:
+
+<Citat id="hildegarda-dopis-221a" />
+
+Zákaz zrušili až krátce před její smrtí. Hildegarda zemřela 17. září 1179 na Rupertsbergu. Roku 2012 ji katolická církev prohlásila za svatou a za učitelku církve.
+
+*Kdy je správné neposlechnout? A kdo za to pak platí?*
+</Kapitola>
+
+<div class="ctenarsky"><KdoZilDriv a="hildegarda" b="boethius" druh="poradi" /></div>
+
+<DobaALide osoba={props.osoba}>
+
+Narodila se roku 1098 v Bermersheimu v Porýní. Skoro čtyřicet let žila v klášteře na Disibodenbergu, pak založila vlastní klášter na Rupertsbergu u Bingenu. Tam roku 1179 zemřela.
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Člověk">
+    <Fragment slot="titulek">Tělo je oděv <em>duše.</em></Fragment>
+
+Stačí se modlit v duchu? Proč by mělo záležet na tom, jestli zpíváš nahlas? Hildegarda v dopise do Mohuče odpovídá:
+
+<Citat id="hildegarda-dopis-221b" />
+
+Tělo pro ni není vězení, ze kterého by se duše chtěla dostat. Je to oděv, ve kterém duše zpívá. Kdo zakáže zpěv, umlčí podle ní kus člověka.
+
+*Je rozdíl, jestli si píseň jen pustíš, nebo ji sám zpíváš? V čem?*
+
+<MojeStanovisko client:visible id="hildegarda-telo" otazka="Potřebuje duše tělo, aby se mohla projevit? Napiš příklad ze svého života, který tvou odpověď podporuje." odkaz="/osobnost/hildegarda/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Umění">
+    <Fragment slot="titulek">Vzpomínka na <em>harmonii.</em></Fragment>
+
+Proč tě píseň dojme, i když se ti zrovna nic smutného neděje? Hildegarda odpovídá příběhem. Adam měl podle ní před pádem hlas jako andělé a o ten hlas přišel. Proroci pak vymysleli zpěvy a nástroje, aby si lidé vzpomněli, co ztratili.
+
+Proto člověk při písni vzdychne. Duše si vzpomíná na nebeskou harmonii, ze které je. Píseň ji nic nového neučí, jen jí připomíná, kým byla.
+
+Augustin by ji varoval. Co když nás píseň dojme víc než to, o čem se v ní zpívá?
+
+*Na co si vzpomeneš ty, když tě nějaká píseň dojme?*
+
+<MojeStanovisko client:visible id="hildegarda-pisen" otazka="Vyber píseň, která tě dojímá. Připomíná ti něco, jak tvrdí Hildegarda? Nebo tě dojímá z jiného důvodu?" odkaz="/osobnost/hildegarda/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="hildegarda-nahlas" nazev="Nahlas" odkaz="/osobnost/hildegarda/#zkus-to-zit">
+
+Týden si každý den jednou zazpívej nahlas, třeba jen pár řádků a třeba sám v pokoji. Nejde o to, jak to zní. Všimni si, jak se cítíš předtím a potom. Je rozdíl mezi písní, kterou posloucháš, a písní, kterou zpíváš?
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/otazka/proc-nas-neco-dojima/', nadtitulek: 'Velká otázka 10', text: 'Proč nás něco dojímá?' },
+  { href: '/osobnost/boethius/', nadtitulek: 'Profil', text: 'Boëthius: hudba, která naladí člověka jako strunu' },
+  { href: '/osobnost/augustin/', nadtitulek: 'Portrét', text: 'Augustin: zpěv, který dojímá víc, než chce' },
+  { href: '/cesta/kde-je-stesti-kdyz-o-vsechno-prijdu/', nadtitulek: 'Cesta', text: 'Kde je štěstí, když o všechno přijdu? Boëthius ve vězení' },
+  { href: '/nabozenstvi/krestanstvi/', nadtitulek: 'Náboženství', text: 'Křesťanství' },
+  { href: '/obdobi/stredovek/', nadtitulek: 'Období 3', text: 'Středověk' },
+]} />

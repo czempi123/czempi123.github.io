@@ -11,8 +11,8 @@ Celek 13 staví cestu 9 z katalogu (`docs/architektura.md`, Katalog cest): Ansel
 | P6 | Podklady: Anselm (scéna v Becu, Proslogion 2 až 4, Gaunilo a Anselmova odpověď), Tomáš (Summa I, q. 2, pět cest, odmítnutí důkazu z pojmu, vězení v Roccasecce, „sláma“ 1273), Ockham (břitva v jeho vlastních slovech, co rozum o Bohu dokázat neumí, univerzálie, útěk z Avignonu 1328), Avicenna jako třetí cesta, hlasy otázky 9 a hlas Ockhama na otázce 6, data, místa a vztahy, současný případ, zastánci, návrh cesty, profilů a portrétu, kontrola kurikula | Opus 5.5 · high s vyhledáváním, skill `atlas-overeni` | hotovo 10. 12. 2026 (`docs/podklady/celek-13.md` a dvě části) |
 | K1 | Blok Článek (námitka a odpověď): student nejdřív sám odpoví na námitku, pak odkryje Tomášovo „Naproti tomu“ a „Odpovídám“ a nakonec jeho odpověď na svou námitku; pro portrét Tomáše a jeden krok cesty; dílna, testy, snímky 390 a 1440 px ve světlém i tmavém režimu, klávesnice | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | hotovo 10. 12. 2026 (Po K1) |
 | K2 | Hračka Břitva (Ockham: student škrtá z vysvětlení předpoklady navíc a vidí, co z něj zbude; jde zastavit, autor ji vidí dřív, než je hotová), Slož argument podruhé s ostrovem (totéž znovu, vyměněná slova zvýrazněná; buď druhá instance, nebo volba v bloku, rozhodne K2), šablona stránky otázky 9 s cestou | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | hotovo 12. 12. 2026 (Po K2) |
-| Sloučení | Hlavní větev do `celek-13` po uzavření celku 12 (Boëthius, Dialog, Kolo Štěstěny a otázka 10 v datech a kódu) | Opus 5.5 · medium | na řadě (celek 12 uzavřený 11. 12. 2026; zadání níže) |
-| P7a | Anselm, Tomáš a Ockham do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi: [krestanstvi]`), profil Anselma, profil Ockhama, Mapa při čtení | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | čeká |
+| Sloučení | Hlavní větev do `celek-13` po uzavření celku 12 (Boëthius, Dialog, Kolo Štěstěny a otázka 10 v datech a kódu) | Opus 5.5 · medium | hotovo 12. 12. 2026 (Po Sloučení) |
+| P7a | Anselm, Tomáš a Ockham do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi: [krestanstvi]`), profil Anselma, profil Ockhama, Mapa při čtení | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | na řadě (zadání níže) |
 | P7b | Portrét Tomáše Akvinského ve formě námitky a odpovědi (blok Článek z K1), s hračkou a bez nálady stránky | Opus 5.5 · high se skilly `atlas-osobnost` a `atlas-psani` | čeká |
 | P8 | Cesta 9 se dvěma Slož argument, Najdi slabé místo, Břitvou a Sporem Anselm × Tomáš; stránka otázky 9 s hlasy; hlas Ockhama na otázce 6; odkaz z Co je náboženství? zpět; list pro učitele; celé `npm test` po hlasech | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | čeká |
 | R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; čtení očima věřícího i nevěřícího, kontrola kurikula a pravidel pestrosti, osa hlasů na 390 px | Opus 5.5 · high se skillem `atlas-revize` | čeká |
@@ -124,7 +124,7 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 5 ne.
 
 ## Hotová zadání
 
-Zadání P6, K1 a K2 jsou v `docs/plany/celek-13-zadani.md` (plán se tak vejde pod 35 kB pro Projekt).
+Zadání P6, K1, K2 a Sloučení jsou v `docs/plany/celek-13-zadani.md` (plán se tak vejde pod 35 kB pro Projekt).
 
 ## Po P6
 
@@ -210,18 +210,33 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 1 ne.
 
 **Co zůstává:** Břitva v kroku 6 a obě Slož argument v krocích 2 a 3 cesty 9 (P8), snímky na skutečné stránce; Najdi slabé místo s ostrovem (P8); hlasy otázky 9 (P8). Při sloučení se potkají `kresby.ts`, `bloky/index.ts`, dílna, `Kresba.svelte`, `zdroje.yaml`, `bloky-schema.ts`, `ctverec.spec.ts` (počet kreseb), `design.md` a `rozhodnuti.md`.
 
-## Zadání Sloučení
+## Po Sloučení
 
-Opus 5.5 · medium (high při sporných konfliktech). Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas). Celek 12 je uzavřený a sloučený do hlavní větve.
+**Hotovo (12. 12. 2026).** Hlavní větev (celek 12 sloučený v 790eeb5 a jeho Uzavření) je v `celek-13`, bez rebase a bez force. Konflikt měly všechny soubory, kde K1 a K2 přidaly blok nebo kresbu na stejné místo jako celek 12, celkem 14: `bloky/index.ts`, dílna bloků, `Kresba.svelte`, `bloky-schema.ts`, `denik.ts`, `nadtitulky.ts`, `skladatel.ts`, `slova-cesta.mjs`, `snimky-cesta.mjs`, `bloky.test.ts`, `ctverec.spec.ts`, `pruchod.spec.ts`, `design.md` a `rozhodnuti.md`. Všude zůstalo obojí:
+
+- **Bloky Článek a Dialog** vedle sebe: oba exporty, oba druhy ve schématu (`Blok` zná `BlokClanek` i `BlokDialog`), v deníku, nadtitulcích, skladateli a v seznamu druhů v `bloky.test.ts`; v dílně oddíl Článek před oddílem Dialog. Průchod cestou (`pruchod.spec.ts`, oba skripty snímků) umí oba bloky.
+- **Kresby Břitva a Kolo Štěstěny**: `kresby.ts` a `zdroje.yaml` se sloučily samy. Rám `Kresba.svelte` má pole `platno` (K2) i `tlacitkoPohybu` (Kolo Štěstěny). `ctverec.spec.ts` počítá 16 kreseb: 15 na plátně z SVG, Břitva z HTML, Kolo Štěstěny poslední.
+- **`design.md`**: v řádku Bloky do MDX přibyl `<Dialog id="…" />` k Článku a Břitvě. **`rozhodnuti.md`**: záznamy celku 13 (12. a 10. 12.) nad záznamy celku 12 (10., 9. a 8. 12.). `plan-vetve.md` se nepotkal, platí znění z hlavní větve.
+
+**Testy:** `npm run build`, celý vitest (1938) a `astro check` (0 chyb) prošly; Playwright po dvou dávkách (seznam přes awk) s `PW_PORT=4360` a `PW_BEZ_BUILDU=1`: 498 a 549, celkem 1047, nic nespadlo ani pod zátěží. Snímky Břitvy, obou Slož argument z cesty 9 a Kola Štěstěny z dílny na 390 a 1440 px ve světlém i tmavém režimu: `Claude outputs/slouceni-13/` (`vedle-sebe-390.jpg`, `vedle-sebe-1440-light.jpg`, `vedle-sebe-1440-dark.jpg`). Všechny čtyři se kreslí jako před sloučením.
+
+**Nad čím jsem váhal:** nic sporného. Řádek Bloky do MDX v `design.md` nezná Kolo Štěstěny ani v hlavní větvi; kresby tam stojí jen výběrem, nechal jsem to tak.
+
+**Co zůstává:** Body 1 až 5 v Co rozhodnout po P6 nemají odpověď; prázdná znamená souhlas, u bodu 1 (obrázky) ne. P7a proto profily staví bez obrázků Anselma a Ockhama, dokud autor licence neověří a stahování nepovolí. Větev `celek-14` přidává lidi do `lide.yaml` souběžně: při jejím sloučení se potká s P7a.
+
+## Zadání P7a
+
+Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani`. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas).
 
 ```text
-Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-13 (větev celek-13). Hlavní kopii /Users/vojtechczempka/Atlas ani worktree celek-14 neměň. Úkol: krok Sloučení celku 13, hlavní větev do celek-13. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-13 (větev celek-13). Hlavní kopii /Users/vojtechczempka/Atlas ani worktree celek-14 neměň. Úkol: krok P7a celku 13: Anselm z Canterbury, Tomáš Akvinský a Vilém Ockham do dat, profil Anselma a profil Ockhama s Mapou při čtení. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
 
-0. Ve worktree git status bez necommitnutých změn. Přečti CLAUDE.md, rozcestník docs/pouceni.md, v docs/plany/celek-13.md tabulku kroků, Po K2 a toto zadání.
-1. git merge main (bez rebase, bez force). Konflikty čekej v src/lib/kresby.ts (Kolo Štěstěny z celku 12 a Břitva: obě kresby zůstanou), src/components/bloky/index.ts, src/pages/dilna/bloky/index.mdx, src/components/ostrovy/Kresba.svelte (pole platno z K2), src/data/zdroje.yaml, src/lib/bloky-schema.ts, tests/e2e/ctverec.spec.ts (počet a názvy kreseb v dílně spočítej znovu), docs/design.md, docs/rozhodnuti.md a docs/plan-vetve.md. Nic z obou větví neztrať; kde nevíš, napiš to do Po Sloučení.
-2. Po sloučení npm run build, celý vitest, astro check a Playwright po dvou dávkách (seznam specs rozděl přes awk, ne split -n), s PW_PORT na volném portu (lsof) a PW_BEZ_BUILDU=1; průběžně hlas, kolik prošlo. Test, který spadne jen pod zátěží, pusť ještě jednou samotný a napiš to.
-3. Zkontroluj v dílně Břitvu, oba Slož argument z cesty 9 a Kolo Štěstěny vedle sebe (node scripts/snimky-prvek.mjs, 390 a 1440, světlý a tmavý).
-4. Do plánu celku 13 oddíl Po Sloučení, tabulka kroků: Sloučení hotovo s datem, a hotové zadání P7a. Commit sloučení česky a stručně v celek-13. Na GitHub nic neposílej.
-5. Pak se zastav a napiš mi krátce, co se potkalo a jak jsi to vyřešil, výsledek testů a hotové zadání P7a s modelem a úsilím.
+0. Ve worktree git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skilly atlas-data, atlas-osobnost a atlas-psani s referencemi, které jmenují pro data a profil, v docs/plany/celek-13.md tabulku kroků, oddíly Obsah větve › Profil Anselma, Profil Viléma Ockhama a Mapa, čas a data, Po P6, Co rozhodnout po P6, Po Sloučení a toto zadání. Z podkladů: docs/podklady/celek-13.md › a (Anselm) a zdroje, docs/podklady/celek-13-tomas-ockham.md › c (jen data Tomáše: roky, místa, vztahy) a › d (Ockham), docs/podklady/celek-13-cesta.md › i (návrh profilů) a › j (obrázky). Vzor: profil Boëthia nebo Hildegardy z celku 12 (jeden), jen části, které potřebuješ.
+
+1. Data: Anselm, Tomáš a Ockham do src/data/lide.yaml (souhlas s osobami z Kostry, docs/rozhodnuti.md 29. 11. 2026; nabozenstvi: [krestanstvi], směr, věty kdo a proč), místa s rolí a časem do mista.yaml (Anselm: Aosta, Bec, Canterbury, exil v Lyonu a Římě; Tomáš: Roccasecca, Monte Cassino, Neapol, Kolín, Paříž, Orvieto, Fossanova; Ockham: Ockham, Oxford, Avignon, Pisa, Mnichov), události ze životů (druh: zivot: Proslogion v Becu, Tomášova „sláma“ 1273, útěk z Avignonu 1328), vztahy se zdrojem do vztahy.yaml (Augustin → Anselm vliv textem, Boëthius → Anselm slabý s opatrnou poznámkou, Boëthius → Tomáš, Aristotelés → Tomáš, Anselm → Tomáš polemika), citáty s dílem, místem a překladem do zdroje.yaml. Avicenna a Maimonides do dat nepřijdou (celek 14). Ockham v Avignonu nebyl vězněn ani odsouzen (Po P6). Hned po přidání osob celé npm test: nové osoby mění otazka.spec.ts, hlavičky a katalog hodin.
+2. Profil Anselma a profil Ockhama se skillem atlas-osobnost a atlas-psani: příběh scénou, myšlenky s vlastním pokusem, Mapa při čtení, malá aktivita z dat podle pravidla 4 (návrh v Po P6 › Nad čím jsem váhal; u Anselma a Ockhama různá). Scéna v Becu a Břitva patří cestě: profil je vypráví kratší a na cestu odkáže. Ockhamova břitva jen v jeho vlastních slovech (Summa logiky I, 12). Tomáš dostane v P7a jen data; portrét je P7b.
+3. Obrázky: Anselma a Ockhama nestahuj, licence nejsou ověřené (Co rozhodnout po P6, bod 1). Profil musí stát i bez obrázku; kdyby obrázek chyběl nápadně, napiš to do Po P7a.
+4. Testy: dotčené vitest a Playwright (profily na 390 a 1440 px ve světlém i tmavém režimu s axe, Mapa při čtení, klávesnice), na konci celé npm test; Playwright s PW_PORT na volném portu (lsof) a PW_BEZ_BUILDU=1 po npm run build. Snímky profilů node scripts/snimky-listy.mjs.
+5. Do plánu celku 13 oddíl Po P7a, tabulka kroků: P7a hotovo s datem, a hotové zadání P7b (zadání P7a přesuň do docs/plany/celek-13-zadani.md, plán drž pod 35 kB). Commit v celek-13, česky a stručně. Na GitHub nic neposílej.
+6. Pak se zastav a napiš mi krátce, co je hotové, odkaz na snímky, nad čím jsi váhal a hotové zadání P7b s modelem a úsilím.
 ```
-

@@ -1,13 +1,14 @@
 ---
 // Odpovědi myslitelů na úvodní případ stránky velké otázky: karty vedle sebe (telefon pod sebou, od 700 px 2 sloupce),
-// razítko, jméno a jedna až dvě věty (K6: ležící listy, každý jinak natočený). Každá karta vede na rozvinutí téže osoby na časové ose (#hlas-<osoba>).
+// razítko, jméno, možnost úvodního případu, kterou drží (stránka s možnostmi), a jedna až dvě věty (K6: ležící listy, každý jinak natočený). Každá karta vede na rozvinutí téže osoby na časové ose (#hlas-<osoba>).
 import type { TOsoba } from '../../lib/schema';
 import RazitkoCloveka from '../ui/RazitkoCloveka.astro';
 import Ikona from '../ui/Ikona.astro';
 import { radek } from '../../lib/bloky';
 
 interface Props {
-  hlasy: { osoba: TOsoba; odpoved: string }[];
+  /** drzi: možnosti úvodního případu, které myslitel drží (stránka s možnostmi; jinak prázdné) */
+  hlasy: { osoba: TOsoba; odpoved: string; drzi?: string[] }[];
 }
 const { hlasy } = Astro.props;
 ---
@@ -19,6 +20,7 @@ const { hlasy } = Astro.props;
           <RazitkoCloveka osoba={h.osoba} velikost={64} />
           <span class="odpoved__jmeno t-ovladani-l">{h.osoba.jmeno}</span>
         </span>
+        {h.drzi?.length ? <span class="odpoved__drzi">{h.drzi.map((m) => <span class="odpoved__moznost" set:html={radek(`„${m}“`)} />)}</span> : null}
         <span class="odpoved__text" set:html={radek(h.odpoved)} />
         <span class="odpoved__dal cin">Proč takhle? <Ikona id="dal" velikost={16} /></span>
       </a>
@@ -44,6 +46,9 @@ const { hlasy } = Astro.props;
   .odpoved__jmeno { font-weight: 600; }
   .odpoved__text { font-family: var(--font-serif); font-size: var(--fs-text); line-height: 1.5; }
   .odpoved__dal { margin-top: auto; }
+  /* Možnost úvodního případu, kterou myslitel drží: rukou studenta, jako by ji tam připsal ke jménu. */
+  .odpoved__drzi { display: grid; gap: var(--s-1); }
+  .odpoved__moznost { font-family: var(--font-ruka); font-size: var(--fs-listek); line-height: 1.3; color: var(--ruka); }
   @media (min-width: 700px) {
     .odpovedi { grid-template-columns: 1fr 1fr; }
   }

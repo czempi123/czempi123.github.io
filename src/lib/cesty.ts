@@ -25,7 +25,8 @@ export function krokZAdresy(cesta: string): { slug: string; n: number } | null {
 }
 
 /** Bloky, které po odpovědi zapisují do deníku; jen takový může být začátkem cesty. */
-const BLOKY_SE_ZAPISEM = 'Volba|Odkryj|Roztrid|ZmenJednuVec|Spor|SlozArgument';
+// Dialog jen s uzlem ukladat: true (celek 12: odpověď na „Co je člověk?“); hlídá ZaverCesty.astro.
+const BLOKY_SE_ZAPISEM = 'Volba|Odkryj|Roztrid|ZmenJednuVec|Spor|SlozArgument|Dialog';
 
 export interface ZacatekCesty {
   /** krok, ve kterém blok stojí */
@@ -44,7 +45,7 @@ export function zacatekCesty<T extends KrokInfo & { body?: string }>(kroky: T[],
   const k = serazene.find((x) => vzor.test(x.body ?? ''));
   if (!k) {
     throw new Error(
-      `Cesta „${slug}“: blok „${zacatek}“ z pole zacatek nestojí v žádném jejím kroku, nebo do deníku nic nezapisuje (smí to být Volba, Odkryj, Roztřiď, Změň jednu věc nebo Spor).`,
+      `Cesta „${slug}“: blok „${zacatek}“ z pole zacatek nestojí v žádném jejím kroku, nebo do deníku nic nezapisuje (smí to být Volba, Odkryj, Roztřiď, Změň jednu věc, Spor, Slož argument nebo Dialog s uloženým uzlem).`,
     );
   }
   if (k.krok === serazene.length) throw new Error(`Cesta „${slug}“: blok „${zacatek}“ stojí až v posledním kroku; začátek cesty musí být dřív.`);

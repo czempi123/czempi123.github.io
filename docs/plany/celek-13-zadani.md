@@ -63,3 +63,18 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
 5. Do plánu celku 13 oddíl Po K2, tabulka kroků: K2 hotovo s datem, a hotové zadání dalšího kroku (Sloučení, je-li celek 12 uzavřený, jinak co může jít dřív). Commit v celek-13, česky a stručně. Na GitHub nic neposílej.
 6. Pak se zastav a napiš mi krátce, co je hotové, odkaz na snímky, co je k rozhodnutí a hotové zadání dalšího kroku s modelem a úsilím.
 ```
+
+## Zadání Sloučení
+
+Opus 5.5 · medium (high při sporných konfliktech). Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas). Celek 12 je uzavřený a sloučený do hlavní větve.
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-13 (větev celek-13). Hlavní kopii /Users/vojtechczempka/Atlas ani worktree celek-14 neměň. Úkol: krok Sloučení celku 13, hlavní větev do celek-13. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. Ve worktree git status bez necommitnutých změn. Přečti CLAUDE.md, rozcestník docs/pouceni.md, v docs/plany/celek-13.md tabulku kroků, Po K2 a toto zadání.
+1. git merge main (bez rebase, bez force). Konflikty čekej v src/lib/kresby.ts (Kolo Štěstěny z celku 12 a Břitva: obě kresby zůstanou), src/components/bloky/index.ts, src/pages/dilna/bloky/index.mdx, src/components/ostrovy/Kresba.svelte (pole platno z K2), src/data/zdroje.yaml, src/lib/bloky-schema.ts, tests/e2e/ctverec.spec.ts (počet a názvy kreseb v dílně spočítej znovu), docs/design.md, docs/rozhodnuti.md a docs/plan-vetve.md. Nic z obou větví neztrať; kde nevíš, napiš to do Po Sloučení.
+2. Po sloučení npm run build, celý vitest, astro check a Playwright po dvou dávkách (seznam specs rozděl přes awk, ne split -n), s PW_PORT na volném portu (lsof) a PW_BEZ_BUILDU=1; průběžně hlas, kolik prošlo. Test, který spadne jen pod zátěží, pusť ještě jednou samotný a napiš to.
+3. Zkontroluj v dílně Břitvu, oba Slož argument z cesty 9 a Kolo Štěstěny vedle sebe (node scripts/snimky-prvek.mjs, 390 a 1440, světlý a tmavý).
+4. Do plánu celku 13 oddíl Po Sloučení, tabulka kroků: Sloučení hotovo s datem, a hotové zadání P7a. Commit sloučení česky a stručně v celek-13. Na GitHub nic neposílej.
+5. Pak se zastav a napiš mi krátce, co se potkalo a jak jsi to vyřešil, výsledek testů a hotové zadání P7a s modelem a úsilím.
+```

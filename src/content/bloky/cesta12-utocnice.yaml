@@ -1,0 +1,29 @@
+# Volba · cesta 12, krok 6: hlavní současný případ (podklady celek-12 › g, Návrh hlavního případu; autor 7. 12. 2026).
+# Ptá se na útočnici, ne na studenta: vlastní ztrátu má až další blok bez ukládání. Žádná vazba neříká „nebylo to
+# tvoje“ o lidech a žádná neslibuje, že bude líp. Zastánci v kroku 7: A Aristotelés (EN I, 8–10), B Filozofie (kotvy
+# II, 4; přátelé II, 8), C Boëthius (II, 4), D Aristotelés (vojevůdce a švec, EN I, 10, 1101a1–6; revize R, nález 1).
+druh: volba
+obdobi: 3
+otazka: Co jí zůstalo?
+moznosti:
+  - text: Nic, co by se dalo nahradit.
+    tah: vzít ztrátu vážně
+    zpetna: >-
+      Tak to nejspíš v první chvíli vidí i ona, a Aristotelés by jí rozuměl: sport byl kus jejího dobrého života,
+      ne kulisa. Boëthius by se zeptal na jednu věc. Přišla s kolenem i o to, co se na hřišti naučila?
+  - text: Rodina a kamarádi, kteří s ní zůstali.
+    tah: hledat kotvy
+    zpetna: >-
+      Tohle by Filozofie nazvala kotvami: lidi, kteří zůstanou, i když klub přestane psát. Nepřízeň podle ní ukáže,
+      kdo jsou věrní přátelé. Kdo z jejího týmu za ní přijde, i když už spolu nebudou hrát?
+  - text: "Co se naučila: vstávat po prohře, dřít, hrát za ostatní."
+    tah: hledat v sobě
+    zpetna: >-
+      Tohle je nejblíž Boëthiovi: co má v sobě, jí koleno nevezme. Aristotelés by namítl, že taková síla potřebuje
+      místo, kde se ukáže. Kde ji teď může použít, když ne na hřišti?
+  - text: Šance začít něco jiného.
+    tah: dívat se dopředu
+    zpetna: >-
+      Tady by ti dal za pravdu Aristotelés: dobrý člověk udělá z toho, co mu zbylo, to nejlepší. Boëthius by se
+      zeptal, na čem to nové bude stát. Co si z hřiště vezme s sebou, až začne jinde?
+zdroje: [boethius-utecha, aristoteles-etika-stesti]

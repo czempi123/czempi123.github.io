@@ -450,7 +450,7 @@ test('portréty Epiktéta a Marca Aurelia vedou na cestu 5 a na stránku otázky
   await expect(page.locator('#marcus-aurelius .karta__cesta')).toHaveText(['Cesta: Co mám ve svých rukou?', 'Cesta: Kam mi mizí čas?']);
 });
 
-test('otázka 3: fotografie třídy, pět hlasů, které se poznají, a cesta 8', async ({ page }) => {
+test('otázka 3: fotografie třídy, šest hlasů, které se poznají, a cesta 8', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/otazka/ma-zivot-smysl/');
@@ -459,7 +459,7 @@ test('otázka 3: fotografie třídy, pět hlasů, které se poznají, a cesta 8'
   // Úvod je věc, kterou má student v ruce: cizí životy, ne jeho vlastní. Končí otázkami.
   const uvod = page.locator('.uvod');
   await expect(uvod).toContainText('fotografii školní třídy z roku 1926');
-  await expect(uvod).not.toContainText(/Platón|Aristotel|Epikúr|Senec|Epiktét/);
+  await expect(uvod).not.toContainText(/Platón|Aristotel|Epikúr|Senec|Epiktét|Boëthi/);
   await expect(uvod).not.toContainText(/po tobě|na tebe|tvůj život|tvoje smrt|vzpomene/i);
   await expect(uvod.locator('p').last()).toHaveText('Byl jejich život k něčemu? A podle čeho bys to poznal?');
   // Antičtí autoři se takhle neptali a stránka jim tu otázku do úst nevkládá.
@@ -473,9 +473,9 @@ test('otázka 3: fotografie třídy, pět hlasů, které se poznají, a cesta 8'
   await page.keyboard.press('Enter');
   await expect(page.locator('#ma-zivot-smysl-hlasy-nadpis')).toBeFocused();
   await expect(page.locator('#ma-zivot-smysl-hlasy-nadpis')).toHaveText('Byl jejich život k něčemu?');
-  await expect(page.locator('#ma-zivot-smysl-po .t-nadtitulek').first()).toHaveText('Tentýž případ, pět odpovědí');
-  // Pořadí podle narození.
-  const JMENA = ['Platón', 'Aristotelés', 'Epikúros', 'Seneca', 'Epiktétos'];
+  await expect(page.locator('#ma-zivot-smysl-po .t-nadtitulek').first()).toHaveText('Tentýž případ, šest odpovědí');
+  // Pořadí podle narození; Boëthius přibyl v celku 12 (P8).
+  const JMENA = ['Platón', 'Aristotelés', 'Epikúros', 'Seneca', 'Epiktétos', 'Boëthius'];
   await expect(page.locator('.odpoved__jmeno')).toHaveText(JMENA);
   const odpovedi = page.locator('.odpoved');
   // Každý hlas se pozná: nesmrtelná duše, to nejlepší v člověku, plný život bez přídavku, mysl místo let, divák světa.
@@ -486,7 +486,8 @@ test('otázka 3: fotografie třídy, pět hlasů, které se poznají, a cesta 8'
   await expect(odpovedi.nth(2)).toContainText('Další roky by jim nepřidaly nic');
   await expect(odpovedi.nth(3)).toContainText('Nepočítej jim roky.');
   await expect(odpovedi.nth(4)).toContainText('aby se dívaly na svět a rozuměly tomu, co vidí');
-  for (let i = 0; i < 5; i++) {
+  await expect(odpovedi.nth(5)).toContainText('slávu rozdává a bere Štěstěna');
+  for (let i = 0; i < 6; i++) {
     const vet = (await odpovedi.nth(i).locator('.odpoved__text').innerText()).split(/(?<=[.?!])\s+/).length;
     expect(vet).toBeLessThanOrEqual(2);
   }
@@ -494,9 +495,9 @@ test('otázka 3: fotografie třídy, pět hlasů, které se poznají, a cesta 8'
   await expect(page.locator('#ma-zivot-smysl-po .odpovedi')).not.toContainText(/smysl/i);
   for (const hlas of await page.locator('.hlas').all()) await expect(hlas).not.toContainText(/smysl/i);
   await expect(page.locator('.hlas__jmeno')).toHaveText(JMENA);
-  // Všech pět má vlastní stránku.
+  // Všech šest má vlastní stránku.
   await expect(page.locator('.hlas__jmeno a')).toHaveText(JMENA);
-  await expect(page.locator('.hlas .citat')).toHaveCount(5);
+  await expect(page.locator('.hlas .citat')).toHaveCount(6);
   await expect(page.locator('#hlas-platon .citat')).toContainText('Je-li duše nesmrtelná');
   await expect(page.locator('#hlas-platon')).toContainText('Říká to s výhradou');
   await expect(page.locator('#hlas-aristoteles .citat')).toContainText('podle toho nejlepšího, co v nás je');
@@ -505,9 +506,12 @@ test('otázka 3: fotografie třídy, pět hlasů, které se poznají, a cesta 8'
   await expect(page.locator('#hlas-epiktetos .citat')).toContainText('jako diváka sebe i svých děl');
   // Hlasy tu říkají něco jiného než na stránkách otázek 1 a 4; co nese cesta 8 a portrét, se neopakuje.
   for (const cast of ['.odpovedi', '.hlas']) for (const e of await page.locator(`#ma-zivot-smysl-po ${cast}`).all()) await expect(e).not.toContainText(/kdo komu slouží|hrnek sýra|netýká|zrcadl|lamp|bez hradeb|Lucreti|Plútarch|Paulin|vynucen/i);
-  await expect(page.locator('.cesta-karta')).toHaveCount(2);
+  await expect(page.locator('#hlas-boethius .citat')).toContainText('Útěcha');
+  // Cesty k otázce 3: cesta 8, cesta 12 (celek 12) a cesta 33.
+  await expect(page.locator('.cesta-karta')).toHaveCount(3);
   await expect(page.locator('.cesta-karta').first()).toHaveAttribute('href', '/cesta/proc-se-bat-smrti/');
-  await expect(page.locator('.cesta-karta').nth(1)).toHaveAttribute('href', '/cesta/co-kdyz-prijde-to-nejhorsi/');
+  await expect(page.locator('.cesta-karta').nth(1)).toHaveAttribute('href', '/cesta/kde-je-stesti-kdyz-o-vsechno-prijdu/');
+  await expect(page.locator('.cesta-karta').nth(2)).toHaveAttribute('href', '/cesta/co-kdyz-prijde-to-nejhorsi/');
   await axe(page);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
@@ -520,7 +524,7 @@ test('cesta 8 a otázka 3 jsou dosažitelné z profilů Seneky a Epikúra, z př
   await page.goto('/osobnost/epikuros/');
   await expect(page.locator('.vstupy-osoby a')).toHaveText([/Cesta[\s\S]*Kolik je dost\?/, /Cesta[\s\S]*Proč se bát smrti\?/, /Velká otázka 1\s*Jak mám žít\?/, /Velká otázka 3\s*Má život smysl\?/, /Velká otázka 2\s*Co je správné a co dlužím druhým\?/, /Velká otázka 4\s*Jsem svobodný\?/, /Velká otázka 5\s*Kdo vlastně jsem\?/, /Velká otázka 7\s*Jak poznám, co je pravda\?/, /Velká otázka 8\s*Jak spolu máme žít\?/]);
   await page.goto('/otazky/');
-  await expect(page.locator('#ma-zivot-smysl .cesta')).toHaveText([/Cesta\s*Proč se bát smrti\?/, /Cesta\s*Co když přijde to nejhorší\?/]);
+  await expect(page.locator('#ma-zivot-smysl .cesta')).toHaveText([/Cesta\s*Proč se bát smrti\?/, /Cesta\s*Kde je štěstí, když o všechno přijdu\?/, /Cesta\s*Co když přijde to nejhorší\?/]);
   await expect(page.locator('#ma-zivot-smysl a[href="/otazka/ma-zivot-smysl/"]')).toHaveCount(1);
   await page.goto('/lide/');
   await expect(page.locator('#seneca .karta__cesta')).toHaveText(['Cesta: Proč se bát smrti?', 'Cesta: Co když přijde to nejhorší?', 'Cesta: Kam mi mizí čas?']);

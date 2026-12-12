@@ -1,0 +1,27 @@
+# Dialog · cesta 12, krok 4 (první část, před kresbou Kolo Štěstěny): Štěstěna mluví (podklady celek-12 › b, Osnova,
+# uzel 4.1; Útěcha II, 1–2 a II, 4; č. 15, 16, 19). Filozofie Štěstěnu přeruší u lidí: „nebylo to tvoje“ v Útěše míří
+# na bohatství a pocty, nikdy na lidi (podklady › g). Citát č. 15 (utecha-ii-2-stestena) u volby a), č. 16
+# (utecha-ii-2-hra) jako návrat. Citlivý uzel: nic se neukládá.
+druh: dialog
+obdobi: 3
+zdroje: [boethius-utecha]
+otazka: Co ti Štěstěna vzala?
+uzly:
+  - id: stestena
+    mluvci: Štěstěna
+    scena: Filozofie promluví jiným hlasem. Teď mluví Štěstěna.
+    replika: { text: "Jakou křivdu jsem ti udělala? Které tvé statky jsem ti vzala?", misto: "Útěcha filozofií II, 2" }
+    volby:
+      - text: Úřad a pocty.
+        odpoved: { text: "Bohatství, pocty a všechno takové patří mně. Služebné znají svou paní: přicházejí se mnou a se mnou odcházejí.", misto: "Útěcha filozofií II, 2" }
+      - text: Majetek.
+        odpoved: Ten jsi dostal ode mě. Užíval jsi cizí, a teď naříkáš, jako bys přišel o své.
+        proc: Tak se Štěstěna hájí v II, 2.
+      - text: Dobré jméno.
+        odpoved: Chválili tě, dokud jsi stál nahoře. I to přišlo se mnou.
+        proc: Pocty a slávu počítá Štěstěna ke svému (II, 2).
+      - text: Lidi, které mám rád.
+        mluvci: Filozofie
+        odpoved: Ty ti nevzala. Tvůj tchán žije, tvá žena žije, oba tví synové žijí. Kotvy pevně drží.
+        proc: V Útěše Štěstěna nikdy netvrdí, že lidé byli její. Filozofie je nazve kotvami (II, 4).
+    navrat: { text: "Točím kolem a baví mě obracet nejnižší nahoru a nejvyšší dolů. Vylez nahoru, jestli chceš. Jen s podmínkou, že to nebudeš mít za křivdu, až tě má hra pošle zase dolů.", misto: "Útěcha filozofií II, 2" }

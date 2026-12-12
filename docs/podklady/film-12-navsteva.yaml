@@ -1,0 +1,90 @@
+# NEPOUŽITO: filmy zrušené 9. 12. 2026 (docs/rozhodnuti.md); blok se do atlasu nevkládá.
+# NÁVRH bloku Video pro cestu 12 (krok V větve celek-12). Až bude id videa: doplnit youtube a délky, přesunout do
+# src/content/bloky/boethius-navsteva.yaml, náhledy do public/video/ a zdroje.yaml › obrazky; prameny boethius-utecha
+# a sep-boethius zapíše P7 (docs/podklady/celek-12.md › j). Texty stojí na docs/podklady/film-12-navsteva.md (d Scénář,
+# e Volba). Video slovy přepisuje titulky ve videu slovo od slova: změna titulku ve videu = změna tady.
+# Použití v MDX: <Video id="boethius-navsteva" />
+druh: video
+obdobi: 3
+nadtitulek: Film o dvou částech
+nazev: Návštěva
+zdroje: [boethius-utecha, sep-boethius]
+casti:
+  - youtube: ""
+    delka: 58.5
+    titulek: Návštěva, část 1
+    nahled: boethius-navsteva-1
+    slovy:
+      - obraz: "Černobílé výstřižky, barevné je jen zlato. Do černé desky se vyřezává název Návštěva a pod ním zlatá mince."
+        titulek: "Útěcha filozofií, kniha I"
+      - obraz: "Z domu se sloupy vycházejí dva mladí muži ve slavnostních tógách. Kolem nich stojí dav senátorů a lidu."
+        titulek: "Řím, roku 522. Oba Boëthiovi synové se týž den stali konzuly."
+      - obraz: "Kurie. Synové sedí na zlatých křeslech, otec stojí a mluví se zvednutou rukou."
+        titulek: "Otec pronesl v senátu řeč na počest krále."
+      - obraz: "Cirk. Otec stojí na tribuně mezi syny a nad davem letí zlaté mince."
+        titulek: "V cirku stál mezi nimi a rozdával lidu dary. Málokdo v Římě byl tehdy šťastnější."
+      - obraz: "Střih do tmy. Malá místnost s lůžkem a úzkým oknem, na lůžku sedí sám tentýž muž."
+        titulek: "O dva roky později sedí ve vězení u Pavie. Odsoudili ho, aniž ho vyslechli."
+      - obraz: "Muž píše rydlem do voskové tabulky. Kolem lůžka se k němu sklánějí ženské postavy."
+        titulek: "Boëthius napsal, že tam skládal smutné písně a Múzy mu je diktovaly."
+      - obraz: "Detail tabulky. Písmo se rozmaže, jako by na ni kápla slza."
+        citat: true
+      - obraz: "Prázdná černá plocha, uprostřed jen lůžko."
+        titulek: "Co mu ve vězení zůstalo?"
+    citat:
+      bezOsoby: true
+      autor: Boëthius
+      dilo: Útěcha filozofií
+      misto: "I, báseň 1, 21–22"
+      cesky: "Proč jste mě, přátelé, tolikrát nazývali šťastným? Kdo padl, nestál pevně."
+      original: "Quid me felicem totiens iactastis, amici? / Qui cecidit, stabili non erat ille gradu."
+      preklad:
+        druh: vlastni
+        podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+      zdroj: boethius-utecha
+  - youtube: ""
+    delka: 57
+    titulek: Návštěva, část 2
+    nahled: boethius-navsteva-2
+    slovy:
+      - obraz: "Nad lůžkem se zjeví žena v barevném rouchu. Roste, až hlavou projde stropem a zmizí v nebi."
+        titulek: "Boëthius napsal, že se nad ním zjevila žena. Někdy byla jako člověk, jindy sahala do nebe."
+      - obraz: "Detail roucha: dole vetkané řecké písmeno pí, nahoře théta, mezi nimi stupně jako žebřík. Kusy látky jsou utržené. V pravé ruce drží knížky, v levé žezlo."
+        titulek: "Šaty si utkala sama. Násilníci z nich urvali, kdo co mohl."
+      - obraz: "Ženské postavy odcházejí dveřmi se sklopenými hlavami."
+        titulek: "Byla to Filozofie. Múzy vyhnala a ty smutně odešly."
+      - obraz: "Žena si sedne na kraj lůžka a cípem šatu mu osuší oči."
+        titulek: "„Poznáváš mě? Proč mlčíš?“"
+      - obraz: "Žena se k němu nakloní a zvedne prst jako lékař, který se vyptává."
+        titulek: "Pak se ho vyptává jako lékař. Nakonec: „Řekneš mi tedy, co je člověk?“"
+      - obraz: "Muž zvedne hlavu."
+        titulek: "„Rozumný a smrtelný živočich.“ „A nic jiného?“ „Nic.“"
+      - obraz: "Oba sedí na lůžku, žena nakloněná k němu, z okna padá světlo."
+        citat: true
+        titulek: "Vězeň v té knize je Boëthius sám. Napsal ji ve vězení."
+      - obraz: "Prázdná černá plocha. Roucho se pomalu rozsvítí."
+        titulek: "Co bys jí odpověděl ty?"
+    citat:
+      bezOsoby: true
+      autor: Boëthius
+      dilo: Útěcha filozofií
+      misto: "I, p6"
+      cesky: "Teď už znám ještě jinou, snad největší příčinu tvé nemoci: přestal jsi vědět, co sám jsi."
+      original: "Iam scio, inquit, morbi tui aliam uel maximam causam; quid ipse sis nosse desisti."
+      preklad:
+        druh: vlastni
+        podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+      zdroj: boethius-utecha
+mezi:
+  otazka: Co mu ve vězení zůstalo?
+  vyzva: Boëthius o sobě napsal knihu, ve které na tuhle otázku odpovídá. Než si pustíš pokračování, zkus vlastní.
+  popisek: Nebo vlastními slovy
+  tipy:
+    - text: Nic.
+      zpetna: "Tak to v té chvíli viděl sám vězeň: úřad, jmění i dobré jméno jsou pryč a jeho žalozpěv říká, že kdo padl, nestál pevně. Filozofie mu ale ukáže jednu věc, o kterou přijít nemohl. Jen na ni zapomněl: na sebe. Co by člověku muselo zůstat, aby to nebylo „nic“?"
+    - text: Rodina a přátelé.
+      zpetna: "S nimi počítá i Filozofie. O kus dál mu připomene, že jeho tchán, žena i synové žijí, a nazve je kotvami, které pořád drží. Do cely za ním ale přijít nemůžou. Co měl i ve chvíli, kdy byl úplně sám?"
+    - text: Všechno, co se naučil.
+      zpetna: "Boëthius patřil k nejučenějším lidem Říma a chtěl do latiny přeložit celého Platóna i Aristotela. Přesto na otázku, co je člověk, odpověděl jako ze školy a dál nevěděl. Filozofie mu řekne, že nehledá jeho knihovnu zdobenou slonovinou, ale jeho mysl. Je rozdíl mezi tím něco vědět a mít to v sobě?"
+    - text: Vzpomínky na lepší časy.
+      zpetna: "Vzpomínky mu zůstaly, a bolí. Vězeň o kus dál v knize řekne, že ze všech neštěstí je nejhorší to, že člověk býval šťastný. Den v cirku mu teď nepomáhá, spíš ubližuje. Může být vzpomínka na štěstí něco, co člověk má, a ne jen něco, co mu chybí?"

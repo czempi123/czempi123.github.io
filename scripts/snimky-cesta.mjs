@@ -37,6 +37,9 @@ async function odpovez(blok) {
     await tl('Tohle je moje odpověď').click();
     const naNamitku = tl(/^Ukázat odpověď na námitku/);
     if (await naNamitku.count()) await naNamitku.click();
+  } else if (await blok.locator('.dialog__volba').count()) {
+    // Dialog: v každém uzlu první volba, dokud rozhovor na nějakou čeká.
+    for (let i = 0; (await blok.locator('.dialog__volba').count()) > 0 && i < 12; i++) await blok.locator('.dialog__volba').first().click();
   } else if (await tl('Tohle je moje věta').count()) {
     // Úryvek s otázkou: první věta, důvod přeskočit, odkrýt odpovídající věty.
     await blok.locator('.veta').first().click();
@@ -143,7 +146,8 @@ for (let n = 1; n < 20; n++) {
   if (stav === 'odkryt') {
     // Poslední krok má místo bloků závěrečné pravidlo; hra herny pod ním (Pravý, nebo podvržený? v cestě 1,
     // herna-v1, T) se odehraje jako v jiných krocích, sebehodnocení zůstane prázdné.
-    const pravidlo = page.getByRole('textbox', { name: /Napiš svoje pravidlo/ });
+    // Závěr pozná podle oddílu, ne podle slova „pravidlo“: cesta 10 končí větou, cesta 12 odpovědí (pole zaver).
+    const pravidlo = page.getByRole('region', { name: 'Na začátku a teď' }).getByRole('textbox').first();
     const bloky = page.locator('.krok__obsah section.blok');
     const hry = page.locator('.krok__obsah section.blok:has(.razitko-verdikt, .veta-arg, .razitko-volby, .razitko-odpoved, .karta-osy, .pravitko, .slepa, .vystrizky, .par-listek)');
     if (await pravidlo.count()) {
