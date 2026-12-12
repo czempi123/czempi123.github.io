@@ -30,6 +30,8 @@
 # rozkol 1054 podle společné deklarace 1965 (vyloučili se legáti a patriarcha, ne papež a patriarcha);
 # univerzity od 1088, konvenčního roku Boloně podle univerzity samé (unibo-historie), do 1200 podle Britanniky (Oxford).
 - { id: vypleneni-rima, nazev: Gótové vyplení Řím, od: 410, obdobi: [2, 3], misto: rim, druh: kotva, zdroj: britannica-sack-of-rome }
+# Hidžra 622 (celek 14, P6N; docs/podklady/islam.md › a): odchod do Medíny; letopočet od ní zavedl chalífa Umar roku 639.
+- { id: hidzra, nazev: "Hidžra: Muhammad odchází z Mekky do Medíny", od: 622, obdobi: [3], misto: medina, druh: kotva, zdroj: britannica-hijrah }
 - { id: korunovace-karla, nazev: Korunovace Karla Velikého císařem, od: 800, obdobi: [3], misto: rim, druh: kotva, zdroj: britannica-leo-iii }
 - { id: dum-moudrosti, nazev: Dům moudrosti v Bagdádu, od: 813, do: 833, obdobi: [3], druh: kotva, zdroj: britannica-bayt-al-hikmah }
 - { id: velke-schizma, nazev: Rozkol mezi západní a východní církví, od: 1054, obdobi: [3], misto: konstantinopol, druh: kotva, zdroj: vatican-1965 }

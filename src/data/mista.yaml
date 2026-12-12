@@ -70,6 +70,10 @@
 - { id: hippo, nazev: Hippo Regius, kde: "v Hippo Regiu", dnes: "Annaba, Alžírsko", souradnice: [7.750, 36.883], pleiades: "305090" }
 - { id: corduba, nazev: Corduba, kde: "v Cordubě", dnes: "Córdoba, Španělsko", souradnice: [-4.78, 37.88] }
 
+# Arábie (islám, celek 14, P6N; souřadnice z Wikidat Q5806 a Q35484, docs/podklady/islam.md › g).
+- { id: mekka, nazev: Mekka, kde: "v Mekce", dnes: "Mekka, Saúdská Arábie", souradnice: [39.826, 21.422] }
+- { id: medina, nazev: Medína, kde: "v Medíně", dobovy: Jathrib, dnes: "Medína, Saúdská Arábie", souradnice: [39.610, 24.470] }
+
 # Blízký východ (judaismus, docs/podklady/nabozenstvi-uvod.md › Kde a kdy; souřadnice reprPoint z Pleiad).
 # U Jeruzaléma pole dnes bez státu: atlas nerozhoduje, komu město patří.
 - { id: jeruzalem, nazev: Jeruzalém, kde: "v Jeruzalémě", dobovy: Hierosolyma, dnes: "Jeruzalém", souradnice: [35.235, 31.777], pleiades: "687928" }

@@ -1,0 +1,126 @@
+---
+nazev: Islám
+poradi: 3
+obdobi: [3]
+tradice: islamska
+# Podklad: docs/podklady/islam.md (celek 14, P6N): scéna v jeskyni Hirá podle Sahíh al-Buchárí 3 (angl. M. Muhsin Khan),
+# a) Muhammad a hidžra (Britannica Muhammad, Hijrah, Shiʿi), b) Korán (Britannica Qurʾān; Korán v překladu I. Hrbka),
+# c) pět pilířů (Britannica Pillars of Islam), d) sunnité a šíité (Britannica Shiʿi, Sunni; Pew 2009 a 2025),
+# e) Bagdád a Córdoba (Britannica), h) čtení očima věřícího i nevěřícího. Bez obrazů osob, prorok bez vymyšlených slov.
+# Avicenna, Averroes, al-Ghazálí a al-Fárábí přijdou do dat v P7a s `nabozenstvi: [islam]`; <LideTradice> je pak
+# vypíše sám. Bagdád a Córdoba do pole `mista` přidá P7a, až budou v mista.yaml (Cesta knihy, K1).
+perex: Jak se z jednoho slova, které kupec z Mekky uslyšel v jeskyni, stala víra každého čtvrtého člověka na světě? Uvidíš, co muslimy spojuje, proč se po smrti proroka rozdělili a proč se v jejich městech četl Aristotelés.
+mista:
+  - { misto: mekka, role: vznik, zdroj: britannica-muhammad }
+  - { misto: medina, role: centrum, od: 622, zdroj: britannica-hijrah }
+---
+import { Pribeh, Volba } from '../../components/bloky';
+import Oddil from '../../components/stranka/Oddil.astro';
+import MistaTradice from '../../components/stranka/MistaTradice.astro';
+import LideTradice from '../../components/stranka/LideTradice.astro';
+import Citat from '../../components/ui/Citat.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+
+<Pribeh id="hira" obdobi={3} nadtitulek="Hora Hirá nad Mekkou" titulek="Jedno slovo: *Čti!*" popisek="Mekka. Na hory kolem ní odcházel Muhammad, aby byl sám.">
+
+Podle muslimské tradice odcházel Muhammad, kupec z Mekky, do jeskyně Hirá na hoře nad městem. Bylo mu kolem čtyřiceti. Bral si s sebou jídlo a zůstával tam dlouhé dny sám, aby se modlil. Když jídlo došlo, vrátil se domů k ženě Chadídže, a pak zase odešel.
+
+Jednou k němu do jeskyně přišel anděl a řekl mu: Čti! Muhammad odpověděl, že neumí číst. Anděl ho sevřel tak silně, že to sotva vydržel, a znovu mu řekl, ať čte. Stalo se to třikrát. Potom ho anděl naučil první verše.
+
+Muhammad se vrátil domů s bušícím srdcem a prosil Chadídžu, ať ho přikryje. Když se trochu uklidnil, vyprávěl jí všechno. Bál se, že se mu něco stane.
+
+</Pribeh>
+
+<Volba id="islam-chadidza" />
+
+<div class="uvod ctenarsky">
+
+Chadídža udělala dvě z těch věcí. Nejdřív mu připomněla, kým je:
+
+<Citat id="buchari-3-chadidza" />
+
+Pak ho vzala ke svému bratranci Varakovi, starému slepému muži, který se stal křesťanem a opisoval evangelium hebrejským písmem. Varaka ho vyslechl a řekl, že k němu přišel tentýž posel, kterého Bůh kdysi poslal k Mojžíšovi. A dodal, že ho vlastní lid vyžene. Každého, kdo přinesl něco podobného, prý potkalo nepřátelství.
+
+Pro muslimy to byl začátek Koránu. Dnes je muslimem zhruba každý čtvrtý člověk na světě. Co je to za víru, která začala jedním slovem v jeskyni? A měl Varaka pravdu?
+
+</div>
+
+<Oddil kotva="koran" nazev="Korán: přednes">
+
+Slovo, které anděl řekl, zní arabsky *iqra*. Znamená čti, ale taky přednášej, a od stejného slovesa má jméno i Korán: přednes, čtení nahlas. V českém překladu Ivana Hrbka začínají verše z jeskyně takhle:
+
+<Citat id="koran-96-1-5" />
+
+Podle muslimů sesílal Bůh Muhammadovi Korán skrze anděla Gabriela po dvaadvacet let, až do jeho smrti roku 632. Pro muslimy je to doslova Boží řeč, a to arabsky. Kniha má 114 kapitol, súr. Nejsou seřazené podle toho, kdy přišly, ale zhruba od nejdelší po nejkratší.
+
+Výjimkou je hned ta první, krátká. Muslim ji odříká v každé modlitbě, tedy několikrát za den:
+
+<Citat id="koran-1" />
+
+Historik se může ptát, kdy a jak se súry sepsaly do jedné knihy. Věřící v nich slyší hlas, který mluví k němu. Zkus si některou báseň nebo píseň, kterou máš rád, přečíst potichu a pak nahlas. Je to pořád tentýž text?
+
+</Oddil>
+
+<Oddil kotva="hidzra" nazev="Odchod do Medíny">
+
+Varaka se nemýlil. V Mekce se uctívalo mnoho bohů a Muhammad kázal, že Bůh je jen jeden. Mnozí se mu vysmívali a jeho stoupence pronásledovali.
+
+Roku 622 odešel Muhammad s prvními muslimy do oázy Jathrib, jejíž obyvatelé ho pozvali. S místními rody tam sjednal dohodu a z hrstky věřících se stala obec, která měla vlastní pravidla. Jathribu se začalo říkat prostě Medína, Město.
+
+Tomu odchodu se arabsky říká hidžra a muslimský letopočet od něj počítá roky. Nezavedl ho ale Muhammad, ten datoval dopisy podle jiných událostí. Letopočet od hidžry zavedl až o sedmnáct let později chalífa Umar. Jeho první rok začíná v létě 622.
+
+Proč počítat čas zrovna od odchodu? Ne od narození proroka, ani od noci v jeskyni? Co se o lidech dozvíš z toho, od čeho počítají svůj čas?
+
+Roku 630 se Muhammad vrátil k Mekce s velkým vojskem a Mekka se mu vzdala. O dva roky později zemřel v Medíně.
+
+</Oddil>
+
+<Oddil kotva="pilire" nazev="Pět pilířů">
+
+Co dělá muslima muslimem? Sunnitští učenci to shrnuli do pěti povinností, kterým se říká pilíře. Šíité berou tytéž povinnosti stejně vážně, jen je učí v jiném pořádku.
+
+Prvním pilířem je vyznání: Není boha kromě Boha a Muhammad je posel Boží. Kdo ho vysloví s porozuměním a souhlasí s ním srdcem, stává se muslimem. Potom ho opakuje v každé modlitbě.
+
+Modlí se pětkrát denně, podle toho, kde stojí Slunce: za svítání, v poledne, odpoledne, při západu a večer. Předtím si umyje ruce, nohy a obličej, a kde není voda, stačí písek. Modlí se směrem ke Kaabě v Mekce. První muslimové se podle tradice modlili k Jeruzalému jako Židé a ke Kaabě se obrátili až v Medíně.
+
+Kdo má víc, než nutně potřebuje, dá každý rok čtyřicetinu svých úspor chudým, dlužníkům a lidem na cestě. V měsíci ramadánu se muslimové od svítání do západu slunce postí, nejedí a nepijí. Nemocní, staří, těhotné ženy a lidé na dlouhé cestě se postit nemusí. A jednou za život má každý, komu to dovolí zdraví a peníze, putovat do Mekky. Bohatí i chudí ze všech koutů světa tam chodí ve stejném oděvu a dělají totéž.
+
+Je tedy víra hlavně v tom, že člověk dodržuje pravidla? Korán o modlitbě k té správné světové straně říká:
+
+<Citat id="koran-2-177" />
+
+Pravidla ten verš neruší. Co tedy podle něj dělá z modlitby zbožnost?
+
+</Oddil>
+
+<Oddil kotva="sunnite-a-siite" nazev="Kdo po prorokovi?">
+
+Muhammad zemřel roku 632 a podle nejstarších pramenů veřejně neurčil, kdo má obec vést po něm. Jak se rozhodne společenství, které do té doby poslouchalo proroka?
+
+Jedni věřili, že vedení má zůstat v prorokově rodině. Měl by ho převzít Alí, Muhammadův bratranec a manžel jeho dcery, a po něm Alího potomci. Druzí soudili, že spojení s Bohem Muhammadovou smrtí skončilo a obec si musí poradit sama. Část obce se sešla a zvolila nástupcem, chalífou, Abú Bakra. Alí se stal chalífou až jako čtvrtý.
+
+Ti, kdo šli za Alím, byli jeho šía, jeho strana. Proto se jim říká šíité. Sunnité uznávají všechny první čtyři chalífy. Roku 680 zabilo vojsko vládnoucího chalífy u Karbaly v dnešním Iráku Alího syna Husajna, prorokova vnuka, i s většinou jeho lidí.
+
+Asi devět z deseti muslimů jsou dnes sunnité, šíité mají většinu hlavně v Íránu a Iráku. Obě strany čtou tentýž Korán a putují do téže Mekky. Co je pro společenství důležitější: zůstat věrné rodině toho, kdo ho založil, nebo si smět vybrat samo?
+
+</Oddil>
+
+<Oddil kotva="filozofie" nazev="Víra a filozofie">
+
+Roku 762 založili chalífové nové hlavní město, Bagdád. Dalších pět set let to bylo nejvýznamnější středisko kultury islámského světa. Řecké knihy se tam překládaly do arabštiny, a překládali je i křesťané, jak uvidíš na [stránce o středověku](/obdobi/stredovek/). Na druhém konci islámského světa, ve Španělsku, vládli z Córdoby Umajjovci. Kolem roku 1000 to bylo největší město Evropy.
+
+Muslimští učenci četli Aristotela tak pozorně, že se museli přít, co dělat, když rozum říká něco jiného než víra. Avicenna z Buchary přečetl Aristotelovu Metafyziku přes čtyřicetkrát, uměl ji nazpaměť, a pořád jí nerozuměl. Al-Ghazálí filozofům v knize Nesoudržnost filozofů vytkl, že tvrdí víc, než umějí dokázat. Averroes, soudce z Córdoby, mu odpověděl, že pravda pravdě neodporuje. A do sporu se zapojil i Maimonides, žid z téže Córdoby.
+
+Byl to spor uvnitř islámu, ne spor islámu s někým zvenku. Může mít pravdu rozum i víra zároveň, i když každý říká něco jiného?
+
+</Oddil>
+
+<LideTradice tradice={props.tradice} />
+
+<MistaTradice tradice={props.tradice} />
+
+<KamDal odkazy={[
+  { href: '/nabozenstvi/judaismus/', nadtitulek: 'Náboženství světa', text: 'Judaismus' },
+  { href: '/nabozenstvi/krestanstvi/', nadtitulek: 'Náboženství světa', text: 'Křesťanství' },
+  { href: '/otazka/jak-poznam-pravdu/', nadtitulek: 'Velká otázka 7', text: 'Jak poznám, co je pravda?' },
+]} />

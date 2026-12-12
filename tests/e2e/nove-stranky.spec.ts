@@ -23,6 +23,9 @@ const STRANKY = [
   // Celek 11, P6N: křesťanství ze šablony tradice (scéna Areopag, Volba, Roztřiď, pět oddílů, mapka);
   // P7: Lidé v atlasu z pole `nabozenstvi` (LideTradice).
   { adresa: '/nabozenstvi/krestanstvi/', h1: 'Křesťanství.', oddily: ['Ježíš z Nazaretu', 'Kdo je můj bližní?', 'Od hrstky k říši', 'Jedna církev, nebo dvě?', 'Víra a filozofie', 'Lidé v atlasu', 'Kde a kdy'] },
+  // Celek 14, P6N: islám ze šablony tradice (scéna v jeskyni Hirá, Volba, pět oddílů, mapka Mekka a Medína);
+  // Lidé v atlasu přibudou s P7a (pole `nabozenstvi` u Avicenny, Averroa, al-Ghazálího a al-Fárábího).
+  { adresa: '/nabozenstvi/islam/', h1: 'Islám.', oddily: ['Korán: přednes', 'Odchod do Medíny', 'Pět pilířů', 'Kdo po prorokovi?', 'Víra a filozofie', 'Kde a kdy'] },
   // Pojmy (design-v2, krok P): stránka pojmu se všemi oddíly a seznam pojmů bez Pramenů (prameny má každý pojem).
   { adresa: '/pojem/ctnost/', h1: 'Ctnost.', oddily: ['Odkud je slovo', 'U koho co', 'Ze života', 'Kde v atlasu stojí'] },
   { adresa: '/pojmy/', h1: 'Slova, která unesou víc.', oddily: [], bezPramenu: true },
@@ -110,9 +113,9 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   const kamDal2 = page.getByRole('navigation', { name: 'Kam dál' });
   await expect(kamDal2.getByRole('link', { name: /Středověk/ })).toHaveAttribute('href', '/obdobi/stredovek/');
   await expect(kamDal2).not.toContainText('připravujeme');
-  // Středověk: kotvy od vyplenění Říma po černou smrt, Mezitím jinde, Kam dál na období 4 je jen „připravujeme“.
+  // Středověk: kotvy od vyplenění Říma po černou smrt (s hidžrou z celku 14, P6N), Mezitím jinde, Kam dál na období 4 je jen „připravujeme“.
   await page.goto('/obdobi/stredovek/');
-  await expect(page.locator('.osa-udalosti li')).toHaveCount(8);
+  await expect(page.locator('.osa-udalosti li')).toHaveCount(9);
   await expect(page.locator('.osa-udalosti li').first()).toContainText('Gótové vyplení Řím');
   await expect(page.locator('.osa-udalosti li').last()).toContainText('Černá smrt v Evropě');
   await expect(page.locator('.jinde')).toContainText('Šankara');
