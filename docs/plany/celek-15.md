@@ -12,7 +12,7 @@ Celek 15 staví cestu 11 (`docs/architektura.md`, Katalog cest): Jan Hus stojí 
 | K1 | Blok Porota: student vyslechne žalobu a obhajobu po svědectvích, hlasuje a pak uvidí, jak to dopadlo a proč; bez časového tlaku, s možností změnit hlas po každém svědectví a s ukázkou, jak hlasovali jiní (ne skutečné statistiky, jen zastánci z dat). Znovu použitelný (Sókratés, Galilei, Eichmann podle knihovny aktivit). Dílna, ovládání klávesnicí, testy, snímky 390 a 1440 px ve světlém i tmavém režimu | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | čeká |
 | K2 | Šablona společného portrétu: dvě osoby na jedné stránce (hlavička se dvěma jmény a daty, dva životy na mapě, Kdo žil dřív? a Dva životy s jedním párem, kotvy `#abelard` a `#heloisa`, odkazy z hlasů a z dat obou osob); forma dopisů (pravidlo pestrosti 11). V dílně s ukázkovými daty, bez textu portrétu | Opus 5.5 · high se skillem `atlas-komponenta` | čeká |
 | Sloučení 1 | Hlavní větev do `celek-15` po uzavření celku 13 (Tomáš, Anselm a Ockham v datech, stránka otázky 9, blok Článek) | Opus 5.5 · medium | čeká na uzavření celku 13 |
-| P7a | Tři lidé do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi: [krestanstvi]`), kotva Kostnický koncil 1414–1418, události ze životů; profil Jana Husa (Kostnice v něm kratší s odkazem na cestu); odkazy z křesťanství; celé `npm test` hned po přidání lidí | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | čeká |
+| P7a | Tři lidé do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi: [krestanstvi]`), kotva Kostnický koncil 1414–1418, události ze životů; profil Jana Husa (Kostnice v něm kratší s odkazem na cestu); odkazy z křesťanství; stažení obrázků z P6 se zdrojem a licencí (odpověď 6); celé `npm test` hned po přidání lidí | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | čeká |
 | P7b | Společný portrét Abeláda a Héloïsy jako dopisy (šablona z K2); Héloïsa jako plný hlas, ne jako Abelárdova žačka | Opus 5.5 · high se skilly `atlas-osobnost` a `atlas-psani` | čeká |
 | P8 | Cesta 11 s Porotou v Kostnici, Sporem Abelárd × Tomáš, Páry a Pravý, nebo podvržený?; směr scholastika; hlasy Husa a Héloïsy na otázce 2 (osa hlasů: Sókratés a Hus); odstavec stránky období k otázce 2 a Kam dál; list pro učitele; celé `npm test` po hlasech | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | čeká |
 | Sloučení 2 | Hlavní větev do `celek-15` po uzavření celku 14 (cesta 36, islám, falsafa) | Opus 5.5 · medium | čeká na uzavření celku 14 |
@@ -118,22 +118,22 @@ Porota v Kostnici (nový blok, K1), Spor, Páry (Abelárdovo Ano a ne), Pravý, 
 Prázdná odpověď znamená souhlas s doporučením. U bodu 6 ne.
 
 1. **Pořadí: P6, K1 a K2 hned, P7a až P8 po sloučení celku 13 a Tvoje středověk, R a O po sloučení celku 14?** Doporučuji ano.
-   Odpověď:
+   Odpověď: Ano, dvě sloučení (13. 12. 2026).
 
 2. **Současný případ bez party** (trenér nebo šéf na brigádě), aby se cesta 11 nepotkala s cestou 10? Doporučuji ano.
-   Odpověď:
+   Odpověď: Ano, trenér nebo šéf na brigádě, bez party (13. 12. 2026).
 
 3. **Porota jako nový blok** (K1), použitelný i pro další soudy? Doporučuji ano.
-   Odpověď:
+   Odpověď: Ano, nový blok (13. 12. 2026).
 
 4. **Abelárd a Héloïsa jako společný portrét s novou šablonou** (K2), ne dva profily? Doporučuji ano (tak to vede plán období).
-   Odpověď:
+   Odpověď: Ano, společná stránka s novou šablonou (13. 12. 2026).
 
 5. **Tvoje středověk v tomto celku** (K3 po sloučení celku 14)? Doporučuji ano.
-   Odpověď:
+   Odpověď: Ano, v celku 15 (13. 12. 2026).
 
 6. **Obrázky:** P6 navrhne obraz Husa a dvojice, každý se zdrojem a licencí. Doporučuji iluminace: Husovo upálení z Richentalovy kroniky kostnického koncilu (15. století) jen tam, kde nejde o první obrazovku, Hus z Jenského kodexu, Abelárd a Héloïsa z rukopisu Románu o růži (Chantilly, Musée Condé). **Stahuje se až s tvým výslovným souhlasem po P6; prázdná odpověď tady souhlas není.**
-   Odpověď:
+   Odpověď: Ano, staré iluminace; stáhnout po P6 se zdrojem a licencí (13. 12. 2026). Upálení ne na první obrazovku.
 
 ## Zadání P6
 
@@ -157,7 +157,7 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
    j) Současný případ (trenér nebo šéf na brigádě, podle mé odpovědi 2) a nový případ pro Návrat; zastánci odpovědí ze všech Voleb.
    k) Návrh cesty 11 krok po kroku (kostra soud: vstup v Kostnici, Porota, Spor Abelárd × Tomáš, Páry, Pravý, nebo podvržený?, osa hlasů, závěr jinou formou než cesty 10, 12, 9 a 36), kontrola pravidel pestrosti 1, 5, 6 a 7; odlišení od cest 4 a 10.
    l) Návrh profilu Husa (malá aktivita z dat podle pravidla 4), společného portrétu jako dopisů a stránky směru scholastika (lidé, metoda, spor o univerzálie).
-   m) Obrázky Husa a dvojice: návrh se zdrojem a licencí. Nic nestahuj.
+   m) Obrázky Husa a dvojice: návrh se zdrojem a licencí (iluminace: Jenský kodex, Richentalova kronika, Román o růži). V P6 nic nestahuj; souhlas se stažením po P6 jsem dal 13. 12. 2026 (odpověď 6), stáhne je P7a.
    n) Odpovědi na sedm otázek kontroly kurikula (skills/atlas-obdobi/references/kontrola-kurikula.md); výstupy RVP G (ZSV i dějepis) dohledej v docs/plany/kurikulum.md.
    o) Čtení očima katolíka, evangelíka i nevěřícího a studenta, jehož svědomí jde proti rodičům: které obrazovky to potřebují a jak; jak mluvit o upálení.
    p) Co z oddílu 8 plánu období platí pro celek 15.
