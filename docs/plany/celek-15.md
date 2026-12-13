@@ -156,7 +156,7 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 6 ne.
 Prázdná odpověď znamená souhlas s doporučením. U bodu 1 ne.
 
 1. **Obrázek do hlavičky profilu Husa.** Kandidáti (`celek-15-navrh.md`, oddíl m): Jenský kodex, Richentalova kronika, Román o růži pro dvojici. Jenský kodex a Richental ukazují Husa hlavně na hranici. Doporučuji do hlavičky kázajícího Husa (iniciála nebo dřevořez 16. století, P7a najde na Commons) a upálení jen v textu o Kostnici; když se kázající Hus nenajde, hlavička bez obrázku. **Licenci potvrdíš na stránce souboru; souhlas se stažením platí z odpovědi 6.**
-   Odpověď:
+   Odpověď: Kázající Hus v hlavičce, upálení jen v textu o Kostnici; když se kázající Hus nenajde, hlavička bez obrázku (autor 13. 12. 2026).
 2. **Současný případ na brigádě** (přelepit datum na dortech) jako hlavní případ cesty a trenér se soupiskou jako nový případ v kroku 7? Doporučuji ano.
    Odpověď:
 3. **Porota hlasuje o otázce „Má Hus odvolat?“** a zastánci jen ve Volbě případu, ne v Porotě? Doporučuji ano.
