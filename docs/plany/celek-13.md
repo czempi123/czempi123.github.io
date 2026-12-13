@@ -12,8 +12,8 @@ Celek 13 staví cestu 9 z katalogu (`docs/architektura.md`, Katalog cest): Ansel
 | K1 | Blok Článek (námitka a odpověď): student nejdřív sám odpoví na námitku, pak odkryje Tomášovo „Naproti tomu“ a „Odpovídám“ a nakonec jeho odpověď na svou námitku; pro portrét Tomáše a jeden krok cesty; dílna, testy, snímky 390 a 1440 px ve světlém i tmavém režimu, klávesnice | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | hotovo 10. 12. 2026 (Po K1) |
 | K2 | Hračka Břitva (Ockham: student škrtá z vysvětlení předpoklady navíc a vidí, co z něj zbude; jde zastavit, autor ji vidí dřív, než je hotová), Slož argument podruhé s ostrovem (totéž znovu, vyměněná slova zvýrazněná; buď druhá instance, nebo volba v bloku, rozhodne K2), šablona stránky otázky 9 s cestou | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | hotovo 12. 12. 2026 (Po K2) |
 | Sloučení | Hlavní větev do `celek-13` po uzavření celku 12 (Boëthius, Dialog, Kolo Štěstěny a otázka 10 v datech a kódu) | Opus 5.5 · medium | hotovo 12. 12. 2026 (Po Sloučení) |
-| P7a | Anselm, Tomáš a Ockham do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi: [krestanstvi]`), profil Anselma, profil Ockhama, Mapa při čtení | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | na řadě (zadání níže) |
-| P7b | Portrét Tomáše Akvinského ve formě námitky a odpovědi (blok Článek z K1), s hračkou a bez nálady stránky | Opus 5.5 · high se skilly `atlas-osobnost` a `atlas-psani` | čeká |
+| P7a | Anselm, Tomáš a Ockham do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi: [krestanstvi]`), profil Anselma, profil Ockhama, Mapa při čtení | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | hotovo 13. 12. 2026 (Po P7a) |
+| P7b | Portrét Tomáše Akvinského ve formě námitky a odpovědi (blok Článek z K1), s hračkou a bez nálady stránky | Opus 5.5 · high se skilly `atlas-osobnost` a `atlas-psani` | na řadě (zadání níže) |
 | P8 | Cesta 9 se dvěma Slož argument, Najdi slabé místo, Břitvou a Sporem Anselm × Tomáš; stránka otázky 9 s hlasy; hlas Ockhama na otázce 6; odkaz z Co je náboženství? zpět; list pro učitele; celé `npm test` po hlasech | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | čeká |
 | R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; čtení očima věřícího i nevěřícího, kontrola kurikula a pravidel pestrosti, osa hlasů na 390 px | Opus 5.5 · high se skillem `atlas-revize` | čeká |
 | O | Opravy po revizi, poučení do referencí skillů, celé `npm test` | Opus 5.5 · high | čeká |
@@ -124,7 +124,7 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 5 ne.
 
 ## Hotová zadání
 
-Zadání P6, K1, K2 a Sloučení jsou v `docs/plany/celek-13-zadani.md` (plán se tak vejde pod 35 kB pro Projekt).
+Zadání P6, K1, K2, Sloučení a P7a jsou v `docs/plany/celek-13-zadani.md` (plán se tak vejde pod 35 kB pro Projekt).
 
 ## Po P6
 
@@ -164,51 +164,7 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 1 ne.
 5. **Vztah Boëthius → Anselm** do dat (slabý, s opatrnou poznámkou)? Doporučuji ano; Boëthius → Tomáš je pevný.
    Odpověď:
 
-## Po K1
-
-**Hotovo (10. 12. 2026).** Blok Článek (`<Clanek id="…" />`, druh `clanek`, nadtitulek „Námitka a odpověď“): ostrov `src/components/ostrovy/Clanek.svelte`, obal `src/components/bloky/Clanek.astro`, logika `src/lib/clanek.ts` (stav, fáze, pořadí částí `castiClanku`), schéma `BlokClanek` v `src/lib/bloky-schema.ts`. Na čistém listu stojí otázka článku, místo v díle, „Zdá se, že…“ a námitky v pořadí Summy: hlavní otevřená s okrajem v barvě období a štítkem „Na tuhle odpovídáš ty“, ostatní na rozbalení. Student vybere jednu ze tří odpovědí, nebo „Odpovím po svém“ s polem. „Tohle je moje odpověď“ ji zapíše do deníku a odkryje Naproti tomu a Odpovídám; „Ukázat odpověď na námitku 2“ odkryje odpovědi k námitkám v pořadí (k ostatním zavřené) a lístek se zpětnou vazbou k důvodu. Pod článkem dílo a převod. Dvě instance v dílně: `cesta9-clanek` (a. 1) a `tomas-clanek` (a. 3). Pramen `tomas-summa-i-2` v `zdroje.yaml`. Testy `tests/data/clanek.test.ts` (14) a `tests/e2e/clanek.spec.ts` (6: obě šířky v obou režimech s axe, klávesnice, deník, obnovení, Začít znovu) prošly; `bloky.test.ts` zná nový druh, `pruchod.spec.ts`, `slova-cesta.mjs` a `snimky-cesta.mjs` blok umějí projít. Snímky: `Claude outputs/clanek-k1/` (pokus, tělo, odpověď, portrét; 390 a 1440, světlý a tmavý).
-
-**Nad čím jsem váhal**
-
-- **Volba, nebo pole.** Zadání chce „napíše nebo vybere“, pravidlo 8 pole jen tam, kde nejde hra. Zvolil jsem tři odpovědi s vlastní zpětnou vazbou a jako čtvrtou „Odpovím po svém“ s polem a obecnou zpětnou vazbou. Kdyby pole vadilo, stačí v YAML vynechat `vlastni`.
-- **Kdy zpětná vazba.** Po volbě se ještě nic nehodnotí; lístek přijde až vedle Tomášovy odpovědi na tutéž námitku, aby student mohl porovnat důvod. Potvrzení zároveň odkryje Naproti tomu a Odpovídám (o klepnutí méně, nic předem).
-- **„Označit“, nebo „myslet“.** V námitce 2 stojí věrně „nad co nelze označit nic většího“ (significari), v odpovědi „myslet“ (cogitari), jako u Tomáše. Cesta 9 ve Slož argument má Anselmovo „myslet“; P8 rozhodne, jestli scéna kroku 5 rozdíl zmíní, nebo se sjednotí.
-- **Odpovídám v a. 3** je první věta a pět cest jednou větou (výčet a „a tomu všichni říkají Bůh“), ne celý text; podklady chtěly jen první větu a odkaz na cestu. Odkaz na cestu doplní P7b přes `dal`.
-- **Odpověď k první námitce a. 3** má i Tomášovu větu za Augustinem („…že zlo dopustí a vyvede z něj dobro“); ověřeno v Corpus Thomisticum.
-- **Scény obou instancí** jsou pracovní; P8 a P7b je přepíšou do kroku a kapitoly.
-
-**Co šlo jinak**
-
-- Blok umí i tvar bez Odpovídám a bez odpovědí k námitkám, s vlastními nadpisy částí (`nazvy`): Abelárdovo Ano a ne skončí po Naproti tomu. Hlídá to jen jednotkový test, instance v dílně zatím není.
-- Na portu 4322 běžel server souběžného testu hlavní kopie a na 4342 starý náhled z 7. 12. Playwright proto bere port z `PW_PORT` (výchozí 4322); volný port ověř přes `lsof`.
-- Celé `npm test` jsem nepouštěl (zadání: jen dotčené); `astro check` ano.
-
-**Co zůstává:** Článek v kroku 5 cesty 9 (P8) a v kapitole 3 portrétu (P7b), snímky na skutečné stránce; ověření VoiceOverem s autorem; skill `svelte` (autofixer) v sezení nebyl.
-
-## Po K2
-
-**Hotovo (12. 12. 2026).**
-
-- **Břitva** (`<Britva id="britva" obdobi={3} />`, kresba v katalogu `NAZVY_KRESEB`, ostrov `src/components/ostrovy/Britva.svelte`, obal `src/components/bloky/Britva.astro`, texty a pravidla `src/lib/britva.ts`). Vysvětlení visí pod tyčí jako visačky z kartonu na provázcích, v řetízcích po dvou. Klepnutí visačku odřízne: předpoklad navíc spadne mezi odříznuté (klepnutím se vrátí), nutný břitva nepřeřízne a text pod kresbou řekne proč. Počítadlo „Visí N z 5“. Tři pohledy: Telefon, Strom, Zákony. V Zákonech visí „Zákony drží Bůh“ i „Zákony prostě jsou“: uřízne se kterýkoli, oba ne, a text řekne, že to břitva nerozhodne. Po prvním řezu Ockhamova věta (Summa logiky I, 12), po odříznutí Boha Tomášova námitka 2 (a. 3) a jeho odpověď ad 2 v textu. Samo se hýbe jen houpání visaček; jde zastavit, zastavené a při omezeném pohybu visí rovně. Rám `Kresba.svelte` dostal plátno z HTML (`platno`), protože visačky jsou tlačítka. Pramen `ockham-summa-logicae` v `zdroje.yaml`.
-- **Slož argument s výměnou:** pole `vymena` u karty a skrytého předpokladu (`BlokArgument`), funkce `radekSVymenou` a `chybejiciVymena` v `src/lib/argument.ts`, zvýrazňovač `mark.vymena` v barvě období. Instance `cesta9-buh` (krok 2) a `cesta9-ostrov` (krok 3) v dílně; prameny `anselm-proslogion` a `anselm-gaunilo` v `zdroje.yaml`. Zpětná vazba ostrova říká obojí: stavba drží, a Gaunilo sám napsal „lepší než všechny země“, na což Anselm odpověděl.
-- **Šablona stránky otázky 9** (`src/content/otazky/je-buh.md`): případ „Dá se na to přijít?“, úvod otázkou, v komentáři čtyři možnosti se zastánci, kostra hlasu a návrhy citátů pro P8. Pole `hlasy` je prázdné, proto stránka zatím nevzniká; cesta 9 se pod hlasy ukáže sama.
-- **Testy:** `tests/data/britva.test.ts` (13), `tests/data/argument-vymena.test.ts` (7), `tests/e2e/britva.spec.ts` (10: Břitva na 390 a 1440 px ve dne i v noci s axe a snímky, klávesnice, houpání a zastavení; ostrov se zvýrazněním); `ctverec.spec.ts` počítá 15 kreseb. Celý vitest (1890), `astro check` bez chyb a celé e2e po dvou dávkách (1008) prošly; `denik-kapitoly.spec.ts:101` jednou spadl pod zátěží a sám prošel. Snímky: `Claude outputs/britva-k2/` (`britva-nahled.jpg`, `ostrov-nahled.jpg` a snímky z testů).
-
-**Nad čím jsem váhal**
-
-- **Kresba, nebo ostrov.** Zvolil jsem rám kresby s plátnem z HTML: Břitva je hračka bez deníku a Kam dál, s pohybem, který jde zastavit, a rám to všechno umí. Plátno z SVG by schovalo tlačítka před čtečkou.
-- **Co se hýbe samo.** Jen jemné houpání visaček na provázcích (3,4 s, ±1,6°, násobené `--natoceni`). Řez (švih břitvy), pád a odskok nutné visačky jsou odpověď na čin. Kdyby houpání rušilo, stačí v `Britva.svelte` smazat jedno pravidlo a předat rámu `maPohyb={false}`.
-- **Případy.** Telefon a strom jsou dva nutné a tři navíc; strom končí větou, že břitva chce důvod, ne co nejméně za každou cenu (Ockhamova podmínka rozumu a zkušenosti). Zákony mají jeden nutný, dvojici a dva navíc. Ockham je ve hlasu „františkán, který v Boha věřil“, Tomášova odpověď ad 2 zazní v textu (podklady › l).
-- **Výměna slov.** Ostrov má přesně vyměněná slova a stejnou stavbu (test hlídá stejné karty na stejných místech a nezměněnou větu o tom, co je víc). Zvýraznění je v barvě období; obě instance mají pracovní scény, P8 je přepíše do kroků.
-- **Tvůj první názor na otázce 9.** Stránka otázky má pro první názor pole na psaní. Podklady › l chtějí na otázce „Je Bůh?“ volbu bez psaní (čtyři možnosti se zastánci). To šablona neumí; rozhodni v P8, jestli `PrvniNazor` dostane možnosti z frontmatteru (malá úprava ostrovu), nebo zůstane pole s otázkou na metodu („dá se na to přijít, a jak?“), jak je teď v úvodu.
-
-**Co šlo jinak**
-
-- Gaunilo zůstal bez hlasu v Najdi slabé místo (`bezOsoby`): to rozhodne P8 s krokem 4.
-- Pohled se v Břitvě přepíná pilulkami rámu a každý pohled má vlastní stav; nic se neukládá (kresba).
-- Port 4323 držel server jiné kopie: náhled běžel na 4351, Playwright s `PW_PORT=4352`.
-
-**Co zůstává:** Břitva v kroku 6 a obě Slož argument v krocích 2 a 3 cesty 9 (P8), snímky na skutečné stránce; Najdi slabé místo s ostrovem (P8); hlasy otázky 9 (P8). Při sloučení se potkají `kresby.ts`, `bloky/index.ts`, dílna, `Kresba.svelte`, `zdroje.yaml`, `bloky-schema.ts`, `ctverec.spec.ts` (počet kreseb), `design.md` a `rozhodnuti.md`.
+Oddíly Po K1 a Po K2 (blok Článek, Břitva, Slož argument s výměnou, šablona otázky 9 a co z nich zůstává pro P7b a P8) jsou v `docs/plany/celek-13-po-krocich.md`.
 
 ## Po Sloučení
 
@@ -224,19 +180,51 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 1 ne.
 
 **Co zůstává:** Body 1 až 5 v Co rozhodnout po P6 nemají odpověď; prázdná znamená souhlas, u bodu 1 (obrázky) ne. P7a proto profily staví bez obrázků Anselma a Ockhama, dokud autor licence neověří a stahování nepovolí. Větev `celek-14` přidává lidi do `lide.yaml` souběžně: při jejím sloučení se potká s P7a.
 
-## Zadání P7a
+## Po P7a
 
-Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani`. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas).
+**Hotovo (13. 12. 2026).**
+
+- **Data:** Anselm z Canterbury (profil), Tomáš Akvinský (portrét, stránka v P7b) a Vilém Ockham (profil) v `lide.yaml` s `nabozenstvi: [krestanstvi]`, linií víra a rozum a místy s rolí a časem; 17 nových míst v `mista.yaml` se souřadnicemi z Wikidat (Aosta, Bec, Canterbury, Lyon; Roccasecca, Monte Cassino, Neapol, Paříž, Kolín, Orvieto, Fossanova; Ockham, Oxford, Londýn, Avignon, Pisa, Mnichov). Události ze životů `proslogion`, `tomas-slama`, `ockham-utek`. Vztahy: Augustin → Anselm, Boëthius → Anselm (slabý, poznámka „znal jeho logiku a občas ho cituje“), Aristotelés → Tomáš, Boëthius → Tomáš, **Tomáš → Anselm polemika** (směr podle schématu: `od` je kritik), Aristotelés → Ockham (navíc, viz Nad čím jsem váhal). Prameny `iep-anselm`, `eadmer-rule`, `sep-aquinas`, `iep-aquinas`, `proces-1319`, `sep-ockham`, `iep-ockham`, `thorburn-1918`; `sep-anselm` a `ockham-summa-logicae` doplněné. Citáty `proslogion-predmluva`, `proslogion-1-credo`, `proslogion-1-utec`, `tomas-slama`, `ockham-sl-i-12`, `ockham-sl-i-14`, všechny s `oCem`; připsání `britva-entia` (zlidovělá věta, John Ponce 1639) a `britva-frustra` (Summa logiky I, 12).
+- **Profil Anselma** (`src/content/osobnosti/anselm.mdx`), forma cesty: úvod rozbité tabulky (Eadmer, „vypráví se“), velký citát z předmluvy Proslogionu, kapitoly Přes Alpy (Aosta), Modlitba (Bec), Ostrov (Bec, Gaunilo, Odkryj `anselm-namitka`), Proti své vůli (Canterbury, dvě vyhnanství). Malá aktivita z dat **Kde to bylo?** (`anselm-kde-bec`). Myšlenky Věřím, abych porozuměl (Proslogion 1) a Na chvíli utéct (Proslogion 1, výzva čtenáři), Zkus to žít Nejlepší námitka.
+- **Profil Ockhama** (`src/content/osobnosti/ockham.mdx`): úvod noc 26. 5. 1328, velký citát Summa logiky I, 14, kapitoly Ctihodný začátečník (Oxford), Udání (Avignon, Odkryj `ockham-papez`, bez vězení a bez odsouzení), U císaře (Mnichov). Malá aktivita z dat **Pravý, nebo podvržený?** (`ockham-britva-pravy`: zlidovělá břitva × jeho věta). Myšlenky Nic navíc (břitva v jeho slovech, v Boha věřil, rozum Boha nedokáže) a Obecné je jen znamení, Zkus to žít Škrtej.
+- **Atributy** čekají na schválení (`src/lib/cekajici.ts`, `docs/podklady/atributy.md` › Celek 13): rozbité tabulky, sláma, břitva; ikony jsou nové.
+- **Testy:** `tests/e2e/celek13-profily.spec.ts` (3: obsah, mapa, odkrývání, Pravý, nebo podvržený? jen klávesnicí s obnovením), oba profily v `prohlidka.spec.ts` (390 a 1440 px, světlý a tmavý, axe), `osobnosti.test.ts` (místo a rok kapitol, bez nálady), `data.test.ts` připouští až 12 připsání. Celé npm test po npm run build (PW_PORT=4361, PW_BEZ_BUILDU=1): astro check 0 chyb, vitest 1947/1947, Playwright 1056 prošlo, 2 spadly. Spor-reflexe (klávesnice, telefon) při opakování prošel, byl to jen náhodný výpadek. Referenční snímek video-390-den (Augustinovo video) se liší o 1 px na výšku. Stejně padá i v celek-14 po sloučení s hlavní větví a P7a se ho netýká, takže referenci jsem neměnil. Dotčené testy: celek13-profily, prohlidka (anselm, ockham na 390 a 1440, světlý i tmavý, axe), nove-stranky, mini-mapa, mapa-pri-cteni, dva-zivoty a medailonky prošly 79/79.
+
+**Nad čím jsem váhal**
+
+- **Aristotelés → Ockham.** Zadání vztah Ockhamovi nedává a profil bez vztahu by měl prázdnou Dobu a lidi. SEP uvádí jeho výklady Aristotelovy logiky a Fyziky; přidal jsem `vliv-textem`. Kdyby vadil, Ockham půjde do `BEZ_VZTAHU` v `doba-odkazy.spec.ts`.
+- **Směr polemiky.** Zadání píše „Anselm → Tomáš polemika“, schéma má u polemiky `od` = kritik. Zapsal jsem `od: tomas-akvinsky, k: anselm`; stránka Anselma ho tak ukáže pod „Kdo se s ním přel později“.
+- **Místo smrti.** Anselmovo místo smrti SEP ani IEP neuvádí, proto bez role `smrt` (poslední pobyt Canterbury 1107–1109). Ockham má smrt v Mnichově podle IEP („zbytek života v Mnichově“), rok 1347 podle SEP (IEP 1347–1349).
+- **Malé aktivity.** Anselm Kde to bylo? s Becem (daleká cesta, pravidlo 4), Ockham Pravý, nebo podvržený? se slavnou větou; Tomáš (P7b) má jinou. Přehrát život nabízí Doba a lidé u všech sama.
+- **Druhá myšlenka Anselma.** Důkaz sám patří cestě, Gaunilova námitka stojí v kapitole s blokem. Druhou myšlenkou je proto výzva z Proslogionu 1 utéct na chvíli od starostí (citát nově ověřený v latině), kterou student pozná ze svého telefonu.
+- **Velký citát Ockhama** je věta o obecném (I, 14), ne břitva: jinak by profil prozradil odpověď hry Pravý, nebo podvržený? dřív, než ji student hraje. Hlas Ockhama na otázce 6 (P8) použije tentýž citát; v celku tak stojí dvakrát.
+- **Proslogion jako modlitba** a Gaunilův ostrov jsou i v cestě 9 (P8). Profil je vypráví krátce a odkazuje na cestu jen slovy, protože cesta ještě není: **P8 přidá odkaz do Kam dál obou profilů** (`/cesta/<slug cesty 9>/`) a ohlídá, aby scéna tabulek a Gaunilův citát nestály v celku víc než dvakrát.
+- **Obrázky** se nestahovaly (Co rozhodnout po P6, bod 1). Bez obrázku má deska minci; bez atributu je zatím prázdná. Nápadné to není víc než u Hildegardy před schválením atributu.
+- **Tomášův citát „sláma“** je převod z anglického překladu svědectví (Foster 1959), protože latinský text procesu P6 neotevřel. P7b může latinu dohledat (Fontes vitae S. Thomae), jinak ho nechat s tímto údajem.
+
+**Co zůstává:** portrét Tomáše (P7b); odkazy na cestu 9 z obou profilů a hlasy otázek 9 a 6 (P8); ikony `tablets`, `straw`, `razor` po schválení atributů; obrázky po souhlasu a ověření licencí. Při sloučení `celek-14` se potká `lide.yaml`, `mista.yaml`, `vztahy.yaml`, `zdroje.yaml` a `cekajici.ts`.
+
+## Co rozhodnout po P7a
+
+Prázdná odpověď znamená souhlas s doporučením.
+
+1. **Atributy** rozbité tabulky (Anselm), sláma (Tomáš), břitva (Ockham), `docs/podklady/atributy.md` › Celek 13. Doporučuji ano; ikony dokreslí krok se skillem `atlas-komponenta` (navrhuji spolu s P8).
+   Odpověď:
+2. **Vztah Aristotelés → Ockham** navíc oproti zadání. Doporučuji ponechat.
+   Odpověď:
+
+## Zadání P7b
+
+Opus 5.5 · high se skilly `atlas-osobnost` a `atlas-psani`. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas).
 
 ```text
-Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-13 (větev celek-13). Hlavní kopii /Users/vojtechczempka/Atlas ani worktree celek-14 neměň. Úkol: krok P7a celku 13: Anselm z Canterbury, Tomáš Akvinský a Vilém Ockham do dat, profil Anselma a profil Ockhama s Mapou při čtení. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-13 (větev celek-13). Hlavní kopii /Users/vojtechczempka/Atlas ani worktree celek-14 neměň, git worktree prune nespouštěj. Úkol: krok P7b celku 13: portrét Tomáše Akvinského ve formě námitky a odpovědi s blokem Článek, bez nálady stránky. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
 
-0. Ve worktree git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skilly atlas-data, atlas-osobnost a atlas-psani s referencemi, které jmenují pro data a profil, v docs/plany/celek-13.md tabulku kroků, oddíly Obsah větve › Profil Anselma, Profil Viléma Ockhama a Mapa, čas a data, Po P6, Co rozhodnout po P6, Po Sloučení a toto zadání. Z podkladů: docs/podklady/celek-13.md › a (Anselm) a zdroje, docs/podklady/celek-13-tomas-ockham.md › c (jen data Tomáše: roky, místa, vztahy) a › d (Ockham), docs/podklady/celek-13-cesta.md › i (návrh profilů) a › j (obrázky). Vzor: profil Boëthia nebo Hildegardy z celku 12 (jeden), jen části, které potřebuješ.
-
-1. Data: Anselm, Tomáš a Ockham do src/data/lide.yaml (souhlas s osobami z Kostry, docs/rozhodnuti.md 29. 11. 2026; nabozenstvi: [krestanstvi], směr, věty kdo a proč), místa s rolí a časem do mista.yaml (Anselm: Aosta, Bec, Canterbury, exil v Lyonu a Římě; Tomáš: Roccasecca, Monte Cassino, Neapol, Kolín, Paříž, Orvieto, Fossanova; Ockham: Ockham, Oxford, Avignon, Pisa, Mnichov), události ze životů (druh: zivot: Proslogion v Becu, Tomášova „sláma“ 1273, útěk z Avignonu 1328), vztahy se zdrojem do vztahy.yaml (Augustin → Anselm vliv textem, Boëthius → Anselm slabý s opatrnou poznámkou, Boëthius → Tomáš, Aristotelés → Tomáš, Anselm → Tomáš polemika), citáty s dílem, místem a překladem do zdroje.yaml. Avicenna a Maimonides do dat nepřijdou (celek 14). Ockham v Avignonu nebyl vězněn ani odsouzen (Po P6). Hned po přidání osob celé npm test: nové osoby mění otazka.spec.ts, hlavičky a katalog hodin.
-2. Profil Anselma a profil Ockhama se skillem atlas-osobnost a atlas-psani: příběh scénou, myšlenky s vlastním pokusem, Mapa při čtení, malá aktivita z dat podle pravidla 4 (návrh v Po P6 › Nad čím jsem váhal; u Anselma a Ockhama různá). Scéna v Becu a Břitva patří cestě: profil je vypráví kratší a na cestu odkáže. Ockhamova břitva jen v jeho vlastních slovech (Summa logiky I, 12). Tomáš dostane v P7a jen data; portrét je P7b.
-3. Obrázky: Anselma a Ockhama nestahuj, licence nejsou ověřené (Co rozhodnout po P6, bod 1). Profil musí stát i bez obrázku; kdyby obrázek chyběl nápadně, napiš to do Po P7a.
-4. Testy: dotčené vitest a Playwright (profily na 390 a 1440 px ve světlém i tmavém režimu s axe, Mapa při čtení, klávesnice), na konci celé npm test; Playwright s PW_PORT na volném portu (lsof) a PW_BEZ_BUILDU=1 po npm run build. Snímky profilů node scripts/snimky-listy.mjs.
-5. Do plánu celku 13 oddíl Po P7a, tabulka kroků: P7a hotovo s datem, a hotové zadání P7b (zadání P7a přesuň do docs/plany/celek-13-zadani.md, plán drž pod 35 kB). Commit v celek-13, česky a stručně. Na GitHub nic neposílej.
-6. Pak se zastav a napiš mi krátce, co je hotové, odkaz na snímky, nad čím jsi váhal a hotové zadání P7b s modelem a úsilím.
+0. Ve worktree git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skilly atlas-osobnost a atlas-psani s referencemi, které jmenují pro portrét, v docs/plany/celek-13.md tabulku kroků, oddíly Obsah větve › Portrét Tomáše Akvinského, Nad čím jsem váhal, Po P6, Co rozhodnout po P6, Po P7a, Co rozhodnout po P7a a toto zadání; v docs/plany/celek-13-po-krocich.md oddíl Po K1 (blok Článek, instance tomas-clanek). Z podkladů: docs/podklady/celek-13-tomas-ockham.md › c (Tomáš celý), docs/podklady/celek-13-cesta.md › i (portrét), › j (obrázky) a › l (čtení očima věřícího i nevěřícího). Vzor: portrét Augustina (src/content/osobnosti/augustin.mdx), jen kostru a jednu kapitolu; profily Anselma a Ockhama z P7a kvůli tomu, co už je řečené.
+1. Portrét src/content/osobnosti/tomas-akvinsky.mdx podle podkladů › i: kapitoly jako články „Zdá se, že…“ (rodina a Roccasecca, Kolín a němý vůl jen s „vypráví se“ nebo bez Albertovy přímé řeči, Paříž a Summa s blokem Článek tomas-clanek přesunutým z dílny do kapitoly, sláma 1273 s citátem tomas-slama, Fossanova 1274). Články o životě jsou tvar, ne citát: žádné „Tomáš by řekl“. Kapitoly mají misto a rok pro Mapu při čtení (Roccasecca, Monte Cassino, Neapol, Paříž, Kolín, Orvieto, Řím, Fossanova), pole nalada ne. Pět cest vypráví cesta 9 (P8): portrét je jmenuje jednou větou a odkáže na ni slovy. Anselm × Tomáš (a. 1) nese cesta: portrét ho neopakuje.
+2. Malá aktivita z dat jiná než u Anselma (Kde to bylo?) a Ockhama (Pravý, nebo podvržený?): podklady doporučují Dva životy Tomáš × Anselm. Výchozí dvojici Dvou životů vybírá vychoziDvojice (polemika se nepočítá, vybere Boëthia): rozhodni, jestli stačí student výběrem, nebo dát Kdo žil dřív? Tomáš, nebo Ockham. Velké myšlenky dvě, každá s vlastním pokusem, Zkus to žít podle velke-myslenky.md; nic, co nese cesta 9 nebo Článek.
+3. Data: Tomáš je v datech od P7a (lide.yaml, místa, vztahy, citát tomas-slama, atribut sláma čeká). Kdyby portrét potřeboval nový citát nebo pramen, přidej ho s dílem, místem a překladem a s oCem. Obrázek z Met (Bartolomeo degli Erri, CC0) stáhni jen tehdy, když autor v Co rozhodnout po P6 bod 1 výslovně souhlasí; jinak profil bez obrázku a do Po P7b, jak to vypadá.
+4. Testy: tomas-akvinsky do STRANKY v tests/e2e/prohlidka.spec.ts, obsah a Článek na stránce do tests/e2e/celek13-profily.spec.ts, kapitoly do tests/data/osobnosti.test.ts; instance tomas-clanek už nesmí být v dílně, uprav tests/e2e/clanek.spec.ts. Dotčené vitest a Playwright (portrét na 390 a 1440 px ve světlém i tmavém režimu s axe, Článek a Mapa při čtení klávesnicí), pak po npm run build celé e2e po dvou dávkách (seznam přes awk) s PW_PORT na volném portu (lsof) a PW_BEZ_BUILDU=1, s průběžným stavem. Snímky node scripts/snimky-listy.mjs do Claude outputs/celek13-p7b/.
+5. Do plánu celku 13 oddíl Po P7b, tabulka kroků: P7b hotovo s datem, a hotové zadání P8 (zadání P7b přesuň do docs/plany/celek-13-zadani.md, plán drž pod 35 kB). Commit v celek-13, česky a stručně. Na GitHub nic neposílej.
+6. Pak se zastav a napiš mi krátce, co je hotové, odkaz na snímky, nad čím jsi váhal a hotové zadání P8 s modelem a úsilím.
 ```

@@ -1,0 +1,160 @@
+---
+osoba: ockham
+nadtitulek: Františkán, který utekl papeži · Ockhamův profil
+titulek: Vilém Ockham
+pointa: Mnich, který odřezával všechno navíc.
+myslenka: "Ockham nechtěl věřit ničemu navíc: ani věcem, které k vysvětlení nikdo nepotřebuje, ani papeži, který podle něj učil blud."
+citat: ockham-sl-i-14
+# Podklad: docs/podklady/celek-13-tomas-ockham.md › d (život, břitva ve vlastních slovech, univerzálie, co rozum o Bohu
+# dokázat neumí), celek-13-cesta.md › i (profil). Forma útěk a obžaloba: úvod je noc útěku z Avignonu, kapitoly vedou
+# k ní a od ní. Ockham v Avignonu nebyl ve vězení ani odsouzen (SEP 1.2). Zlidovělou břitvu nenapsal: profil ji ukazuje
+# jen v Pravý, nebo podvržený? (malá aktivita z dat, slavná věta, pravidlo 4). Hračka Břitva patří cestě 9 (P8).
+kapitoly:
+  - cislo: "01"
+    kotva: ctihodny-zacatecnik
+    nazev: Ctihodný začátečník
+    stav: hotovo
+    misto: oxford
+    rok: 1317
+  - cislo: "02"
+    kotva: udani
+    nazev: Udání
+    stav: hotovo
+    misto: avignon
+    rok: 1324
+  - cislo: "03"
+    kotva: u-cisare
+    nazev: U císaře
+    stav: hotovo
+    misto: mnichov
+    rok: 1329
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { Odkryj, PravyNeboPodvrzeny } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+V noci 26. května 1328 vyklouzlo z františkánského kláštera v Avignonu několik mnichů. V Avignonu tehdy sídlil papež a oni utíkali právě před ním. Byl mezi nimi generál jejich řádu a také čtyřicetiletý Angličan Vilém z vesnice Ockham.
+
+Do Avignonu ho předvolali před čtyřmi lety, protože ho někdo udal, že učí bludy. Komise teologů zkoumala jeho knihy a on mezitím psal dál.
+
+Co psal mnich, kterého podezírali z bludů? Třeba tohle, v knize o logice, kterou dokončoval právě v těch letech. Jde v ní o to, čím jsou slova jako člověk nebo strom:
+
+</div>
+
+<div class="ctenarsky"><Citat id="ockham-sl-i-14" velky /></div>
+
+<Kapitola cislo="01" kotva="ctihodny-zacatecnik" nazev="Ctihodný začátečník">
+  <Fragment slot="titulek">Mistrem <em>nikdy nebyl.</em></Fragment>
+
+Vilém se narodil kolem roku 1287 ve vesnici Ockham kousek od Londýna. Ještě jako chlapce, někdy mezi sedmi a třinácti lety, ho dali k františkánům. V jejich londýnském klášteře se učil logiku a nauku o přírodě.
+
+Kolem roku 1317 už studoval teologii v Oxfordu a vykládal tam knihu, ze které se tehdy učil každý teolog. Studia ale nedokončil a titul mistra nikdy nedostal. Proto mu říkali ctihodný začátečník.
+
+Kolem roku 1321 se vrátil do Londýna. Bydlel tam se dvěma spolubratry, kteří patřili k jeho nejostřejším kritikům. Právě tam napsal většinu svých nejdůležitějších knih.
+
+*Pomohlo by ti, kdybys bydlel s lidmi, kteří tvoje nápady pořád napadají?*
+</Kapitola>
+
+<Kapitola cislo="02" kotva="udani" nazev="Udání">
+  <Fragment slot="titulek">Papež, nebo <em>pravda?</em></Fragment>
+
+Roku 1323 se musel Ockham hájit před shromážděním svého řádu v Bristolu. Zhruba ve stejné době ho někdo udal u papežského dvora, že učí bludy. V květnu 1324 si ho předvolali do Avignonu.
+
+Ve vězení nebyl. Bydlel v klášteře františkánů a po městě se mohl volně pohybovat. Komise jeho knihy zkoumala, ale za bludné je nikdy neprohlásila.
+
+Roku 1327 přijel do Avignonu generál františkánů. Řád se s papežem Janem XXII. přel o chudobu: františkáni učili, že Kristus a apoštolové nic nevlastnili, papež tvrdil opak.
+
+<Odkryj
+  id="ockham-papez"
+  otazka="Tvůj představený tě požádá, abys prověřil, co učí nejvyšší autorita, které jsi slíbil poslušnost. Dojdeš k tomu, že se zásadně mýlí. Co uděláš?"
+  tlacitko="Porovnat s Ockhamem"
+  filozof="ockham"
+  modelove={[
+    { text: 'Řeknu to nahlas, i kdyby mě to mělo stát všechno.', komentar: 'Stojíš za tím, k čemu jsi došel. Jak si ale můžeš být jistý, že se nemýlíš ty?' },
+    { text: 'Nechám si to pro sebe. Slíbil jsem poslušnost.', komentar: 'Držíš slovo, a to něco znamená. Platí ale slib i tehdy, když ten druhý podle tebe učí nepravdu?' },
+  ]}
+  sebekontrola={[
+    'Napsal jsem, co by mě mohlo přesvědčit, že se mýlím já.',
+    'Vím, komu bych to řekl jako prvnímu, a proč.',
+  ]}
+>
+
+Ockham prošel papežovy výroky o chudobě a došel k tomu, že papež neučí jen omyl. Podle něj byl kacíř, a proto vůbec nebyl papežem. Pak s generálem řádu a několika spolubratry v noci z Avignonu utekl.
+
+</Odkryj>
+
+*Komu dlužíš víc: tomu, koho jsi slíbil poslouchat, nebo tomu, co považuješ za pravdu?*
+</Kapitola>
+
+<Kapitola cislo="03" kotva="u-cisare" nazev="U císaře">
+  <Fragment slot="titulek">Už se <em>nevrátil.</em></Fragment>
+
+Šestého června 1328, jedenáct dní po útěku, vyloučil papež Ockhama z církve. Ockham našel ochranu u císaře Ludvíka Bavora, který se s papežem přel taky. Nejdřív byl s jeho družinou v Pise, kolem roku 1329 se s ní usadil v Mnichově.
+
+Tam zůstal až do smrti. O logice už nepsal, psal jen o politice a proti moci papeže. Do Anglie se nikdy nevrátil.
+
+Zemřel v noci z 9. na 10. dubna 1347, asi v šedesáti letech.
+
+*Co bys byl ochotný opustit kvůli tomu, co považuješ za pravdu?*
+</Kapitola>
+
+<div class="ctenarsky"><PravyNeboPodvrzeny id="ockham-britva-pravy" /></div>
+
+<DobaALide osoba={props.osoba}>
+
+Narodil se kolem roku 1287 ve vesnici Ockham kousek od Londýna. Studoval v Londýně a v Oxfordu, čtyři roky žil v papežském Avignonu a zbytek života v Mnichově. Tam roku 1347 zemřel.
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Poznání">
+    <Fragment slot="titulek">Nic <em>navíc.</em></Fragment>
+
+Proč ti spadl telefon? Stačí, že ti vyklouzl z ruky. Nemusíš k tomu přidávat smůlu ani neviditelnou sílu, která tě nemá ráda. Ockham znal tuhle zásadu jako starou a používal ji pořád:
+
+<Citat id="ockham-sl-i-12" />
+
+Když jde něco vysvětlit bez věci navíc, má se to vysvětlit bez ní. Ockham s ní odřezával z teorií jiných učenců věci, které podle něj k ničemu nebyly. Proti Bohu tu zásadu nepoužil, v Boha věřil. Myslel si jen, že rozum Boha dokázat neumí: k tomu by ho člověk musel vidět.
+
+Jak břitva řeže na skutečných vysvětleních, si vyzkoušíš v cestě Může rozum dokázat Boha?
+
+*Je nejjednodušší vysvětlení vždycky to pravdivé? Nebo jen to, které se má zkusit jako první?*
+
+<MojeStanovisko client:visible id="ockham-britva" otazka="Je nejjednodušší vysvětlení vždycky to pravdivé? Napiš jeden příklad, kdy bylo, nebo kdy nebylo." odkaz="/osobnost/ockham/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Jazyk">
+    <Fragment slot="titulek">Obecné je jen <em>znamení.</em></Fragment>
+
+Viděl jsi někdy strom? Ne tenhle dub nebo támhletu břízu, ale strom sám, obecně. Středověcí učenci se přeli, jestli kromě jednotlivých stromů existuje ještě něco, co mají všechny stromy společné. Ockham odpověděl větou, která stojí na začátku této stránky.
+
+Ve světě jsou jen jednotlivé věci: tenhle strom, támhleten člověk. Slovo strom a pojem stromu v hlavě jsou znamení, která ukazují na mnoho stromů najednou. Jako kouř ukazuje na oheň, i když sám ohněm není.
+
+*Existuje přátelství, nebo jen jednotliví přátelé?*
+
+<MojeStanovisko client:visible id="ockham-znameni" otazka="Vyber si slovo jako přátelství, spravedlnost nebo třída. Je to něco navíc vedle jednotlivých lidí a činů, nebo jen znamení pro ně? Napiš proč." odkaz="/osobnost/ockham/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="ockham-skrtej" nazev="Škrtej" odkaz="/osobnost/ockham/#zkus-to-zit">
+
+Až budeš tenhle týden něco vysvětlovat, proč jsi přišel pozdě nebo proč se kamarád urazil, napiš si to vysvětlení a škrtni v něm všechno, co není potřeba. Zkus totéž se zprávou na sítích, která vysvětluje, kdo za něčím stojí. Co z obou vysvětlení zbylo? Řezala břitva v obou stejně?
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/otazka/co-je-skutecne/', nadtitulek: 'Velká otázka 6', text: 'Co je skutečné?' },
+  { href: '/osobnost/anselm/', nadtitulek: 'Profil', text: 'Anselm z Canterbury: jediný argument pro Boha' },
+  { href: '/osobnost/aristoteles/', nadtitulek: 'Portrét', text: 'Aristotelés: logika, kterou Ockham vykládal' },
+  { href: '/nabozenstvi/krestanstvi/', nadtitulek: 'Náboženství', text: 'Křesťanství' },
+  { href: '/obdobi/stredovek/', nadtitulek: 'Období 3', text: 'Středověk' },
+]} />

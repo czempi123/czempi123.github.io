@@ -112,8 +112,9 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   await expect(kamDal2).not.toContainText('připravujeme');
   // Středověk: kotvy od vyplenění Říma po černou smrt, Mezitím jinde, Kam dál na období 4 je jen „připravujeme“.
   await page.goto('/obdobi/stredovek/');
-  // Celek 12 (P7) přidal dvě životní události: Boëthiovu popravu a Hildegardin Rupertsberg.
-  await expect(page.locator('.osa-udalosti li')).toHaveCount(10);
+  // Celek 12 (P7) přidal dvě životní události: Boëthiovu popravu a Hildegardin Rupertsberg;
+  // celek 13 (P7a) tři: Proslogion v Becu, Tomášovu slámu a Ockhamův útěk z Avignonu.
+  await expect(page.locator('.osa-udalosti li')).toHaveCount(13);
   await expect(page.locator('.osa-udalosti li').first()).toContainText('Gótové vyplení Řím');
   await expect(page.locator('.osa-udalosti li').last()).toContainText('Černá smrt v Evropě');
   await expect(page.locator('.jinde')).toContainText('Šankara');
@@ -131,8 +132,11 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
 test('křesťanství: Lidé v atlasu z pole nabozenstvi, Augustin odkazem na portrét; portrét vede zpět na křesťanství', async ({ page }) => {
   await page.goto('/nabozenstvi/krestanstvi/');
   const lide = page.locator('#lide');
-  // Celek 12 (P7): k Augustinovi přibyli Boëthius a Hildegarda z Bingenu.
-  await expect(lide.getByRole('link')).toHaveCount(3);
+  // Celek 12 (P7): k Augustinovi přibyli Boëthius a Hildegarda z Bingenu; celek 13 (P7a) Anselm a Ockham.
+  // Tomáš Akvinský je v datech taky, ale stránku dostane až v P7b: do té doby v Lidech v atlasu není.
+  await expect(lide.getByRole('link')).toHaveCount(5);
+  await expect(lide.getByRole('link', { name: /Anselm z Canterbury/ })).toHaveAttribute('href', '/osobnost/anselm/');
+  await expect(lide).not.toContainText('Tomáš Akvinský');
   await expect(lide.getByRole('link', { name: /Boëthius/ })).toHaveAttribute('href', '/osobnost/boethius/');
   await expect(lide.getByRole('link', { name: /Augustin/ })).toHaveAttribute('href', '/osobnost/augustin/');
   await expect(lide).toContainText('354–430');

@@ -101,3 +101,12 @@
 - { od: augustin, k: boethius, typ: vliv-textem, poznamka: "na Augustinovy spisy navazuje v knize o Trojici", zdroj: boethius-de-trinitate }
 - { od: aristoteles, k: boethius, typ: vliv-textem, poznamka: "přeložil do latiny a vyložil jeho logiku", zdroj: sep-boethius }
 - { od: platon, k: boethius, typ: vliv-textem, poznamka: "Útěcha filozofií stojí na Platónovi", zdroj: boethius-utecha }
+
+# Celek 13, P7a (13. 12. 2026): Anselm, Tomáš Akvinský, Vilém Ockham (docs/podklady/celek-13.md › a, celek-13-tomas-ockham.md › c).
+# Boëthius → Anselm je slabý vztah (IEP: cituje ho, ale moc z něj nečerpá); Aristotelés → Ockham navíc, aby profil nebyl bez vztahu.
+- { od: augustin, k: anselm, typ: vliv-textem, poznamka: "nechtěl napsat nic, co by Augustinovi odporovalo", zdroj: iep-anselm }
+- { od: boethius, k: anselm, typ: vliv-textem, poznamka: "znal jeho logiku a občas ho cituje", zdroj: iep-anselm }
+- { od: aristoteles, k: tomas-akvinsky, typ: vliv-textem, poznamka: "vyložil skoro všechna Aristotelova hlavní díla", zdroj: sep-aquinas }
+- { od: boethius, k: tomas-akvinsky, typ: vliv-textem, poznamka: "vyložil jeho spisy O Trojici a O týdnech", zdroj: sep-aquinas }
+- { od: tomas-akvinsky, k: anselm, typ: polemika, poznamka: "dá se dokázat, že Bůh je, jen z toho, co slovo Bůh znamená?", zdroj: tomas-summa-i-2 }
+- { od: aristoteles, k: ockham, typ: vliv-textem, poznamka: "vyložil Aristotelovu logiku a Fyziku", zdroj: sep-ockham }

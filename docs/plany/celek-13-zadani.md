@@ -78,3 +78,20 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
 4. Do plánu celku 13 oddíl Po Sloučení, tabulka kroků: Sloučení hotovo s datem, a hotové zadání P7a. Commit sloučení česky a stručně v celek-13. Na GitHub nic neposílej.
 5. Pak se zastav a napiš mi krátce, co se potkalo a jak jsi to vyřešil, výsledek testů a hotové zadání P7a s modelem a úsilím.
 ```
+
+## Zadání P7a
+
+Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani`. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas).
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-13 (větev celek-13). Hlavní kopii /Users/vojtechczempka/Atlas ani worktree celek-14 neměň. Úkol: krok P7a celku 13: Anselm z Canterbury, Tomáš Akvinský a Vilém Ockham do dat, profil Anselma a profil Ockhama s Mapou při čtení. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. Ve worktree git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skilly atlas-data, atlas-osobnost a atlas-psani s referencemi, které jmenují pro data a profil, v docs/plany/celek-13.md tabulku kroků, oddíly Obsah větve › Profil Anselma, Profil Viléma Ockhama a Mapa, čas a data, Po P6, Co rozhodnout po P6, Po Sloučení a toto zadání. Z podkladů: docs/podklady/celek-13.md › a (Anselm) a zdroje, docs/podklady/celek-13-tomas-ockham.md › c (jen data Tomáše: roky, místa, vztahy) a › d (Ockham), docs/podklady/celek-13-cesta.md › i (návrh profilů) a › j (obrázky). Vzor: profil Boëthia nebo Hildegardy z celku 12 (jeden), jen části, které potřebuješ.
+
+1. Data: Anselm, Tomáš a Ockham do src/data/lide.yaml (souhlas s osobami z Kostry, docs/rozhodnuti.md 29. 11. 2026; nabozenstvi: [krestanstvi], směr, věty kdo a proč), místa s rolí a časem do mista.yaml (Anselm: Aosta, Bec, Canterbury, exil v Lyonu a Římě; Tomáš: Roccasecca, Monte Cassino, Neapol, Kolín, Paříž, Orvieto, Fossanova; Ockham: Ockham, Oxford, Avignon, Pisa, Mnichov), události ze životů (druh: zivot: Proslogion v Becu, Tomášova „sláma“ 1273, útěk z Avignonu 1328), vztahy se zdrojem do vztahy.yaml (Augustin → Anselm vliv textem, Boëthius → Anselm slabý s opatrnou poznámkou, Boëthius → Tomáš, Aristotelés → Tomáš, Anselm → Tomáš polemika), citáty s dílem, místem a překladem do zdroje.yaml. Avicenna a Maimonides do dat nepřijdou (celek 14). Ockham v Avignonu nebyl vězněn ani odsouzen (Po P6). Hned po přidání osob celé npm test: nové osoby mění otazka.spec.ts, hlavičky a katalog hodin.
+2. Profil Anselma a profil Ockhama se skillem atlas-osobnost a atlas-psani: příběh scénou, myšlenky s vlastním pokusem, Mapa při čtení, malá aktivita z dat podle pravidla 4 (návrh v Po P6 › Nad čím jsem váhal; u Anselma a Ockhama různá). Scéna v Becu a Břitva patří cestě: profil je vypráví kratší a na cestu odkáže. Ockhamova břitva jen v jeho vlastních slovech (Summa logiky I, 12). Tomáš dostane v P7a jen data; portrét je P7b.
+3. Obrázky: Anselma a Ockhama nestahuj, licence nejsou ověřené (Co rozhodnout po P6, bod 1). Profil musí stát i bez obrázku; kdyby obrázek chyběl nápadně, napiš to do Po P7a.
+4. Testy: dotčené vitest a Playwright (profily na 390 a 1440 px ve světlém i tmavém režimu s axe, Mapa při čtení, klávesnice), na konci celé npm test; Playwright s PW_PORT na volném portu (lsof) a PW_BEZ_BUILDU=1 po npm run build. Snímky profilů node scripts/snimky-listy.mjs.
+5. Do plánu celku 13 oddíl Po P7a, tabulka kroků: P7a hotovo s datem, a hotové zadání P7b (zadání P7a přesuň do docs/plany/celek-13-zadani.md, plán drž pod 35 kB). Commit v celek-13, česky a stručně. Na GitHub nic neposílej.
+6. Pak se zastav a napiš mi krátce, co je hotové, odkaz na snímky, nad čím jsi váhal a hotové zadání P7b s modelem a úsilím.
+```

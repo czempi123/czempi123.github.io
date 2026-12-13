@@ -92,4 +92,10 @@ describe('stránky osobností', () => {
     const sNaladou = stranky.filter((s) => (s.data.kapitoly as { nalada?: number }[]).some((k) => k.nalada !== undefined)).map((s) => s.data.osoba);
     expect(sNaladou).toEqual(['augustin']);
   });
+  it('Anselm a Ockham (celek 13, P7a): místo a rok u každé kapitoly, bez nálady stránky', () => {
+    const kap = (id: string) => stranky.find((s) => s.data.osoba === id)!.data.kapitoly as { misto: string; rok: number; nalada?: number }[];
+    expect(kap('anselm').map((k) => k.misto)).toEqual(['aosta', 'bec', 'bec', 'canterbury']);
+    expect(kap('ockham').map((k) => k.misto)).toEqual(['oxford', 'avignon', 'mnichov']);
+    expect([...kap('anselm'), ...kap('ockham')].every((k) => k.rok && k.nalada === undefined)).toBe(true);
+  });
 });

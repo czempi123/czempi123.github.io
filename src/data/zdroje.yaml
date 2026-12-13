@@ -452,7 +452,7 @@ prameny:
   - { id: augustin-vyznani, druh: pramen, nazev: "Vyznání I a III–XI", autor: Augustin, dilo: "Confessiones, latinsky (J. J. O'Donnell, The Latin Library), angl. J. G. Pilkington (New Advent)", url: "https://www.thelatinlibrary.com/augustine/conf.shtml", overeno: 2026-11-29, poznamka: "Celek 11, P6 (docs/podklady/celek-11.md › d). Zatím použito v blocích Úryvek s otázkou (K1): VIII, 5, 10 spoutaný ne cizím železem, ale vlastní železnou vůlí; ze zvrácené vůle touha, ze služby touze zvyk, ze zvyku bez odporu nutnost; dvě vůle, stará a nová; VIII, 5, 11 výmluva nevědomosti padla; VIII, 5, 12 ‚modo, ecce modo, sine paululum‘; VIII, 8, 20 vlasy, čelo, koleno: chtěl a udělal; VIII, 9, 21 mysl rozkáže tělu a to poslechne, sama sobě a vzpírá se; nechce celá, proto celá nerozkazuje; nemoc mysli. Portrét (P7, 2. 12. 2026): I, 1, 1 nepokojné srdce; III, 1, 1 příchod do Kartága; III, 4, 7–8 Hortensius v devatenáctém roce změnil, co cítil, nepřesvědčil ho styl, ale co kniha říká; III, 6, 10 manichejci „pravda, pravda“; III, 11, 19 a III, 12, 21 Monika pláče, biskup: nech ho tam, sám čtením přijde na blud, syn těchto slz nezahyne; IV, 1, 1 devět let u manichejců; V, 8, 15 lež matce, noc v kapli svatého Cypriána, odplutí; V, 13, 23 Milán, Ambrož; V, 14, 24 krásně a pravdivě; VI, 3, 3 Ambrož čte potichu; VI, 6, 9 opilý žebrák a chvalořeč na císaře; VI, 15, 25 žena poslaná zpět do Afriky, slib, srdce rozseknuté a krvácející; VIII, 8, 19 zahrada; VIII, 11, 27 spor mě samého proti mně samému; VIII, 12, 28–29 fíkovník, „proč ne hned“, dětský hlas ze sousedního domu „tolle lege“, Pavlův list; IX, 6, 14 křest; IX, 10, 23–24 okno v Ostii, dotkli se jí na okamžik; IX, 11, 27–28 horečka, devátý den, „nic není daleko od Boha“, 56. rok matky a 33. rok syna; XI, 14, 17 co je čas. Obrat (P9, 4. 12. 2026; podklady › l), čteny celé knihy V až VIII latinsky: V, 10, 18 nehřešíme my, ale jiná přirozenost v nás, lichotilo to pýše; VI, 11, 18–19 skoro třicet, v témže blátě, ‚cras inveniam‘, ale počkej, i tohle je sladké, místodržitelství, žena s penězi; VI, 12, 21 Alypius zrazuje od ženění, táhl jsem svůj řetěz a bál se vysvobození; VI, 13, 23 nevěsta, čeká se dva roky; VI, 14, 24 společný život deseti přátel ztroskotal na ženách; VII, 9, 13 a VII, 10, 16 knihy platoniků, neměnné světlo nad myslí; VII, 20, 26 a VII, 21, 27 vidět kam, ne kudy, vlast z lesnatého vrcholu; VIII, 2, 3–5 Simplicianus o Mariu Victorinovi: zdi dělají křesťany?, veřejné vyznání, ‚Victorinus, Victorinus‘; VIII, 5, 10 zahořel jsem, že ho napodobím; VIII, 6, 13–15 Ponticianus, Antonius, klášter u Milána, dva agentes in rebus v Trevíru, ‚amicus autem dei, si voluero, ecce nunc fio‘; VIII, 7, 16–18 před vlastní tváří, ‚da mihi castitatem … sed noli modo‘, skoro dvanáct let od Hortensia, výmluva nejistoty padla; VIII, 8, 19 nevzdělaní berou nebe, útěk do zahrady; VIII, 11, 26–27 staré radosti a zvyk: myslíš, že bez nich vydržíš?, zástupy těch, kdo to dokázali. Převody vlastní." }
   - { id: anselm-proslogion, druh: pramen, nazev: "Proslogion, předmluva a 1–4", autor: Anselm z Canterbury, dilo: "Proslogion, latinsky (The Latin Library)", url: "https://www.thelatinlibrary.com/anselmproslogion.html", overeno: 2026-12-10, poznamka: "Celek 13, P6 (docs/podklady/celek-13.md › a). Předmluva: jediný argument, myšlenka se vnucuje, název Fides quaerens intellectum, Hugo z Lyonu. 1: credo ut intelligam. 2: aliquid quo nihil maius cogitari possit, malíř. 3: nelze myslet, že by nebyl. 4: i kdybych nechtěl věřit. Převody vlastní; česky L. Karfíková (Kalich 1990), nečteno. Použito v Slož argument cesta9-buh (K2)." }
   - { id: anselm-gaunilo, druh: pramen, nazev: "Gaunilo, Za pošetilce 6, a Anselmova odpověď 1, 3 a 5", autor: "Gaunilo z Marmoutier; Anselm z Canterbury", dilo: "Liber pro insipiente; Responsio, latinsky PL 158 (Documenta Catholica Omnia), angl. S. N. Deane 1903 (Fordham)", url: "https://sourcebooks.fordham.edu/basis/anselm-gaunilo.asp", overeno: 2026-12-10, poznamka: "Celek 13, P6 (docs/podklady/celek-13.md › b). Gaunilo 6: ostrov lepší než všechny země (ne ‚nad který nelze myslet lepší‘). Anselm, Odpověď 3: sázka o ostrov; 5: rozdíl ve slovech; 1: co má části, začátek nebo konec, lze myslet jako nejsoucí. Převody vlastní. Použito v Slož argument cesta9-ostrov (K2)." }
-  - { id: ockham-summa-logicae, druh: pramen, nazev: "Summa logiky I, 12", autor: Vilém Ockham, dilo: "Summa logicae I, 12 (Opera philosophica I, Franciscan Institute 1974), angl. P. V. Spade (1995)", url: "https://plato.stanford.edu/entries/ockham/", overeno: 2026-12-10, poznamka: "Celek 13, P6 (docs/podklady/celek-13-tomas-ockham.md › d). Ockham v kapitole cituje známou zásadu ‚Frustra fit per plura quod potest fieri per pauciora‘ a používá ji pro názor, že pojem je sám akt chápání. Zlidovělá věta ‚Entia non sunt multiplicanda praeter necessitatem‘ u Ockhama není (SEP 4.1, Thorburn 1918). Převod vlastní: ‚Zbytečně se dělá víc věcmi, co jde udělat méně.‘ Použito v hračce Břitva (K2)." }
+  - { id: ockham-summa-logicae, druh: pramen, nazev: "Summa logiky I, 12, 14 a 15", autor: Vilém Ockham, dilo: "Summa logicae (Opera philosophica I, Franciscan Institute 1974), angl. P. V. Spade (Logic Museum)", url: "https://logicmuseum.com/wiki/Authors/Ockham/Summa_Logicae/Book_I/Chapter_14", overeno: 2026-12-10, poznamka: "Celek 13, P6 (docs/podklady/celek-13-tomas-ockham.md › d). I, 12: Ockham cituje známou zásadu ‚Frustra fit per plura quod potest fieri per pauciora‘ a používá ji pro názor, že pojem je sám akt chápání. I, 14: každé obecné je jedna jednotlivá věc, obecné jen tím, že znamená mnohé; kouř a oheň, sten a bolest. I, 15: žádné obecné není podstata mimo mysl. Zlidovělá věta ‚Entia non sunt multiplicanda praeter necessitatem‘ u Ockhama není (SEP 4.1, Thorburn 1918). Převody vlastní. Použito v hračce Břitva (K2) a v profilu Ockhama (P7a)." }
   - { id: tomas-summa-i-2, druh: pramen, nazev: "Summa teologická I, q. 2, a. 1–3", autor: Tomáš Akvinský, dilo: "Summa theologiae, latinsky (Leonina, Corpus Thomisticum), angl. Dominikánská provincie 1920 (New Advent)", url: "https://www.corpusthomisticum.org/sth1002.html", overeno: 2026-12-10, poznamka: "Celek 13, P6 (docs/podklady/celek-13-tomas-ockham.md › c). a. 1 celý (Damašský, Anselmova formule jako arg. 2, pravda; Naproti tomu Ž 52 Vulgáty, Ž 53, 2; Odpovídám: samo o sobě × pro nás, Boëthius De hebdomadibus, Bůh je své bytí; ad 1 Petr přichází; ad 2 někteří věřili, že Bůh je tělo; nelze dovodit, že je ve skutečnosti). a. 2 důkaz z účinků. a. 3 arg. 1 zlo, arg. 2 méně principů, Ex 3, 14, pět cest, ad 1 Augustin Enchiridion 11 a „hoc ergo ad infinitam Dei bonitatem pertinet, ut esse permittat mala, et ex eis eliciat bona“, ad 2 vyšší příčina. Převody vlastní a zkrácené v blocích Článek (cesta9-clanek, tomas-clanek; K1); český překlad olomouckých dominikánů (1937 n.) nečten." }
   - { id: sep-augustine, druh: encyklopedie, nazev: "Augustine of Hippo", autor: "Christian Tornau", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/augustine/", overeno: 2026-11-24, poznamka: "Rev. 26. 4. 2024, četl jsem text hesla (film-0, P6). 13. 11. 354 – 28. 8. 430; narozen v Thagaste v římské Africe (dnes Souk Ahras v Alžírsku); studia v Madauře a Kartágu; 391 kněz v Hippo Regiu (dnes Annaba), asi 396 biskup; Confessiones asi 396–400 (Toom 2020). Znovu čteno 2. 12. 2026 pro portrét (celek 11, P7): studia v Madauře a Kartágu měla otevřít kariéru ve státní správě; družka asi 14 let, syn Adeodatus; manicheismus devět let, dualistické náboženství; léto 386 se vzdal katedry i kariéry; Monika domlouvá výhodnou svatbu kvůli kariéře (Vyznání VI, 23); 5.1 Contra Academicos 386, nejstarší dochované dílo: po rozchodu s manichejci se rozhodl zdržet souhlasu (Vyznání V, 25), o skepticích věděl z Ciceronovy Academiky a Hortensia; jistota: co se mi zdá (bílé), formální a matematické struktury; 8 Boží obec: kritériem je správná, nebo špatná láska (XIV, 28), obě obce se v dějinách i v církvi mísí a rozliší je jen Bůh; 10 čas (Vyznání XI, 17–41): minulost už není, budoucnost ještě není, přítomnost nemá trvání; čas je přítomen jako vzpomínka, pozornost a očekávání, báseň nazpaměť, „roztažení duše“; 391 kněz v Hippo, podle všeho proti své vůli, asi 396 biskup; Possidius 28, 11: zemřel prý s Plótínovým slovem." }
   - { id: odonnell-augustine, druh: monografie, nazev: "Augustine", autor: "James J. O'Donnell", dilo: "Twayne 1985, kapitola 1, web Arizona State University", url: "https://www.asu.edu/lib/jod/twayne/aug1.html", overeno: 2026-11-29, poznamka: "Četl nástroj WebFetch (celek 11, P6). Kartágo asi v sedmnácti, učil v Thagaste asi v jednadvaceti, sedm let v Kartágu, Milán koncem 384, léto 386 vzdal se místa, zima v Cassiciacu, jaro 387 křest o Velikonocích, Monika zemřela v Ostii, 389 usazen v Thagaste, o dva roky později kněz v Hippo, 395 biskup po Valeriovi, 410 Alarich v Římě, léto 430 smrt při obléhání Vandaly." }
@@ -484,7 +484,7 @@ prameny:
   # Krajiny výřezu středověku (celek 11, P7; src/data/krajiny.yaml). Britannica nešla otevřít (403), proto hesla SEP.
   - { id: sep-ibn-rushd, druh: encyklopedie, nazev: "Ibn Rushd [Averroes]", autor: "Fouad Ben Ahmed", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/ibn-rushd/", overeno: 2026-12-02, poznamka: "Rev. 20. 8. 2025. Andaluský filozof, lékař a soudce (1126–1198), narozen v Córdobě v andaluské rodině; Almohadové v západním Maghrebu a Andalusii; vyhnanství v Luceně, smrt v Marrákeši. Pro popisek Al-Andalus." }
   - { id: sep-byzantine-philosophy, druh: encyklopedie, nazev: "Byzantine Philosophy", autor: "Katerina Ierodiakonou", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/byzantine-philosophy/", overeno: 2026-12-02, poznamka: "Filozofie v řečtině asi 730–1453, „raně byzantské“ období asi 330–730; Byzantská říše, císařské školy v Konstantinopoli. Pro popisek Byzantská říše." }
-  - { id: sep-anselm, druh: encyklopedie, nazev: "Saint Anselm", autor: "Thomas Williams", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/anselm/", overeno: 2026-12-02, poznamka: "Z Aosty přes Burgundsko a Francii do Normandie (Bec, 1059); 1093 arcibiskup canterburský, v čele anglické církve. Pro popisek Anglie." }
+  - { id: sep-anselm, druh: encyklopedie, nazev: "Saint Anselm", autor: "Thomas Williams", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/anselm/", overeno: 2026-12-13, poznamka: "Rev. 16. 7. 2023, četl jsem 1 Life and Works (2. 12. pro popisek Anglie, 10. a 13. 12. pro celek 13). 1033 u Aosty; ve třiadvaceti odešel, tři roky se toulal Burgundskem a Francií, 1059 Normandie, 1060 novic v Becu, 1063 převor, 1078 opat; Monologion 1075–76, Proslogion 1077–78; 1093 arcibiskup v Canterbury, Vilém Ryšavý nechal stolec neobsazený; 1097 do Říma bez svolení, král ho nepustil zpět, 1100 návrat; exil 1103–1107; † 21. 4. 1109." }
   - { id: sep-abelard, druh: encyklopedie, nazev: "Peter Abelard", autor: "Peter King", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/abelard/", overeno: 2026-12-02, poznamka: "Přednášel v Melunu a Corbeilu, do Paříže se vrátil mezi 1108 a 1113; z Francie odešel po odsouzení. Pro popisek Francie." }
 
   # Celek 12, P7 (8. 12. 2026): Boëthius, Hildegarda z Bingenu a hlasy otázky 10 (docs/podklady/celek-12.md › a, b, e, f, j).
@@ -501,6 +501,17 @@ prameny:
   - { id: aristoteles-politika-viii, druh: pramen, nazev: "Politika VIII, 5", autor: Aristotelés, dilo: "Politica, řecky W. D. Ross (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0086/tlg035", overeno: 2026-12-07, poznamka: "Olympovy písně uvádějí duši do nadšení; posluchači napodobení všichni soucítí (1340a8–13)." }
   - { id: platon-ustava-iii-x-hudba, druh: pramen, nazev: "Ústava III, 401d a X, 605c–d", autor: Platón, dilo: "Respublica, řecky J. Burnet (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg030/tlg0059.tlg030.perseus-grc2.xml", overeno: 2026-12-07, poznamka: "Mluví Sókratés. Rytmus a harmonie pronikají nejhlouběji do nitra duše (401d); i ti nejlepší z nás se při Homérovi a tragédii poddají žalu hrdiny a chválí básníka, který je nejvíc rozruší (605c–d)." }
   - { id: platon-symposion-211, druh: pramen, nazev: "Symposion 211d", autor: Platón, dilo: "Symposium, řecky J. Burnet (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg011/tlg0059.tlg011.perseus-grc2.xml", overeno: 2026-12-07, poznamka: "Sókratés vypráví, co ho učila Diotima: tady, když vůbec někde, stojí člověku za to žít, když hledí na krásu samu (211d)." }
+
+  # Celek 13, P7a (13. 12. 2026): Anselm, Tomáš, Ockham (docs/podklady/celek-13.md › a, celek-13-tomas-ockham.md › c, d).
+  - { id: iep-anselm, druh: encyklopedie, nazev: "Anselm of Canterbury", autor: "Gregory B. Sadler", dilo: Internet Encyclopedia of Philosophy, url: "https://iep.utm.edu/anselm/", overeno: 2026-12-13, poznamka: "Četl jsem text hesla (P6 10. 12., P7a 13. 12.). Místní opat ho jako mladého odmítl, odešel přes Alpy do Francie, Bec u Lanfranka; vlivy: Augustin (předmluva Monologionu), méně Boëthius (cituje ho, ale moc z něj nečerpá); 1097 znovu do Říma, král mu zakázal návrat; zemřel 1109. Gaunilo mnich z Marmoutier." }
+  - { id: eadmer-rule, druh: pramen, nazev: "Vita Anselmi I, 19", autor: Eadmer, dilo: "De vita et conversatione Anselmi, ed. M. Rule, Rolls Series 81 (1884), s. 333–334 (Internet Archive)", url: "https://archive.org/details/eadmerihistoria00eadmgoog", overeno: 2026-12-10, poznamka: "Celek 13, P6. Myšlenka bere jídlo i spánek, pokušení, noc při nočních hodinkách, dvoje tabulky, vosk na podlaze, pergamen; Anselm děkuje kritikovi a chce odpověď opisovat s knížkou. Předmluva vydavatele s. lxvi: 1104 Lyon u arcibiskupa Huga." }
+  - { id: sep-aquinas, druh: encyklopedie, nazev: "Thomas Aquinas", autor: "Robert Pasnau", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/aquinas/", overeno: 2026-12-13, poznamka: "Četl jsem text hesla, 1.1. Kolem 1225 u Akvina, nejmladší z nejméně devíti dětí, rodový hrad Roccasecca; Monte Cassino jako dítě; Neapol, dominikáni v devatenácti; rok v Roccasecce; tři roky Paříž; 1248 Kolín u Alberta; 1252 Paříž, 1256–1259 mistr; 1259 Itálie, nejdřív Orvieto, pak Řím; 1268 Paříž podruhé; Neapol, po roce a půl přestal psát, sláma; † 7. 3. 1274 Fossanova." }
+  - { id: iep-aquinas, druh: encyklopedie, nazev: "Thomas Aquinas", autor: "Christopher M. Brown", dilo: Internet Encyclopedia of Philosophy, url: "https://iep.utm.edu/thomas-aquinas/", overeno: 2026-12-13, poznamka: "Četl jsem oddíl 1a Life. Narozen mezi 1224 a 1226 v Roccasecce; asi od pěti do patnácti let v opatství Monte Cassino; univerzita v Neapoli od podzimu 1239; dominikánský hábit v dubnu 1244; bratři ho koncem 1244 nebo začátkem 1245 odvezli na rodový hrad; zemřel 7. 3. 1274 ve Fossanově cestou na koncil v Lyonu." }
+  - { id: proces-1319, druh: pramen, nazev: "Neapolský kanonizační proces 1319, odst. 61, 62, 76, 79–80", autor: "svědci Bartoloměj z Capuy, Kateřina z Morry, Robert ze Sezze", dilo: "angl. K. Foster, The Life of St Thomas Aquinas: Biographical Documents (1959), s. 82–119; přetisk WM Review", url: "https://www.wmreview.org/p/fioretti-appendix", overeno: 2026-12-10, poznamka: "Celek 13, P6. 79: po mši v kapli sv. Mikuláše v Neapoli přestal psát, u otázek o pokání; Reginalde, nemohu, všechno, co jsem napsal, je mi jako sláma; řetěz Reginald → Jan z Giudice → Bartoloměj. 76: přes rok pod stráží. 61: Montesangiovanni. 62: hrad Roccasecca, Monte Cassino, Neapol, ve vězení učil sestry." }
+  - { id: sep-ockham, druh: encyklopedie, nazev: "William of Ockham", autor: "Paul Vincent Spade a Claude Panaccio", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/ockham/", overeno: 2026-12-13, poznamka: "Rev. 11. 9. 2024, četl jsem 1 Life, 2 Writings a 4.1. Asi 1287/88 Ockham v Surrey; mezi sedmi a třinácti lety dán františkánům do Londýna (Greyfriars); Oxford, Sentence od 1317, mistrem nikdy (ctihodný začátečník); asi 1321 zpět v Londýně se dvěma svými kritiky; 1323 Bristol; někdo ho v Avignonu obvinil z bludů, květen 1324 Avignon, ne ve vězení, nikdy odsouzen; 1327 Michal z Ceseny, spor o chudobu, papež kacíř; noc 26. 5. 1328 útěk, Pisa, 6. 6. 1328 exkomunikace; asi 1329 Mnichov, psal už jen o politice; † v noci 9./10. 4. 1347. Výklady Aristotelovy logiky a Fyziky. 4.1: zlidovělá formulace břitvy u Ockhama není." }
+  - { id: iep-ockham, druh: encyklopedie, nazev: "Ockham (Occam), William of", autor: "Sharon Kaye", dilo: Internet Encyclopedia of Philosophy, url: "https://iep.utm.edu/ockham/", overeno: 2026-12-13, poznamka: "Četl jsem text hesla. Po neúspěšném tažení v Itálii se Ludvík Bavor s družinou usadil v Mnichově; Ockham tam strávil zbytek života a psal proti papežství; zemřel mezi 1347 a 1349, nesmířen s církví. Teologie podle něj není věda v přísném smyslu; k důkazu by bylo třeba vidět Boží přirozenost (Quodlibeta, Freddoso)." }
+  - { id: thorburn-1918, druh: monografie, nazev: "The Myth of Occam's Razor", autor: "W. M. Thorburn", dilo: "Mind 27 (1918), 345–353 (Wikisource)", url: "https://en.wikisource.org/wiki/The_Myth_of_Occam%27s_Razor", overeno: 2026-12-13, poznamka: "Zlidovělou větu Entia non sunt multiplicanda Ockham ani jiní scholastici neznali; skoro v této podobě ji roku 1639 napsal John Ponce z Corku ve výkladu Duns Scota jako obecně známé pravidlo, v přesném pořadí slov Clauberg 1654; s Ockhamem ji spojil Tennemann 1812 a odtud se šířila v učebnicích. Ockhamova skutečná místa: Frustra fit per plura (Summa logicae I, 12), Pluralitas non est ponenda sine necessitate." }
+
 citaty:
   - id: obrana-38a
     osoba: sokrates
@@ -5483,6 +5494,80 @@ citaty:
       druh: vlastni
       podle: "latinský text (J. J. O'Donnell, The Latin Library)"
     zdroj: augustin-vyznani
+
+  # Celek 13, P7a (13. 12. 2026): Anselm, Tomáš Akvinský, Vilém Ockham (docs/podklady/celek-13.md › a, b; celek-13-tomas-ockham.md › c, d).
+  - id: proslogion-predmluva
+    osoba: anselm
+    autor: Anselm z Canterbury
+    dilo: Proslogion
+    misto: "předmluva"
+    cesky: "Začal jsem v sobě hledat, jestli by se nedal najít jediný argument, který by k důkazu nepotřeboval nic než sám sebe."
+    oCem: Co Anselm hledal, když už měl za sebou knihu spletenou z mnoha důkazů.
+    original: "coepi mecum quaerere, si forte posset inveniri unum argumentum, quod nullo alio ad se probandum quam se solo indigeret"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library) a anglický překlad S. N. Deana"
+    zdroj: anselm-proslogion
+  - id: proslogion-1-credo
+    osoba: anselm
+    autor: Anselm z Canterbury
+    dilo: Proslogion
+    misto: "1"
+    cesky: "Nechci totiž porozumět, abych uvěřil, ale věřím, abych porozuměl."
+    oCem: Co má podle Anselma přijít dřív, víra, nebo rozum.
+    original: "Neque enim quaero intelligere ut credam, sed credo ut intelligam."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library) a anglický překlad S. N. Deana"
+    zdroj: anselm-proslogion
+  - id: proslogion-1-utec
+    osoba: anselm
+    autor: Anselm z Canterbury
+    dilo: Proslogion
+    misto: "1"
+    cesky: "Nuže, človíčku, uteč na chvíli od svých zaměstnání, schovej se trochu před svými bouřlivými myšlenkami. Odhoď teď tíživé starosti a odlož svá namáhavá rozptýlení."
+    oCem: Co má podle Anselma udělat člověk, než začne přemýšlet o Bohu.
+    original: "Eia, nunc homuncio, fuge paululum occupationes tuas, absconde te modicum a tumultuosis cogitationibus tuis. Abice nunc onerosas curas, et postpone laboriosas distentiones tuas."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library)"
+    zdroj: anselm-proslogion
+  - id: tomas-slama
+    osoba: tomas-akvinsky
+    autor: "Bartoloměj z Capuy, svědectví o Tomášovi"
+    dilo: Neapolský kanonizační proces
+    misto: "1319, odst. 79"
+    cesky: "Reginalde, nemůžu. Všechno, co jsem napsal, je mi jako sláma."
+    oCem: Proč Tomáš nedokončil své největší dílo.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad K. Fostera (1959)"
+    zdroj: proces-1319
+  - id: ockham-sl-i-12
+    osoba: ockham
+    autor: Vilém Ockham
+    dilo: Summa logiky
+    misto: "I, 12"
+    cesky: "Zbytečně se dělá víc věcmi, co jde udělat méně."
+    oCem: Podle čeho Ockham poznával, co z teorie vyhodit.
+    original: "Frustra fit per plura quod potest fieri per pauciora."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Opera philosophica I) a anglický překlad P. V. Spadea"
+    zdroj: ockham-summa-logicae
+  - id: ockham-sl-i-14
+    osoba: ockham
+    autor: Vilém Ockham
+    dilo: Summa logiky
+    misto: "I, 14"
+    cesky: "Každé obecné je jedna jednotlivá věc a obecné je jen tím, co znamená: je znamením mnoha věcí."
+    oCem: Čím podle Ockhama jsou pojmy jako člověk nebo strom.
+    original: "quodlibet universale est una res singularis, et ideo non est universale nisi per significationem, quia est signum plurium"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Logic Museum) a anglický překlad P. V. Spadea"
+    zdroj: ockham-summa-logicae
+
 obrazky:
   - id: sokrates-louvre
     soubor: obrazky/sokrates-louvre.jpg
@@ -5818,3 +5903,20 @@ pripsani:
     skutecne: seneca-ep-13-4
     koluje: { kde: "weby o stoicismu a články o úzkosti", zdroj: okdiario-seneca-13 }
     puvod: { citat: seneca-ep-13-4, autor: Seneca, dilo: Dopisy Luciliovi, misto: "13, 4", popis: "Seneca píše Luciliovi a dodává, že častěji trpíme představou než skutečností.", zdroj: seneca-epistulae-nejhorsi }
+  # Celek 13, P7a (13. 12. 2026): Ockhamova břitva na profilu Ockhama (Pravý, nebo podvržený?, blok ockham-britva-pravy).
+  - id: britva-entia
+    cesky: "Entity se nemají množit nad nutnost."
+    osoba: ockham
+    verdikt: nerekl
+    druh: prepsany
+    skutecne: ockham-sl-i-12
+    koluje: { kde: "učebnice, encyklopedie a weby jako Ockhamova břitva, latinsky Entia non sunt multiplicanda praeter necessitatem", zdroj: thorburn-1918 }
+    puvod: { autor: "John Ponce z Corku", rok: 1639, popis: "V Ockhamových spisech tahle věta není. Skoro v této podobě ji napsal až roku 1639 jeden irský vykladač Duns Scota a nazval ji obecně známým pravidlem. S Ockhamem ji spojil až jeden německý historik filozofie roku 1812.", zdroj: thorburn-1918 }
+  - id: britva-frustra
+    cesky: "Zbytečně se dělá víc věcmi, co jde udělat méně."
+    osoba: ockham
+    verdikt: rekl
+    druh: pravy
+    skutecne: ockham-sl-i-12
+    koluje: { kde: "odborné výklady Ockhamovy břitvy jako věta z jeho Summy logiky", zdroj: sep-ockham }
+    puvod: { citat: ockham-sl-i-12, autor: Vilém Ockham, dilo: Summa logiky, misto: "I, 12", popis: "Ockham tu větu cituje jako známou zásadu a hned ji použije: co jde vysvětlit bez věci navíc, má se vysvětlit bez ní.", zdroj: ockham-summa-logicae }
