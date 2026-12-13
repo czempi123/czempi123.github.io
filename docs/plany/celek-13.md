@@ -209,9 +209,9 @@ Oddíly Po K1 a Po K2 (blok Článek, Břitva, Slož argument s výměnou, šabl
 Prázdná odpověď znamená souhlas s doporučením.
 
 1. **Atributy** rozbité tabulky (Anselm), sláma (Tomáš), břitva (Ockham), `docs/podklady/atributy.md` › Celek 13. Doporučuji ano; ikony dokreslí krok se skillem `atlas-komponenta` (navrhuji spolu s P8).
-   Odpověď:
+   Odpověď (13. 12. 2026): ano, všechny tři.
 2. **Vztah Aristotelés → Ockham** navíc oproti zadání. Doporučuji ponechat.
-   Odpověď:
+   Odpověď (13. 12. 2026): ponechat.
 
 ## Zadání P7b
 
