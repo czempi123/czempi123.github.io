@@ -70,7 +70,7 @@ export function podil(ms: number, delka = DELKA_MINUTY): number {
 }
 
 export const POKYN_MINUTY =
-  'Sedni si pohodlně a zavři oči. Minutu se nehýbej a zkus necítit židli pod sebou, podlahu ani vlastní ruce. Až minuta skončí, najdeš tu otázku.';
+  'Sedni si pohodlně a zavři oči. Minutu se nehýbej a zkus necítit židli pod sebou, podlahu ani vlastní ruce. Až uslyšíš tichý tón, otevři oči.';
 
 export const OTAZKA_MINUTY = 'Minuta je pryč, otevři oči. Co jsi celou tu dobu věděl jistě, i když jsi nic necítil?';
 

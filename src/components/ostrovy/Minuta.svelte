@@ -2,7 +2,7 @@
   // Minuta ve vzduchu: časovač pro pokus Létající člověk (celek 14, K2). Člověk visí ve vzduchu, ruce a nohy od sebe,
   // oči zakryté páskou. Student zavře oči a nechá běžet minutu; odpočet jde zastavit a pustit. Kolem člověka ubývá
   // oblouk a člověk se jemně vznáší; zastavená minuta, omezený pohyb i sestavená stránka stojí v klidu a zbývající
-  // čas ukazuje číslo. Na konci nic nezvoní: člověk sundá pásku a pod kresbou čeká otázka do dalšího kroku pokusu.
+  // čas ukazuje číslo. Na konci zazní tichý tón (src/lib/ton.ts; student má zavřené oči), člověk sundá pásku a pod kresbou čeká otázka do dalšího kroku pokusu.
   // Čtečka slyší začátek, zastavení a konec (text pod kresbou, aria-live), ne každou sekundu (číslo má roli timer).
   // Nic se neukládá; po obnovení stránky začíná minuta znovu. Rám dává Kresba.svelte (maPohyb={false}: pohyb
   // zastavuje tlačítko odpočtu). Stav, texty a geometrie: src/lib/minuta.ts.
@@ -14,6 +14,7 @@
     CLOVEK, DELKA_MINUTY, KRUH_MINUTY, PLATNO_MINUTY, casCislem, novaMinuta, podil, popisMinuty, pustit, tik,
     tlacitkoMinuty, zastavit, zbyvaMs, type StavMinuty,
   } from '../../lib/minuta';
+  import { pripravTon, zahrajTon } from '../../lib/ton';
 
   interface Props {
     id: string;
@@ -33,6 +34,8 @@
   let hodiny: ReturnType<typeof setInterval> | undefined;
   let hlavni = $state<HTMLButtonElement | null>(null);
   let znovu = $state<HTMLButtonElement | null>(null);
+  /** Kontext zvuku, založený při klepnutí na Začít minutu (jinak by ho Safari nepustil). */
+  let zvuk: AudioContext | null = null;
 
   let zbyva = $derived(stav.faze === 'bezi' ? zbyvaMs(stav, ted) : zbyvaMs(stav, 0));
   let popis = $derived(popisMinuty(stav));
@@ -43,6 +46,8 @@
     const dalsi = tik(stav, ted);
     if (dalsi !== stav) {
       stav = dalsi;
+      // Minuta doběhla sama: student má zavřené oči, tichý tón mu řekne, že je může otevřít.
+      zahrajTon(zvuk);
       dohrano();
     }
   }
@@ -66,6 +71,7 @@
       if (stav.faze === 'konec') dohrano();
       return;
     }
+    zvuk ??= pripravTon();
     stav = pustit(stav, t);
     ted = t;
     zastavHodiny();
@@ -78,7 +84,10 @@
     queueMicrotask(() => hlavni?.focus());
   }
 
-  onMount(() => zastavHodiny);
+  onMount(() => () => {
+    zastavHodiny();
+    void zvuk?.close();
+  });
 
   // Člověk z profilu zepředu: trup jako výstřižek, ruce a nohy silné tahy od těla (nedotýkají se ho).
   const { x, hlavaY, hlavaR } = CLOVEK;

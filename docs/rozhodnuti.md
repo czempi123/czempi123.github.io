@@ -13,6 +13,7 @@ Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `
 | Minuta ve vzduchu je kresba na rámu `Kresba.svelte`, ne blok: nic neukládá, nenabízí Kam dál; tlačítko Zastavit pohyb rám nemá, pohyb zastavuje odpočet sám (Začít minutu, Zastavit, Pokračovat, Začít znovu) | Dvě tlačítka na zastavení by se pletla; zastavená minuta je zároveň klidový stav kresby |
 | Odpočet běží i při omezeném pohybu, jen bez pohybu: člověk se nevznáší, oblouk kolem něj chybí a čas nese číslo | Minuta je úkol, ne ozdoba; omezený pohyb nesmí studentovi pokus vzít |
 | Na konci minuty žádný zvuk ani vyskakující okno: člověk sundá pásku, plátno se projasní papírem období a pod kresbou je otázka do dalšího kroku | Student má zavřené oči; změnu má uvidět, až je otevře, a nic ho nemá vyrušit |
+| **Změna 13. 12. 2026:** na konci minuty zazní tichý tón (dva měkké údery skládané v prohlížeči, `src/lib/ton.ts`), kde to jde, telefon krátce zavibruje; pokyn zní „Až uslyšíš tichý tón, otevři oči.“ | Autor: se zavřenýma očima student odpočet nevidí a nepozná, že minuta uplynula |
 | Období 3 má vlastní výřez pro telefon (pole `mapa.telefon` v `obdobi.yaml`: střed 26° v. d., 38,5° s. š., měřítko 310), ostatní období dál odvozený | Odvozený výřez nechal Bagdád, Persii a Bucharu za okrajem; středověk sahá od Córdoby po Bucharu (bod 6 plánu období) |
 
 ## 12. 12. 2026: Blok Cesta knihy (celek 14, K1)

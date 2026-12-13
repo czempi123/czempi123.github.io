@@ -142,3 +142,37 @@ test('Minuta v pozadí: čas se počítá z konce, ne z tiků (záložka bez tik
   await expect(faze(k)).toHaveAttribute('data-faze', 'konec');
   await ctx.close();
 });
+
+test('Minuta na konci zahraje tichý tón (student má zavřené oči); zastavená ani načtená stránka nezvoní', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  // Počítadlo tónů: obal kolem AudioContext, který zaznamená každý spuštěný oscilátor.
+  await page.addInitScript(() => {
+    const w = window as unknown as { tony: number; AudioContext: typeof AudioContext };
+    w.tony = 0;
+    const Puvodni = w.AudioContext;
+    w.AudioContext = class extends Puvodni {
+      createOscillator() {
+        const o = super.createOscillator();
+        const start = o.start.bind(o);
+        o.start = (kdy?: number) => { w.tony += 1; start(kdy); };
+        return o;
+      }
+    } as typeof AudioContext;
+  });
+  await page.clock.install();
+  await page.goto(STRANKA);
+  const k = await priprav(page);
+  const tony = () => page.evaluate(() => (window as unknown as { tony: number }).tony);
+  await expect(popis(k)).toContainText('Až uslyšíš tichý tón, otevři oči.');
+  await k.getByRole('button', { name: 'Začít minutu' }).click();
+  await page.clock.runFor(10_000);
+  await k.getByRole('button', { name: 'Zastavit' }).click();
+  expect(await tony()).toBe(0);
+  await k.getByRole('button', { name: 'Pokračovat' }).click();
+  await page.clock.runFor(51_000);
+  await expect(faze(k)).toHaveAttribute('data-faze', 'konec');
+  // Dva údery, každý o dvou tónech.
+  expect(await tony()).toBe(4);
+  await ctx.close();
+});
