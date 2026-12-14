@@ -1,11 +1,11 @@
-# Článek · cesta 9 „Může rozum dokázat Boha?“, krok 5 (P8 doladí scénu a Kam dál). Podklad:
+# Článek · cesta 9 „Může rozum dokázat Boha?“, krok 4 (P8: přesunutý z dílny, scéna nese krok). Podklad:
 # docs/podklady/celek-13-tomas-ockham.md › c › Summa theologiae I, q. 2, článek 1. Převod vlastní, zkrácený
 # (Odpovídám jen jádro, odpovědi k námitkám zkrácené). Hlavní námitka 2 je Anselmova formule; jméno v Summě nepadne.
 # Tomáš neříká, že Anselmův důkaz je chybný: věta „Bůh je“ je podle něj sama o sobě známá, jen ne pro nás.
 # Zpětné vazby hodnotí důvod, ne souhlas s Tomášem.
 druh: clanek
 obdobi: 3
-scena: O dvě stě let později čte Anselma Tomáš Akvinský. Každý článek své Summy začíná hlasy proti sobě. Druhý hlas je Anselmův, i když jeho jméno nepadne.
+scena: Druhá námitka je Anselmův důkaz, zapsaný Tomášovými slovy.
 nadpis: Je samo sebou známé, že Bůh je?
 dilo: Tomáš Akvinský, Summa theologiae I, q. 2, a. 1
 zdaSe: Zdá se, že to, že Bůh je, je samo sebou známé.
@@ -27,7 +27,7 @@ namitky:
     text: Že pravda je, víme samo sebou. Kdo popírá, že pravda je, tvrdí, že je pravda, že pravda není. Bůh je ale sama pravda. Je tedy samo sebou známé, že Bůh je.
     odpoved: Že je nějaká pravda, víme samo sebou. Že je první pravda, samo sebou nevíme.
 naprotiTomu: |-
-  Opak toho, co je samo sebou známé, si nikdo nemůže myslet. Opak věty „Bůh je“ si ale myslet lze. V žalmu stojí „Říká si bloud v srdci: Bůh není“ (Ž 53, 2).
+  Opak toho, co je samo sebou známé, si nikdo nemůže myslet. Opak věty „Bůh je“ si ale myslet lze. V žalmu stojí „Říká si blázen v srdci: Bůh není“ (Ž 53, 2).
 odpovidam: |-
   Něco může být samo sebou známé dvojím způsobem: samo o sobě, ale ne pro nás, nebo samo o sobě i pro nás.
 

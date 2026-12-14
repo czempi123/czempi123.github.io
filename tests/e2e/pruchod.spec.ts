@@ -21,6 +21,9 @@ const CESTY = [
   // Cesta 12 (celek 12): začíná Dialogem (uložený uzel „Co je člověk?“ ve 3. kroku), citlivá Volba v kroku 6 nic nezapíše,
   // závěr je odpověď podruhé (zaver: odpoved).
   { slug: 'kde-je-stesti-kdyz-o-vsechno-prijdu', kroku: 7, pravidlo: 'cesta12-moje-odpoved', spor: 'cesta12-spor', zacatek: 'Krok 3 · Co je člověk?', zaver: /Odpověz Filozofii podruhé/ },
+  // Cesta 9 (celek 13): bez Sporu (střet nese Článek v kroku 4), dvakrát Slož argument, Najdi slabé místo, Břitva
+  // jako kresba bez bloku; závěr je otázka (zaver: otazka).
+  { slug: 'muze-rozum-dokazat-boha', kroku: 8, pravidlo: 'cesta9-moje-otazka', spor: '', zacatek: 'Krok 1 · Jen přemýšlením', zaver: /Jakou otázku si z cesty odnášíš/ },
 ];
 
 // Společná příprava (tests/e2e/strany.ts): okamžitý posun, ostrovy do okna přes prvního potomka.
@@ -247,12 +250,13 @@ for (const c of CESTY) {
     await expect(page.getByRole('status')).toContainText('Cestu jsi prošel celou.');
 
     // Každá cesta má vlastní pokus, Spor i nový případ; průchod žádný blok nevynechal.
-    expect(druhy).toContain('spor');
+    if (c.spor) expect(druhy).toContain('spor');
     // Přídavky herny v cestách (herna-v1, T): průchod je zná a odehraje.
     if (c.slug === 'kdy-mam-dobry-duvod-verit') expect(druhy).toContain('pravy');
     if (c.slug === 'kolik-je-dost') expect(druhy).toContain('slabe');
     if (c.slug === 'proc-delam-co-nechci') expect(druhy).toEqual(expect.arrayContaining(['uryvek', 'kdo-by', 'zmena']));
     if (c.slug === 'kde-je-stesti-kdyz-o-vsechno-prijdu') expect(druhy.filter((d) => d === 'dialog')).toHaveLength(5);
+    if (c.slug === 'muze-rozum-dokazat-boha') expect(druhy).toEqual(expect.arrayContaining(['clanek', 'slabe', 'argument']));
     expect(druhy.filter((d) => d !== 'pribeh').length).toBeGreaterThanOrEqual(c.kroku - 3);
     expect(chyby).toEqual([]);
 
@@ -269,8 +273,10 @@ for (const c of CESTY) {
       expect(d.bloky['cesta12-ty']).toBeUndefined();
     }
     // Nic nepovinného se nezapsalo: Spor má jen polohy, otázka o změně, sebehodnocení a návrat v deníku nejsou.
-    expect(zapis(c.spor).odpoved).toMatch(/^Na začátku: [^.]+\. Po argumentech: [^.]+\.$/);
-    expect(d.bloky[c.spor].reflexe).toBeNull();
+    if (c.spor) {
+      expect(zapis(c.spor).odpoved).toMatch(/^Na začátku: [^.]+\. Po argumentech: [^.]+\.$/);
+      expect(d.bloky[c.spor].reflexe).toBeNull();
+    }
     expect(d.zapisy.some((z: { id: string }) => /-zmena$|-navrat$|-umim$|-nejsem$/.test(z.id))).toBe(false);
     expect(d.zapisy.every((z: { odpoved: string }) => !/Proč:|Co mě (posunulo|udrželo)/.test(z.odpoved))).toBe(true);
     expect(Date.now() - Date.parse(d.cesty[c.slug].dokonceno)).toBeLessThan(120_000);

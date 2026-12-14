@@ -5607,7 +5607,123 @@ citaty:
       podle: "latinský text (Logic Museum) a anglický překlad P. V. Spadea"
     zdroj: ockham-summa-logicae
 
+  # Celek 13, P8 (14. 12. 2026): cesta 9 a otázka 9 (docs/podklady/celek-13.md › a, b; celek-13-tomas-ockham.md › c;
+  # celek-13-cesta.md › f). Každý citát stojí v celku nejvýš dvakrát.
+  - id: proslogion-4
+    osoba: anselm
+    autor: Anselm z Canterbury
+    dilo: Proslogion
+    misto: "4"
+    cesky: "Děkuji ti, dobrý Pane, děkuji ti, že co jsem dřív věřil z tvého daru, tomu teď z tvého osvícení rozumím tak, že i kdybych nechtěl věřit, že jsi, nemohl bych tomu nerozumět."
+    oCem: Co se pro Anselma změnilo, když svůj důkaz našel.
+    original: "Gratias tibi, bone Domine, gratias tibi, quia quod prius credidi te donante, iam sic intelligo te illuminante, ut, si te esse nolim credere, non possim non intelligere."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library) a anglický překlad S. N. Deana"
+    zdroj: anselm-proslogion
+  - id: responsio-3
+    osoba: anselm
+    autor: Anselm z Canterbury
+    dilo: Odpověď Gaunilovi
+    misto: "3"
+    cesky: "Když mi někdo najde cokoli, ať ve skutečnosti, nebo jen v myšlení, kromě toho, nad co nelze myslet nic většího, na co by se dal použít postup mé úvahy, najdu to a dám mu ten ztracený ostrov, aby se už neztratil."
+    oCem: Jak jistý si byl Anselm, že jeho důkaz na nic jiného nepasuje.
+    preklad:
+      druh: vlastni
+      podle: "latinský text (PL 158) a anglický překlad S. N. Deana"
+    zdroj: anselm-gaunilo
+  - id: gaunilo-6
+    bezOsoby: true
+    autor: Gaunilo z Marmoutier
+    dilo: Za pošetilce
+    misto: "6"
+    cesky: "Buď bych si myslel, že žertuje, nebo nevím, koho mám mít za většího hlupáka: sebe, kdybych mu to uznal, nebo jeho, kdyby si myslel, že to dokázal."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (PL 158) a anglický překlad S. N. Deana"
+    zdroj: anselm-gaunilo
+  - id: tomas-pet-cest
+    osoba: tomas-akvinsky
+    autor: Tomáš Akvinský
+    dilo: Summa teologická
+    misto: "I, q. 2, a. 3"
+    cesky: "To, že Bůh je, lze dokázat pěti cestami. První a nejzjevnější cesta vychází z pohybu. Je totiž jisté a smysly to potvrzují, že se v tomto světě něco hýbe."
+    oCem: Odkud podle Tomáše vede rozum cesta k Bohu.
+    original: "Respondeo dicendum quod Deum esse quinque viis probari potest. Prima autem et manifestior via est, quae sumitur ex parte motus. Certum est enim, et sensu constat, aliqua moveri in hoc mundo."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Leonina, Corpus Thomisticum)"
+    zdroj: tomas-summa-i-2
+  - id: tomas-a1-telo
+    osoba: tomas-akvinsky
+    autor: Tomáš Akvinský
+    dilo: Summa teologická
+    misto: "I, q. 2, a. 1, k 2"
+    cesky: "Kdo slyší slovo Bůh, možná vůbec nerozumí, že se jím míní něco, nad co nelze myslet nic většího. Někteří přece věřili, že Bůh je tělo."
+    oCem: Proč podle Tomáše nemyslí každý pod slovem Bůh totéž.
+    original: "forte ille qui audit hoc nomen Deus, non intelligit significari aliquid quo maius cogitari non possit, cum quidam crediderint Deum esse corpus."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Leonina, Corpus Thomisticum)"
+    zdroj: tomas-summa-i-2
+  - id: tomas-a1-skutecnost
+    osoba: tomas-akvinsky
+    autor: Tomáš Akvinský
+    dilo: Summa teologická
+    misto: "I, q. 2, a. 1, k 2"
+    cesky: "I kdyby každý rozuměl, že slovo Bůh znamená to, nad co nelze myslet nic většího, neplyne z toho, že to, co slovo znamená, je ve skutečnosti. Je to jen v tom, jak to chápe rozum."
+    oCem: Proč se podle Tomáše od slova nedostaneš ke skutečnosti.
+    original: "Dato etiam quod quilibet intelligat hoc nomine Deus significari hoc quod dicitur, scilicet illud quo maius cogitari non potest; non tamen propter hoc sequitur quod intelligat id quod significatur per nomen, esse in rerum natura; sed in apprehensione intellectus tantum."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Leonina, Corpus Thomisticum)"
+    zdroj: tomas-summa-i-2
+  - id: vyznani-x-6-9
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "X, 6, 9"
+    cesky: "Ptal jsem se země a řekla: To nejsem já. … Ptal jsem se nebe, slunce, měsíce a hvězd: Ani my nejsme Bůh, kterého hledáš. … A zvolaly mocným hlasem: On nás udělal. Moje otázka byla můj pohled a jejich odpověď byla jejich krása."
+    oCem: Kde hledal Augustin Boha, než se obrátil do sebe.
+    original: "interrogavi terram, et dixit, 'non sum.' … interrogavi caelum, solem, lunam, stellas: 'neque nos sumus deus, quem quaeris,' inquiunt. … et exclamaverunt voce magna, 'ipse fecit nos.' interrogatio mea intentio mea et responsio eorum species eorum."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library)"
+    zdroj: augustin-vyznani
+  - id: menoikeus-123
+    osoba: epikuros
+    autor: Epikúros
+    dilo: Dopis Menoikeovi
+    misto: "123 (Diogenés Laertios X, 123)"
+    cesky: "Bohové totiž jsou, poznání o nich je zřejmé. Nejsou ale takoví, jak si je myslí většina."
+    oCem: Co si Epikúros myslel o bozích, kterých se lidé bojí.
+    original: "θεοὶ μὲν γὰρ εἰσίν· ἐναργὴς γὰρ αὐτῶν ἐστιν ἡ γνῶσις· οἵους δ' αὐτοὺς οἱ πολλοὶ νομίζουσιν, οὐκ εἰσίν"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (R. D. Hicks, PerseusDL)"
+    zdroj: dl-x-122
+  - id: xenofanes-b16
+    osoba: xenofanes
+    autor: Xenofanés
+    dilo: "zlomek u Klémenta Alexandrijského, Stromata VII, 22, 1"
+    misto: "DK 21 B16"
+    cesky: "Etiopové říkají, že jejich bohové jsou tupého nosu a černí, Thrákové, že ti jejich mají modré oči a ryšavé vlasy."
+    oCem: Podle čeho si lidé podle Xenofana malují bohy.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad J. Leshera (Stanford Encyclopedia of Philosophy); řecký text nečten"
+    zdroj: sep-xenophanes
+
 obrazky:
+  # Celek 13, P8 (14. 12. 2026): autor souhlasil se stažením (Co rozhodnout po P6, bod 1). Met Open Access, CC0, ověřeno v API.
+  - id: tomas-met
+    soubor: obrazky/tomas-akvinsky-met.jpg
+    popisek: "Tomáš Akvinský nad knihou mezi apoštoly Petrem a Pavlem. Panel oltářního obrazu, Bartolomeo degli Erri, Modena, druhá polovina 15. století."
+    autor: "The Metropolitan Museum of Art"
+    instituce: "New York, inv. 23.140"
+    licence: "CC0 (Open Access)"
+    url: "https://www.metmuseum.org/art/collection/search/435617"
+    vyrez: "62% 64%"
   - id: sokrates-louvre
     soubor: obrazky/sokrates-louvre.jpg
     popisek: "Sókratés. Římská mramorová busta z 1. století, snad podle ztracené bronzové sochy od Lýsippa."

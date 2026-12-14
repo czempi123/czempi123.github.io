@@ -70,3 +70,22 @@ Přesunuto z `docs/plany/celek-13.md` v P7a (13. 12. 2026, K1 a K2) a v P7b (14.
 - Port 4323 držel server jiné kopie: náhled běžel na 4351, Playwright s `PW_PORT=4352`.
 
 **Co zůstává:** Břitva v kroku 6 a obě Slož argument v krocích 2 a 3 cesty 9 (P8), snímky na skutečné stránce; Najdi slabé místo s ostrovem (P8); hlasy otázky 9 (P8). Při sloučení se potkají `kresby.ts`, `bloky/index.ts`, dílna, `Kresba.svelte`, `zdroje.yaml`, `bloky-schema.ts`, `ctverec.spec.ts` (počet kreseb), `design.md` a `rozhodnuti.md`.
+
+## Po P7b
+
+**Hotovo (14. 12. 2026).**
+
+- **Portrét** `src/content/osobnosti/tomas-akvinsky.mdx`, forma námitky a odpovědi: úvod článkem „Je Bůh? Zdá se, že Bůh není“, velký citát o soudci, který musí slyšet obě strany (Výklad Metafyziky III, l. 1). Kapitoly s titulky „Zdá se, že…“: Roccasecca 1244 (Volba `tomas-rodina` s `coUdelal`: víc než rok nesvlékl hábit, učil sestry), Kolín 1248 (Odkryj `tomas-nemy-vul`, Albert nepřímo s „vypráví se“, pak profesor v Paříži), Summa (Řím, asi 1266; Článek `tomas-clanek` přesunutý z dílny, pět cest jen slovy s názvem cesty 9), Sláma (Neapol 1273, Odkryj `tomas-proc-prestal`, citát `tomas-slama` a podle odst. 79 nepřímo „ve srovnání s tím, co mi teď bylo zjeveno“), Fossanova 1274. Malá aktivita **Kdo žil dřív? Tomáš, nebo Ockham** (myšlenka námitky se dnes jmenuje Ockhamova břitva). Myšlenky Nejdřív si prohlédni uzel (Argumentace) a Pravda neodporuje pravdě (Víra a rozum, Summa proti pohanům I, 7), Zkus to žít Článek o sobě. Bez nálady, bez obrázku.
+- **Data:** prameny `tomas-in-metaph` a `tomas-scg-i-7` (latinsky čteno v Corpus Thomisticum), citáty `tomas-soud`, `tomas-uzel`, `tomas-pravda` s `oCem`; `proces-1319` doplněný o odst. 62, 76 a 79 (P7b je přečetl znovu ve Fosterově překladu). Kam dál Anselma a Ockhama vede na portrét.
+- **Testy:** `tomas-akvinsky` v `prohlidka.spec.ts` (390 a 1440 px, světlý a tmavý, axe), dva testy portrétu v `celek13-profily.spec.ts` (obsah, odkrývání, Doba a lidé, Kam dál zpět z profilů; Článek a Mapa při čtení jen klávesnicí na telefonu), kapitoly v `osobnosti.test.ts`, `clanek.spec.ts` bere a. 3 z portrétu, `nove-stranky.spec.ts` čeká Tomáše mezi lidmi křesťanství. Po `npm run build` (PW_PORT=4371, PW_BEZ_BUILDU=1): astro check 0 chyb, vitest 1951/1951, e2e ve dvou dávkách 543/543 a 520/521; spadl jen test křesťanství, který čekal Tomáše bez stránky (opraven, prošel). Nový test portrétu na telefonu jednou spadl při souběžném běhu dalších souborů, třikrát opakovaný běh prohlídky, profilů a nových stránek pak prošel celý. Snímek video-390-den tentokrát prošel.
+- **Snímky:** `Claude outputs/celek13-p7b/` (1440 světlý, 390 tmavý).
+
+**Nad čím jsem váhal**
+
+- **Malá aktivita.** Podklady doporučovaly Dva životy Tomáš × Anselm, jenže Dva životy stojí v Době a lidech na každé stránce samy (výchozí dvojice je Boëthius, koho četl). Zvolil jsem Kdo žil dřív? s Ockhamem: navazuje na námitku z kapitoly Summa a odpověď překvapí. Anselma má student v Době a lidech pod „S kým se přel na dálku“.
+- **Spor nebo Změň jednu věc,** které skill u portrétu chce navíc, portrét nemá. Roli sporu tu nese Článek (námitka proti odpovědi, v Tomášově vlastním tvaru) a Spor Anselm × Tomáš patří cestě. Kdyby chyběl, hodila by se Změň jednu věc do kapitoly Roccasecca.
+- **Velké myšlenky.** Pět cest a důkaz z pojmu nese cesta 9, svědomí celek 15 a štěstí Boëthius. Zvolil jsem proto uzel (Tomášův výklad Aristotelova obrazu; text říká, že obraz je Aristotelův) a pravdu, která neodporuje pravdě (předzvěst otázky celku 14).
+- **Sláma** stojí jednou jako citát, delší verze „ve srovnání s tím, co mi teď bylo zjeveno“ nepřímo. Vypráví ji svědectví z druhé ruky; text to říká jednou větou („Po jeho smrti se v řádu vyprávělo…“).
+- **Kapitola Summa** je umístěná do Říma asi 1266 (začátek Summy teologické podle SEP); Paříž a Orvieto jsou v textu a na mapě z dat, ne jako místa kapitol.
+
+**Co zůstává:** odkaz na cestu 9 z Kam dál portrétu a obou profilů a z věty o pěti cestách v kapitole Summa (P8); ikony atributů; obrázek z Met po tvém výslovném souhlasu (Co rozhodnout po P6, bod 1, stále bez odpovědi); Tocco a latina slámy (`docs/podklady/k-overeni.md` › Celek 13).

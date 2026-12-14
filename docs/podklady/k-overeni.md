@@ -921,3 +921,4 @@ Podklady: `docs/podklady/celek-13-tomas-ockham.md` › c.
 | „Němý vůl“ a Albertova odpověď (Vilém z Tocca, Ystoria sancti Thome, kap. 12–13) | Jen přes R. Maritainovou; v proces 1319 (Foster, odst. 61, 62, 76, 79) není | Portrét má přezdívku s „prý“ a Albertovu větu nepřímo s „vypráví se“; po ověření Tocca může zůstat, jak je |
 | Latinské znění věty o slámě (proces 1319, odst. 79) | Jen anglický překlad K. Fostera (1959) | Kdyby se našel latinský text (Fontes vitae S. Thomae), doplnit `original` k citátu `tomas-slama` |
 
+| Ockham o Bohu v Quodlibet (I, q. 1; OTh IX), hlas na otázce 9 | Edice OTh IX je na Internet Archive jen k zapůjčení, latinu P8 neotevřel | Hlas Ockhama na otázce 9 nevznikl (Co rozhodnout po P6, bod 4). Po přečtení latiny ho lze doplnit i s možností „Rozum to nerozhodne“ |

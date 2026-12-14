@@ -611,7 +611,7 @@
   obdobi: 2
   hloubka: profil
   smery: [epikureismus]
-  otazky: [1, 3, 7]
+  otazky: [1, 3, 7, 9]
   mista:
     - { misto: samos, role: pobyt, do: -323, zdroj: dl-x-1 }
     - { misto: athenes, role: pobyt, od: -323, do: -321, zdroj: dl-x-1 }
@@ -1030,7 +1030,7 @@
   obdobi: 3
   hloubka: portret
   nabozenstvi: [krestanstvi]
-  otazky: [4, 8, 10]
+  otazky: [4, 8, 10, 9]
   linie: [vira-a-rozum]
   mista:
     - { misto: thagaste, role: narozeni, zdroj: sep-augustine }
@@ -1139,6 +1139,7 @@
   zemrel: { rok: 1274 }
   obdobi: 3
   hloubka: portret
+  obrazek: tomas-met
   nabozenstvi: [krestanstvi]
   otazky: [9]
   linie: [vira-a-rozum]

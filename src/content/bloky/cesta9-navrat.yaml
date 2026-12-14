@@ -1,0 +1,14 @@
+# Návrat · cesta 9 „Může rozum dokázat Boha?“: nejlepší pizzerie (podklady celek-13-cesta › g, Nový případ).
+# Autorský případ bez historických osob, jiný než partner z kroku 7. Závěr cesty je otázka (zaver: otazka).
+druh: navrat
+obdobi: 3
+cesta: muze-rozum-dokazat-boha
+pravidlo: cesta9-moje-otazka
+nazev: Nejlepší pizzerie
+scena: >-
+  Představ si, že ti kamarád pošle odkaz: „Tahle aplikace ti najde nejlepší pizzerii ve městě. Nejlepší přece musí existovat,
+  jinak by nebyla nejlepší.“
+po:
+  ano: Kde v jeho větě vidíš Gaunilův ostrov?
+  upravim: Co tvé otázce chybělo, když tu nejde o Boha ani o ostrov, ale o pizzu?
+  nevim: "Na čem to vázne: na slově nejlepší, nebo na tom, že z něj plyne, že něco je?"

@@ -1,11 +1,12 @@
-// Celek 13, K1 v dílně (a. 1) a od P7b v portrétu Tomáše (a. 3): blok Článek (námitka a odpověď). Obě šířky v obou režimech s axe a snímky, průchod studenta
+// Celek 13, K1; od P8 v kroku 4 cesty 9 (a. 1) a od P7b v portrétu Tomáše (a. 3): blok Článek (námitka a odpověď). Obě šířky v obou režimech s axe a snímky, průchod studenta
 // (volba → Naproti tomu a Odpovídám → odpověď na jeho námitku a zpětná vazba), pořadí částí podle Summy, nic se
 // neodkryje dřív než po volbě, klávesnice, vlastní odpověď, deník, obnovení stránky a Začít znovu.
 // Logiku hlídá tests/data/clanek.test.ts.
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const DILNA = '/dilna/bloky/';
+/** Článek a. 1 stojí od P8 v kroku 4 cesty Může rozum dokázat Boha? (dřív v dílně). */
+const KROK4 = '/cesta/muze-rozum-dokazat-boha/4/';
 const LISTY = 'header.hlavicka, nav.lista, .cesta-lista, .cesta-hlavicka, .obsah-lista, .preskocit { visibility: hidden !important; }';
 const A1 = 'cesta9-clanek';
 const A3 = 'tomas-clanek';
@@ -40,7 +41,7 @@ for (const { sirka, vyska } of [{ sirka: 390, vyska: 844 }, { sirka: 1440, vyska
     test(`článek · ${sirka} px · ${r}`, async ({ page }) => {
       await page.setViewportSize({ width: sirka, height: vyska });
       await page.emulateMedia({ colorScheme: rezim, reducedMotion: 'reduce' });
-      await page.goto(DILNA);
+      await page.goto(KROK4);
       await page.evaluate(() => document.fonts.ready);
       const blok = await priprav(page, A1);
       await page.addStyleTag({ content: LISTY });
@@ -101,7 +102,7 @@ for (const { sirka, vyska } of [{ sirka: 390, vyska: 844 }, { sirka: 1440, vyska
 test('článek klávesnicí: rozbalení námitky, šipky ve volbě, fokus na odkryté části; deník, obnovení a Začít znovu', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(DILNA);
+  await page.goto(KROK4);
   const blok = await priprav(page, A1);
   // Námitka 1 se rozbalí Enterem a zase zavře.
   const prvni = blok.locator('.namitka summary').first();

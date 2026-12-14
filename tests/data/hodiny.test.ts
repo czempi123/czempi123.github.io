@@ -121,9 +121,8 @@ describe('katalog zastavení z obsahu a dat', () => {
     expect(hlasy[0].osoba).toBe('diogenes');
     expect(z('h:jak-zit/epikuros')).toMatchObject({ nazev: 'Epikúros', adresa: '/otazka/jak-zit/#hlas-epikuros', rodic: 'h:jak-zit' });
     expect(z('h:jak-zit')).toMatchObject({ druh: 'otazka', obdobi: null });
-    // Otázka bez hlasů stránku nemá, a tak ani zastavení.
+    // Otázka bez hlasů stránku nemá, a tak ani zastavení. Od celku 13 (otázka 9) mají hlasy všechny otázky.
     const bezHlasu = vstup.otazky.filter((q) => !q.data.hlasy?.length).map((q) => `h:${q.id}`);
-    expect(bezHlasu.length).toBeGreaterThan(0);
     for (const id of bezHlasu) expect(katalog.some((x) => x.id === id)).toBe(false);
   });
 

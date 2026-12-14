@@ -68,10 +68,10 @@ test('lístky cest s pahýlem a záložky otázek; na telefonu záložky pod seb
   await page.goto('/osobnost/epikuros/');
   const z = page.locator('.vstup--otazka');
   const boxy = await z.evaluateAll((e) => e.map((x) => x.getBoundingClientRect()).map((r) => ({ x: r.x, y: r.y, w: r.width, h: r.height })));
-  expect(boxy.length).toBe(7);
+  expect(boxy.length).toBe(8);
   // Visačky se zalomí do řádků a nepřetečou z okna (redesign-v4: místo záložek pod sebou).
   for (const r of boxy) expect(r.x + r.w).toBeLessThanOrEqual(390);
-  // Deska je i se sedmi otázkami na první obrazovce; stránka nepřetéká do strany.
+  // Deska je i s osmi otázkami (od celku 13 i otázka 9) na první obrazovce; stránka nepřetéká do strany.
   const deska = (await page.locator('#deska-osoby').boundingBox())!;
   expect(deska.y).toBeLessThan(844 - 120);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);

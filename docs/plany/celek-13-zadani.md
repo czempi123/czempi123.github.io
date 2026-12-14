@@ -111,3 +111,20 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
 5. Do plánu celku 13 oddíl Po P7b, tabulka kroků: P7b hotovo s datem, a hotové zadání P8 (zadání P7b přesuň do docs/plany/celek-13-zadani.md, plán drž pod 35 kB). Commit v celek-13, česky a stručně. Na GitHub nic neposílej.
 6. Pak se zastav a napiš mi krátce, co je hotové, odkaz na snímky, nad čím jsi váhal a hotové zadání P8 s modelem a úsilím.
 ```
+
+## Zadání P8
+
+Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani`. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas).
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-13 (větev celek-13). Hlavní kopii /Users/vojtechczempka/Atlas ani worktree celek-14 a celek-15 neměň, git worktree prune nespouštěj. Úkol: krok P8 celku 13: cesta 9 „Může rozum dokázat Boha?“, stránka otázky 9 s hlasy, hlas Ockhama na otázce 6. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. Ve worktree git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skilly atlas-cesta a atlas-psani s referencemi, které jmenují pro cestu a stránku otázky, v docs/plany/celek-13.md tabulku kroků, oddíly Obsah větve › Cesta 9 a › Stránka otázky 9, Co rozhodnout po P6, Po P7a, Po P7b a toto zadání; v docs/plany/celek-13-po-krocich.md oddíly Po K1 a Po K2 (Co zůstává). Z podkladů: docs/podklady/celek-13.md › a a b (Anselm, Gaunilo), docs/podklady/celek-13-tomas-ockham.md › c (Summa I, q. 2) a › e (Avicenna), docs/podklady/celek-13-cesta.md › f, g, h, k, l a m. Vzor: jedna hotová cesta s kostrou argument nebo rozhovor (cesta 12) a stránka otázky 10, jen kostru a jeden krok.
+1. Cesta 9 podle podkladů › h: osm kroků, dvakrát Slož argument (cesta9-buh, druhá instance s ostrovem a vymena z K2), Najdi slabé místo, Článek cesta9-clanek (Summa I, q. 2, a. 1) přesunutý z dílny do kroku 5, Břitva (K2) v kroku 6, Dokonalý partner (Volba se zastánci), krok 8 Kdo je na tvé straně a ZaverCesty s novou formou otazka (src/lib/zaver.ts › SLOVA_ZAVERU). Úvod a závěr naposledy. Sjednoť slovo pro insipiens („blázen“ ve studentském textu, název Gaunilovy knihy jen v pramenech). Čtení očima věřícího i nevěřícího podle › l.
+2. Stránka otázky 9 „Je Bůh?“ s cestou (šablona z K2) a hlasy podle › f (Xenofanés, Epikúros, Augustin, Anselm, Tomáš; Ockham jen s ověřeným citátem z Quodlibet, Co rozhodnout po P6 bod 4). Hlas Ockhama na otázce 6 (citát ockham-sl-i-14). Odkaz z Co je náboženství? zpět na otázku 9. Osa hlasů na 390 px (npx vite-node scripts/osa-hlasu-rady.ts).
+3. Odkazy: Kam dál profilů Anselma a Ockhama a portrétu Tomáše na cestu 9 (/cesta/<slug>/); v portrétu Tomáše i věta o pěti cestách v kapitole Summa jako odkaz. Hlídej, aby scéna tabulek, Gaunilův citát a věta „To, že Bůh je, lze dokázat pěti cestami“ nestály v celku víc než dvakrát (portrét ji má v Článku tomas-clanek).
+4. List pro učitele (ucitel/) podle › k a › l.
+5. Testy: nové stránky do prohlidka.spec.ts, cesta do pruchod.spec.ts a testů cest, clanek.spec.ts bez dílny (cesta9-clanek v kroku 5), dotčené vitest a Playwright, pak po npm run build celé npm test po hlasech: e2e ve dvou dávkách (seznam přes awk) s PW_PORT na volném portu (lsof) a PW_BEZ_BUILDU=1, s průběžným stavem. Snímky node scripts/snimky-cesta.mjs a snimky-listy.mjs do Claude outputs/celek13-p8/.
+6. Do plánu celku 13 oddíl Po P8, tabulka kroků: P8 hotovo s datem, a hotové zadání R (zadání P8 přesuň do docs/plany/celek-13-zadani.md, plán drž pod 35 kB). Commit v celek-13, česky a stručně. Na GitHub nic neposílej.
+7. Pak se zastav a napiš mi krátce, co je hotové, odkaz na snímky, nad čím jsi váhal a hotové zadání R s modelem a úsilím.
+```
