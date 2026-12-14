@@ -1,0 +1,15 @@
+---
+// Porota (celek 15, K1). Obsah je v src/content/bloky/<id>.yaml (druh: porota): otázka, dvě možnosti, svědectví
+// žaloby a obhajoby, výsledek, proč a nepovinně zastánci z dat. Jiný soud je jen jiný YAML.
+// Použití v MDX: <Porota id="kostnice" />  (volitelně dal={{ href, text }})
+import Ostrov from '../ostrovy/Porota.svelte';
+import { nactiBlok, odkazNaBlok, proOstrov, clovek, kamDal } from './_kontrola';
+import type { Dal } from '../ostrovy/bloky-typy';
+
+interface Props { id: string; dal?: Dal }
+const { id, dal } = Astro.props;
+const blok = await nactiBlok(id, 'porota', Astro.url.pathname);
+const zastanci = blok.zastanci.map((z) => ({ moznost: z.moznost, text: z.text, clovek: clovek(z.osoba) }));
+const dalsi = await kamDal(Astro.url.pathname, dal ?? blok.dal);
+---
+<Ostrov client:visible id={id} blok={proOstrov(blok)} zastanci={zastanci} odkaz={odkazNaBlok(Astro.url.pathname, id)} dal={dalsi} />

@@ -1,0 +1,59 @@
+# Porota · Kostnice 1415: má Hus odvolat? Data z docs/podklady/celek-15-data.md › f (P6, 13. 12. 2026).
+# Pracovní znění: P8 je přepíše do studentského jazyka se skillem atlas-psani a doplní prameny (P7a dá Husovy
+# listy, Mladoňovice a Britanniku do zdroje.yaml). Do té doby jen v dílně (kOvereni).
+# Zastánci (Augustin pro „odvolat“, Sókratés pro „neodvolat“) tu nejsou: doporučení P6, bod 3 po P6; blok je umí
+# (pole zastanci), kdyby autor rozhodl jinak.
+druh: porota
+obdobi: 3
+scena: >-
+  Kostnice, červen 1415. Jan Hus přijel ke koncilu s královým glejtem, aby vysvětlil, co učí. Teď stojí před
+  shromážděním, které po něm chce jediné: aby své učení odvolal.
+otazka: Má Hus odvolat?
+moznosti:
+  - id: odvolat
+    text: Odvolat
+  - id: neodvolat
+    text: Neodvolat
+svedectvi:
+  - strana: zaloba
+    kdo: Kardinál, který vede slyšení
+    text: Církev má tři papeže a tenhle koncil je jediná cesta, jak ji znovu spojit. Kdo jeho slovo nepřijme, rozkládá ji dál.
+    pramen: Britannica, Council of Constance (schizma, dekret Sacrosancta)
+  - strana: obhajoba
+    kdo: Hus
+    text: Polovinu článků jsem nikdy neučil, vypověděli je křiví svědci. Když je odvolám, přiznám se k něčemu, co není pravda. To je křivá přísaha.
+    pramen: Hus, prohlášení z 1. 7. 1415; list z poloviny června 1415
+  - strana: zaloba
+    kdo: Teolog koncilu
+    text: Když si každý vyloží Písmo podle svého svědomí, kdo rozhodne spor? Proto má poslední slovo shromáždění celé církve, ne jeden kazatel.
+    pramen: Dekret Sacrosancta podle Britanniky; postoj koncilu podle Petra z Mladoňovic (Lützow, s. 257)
+  - strana: obhajoba
+    kdo: Hus
+    text: Ukažte mi z Písma, v čem se mýlím, a rád to odvolám. Ale nežádejte, abych prohlásil za omyl něco, co mi nikdo nevyvrátil.
+    pramen: Hus, list univerzitě 27. 6. 1415; prohlášení 1. 7. 1415
+  - strana: zaloba
+    kdo: Svědek z Prahy
+    text: Hájil články Angličana Wyclifa, které církev odsoudila. Nechtěl jejich odsouzení schválit.
+    pramen: Petr z Mladoňovic (Lützow, s. 255–256); Britannica, Hus
+  - strana: obhajoba
+    kdo: Hus
+    text: Nehájím Wyclifovy omyly. Jen jsem nemohl schválit odsouzení, dokud nikdo nevyložil důvody druhé strany.
+    pramen: Petr z Mladoňovic, slyšení 8. 6. 1415 (Lützow, s. 256)
+  - strana: zaloba
+    kdo: Král Zikmund
+    text: I kdyby odvolal, nevěřte mu. Vrátí se do Čech a spor začne znovu, horší než dřív.
+    pramen: Petr z Mladoňovic, po slyšení 8. 6. 1415 (Lützow, s. 258–259); slyšeli to Husovi přátelé v sále
+  - strana: obhajoba
+    kdo: Hus
+    text: Přišel jsem sám, dobrovolně, s královým glejtem, abych vysvětlil, co učím.
+    pramen: Britannica (glejt); Petr z Mladoňovic, 6. 7. 1415 (Lützow, s. 279)
+vysledek: >-
+  Hus neodvolal. 6. července 1415 ho koncil odsoudil jako zatvrzelého kacíře a ještě ten den ho upálili.
+  O dva roky později týž koncil zvolil jediného papeže a rozkol skončil.
+  V roce 1999 papež Jan Pavel II. vyjádřil hlubokou lítost nad Husovou krutou smrtí.
+proc: >-
+  Koncil chápal slyšení tak, že obviněný odvolá a přijme trest. Hus čekal, že smí své učení vyložit a obhájit.
+  Každý z nich bral vážně něco jiného: koncil jednotu církve, Hus pravdu, kterou nemůže zapřít.
+kOvereni:
+  - prameny Husa a koncilu do zdroje.yaml (P7a)
+  - studentské znění scény, svědectví, výsledku a proč (P8, atlas-psani)

@@ -3,7 +3,7 @@ layout: ../../../layouts/Dilna.astro
 titulek: Bloky
 perex: Všech deset bloků, hry, hra na stránce osoby, trasy mini mapy, graf, čtrnáct kreseb s pohybem a film o dvou částech na jednom místě. Ve skutečném atlasu je najdeš v cestách „Kdy mám dobrý důvod věřit?“ a „Kolik je dost?“ a u Sókrata. Návrat nabízí deník pár dní po dokončení cesty.
 ---
-import { Pribeh, Volba, Odkryj, Roztrid, ZmenJednuVec, Spor, KdoZilDriv, SlozArgument, SeradNaOse, KdoToRekl, TipniSi, KdeToBylo, DoplnCitat, Pary, PravyNeboPodvrzeny, NajdiSlabeMisto, KdoByToRekl, DoHodiny, Navrat, Jeskyne, JeskyneVen, Saty, StejnyVitr, DvePulky, KolikJeDost, ZdvojCtverec, KdeJeStred, Zrcadlo, Lod, TretiCara, PresypaciHodiny, Maska, Video, Uryvek, Dialog, Retez, KoloStesteny } from '../../../components/bloky';
+import { Pribeh, Volba, Odkryj, Roztrid, ZmenJednuVec, Spor, KdoZilDriv, SlozArgument, SeradNaOse, KdoToRekl, TipniSi, KdeToBylo, DoplnCitat, Pary, PravyNeboPodvrzeny, NajdiSlabeMisto, KdoByToRekl, DoHodiny, Navrat, Jeskyne, JeskyneVen, Saty, StejnyVitr, DvePulky, KolikJeDost, ZdvojCtverec, KdeJeStred, Zrcadlo, Lod, TretiCara, PresypaciHodiny, Maska, Video, Uryvek, Dialog, Retez, KoloStesteny, Porota } from '../../../components/bloky';
 import GrafKrivek from '../../../components/ui/GrafKrivek.astro';
 import HraOsoby from '../../../components/osobnost/HraOsoby.astro';
 import MiniMapa from '../../../components/osobnost/MiniMapa.astro';
@@ -106,6 +106,16 @@ Sókratés by se tě nejdřív zeptal, jestli ten člověk ví, kde jeho věděn
 <KdoZilDriv a="sokrates" b="diogenes" druh="poradi" />
 
 <KdoZilDriv a="platon" b="diogenes" druh="vzdalenost" />
+</section>
+
+<section class="ukazka" aria-labelledby="h-porota">
+<h2 class="t-h2" id="h-porota">Porota</h2>
+
+<p class="ukazka__popis">Kostnice 1415 (cesta 11) a Sókratův soud: tentýž blok, jiný YAML. Texty jsou pracovní.</p>
+
+<Porota id="kostnice" />
+
+<Porota id="dilna-porota-sokrates" />
 </section>
 
 <section class="ukazka" aria-labelledby="h-argument">

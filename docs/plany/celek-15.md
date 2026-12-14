@@ -9,7 +9,7 @@ Celek 15 staví cestu 11 (`docs/architektura.md`, Katalog cest): Jan Hus stojí 
 | Krok | Co | Model | Stav |
 | --- | --- | --- | --- |
 | P6 | Podklady: Hus (Kostnice 1414–1415, glejt, slyšení 5., 7. a 8. 6., odmítnutí odvolat a proč: články, které neučil, by odvolal křivě; ostatní, až mu je vyvrátí Písmo; listy z Kostnice; Petr z Mladoňovic; 6. 7. 1415), Abelárd (Příběh mých útrap, Poznej sám sebe: hřích je v souhlasu, ne v činu; Ano a ne; Soissons 1121 a Sens 1141), Héloïsa (dopisy, její vlastní etika úmyslu, Paraclet), Tomáš (Summa I-II, q. 19, a. 5 a 6: mylné svědomí zavazuje, ale ne vždy omlouvá); data, místa, vztahy, hlasy na otázce 2, současný případ, zastánci, Porota a Pravý, nebo podvržený?, návrh cesty, profilu, portrétu a směru, kontrola kurikula | Opus 5.5 · high s vyhledáváním, skill `atlas-overeni` | hotovo 13. 12. 2026 (podklady ve třech částech, oddíl Po P6) |
-| K1 | Blok Porota: student vyslechne žalobu a obhajobu po svědectvích, hlasuje a pak uvidí, jak to dopadlo a proč; bez časového tlaku, s možností změnit hlas po každém svědectví a s ukázkou, jak hlasovali jiní (ne skutečné statistiky, jen zastánci z dat). Znovu použitelný (Sókratés, Galilei, Eichmann podle knihovny aktivit). Dílna, ovládání klávesnicí, testy, snímky 390 a 1440 px ve světlém i tmavém režimu | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | na řadě (zadání K1 níže) |
+| K1 | Blok Porota: student vyslechne žalobu a obhajobu po svědectvích, hlasuje a pak uvidí, jak to dopadlo a proč; bez časového tlaku, s možností změnit hlas po každém svědectví a s ukázkou, jak hlasovali jiní (ne skutečné statistiky, jen zastánci z dat). Znovu použitelný (Sókratés, Galilei, Eichmann podle knihovny aktivit). Dílna, ovládání klávesnicí, testy, snímky 390 a 1440 px ve světlém i tmavém režimu | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | hotovo 14. 12. 2026 (oddíl Po K1) |
 | K2 | Šablona společného portrétu: dvě osoby na jedné stránce (hlavička se dvěma jmény a daty, dva životy na mapě, Kdo žil dřív? a Dva životy s jedním párem, kotvy `#abelard` a `#heloisa`, odkazy z hlasů a z dat obou osob); forma dopisů (pravidlo pestrosti 11). V dílně s ukázkovými daty, bez textu portrétu | Opus 5.5 · high se skillem `atlas-komponenta` | může běžet souběžně s K1 (zadání K2 níže) |
 | Sloučení 1 | Hlavní větev do `celek-15` po uzavření celku 13 (Tomáš, Anselm a Ockham v datech, stránka otázky 9, blok Článek) | Opus 5.5 · medium | čeká na uzavření celku 13 |
 | P7a | Tři lidé do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi: [krestanstvi]`), kotva Kostnický koncil 1414–1418, události ze životů; profil Jana Husa (Kostnice v něm kratší s odkazem na cestu); odkazy z křesťanství; stažení obrázků z P6 se zdrojem a licencí (odpověď 6); celé `npm test` hned po přidání lidí | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | čeká |
@@ -165,6 +165,32 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 1 ne.
    Odpověď:
 5. **Sens 1141** v datech (SEP má 1140, novější bádání 1141) a ve studentském textu bez roku? Doporučuji ano.
    Odpověď:
+
+## Po K1 (14. 12. 2026)
+
+**Hotovo.** Blok Porota (`<Porota id="…" />`, druh `porota`): schéma `BlokPorota` v `src/lib/bloky-schema.ts`, logika `src/lib/porota.ts` (stopa, změny hlasu, zápis, věty zpětné vazby) s testy `tests/data/porota.test.ts`, ostrov `src/components/ostrovy/Porota.svelte`, obal `src/components/bloky/Porota.astro`. Student hlasuje předem, pak slyší svědectví po jednom a po každém hlasuje znovu (předchozí hlas je předvybraný); stopa dvou pruhů ukazuje změnu hlasu šikmým tahem, bez známkování a bez časovače. Na konci lístek Rozhodnutí: kudy vedla stopa, po kterých svědectvích se hlas pohnul (s úryvkem), Jak to dopadlo, Proč a nepovinně zastánci z dat („Jako ty by hlasoval…“, „Jinak by hlasoval…“). Do deníku první a poslední hlas (`ukladat: false` nic). V dílně `/dilna/bloky/#h-porota` dvě instance: `kostnice` (data z oddílu f, s `kOvereni`, takže jen v dílně, dokud P7a nedá prameny a P8 texty) a `dilna-porota-sokrates` (Obrana, tři svědectví, zastánce Epiktétos). Klávesnice, oznámení hlasu pro čtečku, fokus na nové svědectví a na lístek, zmenšený pohyb; e2e `tests/e2e/porota.spec.ts` (7 testů, axe v obou šířkách a režimech). Průchod cest (`pruchod.spec.ts`, `slova-cesta.mjs`, `snimky-cesta.mjs`) Porotu umí. `playwright.config.ts` čte `PW_PORT` stejně jako větev celek-13. Snímky: `Claude outputs/porota-k1/`.
+
+**Nad čím jsem váhal.**
+- **Zastánci v Kostnici** nejsou (doporučení P6, bod 3 po P6 zatím bez odpovědi). Blok je umí; kdyby autor chtěl Augustina a Sókrata i v Porotě, stačí do `kostnice.yaml` dopsat pole `zastanci`.
+- **Všech osm svědectví zůstává na stránce** pod sebou, ne jen poslední: student se může vrátit k tomu, co ho pohnulo. Na telefonu je blok na konci dlouhý (asi 3 000 px); kdyby to vadilo, slyšená svědectví se dají sbalit na řádek.
+- **Zpětná vazba nehodnotí**, jen ukazuje stopu a jmenuje svědectví, po kterých se hlas pohnul. Když se nepohnul, ptá se, které svědectví se odbývalo nejhůř. Bez pole „Proč“: zadání ho nechtělo a cesta má Volbu s důvodem jinde.
+- **Hlasuje se o rozhodnutí** („Má Hus odvolat?“), štítky stran jsou pevně Žaloba a Obhajoba; pro jiný soud stačí, ne pro spor bez obžaloby.
+
+**Co šlo jinak.** Ověřeno sestavením stránky dílny a dotčenými testy (vitest celý, `astro check` bez chyb, `porota.spec.ts`). Celé sestavení teď padá na rozpracované dílně K2 (`/dilna/spolecny-portret`: osoba „abelard“ není v datech), proto jsem celé `npm test` nepouštěl; patří po dokončení K2.
+
+## Zadání Sloučení 1
+
+Opus 5.5 · medium. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas), až bude celek 13 sloučený do hlavní větve a K1 i K2 commitnuté.
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-15 (větev celek-15). Hlavní kopie a ostatní worktree patří jiným krokům: na ně nesahej a nikdy nespouštěj git worktree prune. Git, npm a testy přes Desktop Commander. Úkol: Sloučení 1 celku 15, hlavní větev do celek-15 po uzavření celku 13.
+
+0. git status čistý (K1 i K2 commitnuté), git log main ukazuje sloučený celek 13. Přečti CLAUDE.md, v docs/plany/celek-15.md tabulku kroků a oddíly Po K1 a Po K2.
+1. git merge main do celek-15. Konflikty čekám nejvýš v src/components/bloky/index.ts, src/pages/dilna/bloky/index.mdx (importy a oddíly dílny: nech oba bloky, Článek i Porotu), src/lib/bloky-schema.ts (union Blok), src/lib/denik.ts (druhy bloků), tests/data/bloky.test.ts (seznam druhů) a playwright.config.ts (PW_PORT je v obou stejný). Spoj obě strany, nic nezahazuj.
+2. npm run build a celé npm test po dávkách (awk na seznam e2e souborů, PW_PORT na volném portu přes lsof), se stavem po každé dávce. Opravy jen toho, co rozbilo sloučení.
+3. Do plánu oddíl Po Sloučení 1 a v tabulce hotovo s datem. Commit sloučení česky. Na GitHub nic neposílej.
+4. Napiš mi krátce, co se sloučilo, co padalo a jak jsi to spravil, a hotové zadání P7a (je v plánu v tabulce kroků) s modelem a úsilím.
+```
 
 ## Zadání K1
 

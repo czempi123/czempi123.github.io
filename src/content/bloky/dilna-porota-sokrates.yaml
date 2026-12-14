@@ -1,0 +1,40 @@
+# Porota · druhá ukázka v dílně (celek 15, K1): blok není jen pro Husa, jiný soud je jen jiný YAML.
+# Athény 399 př. n. l., Platón, Obrana Sókratova. Pracovní znění; tři svědectví, zastánce jen u jedné možnosti
+# (blok ukáže „Jako ty“ nebo „Jinak“ podle posledního hlasu).
+druh: porota
+obdobi: 1
+scena: >-
+  Athény, 399 př. n. l. Sókrata žalují, že kazí mládež a nectí bohy obce. Porotci by ho možná pustili,
+  kdyby slíbil, že s tím věčným vyptáváním přestane.
+otazka: Má Sókratés slíbit, že přestane filozofovat?
+moznosti:
+  - id: slibit
+    text: Slíbit
+  - id: neslibit
+    text: Neslíbit
+svedectvi:
+  - strana: zaloba
+    kdo: Jeden ze žalobců
+    text: Kazí mladé lidi a nevěří v bohy, ve které věří obec, ale v jiné, nové.
+    pramen: Platón, Obrana Sókratova 24b
+  - strana: zaloba
+    kdo: Druhý žalobce
+    text: Buď ho sem neměli vůbec přivádět, nebo když už tu stojí, musí zemřít. Jinak vaši synové budou dělat, co on.
+    pramen: Platón, Obrana Sókratova 29c (Sókratés tu opakuje, co řekl žalobce)
+  - strana: obhajoba
+    kdo: Sókratés
+    text: Kdybyste mě pustili pod podmínkou, že přestanu, řeknu vám, že víc poslechnu boha než vás. Dokud budu dýchat, nepřestanu.
+    pramen: Platón, Obrana Sókratova 29c–d
+vysledek: >-
+  Sókratés nic takového neslíbil. Porota ho uznala vinným a odsoudila k smrti. Za měsíc ve vězení vypil jed.
+proc: >-
+  Pro obec šlo o klid a víru otců. Pro Sókrata bylo zkoumání života úkol, který nesmí opustit:
+  nezkoumaný život podle něj nestojí za to, aby ho člověk žil.
+zastanci:
+  - moznost: neslibit
+    osoba: epiktetos
+    text: >-
+      Epiktétos tu scénu o pět set let později vyprávěl svým žákům jako vzor: kdo by za život slíbil, že přestane
+      myslet, zachrání tělo, ale ztratí to, kvůli čemu stojí za to žít.
+kOvereni:
+  - Epiktétos, Rozpravy I, 9, 23–24 (Sókratovo odmítnutí podmínky) a česká znění Obrany

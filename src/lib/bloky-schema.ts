@@ -740,7 +740,47 @@ export const BlokDialog = z
   .refine((b) => b.uzly.filter((u) => u.ukladat).length <= 1, { message: 'Dialog ukládá nejvýš jeden uzel (ukladat: true).' })
   .refine((b) => new Set(b.uzly.map((u) => u.id)).size === b.uzly.length, { message: 'Id uzlů dialogu se nesmí opakovat.' });
 
-export const Blok = z.union([BlokVolba, BlokUryvek, BlokDialog,BlokZmena, BlokSpor, BlokRoztrid, BlokArgument, BlokNavrat, BlokSerad, BlokKdoRekl, BlokTipni, BlokKde, BlokDoplnit, BlokPary, BlokPravy, BlokSlabe, BlokKdoBy, BlokVideo]);
+/**
+ * Porota (celek 15, K1): student vyslechne žalobu a obhajobu po jednom svědectví a hlasuje před prvním a po každém;
+ * na konci výsledek, proč a nepovinně zastánci z dat (žádné statistiky). Jiný soud je jen jiný YAML.
+ */
+const SvedectviPoroty = z
+  .object({
+    strana: z.enum(['zaloba', 'obhajoba']),
+    /** kdo mluví: role, ne jméno, pokud jméno nenese příběh („Kardinál, který vede slyšení“) */
+    kdo: Text,
+    text: Text,
+    /** odkud svědectví je; v bloku se ukáže v rozbalení „Odkud to víme“ */
+    pramen: Text,
+  })
+  .strict();
+
+export const BlokPorota = z
+  .object({
+    druh: z.literal('porota'),
+    ...zaklad,
+    /** právě dvě možnosti hlasování; hlasuje se o rozhodnutí („Má Hus odvolat?“), ne o vině člověka */
+    moznosti: z.array(z.object({ id: Id, text: Text }).strict()).length(2),
+    svedectvi: z.array(SvedectviPoroty).min(2).max(10),
+    /** jak to doopravdy dopadlo */
+    vysledek: Text,
+    /** proč to tak dopadlo */
+    proc: Text,
+    /** kdo by hlasoval jak: jen lidé z lide.yaml s větou z pramene, nikdy vymyšlené počty */
+    zastanci: z.array(z.object({ moznost: Id, osoba: Id, text: Text }).strict()).max(4).default([]),
+    /** `ukladat: false`: nic do deníku ani stavu bloku (jako citlivá Volba) */
+    ukladat: z.boolean().default(true),
+  })
+  .strict()
+  .refine((b) => b.moznosti.length !== 2 || b.moznosti[0].id !== b.moznosti[1].id, { message: 'Možnosti Poroty potřebují dvě různá id.' })
+  .refine((b) => b.svedectvi.some((s) => s.strana === 'zaloba') && b.svedectvi.some((s) => s.strana === 'obhajoba'), {
+    message: 'Porota potřebuje aspoň jedno svědectví žaloby a jedno obhajoby.',
+  })
+  .refine((b) => b.zastanci.every((z) => b.moznosti.some((m) => m.id === z.moznost)), {
+    message: 'Zastánce v Porotě musí stát u jedné z možností (moznost = id možnosti).',
+  });
+
+export const Blok = z.union([BlokVolba, BlokUryvek, BlokDialog,BlokZmena, BlokSpor, BlokRoztrid, BlokArgument, BlokNavrat, BlokSerad, BlokKdoRekl, BlokTipni, BlokKde, BlokDoplnit, BlokPary, BlokPravy, BlokSlabe, BlokKdoBy, BlokVideo, BlokPorota]);
 
 export type TBlokVolba = z.infer<typeof BlokVolba>;
 export type TBlokZmena = z.infer<typeof BlokZmena>;
@@ -763,4 +803,5 @@ export type TBlokPravy = z.infer<typeof BlokPravy>;
 export type TBlokSlabe = z.infer<typeof BlokSlabe>;
 export type TBlokKdoBy = z.infer<typeof BlokKdoBy>;
 export type TBlokVideo = z.infer<typeof BlokVideo>;
+export type TBlokPorota = z.infer<typeof BlokPorota>;
 export type TBlok = z.infer<typeof Blok>;
