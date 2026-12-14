@@ -193,7 +193,7 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 1 ne.
 **Pro P7b:** `src/content/osobnosti/abelard-a-heloisa.mdx` s `osoba: abelard`, `dalsi: [heloisa]`, `rovnocenni: true`, kapitoly s `od` a `komu` ve frontmatteru i v `<Kapitola … od="heloisa" komu="abelard">` (první dopis `od="abelard" adresat="příteli"`) a `<DobaALide osoba={props.osoba} dalsi={props.dalsi} rovnocenni={props.rovnocenni}>`. Héloïsa i Abelárd mají po třech kapitolách (podklad l).
 
 **Nad čím jsem váhal.**
-- **Kdo žil dřív? jsem vynechal.** Řádek tabulky ho jmenuje, zadání K2 ne: u dvou lidí, kteří spolu žili, nemá odhad o čem být. Dva životy se společnými lety a Kde se potkali říkají totéž lépe. Kdyby autor chtěl, hodí se spíš Kdo žil dřív? s Tomášem (ve Sporu v cestě).
+- **Kdo žil dřív? jsem vynechal.** Řádek tabulky ho jmenuje, zadání K2 ne: u dvou lidí, kteří spolu žili, nemá odhad o čem být. Dva životy se společnými lety a Kde se potkali říkají totéž lépe. Kdyby autor chtěl, hodí se spíš Kdo žil dřív? s Tomášem (ve Sporu v cestě). Autor 14. 12. 2026: souhlas, Kdo žil dřív? v portrétu nebude.
 - **Strana podle data narození.** Jiné pravidlo (střídání po kapitolách) by u dvou dopisů Héloïsy za sebou míchalo strany pisatele. Časové pořadí je jediné, které o důležitosti nic neříká.
 - **Bez desky s obrazem nahoře.** Jedna velká deska by stála nad oběma kartami a vypadala jako hlavní obraz; razítka na kartách jsou stejně velká. Společný obraz (Román o růži, P7a) jde pod karty.
 - **Mapa ukázky** má popisky Le Pallet a Saint-Marcel blízko u sebe; skutečná místa a souřadnice dá P7a, pak snímek mapy znovu na 390 px.
