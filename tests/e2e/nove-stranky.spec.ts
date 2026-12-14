@@ -132,11 +132,10 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
 test('křesťanství: Lidé v atlasu z pole nabozenstvi, Augustin odkazem na portrét; portrét vede zpět na křesťanství', async ({ page }) => {
   await page.goto('/nabozenstvi/krestanstvi/');
   const lide = page.locator('#lide');
-  // Celek 12 (P7): k Augustinovi přibyli Boëthius a Hildegarda z Bingenu; celek 13 (P7a) Anselm a Ockham.
-  // Tomáš Akvinský je v datech taky, ale stránku dostane až v P7b: do té doby v Lidech v atlasu není.
-  await expect(lide.getByRole('link')).toHaveCount(5);
+  // Celek 12 (P7): k Augustinovi přibyli Boëthius a Hildegarda z Bingenu; celek 13 Anselm a Ockham (P7a) a Tomáš (P7b).
+  await expect(lide.getByRole('link')).toHaveCount(6);
   await expect(lide.getByRole('link', { name: /Anselm z Canterbury/ })).toHaveAttribute('href', '/osobnost/anselm/');
-  await expect(lide).not.toContainText('Tomáš Akvinský');
+  await expect(lide.getByRole('link', { name: /Tomáš Akvinský/ })).toHaveAttribute('href', '/osobnost/tomas-akvinsky/');
   await expect(lide.getByRole('link', { name: /Boëthius/ })).toHaveAttribute('href', '/osobnost/boethius/');
   await expect(lide.getByRole('link', { name: /Augustin/ })).toHaveAttribute('href', '/osobnost/augustin/');
   await expect(lide).toContainText('354–430');

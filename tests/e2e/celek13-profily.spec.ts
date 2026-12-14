@@ -32,7 +32,7 @@ test('Anselm: čtyři kapitoly od Aosty po Canterbury, tabulky v úvodu, Gaunil�
   await expect(page.getByText('Anselm se neurazil')).toBeHidden();
   // Malá aktivita z dat: Kde to bylo? s klášterem Bec.
   await expect(page.locator('#anselm-kde-bec')).toHaveCount(1);
-  // Doba a lidé: koho četl (Augustin, Boëthius) a kdo se s ním přel (Tomáš Akvinský, zatím bez stránky).
+  // Doba a lidé: koho četl (Augustin, Boëthius) a kdo se s ním přel (Tomáš Akvinský).
   for (const j of ['Augustin', 'Boëthius', 'Tomáš Akvinský']) await expect(page.locator('.doba__vztahy').getByText(j, { exact: true }).first()).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Kam dál' }).locator('a[href="/osobnost/ockham/"]')).toHaveCount(1);
 });
@@ -66,4 +66,59 @@ test('Ockham: Pravý, nebo podvržený? jen klávesnicí, zlidovělá břitva ne
   await page.reload();
   const pv2 = await ostrov(page, 'ockham-britva-pravy', 'PravyNeboPodvrzeny');
   await expect(pv2).toContainText('1639');
+});
+
+// Portrét Tomáše Akvinského (celek 13, P7b): námitka a odpověď, kapitoly od Roccasekky po Fossanovu, blok Článek
+// v kapitole Summa, Volba a dvě Odkryj, Kdo žil dřív? s Ockhamem. Průchod Článkem s myší je v clanek.spec.ts.
+test('Tomáš: pět kapitol, Mapa při čtení, Volba a sláma až po odpovědi studenta, Doba a lidé a Kam dál', async ({ page }) => {
+  await page.goto('/osobnost/tomas-akvinsky/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Tomáš Akvinský');
+  for (const k of ['roccasecca', 'kolin', 'summa', 'slama', 'fossanova']) await expect(page.locator(`#${k}`)).toHaveCount(1);
+  for (const m of ['roccasecca', 'kolin', 'rim', 'neapol', 'fossanova']) await expect(page.locator(`.mapa-cteni [data-misto="${m}"]`)).toHaveCount(1);
+  await expect(page.getByText('nemůže nikdo soudit, dokud nevyslechne důvody obou stran').first()).toBeVisible();
+  for (const id of ['tomas-rodina', 'tomas-nemy-vul', 'tomas-clanek', 'tomas-proc-prestal', 'kdo-tomas-akvinsky-ockham-poradi']) await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
+  // Albertova odpověď a Reginaldovo naléhání se ukážou až po pokusu studenta.
+  await expect(page.getByText('bučení toho vola')).toBeHidden();
+  await expect(page.getByText('Reginald naléhal, ať pokračuje')).toBeHidden();
+  for (const j of ['Aristotelés', 'Boëthius', 'Anselm z Canterbury']) await expect(page.locator('.doba__vztahy').getByText(j, { exact: true }).first()).toBeVisible();
+  const kamDal = page.getByRole('navigation', { name: 'Kam dál' });
+  for (const h of ['/osobnost/anselm/', '/osobnost/ockham/']) await expect(kamDal.locator(`a[href="${h}"]`)).toHaveCount(1);
+  // Profily Anselma a Ockhama vedou zpátky na portrét.
+  for (const p of ['/osobnost/anselm/', '/osobnost/ockham/']) {
+    await page.goto(p);
+    await expect(page.getByRole('navigation', { name: 'Kam dál' }).locator('a[href="/osobnost/tomas-akvinsky/"]')).toHaveCount(1);
+  }
+});
+
+test('Tomáš: Článek v kapitole Summa a Mapa při čtení jen klávesnicí na telefonu', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/osobnost/tomas-akvinsky/');
+  const clanek = await ostrov(page, 'tomas-clanek', 'Clanek');
+  await expect(clanek.locator('.namitka--hlavni')).toContainText('vysvětlit i bez Boha');
+  await expect(clanek).not.toContainText('Odpovídám');
+  await clanek.getByRole('radio').first().focus();
+  await page.keyboard.press('Space');
+  await page.keyboard.press('ArrowDown');
+  await expect(clanek.getByRole('radio').nth(1)).toBeChecked();
+  await page.keyboard.press('Tab');
+  await expect(clanek.getByRole('button', { name: 'Tohle je moje odpověď' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(clanek).toContainText('Naproti tomu');
+  await expect(clanek).toContainText('pěti cestami');
+  await clanek.getByRole('button', { name: 'Ukázat odpověď na námitku 2' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(clanek.locator('.blok__vazba')).toBeFocused();
+  await expect(clanek.locator('.blok__vazba')).toContainText('Tímhle směrem jde i Tomáš');
+  // Mapa při čtení: u kapitoly Sláma ukazuje Neapol, lišta se otevře Enterem a zavře Escapem.
+  await page.locator('#slama').evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY - innerHeight * 0.2, behavior: 'instant' }));
+  const lista = page.locator('.mapa-cteni__lista');
+  await expect(lista).toBeVisible();
+  await lista.focus();
+  await page.keyboard.press('Enter');
+  await expect(lista).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.mapa-cteni [data-misto="neapol"]').first()).toHaveAttribute('data-stav', 'ted');
+  await page.keyboard.press('Escape');
+  await expect(lista).toHaveAttribute('aria-expanded', 'false');
+  await expect(lista).toBeFocused();
 });

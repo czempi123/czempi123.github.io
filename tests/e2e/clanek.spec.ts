@@ -1,4 +1,4 @@
-// Celek 13, K1 v dílně: blok Článek (námitka a odpověď). Obě šířky v obou režimech s axe a snímky, průchod studenta
+// Celek 13, K1 v dílně (a. 1) a od P7b v portrétu Tomáše (a. 3): blok Článek (námitka a odpověď). Obě šířky v obou režimech s axe a snímky, průchod studenta
 // (volba → Naproti tomu a Odpovídám → odpověď na jeho námitku a zpětná vazba), pořadí částí podle Summy, nic se
 // neodkryje dřív než po volbě, klávesnice, vlastní odpověď, deník, obnovení stránky a Začít znovu.
 // Logiku hlídá tests/data/clanek.test.ts.
@@ -9,6 +9,8 @@ const DILNA = '/dilna/bloky/';
 const LISTY = 'header.hlavicka, nav.lista, .cesta-lista, .cesta-hlavicka, .obsah-lista, .preskocit { visibility: hidden !important; }';
 const A1 = 'cesta9-clanek';
 const A3 = 'tomas-clanek';
+/** Druhý článek (Summa I, q. 2, a. 3) stojí od P7b v portrétu Tomáše, kapitola Summa. */
+const TOMAS = '/osobnost/tomas-akvinsky/';
 
 async function priprav(page: Page, id: string): Promise<Locator> {
   const prvek = page.locator(`#${id}`);
@@ -77,8 +79,11 @@ for (const { sirka, vyska } of [{ sirka: 390, vyska: 844 }, { sirka: 1440, vyska
       expect(await bezPosunu(page)).toBe(true);
       await blok.screenshot({ path: `test-results/snimky/clanek-odpoved-${sirka}-${r}.png` });
 
-      // Druhý článek (portrét): vlastní odpověď místo volby.
+      // Druhý článek (portrét Tomáše): vlastní odpověď místo volby.
+      await page.goto(TOMAS);
+      await page.evaluate(() => document.fonts.ready);
       const a3 = await priprav(page, A3);
+      await page.addStyleTag({ content: LISTY });
       await a3.locator('label.karta').last().click();
       await expect(a3.getByRole('button', { name: 'Tohle je moje odpověď' })).toBeDisabled();
       await a3.locator('textarea').fill('Vysvětlit, jak věci fungují, ještě neznamená vysvětlit, proč jsou.');
@@ -152,7 +157,7 @@ test('článek klávesnicí: rozbalení námitky, šipky ve volbě, fokus na odk
 
 test('článek: rozpracovaná volba vydrží obnovení, ale nic neodkryje; po potvrzení a obnovení zůstane jen Naproti tomu a Odpovídám', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(DILNA);
+  await page.goto(TOMAS);
   let blok = await priprav(page, A3);
   await blok.locator('label.karta').first().click();
   await page.reload();

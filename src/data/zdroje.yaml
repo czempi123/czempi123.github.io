@@ -507,7 +507,10 @@ prameny:
   - { id: eadmer-rule, druh: pramen, nazev: "Vita Anselmi I, 19", autor: Eadmer, dilo: "De vita et conversatione Anselmi, ed. M. Rule, Rolls Series 81 (1884), s. 333–334 (Internet Archive)", url: "https://archive.org/details/eadmerihistoria00eadmgoog", overeno: 2026-12-10, poznamka: "Celek 13, P6. Myšlenka bere jídlo i spánek, pokušení, noc při nočních hodinkách, dvoje tabulky, vosk na podlaze, pergamen; Anselm děkuje kritikovi a chce odpověď opisovat s knížkou. Předmluva vydavatele s. lxvi: 1104 Lyon u arcibiskupa Huga." }
   - { id: sep-aquinas, druh: encyklopedie, nazev: "Thomas Aquinas", autor: "Robert Pasnau", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/aquinas/", overeno: 2026-12-13, poznamka: "Četl jsem text hesla, 1.1. Kolem 1225 u Akvina, nejmladší z nejméně devíti dětí, rodový hrad Roccasecca; Monte Cassino jako dítě; Neapol, dominikáni v devatenácti; rok v Roccasecce; tři roky Paříž; 1248 Kolín u Alberta; 1252 Paříž, 1256–1259 mistr; 1259 Itálie, nejdřív Orvieto, pak Řím; 1268 Paříž podruhé; Neapol, po roce a půl přestal psát, sláma; † 7. 3. 1274 Fossanova." }
   - { id: iep-aquinas, druh: encyklopedie, nazev: "Thomas Aquinas", autor: "Christopher M. Brown", dilo: Internet Encyclopedia of Philosophy, url: "https://iep.utm.edu/thomas-aquinas/", overeno: 2026-12-13, poznamka: "Četl jsem oddíl 1a Life. Narozen mezi 1224 a 1226 v Roccasecce; asi od pěti do patnácti let v opatství Monte Cassino; univerzita v Neapoli od podzimu 1239; dominikánský hábit v dubnu 1244; bratři ho koncem 1244 nebo začátkem 1245 odvezli na rodový hrad; zemřel 7. 3. 1274 ve Fossanově cestou na koncil v Lyonu." }
-  - { id: proces-1319, druh: pramen, nazev: "Neapolský kanonizační proces 1319, odst. 61, 62, 76, 79–80", autor: "svědci Bartoloměj z Capuy, Kateřina z Morry, Robert ze Sezze", dilo: "angl. K. Foster, The Life of St Thomas Aquinas: Biographical Documents (1959), s. 82–119; přetisk WM Review", url: "https://www.wmreview.org/p/fioretti-appendix", overeno: 2026-12-10, poznamka: "Celek 13, P6. 79: po mši v kapli sv. Mikuláše v Neapoli přestal psát, u otázek o pokání; Reginalde, nemohu, všechno, co jsem napsal, je mi jako sláma; řetěz Reginald → Jan z Giudice → Bartoloměj. 76: přes rok pod stráží. 61: Montesangiovanni. 62: hrad Roccasecca, Monte Cassino, Neapol, ve vězení učil sestry." }
+  - { id: proces-1319, druh: pramen, nazev: "Neapolský kanonizační proces 1319, odst. 61, 62, 76, 79–80", autor: "svědci Bartoloměj z Capuy, Kateřina z Morry, Robert ze Sezze", dilo: "angl. K. Foster, The Life of St Thomas Aquinas: Biographical Documents (1959), s. 82–119; přetisk WM Review", url: "https://www.wmreview.org/p/fioretti-appendix", overeno: 2026-12-10, poznamka: "Celek 13, P6. 79: po mši v kapli sv. Mikuláše v Neapoli přestal psát, u otázek o pokání; Reginalde, nemohu, všechno, co jsem napsal, je mi jako sláma; řetěz Reginald → Jan z Giudice → Bartoloměj. 76: přes rok pod stráží. 61: Montesangiovanni. 62: hrad Roccasecca, Monte Cassino, Neapol, ve vězení učil sestry. P7b (14. 12. 2026) četl 61, 62, 76 a 79 znovu: 62 bratři sloužili u císaře Fridricha, zajali ho cestou a poslali k matce, odolával každému pokusu svléknout mu hábit, rodina ho nakonec vrátila řádu a šel studovat do Kolína; 76 otec ho dal na Monte Cassino, aby tam byl jednou opatem; 79 po mši v kapli sv. Mikuláše odložil psací potřeby, Reginald: necháš to velké dílo?, „Reginalde, nemůžu“, návštěva u sestry, hraběnky ze San Severina, slib mlčení a „všechno, co jsem napsal, mi připadá jako sláma ve srovnání s tím, co mi teď bylo zjeveno“; cestou na koncil onemocněl na hradě Maenza." }
+  # Celek 13, P7b (14. 12. 2026): portrét Tomáše Akvinského, velký citát a velké myšlenky.
+  - { id: tomas-in-metaph, druh: pramen, nazev: "Výklad Aristotelovy Metafyziky III, lekce 1", autor: Tomáš Akvinský, dilo: "Sententia libri Metaphysicae, latinsky (Corpus Thomisticum)", url: "https://www.corpusthomisticum.org/cmp03.html", overeno: 2026-12-14, poznamka: "Celek 13, P7b. Čteno latinsky n. 1–6. n. 2: kdo chce hledat pravdu, má napřed dobře pochybovat; kdo nezná uzel, nemůže ho rozvázat; pochybnost svazuje mysl jako pouta nohy; kdo chce rozvázat pochybnost, musí si nejdřív prohlédnout všechny obtíže a jejich příčiny. n. 3: kdo hledá bez pochybnosti, je jako ten, kdo neví, kam jde. n. 4: nepozná, kdy našel. n. 5: jako na soudu nikdo nemůže soudit, dokud nevyslechne důvody obou stran. n. 6: proto Aristotelés dával pochybnosti před určení pravdy. Obraz uzlu je Aristotelův (Metafyzika III, 1), Tomáš ho vykládá. Převody vlastní." }
+  - { id: tomas-scg-i-7, druh: pramen, nazev: "Summa proti pohanům I, 7", autor: Tomáš Akvinský, dilo: "Summa contra gentiles, latinsky (Leonina, Corpus Thomisticum)", url: "https://www.corpusthomisticum.org/scg1001.html", overeno: 2026-12-14, poznamka: "Celek 13, P7b. Čteno latinsky celé I, 7: pravda víry přesahuje rozum, ale co rozum zná od přirozenosti, jí odporovat nemůže; protože pravdě odporuje jen nepravda (n. 2); protože víra rozum přesahuje, někteří ji mají za protikladnou, a to být nemůže (n. 6); důvody proti víře nejsou důkazy, jen pravděpodobné nebo klamné, a dají se vyvrátit (n. 7). Převody vlastní." }
   - { id: sep-ockham, druh: encyklopedie, nazev: "William of Ockham", autor: "Paul Vincent Spade a Claude Panaccio", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/ockham/", overeno: 2026-12-13, poznamka: "Rev. 11. 9. 2024, četl jsem 1 Life, 2 Writings a 4.1. Asi 1287/88 Ockham v Surrey; mezi sedmi a třinácti lety dán františkánům do Londýna (Greyfriars); Oxford, Sentence od 1317, mistrem nikdy (ctihodný začátečník); asi 1321 zpět v Londýně se dvěma svými kritiky; 1323 Bristol; někdo ho v Avignonu obvinil z bludů, květen 1324 Avignon, ne ve vězení, nikdy odsouzen; 1327 Michal z Ceseny, spor o chudobu, papež kacíř; noc 26. 5. 1328 útěk, Pisa, 6. 6. 1328 exkomunikace; asi 1329 Mnichov, psal už jen o politice; † v noci 9./10. 4. 1347. Výklady Aristotelovy logiky a Fyziky. 4.1: zlidovělá formulace břitvy u Ockhama není." }
   - { id: iep-ockham, druh: encyklopedie, nazev: "Ockham (Occam), William of", autor: "Sharon Kaye", dilo: Internet Encyclopedia of Philosophy, url: "https://iep.utm.edu/ockham/", overeno: 2026-12-13, poznamka: "Četl jsem text hesla. Po neúspěšném tažení v Itálii se Ludvík Bavor s družinou usadil v Mnichově; Ockham tam strávil zbytek života a psal proti papežství; zemřel mezi 1347 a 1349, nesmířen s církví. Teologie podle něj není věda v přísném smyslu; k důkazu by bylo třeba vidět Boží přirozenost (Quodlibeta, Freddoso)." }
   - { id: thorburn-1918, druh: monografie, nazev: "The Myth of Occam's Razor", autor: "W. M. Thorburn", dilo: "Mind 27 (1918), 345–353 (Wikisource)", url: "https://en.wikisource.org/wiki/The_Myth_of_Occam%27s_Razor", overeno: 2026-12-13, poznamka: "Zlidovělou větu Entia non sunt multiplicanda Ockham ani jiní scholastici neznali; skoro v této podobě ji roku 1639 napsal John Ponce z Corku ve výkladu Duns Scota jako obecně známé pravidlo, v přesném pořadí slov Clauberg 1654; s Ockhamem ji spojil Tennemann 1812 a odtud se šířila v učebnicích. Ockhamova skutečná místa: Frustra fit per plura (Summa logicae I, 12), Pluralitas non est ponenda sine necessitate." }
@@ -5543,6 +5546,42 @@ citaty:
       druh: vlastni
       podle: "anglický překlad K. Fostera (1959)"
     zdroj: proces-1319
+  - id: tomas-soud
+    osoba: tomas-akvinsky
+    autor: Tomáš Akvinský
+    dilo: Výklad Aristotelovy Metafyziky
+    misto: "III, lekce 1"
+    cesky: "Jako na soudu nemůže nikdo soudit, dokud nevyslechne důvody obou stran, tak i ten, kdo poslouchá filozofii, bude soudit lépe, když vyslechne všechny důvody protivníků."
+    oCem: Proč Tomáš začínal každou otázku námitkami proti sobě.
+    original: "Sicut autem in iudiciis nullus potest iudicare nisi audiat rationes utriusque partis, ita necesse est eum, qui debet audire philosophiam, melius se habere in iudicando si audierit omnes rationes quasi adversariorum dubitantium."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Corpus Thomisticum)"
+    zdroj: tomas-in-metaph
+  - id: tomas-uzel
+    osoba: tomas-akvinsky
+    autor: Tomáš Akvinský
+    dilo: Výklad Aristotelovy Metafyziky
+    misto: "III, lekce 1"
+    cesky: "Kdo chce rozvázat provaz, musí si nejdřív prohlédnout uzel a jak je uvázaný. Stejně kdo chce rozřešit pochybnost, musí si nejdřív prohlédnout všechny obtíže a jejich příčiny."
+    oCem: Co má podle Tomáše udělat ten, kdo se u otázky zasekl.
+    original: "Et ideo sicut ille qui vult solvere vinculum corporale, oportet quod prius inspiciat vinculum et modum ligationis, ita ille qui vult solvere dubitationem, oportet quod prius speculetur omnes difficultates et earum causas."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Corpus Thomisticum)"
+    zdroj: tomas-in-metaph
+  - id: tomas-pravda
+    osoba: tomas-akvinsky
+    autor: Tomáš Akvinský
+    dilo: Summa proti pohanům
+    misto: "I, 7"
+    cesky: "Protože pravdě odporuje jen nepravda, nemůže pravda víry odporovat tomu, co rozum poznává od přirozenosti."
+    oCem: Co dělat, když se zdá, že si víra a rozum odporují.
+    original: "Quia igitur solum falsum vero contrarium est, ut ex eorum definitionibus inspectis manifeste apparet, impossibile est illis principiis quae ratio naturaliter cognoscit, praedictam veritatem fidei contrariam esse."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Leonina, Corpus Thomisticum)"
+    zdroj: tomas-scg-i-7
   - id: ockham-sl-i-12
     osoba: ockham
     autor: Vilém Ockham

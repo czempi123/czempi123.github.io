@@ -1,0 +1,225 @@
+---
+osoba: tomas-akvinsky
+nadtitulek: Mnich, který dal slovo protivníkovi · Tomášův portrét
+titulek: Tomáš Akvinský
+pointa: Muž, který nejdřív vyslechl druhou stranu.
+myslenka: "Tomáš se námitek nebál: každou otázku začínal nejsilnějšími důvody proti sobě, a nakonec mu všechno, co napsal, připadalo jako sláma."
+citat: tomas-soud
+# Podklad: docs/podklady/celek-13-tomas-ockham.md › c (život, Summa I, q. 2), celek-13-cesta.md › i (portrét), › l (čtení
+# očima věřícího i nevěřícího); proces 1319, odst. 62, 76, 79 (P7b četl znovu); velký citát a myšlenky z Výkladu
+# Metafyziky III, l. 1 a Summy proti pohanům I, 7 (P7b, zdroje tomas-in-metaph, tomas-scg-i-7). Forma námitky a odpovědi
+# (pravidlo pestrosti 11): titulky kapitol jsou námitky „Zdá se, že…“, kapitola vypráví, co Tomáš udělal. Žádné
+# „Tomáš by řekl“: články o životě nejsou citát. Pět cest a Anselm × Tomáš (a. 1) nese cesta 9 (P8), portrét je
+# jmenuje slovy. Bez nálady stránky (autor 8. 12. 2026); místo a rok kapitol pro Mapu při čtení.
+kapitoly:
+  - cislo: "01"
+    kotva: roccasecca
+    nazev: Roccasecca
+    stav: hotovo
+    misto: roccasecca
+    rok: 1244
+  - cislo: "02"
+    kotva: kolin
+    nazev: Kolín
+    stav: hotovo
+    misto: kolin
+    rok: 1248
+  - cislo: "03"
+    kotva: summa
+    nazev: Summa
+    stav: hotovo
+    misto: rim
+    rok: 1266
+    priblizne: true
+  - cislo: "04"
+    kotva: slama
+    nazev: Sláma
+    stav: hotovo
+    misto: neapol
+    rok: 1273
+  - cislo: "05"
+    kotva: fossanova
+    nazev: Fossanova
+    stav: hotovo
+    misto: fossanova
+    rok: 1274
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { Clanek, KdoZilDriv, Volba, Odkryj } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+V knize o Bohu, kterou psal skoro do konce života, se jeden článek ptá: Je Bůh? Hned první věta pod otázkou zní: Zdá se, že Bůh není.
+
+Napsal ji dominikánský mnich Tomáš Akvinský a o Bohu nepochyboval. Stejně ale začíná každý článek jeho Summy teologické. Nejdřív dá slovo druhé straně a vypíše její důvody. Teprve pak odpovídá.
+
+Proč by si někdo, kdo si je jistý, psal námitky sám proti sobě? Tomáš to vysvětlil, když vykládal Aristotela:
+
+</div>
+
+<div class="ctenarsky"><Citat id="tomas-soud" velky /></div>
+
+<Kapitola cislo="01" kotva="roccasecca" nazev="Roccasecca">
+  <Fragment slot="titulek">Zdá se, že má poslechnout <em>rodinu.</em></Fragment>
+
+Tomáš se narodil kolem roku 1225 na rodovém hradě Roccasecca mezi Římem a Neapolí. Byl nejmladší z nejméně devíti dětí. Rodiče ho jako malého dali do kláštera na Monte Cassinu a počítali s tím, že tam jednou bude opatem.
+
+Na univerzitě v Neapoli ale poznal dominikány, nový řád kazatelů, kteří žili z almužen a studovali. V devatenácti k nim vstoupil. Dominikáni se báli jeho otce, a tak ho poslali pryč z Neapole. Tomášovi bratři, kteří sloužili ve vojsku císaře Fridricha, ho cestou dostihli, zajali a odvezli domů k matce.
+
+<Volba id="tomas-rodina" />
+
+Víc než rok ho rodina držela na svých hradech. Nikdo ho nepřiměl, aby svlékl řádový hábit. Ve vězení četl a učil své sestry. Nakonec to rodina vzdala a vrátila ho řádu.
+
+*Tomáš to vydržel s knihami a se sestrami. Kdo by měl stát při tobě, kdyby tě někdo nutil vzdát se toho, čemu věříš?*
+</Kapitola>
+
+<Kapitola cislo="02" kotva="kolin" nazev="Kolín">
+  <Fragment slot="titulek">Zdá se, že kdo mlčí, nic <em>neví.</em></Fragment>
+
+Řád poslal Tomáše studovat do Paříže a po třech letech, roku 1248, do Kolína nad Rýnem. Tam učil dominikán Albert Veliký, který ho přivedl k Aristotelovi a k arabským filozofům.
+
+Tomáš byl velký a mlčenlivý a v diskusích nemluvil. Spolužáci mu prý proto říkali němý vůl.
+
+<Odkryj
+  id="tomas-nemy-vul"
+  otazka="Ve třídě je kluk, který v diskusích nikdy nepromluví. Ostatní si myslí, že nic neví. Podle čeho bys poznal, jestli mají pravdu?"
+  tlacitko="Co na to řekl učitel"
+  filozof="tomas-akvinsky"
+  modelove={[
+    { text: 'Zeptal bych se ho na něco přímo, mezi čtyřma očima.', komentar: 'Dáš mu šanci, kterou mu diskuse nedala. Co když ale mlčí i potom? Znamená to, že neví?' },
+    { text: 'Podíval bych se, co napíše, ne co řekne.', komentar: 'Oddělíš mluvení od přemýšlení, a to je dobrý tah. Jenže ne každý píše líp, než mluví. Co dalšího by ti o něm mohlo něco říct?' },
+  ]}
+  sebekontrola={[
+    'Napsal jsem aspoň jeden důvod, proč člověk mlčí, i když toho ví hodně.',
+    'Můj způsob by poznal i toho, kdo mlčí a opravdu nic neví.',
+  ]}
+>
+
+Vypráví se, že Albert jim odpověděl, ať počkají: bučení toho vola jednou uslyší celý svět.
+
+</Odkryj>
+
+Roku 1252 se Tomáš vrátil do Paříže, tentokrát učit. V jednatřiceti byl profesorem teologie, dřív, než dovolovaly předpisy univerzity. Ten, kdo v Kolíně v diskusích mlčel, je teď v Paříži vedl.
+</Kapitola>
+
+<Kapitola cislo="03" kotva="summa" nazev="Summa">
+  <Fragment slot="titulek">Zdá se, že věřící se nemá ptát, je-li <em>Bůh.</em></Fragment>
+
+Roku 1259 se Tomáš vrátil do Itálie. Devět let žil nejdřív v Orvietu, potom v Římě. Psal Summu proti pohanům a v Římě začal knihu, na které pracoval až do konce: Summu teologickou.
+
+Summa se dělí na otázky a otázky na články. Každý má stejný tvar: po větě „Zdá se, že…“ a námitkách přijde krátké Naproti tomu, Tomášovo Odpovídám a nakonec odpověď na každou námitku zvlášť.
+
+Hned druhá otázka celé Summy se ptá, jestli Bůh je. Ve třetím článku si Tomáš proti Bohu napíše dvě námitky. Zkus na tu druhou odpovědět dřív než on.
+
+<Clanek id="tomas-clanek" />
+
+Tomášovo Odpovídám pokračuje pěti cestami, kterými podle něj rozum dojde ze světa k Bohu. Projdeš je v cestě Může rozum dokázat Boha?
+
+Tomáš nenapsal, že je námitka hloupá. Napsal ji tak dobře, že myšlence, na které stojí, se dodnes říká břitva. Nese ale jméno jiného člověka.
+</Kapitola>
+
+<Kapitola cislo="04" kotva="slama" nazev="Sláma">
+  <Fragment slot="titulek">Zdá se, že čím víc napíšeš, tím víc <em>víš.</em></Fragment>
+
+Roku 1272 ho řád poslal do Neapole, do města, kde kdysi k dominikánům vstoupil. Psal tam třetí část Summy.
+
+Po jeho smrti se v řádu vyprávělo, co se stalo potom. Kolem svátku svatého Mikuláše roku 1273 sloužil Tomáš ráno mši v kapli svatého Mikuláše. Něco ho při ní hluboko zasáhlo. Po mši už nechtěl psát ani diktovat a psací potřeby odložil. Byl právě u otázek o pokání.
+
+Jeho druh Reginald se ho zeptal, jestli to velké dílo opravdu nechá být. Tomáš odpověděl, že nemůže. Reginald se bál, že ho to studium zlomilo.
+
+<Odkryj
+  id="tomas-proc-prestal"
+  otazka="Co by muselo člověka potkat, aby přestal psát dílo, na kterém pracoval roky, a už ho nedokončil?"
+  tlacitko="Co odpověděl Reginaldovi"
+  filozof="tomas-akvinsky"
+  modelove={[
+    { text: 'Zjistil, že se v něčem zásadním mýlil.', komentar: 'Tak dílo končí často. Kdyby ale našel chybu, mohl by ji opravit. Proč by pak přestal úplně?' },
+    { text: 'Byl vyčerpaný nebo nemocný.', komentar: 'Tomu se dá věřit, jeho druh se toho bál taky. Jenže unavený člověk si odpočine a pokračuje. Co když nešlo o sílu?' },
+  ]}
+  sebekontrola={[
+    'Můj důvod vysvětluje, proč přestal úplně, a ne jen proč psal pomaleji.',
+    'Napsal jsem, jestli bych na jeho místě dopsal aspoň to, co chybělo.',
+  ]}
+>
+
+Reginald naléhal, ať pokračuje. Tomáš mu odpověděl:
+
+</Odkryj>
+
+<Citat id="tomas-slama" />
+
+Až za nějaký čas, když Reginald slíbil, že to za jeho života nikomu neřekne, dodal víc. Všechno, co napsal, mu připadá jako sláma ve srovnání s tím, co mu teď bylo zjeveno. Co to bylo, nenapsal. Už nepsal nic.
+
+*Je to místo, kde rozum prohrál, nebo kam až došel?*
+</Kapitola>
+
+<Kapitola cislo="05" kotva="fossanova" nazev="Fossanova">
+  <Fragment slot="titulek">Summa zůstala <em>nedopsaná.</em></Fragment>
+
+Krátce nato byl Tomáš povolaný na koncil do Lyonu. Vydal se na cestu, ale cestou onemocněl. Zemřel 7. března 1274 v cisterciáckém klášteře Fossanova, nedaleko místa, kde se narodil.
+
+Summa zůstala nedokončená uprostřed otázek o pokání. Kdo ji dnes otevře, najde v každém jejím článku nejdřív hlas druhé strany, a teprve potom Tomášův.
+
+*Kdyby někdo psal článek o tvém životě, jakou námitkou by začínal?*
+</Kapitola>
+
+<div class="ctenarsky"><KdoZilDriv a="tomas-akvinsky" b="ockham" druh="poradi" otazka="Myšlence, na které stojí Tomášova námitka, se dnes říká Ockhamova břitva. Kdo žil dřív: Tomáš Akvinský, nebo Vilém Ockham?" /></div>
+
+<DobaALide osoba={props.osoba}>
+
+Narodil se kolem roku 1225 na hradě Roccasecca mezi Římem a Neapolí. Studoval v Neapoli, v Paříži a v Kolíně, učil v Paříži, v Orvietu, v Římě a v Neapoli. Zemřel roku 1274 v klášteře Fossanova, když byl na cestě na koncil.
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Argumentace">
+    <Fragment slot="titulek">Nejdřív si prohlédni <em>uzel.</em></Fragment>
+
+Když se zasekneš u těžké otázky, nejvíc láká rychle odpovědět a mít to z krku. Tomáš radí opak. Pochybnost podle něj svazuje mysl jako provaz nohy: kdo je svázaný, nemůže dopředu. Když vykládal Aristotelovu Metafyziku, rozvedl jeho obraz uzlu:
+
+<Citat id="tomas-uzel" />
+
+Kdo hledá pravdu a pochybnost nezná, je podle Tomáše jako poutník, který neví, kam jde. Nepozná ani, kdy došel. Proto Summa začíná vždycky námitkami: jsou to uzly, které má odpověď rozvázat.
+
+*Platí to i u příkladu z matematiky nebo u hádky s kamarádem? Pomůže ti vědět přesně, kde se to zadrhlo?*
+
+<MojeStanovisko client:visible id="tomas-zasek" otazka="Vzpomeň si na otázku nebo problém, u kterého ses zasekl. Napiš co nejpřesněji, kde je uzel: co ti přesně brání jít dál?" odkaz="/osobnost/tomas-akvinsky/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Víra a rozum">
+    <Fragment slot="titulek">Pravda neodporuje <em>pravdě.</em></Fragment>
+
+Co když se ti zdá, že to, co se učíš ve fyzice, odporuje tomu, čemu věříš ty nebo tvoje rodina? Někdo si v takové chvíli vybere jedno a druhé zahodí. Tomáš si myslel, že vybírat nemusí. Víra podle něj obsahuje i pravdy, na které rozum sám nestačí. Odporovat mu ale nemůže:
+
+<Citat id="tomas-pravda" />
+
+Když se zdá, že rozum víře odporuje, hledal Tomáš chybu v úvaze. Takové důvody podle něj nejsou důkazy, jen pravděpodobné nebo klamné, a dají se vyvrátit. Proto se námitek nebál: patřily do každého článku.
+
+*Platí to i obráceně? Co když najdeš chybu v tom, čemu věříš?*
+
+<MojeStanovisko client:visible id="tomas-dve-pravdy" otazka="Můžou si dvě pravdy odporovat? Napiš příklad, kdy se ti to zdálo, a co jsi s tím udělal." odkaz="/osobnost/tomas-akvinsky/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="tomas-clanek-o-sobe" nazev="Článek o sobě" odkaz="/osobnost/tomas-akvinsky/#zkus-to-zit">
+
+Vyber si otázku, o které se teď rozhoduješ nebo kvůli které se s někým přeš. Než napíšeš svůj názor, napiš „Zdá se, že…“ a pod to dva nejlepší důvody pro opačnou odpověď. Teprve pak svoje „Odpovídám“ a ke každému důvodu jednu větu. Zkus totéž i se sporem, který se tě netýká, třeba s hádkou pod videem. Co ti tvar článku ukázal, a fungovalo to i tam?
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/osobnost/anselm/', nadtitulek: 'Profil', text: 'Anselm z Canterbury: důkaz, který Tomáš nepřijal' },
+  { href: '/osobnost/ockham/', nadtitulek: 'Profil', text: 'Vilém Ockham: břitva a co rozum o Bohu dokázat neumí' },
+  { href: '/osobnost/aristoteles/', nadtitulek: 'Portrét', text: 'Aristotelés: filozof, kterého Tomáš vykládal' },
+  { href: '/osobnost/augustin/', nadtitulek: 'Portrét', text: 'Augustin: odpověď na námitku zla' },
+  { href: '/nabozenstvi/krestanstvi/', nadtitulek: 'Náboženství', text: 'Křesťanství' },
+  { href: '/obdobi/stredovek/', nadtitulek: 'Období 3', text: 'Středověk' },
+]} />

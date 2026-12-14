@@ -911,3 +911,13 @@ Podklady: `docs/podklady/celek-12.md`.
 | Útěcha jako „nejčtenější kniha středověku po Bibli“ | Obecně tradované, nedoloženo | Nepoužít bez zdroje |
 | Rukopisy obrázků (Glasgow MS Hunter 374, f. 4r; BSB Clm 2599, f. 106v) | Commons uvádí volné dílo, instituci jsem neotevřel | Před stažením ověřit u instituce |
 | Boëthiovo dětství v domě Symmacha | Útěcha II, p3 říká jen „přední muži“, Symmacha jmenuje jako tchána | Ve studentském textu „přední muži Říma“, Symmachus jako tchán |
+
+## Celek 13 „Může rozum dokázat Boha?“ (P7b, 14. 12. 2026)
+
+Podklady: `docs/podklady/celek-13-tomas-ockham.md` › c.
+
+| Co | Stav | Co dál |
+| --- | --- | --- |
+| „Němý vůl“ a Albertova odpověď (Vilém z Tocca, Ystoria sancti Thome, kap. 12–13) | Jen přes R. Maritainovou; v proces 1319 (Foster, odst. 61, 62, 76, 79) není | Portrét má přezdívku s „prý“ a Albertovu větu nepřímo s „vypráví se“; po ověření Tocca může zůstat, jak je |
+| Latinské znění věty o slámě (proces 1319, odst. 79) | Jen anglický překlad K. Fostera (1959) | Kdyby se našel latinský text (Fontes vitae S. Thomae), doplnit `original` k citátu `tomas-slama` |
+

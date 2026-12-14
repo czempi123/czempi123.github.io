@@ -98,4 +98,12 @@ describe('stránky osobností', () => {
     expect(kap('ockham').map((k) => k.misto)).toEqual(['oxford', 'avignon', 'mnichov']);
     expect([...kap('anselm'), ...kap('ockham')].every((k) => k.rok && k.nalada === undefined)).toBe(true);
   });
+  it('Tomáš Akvinský (celek 13, P7b): pět kapitol od Roccasekky po Fossanovu, místo a rok u každé, bez nálady', () => {
+    const t = stranky.find((s) => s.data.osoba === 'tomas-akvinsky')!;
+    const kap = t.data.kapitoly as { misto: string; rok: number; nalada?: number }[];
+    expect(kap.map((k) => k.misto)).toEqual(['roccasecca', 'kolin', 'rim', 'neapol', 'fossanova']);
+    expect(kap.map((k) => k.rok)).toEqual([1244, 1248, 1266, 1273, 1274]);
+    expect(kap.every((k) => k.nalada === undefined)).toBe(true);
+    expect(t.data.citat).toBe('tomas-soud');
+  });
 });

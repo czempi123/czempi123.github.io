@@ -6,6 +6,15 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 14. 12. 2026: Portrét Tomáše Akvinského (celek-13, P7b)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Titulky kapitol jsou námitky „Zdá se, že…“, text kapitoly vypráví, co Tomáš udělal; skutečný článek je jen blok Článek (Summa I, q. 2, a. 3) | Forma portrétu podle života (pravidlo pestrosti 11); Tomášovi se nepřipisuje nic, co nenapsal |
+| Malá aktivita z dat Kdo žil dřív? Tomáš, nebo Ockham (námitka, které se dnes říká Ockhamova břitva), ne Dva životy | Dva životy stojí v Době a lidech na každé stránce samy; otázka navazuje na kapitolu Summa a odpověď překvapí |
+| Velké myšlenky z Výkladu Metafyziky III, l. 1 (uzel) a Summy proti pohanům I, 7 (pravda neodporuje pravdě), velký citát o soudci z téže lekce | Pět cest a Anselm × Tomáš nese cesta 9, etiku a svědomí celek 15, štěstí Boëthius (celek 12) |
+| Albertova věta o němém volovi jen nepřímo a s „vypráví se“ | Vilém z Tocca nečten (`docs/podklady/k-overeni.md` › Celek 13) |
+
 ## 12. 12. 2026: Břitva a Slož argument s výměnou (celek-13, K2)
 
 | Rozhodnutí | Důvod |

@@ -1157,7 +1157,7 @@
     - { misto: fossanova, role: smrt, rok: 1274, zdroj: sep-aquinas }
   kdo: Dominikán z jižní Itálie a profesor teologie v Paříži, který spojil křesťanskou víru s Aristotelovou filozofií.
   proc: V Summě teologické dal každé otázce nejdřív slovo protivníkovi a tvrdil, že rozum dojde k Bohu ze světa, ne z pouhého pojmu.
-  zdroje: [sep-aquinas, iep-aquinas, tomas-summa-i-2, proces-1319]
+  zdroje: [sep-aquinas, iep-aquinas, tomas-summa-i-2, proces-1319, tomas-in-metaph, tomas-scg-i-7]
 
 - id: ockham
   jmeno: Vilém Ockham
