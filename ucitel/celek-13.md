@@ -1,6 +1,6 @@
 # Pro učitele: celek 13 „Může rozum dokázat Boha?“
 
-Podklady pro toho, kdo s celkem pracuje ve třídě. Patří k němu cesta 9 „Může rozum dokázat Boha?“ (`/cesta/muze-rozum-dokazat-boha/`, osm kroků, asi pětadvacet minut), portrét Tomáše Akvinského (`/osobnost/tomas-akvinsky/`), profily Anselma z Canterbury a Viléma Ockhama (`/osobnost/anselm/`, `/osobnost/ockham/`), stránka velké otázky 9 „Je Bůh?“ (`/otazka/je-buh/`) a Ockhamův hlas na otázce 6 (`/otazka/co-je-skutecne/`). Studenti tenhle soubor nevidí a web na něj neodkazuje. Stojí na podkladových listech `docs/podklady/celek-13.md`, `celek-13-tomas-ockham.md` a `celek-13-cesta.md`, kde je u každého tvrzení pramen.
+Podklady pro toho, kdo s celkem pracuje ve třídě. Patří k němu cesta 9 „Může rozum dokázat Boha?“ (`/cesta/muze-rozum-dokazat-boha/`, osm kroků, asi třiadvacet minut), portrét Tomáše Akvinského (`/osobnost/tomas-akvinsky/`), profily Anselma z Canterbury a Viléma Ockhama (`/osobnost/anselm/`, `/osobnost/ockham/`), stránka velké otázky 9 „Je Bůh?“ (`/otazka/je-buh/`) a Ockhamův hlas na otázce 6 (`/otazka/co-je-skutecne/`). Studenti tenhle soubor nevidí a web na něj neodkazuje. Stojí na podkladových listech `docs/podklady/celek-13.md`, `celek-13-tomas-ockham.md` a `celek-13-cesta.md`, kde je u každého tvrzení pramen.
 
 ## Na jednu hodinu, nebo na dvě
 

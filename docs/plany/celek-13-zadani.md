@@ -128,3 +128,18 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
 6. Do plánu celku 13 oddíl Po P8, tabulka kroků: P8 hotovo s datem, a hotové zadání R (zadání P8 přesuň do docs/plany/celek-13-zadani.md, plán drž pod 35 kB). Commit v celek-13, česky a stručně. Na GitHub nic neposílej.
 7. Pak se zastav a napiš mi krátce, co je hotové, odkaz na snímky, nad čím jsi váhal a hotové zadání R s modelem a úsilím.
 ```
+
+## Zadání R
+
+Opus 5.5 · high se skillem `atlas-revize` (a `atlas-psani` pro perspektivu Lidský hlas). Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas).
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-13 (větev celek-13). Hlavní kopii /Users/vojtechczempka/Atlas ani worktree celek-14 a celek-15 neměň, git worktree prune nespouštěj. Úkol: krok R celku 13, revize celku „Může rozum dokázat Boha?“. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. Ve worktree git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skilly atlas-revize a atlas-psani, v docs/plany/celek-13.md tabulku kroků, Obsah větve, Co rozhodnout po P6 a P7a a Po P8; v docs/plany/celek-13-po-krocich.md jen Co zůstává u Po K1, Po K2 a Po P7b. Podklady docs/podklady/celek-13*.md čti jen tam, kde ověřuješ konkrétní tvrzení.
+1. Projdi celek: cesta 9 (8 kroků), stránka otázky 9, hlas Ockhama na otázce 6, profily Anselma a Ockhama, portrét Tomáše, list ucitel/celek-13.md. Pět perspektiv skillu atlas-revize (filozof, historik, student, učitel, uživatel) a Lidský hlas podle atlas-psani.
+2. Zvlášť: čtení očima věřícího i nevěřícího (nikdo nemá dojít k tomu, že jeho víra nebo nevíra je hloupost), kontrola kurikula (7 otázek, skills/atlas-obdobi/references/kontrola-kurikula.md) a pravidel pestrosti (skills/atlas-cesta/references/aktivity.md), opakování scén a citátů v celku (nejvýš dvakrát), osa hlasů na 390 px (npx vite-node scripts/osa-hlasu-rady.ts).
+3. Prohlídka v prohlížeči: cesta na 390 a 1440 px ve světlém i tmavém režimu, jen klávesnicí a jednou bez odkrytí bloků; Slož argument, Najdi slabé místo, Článek a Břitva i na telefonu. Snímky do Claude outputs/celek13-r/. Playwright s PW_PORT na volném portu (lsof).
+4. Drobnosti oprav rovnou (s dotčenými testy), zásadní nálezy seřaď podle dopadu s návrhem opravy do plánu jako oddíl Po R s „Co rozhodnout po R“ (prázdná odpověď = souhlas s doporučením) a hotové zadání O. Tabulka kroků: R hotovo s datem, zadání R přesuň do docs/plany/celek-13-zadani.md, plán drž pod 35 kB. Commit v celek-13, česky a stručně. Na GitHub nic neposílej.
+5. Pak se zastav a napiš mi krátce, co jsi opravil, nálezy k rozhodnutí jako kartičky a hotové zadání O s modelem a úsilím.
+```

@@ -15,8 +15,8 @@ Celek 13 staví cestu 9 z katalogu (`docs/architektura.md`, Katalog cest): Ansel
 | P7a | Anselm, Tomáš a Ockham do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi: [krestanstvi]`), profil Anselma, profil Ockhama, Mapa při čtení | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | hotovo 13. 12. 2026 (Po P7a) |
 | P7b | Portrét Tomáše Akvinského ve formě námitky a odpovědi (blok Článek z K1), s hračkou a bez nálady stránky | Opus 5.5 · high se skilly `atlas-osobnost` a `atlas-psani` | hotovo 14. 12. 2026 (Po P7b) |
 | P8 | Cesta 9 se dvěma Slož argument, Najdi slabé místo, Břitvou a Sporem Anselm × Tomáš; stránka otázky 9 s hlasy; hlas Ockhama na otázce 6; odkaz z Co je náboženství? zpět; list pro učitele; celé `npm test` po hlasech | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | hotovo 14. 12. 2026 (Po P8) |
-| R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; čtení očima věřícího i nevěřícího, kontrola kurikula a pravidel pestrosti, osa hlasů na 390 px | Opus 5.5 · high se skillem `atlas-revize` | na řadě (zadání níže) |
-| O | Opravy po revizi, poučení do referencí skillů, celé `npm test` | Opus 5.5 · high | čeká |
+| R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; čtení očima věřícího i nevěřícího, kontrola kurikula a pravidel pestrosti, osa hlasů na 390 px | Opus 5.5 · high se skillem `atlas-revize` | hotovo 14. 12. 2026 (Po R) |
+| O | Opravy po revizi, poučení do referencí skillů, celé `npm test` | Opus 5.5 · high | na řadě (zadání níže) |
 | Uzavření | Schválení autorem, sloučení do hlavní větve, hlavní větev na GitHub, návrh skillů nástrojem `propose_skills`, plán a zadání do archivu | Opus 5.5 · medium | čeká |
 
 **Proč v tomhle pořadí**
@@ -124,7 +124,7 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 5 ne.
 
 ## Hotová zadání
 
-Zadání P6, K1, K2, Sloučení, P7a, P7b a P8 jsou v `docs/plany/celek-13-zadani.md` (plán se tak vejde pod 35 kB pro Projekt).
+Zadání P6, K1, K2, Sloučení, P7a, P7b, P8 a R jsou v `docs/plany/celek-13-zadani.md` (plán se tak vejde pod 35 kB pro Projekt).
 
 ## Co rozhodnout po P6
 
@@ -141,7 +141,7 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 1 ne.
 5. **Vztah Boëthius → Anselm** do dat (slabý, s opatrnou poznámkou)? Doporučuji ano; Boëthius → Tomáš je pevný.
    Odpověď:
 
-Oddíly Po P6, Po K1, Po K2 a Po P7b (podklady, blok Článek, Břitva, Slož argument s výměnou, šablona otázky 9, portrét Tomáše) jsou v `docs/plany/celek-13-po-krocich.md`.
+Oddíly Po P6, Po K1, Po K2, Po P7b a Po P8 (podklady, blok Článek, Břitva, Slož argument s výměnou, šablona otázky 9, portrét Tomáše) jsou v `docs/plany/celek-13-po-krocich.md`.
 
 ## Po Sloučení
 
@@ -190,39 +190,45 @@ Prázdná odpověď znamená souhlas s doporučením.
 2. **Vztah Aristotelés → Ockham** navíc oproti zadání. Doporučuji ponechat.
    Odpověď (13. 12. 2026): ponechat.
 
-## Po P8
+## Po R
 
-**Hotovo (14. 12. 2026).**
+**Hotovo (14. 12. 2026).** Záznam revize `docs/revize/celek-13-2026-12-14.md`, verdikt **po opravách**, nic blokujícího. Snímky `Claude outputs/celek13-r/` (cesta 390 světlý a tmavý s odkrytím, 1440 tmavý s odkrytím a světlý bez odkrytí, otázka 9 na 390).
 
-- **Cesta 9** `src/content/cesty/muze-rozum-dokazat-boha.mdx`, osm kroků, asi 23 minut, závěr nové formy `otazka` (`src/lib/zaver.ts`, `content.config.ts`): 1 Jen přemýšlením (Volba `cesta9-zacatek` bez důvodu), 2 Myšlenka, která nedá spát (Bec, Slož argument `cesta9-buh`), 3 Ztracený ostrov (Gaunilo, `cesta9-ostrov`), 4 Naproti tomu (Článek `cesta9-clanek` přesunutý z dílny), 5 Kde to vázne? (Najdi slabé místo `cesta9-slabe`), 6 Břitva (pět cest, Avicenna, Ockham, `<Britva>`), 7 Dokonalý partner (Volba `cesta9-partner`), 8 Otázka, kterou si odnáším (Kdo je na tvé straně, ZaverCesty `cesta9-moje-otazka`, Do hodiny). Návrat `cesta9-navrat` (nejlepší pizzerie). „Blázen“ v celém studentském textu.
-- **Otázka 9** `je-buh.md`: tři možnosti a pět hlasů (Xenofanés, Epikúros, Augustin, Anselm, Tomáš), Kam dál na Co je náboženství? a křesťanství. Ockham bez hlasu. **Ockham na otázce 6** (`ockham-sl-i-14`, duha nad tělocvičnou). Co je náboženství? odkazuje na otázku 9. Osa hlasů na 390 px bez rad navíc.
-- **Data:** citáty `proslogion-4`, `responsio-3`, `gaunilo-6`, `tomas-pet-cest`, `tomas-a1-telo`, `tomas-a1-skutecnost`, `vyznani-x-6-9`, `menoikeus-123`, `xenofanes-b16`; obrázek `tomas-met` (Met 23.140, CC0, souhlas viz Co rozhodnout po P6) v portrétu; Epikúros a Augustin s otázkou 9.
-- **Odkazy:** Kam dál Anselma, Ockhama a Tomáše začíná cestou 9; Anselmova Modlitba vede na krok 2, věta o pěti cestách v portrétu na krok 6. Dílna už Článek cesty nemá, jen odkaz na krok 4.
-- **List pro učitele** `ucitel/celek-13.md` (hodina 45 minut, citlivé místo pro věřící i nevěřící, sedm otázek kurikula).
-- **Testy:** cesta v `pruchod.spec.ts`, otázka 9 a cesta v `prohlidka.spec.ts`, `clanek.spec.ts` bere krok 4; upravené počty v `osa-hlasu.test.ts`, `hodiny.test.ts`, `hodina.spec.ts` a `otazka.spec.ts` (Epikúros osm otázek, otázka 6 pět hlasů). Náhledy kreseb Britva a Maska. Po `npm run build` (PW_PORT=4382, PW_BEZ_BUILDU=1): astro check 0 chyb, vitest 1960/1960, e2e ve dvou dávkách 433/434 a 636/639. Spadl Domů (počet zbývajících cest), počet otázek Epikúra v `stranky-osob.spec.ts` (oba opraveny) a osa hlasů otázky 6 na telefonu: s Ockhamem se „300 př. n. l.“ v horním řádku dotkla „1 n. l.“, horní řádek je teď o 2 px výš (`osa-hlasu.ts`, `OsaHlasu.svelte`); dotčené soubory pak prošly. Snímek video-390-den padá dál (jen na Macu, nesahal jsem na něj).
-- **Snímky:** `Claude outputs/celek13-p8/` (cesta 390 světlý a 1440 tmavý s odkrytými bloky, otázka 9, portrét Tomáše s obrázkem).
+- **Opraveno rovnou:** krok 6 (věta o pohybu šla číst obráceně), krok 2 (Proslogion nezačíná žalmem, jen důvod), krok 4 (začátek opakoval profil Anselma slovo od slova), krok 8 (strany C a D opakovaly partnera a „Bůh je tělo“ potřetí a počtvrté), zpětná vazba Článku možnost 3 (věta o těle), portrét Tomáše (břitva se tak nejmenuje proto, že Tomáš námitku napsal dobře), profil Ockhama (komise nic neprohlásila → oficiálně odsouzené nebyly), `ucitel/celek-13.md` (23 minut).
+- **Ověřeno:** build, astro check 0 chyb, vitest 1960/1960, Playwright dotčených souborů 77/77 (pruchod, clanek, celek13-profily, otazka, britva, sloz-argument, prohlídka stránek celku). Kontrola fokusu 14 stránek × 2 šířky bez nálezu. Osa hlasů otázky 9 na 390 px bez kolize. 2507 slov, 23,2 minuty.
+- **Celé `npm test` neběželo:** změny jsou jen v textu, dotčené testy prošly; celé ho spustí O.
 
-**Nad čím jsem váhal**
+## Co rozhodnout po R
 
-- **Článek před Najdi slabé místo.** Zadání mělo Článek v kroku 5. Najdi slabé místo ale cituje Tomášovu odpověď, takže by ji prozradilo dřív, než se na ni Článek zeptá. Článek je proto v kroku 4, slabé místo v kroku 5.
-- **Žádný Spor Anselm × Tomáš.** Střet nese Článek, kde Tomáš sám dává Anselmovi slovo jako námitce (poučení skillu z celků 13 a 14). Spor by říkal totéž podruhé.
-- **Gaunilo není v datech** (nové osoby nepřidáváme), proto v Najdi slabé místo mluví Xenofanés a Tomáš a Gaunilo má v kroku 8 stranu bez odkazu na osobu.
-- **Ockham na otázce 9** nevznikl: latinu Quodlibet jsem neotevřel (`k-overeni.md` › Celek 13). S ním odpadla i možnost „Rozum to nerozhodne“, protože neměla zastánce.
-- **Opakování:** věta o pěti cestách stojí dvakrát (Článek v portrétu, hlas na otázce 9), Gaunilův ostrov dvakrát (profil Anselma nepřímo, krok 3), Tomášova odpověď ad 2 jen v Článku a v Najdi slabé místo (ze Slož argument jsem ji vyndal).
+Prázdná odpověď znamená souhlas s doporučením. Podrobnosti a hotová znění jsou v záznamu revize.
 
-**Co zůstává:** revize R; ikony atributů (tablets, straw, razor) se skillem `atlas-komponenta`; obrázky Anselma a Ockhama po ověření licencí; latina Quodlibet a Tocca (`k-overeni.md`).
+1. **Otázka 9: čtvrtá možnost „Jistě to vědět nejde.“ se Xenofanem** (zlomek B34 ověří O). Doporučuji ano: teď nemá co zvolit ten, kdo si myslí, že se to zjistit nedá.
+   Odpověď:
+2. **Břitva, „Zákony prostě jsou“:** místo „přestal se ptát proč“ argument druhé strany („každé vysvětlení někde končí, i to s Bohem“). Doporučuji ano.
+   Odpověď:
+3. **Ockham:** doplnit, že rozum podle něj ukáže nanejvýš něco prvního, co drží svět v bytí, jen ne jediného Boha (po ověření Quodlibet I, q. 1). Doporučuji ano.
+   Odpověď:
+4. **Anselmovo Zkus to žít:** místo Nejlepší námitky (stejný úkol jako Tomášův Článek o sobě, navíc s rodinným sporem) úkol Komůrka k myšlence Na chvíli utéct. Doporučuji ano.
+   Odpověď:
+5. **Nový úvod otázky 9** se scénou ze skupinového chatu. Doporučuji ano.
+   Odpověď:
+6. **Krok 8, strana A:** „mnich, který sám věřil“ → „mnich z jiného kláštera“ (celek to říká čtyřikrát). Doporučuji ano.
+   Odpověď:
+7. **Pravidlo pestrosti 6** („spočítej o sobě“ chybí): ponechat jako výjimku cesty o metodě. Doporučuji ponechat.
+   Odpověď:
 
-## Zadání R
+## Zadání O
 
-Opus 5.5 · high se skillem `atlas-revize` (a `atlas-psani` pro perspektivu Lidský hlas). Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas).
+Opus 5.5 · high. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas).
 
 ```text
-Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-13 (větev celek-13). Hlavní kopii /Users/vojtechczempka/Atlas ani worktree celek-14 a celek-15 neměň, git worktree prune nespouštěj. Úkol: krok R celku 13, revize celku „Může rozum dokázat Boha?“. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-13 (větev celek-13). Hlavní kopii /Users/vojtechczempka/Atlas ani worktree celek-14 a celek-15 neměň, git worktree prune nespouštěj. Úkol: krok O celku 13, opravy po revizi. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
 
-0. Ve worktree git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skilly atlas-revize a atlas-psani, v docs/plany/celek-13.md tabulku kroků, Obsah větve, Co rozhodnout po P6 a P7a a Po P8; v docs/plany/celek-13-po-krocich.md jen Co zůstává u Po K1, Po K2 a Po P7b. Podklady docs/podklady/celek-13*.md čti jen tam, kde ověřuješ konkrétní tvrzení.
-1. Projdi celek: cesta 9 (8 kroků), stránka otázky 9, hlas Ockhama na otázce 6, profily Anselma a Ockhama, portrét Tomáše, list ucitel/celek-13.md. Pět perspektiv skillu atlas-revize (filozof, historik, student, učitel, uživatel) a Lidský hlas podle atlas-psani.
-2. Zvlášť: čtení očima věřícího i nevěřícího (nikdo nemá dojít k tomu, že jeho víra nebo nevíra je hloupost), kontrola kurikula (7 otázek, skills/atlas-obdobi/references/kontrola-kurikula.md) a pravidel pestrosti (skills/atlas-cesta/references/aktivity.md), opakování scén a citátů v celku (nejvýš dvakrát), osa hlasů na 390 px (npx vite-node scripts/osa-hlasu-rady.ts).
-3. Prohlídka v prohlížeči: cesta na 390 a 1440 px ve světlém i tmavém režimu, jen klávesnicí a jednou bez odkrytí bloků; Slož argument, Najdi slabé místo, Článek a Břitva i na telefonu. Snímky do Claude outputs/celek13-r/. Playwright s PW_PORT na volném portu (lsof).
-4. Drobnosti oprav rovnou (s dotčenými testy), zásadní nálezy seřaď podle dopadu s návrhem opravy do plánu jako oddíl Po R s „Co rozhodnout po R“ (prázdná odpověď = souhlas s doporučením) a hotové zadání O. Tabulka kroků: R hotovo s datem, zadání R přesuň do docs/plany/celek-13-zadani.md, plán drž pod 35 kB. Commit v celek-13, česky a stručně. Na GitHub nic neposílej.
-5. Pak se zastav a napiš mi krátce, co jsi opravil, nálezy k rozhodnutí jako kartičky a hotové zadání O s modelem a úsilím.
+0. Ve worktree git status bez necommitnutých změn. Přečti v docs/plany/celek-13.md tabulku kroků, Po R a Co rozhodnout po R s odpověďmi, celý záznam docs/revize/celek-13-2026-12-14.md a skill atlas-psani.
+1. Proveď body Co rozhodnout po R podle odpovědí (prázdná = doporučení) s hotovými zněními ze záznamu revize. Bod 1: zlomek Xenofana B34 ověř (SEP Xenophanes, Lesherův překlad; curl přes Desktop Commander na Macu), zapiš do zdroje.yaml jako xenofanes-b34 a přidej čtvrtou možnost na je-buh.md; bez ověření možnost nepřidávej a napiš proč. Bod 3: ověř Quodlibet I, q. 1 (SEP William of Ockham › přirozená teologie, případně Freddoso); bez ověření zmírni podle záznamu.
+2. Testy hlídají přesné znění: před každou změnou grep v tests/ a test uprav v tomtéž commitu (otazka.spec.ts počítá možnosti a hlasy, britva.spec.ts texty, celek13-profily.spec.ts Zkus to žít).
+3. Poučení z revize zapiš do referencí skillů (docs/pouceni.md › rozcestník): text hry nesmí hodnotit jednu stranu sporu o víře slovy, která u druhé chybí; otázka s možnostmi potřebuje i možnost „nedá se to zjistit“, když ji někdo v datech drží; dva Zkus to žít v jednom celku nesmí chtít totéž.
+4. npm run build, pak celé npm test po částech (PW_PORT na volném portu podle lsof, PW_BEZ_BUILDU=1, seznam přes awk, průběžně hlas stav). Snímek video-390-den padá jen na Macu, nesahej na něj.
+5. Do plánu Po O, tabulka kroků: O hotovo s datem, zadání O přesuň do docs/plany/celek-13-zadani.md a připiš hotové zadání Uzavření (Opus 5.5 · medium). Plán drž pod 35 kB. Commit v celek-13, česky a stručně. Na GitHub nic neposílej.
+6. Pak se zastav a napiš mi krátce, co jsi opravil, co se nepodařilo ověřit, a hotové zadání Uzavření.
 ```

@@ -1,6 +1,6 @@
-# Celek 13: záznamy hotových kroků P6, K1 a K2
+# Celek 13: záznamy hotových kroků P6, K1, K2, P7b a P8
 
-Přesunuto z `docs/plany/celek-13.md` v P7a (13. 12. 2026, K1 a K2) a v P7b (14. 12. 2026, P6), aby plán zůstal pod 35 kB. P7b a P8 z nich čtou oddíly Co zůstává.
+Přesunuto z `docs/plany/celek-13.md` v P7a (13. 12. 2026, K1 a K2) v P7b (14. 12. 2026, P6) a v R (14. 12. 2026, P8), aby plán zůstal pod 35 kB. P7b a P8 z nich čtou oddíly Co zůstává.
 
 ## Po P6
 
@@ -89,3 +89,25 @@ Přesunuto z `docs/plany/celek-13.md` v P7a (13. 12. 2026, K1 a K2) a v P7b (14.
 - **Kapitola Summa** je umístěná do Říma asi 1266 (začátek Summy teologické podle SEP); Paříž a Orvieto jsou v textu a na mapě z dat, ne jako místa kapitol.
 
 **Co zůstává:** odkaz na cestu 9 z Kam dál portrétu a obou profilů a z věty o pěti cestách v kapitole Summa (P8); ikony atributů; obrázek z Met po tvém výslovném souhlasu (Co rozhodnout po P6, bod 1, stále bez odpovědi); Tocco a latina slámy (`docs/podklady/k-overeni.md` › Celek 13).
+
+## Po P8
+
+**Hotovo (14. 12. 2026).**
+
+- **Cesta 9** `src/content/cesty/muze-rozum-dokazat-boha.mdx`, osm kroků, asi 23 minut, závěr nové formy `otazka` (`src/lib/zaver.ts`, `content.config.ts`): 1 Jen přemýšlením (Volba `cesta9-zacatek` bez důvodu), 2 Myšlenka, která nedá spát (Bec, Slož argument `cesta9-buh`), 3 Ztracený ostrov (Gaunilo, `cesta9-ostrov`), 4 Naproti tomu (Článek `cesta9-clanek` přesunutý z dílny), 5 Kde to vázne? (Najdi slabé místo `cesta9-slabe`), 6 Břitva (pět cest, Avicenna, Ockham, `<Britva>`), 7 Dokonalý partner (Volba `cesta9-partner`), 8 Otázka, kterou si odnáším (Kdo je na tvé straně, ZaverCesty `cesta9-moje-otazka`, Do hodiny). Návrat `cesta9-navrat` (nejlepší pizzerie). „Blázen“ v celém studentském textu.
+- **Otázka 9** `je-buh.md`: tři možnosti a pět hlasů (Xenofanés, Epikúros, Augustin, Anselm, Tomáš), Kam dál na Co je náboženství? a křesťanství. Ockham bez hlasu. **Ockham na otázce 6** (`ockham-sl-i-14`, duha nad tělocvičnou). Co je náboženství? odkazuje na otázku 9. Osa hlasů na 390 px bez rad navíc.
+- **Data:** citáty `proslogion-4`, `responsio-3`, `gaunilo-6`, `tomas-pet-cest`, `tomas-a1-telo`, `tomas-a1-skutecnost`, `vyznani-x-6-9`, `menoikeus-123`, `xenofanes-b16`; obrázek `tomas-met` (Met 23.140, CC0, souhlas viz Co rozhodnout po P6) v portrétu; Epikúros a Augustin s otázkou 9.
+- **Odkazy:** Kam dál Anselma, Ockhama a Tomáše začíná cestou 9; Anselmova Modlitba vede na krok 2, věta o pěti cestách v portrétu na krok 6. Dílna už Článek cesty nemá, jen odkaz na krok 4.
+- **List pro učitele** `ucitel/celek-13.md` (hodina 45 minut, citlivé místo pro věřící i nevěřící, sedm otázek kurikula).
+- **Testy:** cesta v `pruchod.spec.ts`, otázka 9 a cesta v `prohlidka.spec.ts`, `clanek.spec.ts` bere krok 4; upravené počty v `osa-hlasu.test.ts`, `hodiny.test.ts`, `hodina.spec.ts` a `otazka.spec.ts` (Epikúros osm otázek, otázka 6 pět hlasů). Náhledy kreseb Britva a Maska. Po `npm run build` (PW_PORT=4382, PW_BEZ_BUILDU=1): astro check 0 chyb, vitest 1960/1960, e2e ve dvou dávkách 433/434 a 636/639. Spadl Domů (počet zbývajících cest), počet otázek Epikúra v `stranky-osob.spec.ts` (oba opraveny) a osa hlasů otázky 6 na telefonu: s Ockhamem se „300 př. n. l.“ v horním řádku dotkla „1 n. l.“, horní řádek je teď o 2 px výš (`osa-hlasu.ts`, `OsaHlasu.svelte`); dotčené soubory pak prošly. Snímek video-390-den padá dál (jen na Macu, nesahal jsem na něj).
+- **Snímky:** `Claude outputs/celek13-p8/` (cesta 390 světlý a 1440 tmavý s odkrytými bloky, otázka 9, portrét Tomáše s obrázkem).
+
+**Nad čím jsem váhal**
+
+- **Článek před Najdi slabé místo.** Zadání mělo Článek v kroku 5. Najdi slabé místo ale cituje Tomášovu odpověď, takže by ji prozradilo dřív, než se na ni Článek zeptá. Článek je proto v kroku 4, slabé místo v kroku 5.
+- **Žádný Spor Anselm × Tomáš.** Střet nese Článek, kde Tomáš sám dává Anselmovi slovo jako námitce (poučení skillu z celků 13 a 14). Spor by říkal totéž podruhé.
+- **Gaunilo není v datech** (nové osoby nepřidáváme), proto v Najdi slabé místo mluví Xenofanés a Tomáš a Gaunilo má v kroku 8 stranu bez odkazu na osobu.
+- **Ockham na otázce 9** nevznikl: latinu Quodlibet jsem neotevřel (`k-overeni.md` › Celek 13). S ním odpadla i možnost „Rozum to nerozhodne“, protože neměla zastánce.
+- **Opakování:** věta o pěti cestách stojí dvakrát (Článek v portrétu, hlas na otázce 9), Gaunilův ostrov dvakrát (profil Anselma nepřímo, krok 3), Tomášova odpověď ad 2 jen v Článku a v Najdi slabé místo (ze Slož argument jsem ji vyndal).
+
+**Co zůstává:** revize R; ikony atributů (tablets, straw, razor) se skillem `atlas-komponenta`; obrázky Anselma a Ockhama po ověření licencí; latina Quodlibet a Tocca (`k-overeni.md`).
