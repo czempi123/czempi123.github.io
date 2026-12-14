@@ -7,8 +7,11 @@
 // (řekne ho úvodní věta) a u každého člověka stojí, ke komu ze dvojice vztah patří („učitel Kratéta“).
 // Jméno člověka, který má vlastní stránku, je odkaz na ni (adresaStranekOsob: Hipparchia vede na společný profil, medailonek na /osobnost/<id>/);
 // lidé bez stránky a osoby, o kterých stránka je, zůstávají prostým textem.
-// Použití v MDX: <DobaALide osoba={props.osoba} dalsi={props.dalsi}> úvodní věty </DobaALide>
-import type { TOsoba, TVztah } from '../../lib/schema';
+// Rovnocenná dvojice (`rovnocenni`, společný portrét Abeláda a Héloïsy, celek 15, K2): Dva životy ukážou právě tu dvojici
+// bez nabídky (DvaZivotyDvojice), pod mapou stojí Kde se potkali (místa obou) a Přehrát život má každá osoba svůj.
+// `mistaNavic` jen pro dílnu s ukázkovými daty (místa, která v mista.yaml ještě nejsou).
+// Použití v MDX: <DobaALide osoba={props.osoba} dalsi={props.dalsi} rovnocenni={props.rovnocenni}> úvodní věty </DobaALide>
+import type { TMisto, TOsoba, TVztah } from '../../lib/schema';
 import { ODDILY } from '../../lib/oddily';
 import { adresaStranekOsob } from '../../lib/stranky-osob';
 import { vztahyOsoby, kdoNavazoval } from '../../lib/data';
@@ -17,6 +20,10 @@ import { roleVztahu, skupinyVztahu, LEGENDA_TRADOVANY } from '../../lib/vztahy';
 import RazitkoCloveka from '../ui/RazitkoCloveka.astro';
 import MiniOsa from './MiniOsa.astro';
 import DvaZivoty from './DvaZivoty.astro';
+import DvaZivotyDvojice from './DvaZivotyDvojice.astro';
+import SpolecnaMista from './SpolecnaMista.astro';
+import { poradiDvojice } from '../../lib/dvojice-portret';
+import { osoby as osobyVDatech } from '../../lib/data';
 import MiniMapa from './MiniMapa.astro';
 import { maZastavky, ZIVOT_NA_MAPE } from '../../lib/zivot-na-mape';
 import { zivotOsoby, obdobiProRok } from '../../lib/cas-mapy';
@@ -24,24 +31,31 @@ import { zapisAdresu } from '../../lib/adresa-mapy';
 import { data } from '../../lib/data';
 import { nezlomitelne } from '../../lib/sazba.js';
 
-interface Props { osoba: TOsoba; dalsi?: TOsoba[] }
-const { osoba, dalsi = [] } = Astro.props;
+interface Props { osoba: TOsoba; dalsi?: TOsoba[]; rovnocenni?: boolean; mistaNavic?: TMisto[] }
+const { osoba, dalsi = [], rovnocenni = false, mistaNavic } = Astro.props;
 // Pod mini mapou odkaz „Přehrát život na mapě“ u lidí se zastávkami (aspoň dvě místa): Mapa a čas v roce narození,
 // karta otevřená a fokus na Přehrát; samo se nic nespustí (interaktivita-v2, K2). Ve společném profilu za osobu stránky.
-const rokNarozeni = maZastavky(osoba) ? zivotOsoby(osoba)?.od : undefined;
-const prehratZivot = rokNarozeni === undefined ? undefined
-  : `/mapa/${zapisAdresu({ rok: rokNarozeni, obdobi: osoba.obdobi, osoba: osoba.id, stin: false, zivot: true }, obdobiProRok(data.obdobi, rokNarozeni))}`;
-const osoby = [osoba, ...dalsi];
+// Rovnocenná dvojice: odkaz pro každou osobu („Přehrát život Héloïsy“). Jen u lidí z lide.yaml (ne u ukázky v dílně).
+const prehrat = (o: TOsoba) => {
+  const rok = osobyVDatech.has(o.id) && maZastavky(o) ? zivotOsoby(o)?.od : undefined;
+  return rok === undefined ? undefined
+    : `/mapa/${zapisAdresu({ rok, obdobi: o.obdobi, osoba: o.id, stin: false, zivot: true }, obdobiProRok(data.obdobi, rok))}`;
+};
+const osoby = rovnocenni ? poradiDvojice([osoba, ...dalsi]) : [osoba, ...dalsi];
+const prehratZivoty = (rovnocenni ? osoby : [osoba])
+  .map((o) => ({ href: prehrat(o), text: rovnocenni ? `Přehrát život ${o.jmeno2 ?? o.jmeno}` : ZIVOT_NA_MAPE.odkaz }))
+  .filter((p): p is { href: string; text: string } => !!p.href);
 const dvojice = osoby.length > 1;
 const naStrance = new Set(osoby.map((o) => o.id));
 const adresa = await adresaStranekOsob();
 const odkaz = (id: string) => (naStrance.has(id) ? undefined : adresa(id));
 const vztahy = osoby.flatMap((ja) =>
-  vztahyOsoby(ja.id)
+  (osobyVDatech.has(ja.id) ? vztahyOsoby(ja.id) : [])
     .filter((v) => !naStrance.has(v.druhy.id))
     .map((v) => ({ ...v, ja })),
 );
-const retezy = osoby.flatMap((o) => kdoNavazoval(o.id));
+// Osoby mimo lide.yaml (jen ukázka v dílně) vztahy ani řetězy nemají.
+const retezy = osoby.filter((o) => osobyVDatech.has(o.id)).flatMap((o) => kdoNavazoval(o.id));
 // Vliv přes texty a spor na dálku mají vlastní skupiny: „Znali se a přeli se“ smí stát jen nad lidmi,
 // kteří se potkali nebo se spolu přít mohli.
 // Nadpisy skupin mají rod osoby stránky; u dvojice zůstávají jako dosud.
@@ -71,18 +85,23 @@ const TYP_CARY: Record<TVztah['typ'], string> = { ucitel: 'plna', 'znali-se': 't
       <MiniOsa osoba={osoba} dalsi={dalsi} />
       <div class="doba__dva">
         <h3 class="t-ovladani-l">Dva životy</h3>
-        <DvaZivoty osoba={osoba} dalsi={dalsi} />
+        {rovnocenni ? <DvaZivotyDvojice osoby={osoby} /> : <DvaZivoty osoba={osoba} dalsi={dalsi} />}
       </div>
     </div>
     <div class="doba__mapa">
       <h3 class="t-ovladani-l">{dvojice ? 'Kde žili' : osoba.zena ? 'Kde žila' : 'Kde žil'}</h3>
-      <div class="doba__vystrizek papirovy-list"><MiniMapa osoba={osoba} dalsi={dalsi} /></div>
-      {prehratZivot && (
-        <a class="prehrat-zivot vystouple vystouple--m" href={prehratZivot}>
-          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z" /></svg>
-          {ZIVOT_NA_MAPE.odkaz}
-        </a>
+      <div class="doba__vystrizek papirovy-list"><MiniMapa osoba={osoba} dalsi={dalsi} mistaNavic={mistaNavic} /></div>
+      {prehratZivoty.length > 0 && (
+        <p class="prehrat-zivoty">
+          {prehratZivoty.map((p) => (
+            <a class="prehrat-zivot vystouple vystouple--m" href={p.href}>
+              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z" /></svg>
+              {p.text}
+            </a>
+          ))}
+        </p>
       )}
+      {rovnocenni && <SpolecnaMista osoby={osoby} mistaNavic={mistaNavic} />}
     </div>
   </div>
 
@@ -187,6 +206,7 @@ const TYP_CARY: Record<TVztah['typ'], string> = { ucitel: 'plna', 'znali-se': 't
     text-decoration: none;
   }
   .prehrat-zivot svg { fill: var(--p); }
+  .prehrat-zivoty { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); margin: 0; }
   @media (max-width: 699px) {
     .doba__osa { padding: 16px 14px; }
     .doba__vystrizek { padding: 8px; rotate: 0deg; }

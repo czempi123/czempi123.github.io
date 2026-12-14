@@ -14,6 +14,8 @@ import ObsahProfilu from '../../components/osobnost/ObsahProfilu.astro';
 import ListyProfilu from '../../components/osobnost/ListyProfilu.astro';
 import MapaPriCteni from '../../components/osobnost/MapaPriCteni.astro';
 import NaladaStranky from '../../components/osobnost/NaladaStranky.astro';
+import HlavickaDvojice from '../../components/osobnost/HlavickaDvojice.astro';
+import { chybyDvojice } from '../../lib/dvojice-portret';
 import { krokyCteni } from '../../lib/mapa-pri-cteni';
 import { osoba as najdiOsobu, obdobiPodleId, mistaPodleId, data } from '../../lib/data';
 import { zivot } from '../../lib/casy';
@@ -29,6 +31,10 @@ const osoba = najdiOsobu(fm.osoba);
 const dalsi = (fm.dalsi ?? []).map(najdiOsobu);
 const osoby = [osoba, ...dalsi];
 const dvojice = dalsi.length > 0;
+// Rovnocenná dvojice (Abelárd a Héloïsa, celek 15, K2): hlavička se dvěma stejnými kartami a kotvami, kapitoly jako dopisy.
+const rovnocenni = !!fm.rovnocenni;
+const chyby = chybyDvojice(fm);
+if (chyby.length) throw new Error(`/osobnost/${zaznam.id}/: ${chyby.join('; ')}`);
 const nazevStranky = dvojice ? fm.titulek : osoba.jmeno;
 const obdobi = obdobiPodleId.get(osoba.obdobi)!;
 // Období vede na stránku období, když ji má, jinak na lidi období v Lidech a směrech.
@@ -59,7 +65,7 @@ const prameny = [
 const atributy = osoby.filter((o) => o.atribut);
 // Obrázky na stránce: portrét na desce, obrazy scén v blocích Příběh a náhledy videa; licence každého patří do Pramenů.
 const obrazkyNaStrance = [
-  ...(osoba.obrazek ? [osoba.obrazek] : []),
+  ...(rovnocenni ? (fm.obrazek ? [fm.obrazek] : []) : osoba.obrazek ? [osoba.obrazek] : []),
   ...[...(zaznam.body ?? '').matchAll(/<Pribeh [^>]*obrazek="([^"]+)"/g)].map((m) => m[1]),
   ...nahledyVidea,
 ];
@@ -81,6 +87,9 @@ const mapaCteni = !dvojice && krokyCteni(fm.kapitoly).length >= 2;
   ]}
 >
   <article class:list={['osobnost', 'stranka', `obdobi-${osoba.obdobi}`, { 'osobnost--dvojice': dvojice, 'osobnost--mapa-cteni': mapaCteni }]} data-navsteva={`/osobnost/${zaznam.id}/`} data-nazev={nazevStranky}>
+    {rovnocenni ? (
+      <HlavickaDvojice osoby={osoby} titulek={fm.titulek} pointa={fm.pointa} kapitoly={fm.kapitoly} obdobi={{ href: adresaObdobi, text: `období ${obdobi.id} · ${obdobi.nazev}` }} obrazek={fm.obrazek} />
+    ) : (
     <header class="osobnost__hlavicka">
       <div class="osobnost__titulek">
         <div class="osobnost__nad">
@@ -130,11 +139,18 @@ const mapaCteni = !dvojice && krokyCteni(fm.kapitoly).length >= 2;
       {/* Otázky stojí na telefonu až pod deskou, aby obraz, atribut a první odstavec zůstaly na první obrazovce. */}
       <VstupyOsoby osoba={osoba} dalsi={dalsi} cast="otazky" />
     </header>
+    )}
+    {rovnocenni && (
+      <div class="vstupy-dvojice">
+        <VstupyOsoby osoba={osoba} dalsi={dalsi} cast="cesty" />
+        <VstupyOsoby osoba={osoba} dalsi={dalsi} cast="otazky" />
+      </div>
+    )}
 
     <ObsahProfilu adresa={`/osobnost/${zaznam.id}/`}>
     <div class="obsah">
       {mapaCteni && <MapaPriCteni osoba={osoba} kapitoly={fm.kapitoly} />}
-      <ListyProfilu><Content osoba={osoba} dalsi={dalsi} /></ListyProfilu>
+      <ListyProfilu><Content osoba={osoba} dalsi={dalsi} rovnocenni={rovnocenni} /></ListyProfilu>
     </div>
 
     {dev && fm.kapitoly.filter((k) => k.stav === 'osnova').length > 0 && (
@@ -161,6 +177,7 @@ const mapaCteni = !dvojice && krokyCteni(fm.kapitoly).length >= 2;
 </script>
 
 <style>
+  .vstupy-dvojice { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); margin-top: var(--s-6); }
   .osobnost__hlavicka {
     display: grid;
     gap: var(--s-6);

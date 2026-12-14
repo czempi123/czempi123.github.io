@@ -6,6 +6,13 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 14. 12. 2026: Společný portrét rovnocenné dvojice (celek 15, K2)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Dvojici pozná šablona z frontmatteru stránky (`osoba`, `dalsi` a `rovnocenni: true`), ne z nového pole v `lide.yaml`. Dopis je kapitola s `od` a `komu` (nebo `adresat` pro adresáta mimo dvojici). | Kdo má jakou stránku, dnes říká jen kolekce `osobnosti` (adresaOsoby); druhé místo v datech by se mohlo rozejít. Vztah mezi nimi nese `vztahy.yaml`. |
+| V rovnocenné dvojici nic neříká, kdo je hlavní: karty, dopisy i Dva životy jdou v časovém pořadí (dřív narozený vlevo), obě strany vypadají stejně. Adresa každé osoby vede na společnou stránku s kotvou její karty (`#abelard`, `#heloisa`). | Zadání K2: Héloïsa ani Abelárd nesmějí být hlavní a vedlejší; pořadí podle data je jediné, které nic neznamená. |
+
 ## 10. 12. 2026: Dialog víc než dvakrát v cestě z rozhovoru (celek 12, O)
 
 | Rozhodnutí | Důvod |

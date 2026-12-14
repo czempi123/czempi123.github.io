@@ -8,15 +8,34 @@
 // Obraz ke kapitole (bod 9): `predmet` je id ze spritu public/ikony/atributy.svg; vytiskne se jako velké vybledlé
 // razítko u nadpisu. Výchozí nic.
 // <Kapitola cislo="01" kotva="delfy" nazev="Věštba z Delf" predmet="tripod">…</Kapitola>
+// Dopis (společný portrét rovnocenné dvojice, celek 15, K2): `od` a `komu` (id osob z lide.yaml, v dílně i záznamy osob)
+// dají kapitole hlavičku dopisu „Od · Komu“ s razítkem pisatele a jmény jako odkazy na karty osob v hlavičce stránky
+// (#<id>). Každý pisatel má stálou stranu (stranaDopisu: dřív narozený vlevo), list dopisu se k ní posune; obě strany
+// vypadají stejně, žádný hlas není hlavní. Pořadí `od` a `komu` hlídá chybyDvojice (tests/data/osobnosti.test.ts).
+// <Kapitola cislo="02" kotva="laska" nazev="Láska nad manželství" od="heloisa" komu="abelard">…</Kapitola>
+// <Kapitola cislo="01" kotva="utrapy" nazev="Příběh mých útrap" od="abelard" adresat="příteli" strana="a">…</Kapitola>
 import { useky } from '../../lib/listy';
+import RazitkoCloveka from '../ui/RazitkoCloveka.astro';
+import type { TOsoba } from '../../lib/schema';
+import { osoba as najdiOsobu } from '../../lib/data';
+import { stranaDopisu } from '../../lib/dvojice-portret';
 
-interface Props { cislo: string; kotva: string; nazev: string; predmet?: string }
+interface Props { cislo: string; kotva: string; nazev: string; predmet?: string; od?: string | TOsoba; komu?: string | TOsoba; adresat?: string; strana?: 'a' | 'b' }
 const { cislo, kotva, nazev, predmet } = Astro.props;
+const kdo = (x: string | TOsoba | undefined) => (typeof x === 'string' ? najdiOsobu(x) : x);
+const od = kdo(Astro.props.od);
+const komu = kdo(Astro.props.komu);
+const adresat = Astro.props.adresat;
+if ((komu || adresat) && !od) throw new Error(`Kapitola ${cislo}: dopis potřebuje pisatele (od)`);
+if (od && !komu === !adresat) throw new Error(`Kapitola ${cislo}: dopis má buď komu, nebo adresat`);
+// Dopis adresátovi mimo dvojici (`adresat`, Abelárd příteli) nemá druhou osobu, podle které by se strana určila:
+// dá ji `strana` (výchozí „a“) a má být stejná jako u ostatních dopisů téhož pisatele.
+const strana = od ? (komu ? stranaDopisu(od, komu) : Astro.props.strana ?? 'a') : undefined;
 const html = Astro.slots.has('default') ? await Astro.slots.render('default') : '';
 const casti = useky(html);
 const prvni = casti[0]?.druh === 'text' ? casti.shift()!.html : '';
 ---
-<section class:list={['kapitola', { 'kapitola--predmet': predmet }]} id={kotva} aria-labelledby={`${kotva}-titulek`} data-oddil={nazev} data-oddil-cislo={cislo}>
+<section class:list={['kapitola', { 'kapitola--predmet': predmet, 'kapitola--dopis': strana, [`kapitola--strana-${strana}`]: strana }]} id={kotva} data-od={od?.id} data-komu={komu?.id} aria-labelledby={`${kotva}-titulek`} data-oddil={nazev} data-oddil-cislo={cislo}>
   <div class="ctenarsky kapitola__sloupec">
     <span class="kapitola__velke-cislo" aria-hidden="true">{cislo}</span>
     <div class="cisty-list kapitola__list">
@@ -27,6 +46,15 @@ const prvni = casti[0]?.druh === 'text' ? casti.shift()!.html : '';
           <circle cx="50" cy="50" r="40" stroke-width="1.2" />
           <use href={`/ikony/atributy.svg#${predmet}`} x="25" y="25" width="50" height="50" />
         </svg>
+      )}
+      {od && (komu || adresat) && (
+        <p class="dopis">
+          <RazitkoCloveka osoba={od} velikost={46} class="dopis__razitko" />
+          <span class="dopis__radky">
+            <span class="dopis__radek"><span class="dopis__stitek">Od</span> <a class="dopis__jmeno" href={`#${od.id}`}>{od.jmeno}</a></span>
+            <span class="dopis__radek"><span class="dopis__stitek">Komu</span> {komu ? <a class="dopis__jmeno" href={`#${komu.id}`}>{komu.jmeno}</a> : <span class="dopis__jmeno dopis__jmeno--text">{adresat}</span>}</span>
+          </span>
+        </p>
       )}
       <p class="kapitola__cislo"><b>{cislo}</b> <span>{nazev}</span></p>
       <h2 class="t-h2 kapitola__titulek" id={`${kotva}-titulek`}><slot name="titulek" /></h2>
@@ -87,4 +115,24 @@ const prvni = casti[0]?.druh === 'text' ? casti.shift()!.html : '';
   :global(:root[data-theme='dark']) .kapitola__predmet { opacity: .24; }
   @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .kapitola__predmet { opacity: .24; } }
   @media (max-width: 699px) { .kapitola__predmet { top: 16px; right: 14px; width: 84px; height: 84px; } }
+
+  /* Dopis (celek 15, K2): hlavička „Od · Komu“ jako záhlaví psaní, razítko pisatele na jeho straně. Pisatel B má
+     hlavičku zrcadlově vpravo; text dopisu zůstává zarovnaný vlevo, aby se četl stejně. */
+  .dopis { display: flex; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-4); padding-bottom: var(--s-3); border-bottom: 1px dashed color-mix(in srgb, var(--tuzka) 60%, transparent); }
+  .kapitola--strana-b .dopis { flex-direction: row-reverse; text-align: right; }
+  .dopis__radky { display: grid; gap: 2px; font-family: var(--font-sans); font-size: var(--fs-ovladani); line-height: 1.35; }
+  .dopis__stitek { display: inline-block; min-width: 3.4em; color: var(--ink-3); font-size: var(--fs-drobny); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .kapitola--strana-b .dopis__stitek { min-width: 0; margin-left: var(--s-2); }
+  .dopis__jmeno { display: inline-block; padding: 4px 0; color: var(--ink); font-weight: 600; text-decoration-color: var(--tuzka); text-underline-offset: .2em; }
+  .dopis__jmeno:hover { text-decoration-thickness: 2px; }
+  .dopis__jmeno--text { font-weight: 400; }
+  .dopis__jmeno:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  /* Číslo kapitoly a velké číslo na okraji jdou se stranou pisatele. */
+  .kapitola--strana-b .kapitola__cislo { justify-content: flex-end; }
+  @media (min-width: 1100px) {
+    .kapitola--strana-b .kapitola__velke-cislo { right: auto; left: calc(100% + var(--s-5)); rotate: calc(4deg * var(--natoceni)); }
+    /* Dopisy se střídají jako listy položené střídavě vlevo a vpravo od středu. */
+    .kapitola--strana-a .kapitola__sloupec { translate: calc(-1 * var(--s-6)) 0; }
+    .kapitola--strana-b .kapitola__sloupec { translate: var(--s-6) 0; }
+  }
 </style>

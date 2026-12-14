@@ -1,7 +1,7 @@
 ---
 // Výřez mapy s místy, kde osoba žila, bojovala a zemřela. Podklad se počítá při sestavení z Natural Earth.
 // Výřez: výchozí egejský, dokud se do něj vejdou všechna místa osoby; jinak podle míst (src/lib/mapa.ts, vyrezMiniMapy).
-import type { TOsoba } from '../../lib/schema';
+import type { TMisto, TOsoba } from '../../lib/schema';
 import { podklad, popiskyMist, umisteniPopisku, vyrezMiniMapy, type MistoMiniMapy, type Vyrez } from '../../lib/mapa';
 import { klicVyrezu, mistaMiniMapy, sdileneVyrezy } from '../../lib/podklad-sdileny';
 import { zastavkyZivota } from '../../lib/zivot-na-mape';
@@ -14,10 +14,11 @@ import { mistaPodleId } from '../../lib/data';
 // Mapa při čtení (celek 11, K3; MapaPriCteni.astro) předá kroky kapitol (`cteni`): výřez a obrys zůstanou jako
 // v Době a lidech (sdílený soubor), místo míst života se ukážou jen místa kapitol a oblouky mezi kapitolami za sebou.
 // Stav (právě čtené místo, trasy) nastaví skript Mapy při čtení přes data-stav; název stojí jen u čteného místa.
-interface Props { osoba?: TOsoba; dalsi?: TOsoba[]; vyrez?: Vyrez; mista?: MistoMiniMapy[]; obdobi?: number; cteni?: KrokCteni[] }
+// `mistaNavic`: definice míst, která v mista.yaml ještě nejsou (jen dílna s ukázkovými daty).
+interface Props { osoba?: TOsoba; dalsi?: TOsoba[]; vyrez?: Vyrez; mista?: MistoMiniMapy[]; obdobi?: number; cteni?: KrokCteni[]; mistaNavic?: TMisto[] }
 const osobyMapy = Astro.props.osoba ? [Astro.props.osoba, ...(Astro.props.dalsi ?? [])] : [];
 // Místa sloučená podle id, s rolemi a roky (src/lib/podklad-sdileny.ts).
-const mista = mistaMiniMapy(osobyMapy);
+const mista = mistaMiniMapy(osobyMapy, Astro.props.mistaNavic);
 for (const [i, m] of (Astro.props.mista ?? []).entries()) mista.set(`hotove-${i}`, m);
 const { vyrez = vyrezMiniMapy([...mista.values()]) } = Astro.props;
 const obdobi = Astro.props.osoba?.obdobi ?? Astro.props.obdobi ?? 1;

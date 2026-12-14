@@ -1,0 +1,41 @@
+---
+// Kde se potkali (společný portrét, celek 15, K2): místa, kde žili oba z rovnocenné dvojice (Paříž, Paraclet),
+// a u každého místa role a čas obou, vedle sebe a stejně velké. Stojí pod mini mapou v Době a lidech.
+// Bez společného místa se nevykreslí nic. Logika v src/lib/dvojice-portret.ts (spolecnaMista).
+// Použití: <SpolecnaMista osoby={[abelard, heloisa]} />  (`mistaNavic` jen v dílně s ukázkovými daty)
+import type { TMisto, TOsoba } from '../../lib/schema';
+import { mistaPodleId } from '../../lib/data';
+import { poradiDvojice, spolecnaMista } from '../../lib/dvojice-portret';
+import { nezlomitelne } from '../../lib/sazba.js';
+
+interface Props { osoby: TOsoba[]; mistaNavic?: TMisto[] }
+const [a, b] = poradiDvojice(Astro.props.osoby);
+const navic = new Map((Astro.props.mistaNavic ?? []).map((m) => [m.id, m]));
+const nazev = (id: string) => (mistaPodleId.get(id) ?? navic.get(id))?.nazev ?? id;
+const mista = spolecnaMista(a, b);
+---
+{mista.length > 0 && (
+  <div class="potkali">
+    <h3 class="t-ovladani-l">Kde se potkali</h3>
+    <ul class="potkali__seznam">
+      {mista.map((m) => (
+        <li class="potkali__misto">
+          <b class="potkali__nazev">{nazev(m.misto)}</b>
+          <span class="potkali__kdo t-popisek"><span class="potkali__jmeno">{a.jmeno}</span> {m.a.map((r) => nezlomitelne(r)).join(', ')}</span>
+          <span class="potkali__kdo t-popisek"><span class="potkali__jmeno">{b.jmeno}</span> {m.b.map((r) => nezlomitelne(r)).join(', ')}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+<style>
+  .potkali { margin-top: var(--s-6); }
+  .potkali h3 { margin: 0 0 var(--s-3); }
+  .potkali__seznam { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+  /* Místo jako řádek na papíře: název nahoře, pod ním oba lidé stejně velcí, každý na svém řádku. */
+  .potkali__misto { display: grid; gap: 2px; padding: 10px 14px; background: color-mix(in srgb, var(--list) 55%, transparent); outline: 1px dashed color-mix(in srgb, var(--tuzka) 50%, transparent); outline-offset: -1px; }
+  .potkali__nazev { font-family: var(--font-titul); font-size: var(--fs-titulek); font-weight: 400; line-height: 1.2; }
+  .potkali__kdo { color: var(--ink-2); }
+  .potkali__jmeno { color: var(--ink); font-weight: 600; }
+</style>

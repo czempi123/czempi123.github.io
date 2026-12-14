@@ -1,0 +1,46 @@
+---
+// Dílna: šablona společného portrétu rovnocenné dvojice (celek 15, K2) na ukázkových datech Abeláda a Héloïsy
+// (src/lib/dilna-dvojice.ts), bez textu portrétu. Skutečná stránka vznikne v P7b jako src/content/osobnosti/
+// abelard-a-heloisa.mdx s `rovnocenni: true` a kapitolami s `od` a `komu`; tahle stránka ukazuje totéž poskládané ručně.
+import Zakladni from '../../layouts/Zakladni.astro';
+import HlavickaDvojice from '../../components/osobnost/HlavickaDvojice.astro';
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import { dvojiceDilny, mistaDilny } from '../../lib/dilna-dvojice';
+import { chybyDvojice } from '../../lib/dvojice-portret';
+
+const [abelard, heloisa] = dvojiceDilny;
+const kapitoly = [
+  { cislo: '01', kotva: 'utrapy', nazev: 'Příběh mých útrap', od: 'abelard', adresat: 'příteli', titulek: 'Ukázkový titulek prvního dopisu' },
+  { cislo: '02', kotva: 'laska', nazev: 'Láska nad manželství', od: 'heloisa', komu: 'abelard', titulek: 'Ukázkový titulek druhého dopisu' },
+  { cislo: '03', kotva: 'pokrytec', nazev: 'Chválí mě jako cudnou', od: 'heloisa', komu: 'abelard', titulek: 'Ukázkový titulek třetího dopisu' },
+  { cislo: '04', kotva: 'souhlas', nazev: 'Poznej sám sebe', od: 'abelard', komu: 'heloisa', titulek: 'Ukázkový titulek čtvrtého dopisu' },
+];
+const chyby = chybyDvojice({ osoba: abelard.id, dalsi: [heloisa.id], rovnocenni: true, kapitoly });
+if (chyby.length) throw new Error(chyby.join('; '));
+const podleId = { abelard, heloisa } as const;
+---
+<Zakladni titulek="Společný portrét · dílna" hledat={false} noindex obdobi={3} drobecky={[{ text: 'Dílna' }, { text: 'Společný portrét' }]}>
+  <article class="osobnost stranka obdobi-3 osobnost--dvojice osobnost--rovnocenni dilna-dvojice">
+    <p class="dilna-dvojice__pozn t-popisek">Dílna · šablona společného portrétu na ukázkových datech. Text portrétu napíše P7b.</p>
+    <HlavickaDvojice osoby={[abelard, heloisa]} titulek="Abelárd a Héloïsa" pointa="Ukázková pointa dvojice." kapitoly={kapitoly} obdobi={{ href: '/obdobi/stredovek/', text: 'období 3 · Středověk' }} mistaNavic={mistaDilny} />
+
+    <div class="obsah">
+      {kapitoly.map((k) => (
+        <Kapitola cislo={k.cislo} kotva={k.kotva} nazev={k.nazev} od={podleId[k.od as keyof typeof podleId]} komu={k.komu ? podleId[k.komu as keyof typeof podleId] : undefined} adresat={k.adresat}>
+          <Fragment slot="titulek">{k.titulek}</Fragment>
+          <p>Tady bude text dopisu. Hlavička nahoře říká, kdo píše a komu; jména vedou na karty v hlavičce stránky.</p>
+          <p>Druhý odstavec ukázky, aby list měl výšku skutečného dopisu.</p>
+        </Kapitola>
+      ))}
+      <DobaALide osoba={abelard} dalsi={[heloisa]} rovnocenni mistaNavic={mistaDilny} />
+    </div>
+  </article>
+</Zakladni>
+
+<style>
+  .dilna-dvojice__pozn { margin: var(--s-4) 0 0; color: var(--ink-3); }
+  .dilna-dvojice :global(.ctenarsky),
+  .dilna-dvojice :global(.kapitola) { max-width: var(--ctenarsky-sloupec); margin-inline: auto; }
+  .dilna-dvojice :global(.kapitola .ctenarsky) { max-width: none; }
+</style>
