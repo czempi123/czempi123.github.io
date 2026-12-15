@@ -205,9 +205,9 @@ Prázdná odpověď znamená souhlas s doporučením. Podrobnosti a hotová zně
 1. **Otázka 9: čtvrtá možnost „Jistě to vědět nejde.“ se Xenofanem** (zlomek B34 ověří O). Doporučuji ano: teď nemá co zvolit ten, kdo si myslí, že se to zjistit nedá.
    Odpověď (15. 12. 2026, na kartičce): ano, se Xenofanem.
 2. **Břitva, „Zákony prostě jsou“:** místo „přestal se ptát proč“ argument druhé strany („každé vysvětlení někde končí, i to s Bohem“). Doporučuji ano.
-   Odpověď:
+   Odpověď (15. 12. 2026, na kartičce): ano, dát argument.
 3. **Ockham:** doplnit, že rozum podle něj ukáže nanejvýš něco prvního, co drží svět v bytí, jen ne jediného Boha (po ověření Quodlibet I, q. 1). Doporučuji ano.
-   Odpověď:
+   Odpověď (15. 12. 2026, na kartičce): ano, po ověření.
 4. **Anselmovo Zkus to žít:** místo Nejlepší námitky (stejný úkol jako Tomášův Článek o sobě, navíc s rodinným sporem) úkol Komůrka k myšlence Na chvíli utéct. Doporučuji ano.
    Odpověď:
 5. **Nový úvod otázky 9** se scénou ze skupinového chatu. Doporučuji ano.
