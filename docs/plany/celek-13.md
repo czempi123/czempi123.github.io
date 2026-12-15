@@ -211,7 +211,7 @@ Prázdná odpověď znamená souhlas s doporučením. Podrobnosti a hotová zně
 4. **Anselmovo Zkus to žít:** místo Nejlepší námitky (stejný úkol jako Tomášův Článek o sobě, navíc s rodinným sporem) úkol Komůrka k myšlence Na chvíli utéct. Doporučuji ano.
    Odpověď (15. 12. 2026, na kartičce): ano, Komůrka.
 5. **Nový úvod otázky 9** se scénou ze skupinového chatu. Doporučuji ano.
-   Odpověď:
+   Odpověď (15. 12. 2026, na kartičce): ano, se scénou.
 6. **Krok 8, strana A:** „mnich, který sám věřil“ → „mnich z jiného kláštera“ (celek to říká čtyřikrát). Doporučuji ano.
    Odpověď:
 7. **Pravidlo pestrosti 6** („spočítej o sobě“ chybí): ponechat jako výjimku cesty o metodě. Doporučuji ponechat.
