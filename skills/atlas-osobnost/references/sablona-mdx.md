@@ -83,3 +83,4 @@ Poznámky k šabloně:
 - `id` bloků malými písmeny bez diakritiky a na celém webu jedinečné, `<osoba>-<tema>`.
 - Kapitolu se stavem `osnova` ukazuje stránka jen ve vývojovém režimu; po dopsání nastav `stav: hotovo` a pole `osnova` smaž.
 - Tmavý obraz (olejomalba) je v duotónu desky skoro černý: zesvětli ho před uložením a zapiš to k obrázku.
+- **Nálada stránky (tmavnutí papíru) jen u Augustina.** Kapitoly dalších profilů mají `misto` a `rok` pro Mapu při čtení, pole `nalada` ne; příběh u nich nesou bloky a kresby (autor 8. 12. 2026, `docs/rozhodnuti.md`; hlídá `tests/data/osobnosti.test.ts`).

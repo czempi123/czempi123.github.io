@@ -82,3 +82,17 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
 4. Do plánu celku 14 přidej oddíl Po K2 (co je hotové, nad čím jsi váhal, co šlo jinak), tabulka kroků: K2 hotovo s datem; zadání K2 přesuň do docs/archiv/zadani/celek-14.md. Commit v celek-14 jen tvých souborů, česky a stručně. Na GitHub nic neposílej.
 5. Pak se zastav a napiš mi krátce, co je hotové, co mám vidět v dílně (adresa), nad čím jsi váhal, a hotové zadání dalšího kroku s modelem a úsilím (Sloučení, pokud je celek 13 v hlavní větvi, jinak P7a).
 ```
+
+## Zadání Sloučení: hlavní větev po celku 13 (provedeno 15. 12. 2026)
+
+Opus 5.5 · medium. Až bude celek 13 uzavřený a sloučený do hlavní větve (v hlavní větvi Tomáš v datech, stránka otázky 9, Článek, Břitva).
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-14 (větev celek-14). Hlavní kopii /Users/vojtechczempka/Atlas ani jiné worktree neměň; nikdy nespouštěj git worktree prune. Úkol: krok Sloučení celku 14, hlavní větev do celek-14. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. Ve worktree git status bez necommitnutých změn (jinak se zastav a napiš mi, čí změny tam jsou). Ověř, že v hlavní větvi je celek 13 (git log main, Tomáš v src/data/lide.yaml). Přečti CLAUDE.md, rozcestník docs/pouceni.md a v docs/plany/celek-14.md tabulku kroků, Proč v tomhle pořadí, Po P6N, Po K1 a Po K2.
+1. git merge main do celek-14. Konflikty řeš po souborech: src/data/mista.yaml (dvojí id, hlavně pariz, bagdad, cordoba: nech jedno, id z celku 14, odkazy celku 13 přepiš), src/data/zdroje.yaml a udalosti.yaml (obě strany zachovat, pořadí podle období), src/components/bloky/index.ts a tests/data/bloky.test.ts (obě registrace), tests/e2e/nove-stranky.spec.ts (počty kotev a oddílů sečíst podle dat).
+2. npm run build, pak celé npm test (port pro Playwright najdi volný přes lsof a dej ho do PW_PORT). Co spadne kvůli sloučení, oprav; co padá i v hlavní větvi, jen zapiš.
+3. Do plánu celku 14 oddíl Po Sloučení (konflikty a jak jsem je vyřešil), tabulka kroků: Sloučení hotovo s datem; zadání Sloučení přesuň do docs/archiv/zadani/celek-14.md. Commit sloučení česky. Na GitHub nic neposílej.
+4. Pak se zastav a napiš mi krátce, co se potkalo, a hotové zadání P7a s modelem a úsilím.
+```

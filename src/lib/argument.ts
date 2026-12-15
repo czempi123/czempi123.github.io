@@ -4,6 +4,7 @@
 // Nic se neboduje: zpětná vazba popíše, co student složil, a ptá se dál.
 import { ID_SKRYTY, ID_ZADNOU } from './argument-id';
 import type { TBlokArgument } from './bloky-schema';
+import { radek } from './bloky';
 
 export type ObsahArgumentu = Pick<TBlokArgument, 'karty' | 'skryty' | 'napadnout' | 'zpetna' | 'zadnou'>;
 export type Karta = TBlokArgument['karty'][number];
@@ -218,4 +219,24 @@ export function platnyStavArgumentu(s: unknown, blok: ObsahArgumentu): StavArgum
   const zapsano = x.zapsano === true && napadnout !== null;
   if (!Object.keys(rozlozeni).length) return null;
   return { rozlozeni, zkontrolovano, odkryto, napadnout, proc, zapsano };
+}
+
+// ─── Vyměněná slova (Slož argument podruhé, cesta 9, krok 3) ────────────────────
+
+/**
+ * Text karty jako HTML (jako `radek`) s vyměněnými slovy v `<mark class="vymena">`. Hledá se v už upraveném textu
+ * (nezlomitelné mezery), nejdelší slova napřed a jedním průchodem, takže se zvýraznění nevnoří.
+ */
+export function radekSVymenou(text: string, vymena: string[] | undefined): string {
+  const html = radek(text);
+  if (!vymena?.length) return html;
+  const kusy = [...new Set(vymena.map((v) => radek(v)))].sort((a, b) => b.length - a.length);
+  const vzor = new RegExp(kusy.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+  return html.replace(vzor, (m) => `<mark class="vymena">${m}</mark>`);
+}
+
+/** Vyměněná slova, která v textu karty nejsou (kontrola dat). */
+export function chybejiciVymena(text: string, vymena: string[] | undefined): string[] {
+  const t = radek(text);
+  return (vymena ?? []).filter((v) => !t.includes(radek(v)));
 }

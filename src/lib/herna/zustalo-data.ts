@@ -42,6 +42,7 @@ export const VYSVETLENI_HLASU: Record<string, { citat?: string; uvod?: string } 
   'co-je-skutecne:platon': { uvod: 'V Platónově Tímaiovi to říká Tímaios:' },
   'co-je-spravne:platon': { uvod: 'V Platónově Ústavě to říká Sókratés:' },
   'jak-spolu-mame-zit:platon': { uvod: 'V Platónově Ústavě přirovnává Sókratés obec k lodi:' },
+  'proc-nas-neco-dojima:platon': { uvod: 'V Platónově Symposiu to Sókratés vypráví slovy kněžky Diotimy:' },
   // odpověď je o cizím mínění (myšlenka, Hovory XII, 4), citát o třech částech člověka
   'kdo-vlastne-jsem:marcus-aurelius': 'myslenka',
   // odpověď „spočítej, kolik opravdu potřebuješ“ je z myšlenky; citát je o příjemném a spravedlivém životě

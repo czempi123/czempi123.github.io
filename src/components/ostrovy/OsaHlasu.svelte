@@ -119,8 +119,8 @@
         <line class="osa__linka" x1="4" x2={r.zlom - 5} y1={r.yOsa} y2={r.yOsa} />
         <line class="osa__linka" x1={r.zlom + 5} x2={r.dnes} y1={r.yOsa} y2={r.yOsa} />
         {#each r.znacky as z (z.x)}
-          <line class="osa__dilek" x1={z.x} x2={z.x} y1={r.yOsa - 4} y2={r.yOsa + 4} />
-          <text class="osa__rok" x={z.x} y={r.yOsa - 10} text-anchor="middle">{z.text}</text>
+          <line class="osa__dilek" x1={z.x} x2={z.x} y1={r.yOsa - 4 - (z.patro ? R.pismo + 4 : 0)} y2={r.yOsa + 4} />
+          <text class="osa__rok" x={z.x} y={r.yOsa - 10 - (z.patro ? R.pismo + 4 : 0)} text-anchor="middle">{z.text}</text>
         {/each}
         <line class="osa__zlom" x1={r.zlom - 7} y1={r.yOsa + 7} x2={r.zlom - 2} y2={r.yOsa - 7} />
         <line class="osa__zlom" x1={r.zlom + 2} y1={r.yOsa + 7} x2={r.zlom + 7} y2={r.yOsa - 7} />

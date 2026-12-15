@@ -1,0 +1,41 @@
+# Slož argument v cestě 9, krok 3 (celek 13, K2; texty doladí P8). Gaunilo, Za pošetilce 6: tytéž karty jako
+# cesta9-buh, vyměněná slova zvýrazněná (pole vymena). Ostrov stojí s přesně vyměněnými slovy, protože blok má ukázat,
+# že stavba je stejná, a v tom je síla Gaunilovy námitky. Gaunilo sám napsal „lepší než všechny země“ a Anselm
+# odpověděl právě na ten rozdíl (Odpověď 5; podklady celek-13 › b): zpětná vazba řekne obojí.
+druh: argument
+obdobi: 3
+scena: "Mnich Gaunilo vzal Anselmův důkaz a vyměnil v něm pár slov. Vyměněná slova jsou zvýrazněná."
+otazka: Drží i tenhle?
+karty:
+  - id: rozum
+    text: "Ztracený ostrov, nad který nelze myslet nic lepšího, je aspoň v rozumu. Rozumí tomu i ten, kdo říká, že žádný takový ostrov není."
+    misto: 2
+    vymena: ["Ztracený ostrov, nad který", "lepšího", "žádný takový ostrov"]
+    kdyzNapadnes: "Gaunilo by s tebou souhlasil: že o ostrově slyšíš, ještě neznamená, že ho máš v rozumu jako věc. Jenže tutéž větu přijímá Anselm o Bohu. Kde je mezi nimi rozdíl?"
+  - id: zaver
+    text: Ztracený ostrov je i ve skutečnosti.
+    misto: zaver
+    vymena: ["Ztracený ostrov"]
+  - id: definice
+    text: Ztracený ostrov je ostrov, nad který nelze myslet nic lepšího.
+    misto: 1
+    vymena: ["Ztracený ostrov", "ostrov, nad který", "lepšího"]
+    kdyzNapadnes: "Tady se bránil Anselm. Ostrov má části, začátek a konec, a takovou věc si vždycky dokážeš myslet jako neexistující. Platí pak ta definice o ostrově stejně jako o Bohu?"
+  - id: vic
+    text: Být i ve skutečnosti je víc než být jen v rozumu.
+    misto: 3
+    kdyzNapadnes: "Tuhle větu má ostrov s Bohem společnou beze změny. Kdyby padla, padne s ní i Anselmův důkaz. Chceš to?"
+skryty:
+  text: "Kdyby byl jen v rozumu, dal by se myslet nějaký lepší, a to nejde."
+  vymena: ["lepší"]
+  zpetna: "Stejná věta jako u Anselma, jen s ostrovem. Bez ní ani tady závěr neplyne."
+  kdyzNapadnes: "Tahle věta jen spojuje ostatní, stejně jako u Anselma. Kdo ji tady odmítne, musí říct, proč u Boha platí a u ostrova ne."
+napadnout:
+  karta: definice
+  proc: "Anselm odpověděl, že jeho postup jde použít jen na jedinou věc. Ostrov má části, začátek a konec, a i ten nejlepší si dokážeš myslet jako neexistující. Definice na ostrov nepasuje tak jako na Boha."
+zpetna: |-
+  Drží stejně jako Anselmův. O to Gaunilovi šlo: když stejný postup dokáže i ostrov, něco je s postupem špatně.
+
+  Gaunilo sám ale napsal „ostrov lepší než všechny země“, ne „nad který nelze myslet nic lepšího“. Anselm se chytil právě toho rozdílu. Chybí ti tu ještě nějaká věta?
+zadnou: "Ostrov ti drží stejně jako Bůh. Pak jsou dvě možnosti: buď ostrov opravdu někde je, nebo je chyba v postupu. Kterou bys hájil?"
+zdroje: [anselm-gaunilo]

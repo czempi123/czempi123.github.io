@@ -1,0 +1,33 @@
+# Slož argument v cestě 9, krok 2 (celek 13, K2; texty doladí P8). Anselm, Proslogion 2, v klasickém čtení, které
+# napadají Gaunilo i Tomáš (podklady celek-13 › a, Výklad pro Slož argument). Skrytý předpoklad je Anselmova věta
+# z Proslogionu 2, kterou neříká jako samostatný důvod. Karty stojí v pořadí, jak jsou tady; nepiš je v pořadí argumentu.
+druh: argument
+obdobi: 3
+scena: "Anselmův důkaz má dva důvody, jednu větu o tom, co je víc, a závěr. Tady leží rozházené."
+otazka: Jak z nich Anselm složil důkaz?
+karty:
+  - id: rozum
+    text: "To, nad co nelze myslet nic většího, je aspoň v rozumu. Rozumí tomu i ten, kdo říká, že Bůh není."
+    misto: 2
+    kdyzNapadnes: "Tady začal Gaunilo: rozumět slovům ještě neznamená mít v rozumu věc. Kdyby to stačilo, měl bys v rozumu i ostrov, o kterém ti někdo vypráví. Mají slova a věc stejnou váhu?"
+  - id: zaver
+    text: Bůh je i ve skutečnosti.
+    misto: zaver
+  - id: definice
+    text: Bůh je to, nad co nelze myslet nic většího.
+    misto: 1
+    kdyzNapadnes: "Anselm tuhle větu nedokazuje. Bere ji jako to, čemu věří a co pochopí každý, kdo slyší slovo Bůh. Myslí si ale pod tím slovem opravdu každý totéž? Napadáš definici, nebo to, že ji má každý?"
+  - id: vic
+    text: Být i ve skutečnosti je víc než být jen v rozumu.
+    misto: 3
+    kdyzNapadnes: "Na tuhle větu míří většina Anselmových kritiků. Je skutečnost něco, co věc má navíc, jako barvu nebo velikost?"
+skryty:
+  text: "Kdyby to bylo jen v rozumu, dalo by se myslet něco většího, a to nejde."
+  zpetna: "Tuhle větu Anselm napsal, jen ne jako samostatný důvod. U něj zní: „Kdyby to totiž bylo jen v rozumu, dá se myslet, že je to i ve skutečnosti, a to je víc.“ Bez ní z ostatních vět závěr neplyne."
+  kdyzNapadnes: "Tahle věta jen spojuje ostatní: kdo přijme definici a větu o tom, co je víc, přijme i ji. Míříš na spojení, nebo na to, co spojuje?"
+napadnout:
+  karta: vic
+  proc: "Na větu, že být ve skutečnosti je víc, míří většina pozdějších kritiků; jednoho z nich potkáš za dva kroky. Anselm sám v odpovědi Gaunilovi stavěl spíš na jiném: to jediné nejde ani myslet jako neexistující."
+zpetna: "Z definice a z věty o rozumu závěr ještě neplyne. Chybí věta, která řekne, proč to nemůže zůstat jen v rozumu. Napadá tě, jak by zněla?"
+zadnou: "Argument ti drží. Pak by měl držet i každý jiný se stejnou stavbou. Platí to i pro ostrov z dalšího kroku?"
+zdroje: [anselm-proslogion]

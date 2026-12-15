@@ -1,0 +1,34 @@
+# Volba · cesta 9, krok 7: současný případ (podklady celek-13-cesta › g, Současný případ; autor souhlasil s případem
+# místo reklamy, Co rozhodnout po P6, bod 3). Gaunilova stavba bez historických osob. Zastánci v kroku 8: A Gaunilo
+# (bez osoby v datech, Za pošetilce 6), B Tomáš (a. 1, k 2), C Anselm (Odpověď Gaunilovi 1 a 3), D Tomáš (a. 1, k 2:
+# někteří věřili, že Bůh je tělo). Případ je o sítích, ne o víře (podklady › l): C je plnohodnotná odpověď.
+druh: volba
+obdobi: 3
+scena: >-
+  Pod videem o vztazích stojí komentář s tisíci lajky: „Dokonalý partner existuje. Představ si ho: chápe tě,
+  je věrný, je s ním legrace. A skutečný člověk je víc než vysněný. Kdyby byl dokonalý partner jen ve tvé hlavě,
+  nebyl by dokonalý. Takže někde je. Jen ho musíš najít.“
+otazka: Co pod to napíšeš?
+moznosti:
+  - text: Je to stejný trik jako Anselmův důkaz. A ten tedy taky nefunguje.
+    tah: poznat parodii
+    zpetna: >-
+      Poznal jsi Gaunilův ostrov v jiných šatech. Když stejný postup dokáže i partnera, je chyba v postupu.
+      Anselm by ti ale nedal za pravdu tak snadno: podle něj na partnera ten postup vůbec nepasuje.
+      Kde přesně se partner od Boha liší?
+  - text: Z toho, co slovo znamená, nikdy neplyne, že to opravdu je.
+    tah: oddělit slovo a věc
+    zpetna: >-
+      Míříš na stejné místo jako Tomáš Akvinský: z hlavy se ke skutečnosti nedostaneš žádným krokem.
+      Tím ale napadáš i Anselma, nejen komentář. Jsi ochotný jít tak daleko?
+  - text: U partnera to nefunguje. U Boha ano, protože jen o něm nejde myslet, že není.
+    tah: hájit výjimku
+    zpetna: >-
+      Tohle je Anselmova obrana. Partner má začátek a konec, a takového člověka si vždycky dokážeš myslet jako
+      neexistujícího. Musíš ale ukázat, proč by u Boha nešlo totéž. Čím to podle tebe je?
+  - text: Dokonalý znamená pro každého něco jiného. Nejde ani začít.
+    tah: zpochybnit definici
+    zpetna: >-
+      Útočíš na první větu. Co je pro jednoho dokonalé, je pro druhého nuda, a komentář s tím nepočítá.
+      Platí totéž i o slově Bůh, nebo je s ním něco jinak?
+zdroje: [anselm-gaunilo, tomas-summa-i-2]

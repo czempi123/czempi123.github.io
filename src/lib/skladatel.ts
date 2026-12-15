@@ -114,6 +114,8 @@ export function filtrujKatalog(katalog: Zastaveni[], f: Filtr): VysledekFiltru {
 const TYPY_BLOKU: Record<string, string> = {
   Volba: 'Volba s důvodem',
   Uryvek: 'Úryvek s otázkou',
+  Clanek: 'Článek',
+  Dialog: 'Dialog',
   Odkryj: 'Odkryj',
   NejdrivSam: 'Odkryj',
   Roztrid: 'Roztřiď',

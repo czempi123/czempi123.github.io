@@ -2,8 +2,12 @@
 // Čisté funkce nad zápisem z deníku. Počáteční odpověď se ukazuje tak, jak ji student tehdy uložil:
 // nic se neukládá podruhé a nic se nedomýšlí. Když zápis chybí, panel není.
 
-/** Co student na konci cesty napíše: pravidlo, nebo větu (pole `zaver` v přehledu cesty). */
-export type DruhZaveru = 'pravidlo' | 'veta';
+/**
+ * Co student na konci cesty napíše: pravidlo, větu, nebo odpověď (pole `zaver` v přehledu cesty).
+ * Odpověď: cesta 12 končí odpovědí Filozofii na otázku, na kterou student odpovídal už v rozhovoru (dřív a teď).
+ * Otázka: cesta 9 končí otázkou, kterou si student odnáší (celek 13, P8); zapisuje otázku, ne odpověď.
+ */
+export type DruhZaveru = 'pravidlo' | 'veta' | 'odpoved' | 'otazka';
 
 /** Jak o závěru mluví Návrat, nabídka v deníku a sebehodnocení. Rod se mění se slovem („ho“, „ji“). */
 export const SLOVA_ZAVERU: Record<DruhZaveru, {
@@ -28,6 +32,26 @@ export const SLOVA_ZAVERU: Record<DruhZaveru, {
     otazkaZapisu: 'hodí se moje věta i sem?',
     nabidka: 'Zkusíš svou větu na jednom novém případu?',
     vedle: 'vedle své věty',
+  },
+  odpoved: {
+    tvoje: 'Tvoje odpověď',
+    zapises: 'Svou odpověď si zapíšeš',
+    zustava: 'Tvoje odpověď zůstává beze změny.',
+    otazka: 'Obstojí tvoje odpověď i tady?',
+    upravim: 'Upravím ji',
+    otazkaZapisu: 'obstojí moje odpověď i tady?',
+    nabidka: 'Zkusíš svou odpověď na jednom novém případu?',
+    vedle: 'vedle své odpovědi',
+  },
+  otazka: {
+    tvoje: 'Tvoje otázka',
+    zapises: 'Svou otázku si zapíšeš',
+    zustava: 'Tvoje otázka zůstává beze změny.',
+    otazka: 'Hodí se tvoje otázka i sem?',
+    upravim: 'Upravím ji',
+    otazkaZapisu: 'hodí se moje otázka i sem?',
+    nabidka: 'Zkusíš svou otázku na jednom novém případu?',
+    vedle: 'vedle své otázky',
   },
 };
 

@@ -1,0 +1,231 @@
+---
+osoba: boethius
+nadtitulek: Senátor ve vězení · Boëthiův profil
+titulek: Boëthius
+pointa: Muž, kterému vzali všechno, a on se ptal, co z něj zbylo.
+myslenka: "Boëthius měl všechno, o co se dá přijít, a když mu to vzali, hledal ve vězení, co je opravdu jeho."
+citat: utecha-i-5-knihovna
+# Podklad: docs/podklady/celek-12.md › a (život a vztahy), b (Útěcha), i (profil jako rozhovor), k (co patří kam).
+# Forma rozhovor (pravidlo pestrosti 11): kapitoly vedou otázky, které klade Filozofie v Útěše (převyprávěné),
+# odpovědi nese vyprávění a citáty z Útěchy a kroniky. Vězení a návštěvu Filozofie vypráví celá cesta 12 (P8):
+# profil je má krátce. Pýthagorův příběh z O základech hudby patří profilu, hlas na otázce 10 má jen citát.
+kapitoly:
+  - cislo: "01"
+    kotva: kdo-te-vychoval
+    nazev: Kdo tě vychoval?
+    stav: hotovo
+    misto: rim
+    rok: 490
+  - cislo: "02"
+    kotva: co-jsi-chtel-stihnout
+    nazev: Co jsi chtěl stihnout?
+    stav: hotovo
+    misto: rim
+    rok: 510
+  - cislo: "03"
+    kotva: proc-ses-jich-zastal
+    nazev: Proč ses jich zastal?
+    stav: hotovo
+    misto: ravenna
+    rok: 523
+  - cislo: "04"
+    kotva: co-ti-zustalo
+    nazev: Co ti zůstalo?
+    stav: hotovo
+    misto: pavia
+    rok: 524
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { KdoZilDriv, Odkryj } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+Roku 522 stál v římském cirku muž mezi dvěma mladými konzuly. Byli to jeho synové a konzuly se stali oba týž den. Otec rozdával lidu dary a dav jásal. Málokdo v Římě byl tehdy šťastnější.
+
+O dva roky později sedí ve vězení u Pavie a čeká na popravu. Úřad i majetek je pryč a král ho má za zrádce.
+
+Co z člověka zbude, když mu vezmou všechno, čím byl? Boëthius na to ve vězení hledal odpověď v knize. Přijde v ní k němu Filozofie a vyptává se ho jako lékař. Na to, co ztratil, se neptá:
+
+</div>
+
+<div class="ctenarsky"><Citat id="utecha-i-5-knihovna" velky /></div>
+
+<Kapitola cislo="01" kotva="kdo-te-vychoval" nazev="Kdo tě vychoval?">
+  <Fragment slot="titulek">Sirotek mezi <em>senátory.</em></Fragment>
+
+Boëthius se narodil kolem roku 480 v Římě, do jedné ze starých senátorských rodin. Otce ztratil jako malý. Ve vězení mu Filozofie připomene, co bylo potom:
+
+<Citat id="utecha-ii-3-pece" />
+
+Jedním z nich byl senátor Symmachus. Jeho dcera se stala Boëthiovou ženou a Symmachus jeho tchánem.
+
+Řím už tehdy neměl císaře. Itálii vládl gótský král Theodorich ze svého sídla v Ravenně a římští senátoři mu sloužili jako úředníci. Boëthius mezi nimi stoupal rychle. Roku 510 byl konzulem, nejvyšším úředníkem roku.
+
+Filozofie mu ta léta připomíná schválně. Chce, aby viděl, kolik mu Štěstěna kdysi dala.
+
+*Kdo udělal tebe tím, kým jsi? A co z toho jsi udělal sám?*
+</Kapitola>
+
+<Kapitola cislo="02" kotva="co-jsi-chtel-stihnout" nazev="Co jsi chtěl stihnout?">
+  <Fragment slot="titulek">Celého Platóna, celého <em>Aristotela.</em></Fragment>
+
+Boëthius si dal úkol, na který by nestačil jeden život. Chtěl převést do latiny všechno, co napsali Platón a Aristotelés, a celé to vyložit. Stihl hlavně Aristotelovu logiku, knihy o tom, jak správně usuzovat.
+
+Už jako mladý napsal učebnici hudby. Učily se z ní pak středověké školy. Hudba pro něj nebyla jen zábava pro uši. Vypráví o ní příběh, který zná od Cicerona.
+
+Pýthagorás prý jednou v noci pozoroval hvězdy. Uviděl mladíka z Tauromenia na Sicílii, rozpáleného jedním nápěvem. Mladík se chystal zapálit dům, ve kterém byl jeho sok.
+
+<Odkryj
+  id="boethius-napev"
+  otazka="Jak bys zastavil rozzuřeného člověka, když víš, že ho nepřekřičíš? Napiš, co bys zkusil."
+  tlacitko="Porovnat s Pýthagorem"
+  filozof="boethius"
+  modelove={[
+    { text: 'Zavolal bych lidi, které poslouchá. Ať ho odvedou.', komentar: 'Spoléháš na to, že ho zastaví někdo silnější nebo bližší. Co když nikdo takový není nablízku?' },
+    { text: 'Nechal bych ho vychladnout. Ráno to uvidí jinak.', komentar: 'Čas hněv opravdu zchladí. Jenže do rána bude dům v plamenech. Co působí hned?' },
+  ]}
+  sebekontrola={[
+    'Napsal jsem, co by na rozzuřeného člověka mohlo zabrat bez křiku.',
+    'Vím, proč by to zabralo právě na něj.',
+  ]}
+>
+
+Pýthagorás nekřičel a nikoho nevolal. Řekl hudebníkovi, ať změní nápěv. Mladík se uklidnil a od domu odešel.
+
+</Odkryj>
+
+Boëthius z toho příběhu vyvozuje, že hudba sahá k člověku hlouběji, než si myslíme. Dostane se k němu dřív než rozum:
+
+<Citat id="de-musica-i-1" />
+
+Proto podle něj hudba vychovává, ale umí i kazit. Proč s tebou jedna píseň hne víc než jiná, zkoumá velká otázka [Proč nás něco dojímá?](/otazka/proc-nas-neco-dojima/)
+
+*Která hudba tě umí zklidnit? A která rozpálit?*
+</Kapitola>
+
+<Kapitola cislo="03" kotva="proc-ses-jich-zastal" nazev="Proč ses jich zastal?">
+  <Fragment slot="titulek">Udělal jsem to <em>i já.</em></Fragment>
+
+Kolem roku 522 se Boëthius stal nejvyšším úředníkem Theodorichova dvora. U dvora si brzy nadělal nepřátel. V knize z vězení vypočítává, koho před nimi bránil. Venkovany z Kampánie, kterým chtěli úředníci násilím vykoupit obilí. Bývalého konzula Paulina.
+
+Roku 523 obvinil jeden udavač senátora Albina, že psal císaři do Konstantinopole proti králi. Za zradu hrozila smrt. Kdo by Albina hájil, mohl skončit s ním.
+
+<Odkryj
+  id="boethius-albinus"
+  otazka="Obvinili člověka, kterého znáš. Když se ho zastaneš, můžeš padnout s ním. Co uděláš? Napiš proč."
+  tlacitko="Porovnat s Boëthiem"
+  filozof="boethius"
+  modelove={[
+    { text: 'Zastanu se ho, když vím, že je nevinný. Mlčet by byla zrada.', komentar: 'Bereš vážně, co druhému dlužíš. Pomůže mu ale, když padnete oba? A víš jistě, že je nevinný?' },
+    { text: 'Budu mlčet a pomůžu mu jinak, potají. Kdo padne, nepomůže nikomu.', komentar: 'Myslíš na to, co bude zítra, a to je rozumné. Co když ale tvé mlčení všichni pochopí jako souhlas se žalobou?' },
+  ]}
+  sebekontrola={[
+    'Napsal jsem, co riskuju, když promluvím, a co, když budu mlčet.',
+    'Moje odpověď by platila, i kdyby obviněný nebyl můj kamarád.',
+  ]}
+>
+
+Boëthius se Albina zastal přímo před králem. Neřekl jen, že je obvinění falešné. Postavil se vedle obviněného.
+
+</Odkryj>
+
+Podle kroniky řekl Theodorichovi:
+
+<Citat id="valesianus-14-albinus" />
+
+Udavač pak sehnal falešné svědky i proti němu. Obvinili ho ze zrady a z čarodějnictví a král jim uvěřil. Rozsudek padl daleko od Boëthia a nikdo ho nevyslechl. Sám to později popsal takhle:
+
+<Citat id="utecha-i-4-pet-set-mil" />
+
+*Byla ta věta před králem odvaha, nebo chyba? Může být obojím najednou?*
+</Kapitola>
+
+<Kapitola cislo="04" kotva="co-ti-zustalo" nazev="Co ti zůstalo?">
+  <Fragment slot="titulek">Co ti Štěstěna <em>nevzala.</em></Fragment>
+
+Boëthius čekal na popravu ve vězení u Pavie. Ještě nedávno ho všichni měli za šťastného. Teď skládal smutné verše.
+
+Pak začal psát knihu, ve které k vězni přijde Filozofie. Posadí se mu na kraj lůžka a cípem šatu mu osuší oči. Než začne léčit, ptá se. Mimo jiné na den, kdy byl nejšťastnější:
+
+<Citat id="utecha-ii-3-konzulove" />
+
+Vězeň jí odpoví větou, kterou zná každý, kdo o něco přišel:
+
+<Citat id="utecha-ii-4-byval-stastny" />
+
+Filozofie se s ním nepře o to, že ztratil hodně. Spočítá mu, co mu zůstalo. Tchán Symmachus žije, žije jeho žena a žijí oba synové. Tohle mu Štěstěna nevzala.
+
+Knize se říká Útěcha filozofií. Kolem roku 525 byl Boëthius popraven. Krátce po něm zemřel i Symmachus.
+
+V Pavii ho pohřbili v kostele San Pietro in Ciel d'Oro. Město si ho připomíná jako svatého Severina, každý rok 23. října.
+
+Na otázky, kterými Filozofie vězně v knize léčí, můžeš odpovídat sám. Vede tě jimi cesta [Kde je štěstí, když o všechno přijdu?](/cesta/kde-je-stesti-kdyz-o-vsechno-prijdu/)
+
+*Co by ti zůstalo, kdyby ti vzali všechno, co máš?*
+</Kapitola>
+
+<div class="ctenarsky"><KdoZilDriv a="boethius" b="augustin" druh="poradi" /></div>
+
+<DobaALide osoba={props.osoba}>
+
+Narodil se kolem roku 480 v Římě. Sloužil gótskému králi Theodorichovi, který vládl Itálii z Ravenny. Kolem roku 525 byl popraven u Pavie a v Pavii je i pohřbený.
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Etika">
+    <Fragment slot="titulek">Štěstí, o které se <em>bojíš.</em></Fragment>
+
+Máš kamarády, dobré známky a někoho, kdo tě má rád. Jsi šťastný? Filozofie v Útěše namítá, že takové štěstí má trhlinu:
+
+<Citat id="utecha-ii-4-strach" />
+
+Proto podle Boëthia nemůže pravé štěstí stát na ničem, co přichází zvenku. Musí to být něco, co ti nikdo nevezme.
+
+Aristotelés by s ním nesouhlasil: k dobrému životu podle něj patří i přátelé a prostředky. Boëthius to psal ve vězení, kde o všechno z toho přišel. Jak by se ti dva přeli, si vyzkoušíš v kroku [Poslední zápas](/cesta/kde-je-stesti-kdyz-o-vsechno-prijdu/5/).
+
+*Je ve tvém životě něco, o co se nemusíš bát?*
+
+<MojeStanovisko client:visible id="boethius-strach" otazka="Musí se člověk bát o všechno, na čem mu záleží? Napiš jednu věc, o kterou přijít nemůžeš, nebo proč taková není." odkaz="/osobnost/boethius/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Etika">
+    <Fragment slot="titulek">Opilý, který neví <em>kudy domů.</em></Fragment>
+
+Proč lidé honí peníze nebo slávu, i když je to šťastnými nedělá? Filozofie v Útěše vyjmenuje pět cest, po kterých za štěstím chodí. Bohatství, pocty, moc, sláva a rozkoš. Lidé po nich bloudí jako opilý, který neví, kudy domů.
+
+Jsou tedy lidé hloupí, nebo zlí? Podle Boëthia ani jedno:
+
+<Citat id="utecha-iii-2-omyl" />
+
+Je to laskavý pohled na lidi. I ten, kdo honí lajky, chce podle Boëthia něco dobrého. Jen to hledá tam, kde to nenajde.
+
+*Kterou z pěti cest chodíš nejčastěji ty? Co na ní doopravdy hledáš?*
+
+<MojeStanovisko client:visible id="boethius-pet-cest" otazka="Vyber jednu z pěti cest: peníze, uznání, moc, sláva, nebo potěšení. Co na ní lidé doopravdy hledají? Najdou to tam?" odkaz="/osobnost/boethius/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="boethius-co-zbude" nazev="Co zbude" odkaz="/osobnost/boethius/#zkus-to-zit">
+
+Týden si každý večer zapiš jednu věc z toho dne, kterou ti nikdo nemůže vzít. Ne něco, co máš, ale něco, co jsi udělal, pochopil nebo pro koho jsi byl. V neděli si seznam přečti. Jak se liší od toho, co bys napsal o věcech, které vlastníš?
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/cesta/kde-je-stesti-kdyz-o-vsechno-prijdu/', nadtitulek: 'Cesta', text: 'Kde je štěstí, když o všechno přijdu?' },
+  { href: '/otazka/ma-zivot-smysl/', nadtitulek: 'Velká otázka 3', text: 'Má život smysl?' },
+  { href: '/otazka/proc-nas-neco-dojima/', nadtitulek: 'Velká otázka 10', text: 'Proč nás něco dojímá?' },
+  { href: '/osobnost/augustin/', nadtitulek: 'Portrét', text: 'Augustin: knihy, na které Boëthius navázal' },
+  { href: '/osobnost/aristoteles/', nadtitulek: 'Portrét', text: 'Aristotelés: logika, kterou Boëthius přeložil' },
+  { href: '/osobnost/hildegarda/', nadtitulek: 'Profil', text: 'Hildegarda z Bingenu' },
+  { href: '/obdobi/stredovek/', nadtitulek: 'Období 3', text: 'Středověk' },
+]} />

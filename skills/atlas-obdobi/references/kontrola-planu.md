@@ -28,11 +28,11 @@ Projdi seznam nad hotovým plánem. Každý bod plán buď splňuje, nebo z něj
 - [ ] Hlasy každé otázky po období jsou spočítané; nad sedm hlasů nebo přes tisíc let rozpětí kontroluje revize osu na 390 px.
 - [ ] Hlavičky profilů s mnoha otázkami a cestami (víc než pět tlačítek) má revize vyfotit na telefonu.
 
-### Rozpis aktivit a film
+### Rozpis aktivit
 - [ ] Plán má rozpis aktivit (`skills/atlas-obdobi/references/rozpis-aktivit.md`): u každého celku kostru a aktivity z katalogu podle toho, co cvičí; nehotový formát má krok K před cestou.
 - [ ] Žádné dvě cesty po sobě nemají stejnou kostru a období přinese aspoň dva formáty, které předchozí nemělo; jsou vypsané pod rozpisem.
 - [ ] V rozpisu každé cesty jsou aspoň čtyři druhy aktivit a hračka a žádný formát víc než dvakrát; sousední stránky osob se liší malou aktivitou.
-- [ ] Každý celek má film: návrh scény se zvratem v rozpisu, krok V mezi P6 a P8 a blok Video v P8, nejpozději v kroku před P10.
+- [ ] Plán nepočítá s novým filmem ani krokem V (`docs/rozhodnuti.md`, 9. 12. 2026).
 - [ ] Zadání každého celku předepisuje kontrolu kurikula (`skills/atlas-obdobi/references/kontrola-kurikula.md`) a tvar plánu celku: řádek kompetencí, společná aktivita, jádro a rozšíření, list pro učitele.
 
 ### Mapa, čas a data

@@ -55,6 +55,8 @@
 - { id: volsinii, nazev: Volsinie, kde: "ve Volsiniích", dobovy: Volsinii, dnes: "Bolsena, Itálie", souradnice: [11.99, 42.64] }
 - { id: milan, nazev: Milán, dobovy: Mediolanum, kde: "v Miláně", dnes: "Milán, Itálie", souradnice: [9.188, 45.464], pleiades: "383706" }
 - { id: ostia, nazev: Ostia, kde: "v Ostii", dnes: "Ostia Antica u Říma, Itálie", souradnice: [12.289, 41.754], pleiades: "422995" }
+- { id: ravenna, nazev: Ravenna, kde: "v Ravenně", dnes: "Ravenna, Itálie", souradnice: [12.199, 44.418] }
+- { id: pavia, nazev: Pavia, dobovy: Ticinum, kde: "u Pavie", dnes: "Pavia, Itálie", souradnice: [9.158, 45.185] }
 - { id: korsika, nazev: Korsika, kde: "na Korsice", dnes: "Korsika, Francie", souradnice: [9.10, 42.15], oblast: true }
 
 # Podunají
@@ -92,3 +94,26 @@
 # Čína (okno „Mezitím jinde“)
 - { id: zou, nazev: Zou, kde: "v Zou", dnes: "Cou-čcheng, Šan-tung, Čína", souradnice: [116.97, 35.40] }
 - { id: lu, nazev: Lu, kde: "v Lu", dnes: "Čchü-fu, Šan-tung, Čína", souradnice: [116.99, 35.60], oblast: true }
+
+# Porýní (celek 12, P7: Hildegarda z Bingenu)
+- { id: bermersheim, nazev: Bermersheim, kde: "v Bermersheimu", dnes: "Bermersheim vor der Höhe, Německo", souradnice: [8.214, 49.773] }
+- { id: disibodenberg, nazev: Disibodenberg, kde: "na Disibodenbergu", dnes: "Disibodenberg u Odernheimu, Německo", souradnice: [7.665, 49.776] }
+- { id: rupertsberg, nazev: Rupertsberg, kde: "na Rupertsbergu", dnes: "Bingen-Bingerbrück, Německo", souradnice: [7.897, 49.966] }
+
+# Celek 13, P7a (13. 12. 2026): Anselm, Tomáš Akvinský a Vilém Ockham. Souřadnice z Wikidat (P625), ověřeno 13. 12. 2026.
+- { id: aosta, nazev: Aosta, kde: "v Aostě", dnes: "Aosta, Itálie", souradnice: [7.321, 45.737] }
+- { id: bec, nazev: Bec, kde: "v Becu", dnes: "Le Bec-Hellouin, Francie", souradnice: [0.721, 49.232] }
+- { id: canterbury, nazev: Canterbury, kde: "v Canterbury", dnes: "Canterbury, Anglie", souradnice: [1.077, 51.278] }
+- { id: lyon, nazev: Lyon, kde: "v Lyonu", dnes: "Lyon, Francie", souradnice: [4.835, 45.767] }
+- { id: roccasecca, nazev: Roccasecca, kde: "v Roccasecce", dnes: "Roccasecca, Itálie", souradnice: [13.667, 41.55] }
+- { id: monte-cassino, nazev: Monte Cassino, kde: "na Monte Cassinu", dnes: "Cassino, Itálie", souradnice: [13.814, 41.49] }
+- { id: neapol, nazev: Neapol, kde: "v Neapoli", dnes: "Neapol, Itálie", souradnice: [14.249, 40.836] }
+- { id: kolin, nazev: Kolín, kde: "v Kolíně", dnes: "Kolín nad Rýnem, Německo", souradnice: [6.958, 50.942] }
+- { id: orvieto, nazev: Orvieto, kde: "v Orvietu", dnes: "Orvieto, Itálie", souradnice: [12.108, 42.718] }
+- { id: fossanova, nazev: Fossanova, kde: "ve Fossanově", dnes: "Fossanova u Priverna, Itálie", souradnice: [13.196, 41.438] }
+- { id: ockham, nazev: Ockham, kde: "v Ockhamu", dnes: "Ockham, Surrey, Anglie", souradnice: [-0.461, 51.298] }
+- { id: oxford, nazev: Oxford, kde: "v Oxfordu", dnes: "Oxford, Anglie", souradnice: [-1.258, 51.752] }
+- { id: londyn, nazev: Londýn, kde: "v Londýně", dnes: "Londýn, Anglie", souradnice: [-0.128, 51.507] }
+- { id: avignon, nazev: Avignon, kde: "v Avignonu", dnes: "Avignon, Francie", souradnice: [4.808, 43.949] }
+- { id: pisa, nazev: Pisa, kde: "v Pise", dnes: "Pisa, Itálie", souradnice: [10.4, 43.717] }
+- { id: mnichov, nazev: Mnichov, kde: "v Mnichově", dnes: "Mnichov, Německo", souradnice: [11.575, 48.138] }

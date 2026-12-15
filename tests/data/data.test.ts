@@ -43,13 +43,15 @@ describe('data atlasu', () => {
 
 describe('připsání citátů (Pravý, nebo podvržený?)', () => {
   const p = data.zdroje.pripsani;
-  // Osm z P6 a Prótagorás z revize R (cesta 1 potřebovala pravou větu člověka, kterého student potkal).
-  it('jich je pět až devět, z toho dvě až tři pravé', () => {
+  // Osm z P6 a Prótagorás z revize R (cesta 1 potřebovala pravou větu člověka, kterého student potkal);
+  // celek 13, P7a přidal dvojici o Ockhamově břitvě (pravá věta a zlidovělá). Připsání čtou jen bloky, ne náhodná hra:
+  // hlídá se, aby pravé věty nepřevážily nad podvrženými.
+  it('jich je pět až dvanáct, pravé aspoň dvě a nejvýš polovina', () => {
     expect(p.length).toBeGreaterThanOrEqual(5);
-    expect(p.length).toBeLessThanOrEqual(9);
+    expect(p.length).toBeLessThanOrEqual(12);
     const pravych = p.filter((x) => x.verdikt === 'rekl').length;
     expect(pravych).toBeGreaterThanOrEqual(2);
-    expect(pravych).toBeLessThanOrEqual(3);
+    expect(pravych).toBeLessThanOrEqual(p.length / 2);
   });
   it('každé má doklad, kde koluje, i původ s popisem', () => {
     for (const x of p) {

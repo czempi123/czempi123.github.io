@@ -13,6 +13,9 @@ const MEDAILONKY = (parse(readFileSync(join(import.meta.dirname, '../../src/data
   .filter((o) => o.medailonek)
   .map((o) => `/osobnost/${o.id}/`);
 const STRANKY = [...PROFILY, ...MEDAILONKY];
+// Stránky bez jediného vztahu v datech: Doba a lidé nemá koho odkázat. Hildegarda z Bingenu (celek 12, P7) zatím
+// vztah k nikomu nemá (podklady celek-12 › j); s prvním vztahem ze seznamu zmizí.
+const BEZ_VZTAHU = ['/osobnost/hildegarda/'];
 
 const jmeno = (page: Page, text: string) => page.locator('.doba__vztahy .lide__jmeno').filter({ hasText: new RegExp(`^${text}$`) });
 const vRetezu = (page: Page, text: string) => page.locator('.navazovali li > *').filter({ hasText: new RegExp(`^${text}$`) });
@@ -63,7 +66,8 @@ test('žádný odkaz v Době a lidech nevede na stránku, na které je, a každ�
   for (const profil of STRANKY) {
     await page.goto(profil);
     const hrefs = await page.locator('.doba a.jmeno-odkaz').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
-    expect(hrefs.length, profil).toBeGreaterThan(0);
+    if (BEZ_VZTAHU.includes(profil)) expect(hrefs.length, profil).toBe(0);
+    else expect(hrefs.length, profil).toBeGreaterThan(0);
     for (const h of hrefs) {
       expect(STRANKY, `${profil} → ${h}`).toContain(h);
       expect(h, profil).not.toBe(profil);

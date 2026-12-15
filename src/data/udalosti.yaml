@@ -34,7 +34,12 @@
 - { id: hidzra, nazev: "Hidžra: Muhammad odchází z Mekky do Medíny", od: 622, obdobi: [3], misto: medina, druh: kotva, zdroj: britannica-hijrah }
 - { id: korunovace-karla, nazev: Korunovace Karla Velikého císařem, od: 800, obdobi: [3], misto: rim, druh: kotva, zdroj: britannica-leo-iii }
 - { id: dum-moudrosti, nazev: Dům moudrosti v Bagdádu, od: 813, do: 833, obdobi: [3], druh: kotva, zdroj: britannica-bayt-al-hikmah }
+- { id: boethius-poprava, nazev: Boëthius popraven u Pavie, od: 525, obdobi: [3], misto: pavia, osoby: [boethius], druh: zivot, zdroj: anonymus-valesianus }
 - { id: velke-schizma, nazev: Rozkol mezi západní a východní církví, od: 1054, obdobi: [3], misto: konstantinopol, druh: kotva, zdroj: vatican-1965 }
 - { id: prvni-univerzity, nazev: "První univerzity: Bologna, Paříž, Oxford", od: 1088, do: 1200, obdobi: [3], druh: kotva, zdroj: unibo-historie }
+- { id: rupertsberg-zalozen, nazev: Hildegarda zakládá klášter na Rupertsbergu, od: 1150, obdobi: [3], misto: rupertsberg, osoby: [hildegarda], druh: zivot, zdroj: vatikan-hildegarda }
+- { id: proslogion, nazev: Anselm píše v Becu Proslogion, od: 1077, do: 1078, obdobi: [3], misto: bec, osoby: [anselm], druh: zivot, zdroj: sep-anselm }
+- { id: tomas-slama, nazev: Tomáš Akvinský v Neapoli přestává psát, od: 1273, obdobi: [3], misto: neapol, osoby: [tomas-akvinsky], druh: zivot, zdroj: proces-1319 }
+- { id: ockham-utek, nazev: Ockham v noci utíká z Avignonu, od: 1328, obdobi: [3], misto: avignon, osoby: [ockham], druh: zivot, zdroj: sep-ockham }
 - { id: krizove-vypravy, nazev: Křížové výpravy, od: 1095, do: 1291, obdobi: [3], druh: kotva, zdroj: britannica-crusades }
 - { id: cerna-smrt, nazev: Černá smrt v Evropě, od: 1347, do: 1351, obdobi: [3], druh: kotva, zdroj: britannica-black-death }

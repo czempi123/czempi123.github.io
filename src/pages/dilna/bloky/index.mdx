@@ -3,7 +3,7 @@ layout: ../../../layouts/Dilna.astro
 titulek: Bloky
 perex: Všech deset bloků, hry, hra na stránce osoby, trasy mini mapy, graf, čtrnáct kreseb s pohybem a film o dvou částech na jednom místě. Ve skutečném atlasu je najdeš v cestách „Kdy mám dobrý důvod věřit?“ a „Kolik je dost?“ a u Sókrata. Návrat nabízí deník pár dní po dokončení cesty.
 ---
-import { Pribeh, Volba, Odkryj, Roztrid, ZmenJednuVec, Spor, KdoZilDriv, SlozArgument, SeradNaOse, KdoToRekl, TipniSi, KdeToBylo, DoplnCitat, Pary, PravyNeboPodvrzeny, NajdiSlabeMisto, KdoByToRekl, DoHodiny, Navrat, Jeskyne, JeskyneVen, Saty, StejnyVitr, DvePulky, KolikJeDost, ZdvojCtverec, KdeJeStred, Zrcadlo, Lod, TretiCara, PresypaciHodiny, Maska, Video, Uryvek, Retez, CestaKnihy, Minuta } from '../../../components/bloky';
+import { Pribeh, Volba, Odkryj, Roztrid, ZmenJednuVec, Spor, KdoZilDriv, SlozArgument, SeradNaOse, KdoToRekl, TipniSi, KdeToBylo, DoplnCitat, Pary, PravyNeboPodvrzeny, NajdiSlabeMisto, KdoByToRekl, DoHodiny, Navrat, Jeskyne, JeskyneVen, Saty, StejnyVitr, DvePulky, KolikJeDost, ZdvojCtverec, KdeJeStred, Zrcadlo, Lod, TretiCara, PresypaciHodiny, Maska, Video, Uryvek, Clanek, Dialog, Retez, Britva, KoloStesteny, CestaKnihy, Minuta } from '../../../components/bloky';
 import GrafKrivek from '../../../components/ui/GrafKrivek.astro';
 import HraOsoby from '../../../components/osobnost/HraOsoby.astro';
 import MiniMapa from '../../../components/osobnost/MiniMapa.astro';
@@ -47,6 +47,23 @@ Když se to Sókratés dozvěděl, nevěděl, co si s tím počít. O sobě věd
 <Uryvek id="augustin-uryvek-retez" />
 
 <Uryvek id="augustin-uryvek-ruka" />
+</section>
+
+<section class="ukazka" aria-labelledby="h-clanek">
+<h2 class="t-h2" id="h-clanek">Článek: námitka a odpověď</h2>
+
+<p class="ukazka__popis">Článek v pořadí Tomášovy Summy: otázka, námitky (jedna hlavní, ostatní na rozbalení), Naproti tomu, Odpovídám a odpovědi k námitkám. Student nejdřív vybere nebo napíše vlastní odpověď na hlavní námitku, pak odkryje Naproti tomu a Odpovídám a nakonec odpověď právě na svou námitku. Obě instance stojí na skutečných stránkách: <a href="/cesta/muze-rozum-dokazat-boha/4/">cesta Může rozum dokázat Boha?, krok 4</a> (a. 1) a <a href="/osobnost/tomas-akvinsky/#summa">portrét Tomáše Akvinského, kapitola Summa</a> (a. 3).</p>
+
+</section>
+
+<section class="ukazka" aria-labelledby="h-dialog">
+<h2 class="t-h2" id="h-dialog">Dialog</h2>
+
+<p class="ukazka__popis">Rozhovor napsaný předem. Filozofie se ptá, student odpovídá volbou, Filozofie reaguje podle volby a rozhovor se vrací do jedné linie; další replika přibude až po volbě. Do deníku jde jen označený uzel (tady „Co je člověk?“). Druhý rozhovor je závěr, který tu odpověď připomene. Ukázka z Boëthiovy Útěchy filozofií pro cestu 12.</p>
+
+<Dialog id="dilna-dialog" />
+
+<Dialog id="dilna-dialog-zaver" />
 </section>
 
 <section class="ukazka" aria-labelledby="h-odkryj">
@@ -102,6 +119,10 @@ Sókratés by se tě nejdřív zeptal, jestli ten člověk ví, kde jeho věděn
 <h2 class="t-h2" id="h-argument">Slož argument</h2>
 
 <SlozArgument id="dilna-sokrates-zemre" />
+
+<SlozArgument id="cesta9-buh" />
+
+<SlozArgument id="cesta9-ostrov" />
 </section>
 
 <section class="ukazka" aria-labelledby="h-serad">
@@ -262,6 +283,8 @@ U většiny lidí nálada s příjmem roste dál. Asi u pětiny lidí, těch nej
 
 <KolikJeDost />
 
+<Britva />
+
 <ZdvojCtverec />
 
 <KdeJeStred />
@@ -277,6 +300,8 @@ U většiny lidí nálada s příjmem roste dál. Asi u pětiny lidí, těch nej
 <Maska />
 
 <Retez />
+
+<KoloStesteny obdobi={3} />
 </section>
 
 <section class="ukazka" aria-labelledby="h-film">

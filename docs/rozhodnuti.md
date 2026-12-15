@@ -6,6 +6,15 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 14. 12. 2026: Portrét Tomáše Akvinského (celek-13, P7b)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Titulky kapitol jsou námitky „Zdá se, že…“, text kapitoly vypráví, co Tomáš udělal; skutečný článek je jen blok Článek (Summa I, q. 2, a. 3) | Forma portrétu podle života (pravidlo pestrosti 11); Tomášovi se nepřipisuje nic, co nenapsal |
+| Malá aktivita z dat Kdo žil dřív? Tomáš, nebo Ockham (námitka, které se dnes říká Ockhamova břitva), ne Dva životy | Dva životy stojí v Době a lidech na každé stránce samy; otázka navazuje na kapitolu Summa a odpověď překvapí |
+| Velké myšlenky z Výkladu Metafyziky III, l. 1 (uzel) a Summy proti pohanům I, 7 (pravda neodporuje pravdě), velký citát o soudci z téže lekce | Pět cest a Anselm × Tomáš nese cesta 9, etiku a svědomí celek 15, štěstí Boëthius (celek 12) |
+| Albertova věta o němém volovi jen nepřímo a s „vypráví se“ | Vilém z Tocca nečten (`docs/podklady/k-overeni.md` › Celek 13) |
+
 ## 12. 12. 2026: Minuta ve vzduchu a telefonní výřez středověku (celek 14, K2)
 
 | Rozhodnutí | Důvod |
@@ -24,6 +33,47 @@ Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `
 | Mapa bloku má vlastní výřez podle zastávek (`vyrezPodleMist`), ne výřez období | Na 390 px musí být vidět Paříž, Bagdád i Buchara (podklady celku 14, oddíl p) |
 | Popisek jen u běžící a příští zastávky, prošlá místa jsou tečky | Blízká města (Córdoba a Toledo, Alexandrie a Fustát) by se na telefonu překrývala |
 
+## 12. 12. 2026: Břitva a Slož argument s výměnou (celek-13, K2)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Břitva je kresba na rámu `Kresba.svelte`, ale s plátnem z HTML (nové pole `platno`) | Student klepe na předpoklady; v SVG s rolí obrázku by čtečka tlačítka neviděla. Rám (zastavení pohybu, text pod kresbou, přepínač) zůstal jeden |
+| Předpoklady jsou visačky z kartonu na provázcích (jazyk visaček činu), odříznuté leží dole a jdou vrátit | Klikatelné má vypadat klikatelně samo; vrácení dovolí zkoušet obě strany dvojice |
+| Ve třetím případě visí dvojice, která si odporuje (Bůh drží zákony × zákony prostě jsou); břitva uřízne kterýkoli, ale ne oba | Břitva řeže oběma směry a sama nerozhodne, co je navíc; hračka nesmí vyznít, že dokazuje, že Bůh není (podklady › l) |
+| Slož argument s ostrovem je druhá instance bloku s novým polem `vymena`, ne jiný blok | Druhá instance sama zvýraznit neumí; pole je malé, nepovinné a blok použije i další argument se stejnou stavbou |
+
+## 10. 12. 2026: Blok Článek (celek-13, K1)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Student na hlavní námitku nejdřív vybírá ze dvou až čtyř odpovědí; „Odpovím po svém“ s polem je jen jedna z možností | Pravidlo pestrosti 8: volba je hra a zpětná vazba může mířit na důvod; kdo chce psát, může |
+| Odkrývá se ve dvou krocích: s potvrzením odpovědi Naproti tomu a Odpovídám, pak odpovědi k námitkám a zpětná vazba | Student první a pořadí Summy; zpětná vazba až vedle Tomášovy odpovědi na tutéž námitku, aby šla porovnat |
+| Námitky i odpovědi k nim stojí vždy v původním pořadí; ty, na které student neodpovídá, jsou na místě zavřené | Pořadí je tvar článku; přeskládání by z něj udělalo jiný text |
+| Blok umí i tvar bez Odpovídám a bez odpovědí k námitkám, s vlastními nadpisy částí | Abelárdovo Ano a ne (celek 15) použije týž blok |
+
+## 10. 12. 2026: Dialog víc než dvakrát v cestě z rozhovoru (celek 12, O)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Cesta 12 má Dialog šestkrát. Výjimka z pravidla pestrosti 1 platí pro cestu, která vypráví rozhovor z pramene: každý Dialog dělá jinou práci a mezi Dialogy stojí aspoň dva jiné bloky. | Útěcha filozofií je rozhovor; revize R (`docs/revize/celek-12.md`, nález 2) prošla cestu jako student a nudu nenašla. Autor souhlasil s doporučením po R. |
+| Možnost „Šance začít něco jiného“ v kroku 7 cesty 12 má zastánce Aristotela (EN I, 10, 1101a1–6) místo protiargumentu. | Revize R, nález 1: student, který věří v nový začátek, má najít myslitele na své straně. |
+
+## 9. 12. 2026: Bez dalších filmů (celek 12, V)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Atlas další filmy nedostává; zůstává jen Augustinovy hrušky v cestě 10 (`film-0`). Ruší pravidlo z 28. 11. 2026, že film má každý celek, a filmy na stránkách osobností (`filmy-osobnosti`). Krok V se do plánů celků nedává. | Autor po zhlédnutí namluveného filmu Návštěva (celek 12): koncept se mu nelíbí. Film stojí den práce a výsledek nenese víc než text a Dialog. |
+| Kdyby se film někdy vrátil, vypravěč má svůj hlas a každá postava s přímou řečí svůj vlastní (autor 8. 12. 2026). | Rozhovor zní jako rozhovor; přímá řeč dál jen z pramene. |
+
+## 8. 12. 2026: Kolo Štěstěny a stránka jen s hlasy (celek 12, K2)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Kolo Štěstěny spojuje kolo (Útěcha II) a kruhy kolem středu (IV, 6) do jednoho kola s paprsky; text pod kresbou ve středu říká, že pro Boëthia je střed Bůh, a ptá se studenta | Podklady P6 › c a Pozor na kruhy: most je náš, ne Boëthiův, a kresba ho nesmí vydávat za jeho. |
+| Zastavená kresba i omezený pohyb ukážou tři postavičky na jednom paprsku se šipkami výkyvu; postavička studenta je barevná | Zastavená kresba kreslí obsah, ne okamžik smyčky; srovnání okraje, půle a středu nese myšlenku i bez pohybu. |
+| Stránka jen s hlasy se hlídá při sestavení: úvod otázkou, možnosti úvodního případu se zastánci, hlas jen pro lidi s vlastní stránkou | Plán středověku (bod 4): otázka 10 stojí bez cesty, takže nic jiného ji nedrží pohromadě. |
+| Otázka 10 stojí v K2 na své adrese se třemi hlasy, které v datech už jsou (Platón, Aristotelés, Augustin), a čtyřmi možnostmi; Boëthius, Hildegarda a pátá možnost přibudou v P8 | Šablona se tak zkouší na skutečné stránce se všemi návaznostmi (hlavičky profilů, osa, deník); do hlavní větve jde až schválený celek, takže pracovní znění studenti neuvidí. |
+
 ## 8. 12. 2026: Mapa při čtení u dalších osobností (mapa-pri-cteni)
 
 | Rozhodnutí | Důvod |
@@ -33,6 +83,15 @@ Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `
 | Přibližný rok kapitoly nese pole `priblizne: true`; lišta a popisek pak píšou „asi 345 př. n. l.“ jako jinde v atlasu | Rok z dat s `priblizne` nesmí na liště vypadat přesně |
 | Nálada stránky zůstává jen Augustinovi | Pokyn autora z 8. 12. (P7 celku 12) |
 | Na stránce s Mapou při čtení stojí poznámky pojmů jako lístky po klepnutí, ne rukou na pravém okraji (`src/scripts/pojmy.ts`) | Pravý okraj drží po celou dobu čtení lepkavá mapa a poznámky by ležely pod ní; citát rukou na okraji už stejně ustupuje doleva |
+
+## 7. 12. 2026: Blok Dialog (celek 12, K1)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Dialog je scénář napsaný předem, bez AI a bez pole na psaní; větvení na jednu úroveň s jedním doplňkem u volby a návratem do jedné linie | Podklady P6 (oddíl b, devět požadavků); AI chat s filozofy do atlasu zatím nepatří (`CLAUDE.md`). |
+| Nic se neukládá, ani stav bloku a aktivita; výslovně označený uzel (nejvýš jeden v bloku) jde do deníku jako zápis `dialog` | Většina uzlů je odpověď za vězně, ne za studenta, a některé jsou citlivé; závěr cesty potřebuje připomenout jen jednu odpověď. Rozhovor se proto po obnovení stránky začíná znovu. |
+| Přepis jako scénář hry na čistém listu: jméno mluvčího vlevo (pod 520 px nad replikou), student „Ty“ perem studenta, popis děje kurzívou | Mluvčí se pozná jménem, ne barvou; co student zvolí, je v atlasu vždy jeho perem. |
+| Kresba mezi uzly se neřeší slotem; krok se rozdělí na dva Dialogy s kresbou mezi nimi | Doporučení P6 (požadavek 9): jednodušší blok, stejný účinek. |
 
 ## 7. 12. 2026: Další krok v liště cesty (oprava-dal)
 
@@ -81,6 +140,7 @@ Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `
 | --- | --- |
 | Stránka osobnosti má volitelné pole `myslenka` (ústřední myšlenka jednou větou) a kapitola volitelná pole `misto` (id z `mista.yaml`, jedno z míst osoby), `rok` a `nalada` (0 světlá až 1 nejtemnější). Schéma je v `src/lib/osobnost-schema.ts`, hlídá ho `tests/data/osobnosti.test.ts` | Odpověď 3 po připomínkách (pole `myslenka`); Mapa při čtení a nálada stránky (K3) potřebují místo, rok a náladu kapitoly z dat, ne z textu |
 | Nálada je buď u všech kapitol stránky, nebo u žádné; místo kapitoly musí mít i rok | Nálada se mění plynule mezi kapitolami a lišta Mapy při čtení ukazuje místo s rokem |
+| Nálada stránky (tmavnutí papíru) zůstává jen u Augustina, kde nese jeho příběh; další profily ji nemají a jejich stránky nesou interaktivní prvky (bloky, kresby). Profily Boëthia a Hildegardy ji v P7 celku 12 dostaly a zase ztratily | Autor 8. 12. 2026 ve vlákně P7: tmavnutí mělo podpořit jediný příběh, jinde by se z něj stal efekt |
 | Augustinův portrét drží šest kapitol: obrat (Victorinus, úředníci v Trevíru) nese kapitola Zahrada, ne nová kapitola | Skill `atlas-osobnost`: portrét má 4 až 6 kapitol; oba příběhy se Augustin dozvěděl těsně před zahradou a Ponticianus přišel týž den |
 | Slova lidí, o kterých Augustin vypráví (Victorinus, úředník v Trevíru), a zosobněné hlasy zvyku jsou v portrétu nepřímou řečí, ne citátem | `CLAUDE.md` › přímá řeč jen jako citát z pramene; autorova připomínka 3. 12. (krátká slova postavy do věty, ne citát bokem) |
 

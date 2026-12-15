@@ -1,0 +1,24 @@
+# Dialog (celek 12, K1): ukázka závěrečného uzlu v dílně, krok 7 osnovy (podklady docs/podklady/celek-12.md › b).
+# Uzel připomene odpověď uloženou v bloku dilna-dialog (uzel „clovek“); bez ní řekne jen, na co se Filozofie ptala.
+# Návrat je citát č. 23 (Útěcha filozofií II, 8). Nic se neukládá.
+druh: dialog
+obdobi: 3
+zdroje: [boethius-utecha]
+scena: Venku se stmívá. Filozofie se vrací k tomu, čím rozhovor začal.
+otazka: Co je člověk, podruhé
+uzly:
+  - id: znovu
+    mluvci: Filozofie
+    pripomen:
+      blok: dilna-dialog
+      uvod: "Na začátku jsem se tě ptala, co je člověk. Odpověděl jsi:"
+      bez: Na začátku jsem se tě ptala, co je člověk.
+    replika: Odpověděl bys dnes jinak?
+    volby:
+      - text: Ano.
+        odpoved: Co se změnilo? Nemusíš to říkat nahlas. Stačí, když to víš ty.
+      - text: Ne.
+        odpoved: I to je odpověď. Nikoho nenutím. Jen se ptám dál.
+      - text: Nevím.
+        odpoved: To je poctivé. Na začátku jsi odpověď měl hned. Teď víš, že je těžší, než vypadala.
+    navrat: { text: "Tahle krutá Štěstěna ti ukázala, kdo jsou tví věrní přátelé… Našel jsi nejcennější druh bohatství: přátele.", misto: "Útěcha filozofií II, 8" }

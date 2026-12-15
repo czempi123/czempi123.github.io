@@ -1,0 +1,31 @@
+# Dialog · cesta 12 „Kde je štěstí, když o všechno přijdu?“, krok 1: Návštěva (podklady docs/podklady/celek-12.md › b,
+# Osnova scénáře Dialogu, krok 1; Útěcha filozofií I, 1–2). Citáty jen z tabulky míst (č. 7, 8, 9). Student je vězeň,
+# ne Boëthius. Nic se neukládá: na „Poznáváš mě?“ se dá odpovědět jen „nevím“, závěr se vrací k uzlu „clovek“ (krok 3).
+druh: dialog
+obdobi: 3
+zdroje: [boethius-utecha]
+scena: |-
+  Sedíš ve vězení a skládáš smutné verše. Ještě nedávno ti lidé říkali šťastný člověk.
+
+  Nad hlavou se ti zjeví žena, na kterou je nutné hledět s úctou. Nedá se říct, jak je vysoká. Šaty si utkala sama, jenže je má roztrhané: kdosi z nich urval, co mohl.
+otazka: Kdo k tobě přišel?
+uzly:
+  - id: navsteva
+    mluvci: Filozofie
+    scena: Vyžene od tvého lůžka Múzy, které ti diktují smutné verše, a posadí se na jeho kraj.
+    replika: { text: "Poznáváš mě? Proč mlčíš? Mlčíš studem, nebo úžasem?", misto: "Útěcha filozofií I, 2" }
+    volby:
+      - text: Nevím, kdo jsi.
+        odpoved: Zapomněl jsi. Na chvíli, ne napořád. Kdo pláče, nevidí přes slzy ani toho, koho zná nejdéle.
+        proc: Filozofie nemoc vězně pojmenuje jako krátké zapomnění na sebe (I, 2).
+      - text: Nech mě být. Chci být sám.
+        odpoved: Neodejdu. Verše, které teď skládáš, tvou bolest nehojí, jen ji krmí.
+        proc: Proto Filozofie vyhnala Múzy od lůžka (I, 1).
+      - text: Přišla jsi pozdě.
+        odpoved: Dala jsem ti zbraně, které by tě ubránily. Kdybys je neodhodil, stál bys teď jinde.
+        proc: Filozofie mu připomíná, co od ní kdysi dostal (I, 2).
+      - text: Mlčet
+        scena: Mlčíš.
+        predOdpovedi: Filozofie si sedne blíž a cípem šatu ti osuší oči plné slz.
+        odpoved: Poznáš mě. Jen musíš nejdřív vidět.
+    navrat: { text: "Je čas na lék, ne na nářek.", misto: "Útěcha filozofií I, 2" }

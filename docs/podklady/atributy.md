@@ -26,3 +26,29 @@ Každý návrh je jedna věc z příběhu, kterou lze nakreslit jednou čarou a 
 
 - **Kolize s tabulkou v design.md:** svitek už má Isokratés, proto u Cicerona tribuna. Démokritos a Lucretius se nesmějí plést: Démokritos dostává zrnka, Lucretius zrcadlo.
 - **Portréty a profily dalších období** (Augustin, Descartes, Kant… z tabulky v design.md už atribut mají) doplním spolu s jejich daty, až se budou zakládat v P9 a plánovat skillem `atlas-obdobi`.
+
+## Celek 12 (P7, 8. 12. 2026)
+
+Schváleno (Co rozhodnout po P7, souhlas s doporučením). P8 9. 12. 2026 dokreslil ikony `wheel` a `flames` do `docs/design/atributy-ikony.json`, atributy zapsal do `lide.yaml` a seznam čekajících v `src/lib/cekajici.ts` vyprázdnil.
+
+| Osobnost | Atribut | Proč (věta pro studenty) | Pramen | Ikona (klíč) |
+| --- | --- | --- | --- | --- |
+| Boëthius | kolo Štěstěny | V Útěše Štěstěna točí kolem a obrací nejnižší nahoru a nejvyšší dolů. | Útěcha filozofií II, 2 (`boethius-utecha`) | `wheel` (nová) |
+| Hildegarda z Bingenu | plameny vidění | Ve čtyřiceti třech letech měla vidění, které jí přikázalo zapsat, co vidí. | Kienzle 2026 (`kienzle-hildegarda`); iluminace Sciviasu | `flames` (nová) |
+
+- **Hildegarda: proč ne „zelenající se výhonek“.** Slovo viriditas jsem v přečtených zdrojích nedoložil (Vatikán i Kienzle mluví o vidění a harmonii), a ikonu `sprout` už atlas má. Záloha: „souzvučná duše“ (dopis z Mohuče, 221C) s ikonou struny.
+- **Boëthius má na desce iluminaci** (`boethius-filozofie-bsb`), atribut se tedy ukáže jen na mapě, v razítku a v kartách. Hildegarda obraz na desce nemá: iluminace Sciviasu stojí v kapitole o vidění.
+
+## Celek 13 (P7a, 13. 12. 2026)
+
+Čeká na schválení (`src/lib/cekajici.ts`). Ikony v `docs/design/atributy-ikony.json` zatím nejsou: všechny tři jsou nové a dokreslí je krok se skillem `atlas-komponenta` po schválení (jako `wheel` a `flames` v celku 12). Do té doby mají Anselm a Ockham na desce minci bez atributu.
+
+| Osobnost | Atribut | Proč (věta pro studenty) | Pramen | Ikona (klíč) |
+| --- | --- | --- | --- | --- |
+| Anselm z Canterbury | rozbité tabulky | Vypráví se, že druhý zápis jeho důkazu našli ráno na podlaze, vosk rozházený po kouscích. | Eadmer, Vita Anselmi I, 19 (`eadmer-rule`) | `tablets` (nová) |
+| Tomáš Akvinský | sláma | Na konci života přestal psát: všechno, co napsal, mu prý připadalo jako sláma. | proces 1319, odst. 79 (`proces-1319`) | `straw` (nová) |
+| Vilém Ockham | břitva | Z každého vysvětlení odřezával všechno, co k němu nebylo potřeba. | Summa logiky I, 12 (`ockham-summa-logicae`) | `razor` (nová) |
+
+- **Ockham: proč v datech nestojí břitva.** Atribut břitvu nese, a tak věta `proc` v `lide.yaml` mluví o znameních (pravidlo „proč neopakuje atribut“, `skills/atlas-data/references/caste-pasti.md`).
+- **Tomáš: proč ne „němý vůl“.** Přezdívka stojí jen na Vilémovi z Tocca, jehož text P6 neotevřel (podklady › c, 7); sláma má svědectví pod přísahou. Rozhodne P7b s portrétem; atribut se dá vyměnit.
+- **Anselm: záloha** „ostrov“ (Gaunilova námitka, kterou chtěl opisovat s knížkou), kdyby tabulky jako tradovaný příběh na desce vadily.

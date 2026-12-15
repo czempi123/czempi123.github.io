@@ -1,0 +1,24 @@
+# Dialog · cesta 12, krok 4 (druhá část, po kresbě): Je pro tebe něco cennějšího než ty sám? (podklady celek-12 › b,
+# Osnova, uzel 4.2; Útěcha II, 4, č. 20 a 21; II, 8, č. 23). Citát č. 20 (utecha-ii-4-v-sobe) smí cesta jednou: stojí tu
+# jako návrat; podruhé ho nese hlas Boëthia na otázce 3. Odpověď b) nesmí z lidí udělat Štěstěnin majetek.
+druh: dialog
+obdobi: 3
+zdroje: [boethius-utecha]
+otazka: Co ti nikdo nevezme?
+uzly:
+  - id: v-sobe
+    mluvci: Filozofie
+    replika: Je pro tebe něco cennějšího než ty sám?
+    volby:
+      - text: Nic.
+        odpoved: Pak máš něco, co ti Štěstěna vzít nemůže. Jen to musíš mít ve své moci.
+        proc: Tak odpovídá Filozofie vězni ve II, 4.
+      - text: Lidi, které mám rád.
+        odpoved: Lásku k nim máš v sobě, i když se kolo točí. Tu ti Štěstěna nevezme.
+        proc: Blízké staví Filozofie nad vlastní život (II, 4) a přátele nad všechno bohatství (II, 8).
+      - text: Moje budoucnost.
+        odpoved: Budoucnost ještě nemáš. Kdo staví na tom, co může ztratit, musí se pořád bát.
+        proc: Strach patří ke každému štěstí, o které jde přijít (II, 4).
+      - text: Nevím.
+        odpoved: Tak hledej uvnitř, ne venku. Tam se lidé dívají nejméně.
+    navrat: { text: "Proč tedy, smrtelníci, hledáte venku štěstí, které máte v sobě?", misto: "Útěcha filozofií II, 4" }

@@ -150,7 +150,8 @@ export interface RozlozeniOsy {
   yTy: number;
   rad: number;
   mince: MinceOsy[];
-  znacky: { x: number; text: string }[];
+  /** `patro: 1`: popisek o řádek výš (úzká dlouhá osa, kde se rok př. n. l. vedle „1 n. l.“ nevejde) */
+  znacky: { x: number; text: string; patro?: 1 }[];
   /** „asi 1 850 let“ mezi zlomem a dneškem */
   doDneska: string;
 }
@@ -169,7 +170,7 @@ function krokZnacek(roky: number, delka: number, rozestup: number): number {
  * Sousední značka, jejíž popisek by se k jinému přiblížil na méně než šířku dvou písmen, odpadne; přelom
  * má přednost.
  */
-function znackyLet(od: number, do_: number, x: (a: number) => number, R: RozmeryOsy, konec: number): { x: number; text: string }[] {
+function znackyLet(od: number, do_: number, x: (a: number) => number, R: RozmeryOsy, konec: number): { x: number; text: string; patro?: 1 }[] {
   const krok = krokZnacek(do_ - od, konec - R.vlevo, R.pismo * 6);
   const prelom = od <= 0 && do_ >= 1;
   const roky: number[] = [];
@@ -221,7 +222,24 @@ function znackyLet(od: number, do_: number, x: (a: number) => number, R: Rozmery
       }
     }
   }
-  return popis(vybrane).map(({ x: zx, text }) => ({ x: zx, text }));
+  const hotove: { x: number; text: string; patro?: 1 }[] = popis(vybrane).map(({ x: zx, text }) => ({ x: zx, text }));
+  // Dlouhá osa na telefonu (Platón až Hildegarda, 427 př. n. l. – 1179, celek 12 P8): rok př. n. l. se vedle „1 n. l.“
+  // nevejde ani s menší mezerou. Nejstarší kulatá stovka př. n. l., jejíž popisek se vejde do kresby, jde o řádek výš;
+  // její dílek nesmí projít popiskem v dolním řádku.
+  if (prelom && !vybrane.some((r) => r < 0)) {
+    for (let c = Math.ceil(zAstro(od) / 100) * 100; c < 0; c += 100) {
+      if (naAstro(c) < od) continue;
+      const zx = x(naAstro(c));
+      const text = rokText(c);
+      const p = sirkaTextu(text, R.pismo) / 2;
+      const dilekVPopisku = hotove.some((z) => Math.abs(z.x - zx) < sirkaTextu(z.text, R.pismo) / 2 + 2);
+      if (zx - p >= 0 && zx + p <= konec && !dilekVPopisku) {
+        hotove.unshift({ x: zx, text, patro: 1 });
+        break;
+      }
+    }
+  }
+  return hotove;
 }
 
 /**
@@ -238,7 +256,9 @@ export function rozlozeniOsy(hlasy: HlasOsy[], sirka: SirkaOsy): RozlozeniOsy {
   const rozsah = Math.max(1, do_ - od);
   const x = (a: number) => R.vlevo + ((a - od) / rozsah) * (konec - R.vlevo);
 
-  const yOsa = 30;
+  const znacky = znackyLet(od, do_, x, R, konec);
+  // Popisek o řádek výš posune osu i všechno pod ní dolů.
+  const yOsa = 30 + (znacky.some((z) => z.patro) ? R.pismo + 4 : 0);
   const yRady = yOsa + 14;
   const vyskaRady = 2 * R.r + 18 + (R.popisky ? R.pismo + 6 : 0);
 
@@ -296,7 +316,7 @@ export function rozlozeniOsy(hlasy: HlasOsy[], sirka: SirkaOsy): RozlozeniOsy {
     yTy,
     rad,
     mince: vPoradi,
-    znacky: znackyLet(od, do_, x, R, konec),
+    znacky,
     doDneska: dd ? `${dd.asi ? `asi${NBSP}` : ''}${let_(dd.let)}` : '',
   };
 }

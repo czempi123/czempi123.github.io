@@ -10,9 +10,9 @@ Celek 14 staví novou cestu 36 (`docs/architektura.md`, Katalog cest; schválen�
 | --- | --- | --- | --- |
 | P6 | Podklady: Averroes (chalífova otázka, komentáře k Aristotelovi, Rozhodné pojednání, spálené knihy a vyhnanství 1195), al-Ghazálí (Nesoudržnost filozofů, tři body, krize v Bagdádu 1095, Vysvobození z bludu), Averroes (Nesoudržnost Nesoudržnosti), Maimonides (Průvodce zbloudilých II, 25, negativní teologie, Córdoba, Fez, Fustát), Avicenna (létající člověk, nutně jsoucí, al-Fárábího knížka), al-Fárábí; Dva životy Averroa a Maimonida, Cesta knihy (zastávky s roky), data, místa, vztahy, hlasy otázek 5, 7 a 9, současný případ, zastánci, návrh cesty, profilů a pokusu, kontrola kurikula | Opus 5.5 · high s vyhledáváním, skill `atlas-overeni` | hotovo 12. 12. 2026 (`docs/podklady/celek-14.md`, `-data.md`, `-navrh.md`) |
 | P6N | Islám: podklady a text stránky tradice `/nabozenstvi/islam/` (Korán, pět pilířů, sunnité a šíité, hidžra 622 jako kotva) čtený očima věřícího muslima i nevěřícího; doplnění judaismu o Maimonida (text, odkazy doplní P7a) | Opus 5.5 · high s vyhledáváním, skilly `atlas-overeni` a `atlas-psani` | hotovo 12. 12. 2026 (`docs/podklady/islam.md`, `/nabozenstvi/islam/`) |
-| K1 | Blok Cesta knihy: student táhne Aristotelovy spisy po mapě z Athén přes Bagdád a Córdobu do Paříže; na každé zastávce kdo knihu četl, přeložil nebo spálil a co se s otázkou stalo. Na mapě atlasu (`src/lib/mapa.ts`), s ovládáním klávesnicí a variantou bez tažení; dílna, testy, snímky 390 a 1440 px ve světlém i tmavém režimu | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | hotovo 12. 12. 2026 (dílna `/dilna/bloky/#cesta-knihy`, oddíl Po K1) |
+| K1 | Blok Cesta knihy: student táhne Aristotelovy spisy po mapě z Athén přes Bagdád a Córdobu do Paříže; na každé zastávce kdo knihu četl, přeložil nebo spálil a co se s otázkou stalo. Na mapě atlasu (`src/lib/mapa.ts`), s ovládáním klávesnicí a variantou bez tažení; dílna, testy, snímky 390 a 1440 px ve světlém i tmavém režimu | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | hotovo 12. 12. 2026 (dílna `/dilna/bloky/#cesta-knihy`, Po K1 v `celek-14-po-krocich.md`) |
 | K2 | Minuta s časovačem pro pokus Létající člověk (zavři oči, odečítání jde zastavit, po zastavení ukáže stav omezeného pohybu; autor ji vidí dřív, než je hotová); výřez mapy období 3 pro telefon s východem (Bagdád, Hamadán, Isfahán, Tús, Buchara; bod 6 plánu období) | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | hotovo 12. 12. 2026 (dílna `/dilna/bloky/#minuta-ve-vzduchu`, oddíl Po K2) |
-| Sloučení | Hlavní větev do `celek-14` po uzavření celku 13 (Tomáš v datech, stránka otázky 9, Článek, Břitva; v ní už celek 12) | Opus 5.5 · medium | čeká na uzavření celku 13 |
+| Sloučení | Hlavní větev do `celek-14` po uzavření celku 13 (Tomáš v datech, stránka otázky 9, Článek, Břitva; v ní už celek 12) | Opus 5.5 · medium | hotovo 15. 12. 2026 (oddíl Po Sloučení) |
 | P7a | Pět lidí do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi: [islam]` a `[judaismus]`), medailonky al-Ghazálího a al-Fárábího, profil Avicenny, pokus Létající člověk, odkazy z islámu a judaismu; celé `npm test` hned po přidání lidí | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | čeká |
 | P7b | Profily Averroa a Maimonida s Dvěma životy a Mapou při čtení; chalífova otázka v profilu Averroa kratší s odkazem na cestu | Opus 5.5 · high se skilly `atlas-osobnost` a `atlas-psani` | čeká |
 | P8 | Cesta 36 s Cestou knihy, třemi čteními jedné věty (Roztřiď) a Sporem Averroes × al-Ghazálí; směr islámská filozofie; hlasy Avicenny na otázce 5, Averroa a al-Ghazálího na otázce 7, Avicenny a Maimonida na otázce 9 (bod 2); stránka období (Córdoba s Averroem v Mapě a čase); list pro učitele; celé `npm test` po hlasech | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | čeká |
@@ -140,29 +140,6 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 6 ne.
    Odpověď:
 
 
-## Po P6 (12. 12. 2026)
-
-**Hotovo.** Podkladový list ve třech částech pod 35 kB: `docs/podklady/celek-14.md` (pět osob, příběhy, citáty, rozpory), `docs/podklady/celek-14-data.md` (Cesta knihy s deseti zastávkami a daty bloku, rozcestník islámu, hlasy na otázkách 5, 7 a 9, vztahy, patnáct nových míst, záznamy pěti osob, prameny) a `docs/podklady/celek-14-navrh.md` (případy, zastánci, návrh cesty 36 po krocích s kontrolou pravidel pestrosti, profily, medailonky, směr, pokus, obrázky, kurikulum, čtení očima čtyř tradic, oddíl 8). Odpovědi 1 až 5 v plánu zůstaly prázdné, takže platí doporučení; u obrázků nic nestaženo.
-
-**Ověřeno v pramenech** (v překladech, převody vlastní): chalífova otázka u al-Marrákušího (francouzský překlad 1893), Rozhodné pojednání (Hourani), Nesoudržnost Nesoudržnosti s textem al-Ghazálího (Van den Bergh), Vysvobození z bludu (Watt), Průvodce zbloudilých (Friedländer), Avicennova autobiografie (Arberry) a Létající člověk z Knihy duše I, 1 (Adamson a Benevich). Životopisy z hesel SEP čtených celých.
-
-**Nad čím jsem váhal.**
-- **Kdo vypráví chalífovu otázku.** Není to anonymní tradice: Averroes ji sám vyprávěl žákovi a ten al-Marrákušímu. Doporučuji „Averroes sám později vyprávěl…“. Rok v prameni není; „kolem roku 1169“ je z EI² přes Wikipedii.
-- **Dvě krize al-Ghazálího.** Plán měl „krizi pochybnosti v Bagdádu 1095“. Prameny mají dvě různé: dvouměsíční skepsi dřív a bez místa a krizi 1095, kdy mu „vyschl jazyk“ a odešel z Bagdádu z mravních důvodů. Medailonek je nesmí slít.
-- **Spor o příčinách, ne o věčnosti.** Věčnost světa nese Roztřiď (krok 4); Spor jsem dal na bavlnu a oheň, protože vede rovnou k hodině biologie z případu a obě strany mají silnou verzi doslova v pramenu.
-- **Závěr jako dopis.** Maimonides psal Průvodce jako dopisy zmatenému žákovi; forma dopis zatím v žádné cestě není.
-- **Tomáš a Maimonides** jako `polemika`, ne `vliv-textem`: Summa I, q. 13, a. 2 Maimonidův výklad jmen Boha cituje a odmítá.
-
-**Co šlo jinak.** Al-Fárábí mohl zůstat jen v textu (jediné, co mu Avicenna výslovně dluží, je jedna knížka); nechal jsem ho jako medailonek podle odpovědi 4. Cestu knihy jde zkrátit na osm zastávek vynecháním Alexandrie a druhé Paříže.
-
-## Po P6N (12. 12. 2026)
-
-**Hotovo.** Podklady `docs/podklady/islam.md`; stránka `/nabozenstvi/islam/` (scéna v jeskyni Hirá podle Buchárího 3, Volba `islam-chadidza` o důvěře ke člověku, citát Chadídži, oddíly Korán, Odchod do Medíny, Pět pilířů, Kdo po prorokovi?, Víra a filozofie, Lidé v atlasu prázdné do P7a, mapka Mekka a Medína); Maimonides v judaismu (Córdoba, almohadští vládci, Fez, Fustát, Mišne tora, Průvodce); kotva `hidzra` 622; místa `mekka`, `medina`; prameny a čtyři citáty v `zdroje.yaml` (Korán v překladu I. Hrbka z Tanzil.net). Prameny a citáty se omylem dostaly do commitu K1 (souběžná práce v jednom worktree). Testy: `tests/data` a `nove-stranky.spec.ts` (75) prošly, počet kotev období 3 na stránce středověku je teď 9. Snímky 390 a 1440 px ve světlém i tmavém režimu prohlédnuty: scéna, Volba, citáty i mapka Mekka a Medína sedí; mini-mapa je blízký výřez Hidžázu s pobřežím.
-
-**Na později:** Bagdád a Córdobu do `mista` stránky islám přidá P7a (místa už jsou v datech z K1), stejně jako Córdobu a Fustát u judaismu a odkaz na Maimonida.
-
-**Nad čím jsem váhal.** Britannicu nepustí curl ani WebFetch; četl jsem ji ve vestavěném prohlížeči. Volba po scéně je otázka důvěry, ne víry v anděla. Šaháda je vlastní převod podle Britanniky. Prorok Muhammad (ne Mohamed); Varakova slova jen nepřímo. Medínské židovské kmeny jsem na stránku nedal (dohoda jen „s místními rody“): R by měla posoudit, jestli to není zamlčení.
-
 ## Co rozhodnout po P6
 
 Prázdná odpověď znamená souhlas s doporučením. U bodu 1 ne.
@@ -184,21 +161,6 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 1 ne.
 8. **Medínské židovské kmeny na stránce islám** (Po P6N). Autor 13. 12. 2026: ano, jednou věcnou větou v oddílu Odchod do Medíny (v Medíně žily i židovské kmeny, dohoda platila i pro ně, vztahy se později rozpadly ve spor); podrobnosti do listu pro učitele. Doplní P7a.
 9. **Volba `islam-chadidza` o důvěře** (podklady islám, bod 1). Autor 13. 12. 2026: nechat.
 
-## Po K1 (12. 12. 2026)
-
-**Hotovo.** Blok Cesta knihy (`src/components/bloky/CestaKnihy.astro`, ostrov `ostrovy/CestaKnihy.svelte`, logika `src/lib/cesta-knihy.ts`, výřez a texty pro sestavení `src/lib/cesta-knihy-mapa.ts`, schéma `BlokCestaKnihy` v `bloky-schema.ts`). Obsah `src/content/bloky/cesta-knihy.yaml`: deset zastávek z oddílu f podkladů, Fustát jako odbočka z Córdoby, věty prošly skillem `atlas-psani` (do 25 slov hlídá test). Student knihu táhne myší nebo prstem na zakroužkované příští město (puštěná vedle se vrátí), klepne na kroužek, nebo použije tlačítko Další zastávka; na mapě šipky a Enter, čtečka slyší „Zastávka 3 z 10: Bagdád, asi 830…“. Kniha letí obloukem (délka z tokenu `--d-kamera`), Zastavit pohyb ji nechá skákat, při omezeném pohybu skáče vždy. Výřez podle zastávek (`vyrezPodleMist` v `mapa.ts`, 1000 × 480), obrys pobřeží ve sdíleném `/podklad/<klíč>.svg`. Místa `bagdad`, `buchara`, `cordoba`, `fustat`, `toledo`, `pariz`; prameny zastávek v `zdroje.yaml`. Testy `tests/data/cesta-knihy.test.ts` a `tests/e2e/cesta-knihy.spec.ts` (obě šířky a oba režimy, axe, klávesnice, myš, dotyk přes CDP bez posunu stránky, let a jeho zastavení, obnovení, Začít znovu). Celé `npm test`: kontrola typů, vitest i sestavení čisté; v Playwrightu padá jen referenční snímek `video-390-den` (Augustinovy hrušky, blok K1 nemění; posoudí Sloučení).
-
-**Nad čím jsem váhal.**
-- **Co se ukládá.** Jen index zastávky, kam student došel (stav bloku bez zápisu do deníku); blok není mezi bloky s odpovědí, krok cesty na něj nečeká. Deset zastávek se nemá v hodině procházet znovu od Athén.
-- **Odbočka.** Kniha do Fustátu letí čárkovaně a z něj se vrací přes Córdobu do Toleda; ve Fustátu kniha opravdu byla (Maimonides ji četl), jen odtud nevedla dál na západ.
-- **Popisky jen u běžící a příští zastávky,** prošlá místa jsou tečky. Na telefonu by se jména u Córdoby a Toleda nebo Alexandrie a Fustátu přetahovala. Na konci cesty by šlo ukázat všechna jména aspoň na notebooku.
-- **Córdoba** má vlastní id `cordoba` vedle antické `corduba` (Seneca) na téže poloze, jak navrhly podklady.
-- **Přechod u SVG transformace.** Polohu kroužku a knihy nese atribut `transform`; globální pravidlo omezeného pohybu dává všemu přechod 0,01 ms a kroužek pak chvíli zůstal na staré zastávce pod knihou (klepnutí padlo na knihu). Skupiny `.cil`, `.ted` a `.kniha-obal` mají proto `transition-property: none`.
-- **K ověření** (blok proto zatím smí jen do dílny): zákaz 1210 v Paříži (heslo SEP Condemnation ho nemá, jen Wikipedie podle Granta) a Gerard z Cremony v Toledu asi 1175. P8 je ověří, nebo zastávky upraví, než blok dá do cesty.
-- **Na telefonu** je mapa asi 350 × 170 px; body, popisky a kniha se tam zvětší (`--mer`). Tažení je tam spíš hračka, hlavní je tlačítko.
-
-**Co šlo jinak.** Zastávky mohly být props v MDX; zvolil jsem YAML se schématem jako u ostatních bloků (kontrola míst, osob, pramenů a délky vět při sestavení). Osoby kromě Aristotela mají zatím jen `kdo`; až P7a přidá Avicennu, al-Ghazálího, Averroa a Maimonida do dat, stačí v YAML `kdo` vyměnit za `osoba`.
-
 ## Po K2 (12. 12. 2026)
 
 **Hotovo.** Minuta ve vzduchu (`src/components/bloky/Minuta.astro`, ostrov `ostrovy/Minuta.svelte` na rámu `Kresba.svelte`, logika a texty `src/lib/minuta.ts`, název v `src/lib/kresby.ts`), v MDX `<Minuta id="minuta-ve-vzduchu" />`. Avicennův člověk visí ve vzduchu s rukama a nohama od sebe a páskou přes oči. Začít minutu spustí odpočet, Zastavit a Pokračovat ho drží, Začít znovu vrátí celou minutu. Když minuta běží, člověk se jemně vznáší a kolem něj ubývá oblouk; zastavená minuta, omezený pohyb i sestavená stránka stojí v klidu a čas nese jen číslo (při omezeném pohybu oblouk vůbec není, minuta ale běží). Na konci zazní tichý tón (dodatek níž), člověk sundá pásku, plátno se projasní papírem období a pod kresbou je otázka „Co jsi celou tu dobu věděl jistě, i když jsi nic necítil?“, kterou má převzít Volba dalšího kroku pokusu (P7a). Čtečka slyší začátek, zastavení se zbývajícím časem a konec (text pod kresbou s `aria-live`), číslo má roli `timer` a samo se neohlašuje. Čas se počítá z okamžiku konce, takže sedí i po návratu do uspané záložky. Nic se neukládá.
@@ -218,16 +180,34 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 1 ne.
 
 **Co šlo jinak.** Délka minuty je vlastnost bloku (`delka`), takže by šla i půlminuta pro hodinu ve třídě; v pokusu zůstane minuta.
 
-## Zadání Sloučení
+## Po Sloučení (15. 12. 2026)
 
-Opus 5.5 · medium. Až bude celek 13 uzavřený a sloučený do hlavní větve (v hlavní větvi Tomáš v datech, stránka otázky 9, Článek, Břitva).
+**Hotovo.** Hlavní větev po uzavření celku 13 (`0dacf10`, v ní celky 12 a 13) sloučena do `celek-14`. Tomáš je v datech, stránka otázky 9, Článek, Dialog, Břitva i Kolo Štěstěny jsou v dílně vedle Cesty knihy a Minuty. Po P6, Po P6N a Po K1 přesunuty do `docs/plany/celek-14-po-krocich.md`, aby plán zůstal pod 35 kB.
+
+**Konflikty a jak jsem je vyřešil.**
+- `src/components/bloky/index.ts` (komentář s importy) a `src/pages/dilna/bloky/index.mdx` (import): seznam z hlavní větve a k němu `CestaKnihy, Minuta`.
+- `src/lib/bloky-schema.ts`: schémata `BlokClanek` a `BlokDialog` z hlavní větve, v unionu `Blok` navíc `BlokCestaKnihy`. `tests/data/bloky.test.ts`: seznam druhů s `cesta-knihy`, `clanek` i `dialog`.
+- `src/data/mista.yaml` se sloučil bez konfliktu, ale s dvojí `pariz` (K1 i celek 13 P7a, řádky shodné). Nechal jsem řádek celku 14 u Cesty knihy, řádek celku 13 smazal; id je stejné, odkazy přepisovat netřeba. `bagdad` a `cordoba` celek 13 nepřidal.
+- `src/data/zdroje.yaml`: `sep-anselm` z hlavní větve (novější ověření 13. 12.), za ním prameny Cesty knihy z K1. `udalosti.yaml` se sloučil sám, dvojí id žádné.
+- `tests/e2e/nove-stranky.spec.ts`: kotev středověku je 14 (8 + 2 celek 12 + 3 celek 13 + hidžra).
+- `docs/rozhodnuti.md`: záznamy obou stran podle data (Tomáš 14. 12., pak K2 a K1 celku 14, pak Břitva celku 13). `docs/plany/stredovek.md`: řádek celku 13 z hlavní větve, u celku 14 stav po Sloučení.
+
+**Testy.** `npm run build` čisté, `astro check` 0 chyb, vitest 2000 z 2000. Playwright po třetinách na portu 4371 (souběžně běželo Sloučení 1 celku 15): 1088 z 1093. Pět pádů bylo jen časování pod zátěží a samotné prošly: `sloz-argument.spec.ts:329` (animace karty v okně 200 ms), `cesta.spec.ts:49` cesta2 1440 px (hydratace nestihla 15 s) a tři testy `minuta.spec.ts` (odpočet o pár sekund napřed, oblouk 74 místo 75). Sloučení žádný z nich nemění. Referenční snímek `video-390-den`, který od K1 padal, teď prošel.
+
+## Zadání P7a: pět lidí v datech, medailonky, profil Avicenny, pokus Létající člověk
+
+Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani`. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas). Může běžet souběžně s kroky celku 15 v jeho worktree.
 
 ```text
-Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-14 (větev celek-14). Hlavní kopii /Users/vojtechczempka/Atlas ani jiné worktree neměň; nikdy nespouštěj git worktree prune. Úkol: krok Sloučení celku 14, hlavní větev do celek-14. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-14 (větev celek-14). Hlavní kopii /Users/vojtechczempka/Atlas ani jiné worktree neměň; nikdy nespouštěj git worktree prune. Git, npm a testy přes Desktop Commander. Úkol: krok P7a celku 14. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
 
-0. Ve worktree git status bez necommitnutých změn (jinak se zastav a napiš mi, čí změny tam jsou). Ověř, že v hlavní větvi je celek 13 (git log main, Tomáš v src/data/lide.yaml). Přečti CLAUDE.md, rozcestník docs/pouceni.md a v docs/plany/celek-14.md tabulku kroků, Proč v tomhle pořadí, Po P6N, Po K1 a Po K2.
-1. git merge main do celek-14. Konflikty řeš po souborech: src/data/mista.yaml (dvojí id, hlavně pariz, bagdad, cordoba: nech jedno, id z celku 14, odkazy celku 13 přepiš), src/data/zdroje.yaml a udalosti.yaml (obě strany zachovat, pořadí podle období), src/components/bloky/index.ts a tests/data/bloky.test.ts (obě registrace), tests/e2e/nove-stranky.spec.ts (počty kotev a oddílů sečíst podle dat).
-2. npm run build, pak celé npm test (port pro Playwright najdi volný přes lsof a dej ho do PW_PORT). Co spadne kvůli sloučení, oprav; co padá i v hlavní větvi, jen zapiš.
-3. Do plánu celku 14 oddíl Po Sloučení (konflikty a jak jsem je vyřešil), tabulka kroků: Sloučení hotovo s datem; zadání Sloučení přesuň do docs/archiv/zadani/celek-14.md. Commit sloučení česky. Na GitHub nic neposílej.
-4. Pak se zastav a napiš mi krátce, co se potkalo, a hotové zadání P7a s modelem a úsilím.
+0. Ve worktree git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skilly atlas-data, atlas-osobnost a atlas-psani s referencemi, v docs/plany/celek-14.md tabulku kroků, Obsah větve (Profily, Medailonky, Tradice, Pokus, Mapa, čas a data), Co rozhodnout po P6 (body 1, 6 a 8), Po K2 a Po Sloučení; v docs/plany/celek-14-po-krocich.md Po P6N › Na později a Po K1. Z podkladů docs/podklady/celek-14.md, -data.md (záznamy pěti osob, místa, vztahy) a -navrh.md (profily, medailonky, pokus, obrázky) jen oddíly, které krok potřebuje (nejdřív grep -n '^## '). Vzor: jeden profil z celku 13 (src/content/osobnosti/anselm.mdx) a jeden záznam s medailonek: true v lide.yaml (medailonek se skládá z dat).
+1. Data: Avicenna, al-Fárábí, al-Ghazálí, Averroes a Maimonides do src/data/lide.yaml (směr, nabozenstvi [islam] nebo [judaismus], věty kdo a proč, příznak medailonek), místa s rolí a časem do mista.yaml (Hamadán, Isfahán, Tús, Sevilla, Marrákeš, Lucena, Fez, Damašek… podle podkladů; Bagdád, Buchara, Córdoba, Fustát, Toledo a Paříž už v datech jsou, Paříž jen jednou), vztahy se zdrojem do vztahy.yaml včetně Avicenna → Tomáš a Maimonides → Tomáš (polemika, Summa I, q. 13, a. 2), citáty a prameny do zdroje.yaml, události ze životů do udalosti.yaml. Afšanu podle bodu 6 (sloučení s Bucharou v Přehrát život jen když test mini-mapy hlásí překryv). Hned potom npm run build a celé npm test po třetinách (awk 'NR%3==k' na seznam e2e souborů, v zsh pole F=($(...)), PW_PORT na volném portu přes lsof, PW_BEZ_BUILDU=1), stav hlas po každé třetině; noví lidé mění počty v e2e (hlavně stranky-osob, hodina, domu a nove-stranky).
+2. V src/content/bloky/cesta-knihy.yaml vyměň `kdo` za `osoba` u Avicenny, al-Fárábího, al-Ghazálího, Averroa a Maimonida; v tests/data/vyrez-obdobi.test.ts vezmi souřadnice Hamadánu, Isfahánu a Túsu z mista.yaml místo z podkladů.
+3. Medailonky al-Ghazálího a al-Fárábího z dat (dvě krize al-Ghazálího se nesmí slít; výrok o odpadlících jen „je podle něj nevěřící a odpadlík“, bod 2) a profil Avicenny (Létající člověk jako hlavní myšlenka s odkazem na pokus, malá aktivita z dat podle pravidla 4, bez nálady stránky).
+4. Pokus Létající člověk ze šablony pokusu s Minutou ve vzduchu (<Minuta id="minuta-ve-vzduchu" />) a hned po ní Volbou, která převezme otázku „Co jsi celou tu dobu věděl jistě, i když jsi nic necítil?“ (Po K2).
+5. Stránka islám: Lidé v atlasu z dat, Bagdád a Córdoba do míst, věta o medínských židovských kmenech v oddílu Odchod do Medíny (bod 8). Judaismus: Córdoba a Fustát do míst, odkaz na Maimonida.
+6. Obrázky podle bodu 1: Averroes z Liber de herbis (BnF), Avicenna z rukopisu Kánonu (Wellcome), autograf Maimonida jen při licenci podle LICENSE-OBSAH.md. Licenci každého souboru mi ukaž (odkaz na stránku souboru) a stáhni až po mém potvrzení na kartičce.
+7. Snímky nových stránek 390 a 1440 px ve světlém i tmavém režimu (node scripts/snimky-listy.mjs), prohlédni je sám. Celé npm test jednou před posledním commitem (po třetinách jako v bodě 1). Do plánu oddíl Po P7a (co je hotové, nad čím jsi váhal, co šlo jinak), tabulka: P7a hotovo s datem; zadání P7a přesuň do docs/archiv/zadani/celek-14.md; Po K2 přesuň do docs/plany/celek-14-po-krocich.md. Plán drž pod 35 kB. Commit česky. Na GitHub nic neposílej.
+8. Pak se zastav a napiš mi krátce, co je hotové, nad čím jsi váhal, otázky jako kartičky s možnostmi a doporučením, a hotové zadání P7b s modelem a úsilím.
 ```

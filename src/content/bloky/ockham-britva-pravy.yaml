@@ -1,0 +1,16 @@
+# Pravý, nebo podvržený? na profilu Ockhama (celek 13, P7a): malá aktivita z dat podle pravidla pestrosti 4 (slavná věta).
+# Dva záznamy pripsani ze zdroje.yaml: zlidovělá břitva, kterou Ockham nenapsal (Thorburn 1918, SEP 4.1), a jeho věta
+# ze Summy logiky I, 12. Původ a kde věta koluje skládá blok z dat.
+druh: pravy
+obdobi: 3
+nazev: Která břitva je Ockhamova?
+scena: "Ockham je dnes slavný hlavně jednou zásadou, které se říká břitva: z vysvětlení se má odříznout všechno, co není potřeba. Pod jeho jménem kolují dvě věty."
+otazka: "Kterou z těch dvou vět Ockham opravdu napsal?"
+karty:
+  - pripsani: britva-entia
+    odkud: "Učebnice · kapitola o vědě"
+    overeni: "Hledej větu v Ockhamových spisech, ne v knihách o něm: učebnice často opisují jedna od druhé."
+  - pripsani: britva-frustra
+    odkud: "Summa logiky · výpisky"
+    overeni: "Pravá věta má dílo a kapitolu, podle kterých ji najdeš v každém vydání."
+zdroje: [thorburn-1918, sep-ockham, ockham-summa-logicae]

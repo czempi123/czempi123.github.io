@@ -160,7 +160,7 @@ prameny:
   - { id: suda-epiktetos, druh: pramen, nazev: "Suda, heslo Epiktétos (epsilon 2424)", dilo: "Suda On Line, angl. překlad", url: "https://www.cs.uky.edu/~raphael/sol/sol-html/", overeno: 2026-10-02, poznamka: "Otrok Epafrodita; ochrnul na nohu „z revmatu“; žil v Níkopoli; prý až do vlády Marca Antonina (vydavatelé hesla to mají za sporné)." }
   - { id: long-epictetus-1877, druh: monografie, nazev: "Epictetus (úvod k překladu)", autor: "George Long", dilo: "The Discourses of Epictetus; with the Encheiridion and Fragments (1877), Wikisource", url: "https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments/Epictetus", overeno: 2026-10-02, poznamka: "Simplikios: Epiktétos byl slabého těla a chromý od mládí, neoženil se, ve stáří se ujal dítěte; Rozprav bylo osm knih, dochovaly se čtyři. Simplikia samotného jsem nečetl." }
   - { id: historia-augusta-marcus, druh: pramen, nazev: "Historia Augusta, Marcus Antoninus", dilo: "Scriptores Historiae Augustae, lat. D. Magie (PerseusDL)", url: "https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi2331/phi004/phi2331.phi004.perseus-lat2.xml", overeno: 2026-10-02, poznamka: "Pozdní sbírka životopisů, jen jako tradice. Narozen 26. dubna v Římě (1, 5); ve dvanácti filozofský plášť (2, 6); adopce a úlek (5, 1–6); povodeň Tibery (8, 4–5); mor a pohřby chudých (13, 3–6); dražba císařského majetku (17, 4–5; 21, 9); smrt syna Vera (21, 3–5); Cassius (24–26); smrt (28)." }
-  - { id: aristoteles-etika-stesti, druh: pramen, nazev: "Etika Nikomachova I, 8–10; IV, 5; VII, 13", autor: Aristotelés, dilo: "Ethica Nicomachea, řecky I. Bywater, angl. H. Rackham (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0086/tlg010/tlg0086.tlg010.perseus-grc2.xml", overeno: 2026-10-02, poznamka: "Blaženost potřebuje i vnější dobra (1099a31–b8); šťastný není chameleon, velké rány blaženost tísní, ale prosvítá v nich krása, švec a kůže, Priamos (1100b4–1101a8); kdo se nezlobí, když má, je považován za hlupáka, snášet urážky je otrocké (1125b31–1126a8); člověk lámaný kolem šťastný není (1153b17–21). 17. 11. 2026 (herna-v1, P6), řecky i anglicky znovu: 1099a31–b2 (bez prostředků nelze, nebo aspoň nesnadno, konat krásné věci; přátelé, bohatství a moc jako nástroje) a 1153b17–21 (kdo tvrdí, že dobrý člověk je šťastný i lámaný kolem, mluví naprázdno)." }
+  - { id: aristoteles-etika-stesti, druh: pramen, nazev: "Etika Nikomachova I, 8–10; IV, 5; VII, 13", autor: Aristotelés, dilo: "Ethica Nicomachea, řecky I. Bywater, angl. H. Rackham (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0086/tlg010/tlg0086.tlg010.perseus-grc2.xml", overeno: 2026-10-02, poznamka: "Blaženost potřebuje i vnější dobra (1099a31–b8); šťastný není chameleon, velké rány blaženost tísní, ale prosvítá v nich krása, švec a kůže, Priamos (1100b4–1101a8); kdo se nezlobí, když má, je považován za hlupáka, snášet urážky je otrocké (1125b31–1126a8); člověk lámaný kolem šťastný není (1153b17–21). 17. 11. 2026 (herna-v1, P6), řecky i anglicky znovu: 1099a31–b2 (bez prostředků nelze, nebo aspoň nesnadno, konat krásné věci; přátelé, bohatství a moc jako nástroje) a 1153b17–21 (kdo tvrdí, že dobrý člověk je šťastný i lámaný kolem, mluví naprázdno). 10. 12. 2026 (celek-12 O): 1101a1–6 řecky (Perseus) a anglicky (W. D. Ross): dobrý a rozumný člověk nese osudy důstojně a z toho, co má, dělá vždy to nejlepší, jako vojevůdce s vojskem, které má, a švec s kůží, kterou dostal." }
   - { id: aristoteles-etika-iii, druh: pramen, nazev: "Etika Nikomachova III, 1 a 5", autor: Aristotelés, dilo: "Ethica Nicomachea, řecky I. Bywater, angl. H. Rackham (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0086/tlg010/tlg0086.tlg010.perseus-grc2.xml", overeno: 2026-10-02, poznamka: "Nedobrovolné je, co se děje z donucení nebo z nevědomosti; náklad hozený do moře za bouře (1109b30–1110a19); dobrovolné má počátek v člověku, který zná okolnosti (1111a22–24); co je na nás konat, je na nás i nekonat (1113b6–14); povahu si děláme svými činy, kámen (1114a3–21); jsme spolupůvodci svých vlastností (1114b22–23)." }
   - { id: cicero-de-fato-perseus, druh: pramen, nazev: "O osudu 22–31 a 39–43", autor: Cicero, dilo: "De fato, lat. C. F. W. Müller (PerseusDL)", url: "https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0474/phi054/phi0474.phi054.perseus-lat2.xml", overeno: 2026-10-02, poznamka: "Epikúrova odchylka atomů proti nutnosti osudu, Démokritos nutnost přijal (22–23); Karneadés: epikurejci odchylku nepotřebují, pohyb vůle nemá vnější příčinu (23–25); líný argument a Chrýsippova odpověď (28–30); Karneadův argument proti osudu (31); Chrýsippos jako rozhodčí (39); válec a káča (41–43)." }
   - { id: cicero-de-finibus, druh: pramen, nazev: "O nejvyšším dobru a zlu III, 22 a 50–51; IV, 20 a 72", autor: Cicero, dilo: "De finibus bonorum et malorum, lat. Th. Schiche (PerseusDL)", url: "https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0474/phi048/phi0474.phi048.perseus-lat2.xml", overeno: 2026-10-02, poznamka: "Stoik Cato: lučištník má udělat všechno, aby mířil přesně, zásah je „k vybrání, ne k usilování“ (III, 22); věci, kterým se dává přednost (III, 50–51); Cicero proti stoikům: se staršími se shodují věcí, liší se slovy (IV, 72)." }
@@ -464,6 +464,10 @@ prameny:
   - { id: nasscal-pavel-seneca, druh: encyklopedie, nazev: "Epistles of Paul and Seneca", autor: "Chance Bonar", dilo: "e-Clavis: Christian Apocrypha (NASSCAL)", url: "https://www.nasscal.com/e-clavis-christian-apocrypha/epistles-of-paul-and-seneca/", overeno: 2026-11-17, poznamka: "Četl nástroj WebFetch, stránku jsem sám neviděl. Čtrnáct dopisů, osm pod Senekovým jménem Pavlovi a šest Pavlových Senekovi, poslaných pod cizím jménem (pseudonymously); první zmínka u Jeronýma (O slavných mužích 12), dále Augustin (List 153) a Pseudo-Linus; většina badatelů je klade do 4. století; za pravé platily až do renesance." }
   - { id: augustin-vyznani-ii, druh: pramen, nazev: "Vyznání II", autor: Augustin, dilo: "Confessiones II, latinsky (The Latin Library), angl. J. G. Pilkington (Nicene and Post-Nicene Fathers I/1, 1887; New Advent)", url: "https://www.thelatinlibrary.com/augustine/conf2.shtml", overeno: 2026-11-24, poznamka: "Četl jsem celou knihu latinsky a anglicky (film-0, P6; docs/podklady/film-0-hrusky.md). II, 3, 5 otec měšťan Thagaste, studia v Madauře a Kartágu; II, 3, 6 v šestnáctém roce (sexto et decimo anno) doma u rodičů bez školy; II, 4, 9 hrušeň u naší vinice, plody nelákaly vzhledem ani chutí, v hluboké noci po hrách venku, ohromné náklady, něco snědli, třeba jen pro prasata, lákalo to, co se nesmělo, měl dost lepších; II, 5, 11 i Catilina měl důvod; II, 6, 12 noční čin šestnáctého roku, otrhané zahodil; II, 6, 14 zmrzačená svoboda zajatce; II, 8, 16 a II, 9, 17 sám bych to neudělal, smích nad oklamanými majiteli, ‚eamus, faciamus‘ a stud nebýt nestoudný; II, 10, 18 uzel, který nerozplete. Český překlad (M. Levý, Kalich; M. Kyralová, P. Mareš a O. Koupil 2015; J. Šubrt, OIKOYMENH 2019) jsem neotevřel; převody vlastní." }
   - { id: augustin-vyznani, druh: pramen, nazev: "Vyznání I a III–XI", autor: Augustin, dilo: "Confessiones, latinsky (J. J. O'Donnell, The Latin Library), angl. J. G. Pilkington (New Advent)", url: "https://www.thelatinlibrary.com/augustine/conf.shtml", overeno: 2026-11-29, poznamka: "Celek 11, P6 (docs/podklady/celek-11.md › d). Zatím použito v blocích Úryvek s otázkou (K1): VIII, 5, 10 spoutaný ne cizím železem, ale vlastní železnou vůlí; ze zvrácené vůle touha, ze služby touze zvyk, ze zvyku bez odporu nutnost; dvě vůle, stará a nová; VIII, 5, 11 výmluva nevědomosti padla; VIII, 5, 12 ‚modo, ecce modo, sine paululum‘; VIII, 8, 20 vlasy, čelo, koleno: chtěl a udělal; VIII, 9, 21 mysl rozkáže tělu a to poslechne, sama sobě a vzpírá se; nechce celá, proto celá nerozkazuje; nemoc mysli. Portrét (P7, 2. 12. 2026): I, 1, 1 nepokojné srdce; III, 1, 1 příchod do Kartága; III, 4, 7–8 Hortensius v devatenáctém roce změnil, co cítil, nepřesvědčil ho styl, ale co kniha říká; III, 6, 10 manichejci „pravda, pravda“; III, 11, 19 a III, 12, 21 Monika pláče, biskup: nech ho tam, sám čtením přijde na blud, syn těchto slz nezahyne; IV, 1, 1 devět let u manichejců; V, 8, 15 lež matce, noc v kapli svatého Cypriána, odplutí; V, 13, 23 Milán, Ambrož; V, 14, 24 krásně a pravdivě; VI, 3, 3 Ambrož čte potichu; VI, 6, 9 opilý žebrák a chvalořeč na císaře; VI, 15, 25 žena poslaná zpět do Afriky, slib, srdce rozseknuté a krvácející; VIII, 8, 19 zahrada; VIII, 11, 27 spor mě samého proti mně samému; VIII, 12, 28–29 fíkovník, „proč ne hned“, dětský hlas ze sousedního domu „tolle lege“, Pavlův list; IX, 6, 14 křest; IX, 10, 23–24 okno v Ostii, dotkli se jí na okamžik; IX, 11, 27–28 horečka, devátý den, „nic není daleko od Boha“, 56. rok matky a 33. rok syna; XI, 14, 17 co je čas. Obrat (P9, 4. 12. 2026; podklady › l), čteny celé knihy V až VIII latinsky: V, 10, 18 nehřešíme my, ale jiná přirozenost v nás, lichotilo to pýše; VI, 11, 18–19 skoro třicet, v témže blátě, ‚cras inveniam‘, ale počkej, i tohle je sladké, místodržitelství, žena s penězi; VI, 12, 21 Alypius zrazuje od ženění, táhl jsem svůj řetěz a bál se vysvobození; VI, 13, 23 nevěsta, čeká se dva roky; VI, 14, 24 společný život deseti přátel ztroskotal na ženách; VII, 9, 13 a VII, 10, 16 knihy platoniků, neměnné světlo nad myslí; VII, 20, 26 a VII, 21, 27 vidět kam, ne kudy, vlast z lesnatého vrcholu; VIII, 2, 3–5 Simplicianus o Mariu Victorinovi: zdi dělají křesťany?, veřejné vyznání, ‚Victorinus, Victorinus‘; VIII, 5, 10 zahořel jsem, že ho napodobím; VIII, 6, 13–15 Ponticianus, Antonius, klášter u Milána, dva agentes in rebus v Trevíru, ‚amicus autem dei, si voluero, ecce nunc fio‘; VIII, 7, 16–18 před vlastní tváří, ‚da mihi castitatem … sed noli modo‘, skoro dvanáct let od Hortensia, výmluva nejistoty padla; VIII, 8, 19 nevzdělaní berou nebe, útěk do zahrady; VIII, 11, 26–27 staré radosti a zvyk: myslíš, že bez nich vydržíš?, zástupy těch, kdo to dokázali. Převody vlastní." }
+  - { id: anselm-proslogion, druh: pramen, nazev: "Proslogion, předmluva a 1–4", autor: Anselm z Canterbury, dilo: "Proslogion, latinsky (The Latin Library)", url: "https://www.thelatinlibrary.com/anselmproslogion.html", overeno: 2026-12-10, poznamka: "Celek 13, P6 (docs/podklady/celek-13.md › a). Předmluva: jediný argument, myšlenka se vnucuje, název Fides quaerens intellectum, Hugo z Lyonu. 1: credo ut intelligam. 2: aliquid quo nihil maius cogitari possit, malíř. 3: nelze myslet, že by nebyl. 4: i kdybych nechtěl věřit. Převody vlastní; česky L. Karfíková (Kalich 1990), nečteno. Použito v Slož argument cesta9-buh (K2)." }
+  - { id: anselm-gaunilo, druh: pramen, nazev: "Gaunilo, Za pošetilce 6, a Anselmova odpověď 1, 3 a 5", autor: "Gaunilo z Marmoutier; Anselm z Canterbury", dilo: "Liber pro insipiente; Responsio, latinsky PL 158 (Documenta Catholica Omnia), angl. S. N. Deane 1903 (Fordham)", url: "https://sourcebooks.fordham.edu/basis/anselm-gaunilo.asp", overeno: 2026-12-10, poznamka: "Celek 13, P6 (docs/podklady/celek-13.md › b). Gaunilo 6: ostrov lepší než všechny země (ne ‚nad který nelze myslet lepší‘). Anselm, Odpověď 3: sázka o ostrov; 5: rozdíl ve slovech; 1: co má části, začátek nebo konec, lze myslet jako nejsoucí. Převody vlastní. Použito v Slož argument cesta9-ostrov (K2)." }
+  - { id: ockham-summa-logicae, druh: pramen, nazev: "Summa logiky I, 12, 14 a 15", autor: Vilém Ockham, dilo: "Summa logicae (Opera philosophica I, Franciscan Institute 1974), angl. P. V. Spade (Logic Museum)", url: "https://logicmuseum.com/wiki/Authors/Ockham/Summa_Logicae/Book_I/Chapter_14", overeno: 2026-12-10, poznamka: "Celek 13, P6 (docs/podklady/celek-13-tomas-ockham.md › d). I, 12: Ockham cituje známou zásadu ‚Frustra fit per plura quod potest fieri per pauciora‘ a používá ji pro názor, že pojem je sám akt chápání. I, 14: každé obecné je jedna jednotlivá věc, obecné jen tím, že znamená mnohé; kouř a oheň, sten a bolest. I, 15: žádné obecné není podstata mimo mysl. Zlidovělá věta ‚Entia non sunt multiplicanda praeter necessitatem‘ u Ockhama není (SEP 4.1, Thorburn 1918). Převody vlastní. Použito v hračce Břitva (K2) a v profilu Ockhama (P7a)." }
+  - { id: tomas-summa-i-2, druh: pramen, nazev: "Summa teologická I, q. 2, a. 1–3", autor: Tomáš Akvinský, dilo: "Summa theologiae, latinsky (Leonina, Corpus Thomisticum), angl. Dominikánská provincie 1920 (New Advent)", url: "https://www.corpusthomisticum.org/sth1002.html", overeno: 2026-12-10, poznamka: "Celek 13, P6 (docs/podklady/celek-13-tomas-ockham.md › c). a. 1 celý (Damašský, Anselmova formule jako arg. 2, pravda; Naproti tomu Ž 52 Vulgáty, Ž 53, 2; Odpovídám: samo o sobě × pro nás, Boëthius De hebdomadibus, Bůh je své bytí; ad 1 Petr přichází; ad 2 někteří věřili, že Bůh je tělo; nelze dovodit, že je ve skutečnosti). a. 2 důkaz z účinků. a. 3 arg. 1 zlo, arg. 2 méně principů, Ex 3, 14, pět cest, ad 1 Augustin Enchiridion 11 a „hoc ergo ad infinitam Dei bonitatem pertinet, ut esse permittat mala, et ex eis eliciat bona“, ad 2 vyšší příčina. Převody vlastní a zkrácené v blocích Článek (cesta9-clanek, tomas-clanek; K1); český překlad olomouckých dominikánů (1937 n.) nečten." }
   - { id: sep-augustine, druh: encyklopedie, nazev: "Augustine of Hippo", autor: "Christian Tornau", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/augustine/", overeno: 2026-11-24, poznamka: "Rev. 26. 4. 2024, četl jsem text hesla (film-0, P6). 13. 11. 354 – 28. 8. 430; narozen v Thagaste v římské Africe (dnes Souk Ahras v Alžírsku); studia v Madauře a Kartágu; 391 kněz v Hippo Regiu (dnes Annaba), asi 396 biskup; Confessiones asi 396–400 (Toom 2020). Znovu čteno 2. 12. 2026 pro portrét (celek 11, P7): studia v Madauře a Kartágu měla otevřít kariéru ve státní správě; družka asi 14 let, syn Adeodatus; manicheismus devět let, dualistické náboženství; léto 386 se vzdal katedry i kariéry; Monika domlouvá výhodnou svatbu kvůli kariéře (Vyznání VI, 23); 5.1 Contra Academicos 386, nejstarší dochované dílo: po rozchodu s manichejci se rozhodl zdržet souhlasu (Vyznání V, 25), o skepticích věděl z Ciceronovy Academiky a Hortensia; jistota: co se mi zdá (bílé), formální a matematické struktury; 8 Boží obec: kritériem je správná, nebo špatná láska (XIV, 28), obě obce se v dějinách i v církvi mísí a rozliší je jen Bůh; 10 čas (Vyznání XI, 17–41): minulost už není, budoucnost ještě není, přítomnost nemá trvání; čas je přítomen jako vzpomínka, pozornost a očekávání, báseň nazpaměť, „roztažení duše“; 391 kněz v Hippo, podle všeho proti své vůli, asi 396 biskup; Possidius 28, 11: zemřel prý s Plótínovým slovem." }
   - { id: odonnell-augustine, druh: monografie, nazev: "Augustine", autor: "James J. O'Donnell", dilo: "Twayne 1985, kapitola 1, web Arizona State University", url: "https://www.asu.edu/lib/jod/twayne/aug1.html", overeno: 2026-11-29, poznamka: "Četl nástroj WebFetch (celek 11, P6). Kartágo asi v sedmnácti, učil v Thagaste asi v jednadvaceti, sedm let v Kartágu, Milán koncem 384, léto 386 vzdal se místa, zima v Cassiciacu, jaro 387 křest o Velikonocích, Monika zemřela v Ostii, 389 usazen v Thagaste, o dva roky později kněz v Hippo, 395 biskup po Valeriovi, 410 Alarich v Římě, léto 430 smrt při obléhání Vandaly." }
   - { id: augustin-bozi-obec, druh: pramen, nazev: "Boží obec IX, 4; XIV, 9 a 28; XIX, 4", autor: Augustin, dilo: "De civitate Dei, latinsky (vyd. B. Dombart a A. Kalb, The Latin Library)", url: "https://www.thelatinlibrary.com/augustine/civ14.shtml", overeno: 2026-11-29, poznamka: "Celek 11, P6. IX, 4: Gelliův příběh o stoikovi v bouři a Epiktétova kniha; dojmy nejsou v naší moci, souhlas ano. XIV, 9: apatheia patří až k životu bez hříchu. XIV, 28: dvě lásky vytvořily dvě obce; v nebeské si lidé slouží v lásce, ti, kdo vedou, radou, ti, kdo jsou vedeni, poslušností. XIX, 4: stoikové chtějí být blažení sami ze sebe. Převody vlastní." }
@@ -494,7 +498,7 @@ prameny:
   # Krajiny výřezu středověku (celek 11, P7; src/data/krajiny.yaml). Britannica nešla otevřít (403), proto hesla SEP.
   - { id: sep-ibn-rushd, druh: encyklopedie, nazev: "Ibn Rushd [Averroes]", autor: "Fouad Ben Ahmed", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/ibn-rushd/", overeno: 2026-12-02, poznamka: "Rev. 20. 8. 2025. Andaluský filozof, lékař a soudce (1126–1198), narozen v Córdobě v andaluské rodině; Almohadové v západním Maghrebu a Andalusii; vyhnanství v Luceně, smrt v Marrákeši. Pro popisek Al-Andalus." }
   - { id: sep-byzantine-philosophy, druh: encyklopedie, nazev: "Byzantine Philosophy", autor: "Katerina Ierodiakonou", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/byzantine-philosophy/", overeno: 2026-12-02, poznamka: "Filozofie v řečtině asi 730–1453, „raně byzantské“ období asi 330–730; Byzantská říše, císařské školy v Konstantinopoli. Pro popisek Byzantská říše." }
-  - { id: sep-anselm, druh: encyklopedie, nazev: "Saint Anselm", autor: "Thomas Williams", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/anselm/", overeno: 2026-12-02, poznamka: "Z Aosty přes Burgundsko a Francii do Normandie (Bec, 1059); 1093 arcibiskup canterburský, v čele anglické církve. Pro popisek Anglie." }
+  - { id: sep-anselm, druh: encyklopedie, nazev: "Saint Anselm", autor: "Thomas Williams", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/anselm/", overeno: 2026-12-13, poznamka: "Rev. 16. 7. 2023, četl jsem 1 Life and Works (2. 12. pro popisek Anglie, 10. a 13. 12. pro celek 13). 1033 u Aosty; ve třiadvaceti odešel, tři roky se toulal Burgundskem a Francií, 1059 Normandie, 1060 novic v Becu, 1063 převor, 1078 opat; Monologion 1075–76, Proslogion 1077–78; 1093 arcibiskup v Canterbury, Vilém Ryšavý nechal stolec neobsazený; 1097 do Říma bez svolení, král ho nepustil zpět, 1100 návrat; exil 1103–1107; † 21. 4. 1109." }
   # Cesta knihy (celek 14, K1; zastávky v docs/podklady/celek-14-data.md › f, ověřeno v P6). Poznámky doplní P7a
   # z míst, která použijí profily; tady jen to, co nesou zastávky bloku.
   - { id: sep-philoponus, druh: encyklopedie, nazev: "John Philoponus", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/philoponus/", overeno: 2026-12-12, poznamka: "Rev. 31. 1. 2026, přes WebFetch. Oddíl 3.1: roku 529, kdy Justinián ukončil pohanskou výuku filozofie v Athénách, vydal Filoponos podrobnou odpověď O věčnosti světa proti Proklovi; Proti Aristotelovi asi 530–534 (3.2)." }
@@ -505,6 +509,34 @@ prameny:
   - { id: marrakusi-mudzib, druh: pramen, nazev: "Kniha obdivuhodného (al-Mu'džib)", autor: "Abd al-Wáhid al-Marrákuší", dilo: "franc. E. Fagnan, Histoire des Almohades, Alžír 1893, s. 209–211", url: "https://archive.org/details/histoiredesalmo00margoog", overeno: 2026-12-12, poznamka: "P6 celku 14: chalífa Abú Jakúb Júsuf se Averroa zeptá, jestli je nebe věčné, nebo stvořené; Averroes se zalekne a zapírá, že by se filozofií zabýval. Vyprávěl to sám Averroes svému žákovi." }
   - { id: maimonides-pruvodce, druh: pramen, nazev: "Průvodce zbloudilých", autor: Maimonides, dilo: "angl. M. Friedländer (1904); česky Průvodce tápajících, přel. A. Kříž", url: "https://www.gutenberg.org/ebooks/73584", overeno: 2026-12-12, poznamka: "P6 celku 14, II, 25: věčnost světa nebyla dokázána, proto není důvod vykládat Písmo obrazně a stvoření se drží doslova." }
   - { id: sep-abelard, druh: encyklopedie, nazev: "Peter Abelard", autor: "Peter King", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/abelard/", overeno: 2026-12-02, poznamka: "Přednášel v Melunu a Corbeilu, do Paříže se vrátil mezi 1108 a 1113; z Francie odešel po odsouzení. Pro popisek Francie." }
+
+  # Celek 12, P7 (8. 12. 2026): Boëthius, Hildegarda z Bingenu a hlasy otázky 10 (docs/podklady/celek-12.md › a, b, e, f, j).
+  - { id: sep-boethius, druh: encyklopedie, nazev: "Boethius", autor: "John Marenbon", dilo: "Stanford Encyclopedia of Philosophy, rev. 14. 10. 2026", url: "https://plato.stanford.edu/entries/boethius/", overeno: 2026-12-07, poznamka: "Narozen c. 475–7 v římské aristokracii, zemřel 526?; Theodorich vládne Itálii z Ravenny; magister officiorum; obžaloba ze zrady a magie, popraven pravděpodobně 526; plán přeložit a vyložit celého Platóna a Aristotela (druhý komentář k O vyjadřování, c. 516), přeložil a vyložil hlavně Aristotelovu logiku; učebnice aritmetiky a hudby na začátku díla; teologická pojednání navazují na Augustina." }
+  - { id: boethius-utecha, druh: pramen, nazev: "Útěcha filozofií I–IV", autor: Boëthius, dilo: "De philosophiae consolatione, latinsky (Wikisource), angl. H. R. James (Project Gutenberg 14328)", url: "https://la.wikisource.org/wiki/De_philosophiae_consolatione", overeno: 2026-12-07, poznamka: "Místa v podkladovém listu celku 12, oddíl b (I, 1–6; II, 1–4 a 8; III, 2; IV, 6). 8. 12. 2026 (P7) znovu latinsky na Wikisource: I, 4 se postavil udavači Cyprianovi, aby Albina nestihl trest bez slyšení; skoro pět set mil daleko, němí a bez obhajoby, odsouzeni k smrti a ke ztrátě majetku pro horlivost pro senát; II, 3 v sirotčím věku ho vzali do péče přední mužové, den, kdy viděl oba syny zároveň jako konzuly a stál v cirku mezi nimi." }
+  - { id: boethius-musica, druh: pramen, nazev: "De institutione musica I, 1", autor: Boëthius, dilo: "latinsky, ed. G. Friedlein (Teubner 1867), Wikisource", url: "https://la.wikisource.org/wiki/De_musica_(Boethius,_ed._Friedlein)/Liber_primus", overeno: 2026-12-07, poznamka: "Nadpis: hudba je nám přirozeně vrozená a mravy šlechtí, nebo kazí; nic není tak vlastní lidství jako být povolen sladkými nápěvy a napnut opačnými; Pýthagorás a mladík z Tauromenia rozpálený frygickým nápěvem, změna nápěvu ho uklidní (s odkazem na Cicerona)." }
+  - { id: boethius-de-trinitate, druh: pramen, nazev: "O Trojici, úvodní dopis Symmachovi", autor: Boëthius, dilo: "Quomodo Trinitas unus Deus ac non tres dii, latinsky (Wikisource)", url: "https://la.wikisource.org/wiki/De_Trinitate_(Boethius)", overeno: 2026-12-08, poznamka: "Úvodní dopis tchánovi Symmachovi: ať posoudí, zda semena myšlenek ze spisů svatého Augustina přinesla v jeho práci nějaký plod („an ex beati Augustini scriptis semina rationum aliquos in nos uenientia fructus extulerint“). Opora vztahu Augustin → Boëthius." }
+  - { id: anonymus-valesianus, druh: pramen, nazev: "Anonymus Valesianus II, kap. 14", autor: "neznámý kronikář", dilo: "Chronica Theodericiana, latinsky (The Latin Library)", url: "https://www.thelatinlibrary.com/valesianus2.html", overeno: 2026-12-08, poznamka: "Cyprianus obviní Albina z dopisů císaři Justinovi; Boëthius před králem: Cypriánovo udání je falešné, ale jestli to Albinus udělal, udělal jsem to i já a celý senát (ověřeno latinsky 8. 12. 2026); falešní svědci; vazba v baptisteriu, rozsudek prefekta Eusebia v Ticinu bez slyšení; poprava v ager Calventianus u Pavie (způsob do studentského textu nepatří). Kronika je k Theodorichovi nepřátelská: do textu jen to, co potvrzuje i Útěcha." }
+  - { id: vatikan-hildegarda, druh: pramen, nazev: "Apoštolský list o prohlášení sv. Hildegardy učitelkou církve", autor: "Benedikt XVI.", dilo: "vatican.va, 7. 10. 2012", url: "https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20121007_ildegarda-bingen.html", overeno: 2026-12-07, poznamka: "Bermersheim u Alzey 1098; Disibodenberg, slib 1115; magistra kolem 1136; Evžen III. jí 1147 povolil psát a mluvit veřejně; Rupertsberg kolem 1150 s asi dvaceti sestrami; Eibingen 1165; Symphonia; Physica, Causae et curae; kázání v Kolíně, Trevíru, Lutychu, Mohuči, Metách, Bamberku a Würzburgu; smrt 17. 9. 1179 na Rupertsbergu; rozšíření kultu 10. 5. 2012, učitelka církve 7. 10. 2012." }
+  - { id: kienzle-hildegarda, druh: encyklopedie, nazev: "Born for such a time", autor: "Beverly Mayne Kienzle", dilo: "Christian History 161 (2026)", url: "https://christianhistoryinstitute.org/magazine/article/ch161-born-for-such-a-time", overeno: 2026-12-07, poznamka: "S Juttou ze Sponheimu zazděna v poustevně u Disibodenbergu 1. 11. 1112 ve 14 nebo 15 letech; 1136 magistra a převorka, ne abatyše; 1141 vidění ve 43 letech, Scivias asi po deseti letech; interdikt 1178–1179 zakázal svátosti a zpěv, zrušen krátce před smrtí." }
+  - { id: hildegarda-dopis-mohuc, druh: pramen, nazev: "Dopis prelátům z Mohuče (1178)", autor: "Hildegarda z Bingenu", dilo: "Epistola XLVII, Patrologia Latina 197, sl. 218C–222A (clerus.org)", url: "https://www.clerus.org/bibliaclerusonline/de/esl.htm", overeno: 2026-12-07, poznamka: "Pohřbený šlechtic se před smrtí smířil s církví (zpověď, pomazání, přijímání), odmítnutí exhumace; podle zákazu přestaly zpívat, oficium jen potichu čtou (219A, 219D); Adam měl před pádem hlas jako andělé, proroci vymysleli zpěvy a nástroje (220A–C); než zavřete ústa církvi, prozkoumejte důvody (221A); tělo je oděv duše s živým hlasem (221B); duše je souzvučná (221C)." }
+  - { id: morent-hildegarda-hudba, druh: monografie, nazev: "Hildegard of Bingen: On Music, Introduction", autor: "Stefan Morent", dilo: "Stanford University, Bartholomew project", url: "https://bartholomew.stanford.edu/onmusichildegard/introtext.html", overeno: 2026-12-07, poznamka: "Asi 80 zpěvů (Symphonia) a hudební hra Ordo virtutum; rukopisy Dendermonde a Riesenkodex ve Wiesbadenu; dopis prelátům 1178/79 o interdiktu." }
+  - { id: aristoteles-poetika, druh: pramen, nazev: "Poetika 6", autor: Aristotelés, dilo: "De arte poetica, řecky R. Kassel (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0086/tlg034", overeno: 2026-12-07, poznamka: "Tragédie soucitem a strachem dovádí k očištění od takových citů (1449b24–28)." }
+  - { id: aristoteles-politika-viii, druh: pramen, nazev: "Politika VIII, 5", autor: Aristotelés, dilo: "Politica, řecky W. D. Ross (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0086/tlg035", overeno: 2026-12-07, poznamka: "Olympovy písně uvádějí duši do nadšení; posluchači napodobení všichni soucítí (1340a8–13)." }
+  - { id: platon-ustava-iii-x-hudba, druh: pramen, nazev: "Ústava III, 401d a X, 605c–d", autor: Platón, dilo: "Respublica, řecky J. Burnet (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg030/tlg0059.tlg030.perseus-grc2.xml", overeno: 2026-12-07, poznamka: "Mluví Sókratés. Rytmus a harmonie pronikají nejhlouběji do nitra duše (401d); i ti nejlepší z nás se při Homérovi a tragédii poddají žalu hrdiny a chválí básníka, který je nejvíc rozruší (605c–d)." }
+  - { id: platon-symposion-211, druh: pramen, nazev: "Symposion 211d", autor: Platón, dilo: "Symposium, řecky J. Burnet (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg011/tlg0059.tlg011.perseus-grc2.xml", overeno: 2026-12-07, poznamka: "Sókratés vypráví, co ho učila Diotima: tady, když vůbec někde, stojí člověku za to žít, když hledí na krásu samu (211d)." }
+
+  # Celek 13, P7a (13. 12. 2026): Anselm, Tomáš, Ockham (docs/podklady/celek-13.md › a, celek-13-tomas-ockham.md › c, d).
+  - { id: iep-anselm, druh: encyklopedie, nazev: "Anselm of Canterbury", autor: "Gregory B. Sadler", dilo: Internet Encyclopedia of Philosophy, url: "https://iep.utm.edu/anselm/", overeno: 2026-12-13, poznamka: "Četl jsem text hesla (P6 10. 12., P7a 13. 12.). Místní opat ho jako mladého odmítl, odešel přes Alpy do Francie, Bec u Lanfranka; vlivy: Augustin (předmluva Monologionu), méně Boëthius (cituje ho, ale moc z něj nečerpá); 1097 znovu do Říma, král mu zakázal návrat; zemřel 1109. Gaunilo mnich z Marmoutier." }
+  - { id: eadmer-rule, druh: pramen, nazev: "Vita Anselmi I, 19", autor: Eadmer, dilo: "De vita et conversatione Anselmi, ed. M. Rule, Rolls Series 81 (1884), s. 333–334 (Internet Archive)", url: "https://archive.org/details/eadmerihistoria00eadmgoog", overeno: 2026-12-10, poznamka: "Celek 13, P6. Myšlenka bere jídlo i spánek, pokušení, noc při nočních hodinkách, dvoje tabulky, vosk na podlaze, pergamen; Anselm děkuje kritikovi a chce odpověď opisovat s knížkou. Předmluva vydavatele s. lxvi: 1104 Lyon u arcibiskupa Huga." }
+  - { id: sep-aquinas, druh: encyklopedie, nazev: "Thomas Aquinas", autor: "Robert Pasnau", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/aquinas/", overeno: 2026-12-13, poznamka: "Četl jsem text hesla, 1.1. Kolem 1225 u Akvina, nejmladší z nejméně devíti dětí, rodový hrad Roccasecca; Monte Cassino jako dítě; Neapol, dominikáni v devatenácti; rok v Roccasecce; tři roky Paříž; 1248 Kolín u Alberta; 1252 Paříž, 1256–1259 mistr; 1259 Itálie, nejdřív Orvieto, pak Řím; 1268 Paříž podruhé; Neapol, po roce a půl přestal psát, sláma; † 7. 3. 1274 Fossanova." }
+  - { id: iep-aquinas, druh: encyklopedie, nazev: "Thomas Aquinas", autor: "Christopher M. Brown", dilo: Internet Encyclopedia of Philosophy, url: "https://iep.utm.edu/thomas-aquinas/", overeno: 2026-12-13, poznamka: "Četl jsem oddíl 1a Life. Narozen mezi 1224 a 1226 v Roccasecce; asi od pěti do patnácti let v opatství Monte Cassino; univerzita v Neapoli od podzimu 1239; dominikánský hábit v dubnu 1244; bratři ho koncem 1244 nebo začátkem 1245 odvezli na rodový hrad; zemřel 7. 3. 1274 ve Fossanově cestou na koncil v Lyonu." }
+  - { id: proces-1319, druh: pramen, nazev: "Neapolský kanonizační proces 1319, odst. 61, 62, 76, 79–80", autor: "svědci Bartoloměj z Capuy, Kateřina z Morry, Robert ze Sezze", dilo: "angl. K. Foster, The Life of St Thomas Aquinas: Biographical Documents (1959), s. 82–119; přetisk WM Review", url: "https://www.wmreview.org/p/fioretti-appendix", overeno: 2026-12-10, poznamka: "Celek 13, P6. 79: po mši v kapli sv. Mikuláše v Neapoli přestal psát, u otázek o pokání; Reginalde, nemohu, všechno, co jsem napsal, je mi jako sláma; řetěz Reginald → Jan z Giudice → Bartoloměj. 76: přes rok pod stráží. 61: Montesangiovanni. 62: hrad Roccasecca, Monte Cassino, Neapol, ve vězení učil sestry. P7b (14. 12. 2026) četl 61, 62, 76 a 79 znovu: 62 bratři sloužili u císaře Fridricha, zajali ho cestou a poslali k matce, odolával každému pokusu svléknout mu hábit, rodina ho nakonec vrátila řádu a šel studovat do Kolína; 76 otec ho dal na Monte Cassino, aby tam byl jednou opatem; 79 po mši v kapli sv. Mikuláše odložil psací potřeby, Reginald: necháš to velké dílo?, „Reginalde, nemůžu“, návštěva u sestry, hraběnky ze San Severina, slib mlčení a „všechno, co jsem napsal, mi připadá jako sláma ve srovnání s tím, co mi teď bylo zjeveno“; cestou na koncil onemocněl na hradě Maenza." }
+  # Celek 13, P7b (14. 12. 2026): portrét Tomáše Akvinského, velký citát a velké myšlenky.
+  - { id: tomas-in-metaph, druh: pramen, nazev: "Výklad Aristotelovy Metafyziky III, lekce 1", autor: Tomáš Akvinský, dilo: "Sententia libri Metaphysicae, latinsky (Corpus Thomisticum)", url: "https://www.corpusthomisticum.org/cmp03.html", overeno: 2026-12-14, poznamka: "Celek 13, P7b. Čteno latinsky n. 1–6. n. 2: kdo chce hledat pravdu, má napřed dobře pochybovat; kdo nezná uzel, nemůže ho rozvázat; pochybnost svazuje mysl jako pouta nohy; kdo chce rozvázat pochybnost, musí si nejdřív prohlédnout všechny obtíže a jejich příčiny. n. 3: kdo hledá bez pochybnosti, je jako ten, kdo neví, kam jde. n. 4: nepozná, kdy našel. n. 5: jako na soudu nikdo nemůže soudit, dokud nevyslechne důvody obou stran. n. 6: proto Aristotelés dával pochybnosti před určení pravdy. Obraz uzlu je Aristotelův (Metafyzika III, 1), Tomáš ho vykládá. Převody vlastní." }
+  - { id: tomas-scg-i-7, druh: pramen, nazev: "Summa proti pohanům I, 7", autor: Tomáš Akvinský, dilo: "Summa contra gentiles, latinsky (Leonina, Corpus Thomisticum)", url: "https://www.corpusthomisticum.org/scg1001.html", overeno: 2026-12-14, poznamka: "Celek 13, P7b. Čteno latinsky celé I, 7: pravda víry přesahuje rozum, ale co rozum zná od přirozenosti, jí odporovat nemůže; protože pravdě odporuje jen nepravda (n. 2); protože víra rozum přesahuje, někteří ji mají za protikladnou, a to být nemůže (n. 6); důvody proti víře nejsou důkazy, jen pravděpodobné nebo klamné, a dají se vyvrátit (n. 7). Převody vlastní." }
+  - { id: sep-ockham, druh: encyklopedie, nazev: "William of Ockham", autor: "Paul Vincent Spade a Claude Panaccio", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/ockham/", overeno: 2026-12-13, poznamka: "Rev. 11. 9. 2024, četl jsem 1 Life, 2 Writings a 4.1. Asi 1287/88 Ockham v Surrey; mezi sedmi a třinácti lety dán františkánům do Londýna (Greyfriars); Oxford, Sentence od 1317, mistrem nikdy (ctihodný začátečník); asi 1321 zpět v Londýně se dvěma svými kritiky; 1323 Bristol; někdo ho v Avignonu obvinil z bludů, květen 1324 Avignon, ne ve vězení, nikdy odsouzen; 1327 Michal z Ceseny, spor o chudobu, papež kacíř; noc 26. 5. 1328 útěk, Pisa, 6. 6. 1328 exkomunikace; asi 1329 Mnichov, psal už jen o politice; † v noci 9./10. 4. 1347. Výklady Aristotelovy logiky a Fyziky. 4.1: zlidovělá formulace břitvy u Ockhama není." }
+  - { id: iep-ockham, druh: encyklopedie, nazev: "Ockham (Occam), William of", autor: "Sharon Kaye", dilo: Internet Encyclopedia of Philosophy, url: "https://iep.utm.edu/ockham/", overeno: 2026-12-13, poznamka: "Četl jsem text hesla. Po neúspěšném tažení v Itálii se Ludvík Bavor s družinou usadil v Mnichově; Ockham tam strávil zbytek života a psal proti papežství; zemřel mezi 1347 a 1349, nesmířen s církví. Teologie podle něj není věda v přísném smyslu; k důkazu by bylo třeba vidět Boží přirozenost (Quodlibeta, Freddoso)." }
+  - { id: thorburn-1918, druh: monografie, nazev: "The Myth of Occam's Razor", autor: "W. M. Thorburn", dilo: "Mind 27 (1918), 345–353 (Wikisource)", url: "https://en.wikisource.org/wiki/The_Myth_of_Occam%27s_Razor", overeno: 2026-12-13, poznamka: "Zlidovělou větu Entia non sunt multiplicanda Ockham ani jiní scholastici neznali; skoro v této podobě ji roku 1639 napsal John Ponce z Corku ve výkladu Duns Scota jako obecně známé pravidlo, v přesném pořadí slov Clauberg 1654; s Ockhamem ji spojil Tennemann 1812 a odtud se šířila v učebnicích. Ockhamova skutečná místa: Frustra fit per plura (Summa logicae I, 12), Pluralitas non est ponenda sine necessitate." }
 
 citaty:
   - id: obrana-38a
@@ -1348,6 +1380,18 @@ citaty:
       druh: vlastni
       podle: "řecký text (I. Bywater) a anglický překlad H. Rackhama"
     zdroj: aristoteles-etika-stesti
+  - id: etika-1101a
+    osoba: aristoteles
+    autor: Aristotelés
+    dilo: Etika Nikomachova
+    misto: I, 10, 1101a1–6
+    cesky: "Kdo je opravdu dobrý a rozumný, nese podle nás všechny osudy důstojně a z toho, co má, dělá vždycky to nejlepší. Jako dobrý vojevůdce nejlépe použije vojsko, které právě má, a švec ušije z kůže, kterou dostal, co nejlepší botu."
+    oCem: Co udělá dobrý člověk, když ho potká rána a zbude mu jen část toho, co měl.
+    original: "τὸν γὰρ ὡς ἀληθῶς ἀγαθὸν καὶ ἔμφρονα πάσας οἰόμεθα τὰς τύχας εὐσχημόνως φέρειν καὶ ἐκ τῶν ὑπαρχόντων ἀεὶ τὰ κάλλιστα πράττειν, καθάπερ καὶ στρατηγὸν ἀγαθὸν τῷ παρόντι στρατοπέδῳ χρῆσθαι πολεμικώτατα καὶ σκυτοτόμον ἐκ τῶν δοθέντων σκυτῶν κάλλιστον ὑπόδημα ποιεῖν"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (I. Bywater, PerseusDL) a anglický překlad W. D. Rosse"
+    zdroj: aristoteles-etika-stesti
   - id: etika-1153b
     osoba: aristoteles
     autor: Aristotelés
@@ -1468,6 +1512,7 @@ citaty:
     dilo: Ústava
     misto: VII, 518b–c
     cesky: "Vzdělání není to, co o něm někteří prohlašují. Tvrdí, že do duše vkládají vědění, které v ní není, jako by slepým očím vkládali zrak."
+    oCem: Co podle Sókrata v Ústavě nedokáže ani nejlepší učitel.
     original: "τὴν παιδείαν οὐχ οἵαν τινὲς ἐπαγγελλόμενοί φασιν εἶναι τοιαύτην καὶ εἶναι. φασὶ δέ που οὐκ ἐνούσης ἐν τῇ ψυχῇ ἐπιστήμης σφεῖς ἐντιθέναι, οἷον τυφλοῖς ὀφθαλμοῖς ὄψιν ἐντιθέντες"
     preklad:
       druh: vlastni
@@ -2993,6 +3038,7 @@ citaty:
     dilo: Faidón
     misto: 107c
     cesky: "Je-li duše nesmrtelná, potřebuje péči nejen pro ten čas, kterému říkáme život, ale pro čas všechen."
+    oCem: Proč se má člověk o duši starat i po smrti.
     original: "εἴπερ ἡ ψυχὴ ἀθάνατος, ἐπιμελείας δὴ δεῖται οὐχ ὑπὲρ τοῦ χρόνου τούτου μόνον ἐν ᾧ καλοῦμεν τὸ ζῆν, ἀλλ’ ὑπὲρ τοῦ παντός"
     preklad:
       druh: vlastni
@@ -5120,7 +5166,642 @@ citaty:
       podle: "latinský text (augustinus.it)"
     zdroj: augustin-o-svobodne-vuli
 
+  # Celek 12, P7 (8. 12. 2026): Útěcha filozofií (podklady celek-12 › b, čísla 7–26), O základech hudby, kronika,
+  # Hildegardin dopis z Mohuče a hlasy otázky 10 (podklady › f). Převody vlastní; citát nejvýš dvakrát v celku.
+  - id: utecha-i-2-lek
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "I, 2"
+    cesky: "Je čas na lék, ne na nářek."
+    oCem: Čím Filozofie ukončí vězňův pláč.
+    original: "Sed medicinae, inquit, tempus est quam querelae."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-i-2-poznavas
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "I, 2"
+    cesky: "Poznáváš mě? Proč mlčíš? Mlčíš studem, nebo úžasem?"
+    oCem: Na co se Filozofie zeptá vězně, když k němu přijde.
+    original: "Agnoscisne me? Quid taces? Pudore an stupore siluisti?"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-i-4-rana
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "I, 4"
+    cesky: "Jestli čekáš, že tě budu léčit, musíš mi ukázat ránu."
+    oCem: Proč má vězeň Filozofii říct, co ho bolí.
+    original: "Si operam medicantis exspectas, oportet uulnus detegas."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-i-4-pet-set-mil
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "I, 4"
+    cesky: "Teď jsme skoro pět set mil daleko, němí a bez obhajoby, odsouzeni k smrti a ke ztrátě majetku za to, že jsme se horlivě zastávali senátu."
+    oCem: Jak se Boëthius dozvěděl o rozsudku nad sebou.
+    original: "nunc quingentis fere passuum milibus procul muti atque indefensi ob studium propensius in senatum morti proscriptionique damnamur."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-i-5-knihovna
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "I, 5"
+    cesky: "Nehledám stěny tvé knihovny zdobené slonovinou a sklem, ale sídlo tvé mysli."
+    oCem: Kde Filozofie hledá vězně, který přišel o všechno.
+    original: "nec bibliothecae potius comptos ebore ac uitro parietes quam tuae mentis sedem requiro"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-i-6-co-jsi
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "I, 6"
+    cesky: "Řekneš mi tedy, co je člověk? … A nic jiného? … Přestal jsi vědět, co sám jsi."
+    oCem: Jakou nemoc Filozofie najde u vězně, když se ho ptá, co je člověk.
+    original: "Quid igitur homo sit poterisne proferre? … nihilne aliud te esse nouisti? … quid ipse sis nosse desisti."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-1-kolo
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 1"
+    cesky: "Ty chceš zastavit rozjeté kolo? Kdyby štěstí začalo zůstávat, přestalo by být štěstím."
+    oCem: Proč si nikdo nemůže nechat štěstí, které přišlo zvenku.
+    original: "Tu uero uoluentis rotae impetum retinere conaris? … si manere incipit fors esse desistit."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-2-krivda
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 2"
+    cesky: "Jakou křivdu jsem ti udělala? Které tvé statky jsem ti vzala?"
+    oCem: Čím Štěstěna začíná, když se hájí před vězněm, který ji viní ze ztráty.
+    original: "Quam tibi fecimus iniuriam? Quae tibi tua detraximus bona?"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-2-stestena
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 2"
+    cesky: "Bohatství, pocty a všechno takové patří mně. Služebné znají svou paní: přicházejí se mnou a se mnou odcházejí."
+    oCem: Čím se Štěstěna hájí, když ji vězeň obviní z křivdy.
+    original: "Opes, honores ceteraque talium mei sunt iuris. Dominam famulae cognoscunt: me cum ueniunt, me abeunte discedunt."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-2-tvoje
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 2"
+    cesky: "Kdyby to, nad čím naříkáš, bylo tvoje, nemohl bys o to přijít."
+    oCem: Co Štěstěna odpoví tomu, kdo si stěžuje, že o všechno přišel.
+    original: "si tua forent quae amissa conquereris, nullo modo perdidisses."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-2-hra
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 2"
+    cesky: "Točím kolem a baví mě obracet nejnižší nahoru a nejvyšší dolů. Vylez nahoru, jestli chceš. Jen s podmínkou, že to nebudeš mít za křivdu, až tě má hra pošle zase dolů."
+    oCem: Jaká pravidla dává Štěstěna každému, kdo nastoupí na její kolo.
+    original: "rotam uolubili orbe uersamus, infima summis, summa infimis mutare gaudemus. Ascende si placet, sed ea lege, ne uti cum ludicri mei ratio poscet descendere iniuriam putes."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-3-pece
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 3"
+    cesky: "Když jsi přišel o otce, vzali tě do péče přední mužové."
+    oCem: Jak Filozofie připomíná vězni, kdo se o něj postaral v dětství.
+    original: "desolatum parente summorum te uirorum cura suscepit"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-3-konzulove
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 3"
+    cesky: "Viděl jsi, jak oba tvé syny zároveň vyprovázejí z domu jako konzuly, v zástupu senátorů a za jásotu lidu. V cirku jsi stál mezi dvěma konzuly a vítězným darem nasytil dav, který tě obklopil."
+    oCem: Na který den štěstí Filozofie vězni připomene.
+    original: "cum duos pariter consules liberos tuos domo prouehi sub frequentia patrum sub plebis alacritate uidisti, cum in circo duorum medius consulum circumfusae multitudinis exspectationem triumphali largitione satiasti"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-4-byval-stastny
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 4"
+    cesky: "Ze všech neštěstí je nejhorší to, že člověk býval šťastný."
+    oCem: Co vězeň odpoví, když mu Filozofie připomíná, jak šťastný kdysi byl.
+    original: "in omni aduersitate fortunae infelicissimum est genus infortunii fuisse felicem"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-4-kotvy
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 4"
+    cesky: "Kotvy pevně drží a nedovolí, abys přišel o útěchu v přítomnosti ani o naději do budoucna."
+    oCem: Co vězni zůstalo, když mu Filozofie připomene tchána, ženu a syny.
+    original: "tenaces haerent ancorae quae nec praesentis solamen nec futuri spem temporis abesse patiantur."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-4-v-sobe
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 4"
+    cesky: "Proč tedy, smrtelníci, hledáte venku štěstí, které máte v sobě? Je pro tebe něco cennějšího než ty sám? Nic, řekneš. Když tedy budeš sám sebe mít ve své moci, budeš mít něco, o co bys nikdy nechtěl přijít a co ti Štěstěna nemůže vzít."
+    oCem: Kde podle Filozofie hledat štěstí, které nejde ztratit.
+    original: "Quid igitur, o mortales, extra petitis intra uos positam felicitatem? … Estne aliquid tibi te ipso pretiosius? Nihil, inquies. Igitur si tui compos fueris, possidebis quod nec tu amittere umquam uelis nec fortuna possit auferre."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-4-strach
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 4"
+    cesky: "Kdo ví, že o štěstí může přijít, musí se bát, že o ně přijde. A ten ustavičný strach mu nedá být šťastný."
+    oCem: Proč štěstí, o které jde přijít, nikdy není celé.
+    original: "si scit, metuat necesse est ne amittat… quare continuus timor non sinit esse felicem"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-ii-8-pratele
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "II, 8"
+    cesky: "Tahle krutá Štěstěna ti ukázala, kdo jsou tví věrní přátelé… Když odcházela, vzala s sebou své a nechala ti tvé… Našel jsi nejcennější druh bohatství: přátele."
+    oCem: Co vězni přinesla nepřízeň osudu.
+    original: "amicorum tibi fidelium mentes haec aspera… fortuna detexit… discedens suos abstulit, tuos reliquit… quod pretiosissimum diuitiarum genus est, amicos inuenisti."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-iii-2-omyl
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "III, 2"
+    cesky: "Touhu po pravém dobru mají lidé v mysli od přírody, jen je omyl svádí k falešnému."
+    oCem: Proč lidé hledají štěstí na špatných místech.
+    original: "est enim mentibus hominum ueri boni naturaliter inserta cupiditas, sed ad falsa deuius error abducit."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: utecha-iv-6-kruhy
+    osoba: boethius
+    autor: Boëthius
+    dilo: Útěcha filozofií
+    misto: "IV, 6"
+    cesky: "Jako u kruhů, které se otáčejí kolem téhož středu: nejvnitřnější se blíží klidu středu, ten nejvzdálenější obíhá tím větší dráhu, čím je dál od středu. Stejně tak je něco tím volnější od osudu, čím blíž se drží středu všech věcí."
+    oCem: Proč je ten, kdo se drží středu, méně vydaný osudu.
+    original: "ut orbium circa eundem cardinem sese uertentium qui est intimus ad simplicitatem medietatis accedit…, extimus uero maiore ambitu rotatus quanto a puncti media indiuiduitate discedit tanto amplioribus spatiis explicatur… simili ratione… tanto aliquid fato liberum est quanto illum rerum cardinem uicinius petit."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Wikisource) a anglický překlad H. R. Jamese"
+    zdroj: boethius-utecha
+  - id: de-musica-i-1
+    osoba: boethius
+    autor: Boëthius
+    dilo: O základech hudby
+    misto: "I, 1"
+    cesky: "Nic není tak vlastní lidství jako to, že nás sladké nápěvy povolí a opačné napnou."
+    oCem: Proč s člověkem hudba hýbe víc než skoro cokoli jiného.
+    original: "Nihil est enim tam proprium humanitatis, quam remitti dulcibus modis, adstringi contrariis"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (ed. G. Friedlein, Wikisource)"
+    zdroj: boethius-musica
+  - id: valesianus-14-albinus
+    osoba: boethius
+    autor: Anonymus Valesianus
+    dilo: Kronika o Theodorichovi
+    misto: "kap. 14"
+    cesky: "Cypriánovo udání je falešné. Jestli to ale Albinus udělal, udělal jsem to i já a celý senát jedním rozhodnutím. Je to lež, pane králi."
+    oCem: Čím se Boëthius před králem zastal obžalovaného senátora.
+    original: "Falsa est insinuatio Cypriani; sed si Albinus fecit, et ego et cunctus senatus uno consilio fecimus; falsum est, domne rex."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library)"
+    zdroj: anonymus-valesianus
+  - id: hildegarda-dopis-219d
+    osoba: hildegarda
+    autor: Hildegarda z Bingenu
+    dilo: Dopis prelátům z Mohuče
+    misto: "PL 197, 219D"
+    cesky: "Až dosud jsme podle zákazu přestaly zpívat při bohoslužbě a oficium jen potichu čteme."
+    oCem: Co se v klášteře změnilo, když mu preláti zakázali zpěv.
+    original: "hactenus a cantu diuini officii cessantes, illud tantummodo legentes remisse celebramus"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Patrologia Latina 197)"
+    zdroj: hildegarda-dopis-mohuc
+  - id: hildegarda-dopis-221a
+    osoba: hildegarda
+    autor: Hildegarda z Bingenu
+    dilo: Dopis prelátům z Mohuče
+    misto: "PL 197, 221A"
+    cesky: "Než rozsudkem zavřete ústa církvi, která zpívá Bohu chválu, pečlivě prozkoumejte důvody."
+    oCem: Co Hildegarda žádá od kněží, kteří jejímu klášteru zakázali zpívat.
+    original: "antequam os alicujus Ecclesiae, laudes Deo canentium, per sententiam claudatis… causas… diligentissime prius discutiendo uentiletis."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Patrologia Latina 197)"
+    zdroj: hildegarda-dopis-mohuc
+  - id: hildegarda-dopis-221b
+    osoba: hildegarda
+    autor: Hildegarda z Bingenu
+    dilo: Dopis prelátům z Mohuče
+    misto: "PL 197, 221B"
+    cesky: "Tělo je oděv duše, která má živý hlas. Proto se sluší, aby tělo zpívalo Bohu chválu spolu s duší."
+    oCem: Proč podle Hildegardy nestačí modlit se jen v duchu.
+    original: "corpus uero indumentum est animae, quae uiuam uocem habet, ideoque decet ut corpus cum anima per uocem Deo laudes decantet."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Patrologia Latina 197)"
+    zdroj: hildegarda-dopis-mohuc
+  - id: hildegarda-dopis-221c
+    osoba: hildegarda
+    autor: Hildegarda z Bingenu
+    dilo: Dopis prelátům z Mohuče
+    misto: "PL 197, 221C"
+    cesky: "Když člověk slyší nějakou píseň, často si povzdechne a zasténá, protože si vzpomíná na přirozenost své duše, na nebeskou harmonii. Duše je totiž souzvučná."
+    oCem: Proč člověka píseň dojme.
+    original: "in auditu alicujus cantionis interdum homo saepe suspirat et gemit, naturam animae coelestis harmoniae recolens… quia symphonialis est anima"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Patrologia Latina 197)"
+    zdroj: hildegarda-dopis-mohuc
+  - id: ustava-iii-401d
+    osoba: platon
+    autor: Platón
+    dilo: Ústava
+    misto: "III, 401d"
+    cesky: "Rytmus a harmonie pronikají nejhlouběji do nitra duše a nejsilněji se jí zmocňují."
+    oCem: Proč Sókratés v Ústavě tolik dbá na to, jakou hudbu slyší děti.
+    original: "μάλιστα καταδύεται εἰς τὸ ἐντὸς τῆς ψυχῆς ὅ τε ῥυθμὸς καὶ ἁρμονία, καὶ ἐρρωμενέστατα ἅπτεται αὐτῆς"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (PerseusDL)"
+    zdroj: platon-ustava-iii-x-hudba
+  - id: ustava-x-605c
+    osoba: platon
+    autor: Platón
+    dilo: Ústava
+    misto: "X, 605c–d"
+    cesky: "I ti nejlepší z nás, když poslouchají Homéra nebo tragika, jak předvádí hrdinu v žalu, mají radost, poddají se, prožívají to s ním a chválí jako dobrého básníka toho, kdo je takhle rozruší nejvíc."
+    oCem: Před čím Sókratés varuje diváky tragédie.
+    original: "οἱ γάρ που βέλτιστοι ἡμῶν ἀκροώμενοι Ὁμήρου ἢ ἄλλου τινὸς τῶν τραγῳδοποιῶν… χαίρομέν τε καὶ ἐνδόντες ἡμᾶς αὐτοὺς ἑπόμεθα συμπάσχοντες"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (PerseusDL)"
+    zdroj: platon-ustava-iii-x-hudba
+  - id: symposion-211d
+    osoba: platon
+    autor: Platón
+    dilo: Symposion
+    misto: "211d"
+    cesky: "Tady, milý Sókrate, když vůbec někde, stojí člověku za to žít: když hledí na krásu samu."
+    oCem: Kam podle Diotimy vede člověka láska ke kráse.
+    original: "ἐνταῦθα τοῦ βίου, ὦ φίλε Σώκρατες, … εἴπερ που ἄλλοθι, βιωτὸν ἀνθρώπῳ, θεωμένῳ αὐτὸ τὸ καλόν"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (PerseusDL)"
+    zdroj: platon-symposion-211
+  - id: poetika-6
+    osoba: aristoteles
+    autor: Aristotelés
+    dilo: Poetika
+    misto: "6, 1449b27–28"
+    cesky: "Tragédie soucitem a strachem dovádí k očištění od takových citů."
+    oCem: Co s divákem dělá tragédie.
+    original: "δι’ ἐλέου καὶ φόβου περαίνουσα τὴν τῶν τοιούτων παθημάτων κάθαρσιν"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (PerseusDL)"
+    zdroj: aristoteles-poetika
+  - id: politika-viii-5
+    osoba: aristoteles
+    autor: Aristotelés
+    dilo: Politika
+    misto: "VIII, 5, 1340a12–13"
+    cesky: "Když lidé poslouchají napodobení, všichni s nimi soucítí."
+    oCem: Proč hudba umí rozeznít city posluchačů.
+    original: "ἀκροώμενοι τῶν μιμήσεων γίγνονται πάντες συμπαθεῖς"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (PerseusDL)"
+    zdroj: aristoteles-politika-viii
+  - id: vyznani-x-33-49
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "X, 33, 49"
+    cesky: "Všechna hnutí našeho ducha mají podle své rozmanitosti ve hlase a ve zpěvu své vlastní nápěvy, které je probouzejí nevím jakou skrytou spřízněností."
+    oCem: Proč Augustina dojímá zpěv v kostele.
+    original: "omnes affectus spiritus nostri pro sui diuersitate habere proprios modos in uoce atque cantu, quorum nescio qua occulta familiaritate excitentur"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library)"
+    zdroj: augustin-vyznani
+  - id: vyznani-x-33-50
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "X, 33, 50"
+    cesky: "Tak kolísám mezi nebezpečím rozkoše a zkušeností, že to prospívá… Když se mi stane, že mě dojímá víc zpěv než to, co se zpívá, … raději bych zpěváka neslyšel."
+    oCem: Čeho se Augustin u krásného zpěvu bojí.
+    original: "ita fluctuo inter periculum uoluptatis et experimentum salubritatis… cum mihi accidit ut me amplius cantus quam res quae canitur moueat… mallem non audire cantantem"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library)"
+    zdroj: augustin-vyznani
+
+  # Celek 13, P7a (13. 12. 2026): Anselm, Tomáš Akvinský, Vilém Ockham (docs/podklady/celek-13.md › a, b; celek-13-tomas-ockham.md › c, d).
+  - id: proslogion-predmluva
+    osoba: anselm
+    autor: Anselm z Canterbury
+    dilo: Proslogion
+    misto: "předmluva"
+    cesky: "Začal jsem v sobě hledat, jestli by se nedal najít jediný argument, který by k důkazu nepotřeboval nic než sám sebe."
+    oCem: Co Anselm hledal, když už měl za sebou knihu spletenou z mnoha důkazů.
+    original: "coepi mecum quaerere, si forte posset inveniri unum argumentum, quod nullo alio ad se probandum quam se solo indigeret"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library) a anglický překlad S. N. Deana"
+    zdroj: anselm-proslogion
+  - id: proslogion-1-credo
+    osoba: anselm
+    autor: Anselm z Canterbury
+    dilo: Proslogion
+    misto: "1"
+    cesky: "Nechci totiž porozumět, abych uvěřil, ale věřím, abych porozuměl."
+    oCem: Co má podle Anselma přijít dřív, víra, nebo rozum.
+    original: "Neque enim quaero intelligere ut credam, sed credo ut intelligam."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library) a anglický překlad S. N. Deana"
+    zdroj: anselm-proslogion
+  - id: proslogion-1-utec
+    osoba: anselm
+    autor: Anselm z Canterbury
+    dilo: Proslogion
+    misto: "1"
+    cesky: "Nuže, človíčku, uteč na chvíli od svých zaměstnání, schovej se trochu před svými bouřlivými myšlenkami. Odhoď teď tíživé starosti a odlož svá namáhavá rozptýlení."
+    oCem: Co má podle Anselma udělat člověk, než začne přemýšlet o Bohu.
+    original: "Eia, nunc homuncio, fuge paululum occupationes tuas, absconde te modicum a tumultuosis cogitationibus tuis. Abice nunc onerosas curas, et postpone laboriosas distentiones tuas."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library)"
+    zdroj: anselm-proslogion
+  - id: tomas-slama
+    osoba: tomas-akvinsky
+    autor: "Bartoloměj z Capuy, svědectví o Tomášovi"
+    dilo: Neapolský kanonizační proces
+    misto: "1319, odst. 79"
+    cesky: "Reginalde, nemůžu. Všechno, co jsem napsal, je mi jako sláma."
+    oCem: Proč Tomáš nedokončil své největší dílo.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad K. Fostera (1959)"
+    zdroj: proces-1319
+  - id: tomas-soud
+    osoba: tomas-akvinsky
+    autor: Tomáš Akvinský
+    dilo: Výklad Aristotelovy Metafyziky
+    misto: "III, lekce 1"
+    cesky: "Jako na soudu nemůže nikdo soudit, dokud nevyslechne důvody obou stran, tak i ten, kdo poslouchá filozofii, bude soudit lépe, když vyslechne všechny důvody protivníků."
+    oCem: Proč Tomáš začínal každou otázku námitkami proti sobě.
+    original: "Sicut autem in iudiciis nullus potest iudicare nisi audiat rationes utriusque partis, ita necesse est eum, qui debet audire philosophiam, melius se habere in iudicando si audierit omnes rationes quasi adversariorum dubitantium."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Corpus Thomisticum)"
+    zdroj: tomas-in-metaph
+  - id: tomas-uzel
+    osoba: tomas-akvinsky
+    autor: Tomáš Akvinský
+    dilo: Výklad Aristotelovy Metafyziky
+    misto: "III, lekce 1"
+    cesky: "Kdo chce rozvázat provaz, musí si nejdřív prohlédnout uzel a jak je uvázaný. Stejně kdo chce rozřešit pochybnost, musí si nejdřív prohlédnout všechny obtíže a jejich příčiny."
+    oCem: Co má podle Tomáše udělat ten, kdo se u otázky zasekl.
+    original: "Et ideo sicut ille qui vult solvere vinculum corporale, oportet quod prius inspiciat vinculum et modum ligationis, ita ille qui vult solvere dubitationem, oportet quod prius speculetur omnes difficultates et earum causas."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Corpus Thomisticum)"
+    zdroj: tomas-in-metaph
+  - id: tomas-pravda
+    osoba: tomas-akvinsky
+    autor: Tomáš Akvinský
+    dilo: Summa proti pohanům
+    misto: "I, 7"
+    cesky: "Protože pravdě odporuje jen nepravda, nemůže pravda víry odporovat tomu, co rozum poznává od přirozenosti."
+    oCem: Co dělat, když se zdá, že si víra a rozum odporují.
+    original: "Quia igitur solum falsum vero contrarium est, ut ex eorum definitionibus inspectis manifeste apparet, impossibile est illis principiis quae ratio naturaliter cognoscit, praedictam veritatem fidei contrariam esse."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Leonina, Corpus Thomisticum)"
+    zdroj: tomas-scg-i-7
+  - id: ockham-sl-i-12
+    osoba: ockham
+    autor: Vilém Ockham
+    dilo: Summa logiky
+    misto: "I, 12"
+    cesky: "Zbytečně se dělá víc věcmi, co jde udělat méně."
+    oCem: Podle čeho Ockham poznával, co z teorie vyhodit.
+    original: "Frustra fit per plura quod potest fieri per pauciora."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Opera philosophica I) a anglický překlad P. V. Spadea"
+    zdroj: ockham-summa-logicae
+  - id: ockham-sl-i-14
+    osoba: ockham
+    autor: Vilém Ockham
+    dilo: Summa logiky
+    misto: "I, 14"
+    cesky: "Každé obecné je jedna jednotlivá věc a obecné je jen tím, co znamená: je znamením mnoha věcí."
+    oCem: Čím podle Ockhama jsou pojmy jako člověk nebo strom.
+    original: "quodlibet universale est una res singularis, et ideo non est universale nisi per significationem, quia est signum plurium"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Logic Museum) a anglický překlad P. V. Spadea"
+    zdroj: ockham-summa-logicae
+
+  # Celek 13, P8 (14. 12. 2026): cesta 9 a otázka 9 (docs/podklady/celek-13.md › a, b; celek-13-tomas-ockham.md › c;
+  # celek-13-cesta.md › f). Každý citát stojí v celku nejvýš dvakrát.
+  - id: proslogion-4
+    osoba: anselm
+    autor: Anselm z Canterbury
+    dilo: Proslogion
+    misto: "4"
+    cesky: "Děkuji ti, dobrý Pane, děkuji ti, že co jsem dřív věřil z tvého daru, tomu teď z tvého osvícení rozumím tak, že i kdybych nechtěl věřit, že jsi, nemohl bych tomu nerozumět."
+    oCem: Co se pro Anselma změnilo, když svůj důkaz našel.
+    original: "Gratias tibi, bone Domine, gratias tibi, quia quod prius credidi te donante, iam sic intelligo te illuminante, ut, si te esse nolim credere, non possim non intelligere."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library) a anglický překlad S. N. Deana"
+    zdroj: anselm-proslogion
+  - id: responsio-3
+    osoba: anselm
+    autor: Anselm z Canterbury
+    dilo: Odpověď Gaunilovi
+    misto: "3"
+    cesky: "Když mi někdo najde cokoli, ať ve skutečnosti, nebo jen v myšlení, kromě toho, nad co nelze myslet nic většího, na co by se dal použít postup mé úvahy, najdu to a dám mu ten ztracený ostrov, aby se už neztratil."
+    oCem: Jak jistý si byl Anselm, že jeho důkaz na nic jiného nepasuje.
+    preklad:
+      druh: vlastni
+      podle: "latinský text (PL 158) a anglický překlad S. N. Deana"
+    zdroj: anselm-gaunilo
+  - id: gaunilo-6
+    bezOsoby: true
+    autor: Gaunilo z Marmoutier
+    dilo: Za pošetilce
+    misto: "6"
+    cesky: "Buď bych si myslel, že žertuje, nebo nevím, koho mám mít za většího hlupáka: sebe, kdybych mu to uznal, nebo jeho, kdyby si myslel, že to dokázal."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (PL 158) a anglický překlad S. N. Deana"
+    zdroj: anselm-gaunilo
+  - id: tomas-pet-cest
+    osoba: tomas-akvinsky
+    autor: Tomáš Akvinský
+    dilo: Summa teologická
+    misto: "I, q. 2, a. 3"
+    cesky: "To, že Bůh je, lze dokázat pěti cestami. První a nejzjevnější cesta vychází z pohybu. Je totiž jisté a smysly to potvrzují, že se v tomto světě něco hýbe."
+    oCem: Odkud podle Tomáše vede rozum cesta k Bohu.
+    original: "Respondeo dicendum quod Deum esse quinque viis probari potest. Prima autem et manifestior via est, quae sumitur ex parte motus. Certum est enim, et sensu constat, aliqua moveri in hoc mundo."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Leonina, Corpus Thomisticum)"
+    zdroj: tomas-summa-i-2
+  - id: tomas-a1-telo
+    osoba: tomas-akvinsky
+    autor: Tomáš Akvinský
+    dilo: Summa teologická
+    misto: "I, q. 2, a. 1, k 2"
+    cesky: "Kdo slyší slovo Bůh, možná vůbec nerozumí, že se jím míní něco, nad co nelze myslet nic většího. Někteří přece věřili, že Bůh je tělo."
+    oCem: Proč podle Tomáše nemyslí každý pod slovem Bůh totéž.
+    original: "forte ille qui audit hoc nomen Deus, non intelligit significari aliquid quo maius cogitari non possit, cum quidam crediderint Deum esse corpus."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Leonina, Corpus Thomisticum)"
+    zdroj: tomas-summa-i-2
+  - id: tomas-a1-skutecnost
+    osoba: tomas-akvinsky
+    autor: Tomáš Akvinský
+    dilo: Summa teologická
+    misto: "I, q. 2, a. 1, k 2"
+    cesky: "I kdyby každý rozuměl, že slovo Bůh znamená to, nad co nelze myslet nic většího, neplyne z toho, že to, co slovo znamená, je ve skutečnosti. Je to jen v tom, jak to chápe rozum."
+    oCem: Proč se podle Tomáše od slova nedostaneš ke skutečnosti.
+    original: "Dato etiam quod quilibet intelligat hoc nomine Deus significari hoc quod dicitur, scilicet illud quo maius cogitari non potest; non tamen propter hoc sequitur quod intelligat id quod significatur per nomen, esse in rerum natura; sed in apprehensione intellectus tantum."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Leonina, Corpus Thomisticum)"
+    zdroj: tomas-summa-i-2
+  - id: vyznani-x-6-9
+    osoba: augustin
+    autor: Augustin
+    dilo: Vyznání
+    misto: "X, 6, 9"
+    cesky: "Ptal jsem se země a řekla: To nejsem já. … Ptal jsem se nebe, slunce, měsíce a hvězd: Ani my nejsme Bůh, kterého hledáš. … A zvolaly mocným hlasem: On nás udělal. Moje otázka byla můj pohled a jejich odpověď byla jejich krása."
+    oCem: Kde hledal Augustin Boha, než se obrátil do sebe.
+    original: "interrogavi terram, et dixit, 'non sum.' … interrogavi caelum, solem, lunam, stellas: 'neque nos sumus deus, quem quaeris,' inquiunt. … et exclamaverunt voce magna, 'ipse fecit nos.' interrogatio mea intentio mea et responsio eorum species eorum."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (J. J. O'Donnell, The Latin Library)"
+    zdroj: augustin-vyznani
+  - id: menoikeus-123
+    osoba: epikuros
+    autor: Epikúros
+    dilo: Dopis Menoikeovi
+    misto: "123 (Diogenés Laertios X, 123)"
+    cesky: "Bohové totiž jsou, poznání o nich je zřejmé. Nejsou ale takoví, jak si je myslí většina."
+    oCem: Co si Epikúros myslel o bozích, kterých se lidé bojí.
+    original: "θεοὶ μὲν γὰρ εἰσίν· ἐναργὴς γὰρ αὐτῶν ἐστιν ἡ γνῶσις· οἵους δ' αὐτοὺς οἱ πολλοὶ νομίζουσιν, οὐκ εἰσίν"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (R. D. Hicks, PerseusDL)"
+    zdroj: dl-x-122
+  - id: xenofanes-b16
+    osoba: xenofanes
+    autor: Xenofanés
+    dilo: "zlomek u Klémenta Alexandrijského, Stromata VII, 22, 1"
+    misto: "DK 21 B16"
+    cesky: "Etiopové říkají, že jejich bohové jsou tupého nosu a černí, Thrákové, že ti jejich mají modré oči a ryšavé vlasy."
+    oCem: Podle čeho si lidé podle Xenofana malují bohy.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad J. Leshera (Stanford Encyclopedia of Philosophy); řecký text nečten"
+    zdroj: sep-xenophanes
+  - id: xenofanes-b34
+    osoba: xenofanes
+    autor: Xenofanés
+    dilo: "zlomek u Sexta Empeirika, Proti učencům VII, 49"
+    misto: "DK 21 B34"
+    cesky: "Jasnou a jistou pravdu nikdo neviděl a nebude nikdo, kdo by ji znal o bozích a o všem, o čem mluvím. I kdyby se mu totiž v nejlepším případě podařilo říct, co se opravdu stalo, sám by to nevěděl. Všem je dáno jen mínění."
+    oCem: Co podle Xenofana může člověk vědět o bozích.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad J. Leshera (Stanford Encyclopedia of Philosophy, ověřeno 15. 12. 2026); řecký text nečten"
+    zdroj: sep-xenophanes
+
 obrazky:
+  # Celek 13, P8 (14. 12. 2026): autor souhlasil se stažením (Co rozhodnout po P6, bod 1). Met Open Access, CC0, ověřeno v API.
+  - id: tomas-met
+    soubor: obrazky/tomas-akvinsky-met.jpg
+    popisek: "Tomáš Akvinský nad knihou mezi apoštoly Petrem a Pavlem. Panel oltářního obrazu, Bartolomeo degli Erri, Modena, druhá polovina 15. století."
+    autor: "The Metropolitan Museum of Art"
+    instituce: "New York, inv. 23.140"
+    licence: "CC0 (Open Access)"
+    url: "https://www.metmuseum.org/art/collection/search/435617"
+    vyrez: "62% 64%"
   - id: sokrates-louvre
     soubor: obrazky/sokrates-louvre.jpg
     popisek: "Sókratés. Římská mramorová busta z 1. století, snad podle ztracené bronzové sochy od Lýsippa."
@@ -5362,6 +6043,21 @@ obrazky:
     autor: "Vojtěch Czempka, vlastní video pro Atlas myšlení, 2026"
     licence: "CC BY-NC-SA 4.0"
     url: "https://www.youtube.com/watch?v=QkHUZwcoXDY"
+  # Celek 12 (P6, 7. 12. 2026, stažení schválil autor): iluminace z Wikimedia Commons, volné dílo; soubory zmenšeny na 1280 px.
+  - id: boethius-filozofie-bsb
+    soubor: obrazky/boethius-filozofie-bsb.jpg
+    popisek: "Filozofie přichází k Boëthiovi do vězení. Kresba v rukopisu Útěchy filozofií, kolem roku 1200; nápis nahoře zní „vězení v městě Pavii“."
+    autor: "neznámý iluminátor, kolem roku 1200"
+    instituce: "Bayerische Staatsbibliothek, Mnichov, Clm 2599, f. 106v"
+    licence: "volné dílo (Public Domain)"
+    url: "https://commons.wikimedia.org/wiki/File:Boethius-philosophia-bsb-cod-lat-2599-f106v-c1200.jpg"
+  - id: hildegarda-scivias
+    soubor: obrazky/hildegarda-scivias.jpg
+    popisek: "Hildegarda přijímá vidění a zapisuje ho na voskovou tabulku, vedle ní písař. Iluminace Rupertsberského rukopisu Sciviasu, 12. století."
+    autor: "neznámý iluminátor, Rupertsberg, 12. století"
+    instituce: "Rupertsberský kodex Sciviasu (originál ztracen roku 1945, snímek podle faksimile z opatství Eibingen)"
+    licence: "volné dílo (Public Domain)"
+    url: "https://commons.wikimedia.org/wiki/File:Hildegard_von_Bingen.jpg"
 
 # Věty, které kolují pod jménem antických filozofů (formát Pravý, nebo podvržený?; herna-v1, P6, 17. 11. 2026).
 # osoba = komu větu připisuje internet; verdikt = řekl to, nebo ne; druh = pravy (skutečný citát), prepsany
@@ -5440,3 +6136,20 @@ pripsani:
     skutecne: seneca-ep-13-4
     koluje: { kde: "weby o stoicismu a články o úzkosti", zdroj: okdiario-seneca-13 }
     puvod: { citat: seneca-ep-13-4, autor: Seneca, dilo: Dopisy Luciliovi, misto: "13, 4", popis: "Seneca píše Luciliovi a dodává, že častěji trpíme představou než skutečností.", zdroj: seneca-epistulae-nejhorsi }
+  # Celek 13, P7a (13. 12. 2026): Ockhamova břitva na profilu Ockhama (Pravý, nebo podvržený?, blok ockham-britva-pravy).
+  - id: britva-entia
+    cesky: "Entity se nemají množit nad nutnost."
+    osoba: ockham
+    verdikt: nerekl
+    druh: prepsany
+    skutecne: ockham-sl-i-12
+    koluje: { kde: "učebnice, encyklopedie a weby jako Ockhamova břitva, latinsky Entia non sunt multiplicanda praeter necessitatem", zdroj: thorburn-1918 }
+    puvod: { autor: "John Ponce z Corku", rok: 1639, popis: "V Ockhamových spisech tahle věta není. Skoro v této podobě ji napsal až roku 1639 jeden irský vykladač Duns Scota a nazval ji obecně známým pravidlem. S Ockhamem ji spojil až jeden německý historik filozofie roku 1812.", zdroj: thorburn-1918 }
+  - id: britva-frustra
+    cesky: "Zbytečně se dělá víc věcmi, co jde udělat méně."
+    osoba: ockham
+    verdikt: rekl
+    druh: pravy
+    skutecne: ockham-sl-i-12
+    koluje: { kde: "odborné výklady Ockhamovy břitvy jako věta z jeho Summy logiky", zdroj: sep-ockham }
+    puvod: { citat: ockham-sl-i-12, autor: Vilém Ockham, dilo: Summa logiky, misto: "I, 12", popis: "Ockham tu větu cituje jako známou zásadu a hned ji použije: co jde vysvětlit bez věci navíc, má se vysvětlit bez ní.", zdroj: ockham-summa-logicae }

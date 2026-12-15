@@ -434,7 +434,7 @@ const obrazky = new Map((zdroje as unknown as { obrazky: { id: string; soubor: s
 describe('obsah bloků (src/content/bloky)', () => {
   it('složka má ukázky všech druhů', () => {
     const druhy = new Set(soubory.map((s) => parse(readFileSync(new URL(s, slozka), 'utf8')).druh));
-    expect([...druhy].sort()).toEqual(['argument', 'cesta-knihy', 'doplnit', 'kde', 'kdo-by', 'kdo-rekl', 'navrat', 'pary', 'pravy', 'roztrid', 'serad', 'slabe', 'spor', 'tipni', 'uryvek', 'video', 'volba', 'zmena']);
+    expect([...druhy].sort()).toEqual(['argument', 'cesta-knihy', 'clanek', 'dialog', 'doplnit', 'kde', 'kdo-by', 'kdo-rekl', 'navrat', 'pary', 'pravy', 'roztrid', 'serad', 'slabe', 'spor', 'tipni', 'uryvek', 'video', 'volba', 'zmena']);
   });
   for (const s of soubory) {
     it(`${s}: schéma a odkazy na data`, () => {

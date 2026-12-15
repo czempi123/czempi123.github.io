@@ -81,4 +81,29 @@ describe('stránky osobností', () => {
     const ostia = a.data.kapitoly.find((k: { kotva: string }) => k.kotva === 'ostia');
     expect(Math.min(...a.data.kapitoly.map((k: { nalada: number }) => k.nalada))).toBe(ostia.nalada);
   });
+  it('Boëthius a Hildegarda (celek 12, P7): místo a rok u každé kapitoly, otázky Filozofie; nálada jen u Augustina', () => {
+    const kap = (id: string) => stranky.find((s) => s.data.osoba === id)!.data.kapitoly as { nazev: string; misto: string; rok: number }[];
+    expect(kap('boethius').map((k) => k.misto)).toEqual(['rim', 'rim', 'ravenna', 'pavia']);
+    expect(kap('hildegarda').map((k) => k.misto)).toEqual(['bermersheim', 'disibodenberg', 'rupertsberg', 'rupertsberg']);
+    expect([...kap('boethius'), ...kap('hildegarda')].every((k) => k.rok)).toBe(true);
+    // Kapitoly profilu Boëthia vedou otázky Filozofie (forma rozhovor).
+    expect(kap('boethius').every((k) => k.nazev.endsWith('?'))).toBe(true);
+    // Tmavnutí papíru nese jen Augustinův příběh (autor 8. 12. 2026, docs/rozhodnuti.md).
+    const sNaladou = stranky.filter((s) => (s.data.kapitoly as { nalada?: number }[]).some((k) => k.nalada !== undefined)).map((s) => s.data.osoba);
+    expect(sNaladou).toEqual(['augustin']);
+  });
+  it('Anselm a Ockham (celek 13, P7a): místo a rok u každé kapitoly, bez nálady stránky', () => {
+    const kap = (id: string) => stranky.find((s) => s.data.osoba === id)!.data.kapitoly as { misto: string; rok: number; nalada?: number }[];
+    expect(kap('anselm').map((k) => k.misto)).toEqual(['aosta', 'bec', 'bec', 'canterbury']);
+    expect(kap('ockham').map((k) => k.misto)).toEqual(['oxford', 'avignon', 'mnichov']);
+    expect([...kap('anselm'), ...kap('ockham')].every((k) => k.rok && k.nalada === undefined)).toBe(true);
+  });
+  it('Tomáš Akvinský (celek 13, P7b): pět kapitol od Roccasekky po Fossanovu, místo a rok u každé, bez nálady', () => {
+    const t = stranky.find((s) => s.data.osoba === 'tomas-akvinsky')!;
+    const kap = t.data.kapitoly as { misto: string; rok: number; nalada?: number }[];
+    expect(kap.map((k) => k.misto)).toEqual(['roccasecca', 'kolin', 'rim', 'neapol', 'fossanova']);
+    expect(kap.map((k) => k.rok)).toEqual([1244, 1248, 1266, 1273, 1274]);
+    expect(kap.every((k) => k.nalada === undefined)).toBe(true);
+    expect(t.data.citat).toBe('tomas-soud');
+  });
 });

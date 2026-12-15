@@ -191,3 +191,4 @@ Co se nepovedlo v kódu, testech, skriptech a nástrojích: rozvržení a pohyb,
 - Vytržený list s dlouhým nadpisem stáhni k nadpisu zlomem tam, kde se láme myšlenka, a natočení ležícího papíru vždy násob `--natoceni` (→ `skills/atlas-komponenta/references/pasti-stylu.md`).
 - Server na portu 4322 z jiné kopie repozitáře Playwright tiše převezme: v druhé kopii pusť testy s vlastním portem (→ `skills/atlas-komponenta/references/pasti-testu.md`).
 - Referenční snímky jsou zvlášť pro Mac a Linux, linuxové obnoví workflow `snimky-linux.yml`; řádek, který má vyjít celý, potřebuje rezervu (→ `skills/atlas-komponenta/references/pasti-testu.md`).
+- Kresba s věcmi na klepnutí má plátno z HTML (`platno` v `Kresba.svelte`) a houpající se prvek se v Playwrightu klepe s `force` (→ `skills/atlas-komponenta/references/vzor-komponenty.md`, `skills/atlas-komponenta/references/pasti-testu.md`).
