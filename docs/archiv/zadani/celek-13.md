@@ -1,6 +1,6 @@
 # Celek 13: hotová zadání
 
-Zadání kroků, které jsou hotové; plán větve je v `docs/plany/celek-13.md`.
+Zadání kroků, které jsou hotové; plán větve je v `docs/archiv/plany/celek-13.md`.
 
 ## Zadání P6
 
@@ -158,4 +158,19 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
 4. npm run build, pak celé npm test po částech (PW_PORT na volném portu podle lsof, PW_BEZ_BUILDU=1, seznam přes awk, průběžně hlas stav). Snímek video-390-den padá jen na Macu, nesahej na něj.
 5. Do plánu Po O, tabulka kroků: O hotovo s datem, zadání O přesuň do docs/plany/celek-13-zadani.md a připiš hotové zadání Uzavření (Opus 5.5 · medium). Plán drž pod 35 kB. Commit v celek-13, česky a stručně. Na GitHub nic neposílej.
 6. Pak se zastav a napiš mi krátce, co jsi opravil, co se nepodařilo ověřit, a hotové zadání Uzavření.
+```
+
+## Zadání Uzavření (provedeno 15. 12. 2026)
+
+Opus 5.5 · medium. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas), až celek schválíš. Sloučení a push jdou jen s tvým výslovným souhlasem v bodě 1.
+
+```text
+Uzavření větve celek-13 (celek 13 „Může rozum dokázat Boha?“). Slučuje se v hlavní kopii /Users/vojtechczempka/Atlas (je na main); worktree celek-13 jen čti. Worktree celek-14 a celek-15 neměň, git worktree prune nespouštěj. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. V hlavní kopii git status (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být), ve worktree celek-13 git status bez necommitnutých změn. Přečti CLAUDE.md a v docs/plany/celek-13.md tabulku kroků a Po O. Bez mého souhlasu v bodě 1 nic neslučuj a nic neposílej na GitHub; jen mi napiš (kartičkou), co chybí.
+1. Když jsem celek schválil: v hlavní kopii git merge --no-ff celek-13 s českou zprávou, npm run build a celé npm test po třetinách (seznam přes awk 'NR%3==k', PW_PORT na volném portu podle lsof, PW_BEZ_BUILDU=1, průběžně hlas stav; video-390-den padá jen na Macu, nesahej na něj; celek13-profily.spec.ts:93 občas padá na fokusu Mapy při čtení, při pádu ho pusť znovu samotný). Pak git push origin main a ověř přes curl api.github.com/repos/czempi123/czempi123.github.io/actions/runs, že Pages doběhl, a že se načte https://czempi123.github.io/cesta/muze-rozum-dokazat-boha/ a /otazka/je-buh/.
+2. Změny ve skills/ z větve (git diff main~1..main --stat -- skills/) předej koordinátorovi k návrhu do účtu nástrojem propose_skills (vlákno ho nemá), každý skill zvlášť; přidej nevyřízené lekce z paměti projektu (atlas-komponenta, atlas-overeni, atlas-cesta).
+3. Plán docs/plany/celek-13.md a celek-13-po-krocich.md přesuň do docs/archiv/plany/, docs/plany/celek-13-zadani.md (s tímto zadáním) do docs/archiv/zadani/celek-13.md a záznam revize do docs/archiv/revize/; podklady zůstanou. V docs/plan-vetve.md a docs/plan.md zapiš celek 13 jako hotový a další kroky: Sloučení hlavní větve do celek-14 a Sloučení 1 do celek-15 (plány docs/plany/celek-14.md a celek-15.md na jejich větvích). Commit v main, push.
+4. V Projektu Claude odeber celek-13 plán a nahraj aktualizovaný docs/plan-vetve.md a docs/plan.md.
+5. Pak se zastav a napiš mi krátce, co je sloučené a nasazené, a hotové prompty dalších kroků (celek 14 Sloučení, celek 15 Sloučení 1) s modelem a úsilím.
 ```

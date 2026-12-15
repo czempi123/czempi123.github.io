@@ -17,7 +17,7 @@ Celek 13 staví cestu 9 z katalogu (`docs/architektura.md`, Katalog cest): Ansel
 | P8 | Cesta 9 se dvěma Slož argument, Najdi slabé místo, Břitvou a Sporem Anselm × Tomáš; stránka otázky 9 s hlasy; hlas Ockhama na otázce 6; odkaz z Co je náboženství? zpět; list pro učitele; celé `npm test` po hlasech | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | hotovo 14. 12. 2026 (Po P8) |
 | R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; čtení očima věřícího i nevěřícího, kontrola kurikula a pravidel pestrosti, osa hlasů na 390 px | Opus 5.5 · high se skillem `atlas-revize` | hotovo 14. 12. 2026 (Po R) |
 | O | Opravy po revizi, poučení do referencí skillů, celé `npm test` | Opus 5.5 · high | hotovo 15. 12. 2026 (Po O) |
-| Uzavření | Schválení autorem, sloučení do hlavní větve, hlavní větev na GitHub, návrh skillů nástrojem `propose_skills`, plán a zadání do archivu | Opus 5.5 · medium | na řadě (zadání níže) |
+| Uzavření | Schválení autorem, sloučení do hlavní větve, hlavní větev na GitHub, návrh skillů nástrojem `propose_skills`, plán a zadání do archivu | Opus 5.5 · medium | hotovo 15. 12. 2026 (Po Uzavření) |
 
 **Proč v tomhle pořadí**
 
@@ -124,7 +124,7 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 5 ne.
 
 ## Hotová zadání
 
-Zadání P6, K1, K2, Sloučení, P7a, P7b, P8 a R jsou v `docs/plany/celek-13-zadani.md` (plán se tak vejde pod 35 kB pro Projekt).
+Zadání P6, K1, K2, Sloučení, P7a, P7b, P8 a R jsou v `docs/archiv/zadani/celek-13.md` (plán se tak vejde pod 35 kB pro Projekt).
 
 ## Co rozhodnout po P6
 
@@ -141,7 +141,7 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 1 ne.
 5. **Vztah Boëthius → Anselm** do dat (slabý, s opatrnou poznámkou)? Doporučuji ano; Boëthius → Tomáš je pevný.
    Odpověď:
 
-Oddíly Po P6, Po K1, Po K2, Po P7b a Po P8 (podklady, blok Článek, Břitva, Slož argument s výměnou, šablona otázky 9, portrét Tomáše) jsou v `docs/plany/celek-13-po-krocich.md`.
+Oddíly Po P6, Po K1, Po K2, Po P7b a Po P8 (podklady, blok Článek, Břitva, Slož argument s výměnou, šablona otázky 9, portrét Tomáše) jsou v `docs/archiv/plany/celek-13-po-krocich.md`.
 
 ## Po Sloučení
 
@@ -168,7 +168,7 @@ Prázdná odpověď znamená souhlas s doporučením.
 
 ## Po R
 
-**Hotovo (14. 12. 2026).** Záznam revize `docs/revize/celek-13-2026-12-14.md`, verdikt **po opravách**, nic blokujícího. Snímky `Claude outputs/celek13-r/` (cesta 390 světlý a tmavý s odkrytím, 1440 tmavý s odkrytím a světlý bez odkrytí, otázka 9 na 390).
+**Hotovo (14. 12. 2026).** Záznam revize `docs/archiv/revize/celek-13-2026-12-14.md`, verdikt **po opravách**, nic blokujícího. Snímky `Claude outputs/celek13-r/` (cesta 390 světlý a tmavý s odkrytím, 1440 tmavý s odkrytím a světlý bez odkrytí, otázka 9 na 390).
 
 - **Opraveno rovnou:** krok 6 (věta o pohybu šla číst obráceně), krok 2 (Proslogion nezačíná žalmem, jen důvod), krok 4 (začátek opakoval profil Anselma slovo od slova), krok 8 (strany C a D opakovaly partnera a „Bůh je tělo“ potřetí a počtvrté), zpětná vazba Článku možnost 3 (věta o těle), portrét Tomáše (břitva se tak nejmenuje proto, že Tomáš námitku napsal dobře), profil Ockhama (komise nic neprohlásila → oficiálně odsouzené nebyly), `ucitel/celek-13.md` (23 minut).
 - **Ověřeno:** build, astro check 0 chyb, vitest 1960/1960, Playwright dotčených souborů 77/77 (pruchod, clanek, celek13-profily, otazka, britva, sloz-argument, prohlídka stránek celku). Kontrola fokusu 14 stránek × 2 šířky bez nálezu. Osa hlasů otázky 9 na 390 px bez kolize. 2507 slov, 23,2 minuty.
@@ -195,7 +195,7 @@ Prázdná odpověď znamená souhlas s doporučením. Podrobnosti a hotová zně
 
 ## Po O
 
-**Hotovo (15. 12. 2026).** Body Co rozhodnout po R podle odpovědí (6 a 7 podle doporučení), hotová znění ze záznamu revize `docs/revize/celek-13-2026-12-14.md`.
+**Hotovo (15. 12. 2026).** Body Co rozhodnout po R podle odpovědí (6 a 7 podle doporučení), hotová znění ze záznamu revize `docs/archiv/revize/celek-13-2026-12-14.md`.
 
 - **Otázka 9 (bod 1 a 5):** nový úvod se scénou ze skupinového chatu; čtvrtá možnost „Jistě to vědět nejde.“ se Xenofanem. Zlomek B34 ověřený v hesle SEP Xenophanes (Lesherův překlad, 15. 12. 2026), v `zdroje.yaml` jako `xenofanes-b34`. Xenofanův hlas teď cituje B34 místo B16 (B16 zůstává v Najdi slabé místo, krok 5); třetí možnost drží jen Epikúros. Věta v `ucitel/celek-13.md` o tom, kam patří pochybující student.
 - **Břitva (bod 2):** u „Zákony prostě jsou“ argument druhé strany místo hodnocení.
@@ -208,17 +208,6 @@ Prázdná odpověď znamená souhlas s doporučením. Podrobnosti a hotová zně
 
 **Na později:** nestabilní návrat fokusu v Mapě při čtení (výše); Ockhamův hlas na otázce 9, až bude Quodlibet I, q. 1 v ruce (OTh IX nebo Freddoso).
 
-## Zadání Uzavření
+## Po Uzavření
 
-Opus 5.5 · medium. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas), až celek schválíš. Sloučení a push jdou jen s tvým výslovným souhlasem v bodě 1.
-
-```text
-Uzavření větve celek-13 (celek 13 „Může rozum dokázat Boha?“). Slučuje se v hlavní kopii /Users/vojtechczempka/Atlas (je na main); worktree celek-13 jen čti. Worktree celek-14 a celek-15 neměň, git worktree prune nespouštěj. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
-
-0. V hlavní kopii git status (nesledované „Atlas myšlení — kritika…md“ a „Claude outputs/“ nech být), ve worktree celek-13 git status bez necommitnutých změn. Přečti CLAUDE.md a v docs/plany/celek-13.md tabulku kroků a Po O. Bez mého souhlasu v bodě 1 nic neslučuj a nic neposílej na GitHub; jen mi napiš (kartičkou), co chybí.
-1. Když jsem celek schválil: v hlavní kopii git merge --no-ff celek-13 s českou zprávou, npm run build a celé npm test po třetinách (seznam přes awk 'NR%3==k', PW_PORT na volném portu podle lsof, PW_BEZ_BUILDU=1, průběžně hlas stav; video-390-den padá jen na Macu, nesahej na něj; celek13-profily.spec.ts:93 občas padá na fokusu Mapy při čtení, při pádu ho pusť znovu samotný). Pak git push origin main a ověř přes curl api.github.com/repos/czempi123/czempi123.github.io/actions/runs, že Pages doběhl, a že se načte https://czempi123.github.io/cesta/muze-rozum-dokazat-boha/ a /otazka/je-buh/.
-2. Změny ve skills/ z větve (git diff main~1..main --stat -- skills/) předej koordinátorovi k návrhu do účtu nástrojem propose_skills (vlákno ho nemá), každý skill zvlášť; přidej nevyřízené lekce z paměti projektu (atlas-komponenta, atlas-overeni, atlas-cesta).
-3. Plán docs/plany/celek-13.md a celek-13-po-krocich.md přesuň do docs/archiv/plany/, docs/plany/celek-13-zadani.md (s tímto zadáním) do docs/archiv/zadani/celek-13.md a záznam revize do docs/archiv/revize/; podklady zůstanou. V docs/plan-vetve.md a docs/plan.md zapiš celek 13 jako hotový a další kroky: Sloučení hlavní větve do celek-14 a Sloučení 1 do celek-15 (plány docs/plany/celek-14.md a celek-15.md na jejich větvích). Commit v main, push.
-4. V Projektu Claude odeber celek-13 plán a nahraj aktualizovaný docs/plan-vetve.md a docs/plan.md.
-5. Pak se zastav a napiš mi krátce, co je sloučené a nasazené, a hotové prompty dalších kroků (celek 14 Sloučení, celek 15 Sloučení 1) s modelem a úsilím.
-```
+**Hotovo (15. 12. 2026).** Autor celek schválil 15. 12. 2026. Větev `celek-13` sloučená do hlavní větve (`git merge --no-ff`), `npm run build`, `astro check` 0 chyb, vitest a Playwright po třetinách zelené (kromě známých pádů v Po O), hlavní větev na GitHubu a na GitHub Pages. Plán, záznamy hotových kroků a záznam revize v archivu, zadání v `docs/archiv/zadani/celek-13.md`. Další: Sloučení hlavní větve do `celek-14` a Sloučení 1 do `celek-15`.
