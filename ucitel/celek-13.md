@@ -34,7 +34,7 @@ Cesta se neptá, jestli student věří. Ptá se, jestli se něco dá dokázat p
 - **Blázen ze žalmu** (Ž 14, 1 a 53, 2: „Říká si blázen v srdci: Bůh není“) je postava, které Anselm i Gaunilo dávají slovo. Nepoužívejte ho jako označení nevěřících ve třídě.
 - **Břitva neodřízne Boha.** Ockham byl věřící františkán. Tomáš sám zapsal námitku, že svět se dá vysvětlit bez Boha, a odpověděl na ni (Summa I, q. 2, a. 3). Kdyby zaznělo „Ockham dokázal, že Bůh není“, vraťte se k šestému kroku.
 - **Krok 8 zapisuje otázku, ne vyznání.** Nikdo ji nevidí a nehodnotí se. Při promítání hodiny ji nesdílejte.
-- **Stránka otázky 9 nemá hlas „Bůh není“.** Nikdo z myslitelů, kteří v atlasu zatím mluví, to netvrdí; Xenofanés a Epikúros bohy uznávali, jen jinak, než si je lidé představují. Hume, Nietzsche nebo Russell přibudou s dalšími obdobími. Kdo ve třídě zastává ateismus, má na stránce pole pro vlastní slova a v cestě silnou stranu: Gaunilův ostrov.
+- **Stránka otázky 9 nemá hlas „Bůh není“.** Nikdo z myslitelů, kteří v atlasu zatím mluví, to netvrdí; Xenofanés a Epikúros bohy uznávali, jen jinak, než si je lidé představují. Hume, Nietzsche nebo Russell přibudou s dalšími obdobími. Kdo ve třídě zastává ateismus, má na stránce pole pro vlastní slova a v cestě silnou stranu: Gaunilův ostrov. Kdo si myslí, že se to zjistit nedá, volí čtvrtou možnost „Jistě to vědět nejde.“ s Xenofanem (zlomek B34).
 - Anselm, Gaunilo i Tomáš věřili a přáli si, aby se jejich spor četl celý. Tak ho číst i ve třídě.
 
 ## Co je v cestě naše a co z pramene

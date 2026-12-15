@@ -143,3 +143,19 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
 4. Drobnosti oprav rovnou (s dotčenými testy), zásadní nálezy seřaď podle dopadu s návrhem opravy do plánu jako oddíl Po R s „Co rozhodnout po R“ (prázdná odpověď = souhlas s doporučením) a hotové zadání O. Tabulka kroků: R hotovo s datem, zadání R přesuň do docs/plany/celek-13-zadani.md, plán drž pod 35 kB. Commit v celek-13, česky a stručně. Na GitHub nic neposílej.
 5. Pak se zastav a napiš mi krátce, co jsi opravil, nálezy k rozhodnutí jako kartičky a hotové zadání O s modelem a úsilím.
 ```
+
+## Zadání O (provedeno 15. 12. 2026)
+
+Opus 5.5 · high. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas).
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-13 (větev celek-13). Hlavní kopii /Users/vojtechczempka/Atlas ani worktree celek-14 a celek-15 neměň, git worktree prune nespouštěj. Úkol: krok O celku 13, opravy po revizi. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. Ve worktree git status bez necommitnutých změn. Přečti v docs/plany/celek-13.md tabulku kroků, Po R a Co rozhodnout po R s odpověďmi, celý záznam docs/revize/celek-13-2026-12-14.md a skill atlas-psani.
+1. Proveď body Co rozhodnout po R podle odpovědí (prázdná = doporučení) s hotovými zněními ze záznamu revize. Bod 1: zlomek Xenofana B34 ověř (SEP Xenophanes, Lesherův překlad; curl přes Desktop Commander na Macu), zapiš do zdroje.yaml jako xenofanes-b34 a přidej čtvrtou možnost na je-buh.md; bez ověření možnost nepřidávej a napiš proč. Bod 3: ověř Quodlibet I, q. 1 (SEP William of Ockham › přirozená teologie, případně Freddoso); bez ověření zmírni podle záznamu.
+2. Testy hlídají přesné znění: před každou změnou grep v tests/ a test uprav v tomtéž commitu (otazka.spec.ts počítá možnosti a hlasy, britva.spec.ts texty, celek13-profily.spec.ts Zkus to žít).
+3. Poučení z revize zapiš do referencí skillů (docs/pouceni.md › rozcestník): text hry nesmí hodnotit jednu stranu sporu o víře slovy, která u druhé chybí; otázka s možnostmi potřebuje i možnost „nedá se to zjistit“, když ji někdo v datech drží; dva Zkus to žít v jednom celku nesmí chtít totéž.
+4. npm run build, pak celé npm test po částech (PW_PORT na volném portu podle lsof, PW_BEZ_BUILDU=1, seznam přes awk, průběžně hlas stav). Snímek video-390-den padá jen na Macu, nesahej na něj.
+5. Do plánu Po O, tabulka kroků: O hotovo s datem, zadání O přesuň do docs/plany/celek-13-zadani.md a připiš hotové zadání Uzavření (Opus 5.5 · medium). Plán drž pod 35 kB. Commit v celek-13, česky a stručně. Na GitHub nic neposílej.
+6. Pak se zastav a napiš mi krátce, co jsi opravil, co se nepodařilo ověřit, a hotové zadání Uzavření.
+```

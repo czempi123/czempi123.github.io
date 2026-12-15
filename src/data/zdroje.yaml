@@ -5713,6 +5713,17 @@ citaty:
       druh: vlastni
       podle: "anglický překlad J. Leshera (Stanford Encyclopedia of Philosophy); řecký text nečten"
     zdroj: sep-xenophanes
+  - id: xenofanes-b34
+    osoba: xenofanes
+    autor: Xenofanés
+    dilo: "zlomek u Sexta Empeirika, Proti učencům VII, 49"
+    misto: "DK 21 B34"
+    cesky: "Jasnou a jistou pravdu nikdo neviděl a nebude nikdo, kdo by ji znal o bozích a o všem, o čem mluvím. I kdyby se mu totiž v nejlepším případě podařilo říct, co se opravdu stalo, sám by to nevěděl. Všem je dáno jen mínění."
+    oCem: Co podle Xenofana může člověk vědět o bozích.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad J. Leshera (Stanford Encyclopedia of Philosophy, ověřeno 15. 12. 2026); řecký text nečten"
+    zdroj: sep-xenophanes
 
 obrazky:
   # Celek 13, P8 (14. 12. 2026): autor souhlasil se stažením (Co rozhodnout po P6, bod 1). Met Open Access, CC0, ověřeno v API.

@@ -5,7 +5,8 @@ disciplina: "Filozofie náboženství, víra a rozum"
 pripad: "Dá se na to přijít?"
 # Stránka s cestou 9 (šablona K2, hlasy P8; podklady docs/podklady/celek-13-cesta.md › f). Úvod otevírá otázkou.
 # Zastánci možností: 1 Anselm (Proslogion 2–4), 2 Tomáš (Summa I, q. 2, a. 3) s Augustinem (Vyznání X, 6, 9),
-# 3 Xenofanés (B16, B23) s Epikúrem (Dopis Menoikeovi 123). Ockham bez hlasu: citát z Quodlibet se v originále
+# 3 Epikúros (Dopis Menoikeovi 123), 4 Xenofanés (B34; O po revizi, bod 1: kdo si myslí, že se to zjistit nedá,
+# musí mít co zvolit). Ockham bez hlasu: citát z Quodlibet se v originále
 # nepodařilo ověřit (OTh IX na Internet Archive jen s výpůjčkou), proto podle Co rozhodnout po P6, bod 4 bez hlasu
 # a bez možnosti „Rozum to nerozhodne“, kterou by držel jen on. Možnost „Bůh není“ stránka nemá: nikdo z hlasů to
 # netvrdí a hlas se nesmí vymyslet (podklady › l). Pět cest nese cesta 9 (krok 6) a portrét Tomáše; tady jen citát.
@@ -15,7 +16,9 @@ moznosti:
   - text: "Dá se na to přijít ze světa kolem nás."
     zastanci: [tomas-akvinsky, augustin]
   - text: "Bůh, jak si ho lidé obvykle představují, není."
-    zastanci: [xenofanes, epikuros]
+    zastanci: [epikuros]
+  - text: "Jistě to vědět nejde."
+    zastanci: [xenofanes]
 hlasy:
   - osoba: xenofanes
     odpoved: "Přijdeš na to, jakého boha si lidé dělají, ne jaký je. Skutečný bůh se lidem nepodobá tělem ani myslí, a kdo si ho maluje podle sebe, vidí jen sebe."
@@ -23,8 +26,9 @@ hlasy:
       Xenofanés byl básník a skoro sedmdesát let putoval řeckým světem. Viděl, že každý národ má bohy podobné sobě.
 
 
-      Sám uznával jednoho největšího boha, nepodobného smrtelníkům tělem ani myslí. Ve verších si dobíral ty, kdo si boha přizpůsobují:
-    citat: xenofanes-b16
+      Sám uznával jednoho největšího boha, nepodobného smrtelníkům tělem ani myslí. Jistotu o něm ale nepřiznal nikomu,
+      ani sobě. Ve verších o tom, co člověk může vědět, napsal:
+    citat: xenofanes-b34
     zdroje: [sep-xenophanes]
   - osoba: epikuros
     odpoved: "Že bohové jsou, vidí každý. Jenže se o tebe nestarají a nic od tebe nechtějí, takže se jich nemusíš bát."
@@ -70,8 +74,6 @@ kamDal:
   - { href: /nabozenstvi/krestanstvi/, nadtitulek: Náboženství, text: Křesťanství }
 ---
 
-Je Bůh? A dá se to vůbec zjistit? Lidé se o tom přou tisíce let a přou se i ti, kdo v Boha věří.
+Spolužák napíše do skupiny: „Dokažte mi, že Bůh je, a začnu chodit do kostela.“ Za minutu přijde odpověď: „A ty dokaž, že není.“ Pak už nikdo nic nenapíše.
 
-Jedni říkají, že stačí pořádně přemýšlet. Druzí, že stačí se rozhlédnout kolem sebe. A další, že takový Bůh, jakého si lidé obvykle představují, není.
-
-Než si přečteš, co na to řekli filozofové, zkus odpovědět sám: dá se na to přijít, a jak?
+Dá se tohle vůbec dokázat, jednou, nebo druhou stranou? A jestli ano, čím: přemýšlením, pohledem kolem sebe, nebo vůbec?

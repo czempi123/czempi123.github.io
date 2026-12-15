@@ -93,7 +93,7 @@ export const PRIPADY: Pripad[] = [
       { id: 'zakony', text: 'Věci se řídí zákony přírody.', druh: 'nutny', proc: 'Bez zákonů nevysvětlíš ani pád kamene. Na tom se shodnou všichni.' },
       { id: 'buh', text: 'Zákony drží Bůh, který svět řídí.', druh: 'sporny', proc: 'Odřízl jsi předpoklad, že zákony drží Bůh. Přesně tuhle námitku si Tomáš Akvinský napsal sám proti sobě. Odpověděl, že proměnlivý svět potřebuje něco nutného, co ho drží. Vrať to a zkus druhou stranu.' },
       { id: 'duch', text: 'V každém kameni je duch, který ho táhne dolů.', druh: 'navic', proc: 'Duch v kameni nic nepřidá. Pád vysvětlí zákon i bez něj.' },
-      { id: 'proste', text: 'Zákony prostě jsou a víc za nimi není.', druh: 'sporny', proc: 'I tohle jde uříznout. Kdo řekne „prostě jsou“, přestal se ptát proč. Vrať to a zkus uříznout druhou stranu: břitva řeže oběma směry.' },
+      { id: 'proste', text: 'Zákony prostě jsou a víc za nimi není.', druh: 'sporny', proc: 'I tohle jde uříznout. Kdo ale řekne „prostě jsou“, odpoví: každé vysvětlení někde končí, i to s Bohem. Proč ne u zákonů? Vrať to a zkus uříznout druhou stranu: břitva řeže oběma směry.' },
       { id: 'vedci', text: 'Zákony platí, protože je vědci objevili.', druh: 'navic', proc: 'Kámen padal i dřív, než ho někdo změřil. Objev zákon popsal, nezpůsobil.' },
     ],
     hotovo: 'Zbyly tři předpoklady. Dva z nich si odporují a jeden by břitva uřízla. Zkus to: který?',

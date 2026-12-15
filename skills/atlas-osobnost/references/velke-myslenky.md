@@ -19,4 +19,6 @@ Výzvu postav podle skillu `transfer-bridge`, pokud je k dispozici; bez něj pod
 
 Výzva, která cvičí něco unést, přehodnotit nebo přijmout (stoici), nesmí mířit na člověka, který studentovi ubližuje. Příklady ber z věcí, které štvou (povinnost, prohra, něčí zlozvyk), a jednou větou řekni, že křivdu, se kterou se dá něco dělat, si student nevybírá: ta potřebuje někoho, komu o ní řekne.
 
+Dva Zkus to žít v jednom celku nesmí chtít totéž. Než výzvu napíšeš, přečti výzvy ostatních stránek celku: Anselmova Nejlepší námitka a Tomášův Článek o sobě chtěly obě napsat k vlastnímu názoru nejsilnější námitku, a tak Anselm dostal Komůrku k myšlence Na chvíli utéct (celek 13, R). Vzdálený přenos nesmí vést k rodinnému sporu: student, kterému doma ubližují, čte, že má hledat nejlepší důvod pro druhou stranu.
+
 > **Řekni to za druhého.** Až se s někým neshodneš, nezačínej svým názorem. Nejdřív zopakuj ten jeho, a tak dobře, aby řekl: přesně tak. Teprve pak odpověz. Na konci týdne si zapiš, jestli to něco změnilo.
