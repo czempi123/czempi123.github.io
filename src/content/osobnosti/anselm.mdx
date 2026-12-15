@@ -1,0 +1,180 @@
+---
+osoba: anselm
+nadtitulek: Mnich, který hledal jediný argument · Anselmův profil
+titulek: Anselm z Canterbury
+pointa: Mnich, který chtěl rozumět tomu, čemu věří.
+myslenka: "Anselm věřil, a právě proto chtěl rozumět: hledal jediný argument pro Boha a nejsilnější námitku proti němu dal opisovat spolu s ním."
+citat: proslogion-predmluva
+# Podklad: docs/podklady/celek-13.md › a (život, Proslogion, Víra hledající porozumění), b (Gaunilo a Anselmova odpověď),
+# celek-13-cesta.md › i (profil). Forma cesty (pravidlo pestrosti 11): kapitoly sledují Anselmovy cesty z Aosty přes Bec
+# do Canterbury a do vyhnanství. Noc, kdy důkaz našel, a samotný důkaz patří cestě 9 (P8): profil má jen tabulky
+# a knížku jako modlitbu. Malá aktivita z dat: Kde to bylo? (daleká cesta, pravidlo 4).
+kapitoly:
+  - cislo: "01"
+    kotva: pres-alpy
+    nazev: Přes Alpy
+    stav: hotovo
+    misto: aosta
+    rok: 1056
+  - cislo: "02"
+    kotva: modlitba
+    nazev: Modlitba
+    stav: hotovo
+    misto: bec
+    rok: 1077
+  - cislo: "03"
+    kotva: ostrov
+    nazev: Ostrov
+    stav: hotovo
+    misto: bec
+    rok: 1078
+  - cislo: "04"
+    kotva: proti-sve-vuli
+    nazev: Proti své vůli
+    stav: hotovo
+    misto: canterbury
+    rok: 1093
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { KdeToBylo, Odkryj } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+Vypráví se, že jednoho rána našel mnich v normandském klášteře Bec na podlaze rozbité voskové tabulky. Vosk ležel rozházený po kouscích. Večer je přitom uložil vedle lůžka, protože mu je svěřil převor kláštera.
+
+Převor Anselm sesbíral vosk z podlahy a poskládal ho dohromady. První zápis se ztratil už o pár dní dřív, tohle byl druhý. Text stěží přečetl a dal ho hned přepsat na pergamen.
+
+Co mohlo být na pár řádcích tak cenného, že kvůli nim prý přestal jíst i spát? Anselm to v předmluvě své knížky popisuje sám:
+
+</div>
+
+<div class="ctenarsky"><Citat id="proslogion-predmluva" velky /></div>
+
+<Kapitola cislo="01" kotva="pres-alpy" nazev="Přes Alpy">
+  <Fragment slot="titulek">Opat ho <em>nepřijal.</em></Fragment>
+
+Anselm se narodil roku 1033 v Aostě, městě v alpském údolí na pomezí Burgundska a Lombardie. Jako mladý chtěl vstoupit do kláštera. Opat místního kláštera ho ale nepřijal.
+
+Ve třiadvaceti odešel z domova přes Alpy. Tři roky se pak toulal Burgundskem a Francií, jako by hledal, kde má vlastně být.
+
+Roku 1059 došel do Normandie. V klášteře Bec tam učil Lanfranc, učitel proslulý po celé Evropě. Anselm zůstal. Za rok vstoupil do kláštera, za další tři byl převorem a roku 1078 opatem.
+
+*Podle čeho poznáš místo, kde chceš zůstat?*
+</Kapitola>
+
+<Kapitola cislo="02" kotva="modlitba" nazev="Modlitba">
+  <Fragment slot="titulek">Důkaz, který <em>se modlí.</em></Fragment>
+
+V Becu Anselm učil, radil panovníkům a šlechticům po celé Evropě a psal. Roku 1076 dokončil knihu o Bohu, ve které jeden argument navazoval na druhý jako články dlouhého řetězu. Pak ho začala pronásledovat otázka: nešlo by to celé říct jediným argumentem, který by stačil sám?
+
+Když ho našel, napsal knížku, která vůbec nevypadá jako učebnice. Je to modlitba. Anselm v ní mluví k Bohu a čtenáře zve, ať přemýšlí s ním.
+
+Knížce dal nejdřív název Víra hledající porozumění. Na naléhání arcibiskupa z Lyonu ji pak přejmenoval na Proslogion, česky Oslovení. Jak ten jediný argument zní, si sám složíš v cestě [Může rozum dokázat Boha?](/cesta/muze-rozum-dokazat-boha/2/)
+
+*Proč by někdo psal důkaz jako modlitbu, a ne jako učebnici?*
+</Kapitola>
+
+<Kapitola cislo="03" kotva="ostrov" nazev="Ostrov">
+  <Fragment slot="titulek">Námitka patří <em>ke knize.</em></Fragment>
+
+Na Proslogion přišla odpověď. Napsal ji Gaunilo, mnich z kláštera Marmoutier. Napsal ji za blázna ze žalmu, tedy za toho, kdo říká, že Bůh není.
+
+Stejným postupem by podle Gaunila šlo dokázat cokoli: třeba ostrov kdesi v oceánu, lepší než všechny země, který přesto nikdo nikdy nenašel. Kdyby mu to někdo chtěl takhle dokázat, nevěděl by prý, koho mít za většího hlupáka: sebe, kdyby to uznal, nebo toho, kdo to dokazuje.
+
+<Odkryj
+  id="anselm-namitka"
+  otazka="Někdo veřejně napíše, že tvůj nejlepší nápad má díru, a ještě se ti přitom trochu vysměje. Co s tím uděláš?"
+  tlacitko="Porovnat s Anselmem"
+  filozof="anselm"
+  modelove={[
+    { text: 'Odpovím mu a ukážu, kde se plete.', komentar: 'Bráníš svůj nápad, a to je poctivé. Co když má ale v něčem pravdu? Podle čeho to poznáš?' },
+    { text: 'Nechám to být. Nemá cenu se hádat.', komentar: 'Ušetříš si spor. Jenže pak se nikdy nedozvíš, jestli ta díra opravdu je.' },
+  ]}
+  sebekontrola={[
+    'Napsal jsem, co by mě na té kritice nejvíc naštvalo.',
+    'Vím, co by mi musel kritik ukázat, abych uznal, že má pravdu.',
+  ]}
+>
+
+Anselm se neurazil. Kritikovi poděkoval a napsal odpověď: ostrov podle něj s Bohem srovnat nejde, protože ostrov se dá myslet i jako neexistující. A chtěl, aby se Gaunilova námitka i jeho odpověď opisovaly spolu s Proslogionem.
+
+</Odkryj>
+
+Kdo pak chtěl číst Anselmův důkaz, dostal do ruky i nejsilnější útok na něj. Kdo měl v tom sporu pravdu, se lidé přou dodnes.
+
+*Co by se stalo s tvým názorem, kdybys ho nosil všude spolu s nejlepší námitkou proti němu?*
+</Kapitola>
+
+<Kapitola cislo="04" kotva="proti-sve-vuli" nazev="Proti své vůli">
+  <Fragment slot="titulek">Arcibiskupem <em>proti své vůli.</em></Fragment>
+
+Roku 1093 se Anselm stal arcibiskupem v Canterbury, v čele anglické církve. Moc o to nestál. Anglický král Vilém Ryšavý nechal úřad čtyři roky neobsazený, aby mohl brát jeho příjmy, a chtěl o církvi rozhodovat sám.
+
+Spor na sebe nenechal dlouho čekat. Roku 1097 odešel Anselm bez králova svolení do Říma a král ho zpátky do Anglie nepustil. Vrátil se až po Vilémově smrti.
+
+Za nového krále Jindřicha I. se spor o to, kdo vládne církvi, opakoval. Anselm musel odejít podruhé a čtyři roky žil v cizině, nejdéle v Lyonu. Do Canterbury se vrátil roku 1107 a 21. dubna 1109 zemřel.
+
+*Kdy je lepší odejít, než ustoupit?*
+</Kapitola>
+
+<div class="ctenarsky"><KdeToBylo id="anselm-kde-bec" /></div>
+
+<DobaALide osoba={props.osoba}>
+
+Narodil se roku 1033 v Aostě v Alpách. Přes třicet let žil v klášteře Bec v Normandii, pak se stal arcibiskupem v Canterbury a dvakrát musel do vyhnanství. Zemřel roku 1109.
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Víra a rozum">
+    <Fragment slot="titulek">Věřím, abych <em>porozuměl.</em></Fragment>
+
+Co má přijít dřív, víra, nebo porozumění? Mnoho lidí by řeklo, že nejdřív musíš pochopit a teprve pak můžeš věřit. Anselm to v Proslogionu obrací:
+
+<Citat id="proslogion-1-credo" />
+
+Víra pro něj není konec přemýšlení, ale jeho začátek. Kdo něčemu věří, chce tomu rozumět, a proto se ptá dál. Rozum víru nenahradí, ale může ukázat, že v ní není nic nesmyslného.
+
+*Platí to i jinde než ve víře? Musíš člověku nejdřív trochu věřit, abys ho mohl opravdu poznat?*
+
+<MojeStanovisko client:visible id="anselm-verim" otazka="Musí člověk něčemu nejdřív věřit, aby tomu mohl porozumět? Napiš jeden příklad, kdy to platí, nebo kdy ne." odkaz="/osobnost/anselm/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Člověk">
+    <Fragment slot="titulek">Na chvíli <em>utéct.</em></Fragment>
+
+Kde se dá přemýšlet o velkých otázkách, když člověka pořád něco vyrušuje? Anselm nezačíná Proslogion argumentem, ale výzvou čtenáři:
+
+<Citat id="proslogion-1-utec" />
+
+Pak radí vejít do komůrky vlastní mysli a zavřít za sebou dveře. Pro Anselma je to začátek modlitby. Jeho otázka ale platí pro každého, kdo chce o něčem doopravdy přemýšlet: kolik místa na to v hlavě má?
+
+*Kdy jsi naposledy o něčem přemýšlel tak dlouho, že tě nic nevyrušilo?*
+
+<MojeStanovisko client:visible id="anselm-komurka" otazka="Co ti nejčastěji brání přemýšlet o něčem do hloubky? Dá se tomu na chvíli utéct, a jak?" odkaz="/osobnost/anselm/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="anselm-komurka-zit" nazev="Komůrka" odkaz="/osobnost/anselm/#zkus-to-zit">
+
+Najdi si tenhle týden deset minut, kdy necháš telefon v jiné místnosti a zavřeš za sebou dveře. Vezmi si jednu otázku, která tě opravdu zajímá, a přemýšlej jen o ní. Zkus to pak i tam, kde dveře zavřít nejde, třeba v autobuse se sluchátky bez hudby. Kde se ti přemýšlelo líp, a co sis z komůrky odnesl do autobusu?
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/cesta/muze-rozum-dokazat-boha/', nadtitulek: 'Cesta', text: 'Může rozum dokázat Boha?' },
+  { href: '/osobnost/augustin/', nadtitulek: 'Portrét', text: 'Augustin: víra, která hledá porozumění' },
+  { href: '/osobnost/tomas-akvinsky/', nadtitulek: 'Portrét', text: 'Tomáš Akvinský: proč důkaz z pojmu nepřijal' },
+  { href: '/osobnost/boethius/', nadtitulek: 'Profil', text: 'Boëthius: logika, kterou Anselm znal' },
+  { href: '/osobnost/ockham/', nadtitulek: 'Profil', text: 'Vilém Ockham: co rozum o Bohu dokázat neumí' },
+  { href: '/nabozenstvi/krestanstvi/', nadtitulek: 'Náboženství', text: 'Křesťanství' },
+  { href: '/obdobi/stredovek/', nadtitulek: 'Období 3', text: 'Středověk' },
+]} />

@@ -1,0 +1,15 @@
+---
+// Břitva: hračka k Ockhamově břitvě (cesta 9, krok 6). Student odřezává z vysvětlení předpoklady navíc a vidí,
+// kolik jich zbylo; ve třetím případě břitva řeže oběma směry. Nic se neukládá a kresba nenabízí Kam dál.
+// Použití v MDX: <Britva id="britva" obdobi={3} />
+import Ostrov from '../ostrovy/Britva.svelte';
+
+interface Props {
+  /** kotva kresby */
+  id?: string;
+  /** barva období (1–8) */
+  obdobi?: number;
+}
+const { id = 'britva', obdobi = 3 } = Astro.props;
+---
+<Ostrov client:visible id={id} obdobi={obdobi} />

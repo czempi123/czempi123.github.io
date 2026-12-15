@@ -15,7 +15,7 @@
   import { ulozZapis, smazZapis, stavBloku, ulozStavBloku, smazStavBloku } from '../../lib/denik';
   import {
     radkyArgumentu, nazevRadku, doRadku, volneKarty, poloz, vrat, jeSlozeno, vyhodnot, zpetnaArgumentu, hlaseniPolozeni,
-    moznostiNapadeni, napadnutelne, zapisArgumentu, platnyStavArgumentu, radekKarty, ZAVER, OTAZKA_NAPADENI, otazkaZapisu,
+    moznostiNapadeni, napadnutelne, zapisArgumentu, platnyStavArgumentu, radekKarty, radekSVymenou, ZAVER, OTAZKA_NAPADENI, otazkaZapisu,
     type Rozlozeni, type Karta,
   } from '../../lib/argument';
   import { ID_SKRYTY } from '../../lib/argument-id';
@@ -241,7 +241,7 @@
     <svg class="karta__uchyt" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true" focusable="false">
       <circle cx="3" cy="4" r="1.6" /><circle cx="9" cy="4" r="1.6" /><circle cx="3" cy="10" r="1.6" /><circle cx="9" cy="10" r="1.6" /><circle cx="3" cy="16" r="1.6" /><circle cx="9" cy="16" r="1.6" />
     </svg>
-    <span class="karta__text">{@html radek(k.text)}</span>
+    <span class="karta__text">{@html radekSVymenou(k.text, k.vymena)}</span>
   </button>
 {/snippet}
 
@@ -255,7 +255,7 @@
     <div class="radek__misto">
       {#if k}
         {#if zkontrolovano}
-          <p class="karta karta--pevna"><span class="vizualne-skryte">{r === ZAVER ? 'Závěr' : `Řádek ${r}`}: </span>{@html radek(k.text)}</p>
+          <p class="karta karta--pevna"><span class="vizualne-skryte">{r === ZAVER ? 'Závěr' : `Řádek ${r}`}: </span>{@html radekSVymenou(k.text, k.vymena)}</p>
         {:else}
           <span class="vizualne-skryte">{r === ZAVER ? 'Závěr' : `Řádek ${r}`}</span>
           {@render kartaTl(k)}
@@ -299,7 +299,7 @@
               <span class="moznost__bod" aria-hidden="true"></span>
               <span class="moznost__obsah">
                 {#if m.stitek}<span class="moznost__stitek">{m.stitek}</span>{/if}
-                <span class="moznost__text">{@html radek(m.text)}</span>
+                <span class="moznost__text">{@html radekSVymenou(m.text, m.id === ID_SKRYTY ? blok.skryty.vymena : karta(m.id)?.vymena)}</span>
               </span>
             </label>
           {/each}
@@ -381,7 +381,7 @@
         <span class="radek__cislo" aria-hidden="true">?</span>
         <div class="radek__misto">
           {#if odkryto}
-            <p class="radek__skryty" in:odkryti><span class="vizualne-skryte">Skrytý předpoklad: </span>{@html radek(blok.skryty.text)}</p>
+            <p class="radek__skryty" in:odkryti><span class="vizualne-skryte">Skrytý předpoklad: </span>{@html radekSVymenou(blok.skryty.text, blok.skryty.vymena)}</p>
           {:else}
             <p class="radek__chybi">Jedna věta tu chybí.</p>
           {/if}
@@ -394,6 +394,14 @@
 </RamAktivity>
 
 <style>
+  /* Vyměněná slova (Gaunilův ostrov proti Anselmovi): zvýrazňovač v barvě období, text zůstává inkoustem. */
+  :global(.blok mark.vymena) {
+    padding: 0 0.12em;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--p) 22%, transparent);
+    box-shadow: inset 0 -2px 0 0 var(--p);
+    color: inherit;
+  }
   /* Rozvržení se řídí šířkou bloku: v kroku cesty až 960 px, v čtenářském sloupci profilu 680 px, na telefonu karty nad řádky. */
   .sklad { display: grid; gap: var(--s-5); margin: var(--s-5) 0; }
   @container (min-width: 600px) {

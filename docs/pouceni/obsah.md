@@ -66,6 +66,8 @@ Co se v textu pro studenty nepovedlo: shrnutí pramenů a formulace, stavba celk
   → `skills/atlas-cesta/references/jak-psat.md`
 - Kapitola portrétu se scénou, kterou nese cesta, se vypráví kratší s odkazem na krok cesty; jinak ji opakuje slovo od slova (portrét Sókrata a cesta 1; `atlas-osobnost`, `atlas-cesta`).
   → `skills/atlas-osobnost/references/pribeh.md`
+- Dva Zkus to žít v jednom celku nesmí chtít totéž, a vzdálený přenos nevede k rodinnému sporu (celek 13, R).
+  → `skills/atlas-osobnost/references/velke-myslenky.md`
 - Šablona napříč cestami se v jednom celku neprojeví, v deseti ano: úvod a závěrečný odstavec se píšou naposledy a porovnávají s cestami období, závěr se ptá na první tah té cesty a krok se zastánci má mezititulky (`atlas-cesta`, `atlas-revize`; revize antiky).
   → `skills/atlas-cesta/references/soubory.md`
 - Každé období zkusí aspoň jednu cestu jiné stavby a nové bloky dřív, než vznikne další cesta stejné stavby (`atlas-cesta`, `atlas-obdobi`).
@@ -121,6 +123,8 @@ Co se v textu pro studenty nepovedlo: shrnutí pramenů a formulace, stavba celk
 
 - První obrazovku kroku nebo kapitoly čti očima studenta, kterému někdo ubližuje. Citát o ráně nepatří na začátek kroku.
   → `skills/atlas-cesta/references/jak-psat.md`
+- Text hry nesmí hodnotit jednu stranu sporu o víře slovy, která u druhé chybí: obě strany dostanou argument, ne posudek (Břitva, celek 13, R).
+  → `skills/atlas-cesta/references/citlive-tema.md`
 - Scéna, kde silnější odmítne pomoct nebo kde hrdina křivdu mlčky unese, dostane hned otázku pro studenta.
   → `skills/atlas-osobnost/references/pribeh.md`
 - Výzva Zkus to žít nemíří na člověka, který ubližuje.

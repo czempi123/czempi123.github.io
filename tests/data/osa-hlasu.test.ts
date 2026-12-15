@@ -29,9 +29,9 @@ const OTAZKY = readdirSync(slozka)
 const SIRKY: SirkaOsy[] = ['uzka', 'stredni', 'siroka'];
 
 describe('osa hlasů: data', () => {
-  it('devět stránek otázek s hlasy', () => {
+  it('deset stránek otázek s hlasy (otázka 9 od celku 13)', () => {
     expect(OTAZKY.map((o) => o.slug).sort()).toEqual([
-      'co-je-skutecne', 'co-je-spravne', 'jak-poznam-pravdu', 'jak-spolu-mame-zit', 'jak-zit', 'jsem-svobodny', 'kdo-vlastne-jsem', 'ma-zivot-smysl', 'proc-nas-neco-dojima',
+      'co-je-skutecne', 'co-je-spravne', 'jak-poznam-pravdu', 'jak-spolu-mame-zit', 'jak-zit', 'je-buh', 'jsem-svobodny', 'kdo-vlastne-jsem', 'ma-zivot-smysl', 'proc-nas-neco-dojima',
     ]);
   });
   it('žádná osoba v datech nemá id „nikdo“', () => {
@@ -176,15 +176,16 @@ describe('osa hlasů: letopočty, zlom a dnešek', () => {
         }
       }
     }
-    // Šest stránek sahá přes přelom (revize R: na telefonu u nich chyběl letopočet n. l.).
-    expect(presPrelom).toBe(7);
+    // Devět stránek sahá přes přelom (revize R: na telefonu u nich chyběl letopočet n. l.); od celku 13 i otázka 9
+    // a otázka 6 s Ockhamem.
+    expect(presPrelom).toBe(9);
   });
   it('dlouhá osa na telefonu (Platón až Hildegarda) dá rok př. n. l. o řádek výš a osu posune dolů', () => {
     const o = OTAZKY.find((x) => x.slug === 'proc-nas-neco-dojima')!;
     const r = rozlozeniOsy(o.hlasy, 'uzka');
     const nahore = r.znacky.filter((z) => z.patro);
     expect(nahore.map((z) => bezNb(z.text))).toEqual(['200 př. n. l.']);
-    expect(r.yOsa).toBe(30 + ROZMERY.uzka.pismo + 2);
+    expect(r.yOsa).toBe(30 + ROZMERY.uzka.pismo + 4);
     expect(rozlozeniOsy(o.hlasy, 'stredni').znacky.some((z) => z.patro)).toBe(false);
   });
   it('osa přes přelom letopočtu má éru dvakrát', () => {
@@ -200,9 +201,9 @@ describe('osa hlasů: letopočty, zlom a dnešek', () => {
     const kdo = OTAZKY.find((x) => x.slug === 'kdo-vlastne-jsem')!;
     expect(letDoDneska(kdo.hlasy)).toEqual({ let: 1850, asi: true });
     expect(bezNb(rozlozeniOsy(kdo.hlasy, 'uzka').doDneska)).toBe('asi 1 850 let');
-    // Aristotelés zemřel 322 př. n. l.: do roku 2026 je to 2 347 let.
+    // Od celku 13 má otázka 6 Ockhama (zemřel 1347): do roku 2026 je to 679 let.
     const skut = OTAZKY.find((x) => x.slug === 'co-je-skutecne')!;
-    expect(letDoDneska(skut.hlasy)).toEqual({ let: 2350, asi: true });
+    expect(letDoDneska(skut.hlasy)).toEqual({ let: 680, asi: true });
     expect(ROK_DNES).toBe(2026);
   });
   it('popis pro čtečky říká rozsah a dnešek', () => {

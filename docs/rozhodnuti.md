@@ -6,6 +6,33 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 14. 12. 2026: Portrét Tomáše Akvinského (celek-13, P7b)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Titulky kapitol jsou námitky „Zdá se, že…“, text kapitoly vypráví, co Tomáš udělal; skutečný článek je jen blok Článek (Summa I, q. 2, a. 3) | Forma portrétu podle života (pravidlo pestrosti 11); Tomášovi se nepřipisuje nic, co nenapsal |
+| Malá aktivita z dat Kdo žil dřív? Tomáš, nebo Ockham (námitka, které se dnes říká Ockhamova břitva), ne Dva životy | Dva životy stojí v Době a lidech na každé stránce samy; otázka navazuje na kapitolu Summa a odpověď překvapí |
+| Velké myšlenky z Výkladu Metafyziky III, l. 1 (uzel) a Summy proti pohanům I, 7 (pravda neodporuje pravdě), velký citát o soudci z téže lekce | Pět cest a Anselm × Tomáš nese cesta 9, etiku a svědomí celek 15, štěstí Boëthius (celek 12) |
+| Albertova věta o němém volovi jen nepřímo a s „vypráví se“ | Vilém z Tocca nečten (`docs/podklady/k-overeni.md` › Celek 13) |
+
+## 12. 12. 2026: Břitva a Slož argument s výměnou (celek-13, K2)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Břitva je kresba na rámu `Kresba.svelte`, ale s plátnem z HTML (nové pole `platno`) | Student klepe na předpoklady; v SVG s rolí obrázku by čtečka tlačítka neviděla. Rám (zastavení pohybu, text pod kresbou, přepínač) zůstal jeden |
+| Předpoklady jsou visačky z kartonu na provázcích (jazyk visaček činu), odříznuté leží dole a jdou vrátit | Klikatelné má vypadat klikatelně samo; vrácení dovolí zkoušet obě strany dvojice |
+| Ve třetím případě visí dvojice, která si odporuje (Bůh drží zákony × zákony prostě jsou); břitva uřízne kterýkoli, ale ne oba | Břitva řeže oběma směry a sama nerozhodne, co je navíc; hračka nesmí vyznít, že dokazuje, že Bůh není (podklady › l) |
+| Slož argument s ostrovem je druhá instance bloku s novým polem `vymena`, ne jiný blok | Druhá instance sama zvýraznit neumí; pole je malé, nepovinné a blok použije i další argument se stejnou stavbou |
+
+## 10. 12. 2026: Blok Článek (celek-13, K1)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Student na hlavní námitku nejdřív vybírá ze dvou až čtyř odpovědí; „Odpovím po svém“ s polem je jen jedna z možností | Pravidlo pestrosti 8: volba je hra a zpětná vazba může mířit na důvod; kdo chce psát, může |
+| Odkrývá se ve dvou krocích: s potvrzením odpovědi Naproti tomu a Odpovídám, pak odpovědi k námitkám a zpětná vazba | Student první a pořadí Summy; zpětná vazba až vedle Tomášovy odpovědi na tutéž námitku, aby šla porovnat |
+| Námitky i odpovědi k nim stojí vždy v původním pořadí; ty, na které student neodpovídá, jsou na místě zavřené | Pořadí je tvar článku; přeskládání by z něj udělalo jiný text |
+| Blok umí i tvar bez Odpovídám a bez odpovědí k námitkám, s vlastními nadpisy částí | Abelárdovo Ano a ne (celek 15) použije týž blok |
+
 ## 10. 12. 2026: Dialog víc než dvakrát v cestě z rozhovoru (celek 12, O)
 
 | Rozhodnutí | Důvod |

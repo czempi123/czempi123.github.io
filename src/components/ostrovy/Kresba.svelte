@@ -32,7 +32,9 @@
     /** text pod kresbou: říká totéž co kresba */
     popis: string;
     /** obsah plátna (prvky SVG) */
-    kresba: Snippet;
+    kresba?: Snippet;
+    /** plátno z HTML místo SVG: scéna, ve které student klepe na věci (visačky Břitvy); rám ji obalí stejným papírem */
+    platno?: Snippet;
     /** další ovládání pod plátnem (posuvník) */
     ovladani?: Snippet;
     /** rozměr plátna; výchozí 340 × 240 jednotek (na telefonu vyjde jednotka asi na pixel) */
@@ -42,7 +44,7 @@
     /** popisky tlačítka pohybu, když kresba potřebuje vlastní (Kolo Štěstěny: Zastavit kolo / Pustit kolo) */
     tlacitkoPohybu?: { zastavit: string; pustit: string };
   }
-  let { id, obdobi = 1, nadtitulek = 'Podívej se', nazev, pohledy, pohled = $bindable(), popis, kresba, ovladani, viewBox = '0 0 340 240', maPohyb = true, tlacitkoPohybu = { zastavit: 'Zastavit pohyb', pustit: 'Pustit pohyb' } }: Props = $props();
+  let { id, obdobi = 1, nadtitulek = 'Podívej se', nazev, pohledy, pohled = $bindable(), popis, kresba, platno, ovladani, viewBox = '0 0 340 240', maPohyb = true, tlacitkoPohybu = { zastavit: 'Zastavit pohyb', pustit: 'Pustit pohyb' } }: Props = $props();
   /** Široká kresba (víc než 1,8 : 1): na plátně v podobě Jen kresba zůstane ovládání pod ní, ne vedle (src/styles/promitani.css). */
   let siroka = $derived.by(() => {
     const [, , w, h] = viewBox.split(/[\s,]+/).map(Number);
@@ -69,15 +71,22 @@
     <p class="t-h3 kresba__nazev" id="{id}-nazev">{nazev}</p>
   </figcaption>
 
-  <svg class="kresba__platno papir" data-cast="platno" {viewBox} role="img" aria-label={nazevPohledu} aria-describedby="{id}-popis">
-    <defs>
-      <!-- Stín výstřižku: papír leží na papíře, bez obrysové čáry. -->
-      <filter id="{id}-vystrih" x="-20%" y="-20%" width="140%" height="150%">
-        <feDropShadow class="kresba__vrzeny" dx="0" dy="1.3" stdDeviation="0.9" />
-      </filter>
-    </defs>
-    {@render kresba()}
-  </svg>
+  {#if platno}
+    <!-- Plátno z HTML: věci v něm jsou tlačítka, proto skupina, ne obrázek; popis pod kresbou ho čte slovy. -->
+    <div class="kresba__platno kresba__platno--html papir" data-cast="platno" role="group" aria-label={nazevPohledu} aria-describedby="{id}-popis">
+      {@render platno()}
+    </div>
+  {:else}
+    <svg class="kresba__platno papir" data-cast="platno" {viewBox} role="img" aria-label={nazevPohledu} aria-describedby="{id}-popis">
+      <defs>
+        <!-- Stín výstřižku: papír leží na papíře, bez obrysové čáry. -->
+        <filter id="{id}-vystrih" x="-20%" y="-20%" width="140%" height="150%">
+          <feDropShadow class="kresba__vrzeny" dx="0" dy="1.3" stdDeviation="0.9" />
+        </filter>
+      </defs>
+      {@render kresba?.()}
+    </svg>
+  {/if}
 
   {#if maOvladani}
     <div class="kresba__ovladani">
@@ -135,6 +144,7 @@
     background-size: 18px 18px;
     box-shadow: inset 0 0 0 1px var(--linka), var(--lezi-tlak);
   }
+  .kresba__platno--html { position: relative; padding: var(--s-3); }
   .kresba__vrzeny { flood-color: color-mix(in srgb, var(--papir) 30%, rgb(40 30 20)); flood-opacity: .5; }
 
   /* Ovládání ve vtlačené drážce pod plátnem: přepínač pohledů, posuvník, tlačítka, Zastavit pohyb. */

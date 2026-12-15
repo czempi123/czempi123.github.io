@@ -22,6 +22,12 @@ async function odpovez(blok) {
   if (await tl('Tohle je můj tah').count()) {
     await blok.locator('.karta').nth(1).click();
     await tl('Tohle je můj tah').click();
+  } else if (await tl('Tohle je moje odpověď').count()) {
+    // Článek: první odpověď na hlavní námitku, pak odkrýt všechno.
+    await blok.getByRole('radio').first().check({ force: true });
+    await tl('Tohle je moje odpověď').click();
+    const naNamitku = tl(/^Ukázat odpověď na námitku/);
+    if (await naNamitku.count()) await naNamitku.click();
   } else if (await blok.locator('.dialog__volba').count()) {
     // Dialog: v každém uzlu první volba, dokud rozhovor na nějakou čeká.
     for (let i = 0; (await blok.locator('.dialog__volba').count()) > 0 && i < 12; i++) await blok.locator('.dialog__volba').first().click();

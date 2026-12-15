@@ -122,3 +122,4 @@ Co se nepovedlo v blocích knihovny (Volba, Odkryj, Roztřiď, Spor, hry, Video)
 - Rok mapy stránky období leží v okně období; lidé tradice jdou z pole `nabozenstvi`, ne z `tradice` (→ `skills/atlas-komponenta/references/stranky-z-dat.md`).
 - Stránka otázky jen s hlasy (`jenHlasy`) otevírá otázkou, má `moznosti` se zastánci z hlasů a hlas dává jen lidem s vlastní stránkou; hlídá to sestavení (→ `skills/atlas-cesta/references/stranky.md`).
 - Nový citát přeskládá hry Kdo to řekl? na medailoncích a vytáhne citát bez `oCem`; profil bez vztahu patří mezi výjimky testu Doby a lidí (→ `skills/atlas-data/references/caste-pasti.md`).
+- Otázka s možnostmi potřebuje i možnost „nedá se to zjistit“, když ji někdo z hlasů v datech drží (otázka 9, Xenofanés; → `skills/atlas-cesta/references/stranky.md`).
