@@ -209,7 +209,7 @@ Prázdná odpověď znamená souhlas s doporučením. Podrobnosti a hotová zně
 3. **Ockham:** doplnit, že rozum podle něj ukáže nanejvýš něco prvního, co drží svět v bytí, jen ne jediného Boha (po ověření Quodlibet I, q. 1). Doporučuji ano.
    Odpověď (15. 12. 2026, na kartičce): ano, po ověření.
 4. **Anselmovo Zkus to žít:** místo Nejlepší námitky (stejný úkol jako Tomášův Článek o sobě, navíc s rodinným sporem) úkol Komůrka k myšlence Na chvíli utéct. Doporučuji ano.
-   Odpověď:
+   Odpověď (15. 12. 2026, na kartičce): ano, Komůrka.
 5. **Nový úvod otázky 9** se scénou ze skupinového chatu. Doporučuji ano.
    Odpověď:
 6. **Krok 8, strana A:** „mnich, který sám věřil“ → „mnich z jiného kláštera“ (celek to říká čtyřikrát). Doporučuji ano.
