@@ -11,7 +11,7 @@ Celek 15 staví cestu 11 (`docs/architektura.md`, Katalog cest): Jan Hus stojí 
 | P6 | Podklady: Hus (Kostnice 1414–1415, glejt, slyšení 5., 7. a 8. 6., odmítnutí odvolat a proč: články, které neučil, by odvolal křivě; ostatní, až mu je vyvrátí Písmo; listy z Kostnice; Petr z Mladoňovic; 6. 7. 1415), Abelárd (Příběh mých útrap, Poznej sám sebe: hřích je v souhlasu, ne v činu; Ano a ne; Soissons 1121 a Sens 1141), Héloïsa (dopisy, její vlastní etika úmyslu, Paraclet), Tomáš (Summa I-II, q. 19, a. 5 a 6: mylné svědomí zavazuje, ale ne vždy omlouvá); data, místa, vztahy, hlasy na otázce 2, současný případ, zastánci, Porota a Pravý, nebo podvržený?, návrh cesty, profilu, portrétu a směru, kontrola kurikula | Opus 5.5 · high s vyhledáváním, skill `atlas-overeni` | hotovo 13. 12. 2026 (podklady ve třech částech, oddíl Po P6) |
 | K1 | Blok Porota: student vyslechne žalobu a obhajobu po svědectvích, hlasuje a pak uvidí, jak to dopadlo a proč; bez časového tlaku, s možností změnit hlas po každém svědectví a s ukázkou, jak hlasovali jiní (ne skutečné statistiky, jen zastánci z dat). Znovu použitelný (Sókratés, Galilei, Eichmann podle knihovny aktivit). Dílna, ovládání klávesnicí, testy, snímky 390 a 1440 px ve světlém i tmavém režimu | Opus 5.5 · high (xhigh při zaseknutí) se skillem `atlas-komponenta` | hotovo 14. 12. 2026 (oddíl Po K1) |
 | K2 | Šablona společného portrétu: dvě osoby na jedné stránce (hlavička se dvěma jmény a daty, dva životy na mapě, Kdo žil dřív? a Dva životy s jedním párem, kotvy `#abelard` a `#heloisa`, odkazy z hlasů a z dat obou osob); forma dopisů (pravidlo pestrosti 11). V dílně s ukázkovými daty, bez textu portrétu | Opus 5.5 · high se skillem `atlas-komponenta` | hotovo 14. 12. 2026 (oddíl Po K2; Kdo žil dřív? vynechán, viz tam) |
-| Sloučení 1 | Hlavní větev do `celek-15` po uzavření celku 13 (Tomáš, Anselm a Ockham v datech, stránka otázky 9, blok Článek) | Opus 5.5 · medium | čeká na uzavření celku 13 |
+| Sloučení 1 | Hlavní větev do `celek-15` po uzavření celku 13 (Tomáš, Anselm a Ockham v datech, stránka otázky 9, blok Článek) | Opus 5.5 · medium | hotovo 15. 12. 2026 (oddíl Po Sloučení 1) |
 | P7a | Tři lidé do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi: [krestanstvi]`), kotva Kostnický koncil 1414–1418, události ze životů; profil Jana Husa (Kostnice v něm kratší s odkazem na cestu); odkazy z křesťanství; stažení obrázků z P6 se zdrojem a licencí (odpověď 6); celé `npm test` hned po přidání lidí | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | čeká |
 | P7b | Společný portrét Abeláda a Héloïsy jako dopisy (šablona z K2); Héloïsa jako plný hlas, ne jako Abelárdova žačka | Opus 5.5 · high se skilly `atlas-osobnost` a `atlas-psani` | čeká |
 | P8 | Cesta 11 s Porotou v Kostnici, Sporem Abelárd × Tomáš, Páry a Pravý, nebo podvržený?; směr scholastika; hlasy Husa a Héloïsy na otázce 2 (osa hlasů: Sókratés a Hus); odstavec stránky období k otázce 2 a Kam dál; list pro učitele; celé `npm test` po hlasech | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | čeká |
@@ -197,6 +197,37 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 1 ne.
 - **Strana podle data narození.** Jiné pravidlo (střídání po kapitolách) by u dvou dopisů Héloïsy za sebou míchalo strany pisatele. Časové pořadí je jediné, které o důležitosti nic neříká.
 - **Bez desky s obrazem nahoře.** Jedna velká deska by stála nad oběma kartami a vypadala jako hlavní obraz; razítka na kartách jsou stejně velká. Společný obraz (Román o růži, P7a) jde pod karty.
 - **Mapa ukázky** má popisky Le Pallet a Saint-Marcel blízko u sebe; skutečná místa a souřadnice dá P7a, pak snímek mapy znovu na 390 px.
+
+## Po Sloučení 1 (15. 12. 2026)
+
+**Hotovo.** Hlavní větev (celek 13 sloučený v b601fd9, uzavření 0dacf10) je v `celek-15`. Přišli Anselm, Tomáš a Ockham v datech, portrét Tomáše, profily Anselma a Ockhama, cesta 9, otázka 9, bloky Článek a Břitva a Paříž v `mista.yaml` (dílna společného portrétu ji bere z dat, ukázkové místo se samo vypustilo).
+
+**Konflikty** byly jen v seznamech, kam obě větve přidaly svůj blok; vždy zůstaly obě strany:
+- `src/components/bloky/index.ts` a `src/pages/dilna/bloky/index.mdx`: import s Článkem, Břitvou i Porotou; oddíly dílny se spojily samy.
+- `src/lib/bloky-schema.ts`: `BlokPorota` zůstal, union `Blok` má `BlokClanek` i `BlokPorota`.
+- `src/lib/denik.ts`: druhy zápisů i `DruhBloku` mají `clanek` i `porota`.
+- `tests/data/bloky.test.ts`: seznam druhů s `clanek` i `porota`.
+- `docs/rozhodnuti.md`: záznam K2 (14. 12.) nad záznamy celku 13 (14. 12., 12. 12., 10. 12.).
+Šablona společného portrétu se s portrétem Tomáše nepotkala: `src/components/osobnost/`, `osobnost-schema.ts` ani `adresa-osoby.ts` konflikt neměly.
+
+**Testy.** `npm run build`, `astro check` (0 chyb), Vitest celý a Playwright po třetinách na `PW_PORT=4391` (souběžně se Sloučením celku 14): 439, 323 a 324 testů, prošlo vše kromě jednoho. `letopocty-dist.spec.ts` našel v dílně obyčejnou mezeru v „399 př. n. l.“ z ukázky Poroty (`dilna-porota-sokrates.yaml`, chyba K1, ne sloučení; K1 celé `npm test` nepouštěl). Opraveno na nezlomitelné mezery, po novém sestavení prošel i s `porota.spec.ts`. `dvojice-portret.test.ts` a `spolecny-portret.spec.ts` prošly; `video-390-den`, `celek13-profily.spec.ts:93` ani `spor-reflexe.spec.ts:77` tentokrát nepadly.
+
+## Zadání P7a
+
+Opus 5.5 · high, skilly `atlas-data`, `atlas-osobnost` a `atlas-psani`. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas). Může běžet souběžně s kroky celku 14.
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-15 (větev celek-15). Hlavní kopie a ostatní worktree patří jiným krokům: na ně nesahej a nikdy nespouštěj git worktree prune. Vzdálené souborové nástroje pod .claude/ nezapisují: piš přes device_bash, git, npm a testy přes Desktop Commander (zsh na Macu). Úkol: krok P7a celku 15 (tři lidé do dat a profil Jana Husa) se skilly atlas-data, atlas-osobnost a atlas-psani. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit).
+
+0. git status čistý. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skilly atlas-data, atlas-osobnost a atlas-psani a reference, které pro data a profil jmenují; v docs/plany/celek-15.md tabulku kroků, Co rozhodnout před prvním krokem (odpověď 6), Co rozhodnout po P6 (prázdná odpověď = souhlas s doporučením), Po K2 (Pro P7a) a Po Sloučení 1. Z podkladů: docs/podklady/celek-15-data.md oddíly h a i, docs/podklady/celek-15.md oddíly a až d a docs/podklady/celek-15-navrh.md oddíly l (Profil Jana Husa) a m (Obrázky). Vzor profilu: src/content/osobnosti/ockham.mdx, jen části, které potřebuješ.
+1. Data podle oddílu i: Hus, Abelárd a Héloïsa do src/data/lide.yaml (Abelárd a Héloïsa hloubka portret, nabozenstvi: [krestanstvi]), místa s rolí a časem do mista.yaml (Paříž tam už je; ostatní s ověřenými souřadnicemi a tvarem kde), vztahy do vztahy.yaml, prameny a citáty s dílem, místem a překladem do zdroje.yaml, kotva Kostnický koncil 1414–1418 a události ze životů do udalosti.yaml. Sens v datech 1141 (bod 5 po P6).
+2. Hned po přidání lidí npm run build a celé npm test po třetinách (seznam e2e souborů přes awk 'NR%3==k', v zsh rozděl seznam do pole, PW_PORT na volném portu přes lsof, PW_BEZ_BUILDU=1), stav po každé třetině. Kde něco porovnává adresu osoby s adresou stránky, použij bezKotvy (Po K2). Pak smaž src/lib/dilna-dvojice.ts a ukázková data z dílny společného portrétu (dvojiceDilny → osoba()) a pusť znovu tests/data/dvojice-portret.test.ts a tests/e2e/spolecny-portret.spec.ts. Co padá jen pod zátěží (celek13-profily.spec.ts:93, spor-reflexe.spec.ts:77) nebo jen na Macu (video-390-den), pusť samotné.
+3. Obrázky (souhlas z odpovědi 6 a bodu 1 po P6): kázající Hus do hlavičky profilu (když se nenajde, hlavička bez obrázku), upálení z Richentalovy kroniky jen do textu o Kostnici, Abelárd a Héloïsa z Románu o růži pro portrét (P7b). Každý se zdrojem a licencí ověřenou na stránce souboru; nic jiného nestahuj.
+4. Profil Jana Husa src/content/osobnosti/hus.mdx podle skillu atlas-osobnost a oddílu l: scéna, velké myšlenky s vlastním pokusem, Zkus to žít; Kostnice kratší s odkazem na cestu 11 (celou ji vypráví P8). Staročeské znění Výkladu a listu z 10. 6. 1415 ověř v Novotného nebo Daňhelkově edici; kde to nejde, citát podle podkladů s údajem o překladu. Odkazy z křesťanství na Husa. Text projdi skillem atlas-psani.
+5. Snímky profilu 390 a 1440 px ve světlém i tmavém režimu (scripts/snimky-listy.mjs) a mapa dílny společného portrétu na 390 px se skutečnými místy; prohlédni je. Dotčené testy znovu.
+6. Do plánu oddíl Po P7a (hotovo, nad čím jsi váhal, co šlo jinak), Co rozhodnout po P7a jen když je co, tabulka kroků P7a hotovo s datem a Zadání P7b. Commit v celek-15 česky, soubory jménem. Na GitHub nic neposílej.
+7. Zastav se a napiš mi krátce, co přibylo, odkaz na snímky, co je k rozhodnutí (jako kartičky) a hotové zadání P7b s modelem a úsilím.
+```
 
 ## Zadání Sloučení 1
 

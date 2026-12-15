@@ -1,0 +1,13 @@
+---
+// Článek: námitka a odpověď v pořadí Summy (celek 13, K1). Obsah je v src/content/bloky/<id>.yaml (druh: clanek).
+// Použití v MDX: <Clanek id="cesta9-clanek" />  (volitelně dal={{ href, text }})
+import Ostrov from '../ostrovy/Clanek.svelte';
+import { nactiBlok, odkazNaBlok, proOstrov, kamDal } from './_kontrola';
+import type { Dal } from '../ostrovy/bloky-typy';
+
+interface Props { id: string; dal?: Dal }
+const { id, dal } = Astro.props;
+const blok = await nactiBlok(id, 'clanek', Astro.url.pathname);
+const dalsi = await kamDal(Astro.url.pathname, dal ?? blok.dal);
+---
+<Ostrov client:visible id={id} blok={proOstrov(blok)} odkaz={odkazNaBlok(Astro.url.pathname, id)} dal={dalsi} />

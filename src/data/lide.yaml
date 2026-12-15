@@ -611,7 +611,7 @@
   obdobi: 2
   hloubka: profil
   smery: [epikureismus]
-  otazky: [1, 3, 7]
+  otazky: [1, 3, 7, 9]
   mista:
     - { misto: samos, role: pobyt, do: -323, zdroj: dl-x-1 }
     - { misto: athenes, role: pobyt, od: -323, do: -321, zdroj: dl-x-1 }
@@ -1030,7 +1030,7 @@
   obdobi: 3
   hloubka: portret
   nabozenstvi: [krestanstvi]
-  otazky: [4, 8, 10]
+  otazky: [4, 8, 10, 9]
   linie: [vira-a-rozum]
   mista:
     - { misto: thagaste, role: narozeni, zdroj: sep-augustine }
@@ -1105,3 +1105,80 @@
     proc: Ve čtyřiceti třech letech měla vidění, které jí přikázalo zapsat, co vidí.
     zdroj: kienzle-hildegarda
   zdroje: [vatikan-hildegarda, kienzle-hildegarda, hildegarda-dopis-mohuc, morent-hildegarda-hudba]
+
+# Celek 13, P7a (13. 12. 2026): Anselm z Canterbury, Tomáš Akvinský a Vilém Ockham (docs/podklady/celek-13.md › a,
+# celek-13-tomas-ockham.md › c, d; osoby z Kostry schválil autor 29. 11. 2026). Souřadnice nových míst z Wikidat.
+# Anselm: místo smrti SEP ani IEP neuvádí, proto bez role smrt. Tomáš: Monte Cassino asi od pěti do patnácti let (IEP).
+# Ockham v Avignonu nebyl ve vězení ani odsouzen (SEP 1.2), proto role pobyt. Atributy čekají (src/lib/cekajici.ts).
+- id: anselm
+  jmeno: Anselm z Canterbury
+  jmeno2: Anselma z Canterbury
+  narozen: { rok: 1033 }
+  zemrel: { rok: 1109 }
+  obdobi: 3
+  hloubka: profil
+  nabozenstvi: [krestanstvi]
+  otazky: [9]
+  linie: [vira-a-rozum]
+  mista:
+    - { misto: aosta, role: narozeni, zdroj: sep-anselm }
+    - { misto: bec, role: pusobeni, od: 1060, do: 1093, zdroj: sep-anselm }
+    - { misto: canterbury, role: pusobeni, od: 1093, do: 1097, zdroj: sep-anselm }
+    - { misto: rim, role: exil, od: 1097, do: 1100, zdroj: sep-anselm }
+    - { misto: canterbury, role: pusobeni, od: 1100, do: 1103, zdroj: sep-anselm }
+    - { misto: lyon, role: exil, rok: 1104, zdroj: eadmer-rule }
+    - { misto: canterbury, role: pusobeni, od: 1107, do: 1109, zdroj: sep-anselm }
+  kdo: Mnich z alpské Aosty, který vedl klášter Bec v Normandii a pak byl arcibiskupem v Canterbury.
+  proc: V Proslogionu se pokusil jediným argumentem dokázat, že Bůh je, jen z toho, co slovo Bůh znamená.
+  zdroje: [sep-anselm, iep-anselm, anselm-proslogion, anselm-gaunilo, eadmer-rule]
+
+- id: tomas-akvinsky
+  jmeno: Tomáš Akvinský
+  jmeno2: Tomáše Akvinského
+  narozen: { rok: 1225, priblizne: true, rozmezi: [1224, 1226] }
+  zemrel: { rok: 1274 }
+  obdobi: 3
+  hloubka: portret
+  obrazek: tomas-met
+  nabozenstvi: [krestanstvi]
+  otazky: [9]
+  linie: [vira-a-rozum]
+  mista:
+    - { misto: roccasecca, role: narozeni, zdroj: iep-aquinas }
+    - { misto: monte-cassino, role: studium, od: 1230, do: 1239, priblizne: true, zdroj: iep-aquinas }
+    - { misto: neapol, role: studium, od: 1239, do: 1244, zdroj: iep-aquinas }
+    - { misto: roccasecca, role: pobyt, od: 1244, do: 1245, priblizne: true, zdroj: sep-aquinas }
+    - { misto: pariz, role: studium, od: 1245, do: 1248, priblizne: true, zdroj: sep-aquinas }
+    - { misto: kolin, role: studium, od: 1248, do: 1252, zdroj: sep-aquinas }
+    - { misto: pariz, role: pusobeni, od: 1252, do: 1259, zdroj: sep-aquinas }
+    - { misto: orvieto, role: pusobeni, od: 1259, do: 1265, priblizne: true, zdroj: sep-aquinas }
+    - { misto: rim, role: pusobeni, od: 1265, do: 1268, priblizne: true, zdroj: sep-aquinas }
+    - { misto: pariz, role: pusobeni, od: 1268, do: 1272, zdroj: sep-aquinas }
+    - { misto: neapol, role: pusobeni, od: 1272, do: 1274, zdroj: sep-aquinas }
+    - { misto: fossanova, role: smrt, rok: 1274, zdroj: sep-aquinas }
+  kdo: Dominikán z jižní Itálie a profesor teologie v Paříži, který spojil křesťanskou víru s Aristotelovou filozofií.
+  proc: V Summě teologické dal každé otázce nejdřív slovo protivníkovi a tvrdil, že rozum dojde k Bohu ze světa, ne z pouhého pojmu.
+  zdroje: [sep-aquinas, iep-aquinas, tomas-summa-i-2, proces-1319, tomas-in-metaph, tomas-scg-i-7]
+
+- id: ockham
+  jmeno: Vilém Ockham
+  jmeno2: Viléma Ockhama
+  narozen: { rok: 1287, priblizne: true }
+  zemrel: { rok: 1347 }
+  obdobi: 3
+  hloubka: profil
+  nabozenstvi: [krestanstvi]
+  otazky: [6, 9]
+  linie: [vira-a-rozum]
+  mista:
+    - { misto: ockham, role: narozeni, zdroj: sep-ockham }
+    - { misto: londyn, role: studium, od: 1297, do: 1317, priblizne: true, zdroj: sep-ockham }
+    - { misto: oxford, role: studium, od: 1317, do: 1321, priblizne: true, zdroj: sep-ockham }
+    - { misto: londyn, role: pusobeni, od: 1321, do: 1324, priblizne: true, zdroj: sep-ockham }
+    - { misto: avignon, role: pobyt, od: 1324, do: 1328, zdroj: sep-ockham }
+    - { misto: pisa, role: exil, rok: 1328, zdroj: sep-ockham }
+    - { misto: mnichov, role: exil, od: 1329, do: 1347, priblizne: true, zdroj: sep-ockham }
+    - { misto: mnichov, role: smrt, rok: 1347, zdroj: iep-ockham }
+  kdo: Anglický františkán z vesnice Ockham, který studoval v Oxfordu a v noci utekl z papežského Avignonu k císaři.
+  proc: Tvrdil, že ve světě jsou jen jednotlivé věci a obecné pojmy jako člověk nebo strom jsou jen znamení v mysli.
+  zdroje: [sep-ockham, iep-ockham, ockham-summa-logicae, thorburn-1918]

@@ -1,0 +1,25 @@
+# Volba · cesta 9 „Může rozum dokázat Boha?“, krok 1: první tah cesty (zacatek), vrátí se v kroku 8. Otázka je
+# o metodě, ne o víře (podklady celek-13-cesta › l): bez pole na psaní, uloží se jen volba. Zastánci v kroku 8
+# (podklady › g): A Anselm (Proslogion 2–4), B Tomáš (a. 1–2: z účinků), C Tomáš (a. 1, Odpovídám: co je samo
+# sebou známé, jako že celek je větší než část; že Bůh je, samo o sobě známé je, ale ne pro nás).
+druh: volba
+obdobi: 3
+otazka: Dá se jen přemýšlením zjistit, že něco opravdu je?
+bezDuvodu: true
+moznosti:
+  - text: Ano. U některých věcí na to přijdu, i když nevstanu ze židle.
+    tah: věřit přemýšlení
+    zpetna: >-
+      Pak hledáš totéž co jeden mnich před devíti sty lety. Která věc by to mohla být? Na takový důkaz se hodí
+      jen málo věcí, a možná jen jedna.
+  - text: Ne. Abych věděl, že něco je, musím se podívat ven.
+    tah: chtít důkaz zvenku
+    zpetna: >-
+      Spoléháš na to, co se dá ověřit, a to je dobrý zvyk. Jenže i to, co vidíš, si nakonec musíš promyslet.
+      Kde přesně končí přemýšlení a začíná svět?
+  - text: U čísel ano. U věcí, které by měly být venku, ne.
+    tah: rozlišit
+    zpetna: >-
+      Že dvakrát dva jsou čtyři, víš i bez jablek. Jestli někde leží čtyři jablka, z toho nevyčteš.
+      Existuje vůbec věc, u které by to šlo i venku?
+zdroje: [anselm-proslogion, tomas-summa-i-2]

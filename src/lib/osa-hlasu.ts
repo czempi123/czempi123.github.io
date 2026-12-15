@@ -258,7 +258,7 @@ export function rozlozeniOsy(hlasy: HlasOsy[], sirka: SirkaOsy): RozlozeniOsy {
 
   const znacky = znackyLet(od, do_, x, R, konec);
   // Popisek o řádek výš posune osu i všechno pod ní dolů.
-  const yOsa = 30 + (znacky.some((z) => z.patro) ? R.pismo + 2 : 0);
+  const yOsa = 30 + (znacky.some((z) => z.patro) ? R.pismo + 4 : 0);
   const yRady = yOsa + 14;
   const vyskaRady = 2 * R.r + 18 + (R.popisky ? R.pismo + 6 : 0);
 

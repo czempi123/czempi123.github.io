@@ -1,0 +1,36 @@
+# Najdi slabé místo · cesta 9, krok 5 (podklady celek-13-cesta › h; Anselm, Proslogion 2 v klasickém čtení).
+# Stojí za Článkem: student zná Gaunila i Tomáše a teď sám škrtá. Gaunilo není v datech a hlas mít nemůže; jeho
+# námitku nese krok 3. Kdo by škrtl: Xenofanés (B16, lidé si bohy malují podle sebe; spor s Anselmem nevedl)
+# a Tomáš (a. 1, k 2, obě části odpovědi). S argumentem stojí Anselm (Odpověď Gaunilovi 3). Zpětné vazby říkají,
+# co premisa nese, ne zda Bůh je (podklady › l).
+druh: slabe
+obdobi: 3
+scena: "Anselmův důkaz stojí na dvou větách:"
+otazka: Kterou z nich bys škrtl ty?
+karty:
+  - id: definice
+    text: Bůh je to, nad co nelze myslet nic většího.
+    misto: 1
+    skrtl:
+      - osoba: xenofanes
+        citat: xenofanes-b16
+        proc: "Že pod slovem Bůh myslí všichni totéž, by nepřijal. Bohy si podle něj každý maluje podle sebe:"
+      - osoba: tomas-akvinsky
+        citat: tomas-a1-telo
+        proc: "Ani podle něj nemyslí každý pod slovem Bůh to, co Anselm:"
+  - id: vic
+    text: Být i ve skutečnosti je víc než být jen v rozumu.
+    misto: 2
+    skrtl:
+      - osoba: tomas-akvinsky
+        citat: tomas-a1-skutecnost
+        proc: "Od toho, co je v rozumu, k tomu, co je ve skutečnosti, podle něj žádný most nevede:"
+  - id: zaver
+    text: Bůh je i ve skutečnosti.
+    misto: zaver
+drzi:
+  hlasy:
+    - osoba: anselm
+      citat: responsio-3
+      proc: "Anselm si byl jistý, že jeho postup jde použít jen na jedinou věc, a vsadil na to ostrov:"
+zdroje: [anselm-proslogion, anselm-gaunilo, tomas-summa-i-2, sep-xenophanes]

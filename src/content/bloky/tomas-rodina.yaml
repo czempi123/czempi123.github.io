@@ -1,0 +1,40 @@
+# Volba s důvodem · portrét Tomáše Akvinského, kapitola 01 „Roccasecca“, před tím, co Tomáš udělal.
+# Podklad: docs/podklady/celek-13-tomas-ockham.md › c, 2–4; proces 1319, odst. 62 (Kateřina z Morry: bratři ho zajali
+# a poslali k matce, odolával každému pokusu svléknout mu hábit, ve vězení studoval a učil sestry, nakonec ho rodina
+# vrátila řádu) a 76 (Bartoloměj z Capuy: přes rok pod stráží; otec ho poslal na Monte Cassino, aby tam byl jednou
+# opatem). Lano z okna (jen Petr Calo) a pokušení ženou (odst. 61) vynechané. Možnosti a zpětné vazby jsou autorské.
+druh: volba
+obdobi: 3
+nadtitulek: Tvůj tah
+scena: >-
+  Je ti devatenáct. Proti vůli rodiny jsi vstoupil do nového řádu chudých kazatelů. Bratři tě cestou zajali
+  a rodina tě drží doma na hradě. Chtějí, abys řád opustil a vrátil se do bohatého kláštera, kde jsi vyrostl.
+  Tam by z tebe jednou byl opat.
+otazka: Co uděláš?
+moznosti:
+  - text: Ustoupím. Rodina mi chce dobře a studovat můžu i v klášteře.
+    tah: ustoupit
+    zpetna: >-
+      Bereš vážně, že rodina nechce tvou zkázu, a to je pravda. Jenže tvé rozhodnutí by pak udělal někdo jiný.
+      Bylo by ještě tvoje, kdyby ses k němu nechal dotlačit zamčenými dveřmi?
+  - text: Uteču, jakmile to půjde.
+    tah: utéct
+    zpetna: >-
+      Nenecháš se zlomit a jdeš za tím, co sis vybral. S rodinou se ale rozejdeš ve zlém a hrad je hlídaný.
+      Dá se odejít tak, abys jednou mohl přijít zpátky?
+  - text: Zůstanu, kde mě drží, a nepovolím. Počkám, až to vzdají.
+    tah: nepovolit
+    jeho: true
+    zpetna: >-
+      Nebojuješ, ale ani neustoupíš: čas pracuje pro toho, kdo vydrží. Může to ale trvat dlouho
+      a nikdo ti neslíbí, že to vzdají. Co budeš celou tu dobu dělat?
+  - text: Domluvím se s nimi. Zůstanu doma, když mi nechají řádový hábit.
+    tah: vyjednat
+    zpetna: >-
+      Hledáš cestu, na které nikdo nepřijde zkrátka. Jenže kazatel, který sedí doma, není kazatel.
+      Je kompromis, kterým se vzdáš toho hlavního, ještě kompromis?
+coUdelal:
+  osoba: tomas-akvinsky
+  stejne: Udělal totéž co ty. Neutekl ani neustoupil. Víc než rok odolával každému pokusu svléknout mu řádový hábit, a mezitím studoval a učil své sestry.
+  jinak: Udělal něco jiného. Neutekl ani neustoupil. Víc než rok odolával každému pokusu svléknout mu řádový hábit, a mezitím studoval a učil své sestry.
+zdroje: [proces-1319, sep-aquinas]

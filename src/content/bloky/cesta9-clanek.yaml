@@ -1,0 +1,46 @@
+# Článek · cesta 9 „Může rozum dokázat Boha?“, krok 4 (P8: přesunutý z dílny, scéna nese krok). Podklad:
+# docs/podklady/celek-13-tomas-ockham.md › c › Summa theologiae I, q. 2, článek 1. Převod vlastní, zkrácený
+# (Odpovídám jen jádro, odpovědi k námitkám zkrácené). Hlavní námitka 2 je Anselmova formule; jméno v Summě nepadne.
+# Tomáš neříká, že Anselmův důkaz je chybný: věta „Bůh je“ je podle něj sama o sobě známá, jen ne pro nás.
+# Zpětné vazby hodnotí důvod, ne souhlas s Tomášem.
+druh: clanek
+obdobi: 3
+scena: Druhá námitka je Anselmův důkaz, zapsaný Tomášovými slovy.
+nadpis: Je samo sebou známé, že Bůh je?
+dilo: Tomáš Akvinský, Summa theologiae I, q. 2, a. 1
+zdaSe: Zdá se, že to, že Bůh je, je samo sebou známé.
+namitky:
+  - nazev: Všichni to mají v sobě
+    text: Samo sebou známé je to, co víme od přirozenosti. Podle Jana z Damašku je poznání, že Bůh je, vloženo do všech lidí. Je to tedy známé samo sebou.
+    odpoved: Něco o Bohu v sobě máme, ale jen obecně a nejasně. Člověk touží po štěstí a Bůh je jeho štěstí. To ale ještě není vědět, že Bůh je. Je to jako vidět někoho přicházet a nevědět, že je to Petr, i když přichází právě Petr.
+  - nazev: Stačí rozumět slovu
+    hlavni: true
+    text: |-
+      Samo sebou známé je to, co víme, jakmile rozumíme slovům. Kdo ví, co je celek a co část, hned ví, že celek je větší než část.
+
+      Slovem Bůh se míní to, nad co nelze označit nic většího. A větší je to, co je ve skutečnosti i v rozumu, než to, co je jen v rozumu. Jakmile tedy rozumíme slovu Bůh, plyne z toho, že Bůh je i ve skutečnosti.
+    odpoved: |-
+      Ne každý, kdo slyší slovo Bůh, pod ním myslí to, nad co nelze myslet nic většího. Někteří přece věřili, že Bůh je tělo.
+
+      A i kdyby to tak chápal každý, plyne z toho jen, že to je v rozumu, ne ve skutečnosti. Ve skutečnosti by to bylo, jen kdyby se připustilo, že ve skutečnosti je něco, nad co nelze myslet nic většího. A právě to ten, kdo říká, že Bůh není, nepřipouští.
+  - nazev: Pravda je vždycky
+    text: Že pravda je, víme samo sebou. Kdo popírá, že pravda je, tvrdí, že je pravda, že pravda není. Bůh je ale sama pravda. Je tedy samo sebou známé, že Bůh je.
+    odpoved: Že je nějaká pravda, víme samo sebou. Že je první pravda, samo sebou nevíme.
+naprotiTomu: |-
+  Opak toho, co je samo sebou známé, si nikdo nemůže myslet. Opak věty „Bůh je“ si ale myslet lze. V žalmu stojí „Říká si blázen v srdci: Bůh není“ (Ž 53, 2).
+odpovidam: |-
+  Něco může být samo sebou známé dvojím způsobem: samo o sobě, ale ne pro nás, nebo samo o sobě i pro nás.
+
+  Věta „Bůh je“ je samo o sobě známá, protože Bůh je své bytí. Ale protože my nevíme, co Bůh je, nám samo sebou známá není. Je třeba ji dokázat z toho, co známe lépe: z toho, co Bůh způsobil.
+otazka: Stačí rozumět slovu Bůh, aby bylo jisté, že Bůh je? Co odpovíš na námitku 2?
+moznosti:
+  - text: Námitka drží. Kdo slovu opravdu rozumí, nemůže si myslet, že Bůh není.
+    zpetna: Bereš Anselma za slovo a jeho krok od slova ke skutečnosti je silný. Tomáš ho ale přeruší hned na začátku. Myslí si opravdu každý pod slovem Bůh totéž? A kdyby ano, je tím věc i mimo naši hlavu?
+  - text: Z toho, co si myslím, neplyne, co je. Mít něco v hlavě neznamená, že to existuje.
+    zpetna: Tohle je jádro i Tomášovy odpovědi. Z pojmu vede cesta jen k pojmu. Všimni si ale, co Tomáš nepopírá. Neříká, že věta „Bůh je“ je nepravdivá. Říká jen, že ji samým přemýšlením nepoznáme.
+  - text: Ne každý pod slovem Bůh myslí totéž. Nemůže to tedy být známé všem.
+    zpetna: Tímhle Tomáš svou odpověď začíná. Důvod je dobrý, ale sám nestačí. Co kdyby slovu rozuměl každý stejně? Pro ten případ má Tomáš ještě druhý krok.
+vlastni:
+  zpetna: Porovnej svůj důvod s Tomášovým. Útočíš na stejné místo jako on, na krok od slova ke skutečnosti? Nebo na něco jiného? Obojí může být dobrá námitka.
+preklad: vlastní převod z latiny (Leonina, Corpus Thomisticum), zkrácený
+zdroje: [tomas-summa-i-2]

@@ -1,10 +1,10 @@
 # Porota · druhá ukázka v dílně (celek 15, K1): blok není jen pro Husa, jiný soud je jen jiný YAML.
-# Athény 399 př. n. l., Platón, Obrana Sókratova. Pracovní znění; tři svědectví, zastánce jen u jedné možnosti
+# Athény 399 př. n. l., Platón, Obrana Sókratova. Pracovní znění; tři svědectví, zastánce jen u jedné možnosti
 # (blok ukáže „Jako ty“ nebo „Jinak“ podle posledního hlasu).
 druh: porota
 obdobi: 1
 scena: >-
-  Athény, 399 př. n. l. Sókrata žalují, že kazí mládež a nectí bohy obce. Porotci by ho možná pustili,
+  Athény, 399 př. n. l. Sókrata žalují, že kazí mládež a nectí bohy obce. Porotci by ho možná pustili,
   kdyby slíbil, že s tím věčným vyptáváním přestane.
 otazka: Má Sókratés slíbit, že přestane filozofovat?
 moznosti:
