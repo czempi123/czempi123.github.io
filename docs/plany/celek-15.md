@@ -162,7 +162,7 @@ Prázdná odpověď znamená souhlas s doporučením.
 1. **Atributy** Husa (kazatelna), Abeláda (dvě knihy proti sobě) a Héloïsy (dopis), důvody v `docs/podklady/atributy.md`. Doporučuji ano; ikony nakreslí K3 nebo O.
    Odpověď: Ano, kazatelna, knihy a dopis (autor 18. 12. 2026).
 2. **Obraz Abeláda a Héloïsy** z Románu o růži má jen 324 × 431 px. Doporučuji ho v P7b dát malý pod karty dvojice (do šířky asi 320 px), ne přes celou šířku.
-   Odpověď:
+   Odpověď: Malý pod kartami dvojice (autor 18. 12. 2026).
 
 ## Zadání P7b
 
