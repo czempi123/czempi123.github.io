@@ -404,7 +404,7 @@ prameny:
   - { id: britannica-theodosius, druh: encyklopedie, nazev: "Theodosius I", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Theodosius-I", overeno: 2026-11-29, poznamka: "Přes WebFetch. Edikt z 28. 2. 380: katolíky jsou jen ti, kdo věří v soupodstatnost Otce, Syna a Ducha svatého; vyznání závazné pro všechny poddané, silou ho však neprosazoval." }
   - { id: britannica-humbert, druh: encyklopedie, nazev: "Humbert of Silva Candida", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Humbert-of-Silva-Candida", overeno: 2026-11-29, poznamka: "Přes WebFetch. 16. 7. 1054 nechal na oltáři Hagie Sofie bulu, která exkomunikovala patriarchu Michaela jako heretika; odpověď patriarchy heslo neuvádí." }
   - { id: vatican-1965, druh: pramen, nazev: "Společná katolicko-pravoslavná deklarace (7. 12. 1965)", autor: "Pavel VI. a Athenagoras I.", dilo: "The Holy See (vatican.va), anglicky a francouzsky", url: "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html", overeno: 2026-11-29, poznamka: "Četl jsem celý text. Bod 2: roku 1054 vyslovili legáti Římského stolce pod vedením kardinála Humberta exkomunikaci patriarchy Michaela Kerullaria a dvou dalších; legáti pak propadli podobnému výroku patriarchy a synody Konstantinopole. Bod 3: klatby mířily na osoby, ne na církve, a neměly přerušit společenství. Bod 4B: odstraňují je z paměti a ze středu církve. Bod 5: tím rozdíly nekončí." }
-  - { id: britannica-hus, druh: encyklopedie, nazev: "Jan Hus", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Jan-Hus", overeno: 2026-11-29, poznamka: "Jen výpis vyhledávání. Odmítl odvolat, 6. 7. 1415 v Kostnici odsouzen a upálen; luterskou reformaci předešel o celé století." }
+  - { id: britannica-hus, druh: encyklopedie, nazev: "Jan Hus", autor: "František M. Bartoš a Matthew Spinka", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Jan-Hus", overeno: 2026-12-15, poznamka: "Celek 15: P6 13. 12. 2026 přečetl celé, P7a 15. 12. 2026 znovu. Narozen kolem 1370 v Husinci chudým rodičům; asi 1390 na pražské univerzitě, 1394 bakalář, 1396 mistr a učitel, 1401 děkan; od 1402 správce Betlémské kaple, kde se kázalo česky; 1409 rektor; zákaz kázání v soukromých kaplích, neuposlechl, arcibiskup Zbyněk ho dal do klatby; 1412 odpustky, velká klatba, interdikt nad Prahou, v říjnu 1412 odešel; Výklad viery a nový pravopis; glejt na cestu tam i zpět dostal dva dny po příjezdu v listopadu 1414; tři veřejná slyšení; 6. 7. 1415 odsouzen a upálen." }
   - { id: sep-concept-religion, druh: encyklopedie, nazev: "The Concept of Religion", autor: "Kevin Schilbrack", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/concept-religion/", overeno: 2026-11-01, poznamka: "1. vyd. 28. 3. 2022. Religio jako svědomitost; Tylor 1871 (víra v duchovní bytosti); substantivní a funkční definice (Durkheim, Tillich); funkční pojetí zahrnuje nacionalismus i fandění, univerzalita je produkt definice; rodová podobnost (Wittgenstein § 68), pět znaků, Smart (sedm rozměrů), Alston; námitka, že náboženství není věc." }
   - { id: sep-plato-ethics, druh: encyklopedie, nazev: "Plato's Ethics: An Overview", autor: "Dorothea Frede, Mi-Kyoung Lee", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/plato-ethics/", overeno: 2026-11-15, poznamka: "Pojmy (design-v2, P): Sókratovo zkoušení otázkami (elenchos) a nepřátelství, které vyvolalo; důkaz v Prótagorovi, že rozum nepřemůže vášeň, se od Aristotela čte jako popření akrasie; tři části duše v Ústavě 434d–441c (logistikon, thumoeides, epithumétikon)." }
   - { id: sep-aristotle-psychology, druh: encyklopedie, nazev: "Aristotle's Psychology", autor: "Christopher Shields", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/aristotle-psychology/", overeno: 2026-11-15, poznamka: "Pojmy (design-v2, P): duše jako první skutečnost přirozeného ústrojného těla (De anima II 1, 412a–b), týká se i rostlin." }
@@ -485,7 +485,7 @@ prameny:
   - { id: sep-ibn-rushd, druh: encyklopedie, nazev: "Ibn Rushd [Averroes]", autor: "Fouad Ben Ahmed", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/ibn-rushd/", overeno: 2026-12-02, poznamka: "Rev. 20. 8. 2025. Andaluský filozof, lékař a soudce (1126–1198), narozen v Córdobě v andaluské rodině; Almohadové v západním Maghrebu a Andalusii; vyhnanství v Luceně, smrt v Marrákeši. Pro popisek Al-Andalus." }
   - { id: sep-byzantine-philosophy, druh: encyklopedie, nazev: "Byzantine Philosophy", autor: "Katerina Ierodiakonou", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/byzantine-philosophy/", overeno: 2026-12-02, poznamka: "Filozofie v řečtině asi 730–1453, „raně byzantské“ období asi 330–730; Byzantská říše, císařské školy v Konstantinopoli. Pro popisek Byzantská říše." }
   - { id: sep-anselm, druh: encyklopedie, nazev: "Saint Anselm", autor: "Thomas Williams", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/anselm/", overeno: 2026-12-13, poznamka: "Rev. 16. 7. 2023, četl jsem 1 Life and Works (2. 12. pro popisek Anglie, 10. a 13. 12. pro celek 13). 1033 u Aosty; ve třiadvaceti odešel, tři roky se toulal Burgundskem a Francií, 1059 Normandie, 1060 novic v Becu, 1063 převor, 1078 opat; Monologion 1075–76, Proslogion 1077–78; 1093 arcibiskup v Canterbury, Vilém Ryšavý nechal stolec neobsazený; 1097 do Říma bez svolení, král ho nepustil zpět, 1100 návrat; exil 1103–1107; † 21. 4. 1109." }
-  - { id: sep-abelard, druh: encyklopedie, nazev: "Peter Abelard", autor: "Peter King", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/abelard/", overeno: 2026-12-02, poznamka: "Přednášel v Melunu a Corbeilu, do Paříže se vrátil mezi 1108 a 1113; z Francie odešel po odsouzení. Pro popisek Francie." }
+  - { id: sep-abelard, druh: encyklopedie, nazev: "Peter Abelard", autor: "Peter King", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/abelard/", overeno: 2026-12-13, poznamka: "Přednášel v Melunu a Corbeilu, do Paříže se vrátil mezi 1108 a 1113; z Francie odešel po odsouzení. Pro popisek Francie. Celek 15, P6 13. 12. 2026 (oddíl 1.1 a 6): narozen kolem 1079 v Le Pallet; Melun, Corbeil, do Paříže mezi 1108 a 1113, debata s Vilémem z Champeaux podle vlastního vyprávění, kolem 1113 Anselm z Laonu, pak Notre-Dame; Saint-Denis a Argenteuil; synoda v Soissons; Paraclet; kolem 1126 opat v Saint-Gildas; v polovině 30. let Mont Sainte-Geneviève; Sens 3. 6. 1140 (SEP), odvolání k papeži, Cluny, Saint-Marcel, zemřel 21. 4. 1142; etika souhlasu a úmyslu." }
 
   # Celek 12, P7 (8. 12. 2026): Boëthius, Hildegarda z Bingenu a hlasy otázky 10 (docs/podklady/celek-12.md › a, b, e, f, j).
   - { id: sep-boethius, druh: encyklopedie, nazev: "Boethius", autor: "John Marenbon", dilo: "Stanford Encyclopedia of Philosophy, rev. 14. 10. 2026", url: "https://plato.stanford.edu/entries/boethius/", overeno: 2026-12-07, poznamka: "Narozen c. 475–7 v římské aristokracii, zemřel 526?; Theodorich vládne Itálii z Ravenny; magister officiorum; obžaloba ze zrady a magie, popraven pravděpodobně 526; plán přeložit a vyložit celého Platóna a Aristotela (druhý komentář k O vyjadřování, c. 516), přeložil a vyložil hlavně Aristotelovu logiku; učebnice aritmetiky a hudby na začátku díla; teologická pojednání navazují na Augustina." }
@@ -514,6 +514,25 @@ prameny:
   - { id: sep-ockham, druh: encyklopedie, nazev: "William of Ockham", autor: "Paul Vincent Spade a Claude Panaccio", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/ockham/", overeno: 2026-12-13, poznamka: "Rev. 11. 9. 2024, četl jsem 1 Life, 2 Writings a 4.1. Asi 1287/88 Ockham v Surrey; mezi sedmi a třinácti lety dán františkánům do Londýna (Greyfriars); Oxford, Sentence od 1317, mistrem nikdy (ctihodný začátečník); asi 1321 zpět v Londýně se dvěma svými kritiky; 1323 Bristol; někdo ho v Avignonu obvinil z bludů, květen 1324 Avignon, ne ve vězení, nikdy odsouzen; 1327 Michal z Ceseny, spor o chudobu, papež kacíř; noc 26. 5. 1328 útěk, Pisa, 6. 6. 1328 exkomunikace; asi 1329 Mnichov, psal už jen o politice; † v noci 9./10. 4. 1347. Výklady Aristotelovy logiky a Fyziky. 4.1: zlidovělá formulace břitvy u Ockhama není." }
   - { id: iep-ockham, druh: encyklopedie, nazev: "Ockham (Occam), William of", autor: "Sharon Kaye", dilo: Internet Encyclopedia of Philosophy, url: "https://iep.utm.edu/ockham/", overeno: 2026-12-13, poznamka: "Četl jsem text hesla. Po neúspěšném tažení v Itálii se Ludvík Bavor s družinou usadil v Mnichově; Ockham tam strávil zbytek života a psal proti papežství; zemřel mezi 1347 a 1349, nesmířen s církví. Teologie podle něj není věda v přísném smyslu; k důkazu by bylo třeba vidět Boží přirozenost (Quodlibeta, Freddoso)." }
   - { id: thorburn-1918, druh: monografie, nazev: "The Myth of Occam's Razor", autor: "W. M. Thorburn", dilo: "Mind 27 (1918), 345–353 (Wikisource)", url: "https://en.wikisource.org/wiki/The_Myth_of_Occam%27s_Razor", overeno: 2026-12-13, poznamka: "Zlidovělou větu Entia non sunt multiplicanda Ockham ani jiní scholastici neznali; skoro v této podobě ji roku 1639 napsal John Ponce z Corku ve výkladu Duns Scota jako obecně známé pravidlo, v přesném pořadí slov Clauberg 1654; s Ockhamem ji spojil Tennemann 1812 a odtud se šířila v učebnicích. Ockhamova skutečná místa: Frustra fit per plura (Summa logicae I, 12), Pluralitas non est ponenda sine necessitate." }
+
+  # Celek 15, P7a (15. 12. 2026): Hus, Abelárd a Héloïsa (docs/podklady/celek-15.md, celek-15-data.md › i). Texty P6 četl
+  # 13. 12. 2026 na Macu (curl); Britannicu (Abelárd, Héloïsa) a Novotného a Erbenovu edici četl P7a 15. 12. 2026.
+  - { id: britannica-koncil-kostnice, druh: encyklopedie, nazev: "Council of Constance", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/event/Council-of-Constance", overeno: 2026-12-13, poznamka: "Celek 15, P6. Koncil 1414–1418 svolal Jan XXIII. pod tlakem Zikmunda hlavně kvůli sjednocení církve, také kvůli Wyclifovi a Husovi a reformě; dekret Sacrosancta; sesazení a odstoupení tří papežů, 1417 Martin V.; odsoudil 45 článků Wyclifových a 30 Husových." }
+  - { id: britannica-abelard, druh: encyklopedie, nazev: "Peter Abelard", autor: "David Edward Luscombe", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Peter-Abelard", overeno: 2026-12-15, poznamka: "Celek 15, P7a. Narozen 1079 v Le Pallet, zemřel 21. 4. 1142 v převorství Saint-Marcel u Chalon-sur-Saône; syn rytíře, vzdal se dědictví; 1113 nebo 1114 Laon, pak Paříž, Héloïsa jako soukromá žačka; Saint-Denis; Ano a ne; Theologia spálena na koncilu v Soissons 1121; útěk do Champagne; 1125 opat v Saint-Gildas-de-Rhuys; asi 1135 Mont-Sainte-Geneviève; Etika (Poznej sám sebe); koncil v Sens 1140; Cluny, Petr Ctihodný." }
+  - { id: britannica-heloisa, druh: encyklopedie, nazev: "Héloïse", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Heloise-French-nun", overeno: 2026-12-15, poznamka: "Celek 15, P7a. Narozena asi 1098, zemřela 15. 5. 1164 v opatství Paraclet u Nogent-sur-Seine; Fulbert svěřil Abelárdovi její vzdělání kolem 1118; tajný sňatek, Argenteuil; po rozpuštění kláštera jí Abelárd dal Paraclet, kde byla abatyší. Heslo Argenteuil (výpis vyhledávání): převorkou asi od 1118, 1129 klášter vyvlastněn." }
+  - { id: lutzow-hus, druh: monografie, nazev: "The Life and Times of Master John Hus", autor: "Count Lützow", dilo: "London 1909 (Internet Archive, OCR)", url: "https://archive.org/details/lifetimesofmaste01lt", overeno: 2026-12-13, poznamka: "Celek 15, P6. Výtahy a překlady zprávy Petra z Mladoňovic o slyšeních 5., 7. a 8. 6. a o 6. 7. 1415 (s. 247–285); Kozí Hrádek: po odchodu z Prahy kázal venkovanům v okolí i dál (Ústí, Lhota), česky, k velkým zástupům; v létě 1414 Krakovec (s. 175–180); příjezd do Kostnice 3. 11., zatčení 28. 11. 1414 (s. 210–216)." }
+  - { id: hus-listy, druh: pramen, nazev: "Listy Jana Husa", autor: Jan Hus, dilo: "The Letters of John Hus, angl. H. B. Workman a R. M. Pope, London 1904 (Internet Archive, OCR)", url: "https://archive.org/details/lettersofhus00husuoft", overeno: 2026-12-13, poznamka: "Celek 15, P6 a P7a. List XV (1412): neví, jestli z Prahy odejít, Jan 10 a Mt 10, 23, Augustinův list Honoratovi; XVII (1412) slabá husa a sokoli; LXVII (červen 1415) odvolat by znamenalo křivou přísahu; LXXVIII (27. 6. 1415) univerzitě; prohlášení 1. 7. 1415 (s. 275–276)." }
+  - { id: novotny-korespondence, druh: pramen, nazev: "M. Jana Husi Korespondence a dokumenty", autor: Jan Hus, dilo: "vyd. Václav Novotný, Praha 1920 (Internet Archive, OCR)", url: "https://archive.org/details/mjanahusikorespo00husjuoft", overeno: 2026-12-15, poznamka: "Celek 15, P7a. Č. 47 (1412, říjen?), s. 137–138: latinsky kazatelům Betléma, neví, co mezi dvěma protiklady udělat, svědomí ho nutí neodcházet, bojí se, aby jeho přítomnost kvůli interdiktu nebyla důvodem odnětí svátostí. Č. 129 (10. 6. 1415), s. 272–273: česky obci, psal v žaláři v okovách, čeká zítra rozsudek, neodpřisáhne bludy křivých svědků; prosí Pražany, aby byli laskaví k Betlému; ať se milují, dobrých násilím tlačit nedají a pravdy každému přejí. Č. 155 (27. 6. 1415), s. 323: univerzitě, koncil chtěl, aby každý článek z knih prohlásil za falešný, nechtěl, pokud Písmo neukáže nepravdu; stůjte v poznané pravdě. Čtení OCR: diakritiku a zjevné chyby (bhidóv = bludóv) opravuji podle kontextu a varianty v aparátu." }
+  - { id: erben-hus-spisy, druh: pramen, nazev: "Výklad viery, kapitola I", autor: Jan Hus, dilo: "Mistra Jana Husi Sebrané spisy české I, vyd. K. J. Erben, Praha 1865 (Internet Archive, OCR)", url: "https://archive.org/details/sebranespisyesk01husjuoft", overeno: 2026-12-15, poznamka: "Celek 15, P7a. Výklad viery (1412), kapitola I, s. 7: každý křesťan má být hotov, když mu bude z Písma ukázána pravda, mile ji přijmout, a držel-li by něco proti Písmu, hned ustoupit; dále „hledaj pravdy, slyš pravdu, uč sě pravdě, miluj pravdu, prav pravdu, drž pravdu, braň pravdy až do smrti“. Daňhelkova edice (1975) nečtena." }
+  - { id: jp2-hus-1999, druh: pramen, nazev: "Projev k účastníkům sympozia o Janu Husovi", autor: "Jan Pavel II.", dilo: "Řím, 17. 12. 1999, angl. (vatican.va)", url: "https://www.vatican.va/content/john-paul-ii/en/speeches/1999/december/documents/hf_jp-ii_spe_17121999_jan-hus.html", overeno: 2026-12-13, poznamka: "Celek 15, P6. Odst. 2: papež cítí potřebu vyjádřit hlubokou lítost nad krutou smrtí, která byla Janu Husovi způsobena. Mluví o lítosti, ne o rehabilitaci." }
+  - { id: kilias-pravda-vitezi, druh: monografie, nazev: "Pravda vítězí", autor: "Jaroslav Kilias", dilo: "Historická sociologie 2/2017", url: "https://historicalsociology.cuni.cz/HS-18-version1-10kilias.pdf", overeno: 2026-12-13, poznamka: "Celek 15, P6. Původ hesla: Husova věta „stůjte v poznané pravdě, která vítězí nade vším“ (list 27. 6. 1415) v Bartošově překladu (s. 13); heslo prezidentské standarty z doby po roce 1918." }
+  - { id: abelard-historia, druh: pramen, nazev: "Příběh mých útrap", autor: Petr Abelárd, dilo: "Historia calamitatum, latinsky (The Latin Library), angl. H. A. Bellows (Project Gutenberg 14268)", url: "https://www.thelatinlibrary.com/abelard/historia.html", overeno: 2026-12-13, poznamka: "Celek 15, P6. Meč přenechal bratrům; Héloïsa „in toto regno nominatissimam“, vychovaná v Argenteuil; učitel v domě Fulberta; tajný sňatek; Saint-Denis a Argenteuil; v Soissons musel knihu sám hodit do ohně (Bellows, kap. 10); oratoř Paraclet." }
+  - { id: abelard-etika, druh: pramen, nazev: "Etika (Poznej sám sebe)", autor: Petr Abelárd, dilo: "Ethica seu liber dictus Scito te ipsum, latinsky (PL 178, Documenta Catholica Omnia)", url: "https://www.documentacatholicaomnia.eu/02m/1079-1142,_Abaelardus,_Ethica_Seu_Liber_Dictus_Scito_Te_Ipsum,_MLT.pdf", overeno: 2026-12-13, poznamka: "Celek 15, P6. Hřích je souhlas (pohrdání Bohem); sluha a pán s mečem; dobrý úmysl musí být dobrý, ne jen se zdát (Unde bona intentio); hřích jen proti svědomí (Quod peccatum non est nisi contra conscientiam); Augustin „měj lásku a dělej, co chceš“. Převody vlastní." }
+  - { id: abelard-sic-et-non, druh: pramen, nazev: "Ano a ne, předmluva", autor: Petr Abelárd, dilo: "Sic et non, prolog, angl. (Medieval Sourcebook, Fordham)", url: "https://sourcebooks.web.fordham.edu/source/Abelard-SicetNon-Prologue.asp", overeno: 2026-12-13, poznamka: "Celek 15, P6. Pochybováním přicházíme ke zkoumání a zkoumáním poznáváme pravdu. Převod vlastní z angličtiny." }
+  - { id: heloisa-dopisy, druh: pramen, nazev: "Dopisy Abelárdovi (2 a 4)", autor: Héloïsa, dilo: "Epistolae 2 a 4, latinsky (The Latin Library; Epistolae, Columbia University)", url: "https://epistolae.ctl.columbia.edu/letter/176.html", overeno: 2026-12-13, poznamka: "Celek 15, P6. Dopis 2: lásku nad manželství, svobodu nad pouto; vina není v tom, co se stalo, ale s jakým srdcem; kdo se vdává pro majetek, chce věci, ne člověka (Aspasie u Aischina). Dopis 4 (Epistolae 176): chválí ji jako cudnou, ctnost nepatří tělu, ale duši. Latinský text dopisu 2: thelatinlibrary.com/abelard/epistola.html." }
+  - { id: tomas-summa-i-ii-19, druh: pramen, nazev: "Summa teologická I-II, q. 19, a. 5 a 6", autor: Tomáš Akvinský, dilo: "Summa theologiae, angl. Dominikánská provincie 1920 (New Advent)", url: "https://www.newadvent.org/summa/2019.htm", overeno: 2026-12-13, poznamka: "Celek 15, P6. a. 5: vůle proti rozumu, i mylnému, je vždy zlá; ad 2 rozkaz místodržitele a císaře. a. 6: mylné svědomí omlouvá jen při nevědomosti bez nedbalosti; sed contra J 16, 2 (kdo zabíjeli apoštoly); ad 3 přemožitelná nevědomost. Převody vlastní." }
+  - { id: denzinger-sens, druh: pramen, nazev: "Odsouzení Abelárdových vět (koncil v Sens)", autor: Koncil v Sens, dilo: "H. Denzinger, Enchiridion symbolorum, Dz 368–377, angl. (clerus.org)", url: "https://www.clerus.org/bibliaclerusonline/EN/dwy.htm", overeno: 2026-12-13, poznamka: "Celek 15, P6. Denzinger dává 1140 nebo 1141; č. 10 (Dz 377): nehřešili, kdo nevědomky ukřižovali Krista. Rok 1141 v datech podle rozhodnutí autora (Co rozhodnout po P6, bod 5); novější bádání (Mews 2002) neotevřeno." }
+  - { id: augustin-proti-faustovi, druh: pramen, nazev: "Proti Faustovi XXII, 75", autor: Augustin, dilo: "Contra Faustum, angl. (New Advent)", url: "https://www.newadvent.org/fathers/140622.htm", overeno: 2026-12-13, poznamka: "Celek 15, P6. Voják smí poslechnout krále, když není jisté, že je rozkaz zlý. Pro zastánce v případu cesty 11 (P8)." }
 
 citaty:
   - id: obrana-38a
@@ -5725,7 +5744,95 @@ citaty:
       podle: "anglický překlad J. Leshera (Stanford Encyclopedia of Philosophy, ověřeno 15. 12. 2026); řecký text nečten"
     zdroj: sep-xenophanes
 
+  # Celek 15, P7a (15. 12. 2026): profil Jana Husa. Staročeské a latinské znění podle Novotného a Erbenovy edice (OCR
+  # opraveno podle kontextu); do dnešní češtiny převedeno vlastním převodem.
+  - id: hus-milovali
+    osoba: hus
+    autor: Jan Hus
+    dilo: List české obci z vězení v Kostnici
+    misto: "10. června 1415 (Novotný, Korespondence, č. 129)"
+    cesky: "Také prosím, abyste se milovali, nedali dobré lidi utlačovat násilím a každému přáli pravdu."
+    oCem: Co Hus pět týdnů před smrtí vzkázal lidem doma.
+    original: "Také prosím, aby sě milovali, dobrých násilím tlačiti nedali, a pravdy každému přáli."
+    preklad:
+      druh: vlastni
+      podle: "staročeský text v edici V. Novotného (1920), s. 273, převedený do dnešní češtiny"
+    zdroj: novotny-korespondence
+  - id: hus-mezi-dvema
+    osoba: hus
+    autor: Jan Hus
+    dilo: List kazatelům Betlémské kaple
+    misto: "1412 (Novotný, Korespondence, č. 47)"
+    cesky: "Svědomí mě nutí, abych neodcházel a nebyl lidem k pohoršení. Na druhé straně mám strach, aby moje přítomnost kvůli interdiktu nebyla důvodem, proč lidem vezmou svátosti."
+    oCem: Proč Hus nevěděl, jestli má z Prahy odejít.
+    original: "Nam me urget consciencia, ne sim absens in scandalum […]. Ex alia parte timor occurrit, ne mea presencia per interdictum maledicte adinventum sit occasio subtraccionis alimenti, scilicet comunionis sacramenti venerabilis et aliorum pertinencium ad salutem."
+    preklad:
+      druh: vlastni
+      podle: "latinský text v edici V. Novotného (1920), s. 138, a anglický překlad H. B. Workmana a R. M. Popea (1904), list XV"
+    zdroj: novotny-korespondence
+  - id: hus-v-okovach
+    osoba: hus
+    autor: Jan Hus
+    dilo: List české obci z vězení v Kostnici
+    misto: "10. června 1415 (Novotný, Korespondence, č. 129)"
+    cesky: "Tento list jsem vám psal ve vězení v okovách a čekám, že mě zítra odsoudí na smrt. Pevně doufám v Boha, že neustoupím od Boží pravdy a neodpřisáhnu bludy, které proti mně svědčili křiví svědkové."
+    oCem: S čím Hus čekal na rozsudek.
+    original: "Psal sem list tento vám v žaláři v okovách, čakaje nazajtřie na smrt odsúzenie, maje plnú naději v bohu, abych pravdy božie neustupoval a bludóv, kteréž sú na mě křiví svědkové svědčili, abych sě neodpřisahal."
+    preklad:
+      druh: vlastni
+      podle: "staročeský text v edici V. Novotného (1920), s. 272, převedený do dnešní češtiny"
+    zdroj: novotny-korespondence
+  - id: hus-hotov-ustoupit
+    osoba: hus
+    autor: Jan Hus
+    dilo: Výklad viery
+    misto: "kapitola I (Erben, Sebrané spisy české I, s. 7)"
+    cesky: "Každý má být hotov, když mu někdo z Písma svatého ukáže pravdu, rád ji přijmout. A kdyby držel něco proti Písmu, má hned ustoupit, jakmile pravdu pozná."
+    oCem: Kdy měl podle Husa křesťan změnit názor.
+    original: "hotov jest a má býti hotov, když jemu bude pravda z písma svatého ukázána, aby ji mile přijal, a držel-li by co proti písmu, aby pravdu poznaje, ihned ustúpil"
+    preklad:
+      druh: vlastni
+      podle: "staročeský text ve vydání K. J. Erbena (1865), převedený do dnešní češtiny"
+    zdroj: erben-hus-spisy
+  - id: hus-ukazte-z-pisma
+    osoba: hus
+    autor: Jan Hus
+    dilo: List pražské univerzitě z vězení v Kostnici
+    misto: "27. června 1415 (Novotný, Korespondence, č. 155)"
+    cesky: "Koncil chtěl, abych o každém článku vybraném z mých knížek prohlásil, že je falešný. Odmítl jsem, dokud mi jeho nepravdu neukáže Písmo."
+    oCem: Za jakých podmínek byl Hus ochotný odvolat.
+    original: "Volebat concilium, ut omnes et quemlibet articulum extractum de libellis dicerem fore falsum. Nolui, nisi scriptura ostenderet falsitatem."
+    preklad:
+      druh: vlastni
+      podle: "latinský text v edici V. Novotného (1920), s. 323, a anglický překlad H. B. Workmana a R. M. Popea (1904), list LXXVIII"
+    zdroj: novotny-korespondence
+
 obrazky:
+  # Celek 15, P7a (15. 12. 2026): autor souhlasil se stažením starých iluminací (Co rozhodnout před prvním krokem, bod 6;
+  # po P6, bod 1: kázající Hus do hlavičky). Licence ověřena na stránkách souborů na Commons 15. 12. 2026; soubory staženy
+  # přes rozhraní Commons, zmenšeny na 1280 px. Jenský kodex má na Commons jen značku PD-US, dílo je z 90. let 15. století.
+  - id: hus-jensky-kodex
+    soubor: obrazky/hus-jensky-kodex.jpg
+    popisek: "Hus káže z kazatelny a lidé pod ní poslouchají. Iluminace Jenského kodexu, Čechy, 90. léta 15. století."
+    autor: "neznámý iluminátor, 90. léta 15. století"
+    instituce: "Knihovna Národního muzea, Praha, Jenský kodex (IV B 24), f. 38v"
+    licence: "volné dílo (Public Domain)"
+    url: "https://commons.wikimedia.org/wiki/File:Hus_na_kazatelne.jpg"
+    vyrez: "38% 22%"
+  - id: hus-richental
+    soubor: obrazky/hus-richental.jpg
+    popisek: "Nahoře biskupové svlékají Husovi kněžské roucho, dole ho ozbrojenci vedou z Kostnice ven. Kolorovaná kresba v opisu Richentalovy kroniky kostnického koncilu, kolem roku 1464."
+    autor: "neznámý kreslíř opisu kroniky Ulricha Richentala, kolem roku 1464"
+    instituce: "Rosgartenmuseum Konstanz, Hs. 1, f. 57v (snímek podle faksimile 1964)"
+    licence: "volné dílo (Public Domain)"
+    url: "https://commons.wikimedia.org/wiki/File:Konstanzer_Richental_Chronik_Verbrennung_des_Magisters_Johannes_Hus,_Hus_wird_seiner_priesterlichen_W%C3%BCrde_entkleidet_und_aus_der_Stadt_gef%C3%BChrt_57v.jpg"
+  - id: abelard-heloisa-ruze
+    soubor: obrazky/abelard-heloisa-ruze.jpg
+    popisek: "Abelárd a Héloïsa v rozhovoru. Iluminace rukopisu Románu o růži z pařížské dílny Jeanne a Richarda de Montbaston, 14. století."
+    autor: "dílna Jeanne a Richarda de Montbaston, Paříž, 14. století"
+    instituce: "Musée Condé, Chantilly, ms. 482"
+    licence: "volné dílo (Public Domain)"
+    url: "https://commons.wikimedia.org/wiki/File:Abelard_and_Heloise.jpeg"
   # Celek 13, P8 (14. 12. 2026): autor souhlasil se stažením (Co rozhodnout po P6, bod 1). Met Open Access, CC0, ověřeno v API.
   - id: tomas-met
     soubor: obrazky/tomas-akvinsky-met.jpg

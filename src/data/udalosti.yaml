@@ -41,3 +41,10 @@
 - { id: ockham-utek, nazev: Ockham v noci utíká z Avignonu, od: 1328, obdobi: [3], misto: avignon, osoby: [ockham], druh: zivot, zdroj: sep-ockham }
 - { id: krizove-vypravy, nazev: Křížové výpravy, od: 1095, do: 1291, obdobi: [3], druh: kotva, zdroj: britannica-crusades }
 - { id: cerna-smrt, nazev: Černá smrt v Evropě, od: 1347, do: 1351, obdobi: [3], druh: kotva, zdroj: britannica-black-death }
+
+# Celek 15, P7a (15. 12. 2026): kotva Kostnický koncil a události ze životů Husa a Abeláda (docs/podklady/celek-15-data.md › i).
+# Sens 1141 (rozhodnutí autora, Co rozhodnout po P6, bod 5): SEP a Britannica mají 1140, novější bádání 1141.
+- { id: kostnicky-koncil, nazev: Kostnický koncil, od: 1414, do: 1418, obdobi: [3], misto: kostnice, druh: kotva, zdroj: britannica-koncil-kostnice }
+- { id: husova-smrt, nazev: Husovo upálení v Kostnici, od: 1415, obdobi: [3], misto: kostnice, osoby: [hus], druh: zivot, zdroj: britannica-hus }
+- { id: soissons, nazev: Synoda v Soissons odsoudila Abelárdovu knihu, od: 1121, obdobi: [3], osoby: [abelard], druh: zivot, zdroj: britannica-abelard }
+- { id: sens, nazev: Koncil v Sens odsoudil Abelárdovy věty, od: 1141, obdobi: [3], osoby: [abelard], druh: zivot, zdroj: denzinger-sens }

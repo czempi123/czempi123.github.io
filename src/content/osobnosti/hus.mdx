@@ -1,0 +1,179 @@
+---
+osoba: hus
+nadtitulek: Kazatel, který neodvolal · Husův profil
+titulek: Jan Hus
+pointa: Chtěl být vyvrácen, ne přinucen.
+myslenka: "Hus byl ochotný odvolat každý omyl, který by mu někdo ukázal z Písma. Odmítl odvolat to, co mu nikdo nevyvrátil."
+citat: hus-milovali
+# Podklad: docs/podklady/celek-15.md › a (život, proč neodvolal), celek-15-navrh.md › l (profil) a o (čtení očima čtyř
+# čtenářů). Listy podle Novotného edice (1920) a Výklad viery podle Erbena (1865), ověřeno v P7a. Kostnice je tu kratší:
+# celou ji vypráví cesta 11 (P8 doplní odkaz z kapitoly Glejt a z Kam dál). Upálení jen jednou větou, obraz Richentalovy
+# kroniky ukazuje odvádění z města, ne hranici. Bez nálady stránky (rozhodnutí 8. 12. 2026).
+kapitoly:
+  - cislo: "01"
+    kotva: betlem
+    nazev: Betlém
+    stav: hotovo
+    misto: praha
+    rok: 1402
+  - cislo: "02"
+    kotva: mezi-dvema
+    nazev: Mezi dvěma
+    stav: hotovo
+    misto: kozi-hradek
+    rok: 1412
+  - cislo: "03"
+    kotva: glejt
+    nazev: Glejt
+    stav: hotovo
+    misto: kostnice
+    rok: 1414
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { KdoZilDriv, Odkryj, Pribeh } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+Uprostřed Prahy stála kaple, které se říkalo Betlém. Kázalo se v ní česky, ne latinsky, takže kázání rozuměl každý, kdo přišel. Od roku 1402 tu kázal mistr z univerzity, syn chudých rodičů z jihočeského Husince. Jmenoval se Jan Hus.
+
+O třináct let později seděl v okovách ve vězení v Kostnici. Život si mohl zachránit jedinou větou: že učil bludy. Neřekl ji, i když jinak byl ochotný přiznat každý omyl, který by mu někdo dokázal.
+
+Co vzkáže domů člověk, který čeká na rozsudek? Na konci dopisu, který psal z vězení, stojí prosba:
+
+</div>
+
+<div class="ctenarsky"><Citat id="hus-milovali" velky /></div>
+
+<Kapitola cislo="01" kotva="betlem" nazev="Betlém">
+  <Fragment slot="titulek">Česky, aby rozuměl <em>každý.</em></Fragment>
+
+Hus přišel do Prahy kolem roku 1390 jako student. Na univerzitě se stal mistrem a začal učit. Roku 1402 dostal na starost Betlémskou kapli, kterou jedenáct let předtím založili lidé, kteří chtěli, aby se v Praze kázalo česky.
+
+Kázání ho pohlcovalo čím dál víc. Mluvil o tom, jak má křesťan žít, a nešetřil kněze, kteří hromadili majetek a kupčili s církevními úřady. Přesto ho roku 1409 zvolili rektorem univerzity.
+
+Pak přišel zákaz. Arcibiskup si u papeže vymohl, že se v soukromých kaplích, a tedy ani v Betlémě, nesmí kázat. Hus zákaz neuposlechl.
+
+Arcibiskup ho za to dal do klatby. Hus kázal dál.
+</Kapitola>
+
+<Kapitola cislo="02" kotva="mezi-dvema" nazev="Mezi dvěma">
+  <Fragment slot="titulek">Zůstat, nebo <em>odejít?</em></Fragment>
+
+Církev měla tehdy tři papeže a jeden z nich nechal roku 1412 v Praze prodávat odpustky, aby měl peníze na válku s druhým. Hus proti nim kázal veřejně. Papežský soud ho dal do klatby znovu a přidal interdikt: dokud bude Hus v Praze, nesmějí tam kněží lidem udílet některé svátosti.
+
+Hus nevěděl, co dělat. V evangeliu četl, že dobrý pastýř od ovcí neutíká. Na jiném místě zase, že kdo je pronásledovaný, má odejít do jiného města. Svým kazatelům v Betlémě napsal:
+
+<Citat id="hus-mezi-dvema" />
+
+<Odkryj
+  id="hus-odejit"
+  otazka="Kvůli tobě přijdou o něco lidé, na kterých ti záleží. Když odejdeš, nechají je na pokoji, ale může to vypadat, že utíkáš. Zůstaneš, nebo odejdeš?"
+  tlacitko="Porovnat s Husem"
+  filozof="hus"
+  modelove={[
+    { text: 'Zůstanu. Kdo odejde, dá najevo, že se bojí.', komentar: 'Nechceš, aby tvůj odchod vypadal jako útěk. Kdo ale zaplatí za to, že zůstaneš?' },
+    { text: 'Odejdu. Lidé nemají trpět kvůli mně.', komentar: 'Myslíš na ty, které by tvoje přítomnost stála nejvíc. Neopustíš ale ty, kdo za tebou stáli?' },
+  ]}
+  sebekontrola={[
+    'Napsal jsem, kdo ponese následky mé volby.',
+    'Vím, co bych dělal tam, kam bych odešel.',
+  ]}
+>
+
+V říjnu 1412 Hus z Prahy odešel, aby město ušetřil. Ukrýval se na hradech přátel na jihu Čech, nejdéle na Kozím Hrádku nedaleko dnešního Tábora.
+
+</Odkryj>
+
+Kázat nepřestal. Chodil po vesnicích v okolí a venkované se na jeho kázání scházeli v zástupech. Pražanům, ke kterým nemohl mluvit, psal: česky a novým, jednodušším pravopisem. Jeho Výklad víry, desatera a otčenáše patří dodnes ke klasice české literatury.
+
+*Co z toho, co děláš, by šlo dělat i jinde, kdyby tě odtud vyhnali?*
+</Kapitola>
+
+<Kapitola cislo="03" kotva="glejt" nazev="Glejt">
+  <Fragment slot="titulek">Cesta tam i <em>zpátky.</em></Fragment>
+
+Na podzim 1414 se v Kostnici sešel koncil. Měl ukončit spor tří papežů a vypořádat se s bludy. Král Zikmund pozval Husa, aby tam své učení vyložil, a slíbil mu bezpečnou cestu tam i zpátky, ať koncil rozhodne jakkoli.
+
+Hus jel. Glejt, který mu cestu zaručoval, dostal až dva dny po příjezdu. Za necelé čtyři týdny ho zatkli a z vězení už nevyšel.
+
+Na třech veřejných slyšeních po něm koncil chtěl, aby odvolal. Hus odmítal prohlásit za bludy věty, které nikdy neučil. Dva dny po posledním slyšení napsal domů:
+
+<Citat id="hus-v-okovach" />
+
+<Pribeh id="hus-z-mesta" osoba="hus" obrazek="hus-richental" pomer="4 / 5" nadtitulek="Kostnice, 6. července 1415" titulek="Z města *ven*" popisek="Nahoře biskupové svlékají Husovi kněžské roucho, dole ho ozbrojenci vedou z Kostnice ven. Kolorovaná kresba v opisu Richentalovy kroniky kostnického koncilu, kolem roku 1464.">
+
+Rozsudek přišel o necelý měsíc později. Koncil Husa v katedrále odsoudil jako kacíře a biskupové mu svlékli kněžské roucho.
+
+Malíř kroniky ho kreslí, jak jde mezi ozbrojenci z města. Ještě ten den ho za městem upálili.
+
+</Pribeh>
+
+Roku 1999 vyjádřil papež Jan Pavel II. hlubokou lítost nad krutou smrtí, kterou Hus zemřel.
+</Kapitola>
+
+<div class="ctenarsky"><KdoZilDriv a="hus" b="ockham" druh="poradi" otazka="Ockham utekl před papežem, Hus odmítl odvolat před koncilem. Kdo z nich žil dřív: Jan Hus, nebo Vilém Ockham?" /></div>
+
+<DobaALide osoba={props.osoba}>
+
+Narodil se kolem roku 1370 v Husinci v jižních Čechách. Studoval, učil a kázal v Praze, dva roky žil na Kozím Hrádku u Tábora. Roku 1415 zemřel v Kostnici.
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Etika">
+    <Fragment slot="titulek">Vyvrať mě, <em>nenuť mě.</em></Fragment>
+
+Kdy je správné změnit názor? Když tě někdo přesvědčí, nebo když tě někdo donutí? Navenek vypadá obojí stejně: řekneš, že ses mýlil.
+
+Hus na to měl jasné pravidlo. Napsal ho česky do knížky pro obyčejné lidi, tři roky před Kostnicí:
+
+<Citat id="hus-hotov-ustoupit" />
+
+V Kostnici se dvě představy o soudu srazily. Koncil čekal, že obviněný odvolá, co mu soud připsal, a přijme trest. Hus čekal, že své učení bude moct vyložit a obhájit. Devět dní před smrtí napsal přátelům na pražskou univerzitu:
+
+<Citat id="hus-ukazte-z-pisma" />
+
+Měřítkem bylo pro Husa Písmo, kterému věřil víc než lidem. Jeho pravidlo ale funguje i bez víry: názor měníš, když ti někdo ukáže důvod, ne když na tebe někdo tlačí.
+
+*Poznáš na sobě, jestli tě přesvědčil důvod, nebo jen tlak ostatních?*
+
+<MojeStanovisko client:visible id="hus-vyvrat" otazka="Vzpomeň si, kdy jsi naposledy změnil názor. Přesvědčil tě důvod, nebo tlak ostatních? Podle čeho to jedno od druhého poznáš?" odkaz="/osobnost/hus/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Jazyk">
+    <Fragment slot="titulek">Pravda pro <em>každého.</em></Fragment>
+
+Zkus mladšímu sourozenci vysvětlit, proč je v zimě zima. Bez cizích slov a bez učebnice. Hned zjistíš, jestli tomu rozumíš sám.
+
+O víře se ve středověku kázalo a psalo hlavně latinsky. Latinsky ale uměli jen kněží a vzdělanci. Hus kázal a psal česky, a když ho vyhnali z Prahy, psal knížky, které si mohl přečíst každý, kdo uměl česky číst.
+
+Kdo kázání rozumí, může sám posoudit, jestli je pravdivé. Kdo mu nerozumí, může jen věřit, že kazatel ví, co říká.
+
+*Komu věříš víc: tomu, kdo mluví tak, abys mu rozuměl, nebo tomu, komu nerozumíš?*
+
+<MojeStanovisko client:visible id="hus-cesky" otazka="Vyber si něco, čemu rozumíš ty a pár lidí kolem tebe. Vysvětli to dvěma větami někomu, kdo o tom nic neví." odkaz="/osobnost/hus/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="hus-co-by-te-presvedcilo" nazev="Co by tě přesvědčilo?" odkaz="/osobnost/hus/#zkus-to-zit">
+
+Až se tenhle týden s někým pohádáš, o známku, o pravidla doma nebo o něco na sítích, zeptej se ho: Co by tě přesvědčilo, že nemám pravdu? Pak tutéž otázku polož sám sobě. Kolikrát jsi uměl odpovědět, a kolikrát by tě nepřesvědčilo nic?
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/otazka/co-je-spravne/', nadtitulek: 'Velká otázka 2', text: 'Co je správné a co dlužím druhým?' },
+  { href: '/osobnost/sokrates/', nadtitulek: 'Portrét', text: 'Sókratés: další, kdo před soudem neodvolal' },
+  { href: '/osobnost/ockham/', nadtitulek: 'Profil', text: 'Vilém Ockham: mnich, který utekl před papežem' },
+  { href: '/osobnost/augustin/', nadtitulek: 'Portrét', text: 'Augustin: jeho list Hus četl, když nevěděl, jestli odejít' },
+  { href: '/nabozenstvi/krestanstvi/', nadtitulek: 'Náboženství', text: 'Křesťanství' },
+  { href: '/obdobi/stredovek/', nadtitulek: 'Období 3', text: 'Středověk' },
+]} />

@@ -1,15 +1,15 @@
 ---
-// Dílna: šablona společného portrétu rovnocenné dvojice (celek 15, K2) na ukázkových datech Abeláda a Héloïsy
-// (src/lib/dilna-dvojice.ts), bez textu portrétu. Skutečná stránka vznikne v P7b jako src/content/osobnosti/
+// Dílna: šablona společného portrétu rovnocenné dvojice (celek 15, K2) na skutečných datech Abeláda a Héloïsy
+// (lide.yaml od P7a; ukázková data z K2 jsou pryč), bez textu portrétu. Skutečná stránka vznikne v P7b jako src/content/osobnosti/
 // abelard-a-heloisa.mdx s `rovnocenni: true` a kapitolami s `od` a `komu`; tahle stránka ukazuje totéž poskládané ručně.
 import Zakladni from '../../layouts/Zakladni.astro';
 import HlavickaDvojice from '../../components/osobnost/HlavickaDvojice.astro';
 import Kapitola from '../../components/osobnost/Kapitola.astro';
 import DobaALide from '../../components/osobnost/DobaALide.astro';
-import { dvojiceDilny, mistaDilny } from '../../lib/dilna-dvojice';
+import { osoba } from '../../lib/data';
 import { chybyDvojice } from '../../lib/dvojice-portret';
 
-const [abelard, heloisa] = dvojiceDilny;
+const [abelard, heloisa] = [osoba('abelard'), osoba('heloisa')];
 const kapitoly = [
   { cislo: '01', kotva: 'utrapy', nazev: 'Příběh mých útrap', od: 'abelard', adresat: 'příteli', titulek: 'Ukázkový titulek prvního dopisu' },
   { cislo: '02', kotva: 'laska', nazev: 'Láska nad manželství', od: 'heloisa', komu: 'abelard', titulek: 'Ukázkový titulek druhého dopisu' },
@@ -22,8 +22,8 @@ const podleId = { abelard, heloisa } as const;
 ---
 <Zakladni titulek="Společný portrét · dílna" hledat={false} noindex obdobi={3} drobecky={[{ text: 'Dílna' }, { text: 'Společný portrét' }]}>
   <article class="osobnost stranka obdobi-3 osobnost--dvojice osobnost--rovnocenni dilna-dvojice">
-    <p class="dilna-dvojice__pozn t-popisek">Dílna · šablona společného portrétu na ukázkových datech. Text portrétu napíše P7b.</p>
-    <HlavickaDvojice osoby={[abelard, heloisa]} titulek="Abelárd a Héloïsa" pointa="Ukázková pointa dvojice." kapitoly={kapitoly} obdobi={{ href: '/obdobi/stredovek/', text: 'období 3 · Středověk' }} mistaNavic={mistaDilny} />
+    <p class="dilna-dvojice__pozn t-popisek">Dílna · šablona společného portrétu na datech dvojice, s ukázkovými dopisy. Text portrétu napíše P7b.</p>
+    <HlavickaDvojice osoby={[abelard, heloisa]} titulek="Abelárd a Héloïsa" pointa="Ukázková pointa dvojice." kapitoly={kapitoly} obdobi={{ href: '/obdobi/stredovek/', text: 'období 3 · Středověk' }} />
 
     <div class="obsah">
       {kapitoly.map((k) => (
@@ -33,7 +33,7 @@ const podleId = { abelard, heloisa } as const;
           <p>Druhý odstavec ukázky, aby list měl výšku skutečného dopisu.</p>
         </Kapitola>
       ))}
-      <DobaALide osoba={abelard} dalsi={[heloisa]} rovnocenni mistaNavic={mistaDilny} />
+      <DobaALide osoba={abelard} dalsi={[heloisa]} rovnocenni />
     </div>
   </article>
 </Zakladni>

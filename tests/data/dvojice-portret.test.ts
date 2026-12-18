@@ -3,10 +3,10 @@
 import { describe, it, expect } from 'vitest';
 import { poradiDvojice, stranaDopisu, dopisyOsoby, spolecnaMista, popisPobytu, chybyDvojice } from '../../src/lib/dvojice-portret';
 import { adresaOsoby, bezKotvy } from '../../src/lib/adresa-osoby';
-import { dvojiceDilny, mistaDilny } from '../../src/lib/dilna-dvojice';
+import { osoba, mistaPodleId } from '../../src/lib/data';
 import { Osobnost } from '../../src/lib/osobnost-schema';
 
-const [abelard, heloisa] = dvojiceDilny;
+const [abelard, heloisa] = [osoba('abelard'), osoba('heloisa')];
 
 describe('pořadí a strana', () => {
   it('dřív narozený je první bez ohledu na pořadí vstupu', () => {
@@ -39,8 +39,8 @@ describe('dopisy a místa', () => {
   it('společná místa: Paříž, pak Paraclet, s rolí a časem obou', () => {
     const m = spolecnaMista(abelard, heloisa);
     expect(m.map((x) => x.misto)).toEqual(['pariz', 'paraclet']);
-    expect(m[0].a).toEqual(['působení asi 1100–1117']);
-    expect(m[0].b).toEqual(['studium asi 1115–1117']);
+    expect(m[0].a).toEqual(['studium asi 1108–1113', 'působení asi 1113–1118', 'působení asi 1135–1141']);
+    expect(m[0].b).toEqual(['studium asi 1117–1118']);
     expect(m[1].b).toEqual(['působení 1129–1164', 'místo smrti 1164']);
   });
   it('popis pobytu: rok, rozpětí, jen začátek, bez času; př. n. l. jen u záporných', () => {
@@ -51,10 +51,8 @@ describe('dopisy a místa', () => {
   it('bez společného místa prázdný seznam', () => {
     expect(spolecnaMista({ mista: [{ misto: 'a', role: 'pobyt', zdroj: 'z' }] }, { mista: [{ misto: 'b', role: 'pobyt', zdroj: 'z' }] })).toEqual([]);
   });
-  it('ukázka dílny má všechna místa: v datech, nebo v ukázce', async () => {
-    const { mistaPodleId } = await import('../../src/lib/data');
-    const zname = new Set([...mistaPodleId.keys(), ...mistaDilny.map((m) => m.id)]);
-    expect([abelard, heloisa].flatMap((o) => o.mista.map((m) => m.misto)).filter((id) => !zname.has(id))).toEqual([]);
+  it('všechna místa dvojice jsou v mista.yaml', () => {
+    expect([abelard, heloisa].flatMap((o) => o.mista.map((m) => m.misto)).filter((id) => !mistaPodleId.has(id))).toEqual([]);
   });
 });
 

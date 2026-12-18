@@ -1182,3 +1182,65 @@
   kdo: Anglický františkán z vesnice Ockham, který studoval v Oxfordu a v noci utekl z papežského Avignonu k císaři.
   proc: Tvrdil, že ve světě jsou jen jednotlivé věci a obecné pojmy jako člověk nebo strom jsou jen znamení v mysli.
   zdroje: [sep-ockham, iep-ockham, ockham-summa-logicae, thorburn-1918]
+
+# Celek 15, P7a (15. 12. 2026): Jan Hus, Petr Abelárd a Héloïsa (docs/podklady/celek-15-data.md › i, celek-15.md › a, c, d;
+# roky a místa Abeláda a Héloïsy ověřeny v Britannice 15. 12. 2026). Abelárd a Héloïsa mají společný portrét (P7b).
+# Atributy čekají na schválení autorem (docs/podklady/atributy.md › Celek 15); otázky (hlasy na otázce 2) dopíše P8.
+- id: hus
+  jmeno: Jan Hus
+  jmeno2: Jana Husa
+  narozen: { rok: 1370, priblizne: true, rozmezi: [1369, 1372] }
+  zemrel: { rok: 1415 }
+  obdobi: 3
+  hloubka: profil
+  obrazek: hus-jensky-kodex
+  nabozenstvi: [krestanstvi]
+  mista:
+    - { misto: husinec, role: narozeni, zdroj: britannica-hus }
+    - { misto: praha, role: studium, od: 1390, do: 1396, priblizne: true, zdroj: britannica-hus }
+    - { misto: praha, role: pusobeni, od: 1396, do: 1412, zdroj: britannica-hus }
+    - { misto: kozi-hradek, role: pusobeni, od: 1412, do: 1414, priblizne: true, zdroj: lutzow-hus }
+    - { misto: kostnice, role: pobyt, od: 1414, do: 1415, zdroj: britannica-hus }
+    - { misto: kostnice, role: smrt, rok: 1415, zdroj: britannica-hus }
+  kdo: Kazatel Betlémské kaple a rektor pražské univerzity, kterého kostnický koncil roku 1415 odsoudil a upálil.
+  proc: Odmítl odvolat, co neučil, a žádal, aby mu omyl dokázali z Písma.
+  zdroje: [britannica-hus, britannica-koncil-kostnice, lutzow-hus, hus-listy, novotny-korespondence, erben-hus-spisy, jp2-hus-1999]
+- id: abelard
+  jmeno: Petr Abelárd
+  jmeno2: Petra Abeláda
+  narozen: { rok: 1079, priblizne: true }
+  zemrel: { rok: 1142 }
+  obdobi: 3
+  hloubka: portret
+  nabozenstvi: [krestanstvi]
+  mista:
+    - { misto: le-pallet, role: narozeni, zdroj: britannica-abelard }
+    - { misto: pariz, role: studium, od: 1108, do: 1113, priblizne: true, zdroj: sep-abelard }
+    - { misto: pariz, role: pusobeni, od: 1113, do: 1118, priblizne: true, zdroj: sep-abelard }
+    - { misto: saint-denis, role: pobyt, od: 1118, do: 1121, priblizne: true, zdroj: britannica-abelard }
+    - { misto: paraclet, role: pusobeni, od: 1121, do: 1125, priblizne: true, zdroj: britannica-abelard }
+    - { misto: saint-gildas, role: pusobeni, od: 1125, do: 1135, priblizne: true, zdroj: britannica-abelard }
+    - { misto: pariz, role: pusobeni, od: 1135, do: 1141, priblizne: true, zdroj: britannica-abelard }
+    - { misto: cluny, role: pobyt, od: 1141, do: 1142, priblizne: true, zdroj: sep-abelard }
+    - { misto: saint-marcel, role: smrt, rok: 1142, zdroj: britannica-abelard }
+  kdo: Učitel logiky v Paříži, později mnich a opat, jehož knihy církevní soudy odsoudily v Soissons a v Sens.
+  proc: Učil, že o vině nerozhoduje čin, ale souhlas, a v knize Ano a ne stavěl proti sobě výroky autorit.
+  zdroje: [sep-abelard, britannica-abelard, abelard-historia, abelard-etika, abelard-sic-et-non, denzinger-sens]
+- id: heloisa
+  jmeno: Héloïsa
+  jmeno2: Héloïsy
+  zena: true
+  narozen: { rok: 1100, priblizne: true, rozmezi: [1090, 1101] }
+  zemrel: { rok: 1164 }
+  obdobi: 3
+  hloubka: portret
+  nabozenstvi: [krestanstvi]
+  mista:
+    - { misto: argenteuil, role: studium, zdroj: abelard-historia }
+    - { misto: pariz, role: studium, od: 1117, do: 1118, priblizne: true, zdroj: britannica-heloisa }
+    - { misto: argenteuil, role: pobyt, od: 1118, do: 1129, priblizne: true, zdroj: britannica-heloisa }
+    - { misto: paraclet, role: pusobeni, od: 1129, do: 1164, zdroj: britannica-heloisa }
+    - { misto: paraclet, role: smrt, rok: 1164, zdroj: britannica-heloisa }
+  kdo: Vzdělaná žena, kterou Abelárd nazval nejznámější v celém království, později abatyše kláštera Paraclet.
+  proc: V dopisech Abelárdovi tvrdila, že vina není v činu, ale v úmyslu, a soudila tak i sama sebe.
+  zdroje: [heloisa-dopisy, britannica-heloisa, abelard-historia, sep-abelard]

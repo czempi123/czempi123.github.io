@@ -110,3 +110,10 @@
 - { od: boethius, k: tomas-akvinsky, typ: vliv-textem, poznamka: "vyložil jeho spisy O Trojici a O týdnech", zdroj: sep-aquinas }
 - { od: tomas-akvinsky, k: anselm, typ: polemika, poznamka: "dá se dokázat, že Bůh je, jen z toho, co slovo Bůh znamená?", zdroj: tomas-summa-i-2 }
 - { od: aristoteles, k: ockham, typ: vliv-textem, poznamka: "vyložil Aristotelovu logiku a Fyziku", zdroj: sep-ockham }
+
+# Celek 15, P7a (15. 12. 2026): Hus, Abelárd a Héloïsa (docs/podklady/celek-15-data.md › i). Abelárd a Héloïsa jen jedním
+# záznamem (jeden vztah mezi dvěma lidmi jednou): učitel a žačka, manželství a dopisy nese poznámka. Abelárd → Tomáš ne
+# (Tomáš ho v Summě I-II, q. 19 nejmenuje); Wyclif, Vilém z Champeaux a Fulbert jen v textu.
+- { od: abelard, k: heloisa, typ: ucitel, poznamka: "učil ji v Paříži, pak se tajně vzali a po letech si psali dopisy", zdroj: abelard-historia }
+- { od: augustin, k: hus, typ: vliv-textem, poznamka: "radil se s jeho listem, jestli smí z Prahy odejít", zdroj: hus-listy }
+- { od: augustin, k: abelard, typ: vliv-textem, poznamka: "v Etice ho cituje jako autoritu pro lásku, ne pro skutky", zdroj: abelard-etika }

@@ -6,6 +6,16 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 15. 12. 2026: Profil Jana Husa a tři osoby v datech (celek 15, P7a)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Profil Husa ve formě rozhodnutí: Betlém (kázání přes zákaz), Mezi dvěma (odejít z Prahy, Odkryj), Glejt (Kostnice krátce, obraz odvádění z města, ne hranice) | Kostnici a rozhodnutí neodvolat vypráví cesta 11 (P8); profil ukazuje dřívější volbu, kterou cesta nemá, a neopakuje Ockhamovo Odkryj o autoritě |
+| Velké myšlenky „Vyvrať mě, nenuť mě“ (Výklad viery, list univerzitě 27. 6. 1415) a „Pravda pro každého“ (kázat a psát česky); velký citát z českého listu z 10. 6. 1415 | Myšlenka, kterou nese pramen v Husových slovech; staročeské znění ověřeno v Novotného a Erbenově edici, do dnešní češtiny vlastní převod |
+| Kdo žil dřív? Hus, nebo Ockham, i když Ockham už stojí v téže hře u Tomáše | Oba se postavili papeži, otázka u Husa míří jinam (útěk × neodvolat); jiná dvojice by neměla s Husem co společného |
+| Abelárd a Héloïsa jedním vztahem `ucitel` s poznámkou o manželství a dopisech | Jeden vztah mezi dvěma lidmi jednou (`skills/atlas-data/references/schema-a-priklady.md`) |
+| Sens v datech 1141, roky Abeláda a Héloïsy podle Britanniky (Saint-Gildas 1125, Héloïsa v Paříži kolem 1118) | Odpověď autora po P6, bod 5; SEP roky míst neuvádí |
+
 ## 14. 12. 2026: Společný portrét rovnocenné dvojice (celek 15, K2)
 
 | Rozhodnutí | Důvod |

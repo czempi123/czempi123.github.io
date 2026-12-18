@@ -113,10 +113,13 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   // Středověk: kotvy od vyplenění Říma po černou smrt, Mezitím jinde, Kam dál na období 4 je jen „připravujeme“.
   await page.goto('/obdobi/stredovek/');
   // Celek 12 (P7) přidal dvě životní události: Boëthiovu popravu a Hildegardin Rupertsberg;
-  // celek 13 (P7a) tři: Proslogion v Becu, Tomášovu slámu a Ockhamův útěk z Avignonu.
-  await expect(page.locator('.osa-udalosti li')).toHaveCount(13);
+  // celek 13 (P7a) tři: Proslogion v Becu, Tomášovu slámu a Ockhamův útěk z Avignonu;
+  // celek 15 (P7a) čtyři: Kostnický koncil, Husovu smrt, Soissons a Sens.
+  await expect(page.locator('.osa-udalosti li')).toHaveCount(17);
   await expect(page.locator('.osa-udalosti li').first()).toContainText('Gótové vyplení Řím');
-  await expect(page.locator('.osa-udalosti li').last()).toContainText('Černá smrt v Evropě');
+  // Od celku 15 je poslední událostí Husova smrt 1415, už ne černá smrt 1347.
+  await expect(page.locator('.osa-udalosti li').last()).toContainText('Husovo upálení v Kostnici');
+  await expect(page.locator('.osa-udalosti')).toContainText('Černá smrt v Evropě');
   await expect(page.locator('.jinde')).toContainText('Šankara');
   await expect(page.getByRole('navigation', { name: 'Kam dál' })).toContainText('Období 4 · připravujeme');
   // S Augustinem v datech (celek 11, P7) má období lidi: Kam dál vede na Lidi a směry a do Mapy a času.
@@ -132,8 +135,10 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
 test('křesťanství: Lidé v atlasu z pole nabozenstvi, Augustin odkazem na portrét; portrét vede zpět na křesťanství', async ({ page }) => {
   await page.goto('/nabozenstvi/krestanstvi/');
   const lide = page.locator('#lide');
-  // Celek 12 (P7): k Augustinovi přibyli Boëthius a Hildegarda z Bingenu; celek 13 Anselm a Ockham (P7a) a Tomáš (P7b).
-  await expect(lide.getByRole('link')).toHaveCount(6);
+  // Celek 12 (P7): k Augustinovi přibyli Boëthius a Hildegarda z Bingenu; celek 13 Anselm a Ockham (P7a) a Tomáš (P7b);
+  // celek 15 (P7a) Hus. Abelárd a Héloïsa stojí v seznamu bez odkazu, dokud nemají portrét (P7b).
+  await expect(lide.getByRole('link')).toHaveCount(7);
+  await expect(lide.getByRole('link', { name: /Jan Hus/ })).toHaveAttribute('href', '/osobnost/hus/');
   await expect(lide.getByRole('link', { name: /Anselm z Canterbury/ })).toHaveAttribute('href', '/osobnost/anselm/');
   await expect(lide.getByRole('link', { name: /Tomáš Akvinský/ })).toHaveAttribute('href', '/osobnost/tomas-akvinsky/');
   await expect(lide.getByRole('link', { name: /Boëthius/ })).toHaveAttribute('href', '/osobnost/boethius/');

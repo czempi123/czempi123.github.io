@@ -1,0 +1,96 @@
+# Celek 15: provedená zadání
+
+Zadání kroků celku 15, které už proběhly, přesunutá z `docs/plany/celek-15.md`. Zadání dalšího kroku je v plánu.
+
+## Zadání P7a
+
+Opus 5.5 · high, skilly `atlas-data`, `atlas-osobnost` a `atlas-psani`. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas). Může běžet souběžně s kroky celku 14.
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-15 (větev celek-15). Hlavní kopie a ostatní worktree patří jiným krokům: na ně nesahej a nikdy nespouštěj git worktree prune. Vzdálené souborové nástroje pod .claude/ nezapisují: piš přes device_bash, git, npm a testy přes Desktop Commander (zsh na Macu). Úkol: krok P7a celku 15 (tři lidé do dat a profil Jana Husa) se skilly atlas-data, atlas-osobnost a atlas-psani. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit).
+
+0. git status čistý. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skilly atlas-data, atlas-osobnost a atlas-psani a reference, které pro data a profil jmenují; v docs/plany/celek-15.md tabulku kroků, Co rozhodnout před prvním krokem (odpověď 6), Co rozhodnout po P6 (prázdná odpověď = souhlas s doporučením), Po K2 (Pro P7a) a Po Sloučení 1. Z podkladů: docs/podklady/celek-15-data.md oddíly h a i, docs/podklady/celek-15.md oddíly a až d a docs/podklady/celek-15-navrh.md oddíly l (Profil Jana Husa) a m (Obrázky). Vzor profilu: src/content/osobnosti/ockham.mdx, jen části, které potřebuješ.
+1. Data podle oddílu i: Hus, Abelárd a Héloïsa do src/data/lide.yaml (Abelárd a Héloïsa hloubka portret, nabozenstvi: [krestanstvi]), místa s rolí a časem do mista.yaml (Paříž tam už je; ostatní s ověřenými souřadnicemi a tvarem kde), vztahy do vztahy.yaml, prameny a citáty s dílem, místem a překladem do zdroje.yaml, kotva Kostnický koncil 1414–1418 a události ze životů do udalosti.yaml. Sens v datech 1141 (bod 5 po P6).
+2. Hned po přidání lidí npm run build a celé npm test po třetinách (seznam e2e souborů přes awk 'NR%3==k', v zsh rozděl seznam do pole, PW_PORT na volném portu přes lsof, PW_BEZ_BUILDU=1), stav po každé třetině. Kde něco porovnává adresu osoby s adresou stránky, použij bezKotvy (Po K2). Pak smaž src/lib/dilna-dvojice.ts a ukázková data z dílny společného portrétu (dvojiceDilny → osoba()) a pusť znovu tests/data/dvojice-portret.test.ts a tests/e2e/spolecny-portret.spec.ts. Co padá jen pod zátěží (celek13-profily.spec.ts:93, spor-reflexe.spec.ts:77) nebo jen na Macu (video-390-den), pusť samotné.
+3. Obrázky (souhlas z odpovědi 6 a bodu 1 po P6): kázající Hus do hlavičky profilu (když se nenajde, hlavička bez obrázku), upálení z Richentalovy kroniky jen do textu o Kostnici, Abelárd a Héloïsa z Románu o růži pro portrét (P7b). Každý se zdrojem a licencí ověřenou na stránce souboru; nic jiného nestahuj.
+4. Profil Jana Husa src/content/osobnosti/hus.mdx podle skillu atlas-osobnost a oddílu l: scéna, velké myšlenky s vlastním pokusem, Zkus to žít; Kostnice kratší s odkazem na cestu 11 (celou ji vypráví P8). Staročeské znění Výkladu a listu z 10. 6. 1415 ověř v Novotného nebo Daňhelkově edici; kde to nejde, citát podle podkladů s údajem o překladu. Odkazy z křesťanství na Husa. Text projdi skillem atlas-psani.
+5. Snímky profilu 390 a 1440 px ve světlém i tmavém režimu (scripts/snimky-listy.mjs) a mapa dílny společného portrétu na 390 px se skutečnými místy; prohlédni je. Dotčené testy znovu.
+6. Do plánu oddíl Po P7a (hotovo, nad čím jsi váhal, co šlo jinak), Co rozhodnout po P7a jen když je co, tabulka kroků P7a hotovo s datem a Zadání P7b. Commit v celek-15 česky, soubory jménem. Na GitHub nic neposílej.
+7. Zastav se a napiš mi krátce, co přibylo, odkaz na snímky, co je k rozhodnutí (jako kartičky) a hotové zadání P7b s modelem a úsilím.
+```
+
+## Zadání Sloučení 1
+
+Opus 5.5 · medium. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas), až bude celek 13 sloučený do hlavní větve a K1 i K2 commitnuté.
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-15 (větev celek-15). Hlavní kopie a ostatní worktree patří jiným krokům: na ně nesahej a nikdy nespouštěj git worktree prune. Git, npm a testy přes Desktop Commander. Úkol: Sloučení 1 celku 15, hlavní větev do celek-15 po uzavření celku 13.
+
+0. git status čistý (K1 i K2 commitnuté), git log main ukazuje sloučený celek 13. Přečti CLAUDE.md, v docs/plany/celek-15.md tabulku kroků a oddíly Po K1 a Po K2.
+1. git merge main do celek-15. Konflikty čekám nejvýš v src/components/bloky/index.ts, src/pages/dilna/bloky/index.mdx (importy a oddíly dílny: nech oba bloky, Článek i Porotu), src/lib/bloky-schema.ts (union Blok), src/lib/denik.ts (druhy bloků), tests/data/bloky.test.ts (seznam druhů) a playwright.config.ts (PW_PORT je v obou stejný). Ze šablony společného portrétu (K2) možná v src/components/osobnost/ (Kapitola, DobaALide, StrankaProfilu, MiniMapa), src/lib/osobnost-schema.ts a src/lib/adresa-osoby.ts, když je změnil portrét Tomáše. Spoj obě strany, nic nezahazuj; po sloučení musí projít tests/data/dvojice-portret.test.ts a tests/e2e/spolecny-portret.spec.ts. Když main přinese Paříž do mista.yaml, dílna společného portrétu si ji vezme sama.
+2. npm run build a celé npm test po dávkách (awk na seznam e2e souborů, PW_PORT na volném portu přes lsof), se stavem po každé dávce. Opravy jen toho, co rozbilo sloučení.
+3. Do plánu oddíl Po Sloučení 1 a v tabulce hotovo s datem. Commit sloučení česky. Na GitHub nic neposílej.
+4. Napiš mi krátce, co se sloučilo, co padalo a jak jsi to spravil, a hotové zadání P7a (je v plánu v tabulce kroků) s modelem a úsilím.
+```
+
+## Zadání K1
+
+Opus 5.5 · high (xhigh při zaseknutí), skill `atlas-komponenta`. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas). Může běžet souběžně s K2 a s kroky celků 13 a 14.
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-15 (větev celek-15). Hlavní kopie a worktree celek-13 a celek-14 patří jiným krokům: na ně nesahej a nikdy nespouštěj git worktree prune. Vzdálené souborové nástroje pod .claude/ nezapisují: piš přes device_bash, git, npm a testy přes Desktop Commander (zsh na Macu). Úkol: krok K1 celku 15, nový blok Porota, se skillem atlas-komponenta. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit).
+
+0. git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skill atlas-komponenta a jeho reference, v docs/plany/celek-15.md tabulku kroků, Po P6 a Co rozhodnout po P6 a z docs/podklady/celek-15-data.md oddíl f (data Poroty). Jako vzor bloku s volbou a deníkem stačí jeden hotový blok (Volba nebo Spor) a jeho test.
+1. Blok Porota (Svelte ostrov, data v YAML ze schématu): otázka a dvě možnosti, svědectví žaloby a obhajoby po jednom (kdo, text, pramen v rozbalení), hlas před prvním svědectvím a po každém, změna hlasu vidět jako stopa (bez známkování), bez časovače. Na konci výsledek a proč; volitelně „kdo by hlasoval jako ty“ jen ze zastánců v datech (žádné vymyšlené statistiky). Uložení do deníku (první a poslední hlas). Znovupoužitelný: jiný soud je jen jiný YAML.
+2. Dílna s instancí kostnice z oddílu f a s druhou ukázkovou instancí (Sókratés, Obrana, tři svědectví), ať je vidět, že blok není jen pro Husa. Texty jsou pracovní, napíše je P8.
+3. Přístupnost: celé ovládání klávesnicí, čtečka oznámí změnu hlasu a výsledek, zmenšený pohyb. Testy v Playwrightu (jen dotčené; PW_PORT na volném portu, lsof), snímky 390 a 1440 px ve světlém i tmavém režimu přes scripts/snimky-prvek.mjs; prohlédni je.
+4. Do plánu oddíl Po K1 (co je hotové, nad čím jsi váhal, co šlo jinak), tabulka kroků K1 hotovo s datem. Commit v celek-15 česky a stručně, soubory přidávej jménem. Na GitHub nic neposílej.
+5. Zastav se a napiš mi krátce, co blok umí, odkaz na snímky a co je k rozhodnutí (jako kartičky), a hotové zadání dalšího kroku s modelem a úsilím.
+```
+
+## Zadání K2
+
+Opus 5.5 · high, skill `atlas-komponenta`. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas). Může běžet souběžně s K1; s K1 se potká nejvýš v `src/components/bloky/index.ts` a v testech dílny, commitujte soubory jménem.
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-15 (větev celek-15). Hlavní kopie a worktree celek-13 a celek-14 patří jiným krokům: na ně nesahej a nikdy nespouštěj git worktree prune. Souběžně může běžet K1 (blok Porota) ve stejném worktree: necommituj jeho soubory a přidávej jen své jménem. Vzdálené souborové nástroje pod .claude/ nezapisují: piš přes device_bash, git, npm a testy přes Desktop Commander. Úkol: krok K2 celku 15, šablona společného portrétu dvou osob, se skillem atlas-komponenta. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit).
+
+0. git status (cizí necommitnuté soubory K1 nech být). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skill atlas-komponenta a jeho reference, v docs/plany/celek-15.md tabulku kroků, Po P6 a Co rozhodnout po P6 a z docs/podklady/celek-15-navrh.md oddíl l (Společný portrét jako dopisy). Vzor: šablona portrétu jedné osoby (jedna hotová stránka portrétu, jen části, které potřebuješ) a skills/atlas-cesta/references/aktivity.md › pravidlo pestrosti 11.
+1. Šablona společného portrétu: hlavička se dvěma jmény a daty, dva životy na mapě, Dva životy s jedním párem, kapitoly jako dopisy (hlavička „kdo komu“, střídání hlasů, oba hlasy rovnocenné), kotvy #abelard a #heloisa, odkazy z hlasů a z dat obou osob (stránka osoby jedné z dvojice vede na společnou stránku s kotvou). Héloïsa ani Abelárd nesmějí být v šabloně „hlavní“ a „vedlejší“.
+2. Abelárd a Héloïsa v datech ještě nejsou (přijdou v P7a): dílna s ukázkovými daty dvou osob, bez textu portrétu. Navrhni, jak šablona pozná dvojici z dat (např. pole v lide.yaml), a zapiš to do Po K2 pro P7a.
+3. Přístupnost, klávesnice, zmenšený pohyb. Testy v Playwrightu (jen dotčené; PW_PORT na volném portu), snímky 390 a 1440 px ve světlém i tmavém režimu (scripts/snimky-listy.mjs nebo snimky-prvek.mjs); prohlédni je.
+4. Do plánu oddíl Po K2, tabulka kroků K2 hotovo s datem. Commit v celek-15 česky a stručně, soubory jménem. Na GitHub nic neposílej.
+5. Zastav se a napiš mi krátce, co šablona umí, odkaz na snímky, co je k rozhodnutí (jako kartičky) a hotové zadání dalšího kroku s modelem a úsilím (Sloučení 1 čeká na uzavření celku 13).
+```
+
+## Zadání P6
+
+Opus 5.5 · high s vyhledáváním. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas), až vyplníš odpovědi; může běžet souběžně s kroky celků 13 a 14.
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-15 (větev celek-15). Hlavní kopie /Users/vojtechczempka/Atlas je na main a worktree .claude/worktrees/celek-13 a celek-14 patří celkům 13 a 14: na ně nesahej a nikdy nespouštěj git worktree prune. Vzdálené souborové nástroje pod .claude/ nezapisují: piš přes device_bash, git a commit přes Desktop Commander (zsh na Macu). Webové prameny (SEP, Britannica, ...) stahuj přes curl v Desktop Commanderu do /tmp. Úkol: krok P6 celku 15, podklady se skillem atlas-overeni. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. Ve worktree git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skill atlas-overeni a jeho reference, z docs/plany/celek-15.md body 1 až 6 s mými odpověďmi a toto zadání, z docs/plany/stredovek-obsah.md oddíly 2 (řádky Hus, Abelárd a Héloïsa), 3 (celek 15), 4 (otázka 2), 5, 7 (Scholastika, Tvoje středověk) a 8. Když odpovědi v repozitáři nejsou, vezmi je z projektu (celek-15/celek-15.md). Vzor podkladového listu: jen tabulka obsahu a jeden oddíl z docs/podklady/celek-11.md.
+
+1. Podkladový list docs/podklady/celek-15.md (když přeroste 35 kB, rozděl ho podle oddílů jako celek 14: -data.md, -navrh.md). Ověř se zdroji, s českým překladem a místem v díle (český překlad dohledej; kde není, přelož sám a napiš to):
+   a) Hus: data, místa s rolí a časem (Husinec, Praha, Kozí Hrádek, Kostnice), glejt a uvěznění, slyšení 5., 7. a 8. 6. 1415, proč odmítl odvolat (články, které neučil, by odvolal křivě; ostatní, až mu je vyvrátí Písmo), listy z Kostnice a zpráva Petra z Mladoňovic (přesná místa a český text), 6. 7. 1415; citáty k Pravý, nebo podvržený? („Pravda vítězí“, „Hledej pravdu, slyš pravdu…“: odkud, co je doložené, co připisované); vyjádření Jana Pavla II. 1999.
+   b) Koncil: proč žaloba (jednota církve, schizma tří papežů, Wyclif), její nejsilnější verze; jen ověřené.
+   c) Abelárd: data a místa (Le Pallet, Paříž, Saint-Denis, Paraclet, Cluny), Příběh mých útrap, Poznej sám sebe (hřích je v souhlasu, ne v činu; příklad s přesným místem), Ano a ne (předmluva), odsouzení v Soissons 1121 a Sens 1141.
+   d) Héloïsa: data, místa (Argenteuil, Paraclet), dopisy a její vlastní etika úmyslu, v čem šla jinam než Abelárd; spor o pravost dopisů (jen kde to má dopad na text).
+   e) Tomáš: Summa I-II, q. 19, a. 5 a 6 (mylné svědomí zavazuje, ale ne vždy omlouvá), přesné znění a český překlad; nejsilnější verze Sporu Abelárd × Tomáš.
+   f) Porota v Kostnici: návrh dat bloku (svědectví žaloby a obhajoby, každé s pramenem, výsledek a proč).
+   g) Páry z Ano a ne a etiky úmyslu: situace a pojem, ne pojem a definice.
+   h) Hlasy Husa a Héloïsy na otázce 2 (případ „Vrátíš mu ho?“): citát s místem a věta kdo a proč; každá možnost případu má zastánce.
+   i) Vztahy se zdrojem a typem (Abelárd a Héloïsa, Augustin → Hus, Augustin → Abelárd, Abelárd → Tomáš jen s oporou); kotva Kostnický koncil 1414–1418 a události ze životů se zdroji.
+   j) Současný případ (trenér nebo šéf na brigádě, podle mé odpovědi 2) a nový případ pro Návrat; zastánci odpovědí ze všech Voleb.
+   k) Návrh cesty 11 krok po kroku (kostra soud: vstup v Kostnici, Porota, Spor Abelárd × Tomáš, Páry, Pravý, nebo podvržený?, osa hlasů, závěr jinou formou než cesty 10, 12, 9 a 36), kontrola pravidel pestrosti 1, 5, 6 a 7; odlišení od cest 4 a 10.
+   l) Návrh profilu Husa (malá aktivita z dat podle pravidla 4), společného portrétu jako dopisů a stránky směru scholastika (lidé, metoda, spor o univerzálie).
+   m) Obrázky Husa a dvojice: návrh se zdrojem a licencí (iluminace: Jenský kodex, Richentalova kronika, Román o růži). V P6 nic nestahuj; souhlas se stažením po P6 jsem dal 13. 12. 2026 (odpověď 6), stáhne je P7a.
+   n) Odpovědi na sedm otázek kontroly kurikula (skills/atlas-obdobi/references/kontrola-kurikula.md); výstupy RVP G (ZSV i dějepis) dohledej v docs/plany/kurikulum.md.
+   o) Čtení očima katolíka, evangelíka i nevěřícího a studenta, jehož svědomí jde proti rodičům: které obrazovky to potřebují a jak; jak mluvit o upálení.
+   p) Co z oddílu 8 plánu období platí pro celek 15.
+
+2. Do plánu celku 15 přidej oddíl Po P6 (co je hotové, nad čím jsi váhal, co šlo jinak) a Co rozhodnout po P6 (obrázky, sporné prameny, změny rozpisu). Tabulka kroků: P6 hotovo s datem. Commit v celek-15, česky a stručně. Na GitHub nic neposílej.
+
+3. Pak se zastav a napiš mi krátce, co jsi ověřil, co se nedalo ověřit, co je k rozhodnutí a hotová zadání K1 a K2 s modelem a úsilím.
+```

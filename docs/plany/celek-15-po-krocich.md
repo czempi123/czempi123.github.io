@@ -1,0 +1,80 @@
+# Celek 15: záznamy po krocích
+
+Záznamy hotových kroků celku 15 („Po …“) a jejich rozhodnutí, přesunuté z `docs/plany/celek-15.md`, aby plán zůstal pod 35 kB. Nejnovější záznam zůstává v plánu.
+
+## Po P6 (13. 12. 2026)
+
+**Hotovo.** Podkladový list ve třech částech pod 35 kB: `docs/podklady/celek-15.md` (Hus, koncil, Abelárd, Héloïsa, Tomáš: data, příběhy, citáty, Spor, rozpory), `docs/podklady/celek-15-data.md` (data bloku Porota s osmi svědectvími, Páry, Pravý, nebo podvržený?, hlasy Husa a Héloïsy na otázce 2, vztahy, místa, kotva, záznamy tří osob, prameny) a `docs/podklady/celek-15-navrh.md` (případy a zastánci, cesta 11 po krocích s kontrolou pestrosti, profil, portrét jako dopisy, scholastika, obrázky, kurikulum s výstupy RVP G, čtení očima čtyř čtenářů, oddíl 8). Nic nestaženo.
+
+**Ověřeno v pramenech:** Husovy listy z Kostnice (anglický překlad Workmana a Popea 1904): odmítnutí odvolat, křivá přísaha, „pokud se to nedokáže z Písma“ (27. 6. 1415), prohlášení z 1. 7.; zpráva Mladoňovice o slyšeních 5., 7. a 8. 6. a 6. 7. v překladech u Lützowa (1909); Britannica (Hus, Kostnický koncil) celá; projev Jana Pavla II. 1999; Abelárdova Etika latinsky (souhlas, sluha s mečem, dobrý úmysl, hřích jen proti svědomí); Héloïsiny dopisy 2 a 4 latinsky; Summa I-II q. 19, a. 5 a 6; odsouzení v Sens (Denzinger, Bernardova Capitula); RVP G 2021 v PDF.
+
+**Nad čím jsem váhal.**
+- **Abelárd je jemnější, než říká plán.** Hřích je jen proti svědomí, ale dobrý úmysl musí opravdu být dobrý, ne jen se zdát (Etika, Unde bona intentio). Spor s Tomášem proto není „úmysl × čin“, ale „omlouvá poslušnost svědomí vždycky?“. Krásný střed: Tomáš v sed contra a. 6 bere týž verš o pronásledovatelích apoštolů, ze kterého Abelárd vyvozuje opak.
+- **Héloïsa šla dál ve dvou věcech:** soudí podle srdce i sebe (chválí ji jako cudnou, ale prý je pokrytec) a úmysl uplatňuje na lásku a manželství (kdo se vdává pro majetek, chce věci, ne člověka). Dopisy psala dřív, než Abelárd sepsal Etiku.
+- **Porota hlasuje „Má Hus odvolat?“,** ne „vinen, nebo nevinen“: student soudí rozhodnutí, ne člověka, a otázka sedí s prvním tahem cesty.
+- **Zastánce Augustin** (Proti Faustovi XXII, 75: voják smí poslechnout krále, když není jisté, že je rozkaz zlý) je silný pro možnost „poslechnu“ v případu na brigádě, ale v Porotě by soudil Husa slovy o vojácích. Proto v Porotě jen výsledek a proč.
+- **Citáty „Pravda vítězí“, „Svatá prostoto“ a labuť** Hus tak neřekl; „Hledej pravdu…“ je pravý, ale zkrácený. Hodí se přesně pro Pravý, nebo podvržený?.
+- **Česká znění.** Husovy latinské listy a Mladoňovice mám jen v angličtině; převody jsou vlastní. Staročeské znění Výkladu a listu z 10. 6. ověří P7a v Novotného a Daňhelkově edici (stránka edicee.ucl.cas.cz je chráněná proti robotům).
+
+**Co šlo jinak.** Cesta má osm kroků; osa hlasů je až po výsledku Poroty (most Sókratés a Hus), ne samostatný krok. Citlivá otázka na svědomí proti blízkým je jedna varianta Změň jednu věc, ne třetí Volba (pravidlo 1: žádný formát víc než dvakrát).
+
+## Co rozhodnout po P6
+
+Prázdná odpověď znamená souhlas s doporučením. U bodu 1 ne.
+
+1. **Obrázek do hlavičky profilu Husa.** Kandidáti (`celek-15-navrh.md`, oddíl m): Jenský kodex, Richentalova kronika, Román o růži pro dvojici. Jenský kodex a Richental ukazují Husa hlavně na hranici. Doporučuji do hlavičky kázajícího Husa (iniciála nebo dřevořez 16. století, P7a najde na Commons) a upálení jen v textu o Kostnici; když se kázající Hus nenajde, hlavička bez obrázku. **Licenci potvrdíš na stránce souboru; souhlas se stažením platí z odpovědi 6.**
+   Odpověď: Kázající Hus v hlavičce, upálení jen v textu o Kostnici; když se kázající Hus nenajde, hlavička bez obrázku (autor 13. 12. 2026).
+2. **Současný případ na brigádě** (přelepit datum na dortech) jako hlavní případ cesty a trenér se soupiskou jako nový případ v kroku 7? Doporučuji ano.
+   Odpověď:
+3. **Porota hlasuje o otázce „Má Hus odvolat?“** a zastánci jen ve Volbě případu, ne v Porotě? Doporučuji ano.
+   Odpověď:
+4. **Závěr cesty jako „prohlášení“** (co odvolám a co ne; nová forma v `SLOVA_ZAVERU`)? Doporučuji ano.
+   Odpověď:
+5. **Sens 1141** v datech (SEP má 1140, novější bádání 1141) a ve studentském textu bez roku? Doporučuji ano.
+   Odpověď:
+
+## Po K1 (14. 12. 2026)
+
+**Hotovo.** Blok Porota (`<Porota id="…" />`, druh `porota`): schéma `BlokPorota` v `src/lib/bloky-schema.ts`, logika `src/lib/porota.ts` (stopa, změny hlasu, zápis, věty zpětné vazby) s testy `tests/data/porota.test.ts`, ostrov `src/components/ostrovy/Porota.svelte`, obal `src/components/bloky/Porota.astro`. Student hlasuje předem, pak slyší svědectví po jednom a po každém hlasuje znovu (předchozí hlas je předvybraný); stopa dvou pruhů ukazuje změnu hlasu šikmým tahem, bez známkování a bez časovače. Na konci lístek Rozhodnutí: kudy vedla stopa, po kterých svědectvích se hlas pohnul (s úryvkem), Jak to dopadlo, Proč a nepovinně zastánci z dat („Jako ty by hlasoval…“, „Jinak by hlasoval…“). Do deníku první a poslední hlas (`ukladat: false` nic). V dílně `/dilna/bloky/#h-porota` dvě instance: `kostnice` (data z oddílu f, s `kOvereni`, takže jen v dílně, dokud P7a nedá prameny a P8 texty) a `dilna-porota-sokrates` (Obrana, tři svědectví, zastánce Epiktétos). Klávesnice, oznámení hlasu pro čtečku, fokus na nové svědectví a na lístek, zmenšený pohyb; e2e `tests/e2e/porota.spec.ts` (7 testů, axe v obou šířkách a režimech). Průchod cest (`pruchod.spec.ts`, `slova-cesta.mjs`, `snimky-cesta.mjs`) Porotu umí. `playwright.config.ts` čte `PW_PORT` stejně jako větev celek-13. Snímky: `Claude outputs/porota-k1/`.
+
+**Nad čím jsem váhal.**
+- **Zastánci v Kostnici** nejsou (doporučení P6, bod 3 po P6 zatím bez odpovědi). Blok je umí; kdyby autor chtěl Augustina a Sókrata i v Porotě, stačí do `kostnice.yaml` dopsat pole `zastanci`.
+- **Všech osm svědectví zůstává na stránce** pod sebou, ne jen poslední: student se může vrátit k tomu, co ho pohnulo. Na telefonu je blok na konci dlouhý (asi 3 000 px); kdyby to vadilo, slyšená svědectví se dají sbalit na řádek.
+- **Zpětná vazba nehodnotí**, jen ukazuje stopu a jmenuje svědectví, po kterých se hlas pohnul. Když se nepohnul, ptá se, které svědectví se odbývalo nejhůř. Bez pole „Proč“: zadání ho nechtělo a cesta má Volbu s důvodem jinde.
+- **Hlasuje se o rozhodnutí** („Má Hus odvolat?“), štítky stran jsou pevně Žaloba a Obhajoba; pro jiný soud stačí, ne pro spor bez obžaloby.
+
+**Co šlo jinak.** Ověřeno sestavením stránky dílny a dotčenými testy (vitest celý, `astro check` bez chyb, `porota.spec.ts`). Celé sestavení teď padá na rozpracované dílně K2 (`/dilna/spolecny-portret`: osoba „abelard“ není v datech), proto jsem celé `npm test` nepouštěl; patří po dokončení K2.
+
+## Po K2 (14. 12. 2026)
+
+**Hotovo.** Šablona společného portrétu rovnocenné dvojice, v dílně `/dilna/spolecny-portret/` na ukázkových datech Abeláda a Héloïsy (`src/lib/dilna-dvojice.ts`), bez textu portrétu. Snímky 390 a 1440 px ve světlém i tmavém režimu v `Atlas/Claude outputs/spolecny-portret-k2/`.
+- **Rovnocennost** (`rovnocenni: true` ve frontmatteru stránky, vedle `osoba` a `dalsi`): hlavička `HlavickaDvojice.astro` má nad titulkem jen období a pod ním dvě stejné karty osob (stejná šířka, písmo, papír, zrcadlové natočení) s kotvou `#<id>`: razítko, jméno, roky a místo, kdo, atribut a štítky dopisů, které osoba napsala. Pořadí karet je časové (`poradiDvojice`), ne podle `osoba` a `dalsi`. Společný obraz (`obrazek` ve frontmatteru) stojí pod kartami, jen když je.
+- **Dopisy:** kapitola s `od` a `komu` (osoba stránky) nebo `adresat` (text, „příteli“) dostane hlavičku „Od · Komu“ s razítkem pisatele; jména vedou na karty. Pisatel má stálou stranu (dřív narozený vlevo): Héloïsiny dopisy mají hlavičku, číslo a velké číslo na okraji zrcadlově vpravo a od 1100 px list posunutý doprava, Abelárdovy doleva. Text dopisu zůstává zarovnaný vlevo. Dopis adresátovi mimo dvojici bere stranu z `strana` (výchozí „a“).
+- **Doba a lidé** s `rovnocenni`: Dva životy ukážou právě tuhle dvojici bez nabídky a bez hydratace (`DvaZivotyDvojice.astro`; „Žili současně asi 42 let“), mapa obou s rolí „narození Petra Abeláda“, pod ní Kde se potkali (`SpolecnaMista.astro`: Paříž, Paraclet, role a čas obou) a Přehrát život pro každého zvlášť.
+- **Odkazy:** `adresaOsoby` dává rovnocenné dvojici adresu s kotvou (`/osobnost/abelard-a-heloisa/#heloisa`); hlasy, Lidé a směry, Doba a lidé i Mapa a čas ji převezmou samy. `bezKotvy` pro porovnání s adresou stránky (medailonek ji už používá).
+- **Kontrola:** `chybyDvojice` (právě dvě osoby, pisatel a adresát ze stránky, dopis jen v rovnocenné dvojici) hlídá šablona při sestavení i `tests/data/osobnosti.test.ts`.
+- **Testy:** `tests/data/dvojice-portret.test.ts` (13), `tests/e2e/spolecny-portret.spec.ts` (4 kombinace šířky a režimu s axe a bez vodorovného posunu, kotva pod lištou, klávesnice štítek → dopis → karta). Dotčené testy Kratéta a Hipparchie, Dvou životů, mini mapy, stránek osob a medailonků prošly, Vitest celý (1927) a `astro check` bez chyb. Celé `npm test` neběželo: ve worktree je rozpracovaná Porota (K1).
+
+**Pro P7a: jak šablona pozná dvojici.** Z frontmatteru stránky, ne z dat osob: `lide.yaml` nové pole nepotřebuje (adresy stránek dnes skládá jen kolekce `osobnosti`, druhé místo by se mohlo rozejít). P7a zapíše Abeláda a Héloïsu jako obvykle (`hloubka: portret`), vztahy učitel a žák a znali se do `vztahy.yaml` a místa Le Pallet, Paříž (pokud nepřišla se Sloučením 1), Saint-Denis, Paraclet, Cluny, Saint-Marcel, Saint-Gildas a Argenteuil s ověřenými souřadnicemi a tvarem `kde`. Jakmile jsou osoby v datech, dílna vezme skutečné záznamy sama; pak smaž `src/lib/dilna-dvojice.ts` a ukázková data z dílny (`dvojiceDilny` → `osoba()`). Po přidání lidí celé `npm test`: adresa s kotvou je nová, a kde by ji něco porovnávalo s adresou stránky, má použít `bezKotvy`.
+
+**Pro P7b:** `src/content/osobnosti/abelard-a-heloisa.mdx` s `osoba: abelard`, `dalsi: [heloisa]`, `rovnocenni: true`, kapitoly s `od` a `komu` ve frontmatteru i v `<Kapitola … od="heloisa" komu="abelard">` (první dopis `od="abelard" adresat="příteli"`) a `<DobaALide osoba={props.osoba} dalsi={props.dalsi} rovnocenni={props.rovnocenni}>`. Héloïsa i Abelárd mají po třech kapitolách (podklad l).
+
+**Nad čím jsem váhal.**
+- **Kdo žil dřív? jsem vynechal.** Řádek tabulky ho jmenuje, zadání K2 ne: u dvou lidí, kteří spolu žili, nemá odhad o čem být. Dva životy se společnými lety a Kde se potkali říkají totéž lépe. Kdyby autor chtěl, hodí se spíš Kdo žil dřív? s Tomášem (ve Sporu v cestě). Autor 14. 12. 2026: souhlas, Kdo žil dřív? v portrétu nebude.
+- **Strana podle data narození.** Jiné pravidlo (střídání po kapitolách) by u dvou dopisů Héloïsy za sebou míchalo strany pisatele. Časové pořadí je jediné, které o důležitosti nic neříká.
+- **Bez desky s obrazem nahoře.** Jedna velká deska by stála nad oběma kartami a vypadala jako hlavní obraz; razítka na kartách jsou stejně velká. Společný obraz (Román o růži, P7a) jde pod karty.
+- **Mapa ukázky** má popisky Le Pallet a Saint-Marcel blízko u sebe; skutečná místa a souřadnice dá P7a, pak snímek mapy znovu na 390 px.
+
+## Po Sloučení 1 (15. 12. 2026)
+
+**Hotovo.** Hlavní větev (celek 13 sloučený v b601fd9, uzavření 0dacf10) je v `celek-15`. Přišli Anselm, Tomáš a Ockham v datech, portrét Tomáše, profily Anselma a Ockhama, cesta 9, otázka 9, bloky Článek a Břitva a Paříž v `mista.yaml` (dílna společného portrétu ji bere z dat, ukázkové místo se samo vypustilo).
+
+**Konflikty** byly jen v seznamech, kam obě větve přidaly svůj blok; vždy zůstaly obě strany:
+- `src/components/bloky/index.ts` a `src/pages/dilna/bloky/index.mdx`: import s Článkem, Břitvou i Porotou; oddíly dílny se spojily samy.
+- `src/lib/bloky-schema.ts`: `BlokPorota` zůstal, union `Blok` má `BlokClanek` i `BlokPorota`.
+- `src/lib/denik.ts`: druhy zápisů i `DruhBloku` mají `clanek` i `porota`.
+- `tests/data/bloky.test.ts`: seznam druhů s `clanek` i `porota`.
+- `docs/rozhodnuti.md`: záznam K2 (14. 12.) nad záznamy celku 13 (14. 12., 12. 12., 10. 12.).
+Šablona společného portrétu se s portrétem Tomáše nepotkala: `src/components/osobnost/`, `osobnost-schema.ts` ani `adresa-osoby.ts` konflikt neměly.
+
+**Testy.** `npm run build`, `astro check` (0 chyb), Vitest celý a Playwright po třetinách na `PW_PORT=4391` (souběžně se Sloučením celku 14): 439, 323 a 324 testů, prošlo vše kromě jednoho. `letopocty-dist.spec.ts` našel v dílně obyčejnou mezeru v „399 př. n. l.“ z ukázky Poroty (`dilna-porota-sokrates.yaml`, chyba K1, ne sloučení; K1 celé `npm test` nepouštěl). Opraveno na nezlomitelné mezery, po novém sestavení prošel i s `porota.spec.ts`. `dvojice-portret.test.ts` a `spolecny-portret.spec.ts` prošly; `video-390-den`, `celek13-profily.spec.ts:93` ani `spor-reflexe.spec.ts:77` tentokrát nepadly.
