@@ -1,0 +1,21 @@
+# Pravý, nebo podvržený? · cesta 11, krok 6 (podklady celek-15-data › g; záznamy pripsani v zdroje.yaml, P8):
+# dvě pravé věty (Výklad viery, list z 10. 6. 1415), jedna zkrácená do hesla (Pravda vítězí) a jedna legenda (labuť).
+# „Svatá prostoto!“ vynechána: stojí na scéně u hranice a cesta má upálení jen ve výsledku Poroty (zadání P8).
+druh: pravy
+obdobi: 3
+nazev: Řekl to Hus?
+otazka: Které z těch vět Hus opravdu napsal?
+karty:
+  - pripsani: hus-pravda-vitezi
+    odkud: "Plakát k 6. červenci"
+    overeni: "Heslo se dá zkrátit, list ne. Hledej celou větu v Husových listech."
+  - pripsani: hus-hledej-pravdu
+    odkud: "Nástěnka ve třídě"
+    overeni: "Zkrácený citát najdeš celý v původním díle. Přečti si i větu, která po něm následuje."
+  - pripsani: hus-labut
+    odkud: "Story k výročí"
+    overeni: "Věta, která přesně předpovídá budoucnost, vznikla často až potom, co se splnila. Zeptej se, kdo ji zapsal a kdy."
+  - pripsani: hus-milujte-se
+    odkud: "Skupina třídy"
+    overeni: "Věta převedená do dnešní češtiny může změnit tón. Porovnej ji se staročeským originálem."
+zdroje: [kilias-pravda-vitezi, erben-hus-spisy, novotny-korespondence, lutzow-hus, citaty-net-hus]

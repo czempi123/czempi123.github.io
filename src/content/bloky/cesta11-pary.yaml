@@ -1,0 +1,32 @@
+# Páry · cesta 11, krok 5: Abelárdovo Ano a ne jako hra se slovy ze Sporu (podklady celek-15-data › g). Pojmy jsou nové
+# (src/content/pojmy: svedomi, umysl, souhlas, nevedomost). Sluha s mečem a dva muži s útulkem tu nejsou: sluhu má portrét
+# (Změň jednu věc abelard-sluha), útulek portrét a Spor (krok 4). Situace jsou dnešní. Pasti: souhlas s podmínkami
+# aplikace a „mít něco na svědomí“ (vinu, ne úsudek).
+druh: pary
+obdobi: 3
+otazka: Kde v tvém týdnu ta slova opravdu jsou?
+pary:
+  - pojem: svedomi
+    situace: "Kamarád je přesvědčený, že má povinnost někoho veřejně ztrapnit, protože si to podle něj zaslouží."
+    jinak: "Tady někdo jedná podle toho, co sám považuje za správné, i když se může plést."
+    vazba: "I svědomí, které se plete, kamaráda podle Tomáše zavazuje, ale neomluví ho, když se měl nejdřív zeptat."
+  - pojem: umysl
+    situace: "Pomůžeš spolužákovi s úkolem, ale hlavně proto, aby to viděl někdo, na kom ti záleží."
+    jinak: "Tady záleží víc na tom, proč něco děláš, než na tom, co děláš."
+    vazba: "Navenek je to pomoc, Héloïsa by se ale ptala, s jakým srdcem ji dáváš."
+  - pojem: souhlas
+    situace: "Na test se nepodíváš, ale celou hodinu promýšlíš, jak bys opsal, kdyby učitel odešel. Rozhodl ses, že bys to udělal."
+    jinak: "Tady se něco rozhodlo uvnitř, i když se navenek nestalo nic."
+    vazba: "Podle Abelárda je vina v souhlasu, ne v činu, takže ses provinil, i když učitel nakonec neodešel."
+  - pojem: nevedomost
+    situace: "Pošleš do soutěže fotku, kterou jsi našel na internetu, protože ses do pravidel ani nepodíval."
+    jinak: "Tady jsi něco nevěděl, ale vědět jsi to mohl."
+    vazba: "Tomáš by řekl, že tahle nevědomost tě neomlouvá, protože do pravidel ses podívat měl."
+pasti:
+  - situace: "U nové aplikace klikneš na Souhlasím s podmínkami a nic z nich nečteš."
+    pripomina: souhlas
+    jinak: "Tady je souhlas jen kliknutí. Abelárdovi šlo o chvíli, kdy se uvnitř rozhodneš, že něco uděláš."
+  - situace: "Babička vtipkuje, že má na svědomí celou bábovku, kterou snědla sama."
+    pripomina: svedomi
+    jinak: "Mít něco na svědomí tu znamená, že to někdo udělal. Ve Sporu je svědomí úsudek o tom, co udělat máš."
+zdroje: [abelard-etika, tomas-summa-i-ii-19, heloisa-dopisy]

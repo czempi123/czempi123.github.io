@@ -60,7 +60,7 @@ describe('schémata nových stránek', () => {
 
   it('směr má stránku, právě když má perex i text', () => {
     for (const s of smery) expect(!!s.data.perex, s.id).toBe(!!s.body.trim());
-    expect([...stranky.smery].sort()).toEqual(['akademie', 'epikureismus', 'kynismus', 'stoicismus']);
+    expect([...stranky.smery].sort()).toEqual(['akademie', 'epikureismus', 'kynismus', 'scholastika', 'stoicismus']);
   });
 
   it('citát má právě jedno z polí osoba, tradice a bezOsoby', () => {

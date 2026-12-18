@@ -6,7 +6,19 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
-## 18. 12. 2026: Společný portrét Abeláda a Héloïsy (celek 15, P7b)
+## 18. 12. 2026: Cesta 11, scholastika a hlasy na otázce 2 (celek 15, P8)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Závěr cesty 11 má novou formu `prohlaseni` („Tvoje prohlášení“ ve dvou větách: co odvolám a na čem budu trvat) | Cesty 9, 10, 12 a 36 mají otázku, větu, odpověď a dopis; prohlášení vychází z Husova listu koncilu z 1. 7. 1415 |
+| Změň jednu věc umí `ukladat: false`: blok nic neukládá do prohlížeče ani do deníku a řekne to studentovi | Citlivý krok 7 (někdo blízký žádá něco, co student považuje za špatné) nemá nechat stopu; třetí Volba by porušila pestrost |
+| Cesta 11 má ve `filozofove` Husa a Abelárda, Tomáše ne | Tomáš je v cestě jen strana Sporu a zastánce odpovědi; jeho cesta je cesta 9 |
+| Porota `kostnice` bez kOvereni, s prameny z P7a; upálení jen jednou větou ve výsledku | Zadání P8; Kostnice se vypráví jako soud, ne jako poprava |
+| Pravý, nebo podvržený? se čtyřmi Husovými větami (Pravda vítězí přepsaná, Hledej pravdu a Milujte se pravé, labuť nedoložená); „Svatá prostoto!“ ne | Věta o stařence u hranice by vrátila upálení do kroku, který je o pramenech |
+| Počítání týdne v kroku 3 jen v textu (spočítej si v duchu), ne jako nový blok | Atlas obecné počítadlo nemá a krok nese Volba o brigádě |
+| Osa hlasů otázky 2 smí mít pět řádků (ostatní otázky čtyři) | Pět antických hlasů v jednom století vedle Héloïsy a Husa se na osu do roku 1415 nevejde jinak; přerušená osa by byla nová komponenta |
+
+## 18. 12. 2026: Společný portrét Abelárda a Héloïsy (celek 15, P7b)
 
 | Rozhodnutí | Důvod |
 | --- | --- |
@@ -24,7 +36,7 @@ Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `
 | Velké myšlenky „Vyvrať mě, nenuť mě“ (Výklad viery, list univerzitě 27. 6. 1415) a „Pravda pro každého“ (kázat a psát česky); velký citát z českého listu z 10. 6. 1415 | Myšlenka, kterou nese pramen v Husových slovech; staročeské znění ověřeno v Novotného a Erbenově edici, do dnešní češtiny vlastní převod |
 | Kdo žil dřív? Hus, nebo Ockham, i když Ockham už stojí v téže hře u Tomáše | Oba se postavili papeži, otázka u Husa míří jinam (útěk × neodvolat); jiná dvojice by neměla s Husem co společného |
 | Abelárd a Héloïsa jedním vztahem `ucitel` s poznámkou o manželství a dopisech | Jeden vztah mezi dvěma lidmi jednou (`skills/atlas-data/references/schema-a-priklady.md`) |
-| Sens v datech 1141, roky Abeláda a Héloïsy podle Britanniky (Saint-Gildas 1125, Héloïsa v Paříži kolem 1118) | Odpověď autora po P6, bod 5; SEP roky míst neuvádí |
+| Sens v datech 1141, roky Abelárda a Héloïsy podle Britanniky (Saint-Gildas 1125, Héloïsa v Paříži kolem 1118) | Odpověď autora po P6, bod 5; SEP roky míst neuvádí |
 
 ## 14. 12. 2026: Společný portrét rovnocenné dvojice (celek 15, K2)
 

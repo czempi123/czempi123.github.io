@@ -1118,6 +1118,7 @@
   obdobi: 3
   hloubka: profil
   nabozenstvi: [krestanstvi]
+  smery: [scholastika]
   otazky: [9]
   linie: [vira-a-rozum]
   mista:
@@ -1141,6 +1142,7 @@
   hloubka: portret
   obrazek: tomas-met
   nabozenstvi: [krestanstvi]
+  smery: [scholastika]
   otazky: [9]
   linie: [vira-a-rozum]
   mista:
@@ -1168,6 +1170,7 @@
   obdobi: 3
   hloubka: profil
   nabozenstvi: [krestanstvi]
+  smery: [scholastika]
   otazky: [6, 9]
   linie: [vira-a-rozum]
   mista:
@@ -1184,8 +1187,8 @@
   zdroje: [sep-ockham, iep-ockham, ockham-summa-logicae, thorburn-1918]
 
 # Celek 15, P7a (15. 12. 2026): Jan Hus, Petr Abelárd a Héloïsa (docs/podklady/celek-15-data.md › i, celek-15.md › a, c, d;
-# roky a místa Abeláda a Héloïsy ověřeny v Britannice 15. 12. 2026). Abelárd a Héloïsa mají společný portrét (P7b).
-# Atributy čekají na schválení autorem (docs/podklady/atributy.md › Celek 15); otázky (hlasy na otázce 2) dopíše P8.
+# roky a místa Abelárda a Héloïsy ověřeny v Britannice 15. 12. 2026). Abelárd a Héloïsa mají společný portrét (P7b).
+# Atributy čekají na schválení autorem (docs/podklady/atributy.md › Celek 15); otázky (hlasy na otázce 2) z P8.
 - id: hus
   jmeno: Jan Hus
   jmeno2: Jana Husa
@@ -1195,6 +1198,7 @@
   hloubka: profil
   obrazek: hus-jensky-kodex
   nabozenstvi: [krestanstvi]
+  otazky: [2]
   mista:
     - { misto: husinec, role: narozeni, zdroj: britannica-hus }
     - { misto: praha, role: studium, od: 1390, do: 1396, priblizne: true, zdroj: britannica-hus }
@@ -1207,12 +1211,13 @@
   zdroje: [britannica-hus, britannica-koncil-kostnice, lutzow-hus, hus-listy, novotny-korespondence, erben-hus-spisy, jp2-hus-1999]
 - id: abelard
   jmeno: Petr Abelárd
-  jmeno2: Petra Abeláda
+  jmeno2: Petra Abelárda
   narozen: { rok: 1079, priblizne: true }
   zemrel: { rok: 1142 }
   obdobi: 3
   hloubka: portret
   nabozenstvi: [krestanstvi]
+  smery: [scholastika]
   mista:
     - { misto: le-pallet, role: narozeni, zdroj: britannica-abelard }
     - { misto: pariz, role: studium, od: 1108, do: 1113, priblizne: true, zdroj: sep-abelard }
@@ -1235,6 +1240,7 @@
   obdobi: 3
   hloubka: portret
   nabozenstvi: [krestanstvi]
+  otazky: [2]
   mista:
     - { misto: argenteuil, role: studium, zdroj: abelard-historia }
     - { misto: pariz, role: studium, od: 1117, do: 1118, priblizne: true, zdroj: britannica-heloisa }

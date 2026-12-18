@@ -127,10 +127,14 @@ describe('osa hlasů: řádky mincí', () => {
     expect(rozlozeniOsy(o.hlasy, 'uzka').mince.every((m) => !m.popisek)).toBe(true);
     expect(rozlozeniOsy(o.hlasy, 'siroka').mince.every((m) => !!m.popisek)).toBe(true);
   });
-  it('kresby nejsou vyšší, než je třeba: nejvýš čtyři řádky', () => {
+  // Celek 15, P8: otázka 2 má pět antických hlasů v jednom století a k nim Héloïsu a Husa. Osa pak sahá do roku
+  // 1415 a pět antických mincí se nevejde vedle sebe, takže potřebuje pět řádků. Ostatní otázky drží čtyři.
+  const NEJVYS_RAD: Record<string, number> = { 'co-je-spravne': 5 };
+  it('kresby nejsou vyšší, než je třeba: nejvýš čtyři řádky (otázka 2 pět)', () => {
     for (const o of OTAZKY) {
-      expect(rozlozeniOsy(o.hlasy, 'uzka').rad, o.slug).toBeLessThanOrEqual(4);
-      expect(rozlozeniOsy(o.hlasy, 'siroka').rad, o.slug).toBeLessThanOrEqual(4);
+      const n = NEJVYS_RAD[o.slug] ?? 4;
+      expect(rozlozeniOsy(o.hlasy, 'uzka').rad, o.slug).toBeLessThanOrEqual(n);
+      expect(rozlozeniOsy(o.hlasy, 'siroka').rad, o.slug).toBeLessThanOrEqual(n);
     }
   });
 });

@@ -100,7 +100,7 @@ const cesty = defineCollection({
      * Co student na konci cesty napíše (`<ZaverCesty />`): pravidlo, nebo větu (cesta 10: věta na odchod; pravidlo
      * pestrosti 9). Podle toho mluví o závěru Návrat, nabídka v deníku a sebehodnocení (src/lib/zaver.ts › SLOVA_ZAVERU).
      */
-    zaver: z.enum(['pravidlo', 'veta', 'odpoved', 'otazka']).default('pravidlo'),
+    zaver: z.enum(['pravidlo', 'veta', 'odpoved', 'otazka', 'prohlaseni']).default('pravidlo'),
     /**
      * Cesty, které Kam dál po této cestě jako „Další cestu“ nenabídne, i když by na ně přišla řada (poradiDalsichCest).
      * Cesta 8: po strachu ze smrti ne hned „Co když přijde to nejhorší?“ (slovo, kterému se cesta 8 vyhýbá).

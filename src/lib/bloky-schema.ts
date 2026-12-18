@@ -113,6 +113,11 @@ export const BlokZmena = z
      * `nadpis` nahradí „Co udělal …“ tam, kde text říká, co by lidé nejspíš řekli k vymyšlenému případu
      */
     coUdelal: z.object({ osoba: Id, nadpis: Text.optional(), text: Text }).strict().optional(),
+    /**
+     * Citlivý případ (celek 15, P8: „Žádá to někdo, koho máš rád“): `ukladat: false` vypne zápis do deníku i uložený stav
+     * bloku, stejně jako u citlivé Volby. Odpovědi žijí jen v otevřené stránce.
+     */
+    ukladat: z.boolean().default(true),
   })
   .strict()
   .refine((b) => new Set(b.moznosti.map((m) => m.id)).size === b.moznosti.length, { message: 'Id možností se opakuje.' })

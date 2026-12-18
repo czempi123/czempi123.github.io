@@ -1,0 +1,29 @@
+# Volba · cesta 11 „Smím neposlechnout, když mi to zakazuje svědomí?“, krok 1: první tah cesty (zacatek), vrátí se
+# v kroku 8 vedle prohlášení. Podklady celek-15-navrh › k (krok 1) a celek-15.md › a (proč neodvolal). Zastánci v kroku 8:
+# A bez jména (podklady nemají nikoho, kdo by radil podepsat nepravdu), B Abelárd v Soissons (c4: vlastní knihu hodil do
+# ohně, jeho stanovisko k ní ale podklady neuvádějí, proto jen jako příklad, ne jako zastánce), C Hus (H1, H4), D bez jména.
+druh: volba
+obdobi: 3
+otazka: Před tebou leží ten papír. Co uděláš?
+moznosti:
+  - text: Podepíšu. Pár vět na papíře nestojí za to, abych přišel o všechno.
+    tah: zachránit se
+    zpetna: >-
+      Bereš vážně, co je v sázce, a podpis pro tebe nic nemění na tom, co si myslíš. Jenže kdo ho uvidí, uvěří mu.
+      Komu tím říkáš nepravdu, a vadí ti to?
+  - text: Podepíšu jen to, co jsem opravdu řekl. K cizím větám se nepřiznám.
+    tah: oddělit svoje od cizího
+    zpetna: >-
+      Rozlišuješ, co je tvoje a co ne, a ke křivému obvinění se nepřidáš. Svoje věty ale odvoláš.
+      Odvoláš je, i když si pořád myslíš, že platí?
+  - text: Nepodepíšu nic, dokud mi neukážou, v čem se mýlím.
+    tah: chtít důvod
+    zpetna: >-
+      Ustoupíš důvodu, ne tlaku. Co když ti ale důvod ukážou a ty ho neuvidíš?
+      Jak poznáš, že nejsi jen tvrdohlavý?
+  - text: Nevím. Záleží na tom, co by mi hrozilo.
+    tah: vážit cenu
+    zpetna: >-
+      Poctivě přiznáváš, že by tě rozhodnutí něco stálo, a to je víc, než si řekne leckdo.
+      Při jaké ceně by se tvoje odpověď obrátila? A změnilo by to něco na tom, co je pravda?
+zdroje: [britannica-hus, lutzow-hus, novotny-korespondence]

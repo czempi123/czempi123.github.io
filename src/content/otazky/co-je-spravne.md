@@ -6,6 +6,7 @@ disciplina: "Etika, morálka"
 # 331c (zbraně, které chce zpátky přítel, jenž zešílel); hněv, ne alkohol. Platónův původ případu prozradí až jeho hlas.
 # Epikúrova Hlavní myšlenka 37 mluví o zákonech; použití na slib je výklad a myšlenka to říká („na zákonech“).
 # Marcus je zastánce vrácení (Hovory VIII, 59: pouč, nebo snášej; revize R, nález 2): kdo slib dodrží, má svůj hlas.
+# Celek 15, P8: Héloïsa (úmysl toho, kdo rozhoduje) a Hus (vrátit, když tě přesvědčí; podklady celek-15-data › h).
 pripad: "Vrátíš mu ho?"
 hlasy:
   - osoba: sokrates
@@ -54,10 +55,25 @@ hlasy:
       Člověk podle stoiků neexistuje sám pro sebe, je společenský tvor. Co dělat s člověkem, který dělá chybu, si v zápisníku shrnul do dvou vět:
     citat: hovory-viii-59
     zdroje: [marcus-hovory, sep-marcus-aurelius]
+  - osoba: heloisa
+    odpoved: "Nejdřív se poctivě zeptej sám sebe, proč mu ho nechceš dát. Ze strachu o něj, nebo protože chceš mít navrch? Navenek to vypadá stejně, ale správné je jen jedno."
+    myslenka: >-
+      Nikdo z ostatních se neptá, s jakým srdcem rozhoduješ ty. Héloïsa se na to ptala celý život.
+      V dlouhém dopise Abelárdovi psala o tom, za co je člověk vinen, a soudila tak i sama sebe:
+    citat: heloisa-srdce
+    zdroje: [heloisa-dopisy]
+  - osoba: hus
+    odpoved: "Řekni mu do očí, proč mu ho teď nedáš, a nech ho, ať ti ukáže, v čem se mýlíš. Když tě přesvědčí, vrať mu ho. Když ne, nevracej, i kdyby se zlobil."
+    myslenka: >-
+      Kostnický koncil chtěl po Husovi, aby odvolal všechno, co z jeho knih vybral. Nechat se opravit Hus neodmítal,
+      jen se nechtěl nechat přinutit. Z vězení to vysvětlil přátelům v Praze:
+    citat: hus-ukazte-z-pisma
+    zdroje: [novotny-korespondence, britannica-hus]
 kamDal:
   - { href: /pokus/gyguv-prsten/, nadtitulek: Myšlenkový pokus, text: Gýgův prsten }
   - { href: /osobnost/sokrates/#posledni-den, nadtitulek: Portrét Sókrata, text: Poslední den }
   - { href: /cesta/staci-vedet-co-je-spravne/, nadtitulek: Cesta, text: "Stačí vědět, co je správné?" }
+  - { href: /osobnost/hus/, nadtitulek: Profil, text: "Jan Hus: neodvolal, dokud ho nevyvrátí" }
 ---
 
 Představ si, že se tvůj kamarád večer pohádal s přítelkyní. Aby jí ve vzteku nenapsal něco, čeho by litoval, dal ti mobil na uschování. Řekl: „Vrať mi ho, kdykoli si o něj řeknu.“

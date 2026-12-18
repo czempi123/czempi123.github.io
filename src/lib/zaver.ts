@@ -6,8 +6,9 @@
  * Co student na konci cesty napíše: pravidlo, větu, nebo odpověď (pole `zaver` v přehledu cesty).
  * Odpověď: cesta 12 končí odpovědí Filozofii na otázku, na kterou student odpovídal už v rozhovoru (dřív a teď).
  * Otázka: cesta 9 končí otázkou, kterou si student odnáší (celek 13, P8); zapisuje otázku, ne odpověď.
+ * Prohlášení: cesta 11 končí prohlášením po vzoru Husova z 1. 7. 1415: co odvolám a na čem trvám (celek 15, P8).
  */
-export type DruhZaveru = 'pravidlo' | 'veta' | 'odpoved' | 'otazka';
+export type DruhZaveru = 'pravidlo' | 'veta' | 'odpoved' | 'otazka' | 'prohlaseni';
 
 /** Jak o závěru mluví Návrat, nabídka v deníku a sebehodnocení. Rod se mění se slovem („ho“, „ji“). */
 export const SLOVA_ZAVERU: Record<DruhZaveru, {
@@ -52,6 +53,16 @@ export const SLOVA_ZAVERU: Record<DruhZaveru, {
     otazkaZapisu: 'hodí se moje otázka i sem?',
     nabidka: 'Zkusíš svou otázku na jednom novém případu?',
     vedle: 'vedle své otázky',
+  },
+  prohlaseni: {
+    tvoje: 'Tvoje prohlášení',
+    zapises: 'Své prohlášení si zapíšeš',
+    zustava: 'Tvoje prohlášení zůstává beze změny.',
+    otazka: 'Platí tvoje prohlášení i tady?',
+    upravim: 'Upravím ho',
+    otazkaZapisu: 'platí moje prohlášení i tady?',
+    nabidka: 'Zkusíš své prohlášení na jednom novém případu?',
+    vedle: 'vedle svého prohlášení',
   },
 };
 

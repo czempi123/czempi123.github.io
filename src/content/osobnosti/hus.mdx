@@ -7,7 +7,7 @@ myslenka: "Hus byl ochotný odvolat každý omyl, který by mu někdo ukázal z 
 citat: hus-milovali
 # Podklad: docs/podklady/celek-15.md › a (život, proč neodvolal), celek-15-navrh.md › l (profil) a o (čtení očima čtyř
 # čtenářů). Listy podle Novotného edice (1920) a Výklad viery podle Erbena (1865), ověřeno v P7a. Kostnice je tu kratší:
-# celou ji vypráví cesta 11 (P8 doplní odkaz z kapitoly Glejt a z Kam dál). Upálení jen jednou větou, obraz Richentalovy
+# celou ji vypráví cesta 11 (odkaz z kapitoly Glejt, karta za první myšlenkou a Kam dál, P8). Upálení jen jednou větou, obraz Richentalovy
 # kroniky ukazuje odvádění z města, ne hranici. Bez nálady stránky (rozhodnutí 8. 12. 2026).
 kapitoly:
   - cislo: "01"
@@ -37,6 +37,7 @@ import Myslenka from '../../components/osobnost/Myslenka.astro';
 import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
 import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
 import KamDal from '../../components/osobnost/KamDal.astro';
+import CestaKarta from '../../components/cesta/CestaKarta.astro';
 import { KdoZilDriv, Odkryj, Pribeh } from '../../components/bloky';
 
 <div class="uvod ctenarsky">
@@ -116,6 +117,8 @@ Malíř kroniky ho kreslí, jak jde mezi ozbrojenci z města. Ještě ten den ho
 </Pribeh>
 
 Roku 1999 vyjádřil papež Jan Pavel II. hlubokou lítost nad krutou smrtí, kterou Hus zemřel.
+
+Co na slyšeních zaznělo za koncil a co za Husa, můžeš rozsoudit sám jako porotce v cestě [Smím neposlechnout, když mi to zakazuje svědomí?](/cesta/smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi/2/)
 </Kapitola>
 
 <div class="ctenarsky"><KdoZilDriv a="hus" b="ockham" druh="poradi" otazka="Ockham utekl před papežem, Hus odmítl odvolat před koncilem. Kdo z nich žil dřív: Jan Hus, nebo Vilém Ockham?" /></div>
@@ -146,6 +149,8 @@ Měřítkem bylo pro Husa Písmo, kterému věřil víc než lidem. Jeho pravidl
 
 <MojeStanovisko client:visible id="hus-vyvrat" otazka="Vzpomeň si, kdy jsi naposledy změnil názor. Přesvědčil tě důvod, nebo tlak ostatních? Podle čeho to jedno od druhého poznáš?" odkaz="/osobnost/hus/#myslenky" />
 
+<CestaKarta slug="smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi" nadtitulek="Pokračuj cestou" />
+
   </Myslenka>
   <Myslenka cislo={2} disciplina="Jazyk">
     <Fragment slot="titulek">Pravda pro <em>každého.</em></Fragment>
@@ -170,11 +175,12 @@ Až se tenhle týden s někým pohádáš, o známku, o pravidla doma nebo o ně
 </ZkusToZitKarta>
 
 <KamDal odkazy={[
+  { href: '/cesta/smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi/', nadtitulek: 'Cesta', text: 'Smím neposlechnout, když mi to zakazuje svědomí?' },
   { href: '/otazka/co-je-spravne/', nadtitulek: 'Velká otázka 2', text: 'Co je správné a co dlužím druhým?' },
   { href: '/osobnost/sokrates/', nadtitulek: 'Portrét', text: 'Sókratés: další, kdo před soudem neodvolal' },
   { href: '/osobnost/ockham/', nadtitulek: 'Profil', text: 'Vilém Ockham: mnich, který utekl před papežem' },
   { href: '/osobnost/augustin/', nadtitulek: 'Portrét', text: 'Augustin: jeho list Hus četl, když nevěděl, jestli odejít' },
-  { href: '/osobnost/abelard-a-heloisa/', nadtitulek: 'Společný portrét', text: 'Abelárd a Héloïsa: i Abeláda soudil koncil' },
+  { href: '/osobnost/abelard-a-heloisa/', nadtitulek: 'Společný portrét', text: 'Abelárd a Héloïsa: i Abelárda soudil koncil' },
   { href: '/nabozenstvi/krestanstvi/', nadtitulek: 'Náboženství', text: 'Křesťanství' },
   { href: '/obdobi/stredovek/', nadtitulek: 'Období 3', text: 'Středověk' },
 ]} />

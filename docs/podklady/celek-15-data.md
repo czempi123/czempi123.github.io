@@ -124,7 +124,7 @@ Případ „Vrátíš mu ho?“ (`src/content/otazky/co-je-spravne.md`): kamará
 - { od: augustin, k: abelard, typ: vliv-textem, poznamka: "v Etice ho cituje jako autoritu pro to, že zákon přikazuje lásku, ne skutky", zdroj: abelard-etika }
 ```
 
-- **Abelárd → Tomáš: nezapisovat.** V q. 19 ho Tomáš nejmenuje; spor je náš most (oddíl e v `celek-15.md`). Kdyby P8 chtěla vztah, musí najít místo, kde Tomáš Abeláda zmiňuje.
+- **Abelárd → Tomáš: nezapisovat.** V q. 19 ho Tomáš nejmenuje; spor je náš most (oddíl e v `celek-15.md`). Kdyby P8 chtěla vztah, musí najít místo, kde Tomáš Abelárda zmiňuje.
 - **Wyclif → Hus, Vilém z Champeaux, Bernard z Clairvaux, Fulbert, Jan z Chlumu:** jen v textu, do dat ne (plán, Co zůstává na později).
 - Vztah se dvěma typy pro jednu dvojici: ověř v P7a, jestli schéma unese dva záznamy (u Sókrata a Platóna je jen `ucitel`); jinak jeden záznam `ucitel` s poznámkou o manželství.
 
@@ -179,7 +179,7 @@ Název události pro studenta „Husovo upálení“ je přesný a věcný; poku
   zdroje: [britannica-hus, lutzow-hus, hus-listy, jp2-hus-1999]
 - id: abelard
   jmeno: Petr Abelárd
-  jmeno2: Petra Abeláda
+  jmeno2: Petra Abelárda
   narozen: { rok: 1079, priblizne: true }
   zemrel: { rok: 1142 }
   obdobi: 3
@@ -202,7 +202,7 @@ Název události pro studenta „Husovo upálení“ je přesný a věcný; poku
   zdroje: [heloisa-dopisy, abelard-historia, sep-abelard]
 ```
 
-Podoba jmen: „Abelárd“ (plán, rozhodnutí 29. 11. 2026), 2. pád „Abeláda“; „Héloïsa“ (plán). Atributy (ikona) navrhne P7a podle `docs/podklady/atributy.md`: Hus „kazatelna“ (kalich je symbol husitů, ne jeho); Abelárd „dvě otevřené knihy“ (Ano a ne); Héloïsa „dopis“.
+Podoba jmen: „Abelárd“ (plán, rozhodnutí 29. 11. 2026), 2. pád „Abelárda“; „Héloïsa“ (plán). Atributy (ikona) navrhne P7a podle `docs/podklady/atributy.md`: Hus „kazatelna“ (kalich je symbol husitů, ne jeho); Abelárd „dvě otevřené knihy“ (Ano a ne); Héloïsa „dopis“.
 
 ### Nové prameny (`zdroje.yaml`, P7a)
 

@@ -1,6 +1,6 @@
 # Podklady: celek 15 „Smím neposlechnout, když mi to zakazuje svědomí?“
 
-Ověřeno 13. 12. 2026 (P6 větve `celek-15`). Celek: cesta 11, otázka 2 „Co je správné a co dlužím druhým?“, profil Jana Husa, společný portrét Petra Abeláda a Héloïsy, směr scholastika, Tvoje středověk. Plán: `docs/plany/celek-15.md`. Každý oddíl má v nadpisu stav.
+Ověřeno 13. 12. 2026 (P6 větve `celek-15`). Celek: cesta 11, otázka 2 „Co je správné a co dlužím druhým?“, profil Jana Husa, společný portrét Petra Abelárda a Héloïsy, směr scholastika, Tvoje středověk. Plán: `docs/plany/celek-15.md`. Každý oddíl má v nadpisu stav.
 
 List je rozdělený na tři části (každá pod 35 kB): **tady** osoby, jejich příběhy a citáty (oddíly a až e), rozpory a otevřené otázky; **v `docs/podklady/celek-15-data.md`** Porota, Páry, Pravý, nebo podvržený?, hlasy, vztahy, místa a návrh dat (oddíly f až i); **v `docs/podklady/celek-15-navrh.md`** případy, návrh cesty 11, profilu, portrétu a směru, obrázky, kurikulum, čtení očima čtyř čtenářů a co z plánu období platí (oddíly j až p).
 
@@ -105,7 +105,7 @@ List je rozdělený na tři části (každá pod 35 kB): **tady** osoby, jejich 
 | # | Tvrzení | Typ | Zdroj | Doporučená formulace |
 | --- | --- | --- | --- | --- |
 | d1 | Narozena kolem 1100 (rok nejistý; Mews navrhuje kolem 1090), zemřela 16. 5. 1164 | přibližný; jen rok úmrtí doložený | Wikipedie jako rozcestník (Mews 1999) | „Narodila se kolem roku 1100.“ Data: `priblizne: true` |
-| d2 | Vychovaná v klášteře Argenteuil; v Paříži u strýce Fulberta proslulá vzděláním. Abelárd o ní píše, že byla „v celém království nejznámější“ | doložený | Příběh mých útrap („in toto regno nominatissimam“) | „Byla nejznámější vzdělaná žena Francie dřív, než potkala Abeláda.“ |
+| d2 | Vychovaná v klášteře Argenteuil; v Paříži u strýce Fulberta proslulá vzděláním. Abelárd o ní píše, že byla „v celém království nejznámější“ | doložený | Příběh mých útrap („in toto regno nominatissimam“) | „Byla nejznámější vzdělaná žena Francie dřív, než potkala Abelárda.“ |
 | d3 | Odmítala sňatek: lásku stavěla nad manželství a svobodu nad pouto | doložený (její dopis) | Héloïsin první dopis („amorem coniugio, libertatem vinculo preferebam“) | citát |
 | d4 | Převorka v Argenteuil; po vyvlastnění kláštera přešla se sestrami do Paraclet, kde byla abatyší do smrti a založila dceřiné kláštery | doložený (rok 1129 a dceřiné kláštery jen z rozcestníku) | SEP 1.1; Příběh mých útrap; Wikipedie jako rozcestník | — |
 | d5 | Napsala Abelárdovi po přečtení Příběhu mých útrap; dopisy 2 a 4 jsou její, 6 je prosba o řeholi pro ženy; Problemata Heloissae jsou její otázky k Písmu s Abelárdovými odpověďmi | doložený | Epistolae (Columbia); SEP, seznam děl | — |
@@ -135,7 +135,7 @@ Summa theologiae I-II, q. 19, a. 5 a 6, četl jsem celé (New Advent).
 - **Tomáš:** Souhlasí, že jít proti svědomí je vždycky zlé, i proti mylnému (a. 5). Nesouhlasí, že poslušnost svědomí vždycky omlouvá: kdo neví, co vědět má, je za omyl odpovědný (a. 6). Jeho nejsilnější bod: ti, kdo zabíjeli apoštoly, byli přesvědčení, a přece jednali zle. Přesvědčení samo nikoho nečiní dobrým.
 - **Kde se shodnou** (krok po Sporu): nikdy nejednat proti svědomí; liší se v tom, co dlužím svému svědomí předem: Tomáš říká „ověř ho“.
 - **Proč to nese otázku cesty dál než Hus:** Hus i koncil byli přesvědčení. Spor ptá, co když se svědomí mýlí a jak se to pozná.
-- **Opora vztahu Abelárd → Tomáš:** Tomáš v q. 19 Abeláda nejmenuje; spor je náš most. Do dat žádný vztah (oddíl i v `-data.md`), v textu „O sto let později mu odpověděl Tomáš Akvinský“ jen jako časové řazení, ne „reagoval na Abeláda“.
+- **Opora vztahu Abelárd → Tomáš:** Tomáš v q. 19 Abelárda nejmenuje; spor je náš most. Do dat žádný vztah (oddíl i v `-data.md`), v textu „O sto let později mu odpověděl Tomáš Akvinský“ jen jako časové řazení, ne „reagoval na Abelárda“.
 
 ## Rozpory a rozhodnutí
 

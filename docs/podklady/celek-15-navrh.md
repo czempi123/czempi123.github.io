@@ -71,7 +71,7 @@ Kostra soud. Osm kroků. Úvod a závěr se píšou naposledy.
 - **Zkus to žít:** týden: když s někým nesouhlasíš, řekni proč a zeptej se, co by tě přesvědčilo.
 - **Bez nálady stránky** (rozhodnutí 8. 12. 2026).
 
-### Společný portrét Abeláda a Héloïsy jako dopisy (K2 šablona, P7b text)
+### Společný portrét Abelárda a Héloïsy jako dopisy (K2 šablona, P7b text)
 
 - **Forma (pravidlo 11):** kapitoly jako dopisy s hlavičkou „kdo komu“: 1. Abelárd příteli: Příběh mých útrap (Le Pallet, meč pro bratry, Paříž, Notre-Dame, učitel a žačka); 2. Héloïsa Abelárdovi: „lásku nad manželství, svobodu nad pouto“ a vina v úmyslu; 3. Héloïsa: „Chválí mě jako cudnou“ (pokrytectví, ctnost duše); 4. Abelárd: Poznej sám sebe (souhlas, sluha s mečem); 5. Ano a ne a dva soudy (Soissons, kniha v ohni; Sens, odvolání k papeži, Cluny); 6. Paraclet (abatyše, Problemata, společný hrob).
 - **Héloïsa jako plný hlas:** má stejný počet kapitol jako on a vlastní myšlenku (oddíl d), ne jako postava jeho příběhu.

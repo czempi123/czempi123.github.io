@@ -1,0 +1,73 @@
+---
+nazev: Scholastika
+obdobi: [3]
+poradi: 20
+# Podklad: docs/podklady/celek-15-navrh.md › l (Směr scholastika), celek-15.md › c (Abelárd a Vilém z Champeaux jen podle
+# Abelárdova vyprávění), celek-13 (Anselm, Tomáš, Ockham, Článek); univerzity podle kotvy prvni-univerzity v udalosti.yaml;
+# most do Kostnice podle Lützowa, s. 248–249 (Mladoňovic, slyšení 7. 6. 1415). Scény osobních stránek se tu nevyprávějí,
+# jen se na ně odkazuje. Zakladatel není: scholastika nemá jednoho zakladatele, mince by tvrdila opak.
+perex: Jak se dobrat pravdy, když si autority odporují? Středověcí učitelé na to měli postup. Polož otázku, vyslechni nejdřív námitky a teprve potom odpověz.
+---
+import { KdoZilDriv } from '../../components/bloky';
+import Oddil from '../../components/stranka/Oddil.astro';
+import Rodokmen from '../../components/stranka/Rodokmen.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import Citat from '../../components/ui/Citat.astro';
+
+<Oddil kotva="zalozeni" nazev="Založení">
+  <Fragment slot="titulek">Otázka, námitky, <em>odpověď</em></Fragment>
+
+Ve středověkých školách se staré knihy nečetly jen proto, aby si je student zapamatoval. Četly se, aby se o nich dalo přít. Učitel položil otázku a postavil vedle sebe hlasy pro a proti. Teprve potom řekl, co si myslí sám, a odpověděl každé námitce zvlášť.
+
+Z takových škol vyrostly první univerzity, v Boloni, v Paříži a v Oxfordu. Později přibyla i pražská, kde byl jednu dobu rektorem Jan Hus. Způsobu učení a myšlení, který se v nich pěstoval, se říká scholastika, podle latinského slova pro školu.
+
+Nejčistěji je ten postup vidět v Summě teologické Tomáše Akvinského. Každý její článek začíná hlasy proti tomu, co Tomáš tvrdí. Vyzkoušet si ho můžeš v kroku [Naproti tomu](/cesta/muze-rozum-dokazat-boha/4/), kde na námitku odpovídáš dřív než Tomáš.
+
+</Oddil>
+
+<Myslenky titulek="Tři myšlenky">
+  <Myslenka cislo={1} disciplina="Logika">
+    <Fragment slot="titulek">Pochybuj, abys <em>našel.</em></Fragment>
+
+Co dělat, když si dvě autority, kterým věříš, odporují? Vybrat si slavnější? Abelárd z toho udělal metodu. V knize Ano a ne stavěl proti sobě výroky, které si odporují, a hledal, v jakém smyslu platí každý z nich. Jak to dělal, vypráví jeho [dopis čtenářům](/osobnost/abelard-a-heloisa/#ano-a-ne). Rozpor pro něj nebyl důvod se vzdát, ale začít zkoumat:
+
+<Citat id="abelard-pochybovani" />
+
+Se slovy, která zní jasně, to jde taky. V kroku [Ano a ne](/cesta/smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi/5/) hledáš svědomí, úmysl a souhlas ve svém týdnu.
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Filozofie náboženství">
+    <Fragment slot="titulek">I víra smí <em>přemýšlet.</em></Fragment>
+
+Scholastici v Boha věřili, a přesto se ptali, co z víry dokáže rozum. Přeli se o to i mezi sebou. Anselm hledal jediný důkaz, který by k ničemu dalšímu nepotřeboval. Tomáš ho nepřijal a vedl rozum k Bohu od světa. Ockham tvrdil, že to, co o Bohu učí víra, rozum dokázat neumí.
+
+Kdo z nich měl pravdu, posoudíš v cestě [Může rozum dokázat Boha?](/cesta/muze-rozum-dokazat-boha/)
+
+  </Myslenka>
+  <Myslenka cislo={3} disciplina="Metafyzika">
+    <Fragment slot="titulek">Je <em>člověk</em>, nebo jen lidé?</Fragment>
+
+Existuje něco jako člověk vůbec, nebo jen Petr, Jana a ty? O takzvaných obecných pojmech se středověk přel celé generace. Abelárd podle vlastního vyprávění porazil v té otázce svého pařížského učitele. Ockham později učil, že ve světě jsou jen jednotlivé věci a obecné pojmy jsou znamení v mysli. Tomu se pak říkalo nominalismus.
+
+Hra pro učence to nebyla. Ještě v Kostnici, při druhém slyšení, se jeden z kardinálů pokusil nachytat Husa právě na obecných pojmech.
+
+*Co by se změnilo, kdyby byli jen jednotliví lidé, a žádný člověk vůbec?*
+
+  </Myslenka>
+</Myslenky>
+
+<div class="ctenarsky"><KdoZilDriv a="anselm" b="abelard" druh="poradi" otazka="Anselm hledal jediný důkaz Boha, Abelárd stavěl proti sobě autority. Kdo z nich se narodil dřív?" /></div>
+
+<Rodokmen smer={props.smer} />
+
+<KamDal odkazy={[
+  { href: '/cesta/smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi/', nadtitulek: 'Cesta', text: 'Smím neposlechnout, když mi to zakazuje svědomí?' },
+  { href: '/cesta/muze-rozum-dokazat-boha/', nadtitulek: 'Cesta', text: 'Může rozum dokázat Boha?' },
+  { href: '/osobnost/tomas-akvinsky/', nadtitulek: 'Portrét', text: 'Tomáš Akvinský' },
+  { href: '/osobnost/abelard-a-heloisa/', nadtitulek: 'Společný portrét', text: 'Abelárd a Héloïsa' },
+  { href: '/osobnost/anselm/', nadtitulek: 'Profil', text: 'Anselm z Canterbury' },
+  { href: '/osobnost/ockham/', nadtitulek: 'Profil', text: 'Vilém Ockham' },
+  { href: '/obdobi/stredovek/', nadtitulek: 'Období 3', text: 'Středověk' },
+]} />

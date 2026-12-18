@@ -1,4 +1,4 @@
-// Společný portrét rovnocenné dvojice (celek 15, K2) v dílně s ukázkovými daty Abeláda a Héloïsy:
+// Společný portrét rovnocenné dvojice (celek 15, K2) v dílně s ukázkovými daty Abelárda a Héloïsy:
 // dvě stejné karty s kotvami, kapitoly jako dopisy se stálou stranou pisatele, Dva životy jedné dvojice bez nabídky,
 // Kde se potkali, přístupnost, klávesnice a žádné vodorovné posouvání na 390 i 1440 px ve dne i v noci.
 import { test, expect } from '@playwright/test';

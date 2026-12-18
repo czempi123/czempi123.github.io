@@ -923,7 +923,7 @@ Podklady: `docs/podklady/celek-13-tomas-ockham.md` › c.
 
 | Ockham o Bohu v Quodlibet (I, q. 1; OTh IX), hlas na otázce 9 | Edice OTh IX je na Internet Archive jen k zapůjčení, latinu P8 neotevřel | Hlas Ockhama na otázce 9 nevznikl (Co rozhodnout po P6, bod 4). Po přečtení latiny ho lze doplnit i s možností „Rozum to nerozhodne“ |
 
-## Celek 15, P7b: společný portrét Abeláda a Héloïsy (18. 12. 2026)
+## Celek 15, P7b: společný portrét Abelárda a Héloïsy (18. 12. 2026)
 
 Podklady: `docs/podklady/celek-15.md` › c a d. Latinu Příběhu mých útrap a dopisu 2 jsem četl celou (The Latin Library), dopis 4 v Epistolae (Columbia).
 
@@ -931,3 +931,10 @@ Podklady: `docs/podklady/celek-15.md` › c a d. Latinu Příběhu mých útrap 
 | --- | --- | --- |
 | Jak Abelárd v Etice nakonec soudí sluhu, který zabil pána (hřešil souhlasem, nebo ne) | PDF Etiky (PL 178) je sken bez textové vrstvy; podklady mají jen otázku „Jakou zlou vůli měl?“ | Blok `abelard-sluha` proto říká jen, k čemu je příklad (odlišit vůli od souhlasu). Po přečtení Etiky (Spade 1995 nebo Luscombe 1971) lze doplnit verdikt do oddílu coUdelal |
 | Latinské znění citátů `abelard-souhlas` (doplnit vynechané části) a `abelard-pochybovani` | Etika podle podkladů s výpustkami; Ano a ne jen v angličtině (Fordham), latina je obecně známé znění | Porovnat s edicí (PL 178, Boyer a McKeon 1976–1977) |
+
+## Celek 15, P8: cesta 11 (18. 12. 2026)
+
+| Co | Stav | Co dál |
+| --- | --- | --- |
+| Citát `tomas-omyl-odlozit` (Summa I-II, q. 19, a. 6, k 3) | Převod z anglického překladu New Advent; latinu corpusthomisticum.org nevydal (adresy vracely 404) | Doplnit `original` z latinského textu Summy |
+
