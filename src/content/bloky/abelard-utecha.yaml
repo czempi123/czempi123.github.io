@@ -1,0 +1,41 @@
+# Volba s důvodem · společný portrét Abeláda a Héloïsy, kapitola 01 „Příběh mých útrap“ (dopis příteli).
+# Podklad: Příběh mých útrap, úvod (útěcha příkladem: přítel má v porovnání s Abelárdovými trápeními uvidět svá
+# jako malá; citát abelard-priklady). Situace s kamarádem je vymyšlená; Co udělal říká, jak utěšoval Abelárd.
+druh: volba
+obdobi: 3
+nadtitulek: Tvůj tah
+scena: >-
+  Představ si, že se kamarádovi rozpadl vztah a druhý den mu ještě nevyšly přijímačky. Večer ti napíše
+  dlouhou zprávu: všechno je k ničemu a jemu se nikdy nic nepovede.
+otazka: Co mu odpovíš?
+moznosti:
+  - text: Napíšu mu, co se pokazilo mně, a že jsem to přežil.
+    tah: utěšit vlastním příběhem
+    jeho: true
+    zpetna: >-
+      Ukazuješ mu, že v tom není sám a že se z horšího dá vyjít. Příklad mluví silněji než rada.
+      Neslyší ale z tvé zprávy taky, že jeho trápení je vlastně malé? Jak to poznáš, než odešleš?
+  - text: Napíšu, že tomu rozumím, a zeptám se, co ho teď bolí nejvíc.
+    tah: nechat mluvit jeho
+    zpetna: >-
+      Necháváš prostor jemu a nic mu nevysvětluješ. Možná přesně tohle potřebuje.
+      Co když ale chce slyšet, že to jde přežít, a sám si to říct neumí?
+  - text: Navrhnu, ať jdeme ven a dnes už na to nemyslíme.
+    tah: odvést pozornost
+    zpetna: >-
+      Dáváš mu večer, ve kterém nemusí být smutný. Na jeden den to pomůže.
+      Kdo mu ale pomůže, až se zítra vrátí domů a všechno tam bude stejné?
+  - text: Napíšu mu, co může udělat, aby přijímačky příště vyšly.
+    tah: poradit
+    zpetna: >-
+      Bereš jeho starost vážně a hledáš cestu ven. Rada se hodí, až bude mít sílu jednat.
+      Je na ni ten večer, kdy píše, že je všechno k ničemu, správná chvíle?
+coUdelal:
+  osoba: abelard
+  stejne: >-
+    Abelárd napsal příteli dlouhý dopis o vlastních neštěstích. Přítel v nich měl uvidět, že jeho trápení
+    jsou v porovnání s Abelárdovými malá, a snášet je lépe.
+  jinak: >-
+    Abelárd zvolil vlastní příběh. Napsal příteli dlouhý dopis o svých neštěstích: přítel v nich měl uvidět,
+    že jeho trápení jsou v porovnání s Abelárdovými malá, a snášet je lépe.
+zdroje: [abelard-historia]

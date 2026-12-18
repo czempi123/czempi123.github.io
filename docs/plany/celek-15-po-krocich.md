@@ -78,3 +78,30 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 1 ne.
 Šablona společného portrétu se s portrétem Tomáše nepotkala: `src/components/osobnost/`, `osobnost-schema.ts` ani `adresa-osoby.ts` konflikt neměly.
 
 **Testy.** `npm run build`, `astro check` (0 chyb), Vitest celý a Playwright po třetinách na `PW_PORT=4391` (souběžně se Sloučením celku 14): 439, 323 a 324 testů, prošlo vše kromě jednoho. `letopocty-dist.spec.ts` našel v dílně obyčejnou mezeru v „399 př. n. l.“ z ukázky Poroty (`dilna-porota-sokrates.yaml`, chyba K1, ne sloučení; K1 celé `npm test` nepouštěl). Opraveno na nezlomitelné mezery, po novém sestavení prošel i s `porota.spec.ts`. `dvojice-portret.test.ts` a `spolecny-portret.spec.ts` prošly; `video-390-den`, `celek13-profily.spec.ts:93` ani `spor-reflexe.spec.ts:77` tentokrát nepadly.
+
+## Po P7a (18. 12. 2026)
+
+**Hotovo.** Jan Hus (profil), Petr Abelárd a Héloïsa (portrét, stránku dostanou v P7b) jsou v `lide.yaml` s místy, rolí a časem, větami kdo a proč a prameny; `nabozenstvi: [krestanstvi]` u všech tří. V `mista.yaml` 11 nových míst se souřadnicemi z Wikidat (Husinec, Praha, Kozí Hrádek, Kostnice, Le Pallet, Saint-Denis, Paraclet, Saint-Gildas, Cluny, Saint-Marcel, Argenteuil). Vztahy Abelárd → Héloïsa (učitel), Augustin → Hus a Augustin → Abelárd (vliv textem). V `udalosti.yaml` kotva Kostnický koncil 1414–1418 a události Husova smrt 1415, Soissons 1121, Sens 1141. V `zdroje.yaml` 17 nových pramenů a pět Husových citátů s místem v edici a vlastním převodem. Profil `src/content/osobnosti/hus.mdx`: úvod Betlém a vězení, kapitoly Betlém, Mezi dvěma (Odkryj „Zůstat, nebo odejít?“), Glejt (Příběh s Richentalovou kresbou), Kdo žil dřív? Hus × Ockham, myšlenky „Vyvrať mě, nenuť mě.“ a „Pravda pro každého.“, Zkus to žít. Odkazy na Husa z křesťanství a z Kam dál Ockhama. Dílna společného portrétu bere Abeláda a Héloïsu z dat; `src/lib/dilna-dvojice.ts` smazán.
+
+**Obrázky** (souhlas z odpovědi 6 a bodu 1 po P6), v `public/obrazky/` se zdrojem a licencí v `zdroje.yaml`:
+- `hus-jensky-kodex`: kázající Hus, Jenský kodex f. 38v (Commons, volné dílo), v hlavičce.
+- `hus-richental`: Husovi svlékají kněžské roucho a vedou ho z města, Richentalova kronika (Rosgartenmuseum Hs. 1, f. 57v, kolem 1464), jen v kapitole Glejt.
+- `abelard-heloisa-ruze`: Abelárd a Héloïsa z Románu o růži (Musée Condé ms. 482, 14. století), pro P7b; jen 324 × 431 px (Co rozhodnout po P7a).
+
+**Nad čím jsem váhal.**
+- **Hlavička.** Martinická bible ukazuje upálení, proto ne; kázající Hus z Jenského kodexu má výřez na kazatelnu.
+- **Staročeské znění** listu z 10. 6. 1415 a Výkladu víry ověřeno v Novotného Korespondenci (1920, č. 129) a Erbenových Spisech (1865) z archive.org; ve studentském textu převod do dnešní češtiny, originál v `zdroje.yaml`. Podklady uváděly list z 27. 6. 1415 jako č. 154, správně je **č. 155**.
+- **Kostnice** je v profilu jen tři odstavce a jedna věta o smrti; celé slyšení a Porotu vypráví cesta 11. Odkaz na cestu 11 z profilu zatím chybí, protože cesta není; přidá ho P8 (kapitola Glejt a Kam dál), stejně jako `otazky: [2]` u Husa a Héloïsy s hlasy.
+- **Atributy** tří osob potřebují nové ikony; zatím jsou v `cekajiciAtributy` a návrh je v `docs/podklady/atributy.md` (Co rozhodnout po P7a).
+- **Kozí Hrádek** 1412–1414 je přibližně (Lützow); Héloïsa narozena asi 1100 (rozmezí 1090–1101, Britannica a SEP se rozcházejí).
+
+**Co šlo jinak.** Celé `npm test` po třetinách (PW_PORT 4395) běželo bez stránky Husa v sestavení a pod zátěží: 51 selhání, skoro všechna timeouty. Po novém sestavení prošlo opakování všech 17 dotčených souborů a testů dat, stránek a mapy (485 testů) až na dva zastaralé počty v `nove-stranky.spec.ts` (lidé křesťanství 6 → 7, události středověku 13 → 17, poslední událost je teď Husova smrt); opraveno a prošlo. Vitest celý 1987, `astro check` 0 chyb, `doba-odkazy-vypis` Chyb: 0. Snímky profilu 390 a 1440 px ve světlém i tmavém režimu a mapy dílny na 390 px: `Claude outputs/hus-p7a/` ve worktree. Na mapě dílny stojí Argenteuil, Saint-Denis a Paříž těsně nad sebou, ale čitelně.
+
+## Co rozhodnout po P7a
+
+Prázdná odpověď znamená souhlas s doporučením.
+
+1. **Atributy** Husa (kazatelna), Abeláda (dvě knihy proti sobě) a Héloïsy (dopis), důvody v `docs/podklady/atributy.md`. Doporučuji ano; ikony nakreslí K3 nebo O.
+   Odpověď: Ano, kazatelna, knihy a dopis (autor 18. 12. 2026).
+2. **Obraz Abeláda a Héloïsy** z Románu o růži má jen 324 × 431 px. Doporučuji ho v P7b dát malý pod karty dvojice (do šířky asi 320 px), ne přes celou šířku.
+   Odpověď: Malý pod kartami dvojice (autor 18. 12. 2026).

@@ -5807,6 +5807,129 @@ citaty:
       podle: "latinský text v edici V. Novotného (1920), s. 323, a anglický překlad H. B. Workmana a R. M. Popea (1904), list LXXVIII"
     zdroj: novotny-korespondence
 
+  # Celek 15, P7b (18. 12. 2026): společný portrét Abeláda a Héloïsy. Latinské znění podle The Latin Library (Příběh
+  # mých útrap, dopis 2) a Epistolae, Columbia University (dopis 4); Etika podle podkladů (PL 178). Převody vlastní.
+  - id: abelard-priklady
+    osoba: abelard
+    autor: Petr Abelárd
+    dilo: Příběh mých útrap
+    misto: "úvod dopisu příteli"
+    cesky: "City lidí často víc než slova rozpálí nebo utiší příklady."
+    oCem: Proč Abelárd utěšoval přítele vlastním neštěstím.
+    original: "Sepe humanos affectus aut provocant aut mittigant amplius exempla quam verba."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library) a anglický překlad H. A. Bellowse (1922)"
+    zdroj: abelard-historia
+  - id: abelard-mec
+    osoba: abelard
+    autor: Petr Abelárd
+    dilo: Příběh mých útrap
+    misto: "kapitola 1, o rodišti a mládí"
+    cesky: "Lesk vojenské slávy jsem i s dědictvím a právy prvorozeného přenechal bratrům. Vyměnil jsem zbraně za argumenty a válečným trofejím jsem dal přednost sporům v disputacích."
+    oCem: Co si Abelárd vybral místo meče.
+    original: "militaris glorie pompam cum hereditate et prerogativa primogenitorum meorum fratribus derelinquens, Martis curie penitus abdicarem ut Minerve gremio educarer; et quoniam dialecticarum rationum armaturam omnibus philosophie documentis pretuli, his armis alia commutavi et tropheis bellorum conflictus pretuli disputationum."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library); vynechán obraz dvora Martova a klína Minervina"
+    zdroj: abelard-historia
+  - id: abelard-nejznamejsi
+    osoba: abelard
+    autor: Petr Abelárd
+    dilo: Příběh mých útrap
+    misto: "kapitola 6, jak se zamiloval do Héloïsy"
+    cesky: "Tváří nebyla poslední, vzděláním byla první. Učenost je u žen vzácná, a tím víc tu dívku proslavila: v celém království ji znali všichni."
+    oCem: Čím byla Héloïsa známá dřív, než ji Abelárd učil.
+    original: "Que cum per faciem non esset infima, per habundantiam litterarum erat suprema. Nam quo bonum hoc litteratorie scilicet scientie in mulieribus est rarius, eo amplius puellam commendabat et in toto regno nominatissimam fecerat."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library) a anglický překlad H. A. Bellowse (1922)"
+    zdroj: abelard-historia
+  - id: heloisa-tebe-ne-tvoje
+    osoba: heloisa
+    autor: Héloïsa
+    dilo: První dopis Abelárdovi
+    misto: "Dopisy, č. 2"
+    cesky: "Bůh ví, že jsem v tobě nikdy nehledala nic než tebe. Chtěla jsem jen tebe, ne to, co je tvoje. Nečekala jsem svatební smlouvu ani věno."
+    oCem: Co Héloïsa chtěla od Abeláda.
+    original: "Nichil umquam (Deus scit) in te nisi te requisivi: te pure, non tua concupiscens. Non matrimonii federa, non dotes aliquas expectavi."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library, Heloysae epistola ad Abaelardum)"
+    zdroj: heloisa-dopisy
+  - id: heloisa-mzda
+    osoba: heloisa
+    autor: Héloïsa
+    dilo: První dopis Abelárdovi
+    misto: "Dopisy, č. 2"
+    cesky: "Ať si nemyslí, že není na prodej, kdo se raději vdá za bohatšího než za chudého a na manželovi chce víc jeho věci než jeho samého. Komu k sňatku pomohla taková touha, tomu patří spíš mzda než vděk."
+    oCem: Podle čeho Héloïsa rozeznávala lásku od obchodu.
+    original: "Nec se minime venalem estimet esse que libentius ditiori quam pauperi nubit et plus in marito sua quam ipsum concupiscit. Certe quamcunque ad nuptias hec concupiscentia ducit, merces ei potius quam gratia debetur."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library, Heloysae epistola ad Abaelardum)"
+    zdroj: heloisa-dopisy
+  - id: heloisa-srdce
+    osoba: heloisa
+    autor: Héloïsa
+    dilo: První dopis Abelárdovi
+    misto: "Dopisy, č. 2"
+    cesky: "Jsem velmi vinná, a přece, jak víš, velmi nevinná. Vina totiž není v tom, co se stalo, ale v tom, s jakým srdcem to člověk udělal. Spravedlnost neváží činy, ale úmysl, se kterým se dějí."
+    oCem: Za co je podle Héloïsy člověk vinen.
+    original: "Que plurimum nocens, plurimum, ut nosti, sum innocens: non enim rei effectus, sed efficientis affectus in crimine est, nec que fiunt, sed quo animo fiunt, equitas pensat."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library, Heloysae epistola ad Abaelardum)"
+    zdroj: heloisa-dopisy
+  - id: heloisa-konec-ukaze
+    osoba: heloisa
+    autor: Héloïsa
+    dilo: První dopis Abelárdovi
+    misto: "Dopisy, č. 2"
+    cesky: "Dokud jsem s tebou žila v tělesné rozkoši, mnozí nevěděli, jestli to dělám z lásky, nebo z touhy. Teď ale konec ukazuje, s čím jsem začínala."
+    oCem: Jak se podle Héloïsy pozná, s jakým srdcem člověk jednal.
+    original: "Dum tecum carnali fruerer voluptate, utrum id amore vel libidine agerem incertum pluribus habebatur; nunc autem finis indicat quo id inchoaverim principio."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (The Latin Library, Heloysae epistola ad Abaelardum)"
+    zdroj: heloisa-dopisy
+  - id: heloisa-cudna
+    osoba: heloisa
+    autor: Héloïsa
+    dilo: Druhý dopis Abelárdovi
+    misto: "Dopisy, č. 4"
+    cesky: "Chválí mě jako cudnou ti, kdo neprohlédli pokrytce. Čistotu těla považují za ctnost, ačkoli ctnost nepatří tělu, ale duši. U lidí mám trochu chvály, u Boha si nezasloužím nic, protože on zkoumá srdce a vidí i to, co je skryté."
+    oCem: Proč Héloïsa nebrala chválu za čistý život.
+    original: "Castam me praedicant qui non deprehendunt hypocritam. Munditiam carnis conferunt in virtutem, cum non sit corporis, sed animi virtus. Aliquid laudis apud homines habens, nihil apud Deum mereor, qui cordis et renum probator est, et in abscondito videt."
+    preklad:
+      druh: vlastni
+      podle: "latinský text a anglický překlad v Epistolae (Columbia University), dopis 176"
+    zdroj: heloisa-dopisy
+  - id: abelard-souhlas
+    osoba: abelard
+    autor: Petr Abelárd
+    dilo: Etika (Poznej sám sebe)
+    misto: "úvodní oddíl o vadě a hříchu"
+    cesky: "Tento souhlas nazýváme vlastně hříchem. Co je ten souhlas jiného než pohrdání Bohem?"
+    oCem: Kde podle Abeláda začíná hřích.
+    original: "Hunc vero consensum proprie peccatum nominamus […]. Quid est enim iste consensus nisi Dei contemptus […]?"
+    preklad:
+      druh: vlastni
+      podle: "latinský text v Patrologia Latina 178 (podklady celku 15, oddíl c)"
+    zdroj: abelard-etika
+  - id: abelard-pochybovani
+    osoba: abelard
+    autor: Petr Abelárd
+    dilo: Ano a ne
+    misto: "předmluva"
+    cesky: "Pochybováním totiž přicházíme ke zkoumání a zkoumáním poznáváme pravdu."
+    oCem: Proč Abelárd dával studentům do ruky rozpory.
+    original: "Dubitando enim ad inquisitionem venimus; inquirendo veritatem percipimus."
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad předmluvy v Medieval Sourcebook (Fordham University)"
+    zdroj: abelard-sic-et-non
+
 obrazky:
   # Celek 15, P7a (15. 12. 2026): autor souhlasil se stažením starých iluminací (Co rozhodnout před prvním krokem, bod 6;
   # po P6, bod 1: kázající Hus do hlavičky). Licence ověřena na stránkách souborů na Commons 15. 12. 2026; soubory staženy

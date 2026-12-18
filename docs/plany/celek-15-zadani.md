@@ -2,6 +2,21 @@
 
 Zadání kroků celku 15, které už proběhly, přesunutá z `docs/plany/celek-15.md`. Zadání dalšího kroku je v plánu.
 
+## Zadání P7b
+
+Opus 5.5 · high, skilly `atlas-osobnost` a `atlas-psani`. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas).
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-15 (větev celek-15). Hlavní kopie a ostatní worktree patří jiným krokům: na ně nesahej a nikdy nespouštěj git worktree prune. Vzdálené souborové nástroje pod .claude/ nezapisují: piš přes device_bash, git, npm a testy přes Desktop Commander (zsh na Macu). Úkol: krok P7b celku 15 (společný portrét Petra Abeláda a Héloïsy jako dopisy) se skilly atlas-osobnost a atlas-psani. Čti jen to, co krok potřebuje.
+
+0. git status čistý. Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md, skilly atlas-osobnost a atlas-psani a reference pro portrét. V docs/plany/celek-15.md tabulku kroků, Po P7a a Co rozhodnout po P7a (prázdná odpověď = souhlas); v docs/plany/celek-15-po-krocich.md Po K2 (Pro P7b). Z podkladů docs/podklady/celek-15.md oddíly c (Abelárd) a d (Héloïsa) a docs/podklady/celek-15-navrh.md oddíl l (Společný portrét jako dopisy). Vzor: src/content/osobnosti/krates-a-hipparchia.mdx a dílna /dilna/spolecny-portret/.
+1. Portrét src/content/osobnosti/abelard-a-heloisa.mdx: osoba abelard, dalsi [heloisa], rovnocenni true; šest kapitol jako dopisy, po třech od každého (první od Abeláda s adresat „příteli“: Příběh mých útrap). Héloïsa jako plný hlas se svou etikou úmyslu (soudí podle srdce i sebe; kdo se vdává pro majetek, chce věci, ne člověka), ne jako Abelárdova žačka. Bloky v kapitolách podle pravidla pestrosti 11. Kdo žil dřív? ne. Spor Abelárd × Tomáš a Kostnici nech cestě 11 (P8). Obraz abelard-heloisa-ruze podle Co rozhodnout po P7a bod 2. Citáty jen ze zdroje.yaml; chybějící přidej s dílem, místem a vlastním převodem z latiny podle podkladů. Odkazy na portrét: Kam dál Husa, křesťanství, Tomáš.
+2. Do STRANKY v tests/e2e/prohlidka.spec.ts přidej portrét; v nove-stranky.spec.ts u křesťanství počet odkazů 7 → 9 s kotvami #abelard a #heloisa. npm run build, pak dotčené testy (spolecny-portret, dvojice-portret, prohlidka, nove-stranky, doba-odkazy, mini-mapa, stranky-osob, medailonky, osobnosti.test) a celé npm test po třetinách (awk 'NR%3==k', pole v zsh, volný PW_PORT přes lsof, PW_BEZ_BUILDU=1) se stavem po každé třetině. Co padá jen pod zátěží, pusť samotné.
+3. Snímky portrétu 390 a 1440 px ve světlém i tmavém režimu (scripts/snimky-listy.mjs, náhled npx astro preview na volném portu) a mapa Kde žili na 390 px; prohlédni je.
+4. Do plánu Po P7b, Co rozhodnout po P7b jen když je co, tabulka P7b hotovo s datem a Zadání P8; Po P7a a Co rozhodnout po P7a přesuň do celek-15-po-krocich.md, Zadání P7b do celek-15-zadani.md. Zápis do docs/rozhodnuti.md. Commit v celek-15 česky, soubory jménem. Na GitHub nic neposílej.
+5. Zastav se a napiš mi krátce, co přibylo, odkaz na snímky, co je k rozhodnutí (jako kartičky) a hotové zadání P8 s modelem a úsilím.
+```
+
 ## Zadání P7a
 
 Opus 5.5 · high, skilly `atlas-data`, `atlas-osobnost` a `atlas-psani`. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas). Může běžet souběžně s kroky celku 14.

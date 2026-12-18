@@ -6,6 +6,16 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 18. 12. 2026: Společný portrét Abeláda a Héloïsy (celek 15, P7b)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Šest kapitol jako dopisy, po třech: Abelárd píše skutečným adresátům svých děl (příteli v Příběhu mých útrap, tomu, kdo chce poznat sám sebe, v Etice, čtenáři v Ano a ne), Héloïsa Abelárdovi (dopisy 2 a 4, řehole a otázky) | Abelárdovy dopisy Héloïse podklady neověřily; forma dopisů nemá nic vymýšlet |
+| Úvod začíná u Héloïsy a velký citát je její věta o vině v úmyslu; text dvakrát říká, že ji napsala dřív než Abelárd Etiku | Héloïsa jako plný hlas, ne postava jeho příběhu (zadání P7b, plán celku) |
+| Sluha a pán s mečem v portrétu jako Změň jednu věc; Páry cesty 11 ho nahradí dnešní situací | Portrét má mít Spor, nebo Změň jednu věc, a Spor Abelárd × Tomáš patří cestě; příklad se nemá opakovat |
+| Obraz z Románu o růži pod kartami na výšku 3 : 4 do 320 px | Odpověď autora po P7a, bod 2 (obraz má jen 324 × 431 px) |
+| Kdo žil dřív? v portrétu ne | Odpověď autora po K2 (14. 12. 2026) |
+
 ## 15. 12. 2026: Profil Jana Husa a tři osoby v datech (celek 15, P7a)
 
 | Rozhodnutí | Důvod |

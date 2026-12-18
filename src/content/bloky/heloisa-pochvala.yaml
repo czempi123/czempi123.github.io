@@ -1,0 +1,43 @@
+# Volba s důvodem · společný portrét Abeláda a Héloïsy, kapitola 03 „Chválí mě jako cudnou“ (druhý dopis Héloïsy).
+# Podklad: docs/podklady/celek-15.md › d, Její vlastní etika úmyslu, bod 1 (dopis 4: chválí ji jako cudnou, ctnost
+# patří duši; u lidí chvála, u Boha nic). Situace je vymyšlená a záměrně jiná než pár „pokrytectví“ v Párech
+# cesty 11 (pochvala za pomoc spolužákovi). Héloïsa chválu veřejně neodmítla ani nepřijala: napsala, jak se soudí
+# sama; proto je „její“ možnost ta, ve které člověk pochvalu nikomu nevrací, ale nepřipíše si ji.
+druh: volba
+obdobi: 3
+nadtitulek: Tvůj tah
+scena: >-
+  Představ si, že jsi jednou pomáhal v útulku pro psy, hlavně kvůli fotce. Pod příspěvkem teď máš
+  desítky komentářů, jak jsi hodný a že by takových lidí mělo být víc.
+otazka: Co s tou pochvalou uděláš?
+moznosti:
+  - text: Nechám ji být. Pomohl jsem, to je pravda.
+    tah: přijmout ji
+    zpetna: >-
+      Psům je jedno, proč jsi přišel, a pomoc se počítá. Na tom něco je.
+      Chválí tě ale za to, že jsi hodný. Jsi to, co o tobě píšou, nebo jen to, co udělal?
+  - text: Napíšu pod příspěvek, že jsem tam byl jednou a kvůli fotce.
+    tah: opravit to veřejně
+    zpetna: >-
+      Nechceš chválu, která ti nepatří, a nebojíš se to říct nahlas. To chce odvahu.
+      Nejde ti ale teď zase o to, jak vypadáš před ostatními, jen z druhé strany?
+  - text: Nikomu nic neřeknu, ale pochvalu si nepřipíšu. Vím, proč jsem tam šel.
+    tah: soudit se sám
+    jeho: true
+    zpetna: >-
+      Ostatní vidí čin, ty vidíš, s čím jsi ho dělal, a soudíš se podle toho. Nikoho tím nezatěžuješ.
+      Nezůstane tvůj soud nad sebou zavřený jen v tobě, kde ho nikdo nemůže ani opravit?
+  - text: Půjdu do útulku znovu, tentokrát bez telefonu.
+    tah: udělat to znovu a líp
+    zpetna: >-
+      Místo přemýšlení o pochvale měníš to, za co ji dostáváš. Příště bude pravdivá.
+      Smaže ale druhá návštěva, s čím jsi šel poprvé?
+coUdelal:
+  osoba: heloisa
+  stejne: >-
+    Héloïsu jako abatyši chválili za čistý život. Neodporovala nahlas, ale Abelárdovi napsala, že tu chválu
+    nezasluhuje: ví, co se děje v jejím srdci.
+  jinak: >-
+    Héloïsa zvolila jinak. Jako abatyši ji chválili za čistý život. Neodporovala nahlas, ale Abelárdovi napsala,
+    že tu chválu nezasluhuje: ví, co se děje v jejím srdci.
+zdroje: [heloisa-dopisy]

@@ -136,8 +136,10 @@ test('křesťanství: Lidé v atlasu z pole nabozenstvi, Augustin odkazem na por
   await page.goto('/nabozenstvi/krestanstvi/');
   const lide = page.locator('#lide');
   // Celek 12 (P7): k Augustinovi přibyli Boëthius a Hildegarda z Bingenu; celek 13 Anselm a Ockham (P7a) a Tomáš (P7b);
-  // celek 15 (P7a) Hus. Abelárd a Héloïsa stojí v seznamu bez odkazu, dokud nemají portrét (P7b).
-  await expect(lide.getByRole('link')).toHaveCount(7);
+  // celek 15 (P7a) Hus a (P7b) Abelárd a Héloïsa, oba na společný portrét s kotvou své karty.
+  await expect(lide.getByRole('link')).toHaveCount(9);
+  await expect(lide.getByRole('link', { name: /Petr Abelárd/ })).toHaveAttribute('href', '/osobnost/abelard-a-heloisa/#abelard');
+  await expect(lide.getByRole('link', { name: /Héloïsa/ })).toHaveAttribute('href', '/osobnost/abelard-a-heloisa/#heloisa');
   await expect(lide.getByRole('link', { name: /Jan Hus/ })).toHaveAttribute('href', '/osobnost/hus/');
   await expect(lide.getByRole('link', { name: /Anselm z Canterbury/ })).toHaveAttribute('href', '/osobnost/anselm/');
   await expect(lide.getByRole('link', { name: /Tomáš Akvinský/ })).toHaveAttribute('href', '/osobnost/tomas-akvinsky/');

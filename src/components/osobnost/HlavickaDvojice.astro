@@ -5,6 +5,7 @@
 // jméno, roky a místo, kdo to byl, atribut a dopisy, které osoba napsala (štítky s odkazem na kapitolu).
 // Pořadí karet je časové (poradiDvojice), obě karty mají stejnou šířku, písmo i papír: žádná osoba není hlavní.
 // Společný obraz dvojice (`obrazek`, např. iluminace) stojí pod kartami; bez něj nic (razítka jsou na kartách).
+// Malý a na výšku (autor po P7a celku 15: iluminace z Románu o růži má jen 324 × 431 px), do šířky asi 320 px.
 // <HlavickaDvojice osoby={[abelard, heloisa]} titulek="Abelárd a Héloïsa" pointa="…" kapitoly={fm.kapitoly} obdobi={{ href, text }} />
 import type { TMisto, TOsoba } from '../../lib/schema';
 import RazitkoCloveka from '../ui/RazitkoCloveka.astro';
@@ -65,7 +66,7 @@ const misto = (o: TOsoba) => {
       );
     })}
   </div>
-  {obrazek && <div class="dvojice__obraz"><Deska obrazek={obrazek} obdobi={osoby[0].obdobi} pomer="16 / 9" osobni /></div>}
+  {obrazek && <div class="dvojice__obraz"><Deska obrazek={obrazek} obdobi={osoby[0].obdobi} pomer="3 / 4" osobni /></div>}
 </header>
 
 <style>
@@ -100,7 +101,7 @@ const misto = (o: TOsoba) => {
   .dvojice__dopis b { font-family: var(--font-ruka); font-size: var(--fs-titulek); color: var(--p); }
   @media (hover: hover) { .dvojice__dopis:hover { transform: translateY(-2px); box-shadow: 0 0 0 1.5px var(--ink), 3px 5px 0 0 var(--karton); } }
   .dvojice__dopis:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-  .dvojice__obraz { max-width: 560px; }
+  .dvojice__obraz { width: min(100%, 320px); justify-self: center; }
   @media (max-width: 699px) {
     .dvojice { gap: var(--s-4); padding-top: var(--s-2); }
     .dvojice__h1 .titulek__jmeno { font-size: 34px; }
