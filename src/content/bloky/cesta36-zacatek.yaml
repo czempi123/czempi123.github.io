@@ -1,0 +1,30 @@
+# Volba · cesta 36 „Co když si víra a rozum odporují?“, krok 3: první tah cesty (zacatek), vrátí se v kroku 8.
+# Případ a možnosti: docs/podklady/celek-14-navrh.md › j (biologie a domov). Citlivé místo (› o): situace bez viníka,
+# možnosti bez táborů „víra“ a „věda“, bez pole na psaní o rodině (bezDuvodu), zpětné vazby hodnotí důvody, ne stranu.
+# Zastánci v kroku 7: A al-Ghazálí, B Averroes (Rozhodné pojednání 10–11), C Averroes (21), D Maimonides (II, 25).
+druh: volba
+obdobi: 3
+nadtitulek: Tvůj tah
+otazka: Co uděláš s tím, že si ty dvě věci odporují?
+bezDuvodu: true
+moznosti:
+  - text: Jeden z nich se mýlí. Musím zjistit, který.
+    tah: hledat, kdo se mýlí
+    zpetna: >-
+      Bereš oba vážně, a proto chceš vědět, kdo z nich má pravdu. Podle čeho to ale poznáš, když jednomu
+      věříš, protože se vyzná, a druhému, protože tě má rád?
+  - text: Možná jednomu z nich rozumím špatně.
+    tah: číst znovu
+    zpetna: >-
+      Než řekneš, že se někdo mýlí, zkoušíš, jestli jsi ho dobře slyšel. Jak ale poznáš, že čteš špatně,
+      a ne že si jen hledáš výklad, který se ti hodí?
+  - text: Každý mluví o něčem jiném, takže se nehádají.
+    tah: oddělit otázky
+    zpetna: >-
+      Biologie se ptá, jak se svět vyvíjel, a víra možná na něco jiného. Platí to ale pořád?
+      Co když oba odpovídají na stejnou otázku: kolik je světu let?
+  - text: Nechám to otevřené, dokud nebudu vědět víc.
+    tah: počkat na důkaz
+    zpetna: >-
+      Nemusíš rozhodnout hned, a to je poctivé. Co by ale muselo přijít, abys rozhodl?
+      A čím se budeš řídit do té doby?

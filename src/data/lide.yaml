@@ -1195,6 +1195,7 @@
   obdobi: 3
   hloubka: medailonek
   medailonek: true
+  smery: [islamska-filozofie]
   tradice: islamska
   nabozenstvi: [islam]
   linie: [vira-a-rozum]
@@ -1214,6 +1215,7 @@
   obdobi: 3
   obrazek: avicenna-kanon-wellcome
   hloubka: profil
+  smery: [islamska-filozofie]
   tradice: islamska
   nabozenstvi: [islam]
   otazky: [5, 9]
@@ -1258,6 +1260,7 @@
   zemrel: { rok: 1198 }
   obdobi: 3
   hloubka: profil
+  smery: [islamska-filozofie]
   tradice: islamska
   nabozenstvi: [islam]
   otazky: [7]

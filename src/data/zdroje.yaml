@@ -393,7 +393,7 @@ prameny:
   - { id: cicero-tusculanae-iii, druh: pramen, nazev: "Tuskulské hovory III, 28–35", autor: Cicero, dilo: "Tusculanae disputationes (The Latin Library)", url: "https://www.thelatinlibrary.com/cicero/tusc3.shtml", overeno: 2026-10-25, poznamka: "Kyrénaikové: zármutek působí hlavně nečekané (28); praemeditatio futurorum malorum zmírňuje příchod zla (29); Epikúros podle Cicerona: předem promyšlená zla nejsou lehčí, kdo na zlo pořád myslí, tomu se stává věčným, a když nepřijde, trápil se nadarmo (32); lék je odvrátit mysl od trápení a obrátit ji k radostem (33); Cicero proti: zapomenout neumíme (34–35). Výroky otců o smrtelných synech (28 a 30) do studentského textu ne." }
 
   # Náboženství (větev antika-doplnky, P6N; docs/podklady/nabozenstvi-uvod.md › Návrh dat). Zapsáno v K1 kvůli schématu citátu bez osoby.
-  - { id: cep, druh: pramen, nazev: "Bible. Český ekumenický překlad", dilo: "Česká biblická společnost, vydání 2001 (obohu.cz)", url: "https://www.obohu.cz/bible/index.php?styl=CEP", overeno: 2026-11-01, poznamka: "Čteno: Ex 19,4–6; Lv 19,18; Dt 6,4–9; Dt 30,15–19; Ž 29; Ž 137,1–6; Jr 29,4–9; Mi 6,8. Celek 11, P6N (29. 11. 2026), celé kapitoly: Mk 1, 12 a 15; Mt 5; L 10; J 1; Sk 17; 1 K 15." }
+  - { id: cep, druh: pramen, nazev: "Bible. Český ekumenický překlad", dilo: "Česká biblická společnost, vydání 2001 (obohu.cz)", url: "https://www.obohu.cz/bible/index.php?styl=CEP", overeno: 2026-11-01, poznamka: "Čteno: Ex 19,4–6; Lv 19,18; Dt 6,4–9; Dt 30,15–19; Ž 29; Ž 137,1–6; Jr 29,4–9; Mi 6,8. Celek 11, P6N (29. 11. 2026), celé kapitoly: Mk 1, 12 a 15; Mt 5; L 10; J 1; Sk 17; 1 K 15. Celek 14, P8 (21. 12. 2026): Gn 1, 1." }
   # Celek 11, P6N (29. 11. 2026): křesťanství (docs/podklady/krestanstvi.md).
   - { id: tacitus-annales-krestane, druh: pramen, nazev: "Letopisy XV, 44", autor: Tacitus, dilo: "Annales, lat. C. D. Fisher (The Latin Library)", url: "https://www.thelatinlibrary.com/tacitus/tac.ann15.shtml", overeno: 2026-11-29, poznamka: "Četl jsem celou kapitolu latinsky. Po požáru Říma svedl Nero vinu na ty, kterým lid říkal Chrestiani; původce jména Christus byl za Tiberia popraven prokurátorem Pontiem Pilátem; ‚exitiabilis superstitio‘ se šířila v Judeji i v Římě; kruté popravy (do studentského textu ne)." }
   - { id: britannica-jesus, druh: encyklopedie, nazev: "Jesus", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Jesus", overeno: 2026-11-29, poznamka: "Přes WebFetch. Narozen asi 6–4 př. n. l., zemřel asi 30 n. l.; Galilejec z Nazaretu (Betlém podle Matouše a Lukáše); pokřtěn Janem Křtitelem, potulný kazatel a léčitel; o Pesachu kolem roku 30 v Jeruzalémě zatčen, souzen a popraven; žáci nabyli přesvědčení, že vstal z mrtvých; většina křesťanů ho má za vtěleného Boha." }
@@ -543,6 +543,12 @@ prameny:
   - { id: sep-al-farabi, druh: encyklopedie, nazev: "al-Farabi", autor: "Thérèse-Anne Druart", dilo: "Stanford Encyclopedia of Philosophy, rev. 14. 5. 2024", url: "https://plato.stanford.edu/entries/al-farabi/", overeno: 2026-12-15, poznamka: "Úvod: narozen asi 870 ve Farabu, v mládí do Iráku a Bagdádu, 943 do Sýrie a Damašku, zemřel v Damašku v prosinci 950 nebo v lednu 951; „druhý učitel“ po Aristotelovi; Velká kniha o hudbě; Názory obyvatel ctnostné obce; výklady Aristotelovy logiky." }
   - { id: avicenna-nafs, druh: pramen, nazev: "Kniha duše (Šifá) I, 1", autor: Avicenna, dilo: "angl. P. Adamson a F. Benevich, The Thought Experimental Method, JAPA 4 (2018), s. 147–164", url: "https://epub.ub.uni-muenchen.de/66014/1/66014.pdf", overeno: 2026-12-12, poznamka: "P6 celku 14: Létající člověk na konci první kapitoly Knihy duše (s. 149): stvořen naráz a dokonalý, se zakrytým zrakem, ve vzduchu, údy od sebe; nepochybuje, že jeho já (dhát) existuje. Úvod studie: námitka, že pokus předpokládá, co chce dokázat (Marmura)." }
   - { id: averroes-fasl, druh: pramen, nazev: "Rozhodné pojednání", autor: Averroes, dilo: "angl. G. F. Hourani (1961), výbor S. Naragona; česky O. Beránek, Academia 2012", url: "https://users.manchester.edu/Facstaff/SSNaragon/Online/texts/316/ibn-Rushd,%20DecisiveTreatise.pdf", overeno: 2026-12-12, poznamka: "P6 celku 14: odst. 7 žíznivý a voda; odst. 10 pravda neodporuje pravdě, obrazný výklad Písma při rozporu s důkazem; odst. 21–28 věčnost světa jako spor skoro jen o jména." }
+  - { id: chartularium-1210, druh: pramen, nazev: "Chartularium Universitatis Parisiensis I, č. 11", autor: "Petr z Corbeil, arcibiskup ze Sens, a biskupové sjetí do Paříže", dilo: "H. Denifle a É. Chatelain (eds.), Chartularium Universitatis Parisiensis I, Paříž 1889, s. 70–71 (Internet Archive)", url: "https://archive.org/details/chartulariumuniv01univuoft", overeno: 2026-12-21, poznamka: "Celek 14, P8. Čteno latinsky v OCR: rozhodnutí synody v Paříži 1210 (Parisiis), mimo jiné spálit sešity Davida z Dinant a „nec libri Aristotelis de naturali philosophia nec commenta legantur Parisius publice vel secreto“ pod trestem exkomunikace. Ověřuje zastávku Paříž 1210 v Cestě knihy (K1 ji měl jen z Wikipedie podle E. Granta)." }
+  - { id: sep-al-kindi, druh: encyklopedie, nazev: "al-Kindi", autor: "Peter Adamson", dilo: "Stanford Encyclopedia of Philosophy, rev. 25. 4. 2024", url: "https://plato.stanford.edu/entries/al-kindi/", overeno: 2026-12-21, poznamka: "Celek 14, P8 (směr falsafa): první arabský filozof, který se tak sám nazýval (asi 800–870), z Basry, vzdělaný v Bagdádu; vedl jednu ze dvou hlavních skupin překladatelů 9. století (druhou Hunajn ibn Isháq); spis O první filozofii věnoval chalífovi al-Mu'tasimovi, v prvním oddílu věta o pravdě odkudkoli (citát kindi-pravda)." }
+  - { id: sep-al-farabi-soc-rel, druh: encyklopedie, nazev: "al-Farabi's Philosophy of Society and Religion", autor: "Nadja Germann", dilo: "Stanford Encyclopedia of Philosophy, rev. 20. 1. 2021", url: "https://plato.stanford.edu/entries/al-farabi-soc-rel/", overeno: 2026-12-21, poznamka: "Celek 14, P8 (směr falsafa), oddíl 3.2 a 4: věci, které má znát každý, se dají poznat dvojím způsobem, jak doopravdy jsou, nebo skrze podobnost a symbolické obrazy (Ctnostná obec V, 17, 2); náboženství je podle al-Fárábího umění učit v obrazech." }
+  - { id: sep-arabic-islamic-influence, druh: encyklopedie, nazev: "Influence of Arabic and Islamic Philosophy on the Latin West", autor: "Dag Nikolaus Hasse", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/arabic-islamic-influence/", overeno: 2026-12-21, poznamka: "Celek 14, P8, čteno celé jako text (curl). Překlady filozofických textů z arabštiny (al-Kindí, al-Fárábí, al-Ghazálí, Avicenna, řecká díla v arabštině) se v Toledu rozběhly naplno ve druhé půlce 12. století; nejplodnější překladatelé Gerard z Cremony a Dominik Gundisalvi. Averroa překládali až Michael Scotus a Vilém z Luny v okruhu Štaufů a papežského dvora; latinský Averroes je na univerzitách asi třicet let po jeho smrti (1198); 1255 pařížská fakulta artes předepíše všechna známá Aristotelova díla." }
+  - { id: wikipedia-gerard-cremona, druh: encyklopedie, nazev: "Gerard of Cremona", dilo: "Wikipedia (anglicky), jen jako rozcestník", url: "https://en.wikipedia.org/wiki/Gerard_of_Cremona", overeno: 2026-12-21, poznamka: "Celek 14, P8. Asi 1114–1187, pracoval v Toledu; mezi překlady z arabštiny Aristotelova kniha O nebi (seznam podle E. Granta, A Source Book in Medieval Science, 1974, s. 35–38; Grant s. 35: do Toleda přišel z lásky k Almagestu); Almagest přeložil v Toledu asi 1175 (P. Kunitzsch, Journal for the History of Astronomy 17, 1986, s. 89). Seznam ani Granta jsem neotevřel; že pracoval v Toledu ve druhé půlce 12. století, potvrzuje sep-arabic-islamic-influence." }
+  - { id: aristoteles-fyzika-viii, druh: pramen, nazev: "Fyzika VIII, 1", autor: Aristotelés, dilo: "Physica, řecky W. D. Ross (First1KGreek)", url: "https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/tlg0086/tlg031/tlg0086.tlg031.1st1K-grc1.xml", overeno: 2026-12-21, poznamka: "Celek 14, P8. Čteno řecky na konci VIII, 1 (252b5–6): že nikdy nebyl ani nebude čas, kdy by pohyb nebyl nebo nebude, budiž řečeno tolik. Podklady P6 četly totéž místo anglicky (Hardie a Gaye)." }
   - { id: averroes-tahafut, druh: pramen, nazev: "Nesoudržnost Nesoudržnosti", autor: Averroes, dilo: "angl. S. Van den Bergh (1954), s textem al-Ghazálího", url: "https://www.muslimphilosophy.com/ir/tt/index.html", overeno: 2026-12-12, poznamka: "P6 celku 14: první rozprava (věčnost světa, dvě stejné datle), O přírodních vědách, první rozprava (sedmnáctá: bavlna a oheň; Averroes: kdo popírá příčiny, popírá rozum), závěr se třemi naukami, za které al-Ghazálí filozofy odsoudil." }
   - { id: ghazali-munqidh, druh: pramen, nazev: "Vysvobození z bludu", autor: "al-Ghazálí", dilo: "angl. W. M. Watt, The Faith and Practice of al-Ghazali (1953)", url: "https://www.ghazali.org/works/watt3.htm", overeno: 2026-12-12, poznamka: "P6 celku 14: úvod (děti křesťanů, židů a muslimů; deset je víc než tři); dvouměsíční skepse v mládí; oddíl o čtyřech skupinách (sklenice prosté víry); oddíl o súfijích: půl roku váhání od července 1095, vyschlý jazyk, odchod z Bagdádu, skoro dva roky v Damašku." }
   - { id: tomas-summa-i-13, druh: pramen, nazev: "Summa teologická I, q. 13, a. 2", autor: Tomáš Akvinský, dilo: "Summa theologiae, angl. Dominikánská provincie 1920 (New Advent)", url: "https://www.newadvent.org/summa/1013.htm", overeno: 2026-12-12, poznamka: "P6 celku 14: Tomáš cituje „Rabbi Mojžíše“ (Maimonida), podle něhož kladná jména Boha znamenají vlastně zápor, a odmítá to třemi důvody." }
@@ -5958,6 +5964,51 @@ citaty:
       druh: vlastni
       podle: "anglický překlad M. Friedländera 1904 („Your absence has prompted me to compose this treatise for you and for those who are like you, however few they may be“)"
     zdroj: maimonides-pruvodce
+  - id: marrakusi-nebe
+    bezOsoby: true
+    autor: "chalífa Abú Jakúb Júsuf (podle al-Marrákušího)"
+    dilo: Kniha obdivuhodného (al-Mu'džib)
+    misto: "o Averroovi"
+    cesky: "Jaký je jejich názor na nebe? Je to věčná podstata, nebo mělo počátek?"
+    oCem: Na co se chalífa zeptal Averroa, když se poprvé setkali.
+    preklad:
+      druh: vlastni
+      podle: "francouzský překlad E. Fagnana 1893, s. 209 („Quelle est leur opinion… relativement au ciel? Est-ce une substance éternelle ou bien a-t-il eu un commencement?“)"
+    zdroj: marrakusi-mudzib
+  - id: gn-1-1
+    tradice: judaismus
+    autor: Hebrejská Bible
+    dilo: První kniha Mojžíšova
+    misto: "1, 1"
+    cesky: "Na počátku stvořil Bůh nebe a zemi."
+    preklad:
+      druh: publikovany
+      prekladatel: "Český ekumenický překlad"
+      podle: "vydání 2001"
+    zdroj: cep
+  - id: fyzika-viii-1
+    osoba: aristoteles
+    autor: Aristotelés
+    dilo: Fyzika
+    misto: VIII, 1
+    cesky: "Nikdy nebyl a nikdy nebude čas, kdy by nebyl pohyb."
+    original: "οὐδεὶς ἦν χρόνος οὐδʼ ἔσται ὅτε κίνησις οὐκ ἦν ἢ οὐκ ἔσται"
+    oCem: Proč podle Aristotela svět nemá začátek ani konec.
+    preklad:
+      druh: vlastni
+      podle: "řecký text (W. D. Ross), bez srovnání s publikovaným překladem; běžně se cituje jako 252b5–6"
+    zdroj: aristoteles-fyzika-viii
+  - id: kindi-pravda
+    bezOsoby: true
+    autor: al-Kindí
+    dilo: O první filozofii
+    misto: "první oddíl"
+    cesky: "Nemáme se stydět obdivovat pravdu a brát si ji, ať přichází odkudkoli. I kdyby přišla od dalekých národů a cizích lidí, pro toho, kdo hledá pravdu, není nic důležitějšího než pravda."
+    oCem: Proč se muslim smí učit od pohanských Řeků.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad v hesle SEP al-Kindi (P. Adamson): „We must not be ashamed to admire the truth or to acquire it, from wherever it comes. Even if it should come from far-flung nations and foreign peoples, there is for the student of truth nothing more important than the truth…“"
+    zdroj: sep-al-kindi
 obrazky:
   # Celek 14, P7a (21. 12. 2026): autor souhlasil se stažením na kartičce (Co rozhodnout po P6, bod 1). Zmenšeno na 1280 px.
   # Averroes a Maimonides v hlavičkách profilů od P7b (výřez Averroa: vlevo, Porfyrios zůstane mimo úzkou desku).

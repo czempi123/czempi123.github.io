@@ -117,6 +117,7 @@
 - { od: aristoteles, k: al-farabi, typ: vliv-textem, poznamka: "vykládal jeho logiku a Metafyziku", zdroj: sep-al-farabi }
 - { od: aristoteles, k: avicenna, typ: vliv-textem, poznamka: "Metafyziku přečetl přes čtyřicetkrát", zdroj: avicenna-autobiografie }
 - { od: al-farabi, k: avicenna, typ: vliv-textem, poznamka: "Metafyzice porozuměl až z jeho knížky", zdroj: avicenna-autobiografie }
+- { od: avicenna, k: averroes, typ: vliv-textem, poznamka: "vyložil jeho lékařskou báseň a v logice i v metafyzice se s ním přel", zdroj: sep-ibn-rushd }
 - { od: aristoteles, k: averroes, typ: vliv-textem, poznamka: "vyložil skoro všechny jeho spisy", zdroj: sep-ibn-rushd }
 - { od: al-ghazali, k: avicenna, typ: polemika, poznamka: "je svět věčný, nebo má počátek?", zdroj: sep-al-ghazali }
 - { od: averroes, k: al-ghazali, typ: polemika, poznamka: "mají věci své příčiny, nebo jedná jen Bůh?", zdroj: averroes-tahafut }

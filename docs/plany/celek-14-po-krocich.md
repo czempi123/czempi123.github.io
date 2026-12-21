@@ -1,4 +1,4 @@
-# Celek 14: záznamy hotových kroků P6, P6N, K1, K2, Sloučení a P7a
+# Celek 14: záznamy hotových kroků P6, P6N, K1, K2, Sloučení, P7a a P7b
 
 Přesunuto z `docs/plany/celek-14.md` při Sloučení (15. 12. 2026), Po K2 při P7a (18. 12. 2026), Po Sloučení a Po P7a při P7b (21. 12. 2026), aby plán zůstal pod 35 kB. P8 z nich čte Po K1 (zastávky k ověření), Po K2 a Po P7a.
 
@@ -94,3 +94,24 @@ Přesunuto z `docs/plany/celek-14.md` při Sloučení (15. 12. 2026), Po K2 při
 **Obrázky** (bod 1, autor 21. 12. 2026 na kartičce: ano, všechny tři): v `public/obrazky/` zmenšené na 1280 px a v `zdroje.yaml` › obrazky. Avicenna má v hlavičce první stranu Kánonu z roku 1632 (Wellcome, CC BY 4.0); Averroes z Knihy o bylinách Monfreda de Monte Imperiali (Commons, volné dílo) a autograf Maimonidova Výkladu Mišny (Wellcome, CC BY 4.0) čekají na profily v P7b. Že je rukopis Kánonu z Isfahánu, katalog Wellcome neříká, v popisku proto není.
 
 **Co šlo jinak.** Kdo žil dřív? mohl stavět Avicennu proti al-Ghazálímu; Anselm víc překvapí: žil na druhém konci světa a jejich životy se o pár let potkaly.
+
+## Po P7b (21. 12. 2026)
+
+**Hotovo.**
+- **Profil Averroa** (`osobnosti/averroes.mdx`): úvod chalífovou otázkou zkrátka („Averroes sám později vyprávěl…“), končí citátem o žíznivém a vodě. Kapitoly Vyložit Aristotela (Sevilla asi 1169; Volba `averroes-tri-vyklady`, jak vyložit temnou knihu) a Knihy v ohni (Lucena asi 1195; Odkryj, proč medicínu, počty a část astronomie nespálili). Malá aktivita z dat: Tipni si `averroes-tipni-aristoteles` (kolik lidských životů dělí Aristotela a Averroa). Myšlenky Dvě pravdy se nemohou přít (Rozhodné pojednání) a Kdo popírá příčiny, přijde o rozum (Nesoudržnost Nesoudržnosti; al-Ghazálí s bavlnou jen jednou větou, Spor zůstává cestě). Zkus to žít Čtu to dobře?
+- **Profil Maimonida** (`osobnosti/maimonides.mdx`): úvod dopisem žákovi Josefovi (`pruvodce-dopis`). Kapitoly Na vybranou (Córdoba 1148 a Almohadové; Kde to bylo? `maimonides-kde-fez` uvnitř kapitoly, než text Fez jmenuje; Akko, Jeruzalém a Hebron jen v textu) a Lékař ve Fustátu (vezírův lékař, den z dopisu, Mišne tora, Průvodce asi 1190, Averroovy komentáře čte až v těch letech). Myšlenky O Bohu jen to, čím není (I, 59, loď z I, 60 v Odkryj) a Kdyby to Aristotelés dokázal (II, 25). Zkus to žít Čím to není.
+- **Dva životy.** `DvaZivoty.astro` a `DobaALide.astro` berou volitelné `druhy` (id výchozího druhého člověka). Pravidla `vychoziDvojice` by Averroovi dala Aristotela (četl), stránka stojí na Maimonidovi; Maimonidovi dají Averroa pravidla sama. Nový případ v `tests/e2e/dva-zivoty.spec.ts`.
+- **Hlavičky:** Averroes `averroes-liber-de-herbis` s výřezem (`vyrez` 16 % 30 %, `vyrezNaSirku` 30 % 35 %; Porfyrios z pravé půlky listu zůstane mimo), Maimonides `maimonides-autograf-wellcome` bez výřezu. Prameny Averroa v `lide.yaml` doplněné o al-Marrákušího, Rozhodné pojednání a Nesoudržnost Nesoudržnosti.
+- **Judaismus:** Maimonides odkazem v textu a lístkem v Kam dál.
+
+**Testy.** Build čistý, kontrola typů 0 chyb, vitest 2020 z 2020. Playwright po třetinách na portu 4379 1124 z 1124 bez jediného pádu (306, 311 a 507). Snímky obou profilů a judaismu na 390 a 1440 px ve světlém i tmavém režimu v `Claude outputs/c14-p7b/snimky/` (mimo git).
+
+**Nad čím jsem váhal.**
+- **Výchozí dvojice Averroa.** `druhy` je výjimka z pravidla „dvojice z dat“. `VYPIS=1 npx vitest run tests/data/dvojice.test.ts` dál vypisuje „Averroes → Aristotelés [cetl]“, protože výpis o stránce neví. Bez výjimky by Dva životy Averroa a Maimonida stály jen na stránce Maimonida.
+- **Hildegarda** má teď ve Dvou životech výchozího Averroa (současník, 53 let), protože Averroes dostal stránku. Tak to pravidla chtějí; nechal jsem.
+- **Malé aktivity:** u Averroa Tipni si (na profilu poprvé; Kdo žil dřív? má Avicenna), u Maimonida Kde to bylo? Obě z dat, každá jinak.
+- **Citáty pro P8:** `averroes-fasl-10` v profilu není (patří cestě a hlasu na otázce 7). `averroes-tt-pricina` je v profilu, ve Sporu cesty smí ještě jednou. `pruvodce-dopis` nese úvod Maimonida, závěr cesty ho citovat nemá. `pruvodce-i-59` a `pruvodce-ii-25` jsou v profilu; hlas na otázce 9 smí jeden z nich podruhé.
+- **Mini mapa Averroa** na 390 px: Córdoba, Sevilla a Lucena stojí těsně, test překryv nehlásí. Jeruzalém × Fez u Maimonida se nepřekrývají, Jeruzalém zůstává.
+- **Kam dál** obou profilů zatím nemá cestu 36; odkaz přidá P8.
+
+**Co šlo jinak.** Tři výklady mohly být Odkryj; Volba nechá studenta rozhodnout dřív, než se dozví, co udělal Averroes. Kde to bylo? mohlo stát až za kapitolou; uvnitř student hádá dřív, než to text prozradí. Dva životy Averroa mohly přijmout Aristotela bez nové vlastnosti komponenty.

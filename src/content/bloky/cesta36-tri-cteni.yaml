@@ -1,0 +1,77 @@
+# Roztřiď · cesta 36, krok 4: tři čtení jedné věty (Aristotelés, Fyzika VIII, 1: svět bez začátku).
+# Výroky: docs/podklady/celek-14-navrh.md › k, Výroky pro Roztřiď (pracovní převody, ne citáty; citát averroes-fasl-10
+# stojí v textu kroku 4 a v hlasu na otázce 7). al-Ghazálí: SEP al-Ghazali 4 (nedokázáno, nekonečná řada dní
+# od Filopona, tři nauky a odpadlík v závěru Nesoudržnosti; trest jen v listu pro učitele). Averroes: Rozhodné
+# pojednání 10–11 (obrazný výklad), 21–26 (svět mezi vzniklým a věčným, spor skoro o jména), 27 (trůn na vodě, 11, 7).
+# Maimonides: Průvodce II, 25 (výklad by změnil, kdyby přišel důkaz; místa o Božím těle vykládá obrazně).
+# Past: kdyby vypadá jako Averroes, doslova jako al-Ghazálí; zpětná vazba kdyz to vysvětlí. Srovnání je třetí hlas
+# v textu (plán, Cesta 36 › Spor na dálku). Vlastní kartu blok nemá: vlastní věta o víře by byla zpověď.
+druh: roztrid
+obdobi: 3
+nadtitulek: Tři čtenáři
+scena: Každá z vět patří jednomu ze tří čtenářů Aristotelovy knihy. Dvě se tváří, že patří někomu jinému.
+otazka: Kdo z nich by tu větu řekl?
+kose:
+  - { id: ghazali, nazev: al-Ghazálí, popis: "Teolog a právník v Bagdádu, kolem roku 1095." }
+  - { id: averroes, nazev: Averroes, popis: "Soudce a lékař z Córdoby, o osmdesát let později." }
+  - { id: maimonides, nazev: Maimonides, popis: "Lékař ve Fustátu u Káhiry, kolem roku 1190." }
+karty:
+  - id: nedokazali
+    text: Věčnost světa filozofové nedokázali. Jen ji tvrdí.
+    zpetna: >-
+      Al-Ghazálí, Nesoudržnost filozofů. Nevyčítá filozofům, že přemýšlejí, ale že vydávají za důkaz něco, co důkaz
+      není. S kým ze zbylých dvou by se v tom shodl?
+  - id: dni
+    text: Za námi by musel být nekonečný počet dní.
+    zpetna: >-
+      Al-Ghazálí. Kdyby svět nezačal, stála by za dneškem nekonečná řada dní. Ten argument si vypůjčil od křesťana
+      Jana Filopona, kterého jsi potkal v Alexandrii. Dá se nekonečná řada vůbec projít až k dnešku?
+  - id: odpadl
+    text: Kdo to učí veřejně, odpadl od víry.
+    zpetna: >-
+      Al-Ghazálí, v závěru Nesoudržnosti. Věčnost světa je pro něj jedna ze tří nauk, za které je filozof nevěřící
+      a odpadlík. Je rozdíl, jestli o něčem řekneš, že je to omyl, nebo že je to zrada víry?
+  - id: znovu
+    text: Když Písmo a důkaz nesouhlasí, čti Písmo znovu.
+    zpetna: >-
+      Averroes, Rozhodné pojednání. Když zjevný smysl Písma odporuje tomu, co je dokázané, má se podle něj číst
+      obrazně, podle pravidel arabštiny. Kdo ale rozhodne, co je dokázané?
+  - id: slova
+    text: Teologové a filozofové se tu přou skoro jen o slova.
+    zpetna: >-
+      Averroes, Rozhodné pojednání. Svět je podle něj v něčem podobný tomu, co vzniklo, a v něčem tomu, co je věčné.
+      Kdo vidí jedno, řekne stvořený, kdo druhé, věčný. Zmenší se spor, když zjistíš, že je o slova?
+  - id: trun
+    text: Boží trůn byl na vodě. Před světem tedy něco bylo.
+    zpetna: >-
+      Averroes, Rozhodné pojednání. Korán podle něj nikde jasně neříká, že svět vznikl z ničeho, a verš o trůnu
+      na vodě ukazuje, že něco bylo už před tímto světem. Čte tady Korán obrazně, nebo doslova?
+  - id: kdyby
+    text: Kdyby to někdo dokázal, vyložil bych Písmo jinak.
+    zpetna: >-
+      Maimonides, Průvodce zbloudilých. Místa, kde Písmo mluví o Božím těle, už obrazně vykládal, a se stvořením
+      by to podle něj šlo stejně. Proč to tedy neudělal?
+    kdyz:
+      averroes: >-
+        Vypadá to jako Averroes, a v jednom se shodují: o výkladu rozhoduje důkaz. Tahle věta ale patří Maimonidovi
+        a pokračuje jinak. Co podle tebe přijde po ní?
+  - id: doslova
+    text: Dokázané to není, a tak Písmo beru doslova.
+    zpetna: >-
+      Maimonides, Průvodce zbloudilých. Stvoření drží, protože věčnost světa nikdo nedokázal, ani Aristotelés.
+      Kdyby důkaz přišel, změnil by výklad. Je to víra, nebo opatrnost?
+    kdyz:
+      ghazali: >-
+        Vypadá to jako al-Ghazálí, a závěr mají stejný: svět začal. Liší se v tom, na čem ten závěr stojí: u Maimonida
+        na tom, že chybí důkaz. Co by se u každého z nich stalo, kdyby důkaz přece jen přišel?
+srovnani:
+  osoba: maimonides
+  nadpis: Třetí čtenář
+  text: >-
+    Maimonides znal ten spor z obou stran. S al-Ghazálím se shodl, že svět začal, s Averroem, že o výkladu Písma
+    rozhoduje důkaz. Kdyby Aristotelés věčnost světa dokázal, vyložil by podle něj obrazně i první větu Bible,
+    tak jako vykládal místa o Božím těle. Jenže ten důkaz podle něj neměl nikdo.
+
+
+    *Kterou kartu jsi dal jinam, než patřila? A kterému ze tří čtenářů bys svěřil svůj rozpor z minulého kroku?*
+zdroje: [sep-al-ghazali, averroes-tahafut, averroes-fasl, maimonides-pruvodce, sep-maimonides]

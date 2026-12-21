@@ -1,4 +1,7 @@
 # Cesta knihy pro cestu 36 (celek 14; K1 blok, P8 cesta). Zastávky a zdroje: docs/podklady/celek-14-data.md › f.
+# P8 ověřil obě zastávky z kOvereni: Paříž 1210 v Chartulariu I, č. 11 (zákaz platí i pro výklady, „nec commenta“;
+# synoda zasedala v Paříži, ne v Sens), Toledo podle SEP (Hasse) a Wikipedie (Grant 1974): Gerard přeložil z arabštiny
+# i knihu O nebi; Averroovy výklady se do latiny překládaly až po roce 1220 jinde (Michael Scotus), proto z věty zmizely.
 druh: cesta-knihy
 obdobi: 3
 otazka: "Kniha tvrdí, že svět nikdy nezačal. Kdo ji cestou přečte a kdo se jí lekne?"
@@ -40,17 +43,14 @@ zastavky:
     rok: 1175
     priblizne: true
     kdo: Gerard z Cremony
-    veta: "Gerard z Cremony překládá arabského Aristotela do latiny. Po něm přijdou na řadu i Averroovy výklady."
+    veta: "Gerard z Cremony přeloží z arabštiny do latiny i Aristotelovu knihu O nebi. Otázka z chalífova dvora míří do Evropy."
   - misto: pariz
     rok: 1210
-    kdo: biskupové na synodě v Sens
-    veta: "V Paříži se Aristotelovy knihy o přírodě nesmějí číst, veřejně ani soukromě."
+    kdo: biskupové na synodě v Paříži
+    veta: "V Paříži se Aristotelovy knihy o přírodě ani výklady k nim nesmějí číst, veřejně ani soukromě."
   - misto: pariz
     rok: 1277
     kdo: biskup Štěpán Tempier
     veta: "Biskup zakáže učit 219 tezí, mezi nimi věčnost světa. Averroista je tu nadávka."
 zaver: "Věta z Athén prošla řečtinou, arabštinou i latinou, mezi křesťany, muslimy i židy. Každý čtenář v ní našel něco jiného, podle toho, čemu věřil a koho se bál.\n\nKterému z nich rozumíš nejvíc?"
-zdroje: [sep-aristotle, sep-philoponus, sep-arabic-greek, britannica-bayt-al-hikmah, avicenna-autobiografie, sep-ibn-sina-metafyzika, sep-al-ghazali, marrakusi-mudzib, sep-ibn-rushd, sep-maimonides, maimonides-pruvodce, sep-condemnation-1277]
-kOvereni:
-  - "Paříž 1210: zákaz podle Chartularium Universitatis Parisiensis I, č. 11 (zatím jen Wikipedie podle E. Granta 1974; heslo SEP Condemnation of 1277 rok 1210 nemá)"
-  - "Toledo: Gerard z Cremony a rok asi 1175 (zatím jen Wikipedie podle E. Granta 1974)"
+zdroje: [sep-aristotle, sep-philoponus, sep-arabic-greek, britannica-bayt-al-hikmah, avicenna-autobiografie, sep-ibn-sina-metafyzika, sep-al-ghazali, marrakusi-mudzib, sep-ibn-rushd, sep-maimonides, maimonides-pruvodce, sep-arabic-islamic-influence, wikipedia-gerard-cremona, chartularium-1210, sep-condemnation-1277]

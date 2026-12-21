@@ -60,7 +60,7 @@ describe('schémata nových stránek', () => {
 
   it('směr má stránku, právě když má perex i text', () => {
     for (const s of smery) expect(!!s.data.perex, s.id).toBe(!!s.body.trim());
-    expect([...stranky.smery].sort()).toEqual(['akademie', 'epikureismus', 'kynismus', 'stoicismus']);
+    expect([...stranky.smery].sort()).toEqual(['akademie', 'epikureismus', 'islamska-filozofie', 'kynismus', 'stoicismus']);
   });
 
   it('citát má právě jedno z polí osoba, tradice a bezOsoby', () => {
@@ -141,6 +141,14 @@ describe('rodokmen směru z vztahy.yaml', () => {
   it('člen bez vztahu učitel a žák v rodokmenu zůstane (Karneadés v Akademii)', () => {
     const akademie = rodokmenSmeru('akademie', data.lide, data.vztahy);
     for (const l of data.lide.filter((x) => x.smery.includes('akademie'))) expect(akademie.map((c) => c.osoba.id)).toContain(l.id);
+  });
+
+  it('falsafa: al-Fárábí → Avicenna → Averroes četbou, al-Ghazálí a Tomáš v rodokmenu nejsou (celek 14)', () => {
+    const falsafa = rodokmenSmeru('islamska-filozofie', data.lide, data.vztahy);
+    const kdo = falsafa.map((c) => c.osoba.id);
+    expect(kdo).toEqual(['al-farabi', 'avicenna', 'averroes']);
+    expect(falsafa.find((c) => c.osoba.id === 'avicenna')?.cetl.map((t) => t.id)).toEqual(['al-farabi']);
+    expect(falsafa.find((c) => c.osoba.id === 'averroes')?.cetl.map((t) => t.id)).toEqual(['avicenna']);
   });
 
   it('tradovaný vztah nese příznak (Antisthenés a Diogenés)', () => {

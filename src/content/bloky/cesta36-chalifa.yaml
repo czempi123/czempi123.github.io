@@ -1,0 +1,46 @@
+# Změň jednu věc · cesta 36 „Co když si víra a rozum odporují?“, krok 1: chalífova otázka (hádej a zjisti).
+# Podklad: docs/podklady/celek-14.md › a, příběh 1 (al-Marrákuší, Fagnan s. 209–210): Averroes se bál, protože nevěděl,
+# co chalífovi řekl Ibn Tufajl, a zapíral; chalífa mluvil o otázce sám (Aristotelés, Platón, námitky teologů); dary.
+# Volba nese v cestě už krok 3 a citlivou otázku v kroku 5, proto první tah dostal Změň jednu věc (pestrost 1).
+# Zastánci v kroku 7 (podklady celek-14-navrh.md › j): rict Sókratés (Obrana), zaprit Averroes sám (Rozhodné
+# pojednání 52–54: výklad pro učené se nemá říkat každému), jini chalífa (jen v textu) a Maimonides (II, 25).
+druh: zmena
+obdobi: 3
+nadtitulek: Tvůj tah
+scena: >-
+  Představ si, že stojíš na Averroově místě. Chalífa čeká na odpověď. Znáš ho jen z doslechu a nevíš, co mu o tobě
+  přítel řekl, než jsi vešel.
+otazka: Co chalífovi odpovíš?
+moznosti:
+  - { id: rict, text: "Řeknu, co si o tom myslím." }
+  - { id: zaprit, text: "Řeknu, že filozofy nečtu." }
+  - { id: jini, text: "Nejdřív řeknu, co si myslí jiní." }
+podminky:
+  - id: kamarad
+    prepinac: Ptá se kamarád, ne chalífa
+    zmena: >-
+      Teď se tě na totéž zeptá kamarád u večeře. Nic ti nehrozí a nikdo jiný to neslyší.
+    posun: >-
+      Změnil ses, když zmizel strach. Odpovídal jsi tedy předtím na otázku, nebo na toho, kdo se ptal?
+      A kolik takových otázek necháváš ležet jen kvůli tomu, kdo je položil?
+    stejne: >-
+      Odpovídáš stejně chalífovi i kamarádovi, takže tvoje odpověď nezávisí na tom, kdo se ptá.
+      Platilo by to i tehdy, kdybys za ni mohl přijít o místo?
+  - id: sam
+    prepinac: Chalífa začne mluvit sám
+    zmena: >-
+      Teď si představ, že chalífa pozná, že se bojíš. Obrátí se k tvému příteli a začne o nebi mluvit sám:
+      co tvrdil Aristotelés, co Platón a co proti nim namítají teologové.
+    posun: >-
+      Změnil ses, když jsi poznal, že chalífa filozofy zná a nezlobí se. Co ti dovolilo promluvit:
+      jeho vlídnost, nebo to, že už víš, co si myslí on?
+    stejne: >-
+      Ani to tvou odpověď nezměnilo. Na tom, jak dobře chalífa filozofy zná, ti tedy nezáleží.
+      Na čem ti záleží víc: na pravdě o nebi, nebo na tom, co se ti stane?
+coUdelal:
+  osoba: averroes
+  text: >-
+    Averroes zapřel, že by se kdy filozofií zabýval. Nevěděl, co o něm chalífovi přítel řekl, a bál se.
+    Chalífa to poznal a začal o otázce mluvit sám. Averroes žasl, kolik toho ví, a nakonec promluvil i on.
+    Odcházel s penězi, čestným oděvem a koněm.
+zdroje: [marrakusi-mudzib, sep-ibn-rushd]

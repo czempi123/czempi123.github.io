@@ -123,6 +123,15 @@
   const dopredu = () => prejdi(n + 1);
   const zpet = () => prejdi(n - 1);
 
+  // Tlačítko Další zastávka na poslední zastávce zmizí; fokus jde na Konec cesty jako u ostatních bloků
+  // (P8 celku 14: jinak spadl na začátek stránky).
+  async function tlacitkemDopredu() {
+    dopredu();
+    if (!posledni) return;
+    await tick();
+    (oblast ?? mapa)?.focus();
+  }
+
   function prepniPohyb() {
     bezi = !bezi;
     if (!bezi && leti) {
@@ -312,7 +321,7 @@
 
   <div class="blok__akce cesta__akce">
     {#if !posledni}
-      <button type="button" class="blok__tl blok__tl--hlavni" onclick={dopredu}>Další zastávka<span class="vizualne-skryte">: {dalsi?.nazev}</span></button>
+      <button type="button" class="blok__tl blok__tl--hlavni" onclick={tlacitkemDopredu}>Další zastávka<span class="vizualne-skryte">: {dalsi?.nazev}</span></button>
     {/if}
     <button type="button" class="blok__tl blok__tl--tiche" onclick={zpet} disabled={n === 0}>Zpět</button>
     {#if smiPohyb}

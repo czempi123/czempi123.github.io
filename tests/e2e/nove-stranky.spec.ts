@@ -124,13 +124,14 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   await expect(page.locator('.jinde')).toContainText('Šankara');
   await expect(page.getByRole('navigation', { name: 'Kam dál' })).toContainText('Období 4 · připravujeme');
   // S Augustinem v datech (celek 11, P7) má období lidi: Kam dál vede na Lidi a směry a do Mapy a času.
-  // Rok 410 leží i v okně období 2, proto adresa nese obdobi=3 (jinak by mapa otevřela Helenismus a Řím).
+  // Od celku 14 (P8) otevírá středověk Mapu a čas v roce 1190 s Averroem v Córdobě. Rok 1190 leží jen v okně
+  // období 3, proto adresa obdobi nenese (dřív rok 410 s Augustinem potřeboval obdobi=3, jinak by otevřel Helenismus a Řím).
   const kamDal3 = page.getByRole('navigation', { name: 'Kam dál' });
   await expect(kamDal3.getByRole('link')).toHaveCount(2);
-  await expect(kamDal3.getByRole('link', { name: /Mapa a čas/ })).toHaveAttribute('href', '/mapa/?rok=410&obdobi=3&osoba=augustin');
+  await expect(kamDal3.getByRole('link', { name: /Mapa a čas/ })).toHaveAttribute('href', '/mapa/?rok=1190&osoba=averroes');
   // S Augustinovým portrétem má období Lidi a směry a mapu stránky.
   await expect(page.locator('#lide-a-smery').getByRole('link', { name: /Augustin/ })).toHaveAttribute('href', '/osobnost/augustin/');
-  await expect(page.getByRole('link', { name: /Otevřít Mapu a čas v roce 410/ })).toHaveAttribute('href', '/mapa/?rok=410&obdobi=3&osoba=augustin');
+  await expect(page.getByRole('link', { name: /Otevřít Mapu a čas v roce 1190/ })).toHaveAttribute('href', '/mapa/?rok=1190&osoba=averroes');
 });
 
 test('křesťanství: Lidé v atlasu z pole nabozenstvi, Augustin odkazem na portrét; portrét vede zpět na křesťanství', async ({ page }) => {

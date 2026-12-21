@@ -92,6 +92,8 @@ for (const { sirka, vyska } of SIRKY) {
       await expect(poradi(blok)).toHaveText(`Zastávka ${POCET} z ${POCET}`);
       await expect(dalsi).toHaveCount(0);
       await expect(blok.getByRole('region', { name: 'Konec cesty' })).toContainText('Kterému z nich rozumíš nejvíc?');
+      // Tlačítko zmizelo, fokus nespadl na začátek stránky, ale je na Konci cesty (P8 celku 14).
+      await expect(blok.getByRole('region', { name: 'Konec cesty' })).toBeFocused();
       await axe(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
       await snimek(page, blok, `cesta-knihy-konec-${sirka}-${rezim}`);

@@ -45,6 +45,8 @@ const STRANKY: { cesta: string; nazev: string; nadpis: RegExp; preskocit?: strin
   { cesta: '/otazka/jak-spolu-mame-zit/', nazev: 'otazka-8', nadpis: /Jak spolu máme žít\?/, preskocit: 'otazka-jak-spolu-mame-zit' },
   { cesta: '/otazka/je-buh/', nazev: 'otazka-9', nadpis: /Je Bůh\?/, preskocit: 'otazka-je-buh' },
   { cesta: '/cesta/muze-rozum-dokazat-boha/', nazev: 'cesta-9', nadpis: /Může rozum dokázat Boha\?/ },
+  { cesta: '/cesta/co-kdyz-si-vira-a-rozum-odporuji/', nazev: 'cesta-36', nadpis: /Co když si víra a rozum odporují\?/ },
+  { cesta: '/smer/islamska-filozofie/', nazev: 'smer-falsafa', nadpis: /Islámská filozofie/ },
   { cesta: '/cesta/je-to-co-vidim-cela-skutecnost/', nazev: 'cesta-3', nadpis: /Je to, co vidím, celá skutečnost\?/ },
   { cesta: '/cesta/staci-vedet-co-je-spravne/', nazev: 'cesta-4', nadpis: /Stačí vědět, co je správné\?/ },
   { cesta: '/cesta/proc-se-bat-smrti/', nazev: 'cesta-8', nadpis: /Proč se bát smrti\?/ },
