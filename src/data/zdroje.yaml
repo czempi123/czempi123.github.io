@@ -5959,6 +5959,30 @@ citaty:
       podle: "anglický překlad M. Friedländera 1904 („Your absence has prompted me to compose this treatise for you and for those who are like you, however few they may be“)"
     zdroj: maimonides-pruvodce
 obrazky:
+  # Celek 14, P7a (21. 12. 2026): autor souhlasil se stažením na kartičce (Co rozhodnout po P6, bod 1). Zmenšeno na 1280 px.
+  # Averroes a Maimonides čekají na své profily v P7b.
+  - id: avicenna-kanon-wellcome
+    soubor: obrazky/avicenna-kanon-wellcome.jpg
+    popisek: "Zdobená první strana rukopisu Avicennova Kánonu medicíny, opsaného roku 1632."
+    autor: "Wellcome Collection"
+    instituce: "Londýn, L0016695"
+    licence: "CC BY 4.0"
+    url: "https://wellcomecollection.org/works/h75uetv2"
+    vyrez: "50% 30%"
+    vyrezNaSirku: "50% 28%"
+  - id: averroes-liber-de-herbis
+    soubor: obrazky/averroes-liber-de-herbis.jpg
+    popisek: "Vymyšlený rozhovor Averroa (vlevo) s Porfyriem. Kniha o bylinách Monfreda de Monte Imperiali, 14. století."
+    autor: "Monfredo de Monte Imperiali (Wikimedia Commons)"
+    licence: "volné dílo (Public Domain)"
+    url: "https://commons.wikimedia.org/wiki/File:AverroesAndPorphyry.JPG"
+  - id: maimonides-autograf-wellcome
+    soubor: obrazky/maimonides-autograf-wellcome.jpg
+    popisek: "Strana Maimonidova Výkladu Mišny psaná jeho vlastní rukou (fotografie z roku 1940)."
+    autor: "Wellcome Collection"
+    instituce: "Londýn, M0006562 (rukopis Sassoon 73)"
+    licence: "CC BY 4.0"
+    url: "https://wellcomecollection.org/works/ny43jwm4"
   # Celek 13, P8 (14. 12. 2026): autor souhlasil se stažením (Co rozhodnout po P6, bod 1). Met Open Access, CC0, ověřeno v API.
   - id: tomas-met
     soubor: obrazky/tomas-akvinsky-met.jpg
