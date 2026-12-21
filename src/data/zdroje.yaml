@@ -5960,7 +5960,7 @@ citaty:
     zdroj: maimonides-pruvodce
 obrazky:
   # Celek 14, P7a (21. 12. 2026): autor souhlasil se stažením na kartičce (Co rozhodnout po P6, bod 1). Zmenšeno na 1280 px.
-  # Averroes a Maimonides čekají na své profily v P7b.
+  # Averroes a Maimonides v hlavičkách profilů od P7b (výřez Averroa: vlevo, Porfyrios zůstane mimo úzkou desku).
   - id: avicenna-kanon-wellcome
     soubor: obrazky/avicenna-kanon-wellcome.jpg
     popisek: "Zdobená první strana rukopisu Avicennova Kánonu medicíny, opsaného roku 1632."
@@ -5976,6 +5976,8 @@ obrazky:
     autor: "Monfredo de Monte Imperiali (Wikimedia Commons)"
     licence: "volné dílo (Public Domain)"
     url: "https://commons.wikimedia.org/wiki/File:AverroesAndPorphyry.JPG"
+    vyrez: "16% 30%"
+    vyrezNaSirku: "30% 35%"
   - id: maimonides-autograf-wellcome
     soubor: obrazky/maimonides-autograf-wellcome.jpg
     popisek: "Strana Maimonidova Výkladu Mišny psaná jeho vlastní rukou (fotografie z roku 1940)."

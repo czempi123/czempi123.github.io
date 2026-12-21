@@ -8,6 +8,7 @@
 // Jméno člověka, který má vlastní stránku, je odkaz na ni (adresaStranekOsob: Hipparchia vede na společný profil, medailonek na /osobnost/<id>/);
 // lidé bez stránky a osoby, o kterých stránka je, zůstávají prostým textem.
 // Použití v MDX: <DobaALide osoba={props.osoba} dalsi={props.dalsi}> úvodní věty </DobaALide>
+// Volitelně druhy="<id>": výchozí druhý člověk Dvou životů, když ho pravidla z dat nevyberou (DvaZivoty.astro).
 import type { TOsoba, TVztah } from '../../lib/schema';
 import { ODDILY } from '../../lib/oddily';
 import { adresaStranekOsob } from '../../lib/stranky-osob';
@@ -24,8 +25,8 @@ import { zapisAdresu } from '../../lib/adresa-mapy';
 import { data } from '../../lib/data';
 import { nezlomitelne } from '../../lib/sazba.js';
 
-interface Props { osoba: TOsoba; dalsi?: TOsoba[] }
-const { osoba, dalsi = [] } = Astro.props;
+interface Props { osoba: TOsoba; dalsi?: TOsoba[]; druhy?: string }
+const { osoba, dalsi = [], druhy } = Astro.props;
 // Pod mini mapou odkaz „Přehrát život na mapě“ u lidí se zastávkami (aspoň dvě místa): Mapa a čas v roce narození,
 // karta otevřená a fokus na Přehrát; samo se nic nespustí (interaktivita-v2, K2). Ve společném profilu za osobu stránky.
 const rokNarozeni = maZastavky(osoba) ? zivotOsoby(osoba)?.od : undefined;
@@ -71,7 +72,7 @@ const TYP_CARY: Record<TVztah['typ'], string> = { ucitel: 'plna', 'znali-se': 't
       <MiniOsa osoba={osoba} dalsi={dalsi} />
       <div class="doba__dva">
         <h3 class="t-ovladani-l">Dva životy</h3>
-        <DvaZivoty osoba={osoba} dalsi={dalsi} />
+        <DvaZivoty osoba={osoba} dalsi={dalsi} druhy={druhy} />
       </div>
     </div>
     <div class="doba__mapa">

@@ -1,0 +1,162 @@
+---
+osoba: averroes
+nadtitulek: Soudce, který vykládal Aristotela · Averroův profil
+titulek: Averroes
+pointa: Muž, který se bál přiznat, že čte filozofy.
+myslenka: "Averroes tvrdil, že dvě pravdy se nemohou přít: když Korán a důkaz zdánlivě mluví proti sobě, je třeba text číst znovu. A kdo popírá příčiny, popírá i rozum."
+citat: averroes-fasl-voda
+# Podklad: docs/podklady/celek-14.md › a (chalífova otázka a úkol vyložit Aristotela podle al-Marrákušího, Fagnan
+# s. 209–210; spálené knihy s. 265–267; Tvrzení 1–16), celek-14-navrh.md › l (profil) a o (čtení očima věřících).
+# Chalífova otázka jen krátce: celou ji nese cesta 36 (P8, odkaz do Kam dál přidá P8). Citát averroes-fasl-10
+# („Pravda neodporuje pravdě“) tu není: v celku ho nese cesta a hlas na otázce 7. Důvod pádu z přízně se neuvádí
+# (prameny se rozcházejí, podklady › Rozpory). Bavlna a oheň jen jednou větou: Spor o příčinách nese cesta.
+# Nálada stránky ne (autor 8. 12. 2026). Dva životy s Maimonidem (DobaALide druhy), Tipni si s Aristotelem.
+kapitoly:
+  - cislo: "01"
+    kotva: vylozit-aristotela
+    nazev: Vyložit Aristotela
+    stav: hotovo
+    misto: sevilla
+    rok: 1169
+    priblizne: true
+  - cislo: "02"
+    kotva: knihy-v-ohni
+    nazev: Knihy v ohni
+    stav: hotovo
+    misto: lucena
+    rok: 1195
+    priblizne: true
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { TipniSi, Volba, Odkryj } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+Averroes sám později vyprávěl, jak poprvé stál před chalífou Abú Jakúbem Júsufem. Chalífa se zeptal na jeho jméno a rod a hned potom, co si filozofové myslí o nebi. Je věčné, nebo mělo počátek?
+
+Averroes se vyděsil. Zapíral, že by se kdy filozofií zabýval.
+
+Chalífa poznal, že se bojí, a začal o té otázce mluvit sám. Znal Aristotela i Platóna a věděl, co proti nim namítají muslimští teologové. Averroes jen žasl.
+
+Odcházel s dary. Proč se ale vůbec bál přiznat, že čte filozofy? Smí je číst každý, nebo jsou pro víru nebezpeční? Averroes na to později odpověděl obrazem žíznivého člověka:
+
+</div>
+
+<div class="ctenarsky"><Citat id="averroes-fasl-voda" velky /></div>
+
+<Kapitola cislo="01" kotva="vylozit-aristotela" nazev="Vyložit Aristotela">
+  <Fragment slot="titulek">Tři výklady jedné <em>knihy.</em></Fragment>
+
+Averroes pocházel z rodiny soudců. Jeho dědeček, který se jmenoval stejně, byl v Córdobě slavný soudce a znalec práva. Averroes se vyznal v právu i v lékařství a kolem roku 1169 začal soudit v Seville.
+
+Pak si ho zavolal starší přítel, který ho tenkrát u chalífy chválil. Měl od vládce úkol, na který se cítil starý a moc zaměstnaný. Ať se do toho pustí Averroes.
+
+<Volba id="averroes-tri-vyklady" />
+
+Krátké shrnutí, výklad vlastními slovy a velký komentář: kdo chtěl, mohl začít zlehka a jít pořád hlouběji.
+
+Asi dvacet let po jeho smrti začali jeho výklady překládat do latiny. V latinské Evropě mu pak říkali prostě Komentátor.
+
+Muž, který se bál přiznat, že čte filozofy, se stal jejich nejslavnějším vykladačem.
+</Kapitola>
+
+<Kapitola cislo="02" kotva="knihy-v-ohni" nazev="Knihy v ohni">
+  <Fragment slot="titulek">Voda, kterou <em>zakázali.</em></Fragment>
+
+Chalífu Abú Jakúba vystřídal jeho syn. Averroes byl dál dvorním lékařem a v Córdobě vrchním soudcem. Na sklonku života ale u nového vládce upadl v nemilost.
+
+Vypráví se, že ho vládce před shromážděnými hodnostáři v Córdobě potupně vykázal. Do všech provincií pak šel rozkaz pálit filozofické knihy. Pár věd ale rozkaz výslovně ušetřil.
+
+<Odkryj
+  id="averroes-co-nespalit"
+  otazka="Vládce dá spálit filozofické knihy. Lékařství, počty a část hvězdářství ale nechá. Proč asi zrovna tyhle?"
+  tlacitko="Co v rozkazu stálo"
+  filozof="averroes"
+  modelove={[
+    { text: 'Protože jsou užitečné a nikomu neublíží.', komentar: 'Užitečnost je dobrý odhad, lékaře potřebuje i vládce. Proč by ale počty byly bezpečnější než logika? Zkus říct, k čemu by je vládce potřeboval.' },
+    { text: 'Protože jim nerozuměl, tak je radši nechal.', komentar: 'Jenže rozkaz rozlišoval docela přesně, dokonce i uvnitř hvězdářství. Co musela věda umět, aby ji potřeboval i ten, kdo filozofii zakazuje?' },
+  ]}
+  sebekontrola={[
+    'Napsal jsem, podle čeho mohl vládce knihy rozdělit.',
+    'Vím, kterou z těch knih bych do ohně nedal já.',
+  ]}
+>
+
+Lékařství zůstalo, aby se dalo léčit. Počty a hvězdářství zůstaly jen v té míře, kolik jich bylo třeba k určení času modliteb a směru k Mekce.
+
+Zůstalo tedy, co sloužilo zdraví a modlitbě. Do ohně šlo všechno ostatní, co filozofové napsali.
+
+</Odkryj>
+
+Averroes sám musel do vyhnanství v Luceně, malém městě jihovýchodně od Córdoby. Proti takovým zákazům kdysi psal: kvůli těm, kdo se zadusí, se nesmí vzít voda všem ostatním.
+
+Za dva roky si ho vládce zavolal zpátky do Marrákeše. Vypráví se, že rozkaz o knihách odvolal a Averroovi odpustil. Averroes přijel a roku 1198 v Marrákeši zemřel.
+
+*Dá se zakázat otázka, když ji už někdo jednou položil?*
+</Kapitola>
+
+<div class="ctenarsky"><TipniSi id="averroes-tipni-aristoteles" /></div>
+
+<DobaALide osoba={props.osoba} druhy="maimonides">
+
+Narodil se roku 1126 v Córdobě. Soudil v Seville a v Córdobě a léčil vládce v Marrákeši. Po vyhnanství v Luceně zemřel roku 1198 v Marrákeši. Maimonides, o něco mladší rodák z téže Córdoby, četl jeho knihy až v Egyptě.
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Víra a rozum">
+    <Fragment slot="titulek">Dvě pravdy se nemohou <em>přít.</em></Fragment>
+
+Představ si, že kniha, které věříš, říká jedno, a důkaz, který jsi sám prověřil, říká opak. Jedno z toho musí ustoupit. Které?
+
+<MojeStanovisko client:visible id="averroes-dve-pravdy" otazka="Kniha, které věříš, a důkaz, který jsi sám prověřil, si odporují. Čemu dáš přednost a proč?" odkaz="/osobnost/averroes/#myslenky" />
+
+Averroes byl muslim a soudce a Korán bral vážně. Přesto tvrdil, že k takové volbě dojít nemusí. Co je pravda, nemůže odporovat jiné pravdě. Když tedy zjevný smysl Koránu stojí proti důkazu, je potřeba text číst znovu.
+
+Arabština zná obrazná vyjádření a kdo jazyk dobře umí, pozná, kdy slovo míní víc, než říká doslova. Náboženský zákon podle Averroa k filozofii dokonce vyzývá.
+
+*Kdo ale rozhodne, co je opravdu důkaz? A co když se ukáže, že důkaz byl špatný?*
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Poznání">
+    <Fragment slot="titulek">Kdo popírá příčiny, přijde o <em>rozum.</em></Fragment>
+
+Teolog al-Ghazálí, sám zdatný logik, vyčítal filozofům v knize Nesoudržnost filozofů, že tvrdí víc, než umějí dokázat. Třeba o příčinách. Že oheň pálí, prý nevidíme. Vidíme jen, že bavlna shoří, když se jí oheň dotkne.
+
+Averroes mu odpověděl knihou Nesoudržnost Nesoudržnosti. Al-Ghazálího text v ní cituje kus po kusu a na každý odpovídá. Než si přečteš jeho odpověď, zkus to sám:
+
+<MojeStanovisko client:visible id="averroes-pricina" otazka="Lékař ti řekne, že máš horečku, ale neřekne proč. Víš teď o své nemoci něco? Napiš, kdy podle tebe něčemu opravdu rozumíš." odkaz="/osobnost/averroes/#myslenky" />
+
+Averroes začal tím, co vlastně znamená něčemu rozumět. Podle něj znát příčinu. Co tedy ztratí ten, kdo příčiny popírá? Averroes to řekl jednou větou:
+
+<Citat id="averroes-tt-pricina" />
+
+Přijde i o jistotu, že vůbec něco ví. Včetně toho, co sám tvrdí.
+
+*Stačí ti vědět, že bavlna pokaždé shořela? Nebo chceš vědět proč?*
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="averroes-dva-zdroje-zit" nazev="Čtu to dobře?" odkaz="/osobnost/averroes/#zkus-to-zit">
+
+Tenhle týden si všímej, kdy ti dva zdroje řeknou opak: dvě videa, učebnice a článek, dva weby. Než jednomu dáš za pravdu, zkus Averroův tah a přečti oba znovu: neznamená některé slovo něco jiného, než sis myslel? Totéž zkus, až dva kamarádi vyprávějí tutéž příhodu každý jinak. Na konci týdne si zapiš, kolikrát se rozpor rozplynul a co z toho fungovalo i mezi lidmi.
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/otazka/jak-poznam-pravdu/', nadtitulek: 'Velká otázka 7', text: 'Jak poznám, co je pravda?' },
+  { href: '/osobnost/maimonides/', nadtitulek: 'Profil', text: 'Maimonides: z téže Córdoby až do Egypta' },
+  { href: '/osobnost/al-ghazali/', nadtitulek: 'Medailonek', text: 'al-Ghazálí: proč filozofům nevěřil' },
+  { href: '/osobnost/aristoteles/', nadtitulek: 'Portrét', text: 'Aristotelés: knihy, které Averroes vykládal' },
+  { href: '/osobnost/avicenna/', nadtitulek: 'Profil', text: 'Avicenna: lékař, který četl Metafyziku čtyřicetkrát' },
+  { href: '/nabozenstvi/islam/', nadtitulek: 'Náboženství', text: 'Islám' },
+  { href: '/obdobi/stredovek/', nadtitulek: 'Období 3', text: 'Středověk' },
+]} />

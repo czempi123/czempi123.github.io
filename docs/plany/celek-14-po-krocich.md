@@ -1,6 +1,6 @@
-# Celek 14: záznamy hotových kroků P6, P6N a K1
+# Celek 14: záznamy hotových kroků P6, P6N, K1, K2, Sloučení a P7a
 
-Přesunuto z `docs/plany/celek-14.md` při Sloučení (15. 12. 2026) a Po K2 při P7a (18. 12. 2026), aby plán zůstal pod 35 kB. P7a z nich čte Na později (Po P6N), Nad čím jsem váhal (Po P6) a Po K1 (kdo → osoba v Cestě knihy).
+Přesunuto z `docs/plany/celek-14.md` při Sloučení (15. 12. 2026), Po K2 při P7a (18. 12. 2026), Po Sloučení a Po P7a při P7b (21. 12. 2026), aby plán zůstal pod 35 kB. P8 z nich čte Po K1 (zastávky k ověření), Po K2 a Po P7a.
 
 ## Po P6 (12. 12. 2026)
 
@@ -58,3 +58,39 @@ Přesunuto z `docs/plany/celek-14.md` při Sloučení (15. 12. 2026) a Po K2 př
 **Dodatek 13. 12. 2026: tón na konci.** Autor upozornil, že se zavřenýma očima student odpočet nevidí. Na konci minuty proto zazní tichý tón: dva měkké údery jako miska, skládané v prohlížeči přes Web Audio (`src/lib/ton.ts`, žádný soubor ani nic zvenku). Zvuk se připraví při klepnutí na Začít minutu, jinak by ho Safari nepustil. Kde to telefon umí, krátce zavibruje. Pokyn teď končí větou „Až uslyšíš tichý tón, otevři oči.“ Ruční zastavení ani načtení stránky nezvoní (test počítá spuštěné tóny). Na iPhonu s přepínačem ztlumení tón neuslyší; vibrace tam prohlížeč nedovolí.
 
 **Co šlo jinak.** Délka minuty je vlastnost bloku (`delka`), takže by šla i půlminuta pro hodinu ve třídě; v pokusu zůstane minuta.
+
+## Po Sloučení (15. 12. 2026)
+
+**Hotovo.** Hlavní větev po uzavření celku 13 (`0dacf10`, v ní celky 12 a 13) sloučena do `celek-14`. Tomáš je v datech, stránka otázky 9, Článek, Dialog, Břitva i Kolo Štěstěny jsou v dílně vedle Cesty knihy a Minuty. Po P6, Po P6N a Po K1 přesunuty do `docs/plany/celek-14-po-krocich.md`, aby plán zůstal pod 35 kB.
+
+**Konflikty a jak jsem je vyřešil.**
+- `src/components/bloky/index.ts` (komentář s importy) a `src/pages/dilna/bloky/index.mdx` (import): seznam z hlavní větve a k němu `CestaKnihy, Minuta`.
+- `src/lib/bloky-schema.ts`: schémata `BlokClanek` a `BlokDialog` z hlavní větve, v unionu `Blok` navíc `BlokCestaKnihy`. `tests/data/bloky.test.ts`: seznam druhů s `cesta-knihy`, `clanek` i `dialog`.
+- `src/data/mista.yaml` se sloučil bez konfliktu, ale s dvojí `pariz` (K1 i celek 13 P7a, řádky shodné). Nechal jsem řádek celku 14 u Cesty knihy, řádek celku 13 smazal; id je stejné, odkazy přepisovat netřeba. `bagdad` a `cordoba` celek 13 nepřidal.
+- `src/data/zdroje.yaml`: `sep-anselm` z hlavní větve (novější ověření 13. 12.), za ním prameny Cesty knihy z K1. `udalosti.yaml` se sloučil sám, dvojí id žádné.
+- `tests/e2e/nove-stranky.spec.ts`: kotev středověku je 14 (8 + 2 celek 12 + 3 celek 13 + hidžra).
+- `docs/rozhodnuti.md`: záznamy obou stran podle data (Tomáš 14. 12., pak K2 a K1 celku 14, pak Břitva celku 13). `docs/plany/stredovek.md`: řádek celku 13 z hlavní větve, u celku 14 stav po Sloučení.
+
+**Testy.** `npm run build` čisté, `astro check` 0 chyb, vitest 2000 z 2000. Playwright po třetinách na portu 4371 (souběžně běželo Sloučení 1 celku 15): 1088 z 1093. Pět pádů bylo jen časování pod zátěží a samotné prošly: `sloz-argument.spec.ts:329` (animace karty v okně 200 ms), `cesta.spec.ts:49` cesta2 1440 px (hydratace nestihla 15 s) a tři testy `minuta.spec.ts` (odpočet o pár sekund napřed, oblouk 74 místo 75). Sloučení žádný z nich nemění. Referenční snímek `video-390-den`, který od K1 padal, teď prošel.
+
+## Po P7a (18. 12. 2026)
+
+**Hotovo.**
+- **Data.** Pět lidí v `lide.yaml`: Avicenna, Averroes a Maimonides jako profily, al-Fárábí a al-Ghazálí s `medailonek: true`; všichni s tradicí, náboženstvím (islám, judaismus) a linií víra a rozum. Devět nových míst v `mista.yaml` (Afšana, Hamadán, Isfahán, Tús, Damašek, Sevilla, Lucena, Marrákeš, Fez). Deset vztahů se zdrojem ve `vztahy.yaml`, mezi nimi Avicenna → Tomáš (vliv textem: rozum nejdřív pozná jsoucí) a Tomáš → Maimonides (polemika, Summa I, q. 13, a. 2). Sedm nových pramenů a čtrnáct citátů v `zdroje.yaml` (převody vlastní z anglických překladů, u každého o čem), čtyři události v `udalosti.yaml` (odchod al-Ghazálího z Bagdádu 1095, chalífova otázka asi 1169, Průvodce zbloudilých asi 1190, vyhnanství Averroa 1195 až 1197).
+- **Stránky.** Profil Avicenny (`osobnosti/avicenna.mdx`): kapitoly Za čtyři dirhamy (Buchara, al-Fárábího knížka) a Od dvora ke dvoru (Hamadán, Kánon), Kdo žil dřív? Avicenna × Anselm, myšlenky Člověk, který nic necítí (odkaz na pokus) a Něco, co nepotřebuje žádné proč (nutně jsoucí, al-Ghazálí jen „je podle něj nevěřící a odpadlík“), Zkus to žít Jeden večer. Medailonky al-Ghazálího a al-Fárábího z dat. Pokus `/pokus/letajici-clovek/`: Příběh v Hamadánu, citát Kniha duše I, 1, Minuta ve vzduchu a hned Volba `pokus-letajici-co-jsi-vedel` s otázkou z Po K2, hlas Avicenny.
+- **Islám a judaismus.** Islám: Bagdád a Córdoba v místech, v oddílu Odchod do Medíny věta o židovských kmenech (bod 8; zdroj Britannica Hijrah, ověřeno 15. 12.). Judaismus: Córdoba v místech. S ní se mapka zmenší a Javne se na 390 px dotkne shluku Jeruzalém a Alexandrie (čitelné, test teď počítá překryv až přes 1 px); Fustát by tam byl čtvrtý popisek, a tak zůstává jen v textu.
+- **Napojení.** Cesta knihy: `osoba` místo `kdo` u Avicenny, al-Ghazálího, Averroa a Maimonida. `vyrez-obdobi.test.ts` bere souřadnice jen z `mista.yaml`. `tvaryJmena` (`src/lib/pojmy.ts`) skloňuje jména na -ího (al-Fárábího, al-Fárábímu, al-Fárábím). Test mini mapy hlídá i Avicennu, al-Ghazálího a al-Fárábího.
+
+**Testy.** Po datech (bez stránek): build, kontrola typů 0 chyb, vitest 2008 z 2008, Playwright 1042 z 1042. S novými stránkami: build, kontrola typů 0 chyb, vitest 2011 z 2011, Playwright po třetinách na portu 4374 1112 z 1115. Samotné: `spor-reflexe.spec.ts:77` (pole o pár px pod lištou, známé časování) po novém buildu 6× prošel, `celek13-profily.spec.ts:93` 4× prošel; referenční snímek `video-390-den` je na Macu o 1 px vyšší (jako po K1), P7a se ho netýká. Snímky čtyř stránek a obou tradic na 390 a 1440 px ve světlém i tmavém režimu (`Claude outputs/c14-p7a/snimky/`, mimo git).
+
+**Nad čím jsem váhal.**
+- **Afšana a Buchara** (bod 6) se v mini mapě Avicenny nepřekrývají, zůstávají zvlášť.
+- **Jeruzalém u al-Ghazálího.** Na 390 px se jeho popisek tloukl s Bagdádem. Pobyt asi 1096 je v SEP jen zastávka na cestě; odchod nese Damašek, a tak jsem Jeruzalém z jeho míst vypustil. U Maimonida Jeruzalém zůstává (P7b ho ohlídá testem mini mapy).
+- **Atributy.** Avicenna lampa (četl a psal v noci, autobiografie), Averroes váhy (soudce), Maimonides loď (Průvodce I, 60: k pravdě o lodi se blížíš tím, co popřeš), al-Fárábí klíč (k Metafyzice). Lampa, váhy a loď jsou ikony, které už nesou Diogenés, Aristotelés a Aristippos; autor 18. 12. 2026: nechat. al-Ghazálí atribut nemá: pohár by mluvil o pití, ne o sklenici z Vysvobození.
+- **al-Fárábí** má jako proč ctnostnou obec a hudbu; vazbu na Avicennu nese atribut a vztah, aby se věta neopakovala.
+- **Descartes** v pokusu není: srovnání s cogito podklady neověřily.
+- **Odkaz z judaismu na Maimonida** až v P7b, jeho stránka zatím není. Minuta zůstává i v dílně jako ukázka bloku.
+
+**Obrázky** (bod 1, autor 21. 12. 2026 na kartičce: ano, všechny tři): v `public/obrazky/` zmenšené na 1280 px a v `zdroje.yaml` › obrazky. Avicenna má v hlavičce první stranu Kánonu z roku 1632 (Wellcome, CC BY 4.0); Averroes z Knihy o bylinách Monfreda de Monte Imperiali (Commons, volné dílo) a autograf Maimonidova Výkladu Mišny (Wellcome, CC BY 4.0) čekají na profily v P7b. Že je rukopis Kánonu z Isfahánu, katalog Wellcome neříká, v popisku proto není.
+
+**Co šlo jinak.** Kdo žil dřív? mohl stavět Avicennu proti al-Ghazálímu; Anselm víc překvapí: žil na druhém konci světa a jejich životy se o pár let potkaly.

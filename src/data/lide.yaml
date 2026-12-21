@@ -1272,7 +1272,8 @@
   kdo: Lékař a soudce z Córdoby, kterému chalífa svěřil vyložit Aristotelovy knihy tak, aby jim rozuměl každý.
   proc: Tvrdil, že pravda neodporuje pravdě, a v latinské Evropě mu říkali prostě Komentátor.
   atribut: { ikona: scales, nazev: váhy, proc: "Byl soudcem v Seville a v Córdobě jako jeho otec a dědeček.", zdroj: sep-ibn-rushd }
-  zdroje: [sep-ibn-rushd, marrakusi-mudzib, averroes-fasl]
+  obrazek: averroes-liber-de-herbis
+  zdroje: [sep-ibn-rushd, marrakusi-mudzib, averroes-fasl, averroes-tahafut]
 
 - id: maimonides
   jmeno: Maimonides
@@ -1294,4 +1295,5 @@
   kdo: Rabín a lékař z Córdoby, který před pronásledováním odešel přes Fez do Egypta.
   proc: Napsal Průvodce zbloudilých pro žáka, kterého trápilo, jak spojit víru a filozofii.
   atribut: { ikona: ship, nazev: loď, proc: "Ukázal na lodi, jak se k pravdě blížit tím, co o věci popřeme.", zdroj: maimonides-pruvodce }
+  obrazek: maimonides-autograf-wellcome
   zdroje: [sep-maimonides, maimonides-pruvodce]

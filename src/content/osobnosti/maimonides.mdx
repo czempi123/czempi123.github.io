@@ -1,0 +1,152 @@
+---
+osoba: maimonides
+nadtitulek: Lékař, který psal knihu jednomu žákovi · Maimonidův profil
+titulek: Maimonides
+pointa: Muž, který o Bohu říkal jen to, čím není.
+myslenka: "Maimonides učil, že o Bohu poctivě víme jen to, čím není. A věčnost světa by přijal, kdyby ji někdo dokázal; dokázaná ale podle něj není."
+citat: pruvodce-dopis
+# Podklad: docs/podklady/celek-14.md › c (úvodní dopis žákovi Josefovi, loď z deseti záporů I, 60, mlčení I, 59,
+# věčnost světa II, 25; Tvrzení 1–12 podle SEP a Friedländerova úvodu), celek-14-navrh.md › l (profil, Kde to bylo?)
+# a o (čtení očima židovského studenta: o nuceném obrácení rodiny jen „odešla“). Že Averroa četl až kolem roku 1190
+# a chválil ho: SEP Ibn Rushd 9.2 a Friedländer (vztah averroes → maimonides, zdroj sep-ibn-rushd). Dva životy s Averroem
+# vybírají pravidla z dat sama (četl ho). Akko jen v textu (není v mista.yaml). Nálada stránky ne (autor 8. 12. 2026).
+kapitoly:
+  - cislo: "01"
+    kotva: na-vybranou
+    nazev: Na vybranou
+    stav: hotovo
+    misto: cordoba
+    rok: 1148
+  - cislo: "02"
+    kotva: lekar-ve-fustatu
+    nazev: Lékař ve Fustátu
+    stav: hotovo
+    misto: fustat
+    rok: 1190
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { KdeToBylo, Odkryj } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+Maimonides měl žáka jménem Josef, který za ním přišel z daleka. Prošli spolu hvězdářství, matematiku a logiku. Maimonides přitom viděl, že je Josef zmatený: co četl u proroků, se mu nedařilo srovnat s tím, co ho učila filozofie.
+
+Pak se rozešli. Co uděláš, když tvůj žák odejde a ty víš, že tápe? Maimonides mu začal psát knihu a posílal mu ji po kapitolách. Hned na začátek napsal, proč:
+
+</div>
+
+<div class="ctenarsky"><Citat id="pruvodce-dopis" velky /></div>
+
+<Kapitola cislo="01" kotva="na-vybranou" nazev="Na vybranou">
+  <Fragment slot="titulek">Odejít, přestoupit, nebo <em>zemřít.</em></Fragment>
+
+Maimonides se narodil v Córdobě. Bylo mu asi deset, když město dobyli almohadští vládci. Židům a křesťanům dali na vybranou: přestoupit k islámu, odejít, nebo zemřít.
+
+Maimonidova rodina odešla a dlouho putovala.
+
+<KdeToBylo id="maimonides-kde-fez" />
+
+Z marockého Fezu, kde rodina žila pět let, se Maimonides roku 1165 plavil lodí do Akka a odtud došel do Jeruzaléma a Hebronu. O rok později byl v Egyptě a usadil se ve Fustátu, ve městě, které je dnes součástí Káhiry.
+
+Zůstal tam až do smrti, skoro čtyřicet let.
+</Kapitola>
+
+<Kapitola cislo="02" kotva="lekar-ve-fustatu" nazev="Lékař ve Fustátu">
+  <Fragment slot="titulek">Předsíň plná <em>lidí.</em></Fragment>
+
+Ve Fustátu se Maimonides živil jako lékař. Vezír egyptského vládce ho vzal mezi své lékaře.
+
+V jednom dopise popsal, jak vypadal jeho den. Každé ráno jezdil ke dvoru do Káhiry a vracel se až odpoledne, hladový. Doma na něj čekala předsíň plná lidí, kteří chtěli, aby je vyšetřil.
+
+Přesto psal. Nejdřív Mišne tora, velkou knihu o židovském zákoně. Pak Průvodce zbloudilých, dopisy pro Josefa, které roku 1190 dokončil.
+
+V těch letech se k němu dostaly výklady Aristotela od Averroa, muslimského soudce z jeho rodné Córdoby. Maimonides je četl a chválil. Osobně se ti dva nikdy nepotkali.
+
+Maimonides zemřel ve Fustátu roku 1204.
+
+*Komu bys napsal knihu ty, a o čem?*
+</Kapitola>
+
+<DobaALide osoba={props.osoba}>
+
+Narodil se kolem roku 1138 v Córdobě. Přes Fez a Palestinu došel do Egypta a ve Fustátu roku 1204 zemřel. Averroes, o něco starší rodák z téže Córdoby, mezitím soudil a léčil ve službách almohadských vládců, před kterými Maimonidova rodina odešla.
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Bůh">
+    <Fragment slot="titulek">O Bohu jen to, čím <em>není.</em></Fragment>
+
+Lidé o Bohu říkají, že je dobrý, moudrý, mocný. Stejná slova ale říkají i o lidech. Hodí se na Boha stejně?
+
+Maimonides tvrdil, že pravdivé jsou o něm jen věty, které něco popírají. Jak se ale dá něco poznat jen ze záporů?
+
+<Odkryj
+  id="maimonides-lod"
+  otazka="Kamarád neví, co je loď. Smíš mu o ní říkat jen to, čím není. Jak blízko se k ní dostane?"
+  tlacitko="Co na to Maimonides"
+  filozof="maimonides"
+  modelove={[
+    { text: 'Nijak. Ze záporů se nedá nic poznat.', komentar: 'Jeden zápor opravdu skoro nic neřekne. Co když jich bude deset za sebou a každý vyloučí kus světa?' },
+    { text: 'Když budu mít štěstí, uhodne to.', komentar: 'Se štěstím to nemá moc společného. Každý zápor zúží místo, kde loď hledat. Který by ti pomohl nejvíc?' },
+  ]}
+  sebekontrola={[
+    'Napsal jsem aspoň tři zápory, které by kamarádovi pomohly.',
+    'Umím říct, co by mu ze záporů pořád chybělo.',
+  ]}
+>
+
+Maimonides v Průvodci popisuje člověka, který ví jen to, že loď existuje. Pak se dozví, že to není vlastnost žádné věci. Že to není nerost. Že to není rostlina. Kdo takhle dojde k desátému záporu, ví o lodi skoro tolik jako ten, kdo ji zná.
+
+Tak se podle Maimonida blížíme i k Bohu. S každým záporem, který dokážeme, víme o něm víc.
+
+</Odkryj>
+
+Stejně opatrný byl i s chválou. Každé slovo, kterým lidé Boha chválí, v sobě podle něj nese něco, co se na Boha nehodí. Co tedy zbývá tomu, kdo chce o Bohu říct jen pravdu?
+
+<Citat id="pruvodce-i-59" />
+
+*Dá se milovat někoho, o kom víš jen to, čím není?*
+
+<MojeStanovisko client:visible id="maimonides-zapory" otazka="Dá se o něčem mluvit poctivě jen tím, čím to není? Napiš příklad, kde to podle tebe funguje, nebo kde ne." odkaz="/osobnost/maimonides/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Víra a rozum">
+    <Fragment slot="titulek">Kdyby to Aristotelés <em>dokázal.</em></Fragment>
+
+Aristotelés učil, že svět je věčný a nikdy nezačal. Tóra začíná stvořením. Maimonides četl obojí a obojí bral vážně. Než uvidíš, jak to rozsoudil, zkus to na sobě:
+
+<MojeStanovisko client:visible id="maimonides-dukaz" otazka="Vzpomeň si na názor, na kterém ti hodně záleží. Co by se muselo stát, abys ho změnil? Napiš, jaký důkaz by to musel být." odkaz="/osobnost/maimonides/#myslenky" />
+
+Maimonides věděl, že Písmo se dá číst obrazně. Tam, kde Bible mluví, jako by Bůh měl tělo, sám učil, že tělo nemá. Stejně snadno mohl obrazně vyložit i příběh o stvoření. Proč to neudělal?
+
+<Citat id="pruvodce-ii-25" />
+
+Kdyby věčnost světa někdo dokázal, Maimonides by Písmo vyložil jinak. Rozhodnout musí důkaz. A ten podle něj Aristotelés nemá.
+
+*Je poctivé věřit tomu, co se nedá dokázat, dokud nikdo nedokáže opak?*
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="maimonides-zapory-zit" nazev="Čím to není" odkaz="/osobnost/maimonides/#zkus-to-zit">
+
+Tenhle týden si zahraj s kamarády hru na zápory. Jeden si myslí nějakou věc a ostatním smí říkat jen to, čím není. Počítejte, kolik záporů je potřeba, než ji někdo uhodne. Pak zkus totéž se slovem, které se těžko vysvětluje, třeba odvaha nebo přátelství, a zapiš si, co z té hry fungovalo i u něj.
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/otazka/je-buh/', nadtitulek: 'Velká otázka 9', text: 'Je Bůh?' },
+  { href: '/osobnost/averroes/', nadtitulek: 'Profil', text: 'Averroes: soudce, který vykládal Aristotela' },
+  { href: '/osobnost/tomas-akvinsky/', nadtitulek: 'Portrét', text: 'Tomáš Akvinský: proč s Maimonidem nesouhlasil' },
+  { href: '/osobnost/aristoteles/', nadtitulek: 'Portrét', text: 'Aristotelés: svět, který nikdy nezačal' },
+  { href: '/nabozenstvi/judaismus/', nadtitulek: 'Náboženství', text: 'Judaismus' },
+  { href: '/obdobi/stredovek/', nadtitulek: 'Období 3', text: 'Středověk' },
+]} />

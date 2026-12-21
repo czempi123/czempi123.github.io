@@ -23,6 +23,8 @@ const STRANKY: { cesta: string; nazev: string; nadpis: RegExp; preskocit?: strin
   { cesta: '/osobnost/ockham/', nazev: 'ockham', nadpis: /Vilém Ockham/ },
   { cesta: '/osobnost/tomas-akvinsky/', nazev: 'tomas-akvinsky', nadpis: /Tomáš Akvinský/ },
   { cesta: '/osobnost/avicenna/', nazev: 'avicenna', nadpis: /Avicenna/ },
+  { cesta: '/osobnost/averroes/', nazev: 'averroes', nadpis: /Averroes/ },
+  { cesta: '/osobnost/maimonides/', nazev: 'maimonides', nadpis: /Maimonides/ },
   { cesta: '/osobnost/al-ghazali/', nazev: 'al-ghazali', nadpis: /al-Ghazálí/ },
   { cesta: '/osobnost/al-farabi/', nazev: 'al-farabi', nadpis: /al-Fárábí/ },
   { cesta: '/pokus/letajici-clovek/', nazev: 'pokus-letajici-clovek', nadpis: /Létající člověk/ },

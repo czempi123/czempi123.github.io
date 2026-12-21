@@ -6,6 +6,15 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 21. 12. 2026: Profily Averroa a Maimonida (celek 14, P7b)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Dva životy berou volitelné `druhy` (výchozí druhý člověk ručně); Averroes ho má nastavené na Maimonida | Pravidla `vychoziDvojice` by daly Aristotela (četl); plán celku staví Dva životy Averroa a Maimonida na obou stránkách. Výjimka se píše jen tam, kde ji plán celku chce |
+| Malá aktivita Averroa je Tipni si (Aristotelés × Averroes), Maimonida Kde to bylo? (Fez) | Pravidlo 4 pestrosti: Avicenna už má Kdo žil dřív? |
+| Jeruzalém u Maimonida zůstává v mini mapě | Test mini mapy překryv s Fezem nehlásí |
+| Výřez hlavičky Averroa na levou půlku listu | Na pravé půlce Knihy o bylinách je Porfyrios |
+
 ## 18. 12. 2026: Pět lidí islámského a židovského středověku v datech (celek 14, P7a)
 
 | Rozhodnutí | Důvod |
