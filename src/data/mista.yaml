@@ -91,6 +91,18 @@
 - { id: toledo, nazev: Toledo, kde: "v Toledu", dnes: "Toledo, Španělsko", souradnice: [-4.033, 39.867] }
 - { id: pariz, nazev: Paříž, kde: "v Paříži", dnes: "Paříž, Francie", souradnice: [2.352, 48.857] }
 
+# Středověk: životy Avicenny, al-Fárábího, al-Ghazálího, Averroa a Maimonida (celek 14, P7a, 15. 12. 2026).
+# Souřadnice z Wikidat (docs/podklady/celek-14-data.md › i); Tús ověřen 15. 12. 2026 (Q681427, staré město u Mašhadu).
+- { id: afsana, nazev: Afšana, kde: "v Afšaně", dnes: "Afšona u Buchary, Uzbekistán", souradnice: [64.379, 39.994] }
+- { id: hamadan, nazev: Hamadán, kde: "v Hamadánu", dnes: "Hamadán, Írán", souradnice: [48.517, 34.800] }
+- { id: isfahan, nazev: Isfahán, kde: "v Isfahánu", dnes: "Isfahán, Írán", souradnice: [51.675, 32.653] }
+- { id: tus, nazev: Tús, kde: "v Túsu", dnes: "u Mašhadu, Írán", souradnice: [59.518, 36.486] }
+- { id: damask, nazev: Damašek, kde: "v Damašku", dnes: "Damašek, Sýrie", souradnice: [36.292, 33.513] }
+- { id: sevilla, nazev: Sevilla, kde: "v Seville", dnes: "Sevilla, Španělsko", souradnice: [-5.995, 37.389] }
+- { id: lucena, nazev: Lucena, kde: "v Luceně", dnes: "Lucena, Španělsko", souradnice: [-4.485, 37.409] }
+- { id: marrakes, nazev: Marrákeš, kde: "v Marrákeši", dnes: "Marrákeš, Maroko", souradnice: [-7.981, 31.629] }
+- { id: fez, nazev: Fez, kde: "ve Fezu", dnes: "Fes, Maroko", souradnice: [-5.003, 34.043] }
+
 # Čína (okno „Mezitím jinde“)
 - { id: zou, nazev: Zou, kde: "v Zou", dnes: "Cou-čcheng, Šan-tung, Čína", souradnice: [116.97, 35.40] }
 - { id: lu, nazev: Lu, kde: "v Lu", dnes: "Čchü-fu, Šan-tung, Čína", souradnice: [116.99, 35.60], oblast: true }

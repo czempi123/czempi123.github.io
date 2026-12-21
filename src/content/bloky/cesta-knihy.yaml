@@ -20,20 +20,20 @@ zastavky:
   - misto: buchara
     rok: 997
     priblizne: true
-    kdo: Avicenna
+    osoba: avicenna
     veta: "Avicenna čte Metafyziku přes čtyřicetkrát, než jí porozumí. Svět mu pak vyjde věčný, a přesto stvořený Bohem."
   - misto: bagdad
     rok: 1095
-    kdo: al-Ghazálí
+    osoba: al-ghazali
     veta: "Al-Ghazálí napíše, že věčnost světa dokázat nejde. Kdo ji učí, odpadl podle něj od víry."
   - misto: cordoba
     rok: 1169
     priblizne: true
-    kdo: Averroes
+    osoba: averroes
     veta: "Chalífa se Averroa zeptá, jestli je nebe věčné. Averroes se bojí odpovědět, a pak celý život vykládá Aristotela."
   - misto: fustat
     rok: 1190
-    kdo: Maimonides
+    osoba: maimonides
     odbocka: true
     veta: "Maimonides píše, že věčnost světa nikdo nedokázal. Drží se proto Písma, podle kterého svět začal."
   - misto: toledo

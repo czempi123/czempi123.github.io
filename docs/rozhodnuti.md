@@ -6,6 +6,16 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 18. 12. 2026: Pět lidí islámského a židovského středověku v datech (celek 14, P7a)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Afšana a Buchara zůstávají v mini mapě Avicenny dvě místa | Bod 6 plánu celku 14: sloučit jen při překryvu; test mini mapy překryv nehlásí |
+| al-Ghazálí nemá v datech Jeruzalém | Na 390 px se popisek tloukl s Bagdádem; pobyt asi 1096 je jen zastávka na cestě, odchod nese Damašek |
+| Tomáš → Maimonides je polemika, ne vliv textem | Summa I, q. 13, a. 2 Maimonidův výklad jmen Boha cituje a odmítá |
+| Pokus Létající člověk bez srovnání s Descartem | Podklady srovnání pramenem neověřily |
+| Atributy Avicenny, Averroa a Maimonida (lampa, váhy, loď) z ikon antiky; al-Ghazálí bez atributu | Autor 18. 12. 2026 na kartičce: nechat; věty k atributům sedí na prameny |
+
 ## 14. 12. 2026: Portrét Tomáše Akvinského (celek-13, P7b)
 
 | Rozhodnutí | Důvod |

@@ -1,22 +1,14 @@
 // Telefonní výřez období 3 (celek 14, K2; bod 6 plánu období): na 390 px mají být vidět Bagdád, Hamadán, Isfahán,
-// Tús a Buchara, a přitom zůstat i západ (Córdoba, Paříž, Canterbury). Místa, která ještě nejsou v datech, nesou
-// souřadnice z podkladů (docs/podklady/celek-14-data.md › i); až je P7a přidá, test je vezme z mista.yaml.
+// Tús a Buchara, a přitom zůstat i západ (Córdoba, Paříž, Canterbury). Souřadnice z mista.yaml (od P7a jsou tam všechna).
 import { describe, expect, it } from 'vitest';
 import { data } from '../../src/lib/data';
 import { projekce, vyrezObdobi } from '../../src/lib/mapa';
 
-const PODKLADY: Record<string, [number, number]> = {
-  bagdad: [44.366, 33.315],
-  hamadan: [48.517, 34.8],
-  isfahan: [51.675, 32.653],
-  tus: [59.51, 36.48],
-  buchara: [64.429, 39.775],
-  cordoba: [-4.78, 37.89],
-  pariz: [2.352, 48.857],
-  marrakes: [-7.981, 31.629],
-  canterbury: [1.08, 51.28],
+const souradnice = (id: string) => {
+  const m = data.mista.find((x) => x.id === id);
+  if (!m) throw new Error(`místo ${id} není v mista.yaml`);
+  return m.souradnice;
 };
-const souradnice = (id: string) => data.mista.find((m) => m.id === id)?.souradnice ?? PODKLADY[id];
 
 describe('výřez období 3 pro telefon', () => {
   const o = data.obdobi.find((x) => x.id === 3)!;

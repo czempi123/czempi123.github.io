@@ -7,12 +7,16 @@ tradice: islamska
 # a) Muhammad a hidžra (Britannica Muhammad, Hijrah, Shiʿi), b) Korán (Britannica Qurʾān; Korán v překladu I. Hrbka),
 # c) pět pilířů (Britannica Pillars of Islam), d) sunnité a šíité (Britannica Shiʿi, Sunni; Pew 2009 a 2025),
 # e) Bagdád a Córdoba (Britannica), h) čtení očima věřícího i nevěřícího. Bez obrazů osob, prorok bez vymyšlených slov.
-# Avicenna, Averroes, al-Ghazálí a al-Fárábí přijdou do dat v P7a s `nabozenstvi: [islam]`; <LideTradice> je pak
-# vypíše sám. Bagdád a Córdoba do pole `mista` přidá P7a, až budou v mista.yaml (Cesta knihy, K1).
+# Avicenna, Averroes, al-Ghazálí a al-Fárábí jsou v datech od P7a s `nabozenstvi: [islam]`; <LideTradice> je vypíše sám.
+# P7a (15. 12. 2026): Bagdád a Córdoba v poli `mista` (podklady › e1, e2); medínské židovské kmeny jednou větou v oddílu
+# Odchod do Medíny (autor 13. 12. 2026, Co rozhodnout po P6, bod 8; Britannica Constitution of Medina a Muhammad,
+# otevřeno 15. 12. 2026). Vyhnání kmenů a poprava mužů Kurajzy jen v listu pro učitele (P8).
 perex: Jak se z jednoho slova, které kupec z Mekky uslyšel v jeskyni, stala víra každého čtvrtého člověka na světě? Uvidíš, co muslimy spojuje, proč se po smrti proroka rozdělili a proč se v jejich městech četl Aristotelés.
 mista:
   - { misto: mekka, role: vznik, zdroj: britannica-muhammad }
   - { misto: medina, role: centrum, od: 622, zdroj: britannica-hijrah }
+  - { misto: bagdad, role: centrum, od: 762, zdroj: britannica-baghdad }
+  - { misto: cordoba, role: centrum, od: 756, do: 1236, zdroj: britannica-cordoba }
 ---
 import { Pribeh, Volba } from '../../components/bloky';
 import Oddil from '../../components/stranka/Oddil.astro';
@@ -66,6 +70,8 @@ Historik se může ptát, kdy a jak se súry sepsaly do jedné knihy. Věřící
 Varaka se nemýlil. V Mekce se uctívalo mnoho bohů a Muhammad kázal, že Bůh je jen jeden. Mnozí se mu vysmívali a jeho stoupence pronásledovali.
 
 Roku 622 odešel Muhammad s prvními muslimy do oázy Jathrib, jejíž obyvatelé ho pozvali. S místními rody tam sjednal dohodu a z hrstky věřících se stala obec, která měla vlastní pravidla. Jathribu se začalo říkat prostě Medína, Město.
+
+V Medíně žily i židovské kmeny a dohoda se týkala i některých z nich. Vztahy s nimi se ale brzy zhoršily a rozpadly se ve spor.
 
 Tomu odchodu se arabsky říká hidžra a muslimský letopočet od něj počítá roky. Nezavedl ho ale Muhammad, ten datoval dopisy podle jiných událostí. Letopočet od hidžry zavedl až o sedmnáct let později chalífa Umar. Jeho první rok začíná v létě 622.
 

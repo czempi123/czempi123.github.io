@@ -430,7 +430,7 @@ prameny:
   - { id: koran-hrbek, druh: pramen, nazev: "Korán", autor: "přeložil Ivan Hrbek", dilo: "Odeon, Praha 1972 (2. vyd. 1991); text podle Tanzil.net, překlad cs.hrbek", url: "https://tanzil.net/trans/cs.hrbek", overeno: 2026-12-12, poznamka: "Čteno: súry 1; 2, 177, 183, 185, 256; 3, 97; 5, 32; 9, 40; 22, 39–40; 49, 13; 96, 1–5; 109; 112. Kontrolně angl. Sahih International (api.quran.com). Vydání podle katalogu SNK; Tanzil neříká, ze kterého vydání text je." }
   - { id: buchari-zjeveni, druh: pramen, nazev: "Sahíh al-Buchárí, Kniha zjevení", autor: "al-Buchárí", dilo: "angl. M. Muhsin Khan (searchtruth.com)", url: "https://www.searchtruth.com/book_display.php?book=1&translator=1", overeno: 2026-12-12, poznamka: "Hadís 3, vypráví Áiša: jeskyně Hirá, anděl a „Čti!“, první verše súry 96, „Přikryj mě!“, Chadídžina odpověď, Varaka ibn Naufal (křesťan, psal evangelium hebrejským písmem, starý a slepý): tentýž posel jako u Mojžíše, lid tě vyžene." }
   - { id: britannica-muhammad, druh: encyklopedie, nazev: "Muhammad", autor: "Nicolai Sinai", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/biography/Muhammad", overeno: 2026-12-12, poznamka: "Rev. 23. 11. 2026. Narozen asi 570 v Mekce, zemřel 8. 6. 632 v Medíně; podle tradice ve 25 letech pro Chadídžu vede zboží do Sýrie; zjevení ve 40 letech na hoře u Mekky, verše súry 96; uklidní ho Chadídža a Varaka; 18 měsíců po hidžře modlitba ke Kaabě místo k Jeruzalému; 630 vojsko na Mekku; 632 Pouť na rozloučenou." }
-  - { id: britannica-hijrah, druh: encyklopedie, nazev: "Hijrah", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/event/Hijrah-Islam", overeno: 2026-12-12, poznamka: "Odchod z Mekky do Jathribu (Medíny) 622 na pozvání, aby unikli pronásledování; Ústava Medíny; letopočet zavedl chalífa Umar 639, rok 1 od 1. muharramu = 16. 7. 622 juliánsky; Muhammad sám datoval podle jiných událostí." }
+  - { id: britannica-hijrah, druh: encyklopedie, nazev: "Hijrah", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/event/Hijrah-Islam", overeno: 2026-12-12, poznamka: "Odchod z Mekky do Jathribu (Medíny) 622 na pozvání, aby unikli pronásledování; Ústava Medíny; letopočet zavedl chalífa Umar 639, rok 1 od 1. muharramu = 16. 7. 622 juliánsky; Muhammad sám datoval podle jiných událostí. P7a celku 14 (15. 12. 2026): heslo Constitution of Medina (https://www.britannica.com/topic/Constitution-of-Medina): dohody upravovaly i vztahy muslimů s medínskými Židy; heslo Muhammad: Medína zčásti obývaná židovskými kmeny, smlouva zahrnula některé z nich, vztahy se pak zhoršovaly, tři hlavní kmeny vyhnány, u Kurajzy popraveni muži." }
   - { id: britannica-koran, druh: encyklopedie, nazev: "Qurʾān", autor: "Nicolai Sinai", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/Quran", overeno: 2026-12-12, poznamka: "Rev. 10. 12. 2026. Podle islámské víry seslán skrze Gabriela v Mekce a Medíně 610–632; qaraʾa = číst, přednášet; 114 súr zhruba od nejdelší; první súra v každé z pěti modliteb; pro muslimy doslovná Boží řeč; raná klasická arabština." }
   - { id: britannica-pilire-islamu, druh: encyklopedie, nazev: "Pillars of Islam", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/Pillars-of-Islam", overeno: 2026-12-12, poznamka: "Rev. 15. 10. 2026. Šaháda („There is no god but God; Muhammad is the Prophet of God“), salát pětkrát denně podle Slunce s omytím, zakát (1/40 úspor nad hranicí), půst v ramadánu od svítání do západu s výjimkami, hadždž jednou za život, pokud dovolí zdraví a peníze; pět pilířů je hlavně sunnitské uspořádání." }
   - { id: britannica-siite, druh: encyklopedie, nazev: "Shiʿi", autor: "Andrew J. Newman", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/topic/Shii", overeno: 2026-12-12, poznamka: "Rev. 7. 12. 2026. Muhammad formálně nástupce neurčil; Alí, bratranec a zeť; volba Abú Bakra; Umar, Usmán, Alí; šía = strana; Alí zemřel 661; Husajn zabit u Karbaly v říjnu 680." }
@@ -503,11 +503,11 @@ prameny:
   # z míst, která použijí profily; tady jen to, co nesou zastávky bloku.
   - { id: sep-philoponus, druh: encyklopedie, nazev: "John Philoponus", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/philoponus/", overeno: 2026-12-12, poznamka: "Rev. 31. 1. 2026, přes WebFetch. Oddíl 3.1: roku 529, kdy Justinián ukončil pohanskou výuku filozofie v Athénách, vydal Filoponos podrobnou odpověď O věčnosti světa proti Proklovi; Proti Aristotelovi asi 530–534 (3.2)." }
   - { id: sep-al-ghazali, druh: encyklopedie, nazev: "al-Ghazali", autor: "Frank Griffel", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/al-ghazali/", overeno: 2026-12-12, poznamka: "P6 celku 14: Nesoudržnost filozofů vydaná kolem 1095 v Bagdádu (oddíly 2 a 4); věčnost světa mezi třemi naukami, za které prohlásí filozofy za nevěřící; Filoponovy argumenty v arabské debatě od 9. století." }
-  - { id: sep-ibn-sina-metafyzika, druh: encyklopedie, nazev: "Ibn Sina's Metaphysics", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/ibn-sina-metaphysics/", overeno: 2026-12-12, poznamka: "P6 celku 14, oddíl 5.3: svět je podle Avicenny věčný, a přesto ve všem závislý na Bohu jako příčině (stvořený). Autory hesla ověří P7a." }
+  - { id: sep-ibn-sina-metafyzika, druh: encyklopedie, nazev: "Ibn Sina's Metaphysics", autor: "Olga Lizzini", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/ibn-sina-metaphysics/", overeno: 2026-12-12, poznamka: "P6 celku 14, oddíl 5.3: svět je podle Avicenny věčný, a přesto ve všem závislý na Bohu jako příčině (stvořený). P7a (15. 12. 2026): autorka podle záhlaví hesla Olga Lizzini; oddíl 3: jsoucí je to první, co se v duši otiskne, formule s velkým vlivem na Tomáše Akvinského (vztah avicenna → tomas-akvinsky)." }
   - { id: sep-condemnation-1277, druh: encyklopedie, nazev: "Condemnation of 1277", autor: "Hans Thijssen", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/condemnation/", overeno: 2026-12-12, poznamka: "Rev. 18. 12. 2023, přes WebFetch. Biskup Štěpán Tempier 7. 3. 1277 zakázal učit 219 filozofických a teologických tezí (oddíl 1); věčnost světa články 80–89 v Mandonnetově číslování (oddíl 3). Zákaz z roku 1210 heslo nemá." }
-  - { id: avicenna-autobiografie, druh: pramen, nazev: "Autobiografie", autor: Avicenna, dilo: "angl. A. J. Arberry, Avicenna on Theology (1951), s. 9–13", url: "https://archive.org/details/in.gov.ignca.7274", overeno: 2026-12-12, poznamka: "P6 celku 14: Metafyziku přečetl přes čtyřicetkrát, až ji uměl nazpaměť, a stejně nerozuměl; pomohla mu knížka al-Fárábího za čtyři dirhamy (s. 12–13)." }
+  - { id: avicenna-autobiografie, druh: pramen, nazev: "Autobiografie", autor: Avicenna, dilo: "angl. A. J. Arberry, Avicenna on Theology (1951), s. 9–13", url: "https://archive.org/details/in.gov.ignca.7274", overeno: 2026-12-12, poznamka: "P6 celku 14: Metafyziku přečetl přes čtyřicetkrát, až ji uměl nazpaměť, a stejně nerozuměl; pomohla mu knížka al-Fárábího za čtyři dirhamy (s. 12–13). P7a (15. 12. 2026): v noci četl a psal u lampy (s. 12), vyléčil samánovského vládce a směl do jeho knihovny (s. 13); profil Avicenny, atributy Avicenny a al-Fárábího." }
   - { id: marrakusi-mudzib, druh: pramen, nazev: "Kniha obdivuhodného (al-Mu'džib)", autor: "Abd al-Wáhid al-Marrákuší", dilo: "franc. E. Fagnan, Histoire des Almohades, Alžír 1893, s. 209–211", url: "https://archive.org/details/histoiredesalmo00margoog", overeno: 2026-12-12, poznamka: "P6 celku 14: chalífa Abú Jakúb Júsuf se Averroa zeptá, jestli je nebe věčné, nebo stvořené; Averroes se zalekne a zapírá, že by se filozofií zabýval. Vyprávěl to sám Averroes svému žákovi." }
-  - { id: maimonides-pruvodce, druh: pramen, nazev: "Průvodce zbloudilých", autor: Maimonides, dilo: "angl. M. Friedländer (1904); česky Průvodce tápajících, přel. A. Kříž", url: "https://www.gutenberg.org/ebooks/73584", overeno: 2026-12-12, poznamka: "P6 celku 14, II, 25: věčnost světa nebyla dokázána, proto není důvod vykládat Písmo obrazně a stvoření se drží doslova." }
+  - { id: maimonides-pruvodce, druh: pramen, nazev: "Průvodce zbloudilých", autor: Maimonides, dilo: "angl. M. Friedländer (1904); česky Průvodce tápajících, přel. A. Kříž", url: "https://www.gutenberg.org/ebooks/73584", overeno: 2026-12-12, poznamka: "P6 celku 14, II, 25: věčnost světa nebyla dokázána, proto není důvod vykládat Písmo obrazně a stvoření se drží doslova. P7a (15. 12. 2026): Friedländer, úvod: 1165 lodí do Akka, pak Jeruzalém a Hebron (pobyt v Jeruzalémě); I, 60 loď z deseti záporů (atribut)." }
   - { id: sep-abelard, druh: encyklopedie, nazev: "Peter Abelard", autor: "Peter King", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/abelard/", overeno: 2026-12-02, poznamka: "Přednášel v Melunu a Corbeilu, do Paříže se vrátil mezi 1108 a 1113; z Francie odešel po odsouzení. Pro popisek Francie." }
 
   # Celek 12, P7 (8. 12. 2026): Boëthius, Hildegarda z Bingenu a hlasy otázky 10 (docs/podklady/celek-12.md › a, b, e, f, j).
@@ -537,6 +537,15 @@ prameny:
   - { id: sep-ockham, druh: encyklopedie, nazev: "William of Ockham", autor: "Paul Vincent Spade a Claude Panaccio", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/ockham/", overeno: 2026-12-13, poznamka: "Rev. 11. 9. 2024, četl jsem 1 Life, 2 Writings a 4.1. Asi 1287/88 Ockham v Surrey; mezi sedmi a třinácti lety dán františkánům do Londýna (Greyfriars); Oxford, Sentence od 1317, mistrem nikdy (ctihodný začátečník); asi 1321 zpět v Londýně se dvěma svými kritiky; 1323 Bristol; někdo ho v Avignonu obvinil z bludů, květen 1324 Avignon, ne ve vězení, nikdy odsouzen; 1327 Michal z Ceseny, spor o chudobu, papež kacíř; noc 26. 5. 1328 útěk, Pisa, 6. 6. 1328 exkomunikace; asi 1329 Mnichov, psal už jen o politice; † v noci 9./10. 4. 1347. Výklady Aristotelovy logiky a Fyziky. 4.1: zlidovělá formulace břitvy u Ockhama není." }
   - { id: iep-ockham, druh: encyklopedie, nazev: "Ockham (Occam), William of", autor: "Sharon Kaye", dilo: Internet Encyclopedia of Philosophy, url: "https://iep.utm.edu/ockham/", overeno: 2026-12-13, poznamka: "Četl jsem text hesla. Po neúspěšném tažení v Itálii se Ludvík Bavor s družinou usadil v Mnichově; Ockham tam strávil zbytek života a psal proti papežství; zemřel mezi 1347 a 1349, nesmířen s církví. Teologie podle něj není věda v přísném smyslu; k důkazu by bylo třeba vidět Boží přirozenost (Quodlibeta, Freddoso)." }
   - { id: thorburn-1918, druh: monografie, nazev: "The Myth of Occam's Razor", autor: "W. M. Thorburn", dilo: "Mind 27 (1918), 345–353 (Wikisource)", url: "https://en.wikisource.org/wiki/The_Myth_of_Occam%27s_Razor", overeno: 2026-12-13, poznamka: "Zlidovělou větu Entia non sunt multiplicanda Ockham ani jiní scholastici neznali; skoro v této podobě ji roku 1639 napsal John Ponce z Corku ve výkladu Duns Scota jako obecně známé pravidlo, v přesném pořadí slov Clauberg 1654; s Ockhamem ji spojil Tennemann 1812 a odtud se šířila v učebnicích. Ockhamova skutečná místa: Frustra fit per plura (Summa logicae I, 12), Pluralitas non est ponenda sine necessitate." }
+  # Celek 14, P7a (15. 12. 2026): Avicenna, al-Fárábí, al-Ghazálí, Averroes, Maimonides (docs/podklady/celek-14-data.md › i).
+  # Hesla SEP čtena celá 12. 12. (P6), záhlaví a místa ze životopisů znovu otevřena 15. 12. 2026.
+  - { id: sep-ibn-sina, druh: encyklopedie, nazev: "Ibn Sina [Avicenna]", autor: "Dimitri Gutas", dilo: "Stanford Encyclopedia of Philosophy, rev. 31. 10. 2025", url: "https://plato.stanford.edu/entries/ibn-sina/", overeno: 2026-12-15, poznamka: "Oddíl 1.1: narozen v Afšaně u Buchary v 70. letech 10. století; Buchara do 999 (pád Samánovců), pak Gurgandž, Rej, Hamadán (1015–1024?), Isfahán (1024?–1037); lékař a rádce vládců, v Hamadánu vezír; zemřel 1037 v Hamadánu a je tam pohřben. Autobiografii psal pro žáka al-Džúzdžáního." }
+  - { id: sep-al-farabi, druh: encyklopedie, nazev: "al-Farabi", autor: "Thérèse-Anne Druart", dilo: "Stanford Encyclopedia of Philosophy, rev. 14. 5. 2024", url: "https://plato.stanford.edu/entries/al-farabi/", overeno: 2026-12-15, poznamka: "Úvod: narozen asi 870 ve Farabu, v mládí do Iráku a Bagdádu, 943 do Sýrie a Damašku, zemřel v Damašku v prosinci 950 nebo v lednu 951; „druhý učitel“ po Aristotelovi; Velká kniha o hudbě; Názory obyvatel ctnostné obce; výklady Aristotelovy logiky." }
+  - { id: avicenna-nafs, druh: pramen, nazev: "Kniha duše (Šifá) I, 1", autor: Avicenna, dilo: "angl. P. Adamson a F. Benevich, The Thought Experimental Method, JAPA 4 (2018), s. 147–164", url: "https://epub.ub.uni-muenchen.de/66014/1/66014.pdf", overeno: 2026-12-12, poznamka: "P6 celku 14: Létající člověk na konci první kapitoly Knihy duše (s. 149): stvořen naráz a dokonalý, se zakrytým zrakem, ve vzduchu, údy od sebe; nepochybuje, že jeho já (dhát) existuje. Úvod studie: námitka, že pokus předpokládá, co chce dokázat (Marmura)." }
+  - { id: averroes-fasl, druh: pramen, nazev: "Rozhodné pojednání", autor: Averroes, dilo: "angl. G. F. Hourani (1961), výbor S. Naragona; česky O. Beránek, Academia 2012", url: "https://users.manchester.edu/Facstaff/SSNaragon/Online/texts/316/ibn-Rushd,%20DecisiveTreatise.pdf", overeno: 2026-12-12, poznamka: "P6 celku 14: odst. 7 žíznivý a voda; odst. 10 pravda neodporuje pravdě, obrazný výklad Písma při rozporu s důkazem; odst. 21–28 věčnost světa jako spor skoro jen o jména." }
+  - { id: averroes-tahafut, druh: pramen, nazev: "Nesoudržnost Nesoudržnosti", autor: Averroes, dilo: "angl. S. Van den Bergh (1954), s textem al-Ghazálího", url: "https://www.muslimphilosophy.com/ir/tt/index.html", overeno: 2026-12-12, poznamka: "P6 celku 14: první rozprava (věčnost světa, dvě stejné datle), O přírodních vědách, první rozprava (sedmnáctá: bavlna a oheň; Averroes: kdo popírá příčiny, popírá rozum), závěr se třemi naukami, za které al-Ghazálí filozofy odsoudil." }
+  - { id: ghazali-munqidh, druh: pramen, nazev: "Vysvobození z bludu", autor: "al-Ghazálí", dilo: "angl. W. M. Watt, The Faith and Practice of al-Ghazali (1953)", url: "https://www.ghazali.org/works/watt3.htm", overeno: 2026-12-12, poznamka: "P6 celku 14: úvod (děti křesťanů, židů a muslimů; deset je víc než tři); dvouměsíční skepse v mládí; oddíl o čtyřech skupinách (sklenice prosté víry); oddíl o súfijích: půl roku váhání od července 1095, vyschlý jazyk, odchod z Bagdádu, skoro dva roky v Damašku." }
+  - { id: tomas-summa-i-13, druh: pramen, nazev: "Summa teologická I, q. 13, a. 2", autor: Tomáš Akvinský, dilo: "Summa theologiae, angl. Dominikánská provincie 1920 (New Advent)", url: "https://www.newadvent.org/summa/1013.htm", overeno: 2026-12-12, poznamka: "P6 celku 14: Tomáš cituje „Rabbi Mojžíše“ (Maimonida), podle něhož kladná jména Boha znamenají vlastně zápor, a odmítá to třemi důvody." }
 
 citaty:
   - id: obrana-38a
@@ -5792,6 +5801,163 @@ citaty:
       podle: "anglický překlad J. Leshera (Stanford Encyclopedia of Philosophy, ověřeno 15. 12. 2026); řecký text nečten"
     zdroj: sep-xenophanes
 
+
+  # Celek 14, P7a (15. 12. 2026): citáty pěti nových lidí (docs/podklady/celek-14.md › a až d). Převody vlastní z anglických
+  # překladů; arabské a hebrejské originály nečteny. „Já“ za dhát (Avicenna): Adamson a Benevich ukazují, že slovo je sporné.
+  - id: avicenna-nafs-i1
+    osoba: avicenna
+    autor: Avicenna
+    dilo: "Kniha duše (Šifá)"
+    misto: "I, 1"
+    cesky: "Ať si každý z nás představí, že byl stvořen naráz a dokonalý, ale se zakrytým zrakem, takže nevidí nic venku. Vznáší se ve vzduchu tak, že se ho vzduch nedotýká, a údy má od sebe, takže se navzájem necítí."
+    oCem: Jak Avicenna zadává pokus s člověkem, který nic necítí.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad P. Adamsona a F. Benevicha 2018 („one of us must suppose that he is created all at once, and created as perfect, but with his sight prevented from seeing anything external“)"
+    zdroj: avicenna-nafs
+  - id: avicenna-nafs-i1-ja
+    osoba: avicenna
+    autor: Avicenna
+    dilo: "Kniha duše (Šifá)"
+    misto: "I, 1"
+    cesky: "Nepochybuje, že jeho já existuje, i když nepotvrzuje žádný ze svých údů, ani srdce, ani mozek."
+    oCem: Co podle Avicenny zbude člověku, který necítí vlastní tělo.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad P. Adamsona a F. Benevicha 2018 („He has no doubt in his affirmation that his essence is existent, even while he does not affirm any extremity among his limbs“)"
+    zdroj: avicenna-nafs
+  - id: avicenna-auto-metafyzika
+    osoba: avicenna
+    autor: Avicenna
+    dilo: Autobiografie
+    misto: "s. 12 (Arberry)"
+    cesky: "Přečetl jsem ji přes čtyřicetkrát, až jsem ji uměl nazpaměť, a stejně jsem jí nerozuměl."
+    oCem: Jak se Avicennovi vedlo s Aristotelovou Metafyzikou, než mu pomohla jiná kniha.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad A. J. Arberryho 1951 („I read it over forty times, until I had the text by heart. Even then I did not understand it“)"
+    zdroj: avicenna-autobiografie
+  - id: ghazali-munqidh-deti
+    osoba: al-ghazali
+    autor: al-Ghazálí
+    dilo: Vysvobození z bludu
+    misto: "úvod"
+    cesky: "Viděl jsem, že křesťanské děti vždycky vyrostou v křesťany, židovské v židy a muslimské v muslimy."
+    oCem: Čeho si al-Ghazálí všiml na tom, odkud lidé mají svou víru.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad W. M. Watta 1953 („Christian youths always grew up to be Christians, Jewish youths to be Jews and Muslim youths to be Muslims“)"
+    zdroj: ghazali-munqidh
+  - id: ghazali-munqidh-sklenice
+    osoba: al-ghazali
+    autor: al-Ghazálí
+    dilo: Vysvobození z bludu
+    misto: "o čtyřech skupinách hledajících"
+    cesky: "Sklenice prosté víry se rozbila. Takový střep se nedá slepit ani poskládat z kousků; sklo se musí roztavit znovu."
+    oCem: Co podle al-Ghazálího zbývá tomu, kdo přestal věřit jen proto, že to tak doma dělali.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad W. M. Watta 1953 („the glass of his naive beliefs is broken… The glass must be melted once again“)"
+    zdroj: ghazali-munqidh
+  - id: ghazali-munqidh-jazyk
+    osoba: al-ghazali
+    autor: al-Ghazálí
+    dilo: Vysvobození z bludu
+    misto: "o súfijích"
+    cesky: "Bůh mi vysušil jazyk, takže jsem nemohl přednášet."
+    oCem: Co se al-Ghazálímu stalo roku 1095 v Bagdádu, když se nemohl rozhodnout, jestli odejít.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad W. M. Watta 1953 („God caused my tongue to dry up so that I was prevented from lecturing“)"
+    zdroj: ghazali-munqidh
+  - id: ghazali-tahafut-bavlna
+    osoba: al-ghazali
+    autor: al-Ghazálí
+    dilo: "Nesoudržnost filozofů (v Averroově Nesoudržnosti Nesoudržnosti)"
+    misto: "O přírodních vědách, první rozprava"
+    cesky: "Kdyby se oheň dotkl bavlny a ona neshořela, považujeme to za možné. Filozofové to popírají."
+    oCem: Proč al-Ghazálí nevěřil, že příčina musí vždycky vyvolat následek.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad S. Van den Bergha 1954 („we regard it as possible that the contact might occur without the burning taking place… although the philosophers deny this possibility“)"
+    zdroj: averroes-tahafut
+  - id: averroes-fasl-10
+    osoba: averroes
+    autor: Averroes
+    dilo: Rozhodné pojednání
+    misto: "10"
+    cesky: "Pravda neodporuje pravdě. Souhlasí s ní a dosvědčuje ji."
+    oCem: Proč se podle Averroa filozofie a zjevení nemohou doopravdy přít.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad G. F. Hourani 1961 („for truth does not oppose truth but accords with it and bears witness to it“)"
+    zdroj: averroes-fasl
+  - id: averroes-fasl-voda
+    osoba: averroes
+    autor: Averroes
+    dilo: Rozhodné pojednání
+    misto: "7"
+    cesky: "Kdo zakáže filozofii tomu, kdo na ni má, protože se jí někdo zkazil, je jako ten, kdo nedá žíznivému napít studené vody, až umře žízní, protože se jí někdo zadusil."
+    oCem: Proč podle Averroa nemá smysl filozofii zakazovat jen kvůli těm, komu ublížila.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad G. F. Hourani 1961 („like a man who prevents a thirsty person from drinking cool, fresh water until he dies of thirst, because some people have choked to death on it“)"
+    zdroj: averroes-fasl
+  - id: averroes-tt-pricina
+    osoba: averroes
+    autor: Averroes
+    dilo: Nesoudržnost Nesoudržnosti
+    misto: "O přírodních vědách, první rozprava"
+    cesky: "Kdo popírá příčiny, musí popřít rozum."
+    oCem: Co podle Averroa ztratí ten, kdo nevěří, že věci působí jedna na druhou.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad S. Van den Bergha 1954 („he who denies causes must deny the intellect“)"
+    zdroj: averroes-tahafut
+  - id: pruvodce-ii-25
+    osoba: maimonides
+    autor: Maimonides
+    dilo: Průvodce zbloudilých
+    misto: "II, 25"
+    cesky: "Věčnost světa neodmítáme proto, že by Písmo mluvilo o stvoření. Věčnost světa totiž není dokázaná."
+    oCem: Proč Maimonides drží stvoření světa, i když by Písmo uměl vyložit jinak.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad M. Friedländera 1904 („We do not reject the Eternity of the Universe, because certain passages in Scripture confirm the Creation… But the Eternity of the Universe has not been proved“)"
+    zdroj: maimonides-pruvodce
+  - id: pruvodce-ii-25-vse
+    osoba: maimonides
+    autor: Maimonides
+    dilo: Průvodce zbloudilých
+    misto: "II, 25"
+    cesky: "Kdyby Aristotelés měl pro svou nauku důkaz, padlo by celé učení Písma. Všechno závisí na této otázce."
+    oCem: Co by se podle Maimonida stalo, kdyby se věčnost světa dala dokázat.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad M. Friedländera 1904 („If… Aristotle had a proof for his theory, the whole teaching of Scripture would be rejected… all depends on this question“)"
+    zdroj: maimonides-pruvodce
+  - id: pruvodce-i-59
+    osoba: maimonides
+    autor: Maimonides
+    dilo: Průvodce zbloudilých
+    misto: "I, 59"
+    cesky: "Lepší je mlčet."
+    oCem: Co podle Maimonida zbývá tomu, kdo chce o Bohu říct něco pravdivého.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad M. Friedländera 1904 („it is therefore more becoming to be silent“)"
+    zdroj: maimonides-pruvodce
+  - id: pruvodce-dopis
+    osoba: maimonides
+    autor: Maimonides
+    dilo: Průvodce zbloudilých
+    misto: "úvodní dopis"
+    cesky: "Tvá nepřítomnost mě přiměla napsat tuto knihu pro tebe a pro ty, kdo jsou jako ty, ať je jich sebeméně."
+    oCem: Pro koho Maimonides psal svou největší knihu.
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad M. Friedländera 1904 („Your absence has prompted me to compose this treatise for you and for those who are like you, however few they may be“)"
+    zdroj: maimonides-pruvodce
 obrazky:
   # Celek 13, P8 (14. 12. 2026): autor souhlasil se stažením (Co rozhodnout po P6, bod 1). Met Open Access, CC0, ověřeno v API.
   - id: tomas-met

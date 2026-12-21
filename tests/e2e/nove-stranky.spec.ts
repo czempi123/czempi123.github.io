@@ -117,8 +117,8 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   await page.goto('/obdobi/stredovek/');
   // Celek 12 (P7) přidal dvě životní události: Boëthiovu popravu a Hildegardin Rupertsberg;
   // celek 13 (P7a) tři: Proslogion v Becu, Tomášovu slámu a Ockhamův útěk z Avignonu;
-  // celek 14 (P6N) hidžru 622.
-  await expect(page.locator('.osa-udalosti li')).toHaveCount(14);
+  // celek 14 (P6N) hidžru 622, (P7a) čtyři: odchod al-Ghazálího, chalífovu otázku, Průvodce zbloudilých a Averroovo vyhnanství.
+  await expect(page.locator('.osa-udalosti li')).toHaveCount(18);
   await expect(page.locator('.osa-udalosti li').first()).toContainText('Gótové vyplení Řím');
   await expect(page.locator('.osa-udalosti li').last()).toContainText('Černá smrt v Evropě');
   await expect(page.locator('.jinde')).toContainText('Šankara');
@@ -239,11 +239,12 @@ test('mapka tradice nese jen jména a popisky blízkých míst se nepřekrývaj�
   await page.goto('/nabozenstvi/judaismus/');
   const mapa = page.locator('.mista-tradice .minimapa');
   await expect(mapa.locator('.role tspan')).toHaveCount(0);
-  await expect(mapa.locator('svg')).toHaveAttribute('aria-label', 'Mapa: Jeruzalém; Babylón; Alexandrie; Javne');
+  await expect(mapa.locator('svg')).toHaveAttribute('aria-label', 'Mapa: Jeruzalém; Babylón; Alexandrie; Javne; Córdoba');
   const boxy = await mapa.locator('.nazev').evaluateAll((el) => el.map((e) => e.getBoundingClientRect().toJSON()));
   for (const [i, a] of boxy.entries()) {
     for (const b of boxy.slice(i + 1)) {
-      const prekryv = Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0;
+      // Řádky se smějí dotknout (Javne těsně nad shlukem Jeruzalém a Alexandrie, od P7a s Córdobou); počítá se překryv přes 1 px.
+      const prekryv = Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
       expect(prekryv).toBe(false);
     }
   }

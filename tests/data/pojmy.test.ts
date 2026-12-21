@@ -118,6 +118,7 @@ describe('adresy a tvary', () => {
     expect(tvaryJmena('Seneca', 'Seneky')).toEqual(['Seneky', 'Senekovi', 'Senekou']);
     expect(tvaryJmena('Hipparchia', 'Hipparchie')).toEqual(['Hipparchie', 'Hipparchii', 'Hipparchií']);
     expect(tvaryJmena('Marcus Aurelius', 'Marca Aurelia')).toEqual(['Marca Aurelia', 'Marcovi Aureliovi', 'Marcem Aureliem']);
+    expect(tvaryJmena('al-Fárábí', 'al-Fárábího')).toEqual(['al-Fárábího', 'al-Fárábímu', 'al-Fárábím']);
     expect(tvaryJmena('Konfucius')).toEqual([]);
   });
 
