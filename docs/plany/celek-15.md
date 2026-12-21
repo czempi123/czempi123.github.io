@@ -165,7 +165,7 @@ Starší záznamy kroků (Po P6 až Po P7b, Co rozhodnout po P6 a po P7a) jsou v
 Prázdná odpověď znamená souhlas s doporučením.
 
 1. **Osa hlasů otázky 2 s pěti řádky.** S Héloïsou (zemřela 1164) a Husem (1415) sahá osa přes 1 800 let a pět antických mincí (Prótagorás až Epikúros, sto let) se na ní nevejde vedle sebe. Na telefonu je kresba asi 340 px vysoká. Doporučuji nechat (osa říká pravdu, že antika je tu namačkaná) a přerušenou osu zvážit až v revizi období. Jinak: přerušená osa mezi antikou a středověkem jako malá úprava komponenty v K3.
-   Odpověď:
+   Odpověď: Nechat pět řádků (21. 12. 2026).
 
 ## Zadání Sloučení 2
 
