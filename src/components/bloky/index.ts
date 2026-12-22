@@ -1,5 +1,5 @@
 // Knihovna interaktivních bloků Atlasu myšlení. V MDX stačí jeden import:
-// import { Pribeh, Volba, Odkryj, Roztrid, ZmenJednuVec, Spor, KdoZilDriv, SlozArgument, SeradNaOse, KdoToRekl, TipniSi, KdeToBylo, DoplnCitat, Pary, PravyNeboPodvrzeny, NajdiSlabeMisto, KdoByToRekl, Jeskyne, JeskyneVen, Saty, StejnyVitr, DvePulky, KolikJeDost, ZdvojCtverec, KdeJeStred, Zrcadlo, Lod, TretiCara, PresypaciHodiny, Maska, Video, Uryvek, Clanek, Dialog, Retez, Britva, KoloStesteny } from '../../components/bloky';
+// import { Pribeh, Volba, Odkryj, Roztrid, ZmenJednuVec, Spor, KdoZilDriv, SlozArgument, SeradNaOse, KdoToRekl, TipniSi, KdeToBylo, DoplnCitat, Pary, PravyNeboPodvrzeny, NajdiSlabeMisto, KdoByToRekl, Jeskyne, JeskyneVen, Saty, StejnyVitr, DvePulky, KolikJeDost, ZdvojCtverec, KdeJeStred, Zrcadlo, Lod, TretiCara, PresypaciHodiny, Maska, Video, Uryvek, Clanek, Dialog, Retez, Britva, KoloStesteny, StinPyramidy } from '../../components/bloky';
 // Návod a API: docs/design.md › Bloky a aktivity (podrobnosti bloků v docs/archiv/design-2026-11-15.md › Bloky).
 export { default as Pribeh } from './Pribeh.astro';
 export { default as Volba } from './Volba.astro';
@@ -33,6 +33,7 @@ export { default as StejnyVitr } from './StejnyVitr.astro';
 export { default as DvePulky } from './DvePulky.astro';
 export { default as KolikJeDost } from './KolikJeDost.astro';
 export { default as Britva } from './Britva.astro';
+export { default as StinPyramidy } from './StinPyramidy.astro';
 export { default as ZdvojCtverec } from './ZdvojCtverec.astro';
 export { default as KdeJeStred } from './KdeJeStred.astro';
 export { default as KoloStesteny } from './KoloStesteny.astro';

@@ -922,3 +922,12 @@ Podklady: `docs/podklady/celek-13-tomas-ockham.md` › c.
 | Latinské znění věty o slámě (proces 1319, odst. 79) | Jen anglický překlad K. Fostera (1959) | Kdyby se našel latinský text (Fontes vitae S. Thomae), doplnit `original` k citátu `tomas-slama` |
 
 | Ockham o Bohu v Quodlibet (I, q. 1; OTh IX), hlas na otázce 9 | Edice OTh IX je na Internet Archive jen k zapůjčení, latinu P8 neotevřel | Hlas Ockhama na otázce 9 nevznikl (Co rozhodnout po P6, bod 4). Po přečtení latiny ho lze doplnit i s možností „Rozum to nerozhodne“ |
+
+## Thalés (profil, 22. 12. 2026)
+
+Podklady: `docs/podklady/thales.md`.
+
+| Co | Stav | Co dál |
+| --- | --- | --- |
+| Řecké znění O duši 405a19–21 | V repozitářích Persea není, čten jen anglický překlad J. A. Smithe | Citát `o-dusi-405a` je bez `original`; po otevření řeckého textu doplnit |
+| Plinius, Přírodopis XXXVI, 82 (pyramidy a Thalés) | Místo nečteno | Nepoužito |

@@ -260,7 +260,7 @@ test('čistý list: souvislý text kapitoly na listu s jednou páskou, aktivity 
   expect(await znaku()).toBeLessThanOrEqual(45);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   // Medailonek: kdo a proč na listu bez pásky (vedle desky se dvěma páskami; odpověď 5 po K3 dodatku).
-  await page.goto('/osobnost/thales/');
+  await page.goto('/osobnost/anaximandros/');
   await expect(page.locator('.katalog .jadro')).toHaveCount(1);
   await expect(page.locator('.jadro-list > .paska')).toHaveCount(0);
 });

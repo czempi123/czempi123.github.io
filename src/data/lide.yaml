@@ -92,7 +92,6 @@
   zemrel: { rok: -546, priblizne: true }
   obdobi: 1
   hloubka: profil
-  medailonek: true
   smery: [miletska-skola]
   otazky: [6]
   linie: [veda]
@@ -105,7 +104,7 @@
     nazev: studna
     proc: Vypráví se, že se tak zahleděl do hvězd, že spadl do studny.
     zdroj: iep-thales
-  zdroje: [iep-thales, aristoteles-metafyzika-i, herodotos-i-74]
+  zdroje: [iep-thales, aristoteles-metafyzika-i, herodotos-i-74, dl-i-thales, plutarchos-hostina, aristoteles-o-dusi, smarthistory-chufu]
 
 - id: pythagoras
   jmeno: Pýthagorás

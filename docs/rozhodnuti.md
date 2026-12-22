@@ -6,6 +6,13 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 22. 12. 2026: Profil Thaléta a kresba Stín pyramidy (thales)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Profil Thaléta má tři kapitoly podle tří věcí (stín, voda, magnet) a společnou nit: jedno měřítko přiložené k věci, na kterou člověk nestačí. Studna a lisy na olivy zůstávají na stránce Co je filozofie?, profil na ni odkazuje | Příběhy se neopakují a stránka má vlastní myšlenku |
+| Kresba Stín pyramidy: student měří sám a výšku se dozví, až když najde chvíli i místo, odkud měřit. Čísla jsou skutečná, výšku studenta kresba neukládá. Na notebooku vystoupí ze sloupce textu (nejvýš 1040 px) a na telefonu má vlastní rozvržení | Délka stínu je obsah kresby a do 520 px se nevejde |
+
 ## 14. 12. 2026: Portrét Tomáše Akvinského (celek-13, P7b)
 
 | Rozhodnutí | Důvod |
