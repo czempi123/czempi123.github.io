@@ -1,0 +1,68 @@
+# Roztřiď · profil Thaléta, kapitola 03 „Magnet“: student si nejdřív najde vlastní znak života, teprve potom čte,
+# že Thalés dal duši magnetu. Podklad: docs/podklady/thales.md › Magnet (Aristotelés, O duši I, 2, 405a19–21).
+# Karty a zpětné vazby jsou autorské. Řeka a plamen tu nejsou: nese je blok herakleitos-co-trva.
+druh: roztrid
+obdobi: 1
+nadtitulek: Tvůj tah
+scena: Sedm věcí. Některé se hýbou samy, některé hýbou jinými, jedna zatím neudělala vůbec nic.
+otazka: Je to živé?
+kose:
+  - id: zije
+    nazev: Živé
+  - id: nezije
+    nazev: Neživé
+  - id: zalezi
+    nazev: Záleží, co je život
+karty:
+  - id: magnet
+    text: Magnet, který přitáhne hřebík
+    zpetna: >-
+      Pohne jinou věcí a nikdo ho k tomu nenutí. Nejí přitom a neroste.
+      Co z toho je pro tebe důležitější?
+    kdyz:
+      zije: >-
+        Magnet hýbe hřebíkem sám od sebe a tobě to stačilo.
+        Musí ti pak stačit i u vysavače?
+  - id: kocka
+    text: Kočka na parapetu
+    zpetna: >-
+      U kočky skoro nikdo neváhá, ani když spí a hodinu se nepohne.
+      Podle čeho poznáš, že je živá, když nic nedělá?
+  - id: slunecnice
+    text: Mladá slunečnice, která se otáčí za sluncem
+    zpetna: >-
+      Otáčí se, aniž by cokoli viděla nebo chtěla.
+      Je to pohyb živé věci, nebo něco jako stín, který se taky točí se sluncem?
+  - id: vysavac
+    text: Robotický vysavač
+    zpetna: >-
+      Jezdí sám, vyhne se židli a dojede se nabít, když je slabý.
+      Co mu chybí, co kočka má?
+    kdyz:
+      zije: >-
+        Hýbe se sám a umí si dojet pro energii.
+        Bylo by ti líto ho vyhodit? Proč ano, nebo proč ne?
+  - id: seminko
+    text: Semínko v papírovém sáčku
+    zpetna: >-
+      Leží rok v šuplíku a neděje se s ním skoro nic. Dej ho do vlhké hlíny a vyklíčí.
+      Je živé už teď, nebo až pak?
+  - id: virus
+    text: Virus chřipky
+    zpetna: >-
+      Množit se umí jen uvnitř cizí buňky, sám nejí a neroste.
+      Ani biologové se neshodnou, kam ho dát. Které pravidlo bys jim navrhl?
+  - id: chatbot
+    text: Chatbot, který píše, že se bojí vypnutí
+    zpetna: >-
+      Věta o strachu je na displeji. Jestli za ní někdo je, z ní samotné nepoznáš.
+      Co by tě přesvědčilo, že ano, a co, že ne?
+srovnani:
+  osoba: thales
+  nadpis: Thalétovo měřítko
+  text: >-
+    Thalés prý poznával duši podle toho, že něco uvádí do pohybu.
+
+
+    Které z tvých karet by u něj prošly? A je mezi nimi nějaká, kterou jsi dal mezi neživé?
+zdroje: [aristoteles-o-dusi]

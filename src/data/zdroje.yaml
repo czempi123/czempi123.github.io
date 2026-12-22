@@ -432,6 +432,11 @@ prameny:
   - { id: aristoteles-politika-iii-11, druh: pramen, nazev: "Politika III, 11 (1281a40–b10)", autor: Aristotelés, dilo: "Politica, řecky W. D. Ross, angl. H. Rackham (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0086/tlg035/tlg0086.tlg035.perseus-grc2.xml", overeno: 2026-11-01, poznamka: "Mnozí, z nichž žádný není znamenitý, mohou být dohromady lepší než ti nejlepší, jako hostina ze společných příspěvků je lepší než ta z jedné kapsy; každý má díl ctnosti a rozumnosti; proto mnozí lépe soudí hudbu a básně." }
   - { id: platon-ustava-i-vi, druh: pramen, nazev: "Ústava I, 331c–d a VI, 488a–489c", autor: Platón, dilo: "Respublica, řecky J. Burnet, angl. P. Shorey (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg030/tlg0059.tlg030.perseus-grc2.xml", overeno: 2026-11-01, poznamka: "Mluví Sókratés. Kefalova a Simónidova definice (říkat pravdu a vracet, co jsi dostal) padá na příkladu zbraní, které chce zpátky přítel, jenž zešílel (331c–d). Loď obce: námořníci se přou o kormidlo, kormidlovat se nikdy neučili; pravý kormidelník musí dbát ročních dob, nebe, hvězd a větrů, a přesto by ho nazvali pozorovatelem nebes, žvanilem a budižkničemu (488a–489a); tak se obce chovají k filozofům (489a–c)." }
   - { id: aristofanes-oblaka, druh: pramen, nazev: "Oblaka 218–226 a 373–381", autor: Aristofanés, dilo: "Nubes, řecky (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0019/tlg003/tlg0019.tlg003.perseus-grc2.xml", overeno: 2026-11-01, poznamka: "Strepsiadés najde Sókrata v koši; na otázku, co dělá: kráčím po vzduchu a obhlížím slunce (225). Hrom dělají mraky plné vody, které do sebe narážejí, Strepsiadés se diví, že to není Zeus (373–381). Hra je karikatura, ne podání Sókratových názorů." }
+  # Profil Thaléta (22. 12. 2026, docs/podklady/thales.md).
+  - { id: dl-i-thales, druh: pramen, nazev: "Životy filozofů I, 23–36", autor: Diogenés Laertios, dilo: "Vitae philosophorum, řecky a angl. R. D. Hicks (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml", overeno: 2026-12-22, poznamka: "Podle některých nezanechal žádný spis (23); duše magnetu a jantaru podle Aristotela a Hippia (24); neměl učitele, jen v Egyptě pobýval u kněží; pyramidy změřil podle Hierónyma ze stínu (27); těžké je poznat sám sebe, snadné poradit druhému; nejlépe žijeme, když neděláme, co vytýkáme jiným (36)." }
+  - { id: plutarchos-hostina, druh: pramen, nazev: "Hostina sedmi mudrců 2, 147a", autor: Plútarchos, dilo: "Septem sapientium convivium, řecky a anglicky (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0007/tlg079/tlg0007.tlg079.perseus-grc2.xml", overeno: 2026-12-22, poznamka: "Thalés postavil hůl na konec stínu pyramidy; dva trojúhelníky, stín ke stínu jako pyramida k holi." }
+  - { id: aristoteles-o-dusi, druh: pramen, nazev: "O duši I, 2 a I, 5", autor: Aristotelés, dilo: "De anima, angl. J. A. Smith (MIT Internet Classics Archive)", url: "https://classics.mit.edu/Aristotle/soul.1.i.html", overeno: 2026-12-22, poznamka: "Thalés měl duši za něco, co hýbe, protože magnet hýbe železem (405a19–21); snad proto soudil, že všechno je plné bohů (411a7–8). Řecký text neotevřen." }
+  - { id: smarthistory-chufu, druh: encyklopedie, nazev: "Pyramid of Khufu", autor: "Amy Calvert", dilo: Smarthistory, url: "https://smarthistory.org/pyramid-of-khufu", overeno: 2026-12-22, poznamka: "Původní výška 146 m, strana základny přes 230 m, asi 2551–2528 př. n. l.; rozměry pro kresbu Stín pyramidy." }
   - { id: herodotos-i-74, druh: pramen, nazev: "Dějiny I, 74", autor: Hérodotos, dilo: "Historiae, angl. A. D. Godley (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0016/tlg001/tlg0016.tlg001.perseus-eng2.xml", overeno: 2026-11-01, poznamka: "Válka Lýdů s Médy: v šestém roce se uprostřed bitvy den změnil v noc; Thalés z Milétu to prý Iónům předpověděl a stanovil rok. Rok 585 př. n. l. je většinový výklad (zatmění 28. 5. 585), v atlasu jen u kotvy na ose." }
   - { id: dl-iv-62, druh: pramen, nazev: "Životy filozofů IV, 62 (Karneadés)", autor: Diogenés Laertios, dilo: "Vitae philosophorum, řecky a angl. R. D. Hicks (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml", overeno: 2026-11-01, poznamka: "Karneadés pečlivě studoval knihy stoiků, hlavně Chrýsippovy, úspěšně je vyvracel a říkal: kdyby nebylo Chrýsippa, nebyl bych ani já. Totéž rčení uvádí SEP „Carneades“." }
   - { id: dl-v-36, druh: pramen, nazev: "Životy filozofů V, 35–36 (Theofrastos)", autor: Diogenés Laertios, dilo: "Vitae philosophorum, řecky a angl. R. D. Hicks (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml", overeno: 2026-11-01, poznamka: "Z Aristotelových žáků byl nejpřednější Theofrastos (35); nejdřív poslouchal Alkippa doma v Eresu, pak Platóna, od něhož přešel k Aristotelovi, a když Aristotelés odešel do Chalkidy, převzal školu (36)." }
@@ -4508,6 +4513,51 @@ citaty:
       podle: "latinský text C. D. Fishera (The Latin Library)"
     zdroj: tacitus-annales-krestane
   # Větev antika-doplnky, krok T1 (1. 11. 2026): Co je filozofie?, období 1, směry, pokusy a otázky 2 a 8.
+  # Profil Thaléta (22. 12. 2026).
+  - id: herodotos-i-74-thales
+    bezOsoby: true
+    autor: Hérodotos
+    dilo: Dějiny
+    misto: I, 74
+    cesky: "Thalés z Milétu předpověděl Iónům, že se den změní v noc, a stanovil rok, ve kterém se to opravdu stalo."
+    original: "τὴν δὲ μεταλλαγὴν ταύτην τῇ ἡμέρης Θαλῆς ὁ Μιλήσιος τοῖσι Ἴωσι προηγόρευσε ἔσεσθαι, οὖρον προθέμενος ἐνιαυτὸν τοῦτον ἐν τῷ δὴ καὶ ἐγένετο ἡ μεταβολή"
+    preklad:
+      druh: vlastni
+      podle: "řecký text a anglický překlad A. D. Godleyho; doslova „tuto proměnu dne“"
+    zdroj: herodotos-i-74
+  - id: dl-i-27
+    bezOsoby: true
+    autor: Diogenés Laertios
+    dilo: Životy filozofů
+    misto: I, 27
+    cesky: "Pyramidy změřil podle jejich stínu. Počkal si na chvíli, kdy je náš stín stejně dlouhý jako my."
+    original: "ἐκμετρῆσαί φησιν αὐτὸν τὰς πυραμίδας ἐκ τῆς σκιᾶς, παρατηρήσαντα ὅτε ἡμῖν ἰσομεγέθης ἐστίν"
+    preklad:
+      druh: vlastni
+      podle: "řecký text a anglický překlad R. D. Hickse; v originále nepřímá řeč, Diogenés cituje Hierónyma"
+    zdroj: dl-i-thales
+  - id: dl-i-36
+    osoba: thales
+    autor: Diogenés Laertios
+    dilo: Životy filozofů
+    misto: I, 36
+    cesky: "Nejlépe a nejspravedlivěji žijeme, když sami neděláme to, co druhým vytýkáme."
+    oCem: "Tak Thalés prý odpověděl, když se ho ptali, jak má člověk žít."
+    original: "ἐὰν ἃ τοῖς ἄλλοις ἐπιτιμῶμεν, αὐτοὶ μὴ δρῶμεν"
+    preklad:
+      druh: vlastni
+      podle: "řecký text a anglický překlad R. D. Hickse; první půlka věty je z otázky, na kterou odpovídá („πῶς ἂν ἄριστα καὶ δικαιότατα βιώσαιμεν“)"
+    zdroj: dl-i-thales
+  - id: o-dusi-405a
+    osoba: aristoteles
+    autor: Aristotelés
+    dilo: O duši
+    misto: I, 2, 405a19–21
+    cesky: "Podle toho, co se o něm vypráví, měl zřejmě i Thalés duši za něco, co hýbe. Řekl totiž, že magnet má duši, protože hýbe železem."
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad J. A. Smithe („since he said that the magnet has a soul in it because it moves the iron“); řecký text neotevřen"
+    zdroj: aristoteles-o-dusi
   - id: metafyzika-983b
     osoba: aristoteles
     autor: Aristotelés

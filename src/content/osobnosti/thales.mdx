@@ -1,0 +1,174 @@
+---
+osoba: thales
+nadtitulek: Myslitel z Milétu · Thalétův profil
+titulek: Thalés
+pointa: Muž, který změřil pyramidu stínem.
+citat: herodotos-i-74-thales
+kapitoly:
+  - cislo: "01"
+    kotva: stin
+    nazev: Stín
+    stav: hotovo
+  - cislo: "02"
+    kotva: voda
+    nazev: Voda
+    stav: hotovo
+  - cislo: "03"
+    kotva: magnet
+    nazev: Magnet
+    stav: hotovo
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { KdoZilDriv, Odkryj, Roztrid, StinPyramidy } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+Lýdové a Médové spolu válčili už šestým rokem a nikdo neměl navrch. Pak se uprostřed bitvy z denního světla stala noc.
+
+Vojáci přestali bojovat a obě strany najednou spěchaly uzavřít mír. Hérodotos, který o tom vypráví, dodává, že jednoho člověka ta noc nepřekvapila:
+
+</div>
+
+<div class="ctenarsky"><Citat id="herodotos-i-74-thales" velky /></div>
+
+<div class="uvod ctenarsky">
+
+Jak to Thalés poznal, Hérodotos nenapsal. Sám Thalés po sobě prý žádnou knihu nenechal. Zbyly příběhy o tom, jak si poradil s něčím, na co člověk nedosáhne. Na první z nich ti bude stačit slunce a vlastní stín.
+
+</div>
+
+<Kapitola cislo="01" kotva="stin" nazev="Stín">
+  <Fragment slot="titulek">Jak změříš, na co <em>nedosáhneš?</em></Fragment>
+
+Thalés prý neměl učitele. Jen v Egyptě strávil nějaký čas s kněžími. Největší pyramida tam tehdy stála asi dva tisíce let.
+
+Jak je vysoká? Když po ní vylezeš s provazem, naměříš šikmou stěnu, a ta je delší než výška. Jenže slunce každý den položí na zem její stín.
+
+<StinPyramidy id="stin-pyramidy" />
+
+Diogenés Laertios si o Thalétovi a pyramidách přečetl u staršího autora tohle:
+
+<Citat id="dl-i-27" />
+
+Plútarchos vypráví příběh jinak a v jeho verzi se na nic nečeká. Thalés postaví hůl tam, kde končí stín pyramidy, a porovná oba stíny. Kolikrát je její stín delší než stín hole, tolikrát je pyramida vyšší než hůl. V kresbě je to číslo, které se nepohne, ať dáš slunce kamkoli.
+
+Kolik Thalétovi vyšlo, se nedočteš. Dočteš se, jak to udělal. Kdo tomu nevěří, nemusí se ptát kněží. Postaví se na slunce a změří si třeba školu.
+
+*Co kolem tebe je moc velké na to, aby se to dalo změřit přímo? A co malého by ti o tom něco prozradilo?*
+</Kapitola>
+
+<Kapitola cislo="02" kotva="voda" nazev="Voda">
+  <Fragment slot="titulek">Co zůstává, když se všechno <em>mění?</em></Fragment>
+
+Rybník v zimě ztvrdne tak, že se po něm dá chodit. V létě ho ubývá, i když z něj nikdo nepije. Za týden spadne jako déšť na cizí město. Pokaždé vypadá jinak, a pořád je to voda.
+
+Co když je to takhle se vším? Kámen, strom, ryba i ty byste byli jedna látka, která jen střídá podoby.
+
+<Odkryj
+  id="thales-jedna-latka"
+  otazka="Kdyby všechno na světě bylo z jediné látky, která by to byla? Vyber ji a napiš, co pro ni mluví."
+  tlacitko="Porovnat s Thalétem"
+  filozof="thales"
+  modelove={[
+    { text: 'Voda. Bez ní nic neroste a umí být tvrdá, tekutá i neviditelná.', komentar: 'Máš dva důvody a oba se dají zkoumat. Jak bys ale z vody vysvětlil oheň?' },
+    { text: 'Vzduch. Je všude a bez něj nikdo nevydrží ani pár minut.', komentar: 'Totéž řekl jiný myslitel z Milétu, Anaximenés. Jak by ze vzduchu vznikl kámen?' },
+    { text: 'Atomy. Ty jsou přece ve všem.', komentar: 'Za touhle odpovědí stojí spousta pokusů. Který z nich znáš a co z toho víš jen proto, že ti to někdo řekl?' },
+    { text: 'Žádná taková není. Dřevo je dřevo a železo je železo.', komentar: 'I to je odpověď. Co se potom stane se dřevem, když shoří?' },
+  ]}
+  sebekontrola={[
+    'Napsal jsem důvod, ne jen název látky.',
+    'Vím, která věc na světě se do mé odpovědi nejhůř vejde.',
+  ]}
+>
+
+Thalés řekl, že voda. Co ho k ní asi přivedlo, najdeš na stránce [Co je filozofie?](/co-je-filozofie/).
+
+Proti vodě se dá namítnout dost. Oheň ji vysušuje, jak by z ní tedy mohl vzniknout? Thalétův krajan Anaximandros za počátek všeho pokládal neomezené, tedy žádnou z látek, které známe. Vypráví se přitom, že byl Thalétův žák. Po něm přišel Anaximenés se vzduchem.
+
+V jednom městě tak během pár desítek let zazněly tři odpovědi na tutéž otázku. Ani jedna neskončila slovy „protože to řekl Thalés“.
+
+Podívej se na svůj důvod. Co by ti někdo musel ukázat, abys svou látku vyměnil za jinou?
+
+</Odkryj>
+
+Co přesně první filozofové hledali, vysvětluje Aristotelés na Sókratovi. Když Sókratés zkrásní nebo se něco naučí, neřekneme, že vznikl nový člověk. Vlastnosti se vystřídaly a Sókratés zůstal.
+
+Thalés hledal něco takového pro celý svět.
+
+*A co zůstává na tobě, když se ti změní hlas, pokoj i kamarádi?*
+</Kapitola>
+
+<Kapitola cislo="03" kotva="magnet" nazev="Magnet">
+  <Fragment slot="titulek">Má kámen <em>duši?</em></Fragment>
+
+Posouvej magnet po stole k hřebíku. Dlouho nic. Pak hřebík poskočí a přitiskne se k němu, i když do něj nikdo nestrčil.
+
+Je v tom kameni něco živého? Nejdřív si ujasni, podle čeho to poznáš.
+
+<Roztrid id="thales-co-zije" />
+
+Aristotelés sbíral, co lidé před ním říkali o duši. U Thaléta narazil na kartu s magnetem:
+
+<Citat id="o-dusi-405a" />
+
+Snad odtud podle Aristotela pochází i Thalétova myšlenka, že všechno je plné bohů.
+
+Dnes by magnet mezi živé dal málokdo. Zkus ale říct, kde Thalés udělal chybu. Kočku máme za živou i proto, že se sama hýbe a pohne vším, do čeho drcne. Thalés přiložil stejné měřítko ke kameni a řekl nahlas, co mu vyšlo.
+
+*Co uděláš, když ti tvoje vlastní pravidlo řekne něco, čemu se nechce věřit? Opravíš pravidlo, nebo změníš názor na kámen?*
+</Kapitola>
+
+<div class="ctenarsky"><KdoZilDriv a="thales" b="konfucius" druh="poradi" /></div>
+
+<DobaALide osoba={props.osoba}>
+
+Žil v Milétu, řeckém přístavu na pobřeží dnešního Turecka. Jak kvůli hvězdám spadl do studny a jak vydělal na olivách, vypráví stránka [Co je filozofie?](/co-je-filozofie/).
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Poznání">
+    <Fragment slot="titulek">Velké se dá změřit <em>malým.</em></Fragment>
+
+Thalés našel vedle pyramidy malou věc, pro kterou platí stejné pravidlo, a změřil tu. Podobně usuzuješ na lidi. Někdo je hrubý na číšníka a ty si řekneš, že už víš, jaký je.
+
+U stínů to vychází, protože na hůl i na pyramidu svítí totéž slunce. U číšníka si tím jistý být nemůžeš. Třeba ten člověk zrovna vyšel z nemocnice.
+
+<MojeStanovisko client:visible id="thales-male-velke" otazka="Která maličkost ti o člověku prozradí nejvíc? A kdy bys jí nevěřil?" odkaz="/osobnost/thales/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Etika">
+    <Fragment slot="titulek">Měř sebe i druhé <em>stejným metrem.</em></Fragment>
+
+Prý se ho jednou zeptali, jak má člověk žít. Odpověděl:
+
+<Citat id="dl-i-36" />
+
+Zní to snadno, dokud to nezkusíš na sobě. Jindy prý řekl, že nejtěžší je poznat sám sebe a nejsnadnější poradit druhému.
+
+*Trenér, který sám neuběhne kilometr, na tebe křičí, ať přidáš. Porušuje Thalétovo pravidlo?*
+
+<MojeStanovisko client:visible id="thales-stejny-metr-nazor" otazka="Smí ti něco vytknout člověk, který to sám dělá? Proč?" odkaz="/osobnost/thales/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="thales-stejny-metr" nazev="Stejný metr" odkaz="/osobnost/thales/#zkus-to-zit">
+
+Kdykoli ti na někom něco vadí, zapiš si to jedním slovem: pozdě, křik, mobil. Večer si ke každému slovu vzpomeň, kdy jsi to naposledy udělal ty. Kdo ti ubližuje, na seznam nepatří. O tom řekni někomu, komu věříš.
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/co-je-filozofie/', nadtitulek: 'Na začátek', text: 'Co je filozofie?' },
+  { href: '/otazka/co-je-skutecne/', nadtitulek: 'Velká otázka 6', text: 'Co je skutečné?' },
+  { href: '/cesta/jsem-porad-tentyz-kdyz-se-menim/', nadtitulek: 'Cesta', text: 'Jsem pořád tentýž, když se měním?' },
+  { href: '/osobnost/anaximandros/', nadtitulek: 'Medailonek', text: 'Anaximandros: krajan, kterému voda nestačila' },
+]} />
