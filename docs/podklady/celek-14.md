@@ -1,6 +1,6 @@
 # Podklady: celek 14 „Co když si víra a rozum odporují?“
 
-Ověřeno 12. 12. 2026 (P6 větve `celek-14`). Celek: nová cesta 36, otázka 7 „Jak poznám, co je pravda?“, profily Avicenny, Averroa a Maimonida, medailonky al-Ghazálího a al-Fárábího, směr islámská filozofie, pokus Létající člověk, hlasy na otázkách 5, 7 a 9. Plán: `docs/plany/celek-14.md`. Krok přežije přerušení: každý oddíl má v nadpisu stav.
+Ověřeno 12. 12. 2026 (P6 větve `celek-14`). Celek: nová cesta 36, otázka 7 „Jak poznám, co je pravda?“, profily Avicenny, Averroa a Maimonida, medailonky al-Ghazálího a al-Fárábího, směr islámská filozofie, pokus Létající člověk, hlasy na otázkách 5, 7 a 9. Plán: `docs/archiv/plany/celek-14.md`. Krok přežije přerušení: každý oddíl má v nadpisu stav.
 
 List je rozdělený na tři části (každá pod 35 kB): **tady** pět osob, jejich příběhy a citáty (oddíly a až e), rozpory a otevřené otázky; **v `docs/podklady/celek-14-data.md`** Cesta knihy, islám pro P6N, hlasy, vztahy, místa, záznamy osob a prameny (oddíly f až i); **v `docs/podklady/celek-14-navrh.md`** případy, návrh cesty 36, profilů, medailonků, směru a pokusu, obrázky, kurikulum, čtení očima čtyř tradic a co z plánu období platí (oddíly j až p).
 

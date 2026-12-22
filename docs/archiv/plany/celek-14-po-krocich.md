@@ -1,6 +1,6 @@
 # Celek 14: záznamy hotových kroků P6, P6N, K1, K2, Sloučení, P7a, P7b, P8 a R
 
-Přesunuto z `docs/plany/celek-14.md` při Sloučení (15. 12. 2026), Po K2 při P7a (18. 12. 2026), Po Sloučení a Po P7a při P7b (21. 12. 2026), Po P7b při P8, Po P8 při R a Po R při O (22. 12. 2026), aby plán zůstal pod 35 kB. P8 z nich čte Po K1 (zastávky k ověření), Po K2 a Po P7a.
+Přesunuto z `docs/archiv/plany/celek-14.md` při Sloučení (15. 12. 2026), Po K2 při P7a (18. 12. 2026), Po Sloučení a Po P7a při P7b (21. 12. 2026), Po P7b při P8, Po P8 při R a Po R při O (22. 12. 2026), aby plán zůstal pod 35 kB. P8 z nich čte Po K1 (zastávky k ověření), Po K2 a Po P7a.
 
 ## Po P6 (12. 12. 2026)
 
@@ -143,7 +143,7 @@ Přesunuto z `docs/plany/celek-14.md` při Sloučení (15. 12. 2026), Po K2 při
 
 ## Po R (22. 12. 2026)
 
-**Hotovo.** Revize celého celku, záznam `docs/revize/celek-14-2026-12-22.md`. Verdikt: připraveno ke kroku O.
+**Hotovo.** Revize celého celku, záznam `docs/archiv/revize/celek-14-2026-12-22.md`. Verdikt: připraveno ke kroku O.
 - **Maimonides** (blokující, bod 1 níž): krok 4, krok 7, Kdo to řekl?, profil a list pro učitele teď říkají totéž co Průvodce II, 25. S důkazem věčnosti světa by podle něj padlo celé učení Písma, jiný výklad by nestačil.
 - **Epikúros** (bod 2 níž) stojí v kroku 7 vedle al-Ghazálího u volby „Jeden z nich se mýlí“, aby zastánce našel i nevěřící student.
 - **Maimonides o Bohu:** profil dodává, že o Božích činech mluvit jde (Průvodce I, 52 až 54).

@@ -1,6 +1,6 @@
 # Provedená zadání větve celek-14
 
-Zadání kroků v pořadí, jak proběhly. Plán větve je v `docs/plany/celek-14.md`.
+Zadání kroků v pořadí, jak proběhly. Plán větve je v `docs/archiv/plany/celek-14.md`.
 
 ## Zadání P6: podklady (provedeno 12. 12. 2026)
 
@@ -177,4 +177,19 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
 4. npm run build, pak celé npm test po částech (PW_PORT na volném portu podle lsof, PW_BEZ_BUILDU=1, seznam přes awk, průběžně hlas stav). Revize pustila jen dotčené soubory. Po pádu pouštěj znovu jen to, co spadlo. Občas padají pod zátěží spor-reflexe.spec.ts:77 a celek13-profily.spec.ts:93, samotné procházejí.
 5. Do plánu Po O, tabulka kroků: O hotovo s datem, zadání O přesuň do docs/archiv/zadani/celek-14.md, Po R do docs/plany/celek-14-po-krocich.md a připiš hotové zadání Uzavření (Opus 5.5 · medium; sloučení do hlavní větve a push jen s mým výslovným souhlasem). Plán drž pod 35 kB. Commit v celek-14, česky a stručně. Na GitHub nic neposílej.
 6. Pak se zastav a napiš mi krátce, co jsi opravil a co nevyšlo, případná rozhodnutí jako kartičky (krátký kontext, 2 až 4 možnosti s důsledkem, doporučení) a hotové zadání Uzavření s modelem a úsilím.
+```
+
+## Zadání Uzavření (provedeno 22. 12. 2026)
+
+Opus 5.5 · medium. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas), až celek schválíš. Sloučení a push jdou jen s tvým výslovným souhlasem v bodě 1.
+
+```text
+Uzavření větve celek-14 (celek 14 „Co když si víra a rozum odporují?“). Slučuje se v hlavní kopii /Users/vojtechczempka/Atlas (má být na main); worktree celek-14 jen čti. Jiné worktree neměň, git worktree prune nespouštěj. Git, npm a testy přes Desktop Commander. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. V hlavní kopii git status a git branch --show-current (nesledované soubory a „Claude outputs/“ nech být; když tam pracuje jiné vlákno nebo kopie není na main, zastav se a napiš mi), ve worktree celek-14 git status bez necommitnutých změn. Přečti v docs/plany/celek-14.md tabulku kroků a Po O. Zjisti, co v main od založení větve přibylo (git log celek-14..main --oneline). Bez mého souhlasu v bodě 1 nic neslučuj a nic neposílej na GitHub; jen se mě zeptej kartičkou.
+1. Když jsem celek schválil: v hlavní kopii git merge --no-ff celek-14 s českou zprávou (konflikty ve výčtech bloků a dat: ponechat obojí), npm run build a celé npm test po třetinách (seznam přes awk 'NR%3==k', PW_PORT na volném portu podle lsof, PW_BEZ_BUILDU=1, průběžně hlas stav; po pádu znovu jen to, co spadlo; pod zátěží občas padají spor-reflexe.spec.ts:77 a celek13-profily.spec.ts:93 a minuta.spec.ts, samotné procházejí; snimky.spec.ts video-390-den padá na Macu o 1 px i samotný, nesahej na něj). Pak git push origin main a ověř přes curl api.github.com/repos/czempi123/czempi123.github.io/actions/runs, že Pages doběhl, a že se načte https://czempi123.github.io/cesta/co-kdyz-si-vira-a-rozum-odporuji/, /smer/islamska-filozofie/ a /nabozenstvi/islam/.
+2. Změny ve skills/ z větve (git diff main~1..main --stat -- skills/) předej koordinátorovi k návrhu do účtu nástrojem propose_skills (vlákno ho nemá), každý skill zvlášť.
+3. Plán docs/plany/celek-14.md a celek-14-po-krocich.md přesuň do docs/archiv/plany/, tohle zadání připiš do docs/archiv/zadani/celek-14.md a záznam revize docs/revize/celek-14-2026-12-22.md přesuň do docs/archiv/revize/; podklady zůstanou. V docs/plan-vetve.md, docs/plan.md a docs/plany/stredovek.md zapiš celek 14 jako hotový a další krok: Sloučení 2 hlavní větve do celek-15 (docs/plany/celek-15.md na jeho větvi). Odkazy na přesunuté soubory oprav (grep). Commit v main, push jen v rámci souhlasu z bodu 1.
+4. V Projektu Claude odeber plán celku 14 a nahraj aktualizovaný docs/plan-vetve.md a docs/plan.md.
+5. Pak se zastav a napiš mi krátce, co je sloučené a nasazené, a hotový prompt dalšího kroku (celek 15, Sloučení 2) s modelem a úsilím.
 ```
