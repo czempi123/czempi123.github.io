@@ -21,4 +21,4 @@ Zadání autora (22. 12. 2026): udělat profil Thaléta a dát do něj interakti
 
 ## Další krok
 
-Autor si profil projde. Po schválení sloučit do hlavní větve (Opus 5.5 · medium).
+Větev je uzavřená: autor sloučení a zveřejnění schválil 22. 12. 2026. Celky 14 a 15 si změny převezmou při svém sloučení s hlavní větví.
