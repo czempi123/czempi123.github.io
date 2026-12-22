@@ -104,7 +104,8 @@ export interface Rozvinuti { doleva: boolean; nahoru: boolean; w: number; h: num
  */
 export function rozvinListek(bod: [number, number], w: number, v: Volno, prekazky: Obdelnik[], smer?: { doleva: boolean; nahoru: boolean }, potreba = 340): Rozvinuti {
   const [x, y] = bod;
-  const presah = 12;
+  // Místo leží 9 px od rohu lístečku (SPENDLIK v mapa-listky.ts).
+  const presah = -9;
   let nej: Rozvinuti = { doleva: false, nahoru: false, w: 0, h: -1 };
   let nejBody = -Infinity;
   for (const nahoru of smer ? [smer.nahoru] : [false, true]) {

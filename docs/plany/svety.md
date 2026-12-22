@@ -33,7 +33,7 @@ Mapa je plocha celé stránky pod pásem období a všechno ostatní leží nad 
 
 - **Kamera** (`mapa-kamera.ts`): výchozí pohled dá celé období do volné části plochy, přiblížit jde 1× až 6×. Myší tažení a kolečko, prstem tažení a dva prsty, klávesami šipky, `+`, `−` a `0`. Podklad má kolem období rezervu (`rezervaPodkladu` v `mapa.ts`), aby okraj nebyl vidět.
 - **Volná část** je plocha bez karty a bez ovládání. Vybraný člověk, nalezené místo i rozvinutý lísteček se vždy posunou do ní. Prvek, který nad mapou něco zakrývá, dostane `data-prekazka`.
-- **Lístečky**: na celém období jméno místa a lidé, na telefonu a v tísni místo a počet, nejvzdálenější pohled jen špendlík. Po přiblížení se ukážou i místa, kde právě nikdo není („kdo tu kdy byl“).
+- **Štítky**: ústřižek papíru s polem v barvě doby. Na poli je ikona člověka, když je tu sám, jinak kolik lidí tu je; bez ikony první písmeno jména. Místo ukazuje bod vedle štítku a spojí je čára. Štítek člověka mimo výřez má na poli šipku. Na celém období jméno místa a lidé, na telefonu a v tísni místo a počet, nejvzdálenější pohled jen špendlík. Po přiblížení se ukážou i místa, kde právě nikdo není („kdo tu kdy byl“).
 - **Řeka životů a karta jsou zásuvky.** Na počítači ucho nad osou a list vpravo, na telefonu dvě záložky a list zespodu. Mapa si pamatuje jen to, jestli byla řeka otevřená.
 - **Trasa života** vybraného vede přes jeho zastávky, projitá část plně, zbytek tečkovaně.
 

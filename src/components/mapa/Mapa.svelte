@@ -328,19 +328,20 @@
     mereni.font = pismo;
     return mereni.measureText(text).width;
   }
-  /** Kdo na místě je, na druhý řádek lístečku: jedno nebo dvě jména a počet dalších. */
+  /** Kdo na místě je, na druhý řádek lístečku: jedno nebo dvě jména; kolik jich je celkem, říká číslo na barevném poli štítku. */
   function jmenaMista(l: OsobaV[]): string {
     const dve = l.length > 1 && l[0].jmeno.length + l[1].jmeno.length < 22 ? 2 : 1;
-    return l.slice(0, dve).map((o) => o.jmeno).join(', ') + (l.length > dve ? ` +${l.length - dve}` : '');
+    return l.slice(0, dve).map((o) => o.jmeno).join(', ') + (l.length > dve ? '…' : '');
   }
   const velky = (z: Misto) => !telefon && z.lide.length >= 4;
   function rozmer(z: Misto, plny: boolean): { w: number; h: number } {
     const nazev = mista.get(z.misto)?.nazev ?? '';
     if (!mereni) return { w: sirkaListku(nazev, z.lide.length, telefon), h: telefon ? 44 : 36 };
     const v = plny && velky(z);
-    const hlava = sirkaTextu(nazev, `600 ${v ? 18 : 15}px 'Instrument Sans', sans-serif`, 9) + (z.lide.length > 1 && !plny ? 24 : 0);
+    const hlava = sirkaTextu(nazev, `500 ${v ? 21 : 17}px Newsreader, serif`, 8.5);
     const jmena = plny ? sirkaTextu(jmenaMista(z.lide), "400 13px 'Instrument Sans', sans-serif", 7) : 0;
-    return { w: Math.max(telefon ? 76 : 84, Math.ceil(Math.max(hlava, jmena)) + 26 + 14), h: plny ? (v ? 58 : 52) : telefon ? 44 : 36 };
+    // Barevné pole 32 px (velké město 40 px) a odsazení textu.
+    return { w: Math.ceil(Math.max(hlava, jmena)) + (v ? 40 : 32) + 23, h: plny ? (v ? 56 : 48) : telefon ? 44 : 34 };
   }
 
   // ── Štítky lidí mimo volnou část ───────────────────────────────────────────
@@ -351,7 +352,7 @@
   let okraj = $derived.by(() => {
     const mimo = znacky.filter((z) => !z.uvnitr).sort((a, b) => Number(b.lide.some((o) => o.id === vybrany)) - Number(a.lide.some((o) => o.id === vybrany)) || b.lide.length - a.lide.length);
     const kde = rozmistiKraje(
-      mimo.map((z) => ({ id: z.misto, x: z.x, y: z.y, w: Math.ceil(sirkaTextu(textKraje(z.lide), "600 14px 'Instrument Sans', sans-serif", 8)) + 44, h: telefon ? 44 : 34 })),
+      mimo.map((z) => ({ id: z.misto, x: z.x, y: z.y, w: Math.ceil(sirkaTextu(textKraje(z.lide), "600 14px 'Instrument Sans', sans-serif", 8)) + 54, h: telefon ? 44 : 34 })),
       volno, [...ovladani, levyDolni],
     );
     return mimo.map((z) => ({ ...z, ...kde.get(z.misto)! }));
@@ -391,7 +392,7 @@
     for (let kolo = 0; kolo < 6; kolo++) {
       const rozmery = new Map(serazene.map((z) => [z.misto, rozmer(z, !male.has(z.misto))]));
       const u = rozmistiListky(
-        serazene.map((z) => ({ id: z.misto, x: z.x, y: z.y, ...rozmery.get(z.misto)! })),
+        serazene.map((z) => ({ id: z.misto, x: z.x, y: z.y, prednost: !!sVybranym(z), ...rozmery.get(z.misto)! })),
         volno.w, volno.h, 10, 6, prekazky, telefon ? 2 : 1, 44,
       );
       const nevesly = serazene.filter((z) => u.get(z.misto)?.jenSpendlik && !male.has(z.misto));
@@ -435,7 +436,7 @@
       if (!bod || znacky.some((z) => z.misto === misto)) continue;
       const [x, y] = px(bod, stoji);
       if (!veVolnu(x, y)) continue;
-      const w = Math.ceil(sirkaTextu(mista.get(misto)?.nazev ?? '', "500 13px 'Instrument Sans', sans-serif", 7)) + 32;
+      const w = Math.ceil(sirkaTextu(mista.get(misto)?.nazev ?? '', '500 15px Newsreader, serif', 7)) + 32;
       for (const vlevo of [false, true]) {
         const b: Box = vlevo ? [x + 13 - w, y - vysokost, x + 13, y + vysokost] : [x - 13, y - vysokost, x - 13 + w, y + vysokost];
         if (b[0] < 6 || b[2] > volno.w - 6 || obsazeno.some((o) => b[0] < o[2] && o[0] < b[2] && b[1] < o[3] && o[1] < b[3])) continue;
@@ -628,10 +629,12 @@
       <svg class="nite" aria-hidden="true">
         {#each uvnitr as z (z.misto)}
           {@const u = umisteni.get(z.misto)}
-          {#if u && u.posun && otevreny !== z.misto && !u.jenSpendlik}
+          {#if u && (!u.jenSpendlik || otevreny === z.misto)}
             {@const [x, y] = px(z.bod, kam)}
-            <line x1={x} y1={y} x2={x + u.dx + (vpravo(u.roh) ? SPENDLIK[0] : u.w - SPENDLIK[0])} y2={y + u.dy + (spodni(u.roh) ? SPENDLIK[1] : u.h - SPENDLIK[1])} />
-            <circle cx={x} cy={y} r="3" />
+            <g class="svet-{z.lide[0].obdobi}">
+              {#if otevreny !== z.misto}<line x1={x} y1={y} x2={x + u.dx + (vpravo(u.roh) ? 3 : u.w - 3)} y2={y + u.dy + (spodni(u.roh) ? 3 : u.h - 3)} />{/if}
+              <circle cx={x} cy={y} r="5" />
+            </g>
           {/if}
         {/each}
       </svg>
@@ -673,7 +676,7 @@
             <!-- Lísteček se k místu nevešel: špendlík s počtem; klepnutí mapu přiblíží a místo rozvine. -->
             <button
               type="button"
-              class="jen-spendlik obdobi-{z.lide[0].obdobi}"
+              class="jen-spendlik svet-{z.lide[0].obdobi}"
               class:jen-spendlik--vybrany={sel}
               data-listek={z.misto}
               style:left="{x}px"
@@ -684,11 +687,11 @@
               onclick={() => prepni(z)}
               in:listekPrichod
               out:listekOdchod
-            ><span class="spendlik" aria-hidden="true">{#if z.lide.length > 1}{z.lide.length}{/if}</span></button>
+            ><span class="mince" aria-hidden="true">{#if z.lide.length > 1}{z.lide.length}{/if}</span></button>
           {:else}
             {@const o = styl(x, y)}
             <div
-              class="listek obdobi-{z.lide[0].obdobi}"
+              class="listek obdobi-{z.lide[0].obdobi} svet-{z.lide[0].obdobi}"
               class:listek--vybrany={sel}
               class:listek--otevren={otevren}
               class:listek--velky={u.plny && velky(z)}
@@ -699,14 +702,14 @@
               in:listekPrichod
               out:listekOdchod
             >
-              <span class="spendlik" aria-hidden="true"></span>
               <button type="button" class="listek__hlava" aria-expanded={otevren} aria-controls="listek-{z.misto}" aria-label={popis} onclick={() => prepni(z)}>
-                <span class="listek__nazev">{nazev}</span>
-                {#if otevren || !u.plny}
-                  {#if z.lide.length > 1 || otevren}<span class="listek__pocet">{z.lide.length}</span>{/if}
-                {:else}
-                  <span class="listek__kdo">{jmenaMista(z.lide)}</span>
-                {/if}
+                <span class="listek__pole" aria-hidden="true">
+                  {#if z.lide.length > 1}{z.lide.length}{:else if z.lide[0].atribut}<svg viewBox="0 0 24 24"><use href="/ikony/atributy.svg#{z.lide[0].atribut.ikona}" /></svg>{:else}{z.lide[0].jmeno[0]}{/if}
+                </span>
+                <span class="listek__text">
+                  <span class="listek__nazev">{nazev}</span>
+                  {#if u.plny && !otevren}<span class="listek__kdo">{jmenaMista(z.lide)}</span>{/if}
+                </span>
               </button>
               {#if otevren}
                 <div class="listek__telo" class:rozlozit={!omezitPohyb} id="listek-{z.misto}">
@@ -756,9 +759,8 @@
         {@const [x, y] = px(t.bod, kam)}
         {@const o = styl(x, y)}
         <div class="listek listek--otevren listek--tichy" class:listek--vlevo={o.doleva} class:listek--nahoru={o.nahoru} data-listek={t.misto} style="--w:180px;{o.css}" in:listekPrichod>
-          <span class="spendlik" aria-hidden="true"></span>
           <button type="button" class="listek__hlava" aria-expanded="true" aria-controls="listek-{t.misto}" aria-label="{mista.get(t.misto)?.nazev}: zavřít" onclick={() => (otevreny = null)}>
-            <span class="listek__nazev">{mista.get(t.misto)?.nazev}</span>
+            <span class="listek__text"><span class="listek__nazev">{mista.get(t.misto)?.nazev}</span></span>
           </button>
           <div class="listek__telo" class:rozlozit={!omezitPohyb} id="listek-{t.misto}">
             {#if t.kdo.length}
@@ -782,14 +784,14 @@
           {@const jeden = z.lide.length === 1 || z.lide.some((o) => o.id === vybrany)}
           <button
             type="button"
-            class="okraj obdobi-{z.lide[0].obdobi}"
+            class="okraj svet-{z.lide[0].obdobi}"
             class:okraj--vybrany={z.lide.some((o) => o.id === vybrany)}
             style:left="{z.x}px"
             style:top="{z.y}px"
             aria-label="Mimo výřez: {z.lide.map((o) => o.jmeno).join(', ')} ({mista.get(z.misto)?.nazev})"
             onclick={() => { if (jeden) { rucne = true; onvyber(z.lide[0].id); jed(dostanDoVolna(kam, z.bod, volno, okrajVyberu())); } else void ukazMisto(z.misto, 1); }}
           >
-            <svg class="okraj__sipka" width="16" height="16" viewBox="0 0 14 14" style:rotate="{z.uhel}deg" aria-hidden="true"><path d="M2 7h9M7 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span class="okraj__pole" aria-hidden="true"><svg class="okraj__sipka" width="16" height="16" viewBox="0 0 14 14" style:rotate="{z.uhel}deg" aria-hidden="true"><path d="M2 7h9M7 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
             <span>{textKraje(z.lide)}</span>
           </button>
         {/each}
@@ -892,68 +894,80 @@
   .vrstva { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
   .vrstva > :not(.nite) { pointer-events: auto; }
   .nite { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .nite line { stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 2 3; }
-  .nite circle { fill: var(--ink-2); }
+  .nite line { stroke: var(--ink); stroke-width: 1.5; }
+  .nite circle { fill: var(--pole); stroke: var(--ink); stroke-width: 1.5; }
 
-  /* Lísteček místa: vlaječka z papíru se špendlíkem v papíru období; na notebooku i se jmény. */
-  .listek {
+  /* Štítek místa: ústřižek papíru, na straně k místu má pole v barvě doby. Na poli je ikona člověka, nebo kolik lidí
+     tu je. Papír i jeho stín kreslí ::after a ::before střihem, aby byla hrana ustřižená a fokus zůstal rovný. */
+  .listek, .okraj {
+    --hrana: var(--ink-3);
+    --cara: 1px;
+    --rez: polygon(0 1px, 34% 0, 71% 1.5px, 100% 0, calc(100% - 1.5px) 46%, 100% 100%, 58% calc(100% - 1.5px), 23% 100%, 1px calc(100% - 1px), 0 52%);
     position: absolute;
-    z-index: 2;
-    width: var(--w);
-    background: var(--list);
-    box-shadow: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton);
-    border-radius: 3px;
+    isolation: isolate;
     cursor: auto;
   }
-  .listek--vybrany { z-index: 3; box-shadow: 0 0 0 2px var(--p), 2px 4px 0 1px var(--karton); }
-  .listek--otevren { z-index: 6; display: flex; flex-direction: column; width: max-content; min-width: min(max(var(--w), 190px), var(--max-s)); max-width: var(--max-s); max-height: var(--max-v); }
+  .listek { z-index: 2; width: var(--w); }
+  :is(.listek, .okraj)::before, :is(.listek, .okraj)::after { content: ''; position: absolute; z-index: -1; pointer-events: none; clip-path: var(--rez); }
+  :is(.listek, .okraj)::before { inset: calc(-1 * var(--cara)) calc(-1 * var(--cara) - 1.5px) calc(-1 * var(--cara) - 2.5px) calc(-1 * var(--cara)); background: linear-gradient(var(--hrana), var(--hrana)); }
+  :is(.listek, .okraj)::after { inset: 0; background: var(--zrno) var(--list); }
+  .listek:nth-child(even) { --rez: polygon(1px 0, 42% 1.5px, 100% 0, 100% 40%, calc(100% - 1.5px) 100%, 64% calc(100% - 1.5px), 30% 100%, 0 calc(100% - 1px), 1.5px 60%); }
+  .listek--vybrany { z-index: 3; --hrana: var(--ink); --cara: 2.5px; }
+  .listek--otevren { --hrana: var(--ink); --cara: 1.5px; z-index: 6; display: flex; flex-direction: column; width: max-content; min-width: min(max(var(--w), 210px), var(--max-s)); max-width: var(--max-s); max-height: var(--max-v); filter: drop-shadow(0 10px 14px rgb(0 0 0 / .22)); }
+  @media (hover: hover) { .listek:hover { z-index: 5; --hrana: var(--ink); --cara: 2px; } .listek--otevren:hover { z-index: 6; --cara: 1.5px; } }
   /* Co se do otevřeného lístečku nevejde, posune se v něm; okraj vyblední jen v odsazení. */
   .listek--otevren .listek__telo { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 8px, #000 calc(100% - 10px), transparent); mask-image: linear-gradient(180deg, transparent 0, #000 8px, #000 calc(100% - 10px), transparent); }
   .listek--otevren.listek--nahoru .listek__hlava { order: 2; }
-  .listek--otevren.listek--nahoru .listek__telo { order: 1; padding-top: 12px; }
-  @media (hover: hover) { .listek:hover { z-index: 5; box-shadow: 0 0 0 1.5px var(--ink), 2px 4px 0 0 var(--karton); } }
-  .listek--otevren, .listek--otevren:hover { z-index: 6; box-shadow: 0 0 0 1.5px var(--ink), 2px 4px 0 0 var(--karton), var(--lezi-zved); }
-  .spendlik {
-    position: absolute;
-    left: 6px;
-    top: 4px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 36% 34%, var(--na-papiru) 0 1.6px, var(--pp) 3.2px);
-    box-shadow: 2px 3px 3px color-mix(in srgb, var(--ink) 38%, transparent);
-    pointer-events: none;
-  }
-  .listek--tichy .spendlik { background: var(--list); box-shadow: inset 0 0 0 2px var(--ink-2); }
-  .listek--vlevo .spendlik { left: auto; right: 6px; }
-  .listek--nahoru .spendlik { top: auto; bottom: 4px; }
+  .listek--otevren.listek--nahoru .listek__telo { order: 1; }
   .listek__hlava {
     display: flex;
-    flex-wrap: wrap;
-    align-content: center;
-    align-items: baseline;
-    gap: 3px 10px;
+    align-items: stretch;
     width: 100%;
     height: 100%;
-    min-height: 36px;
-    padding: 6px 12px 6px 26px;
+    min-height: 34px;
+    padding: 0;
     border: 0;
     background: none;
     color: var(--ink);
     text-align: left;
     cursor: pointer;
   }
-  .listek--otevren .listek__hlava { height: auto; flex: none; flex-wrap: nowrap; }
-  .listek--vlevo .listek__hlava { padding: 6px 26px 6px 12px; }
-  .listek__nazev { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-size: 15px; line-height: 1.2; white-space: nowrap; }
-  .listek--velky .listek__nazev, .listek--otevren .listek__nazev { font-size: 18px; }
-  .listek__kdo { flex: 1 0 100%; overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 1.2; white-space: nowrap; color: var(--ink-2); }
-  .listek__pocet { margin-left: auto; font-size: 13px; font-weight: 600; line-height: 1; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-  .listek__hlava:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  .listek__telo { padding: 2px 12px 10px 22px; }
-  .listek--vlevo .listek__telo { padding: 2px 22px 10px 10px; }
+  .listek--vlevo .listek__hlava { flex-direction: row-reverse; }
+  .listek__pole {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    background: var(--zrno-pole) var(--pole);
+    clip-path: polygon(0 1px, 100% 0, calc(100% - 2px) 100%, 1px calc(100% - 1px));
+    color: var(--na);
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+  }
+  .listek--vlevo .listek__pole { clip-path: polygon(2px 0, 100% 1px, calc(100% - 1px) 100%, 0 calc(100% - 1px)); }
+  .listek__pole svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .listek--velky .listek__pole { width: 40px; font-size: 24px; }
+  .listek__text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 0 12px 0 10px; }
+  .listek__nazev { overflow: hidden; text-overflow: ellipsis; font-family: var(--font-serif); font-weight: 500; font-size: 17px; line-height: 1.15; white-space: nowrap; }
+  .listek--velky .listek__nazev { font-size: 21px; }
+  .listek__kdo { overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 1.25; white-space: nowrap; color: var(--ink-2); }
+  .listek__hlava:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  /* Rozvinutý: celá hlava je pole doby, pod ní seznam na papíře. */
+  .listek--otevren .listek__hlava { flex: none; height: 48px; background: var(--zrno-pole) var(--pole); clip-path: polygon(0 1px, 34% 0, 71% 1.5px, 100% 0, 100% 100%, 0 100%); color: var(--na); }
+  .listek--otevren.listek--nahoru .listek__hlava { clip-path: none; }
+  .listek--otevren .listek__hlava:focus-visible { outline-color: var(--na); outline-offset: -5px; }
+  .listek--otevren .listek__pole { width: 44px; background: none; font-size: 22px; }
+  .listek--otevren .listek__pole + .listek__text { padding-left: 0; }
+  .listek--otevren.listek--vlevo .listek__pole + .listek__text { padding: 0 0 0 16px; }
+  .listek--otevren .listek__nazev { font-size: 22px; }
+  .listek--tichy { --pole: var(--ink); --na: var(--na-inkoustu); }
+  .listek--tichy .listek__text { padding-left: 16px; }
+  .listek__telo { padding: 8px 14px 12px 14px; }
   .listek__lide { margin: 0; padding: 0; list-style: none; }
-  .listek__lide li + li { border-top: 1px dashed color-mix(in srgb, var(--tuzka) 45%, transparent); }
+  .listek__lide li + li { border-top: 1px solid var(--linka); }
   .listek__clovek {
     display: flex;
     align-items: center;
@@ -982,15 +996,15 @@
 
   /* Jen špendlík: dotykový cíl 44 px přímo na místě, na hlavičce počet lidí. */
   .jen-spendlik { position: absolute; z-index: 1; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
-  .jen-spendlik .spendlik { left: 11px; top: 11px; display: grid; place-items: center; width: 22px; height: 22px; border: 2px solid var(--list); background: var(--pp); color: var(--na-pp); font-size: 12px; font-weight: 700; line-height: 1; }
-  .jen-spendlik--vybrany .spendlik { outline: 2.5px solid var(--p); outline-offset: 2px; }
-  @media (hover: hover) { .jen-spendlik:hover { z-index: 5; } .jen-spendlik:hover .spendlik { outline: 2px solid var(--ink); } }
+  .mince { position: absolute; left: 10px; top: 10px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--pole); box-shadow: 0 0 0 2px var(--list), 0 0 0 3px var(--ink-3); color: var(--na); font-family: var(--font-serif); font-size: 15px; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums; }
+  .jen-spendlik--vybrany .mince { box-shadow: 0 0 0 2px var(--list), 0 0 0 5px var(--ink); }
+  @media (hover: hover) { .jen-spendlik:hover { z-index: 5; } .jen-spendlik:hover .mince { box-shadow: 0 0 0 2px var(--list), 0 0 0 4px var(--ink); } }
   /* Prvek s fokusem z klávesnice se vytáhne nad otevřený lísteček, aby fokus byl vidět. */
   .jen-spendlik:focus-visible { z-index: 8; outline: 2px solid var(--ink); outline-offset: -4px; }
   .okraj:focus-visible, .tiche:focus-visible { z-index: 8; outline: 2px solid var(--ink); outline-offset: 2px; }
   .listek:focus-within { z-index: 7; }
 
-  .tiche { position: absolute; display: flex; align-items: center; gap: 4px; height: 30px; margin-top: -15px; padding: 0 0 0 7px; border: 0; background: none; font-size: 13px; font-weight: 500; line-height: 1; color: var(--ink-2); white-space: nowrap; cursor: pointer; }
+  .tiche { position: absolute; display: flex; align-items: center; gap: 4px; height: 30px; margin-top: -15px; padding: 0 0 0 7px; border: 0; background: none; font-family: var(--font-serif); font-size: 15px; font-weight: 500; line-height: 1; color: var(--ink-2); white-space: nowrap; cursor: pointer; }
   .tiche--vlevo { flex-direction: row-reverse; padding: 0 7px 0 0; }
   .tiche span:last-child { padding: 1px 3px; border-radius: 2px; background: color-mix(in srgb, var(--list) 82%, transparent); }
   .tiche__bod { flex: none; width: 12px; height: 12px; border: 2px solid var(--ink-2); border-radius: 50%; background: var(--list); }
@@ -999,28 +1013,12 @@
   .stin { position: absolute; z-index: 1; padding: 0; border: 0; background: none; opacity: 0.5; cursor: pointer; }
   @media (hover: hover) { .stin:hover { opacity: 0.9; } }
   .stin:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; opacity: 1; }
-  /* Štítek člověka mimo výřez: papír v barvě jeho doby se šipkou, aby se nepletl s místy na mapě. */
-  .okraj {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    translate: -50% -50%;
-    height: 34px;
-    padding: 0 12px 0 10px;
-    border: 0;
-    border-radius: 3px;
-    background: var(--pp);
-    box-shadow: 0 0 0 1.5px var(--list), 2px 4px 6px -2px rgb(0 0 0 / .4);
-    color: var(--na-pp);
-    font-size: 14px;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .okraj__sipka { flex: none; }
-  @media (hover: hover) { .okraj:hover span { text-decoration: underline; text-underline-offset: 3px; } }
-  .okraj--vybrany { box-shadow: 0 0 0 1.5px var(--list), 0 0 0 4px var(--ink); }
+  /* Štítek člověka mimo výřez: stejný ústřižek, na poli místo ikony šipka tím směrem a jméno tiskem, ne názvem místa. */
+  .okraj { display: flex; align-items: stretch; translate: -50% -50%; height: 34px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  .okraj__pole { flex: none; display: grid; place-items: center; width: 32px; background: var(--zrno-pole) var(--pole); clip-path: polygon(0 1px, 100% 0, calc(100% - 2px) 100%, 1px calc(100% - 1px)); color: var(--na); }
+  .okraj > span:last-child { align-self: center; padding: 0 12px 0 10px; }
+  @media (hover: hover) { .okraj:hover { --hrana: var(--ink); --cara: 2px; } }
+  .okraj--vybrany { --hrana: var(--ink); --cara: 2.5px; }
 
   .nastroje { position: absolute; top: 18px; z-index: 12; display: flex; flex-direction: column; border-radius: 4px; background: var(--list); box-shadow: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton); cursor: auto; }
   .nastroj { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }

@@ -102,7 +102,7 @@ test('vybraný člověk má na mapě trasu života a je ve volné části vedle 
   for (const [w, h] of [[1440, 900], [390, 844]]) {
     await otevri(page, '/mapa/?rok=-360&osoba=platon', w, h);
     expect(await page.locator('.trasa__usek').count(), `${w} px`).toBeGreaterThan(0);
-    const l = (await page.locator('.listek--vybrany, .jen-spendlik--vybrany').boundingBox())!;
+    const l = (await page.locator('.listek--vybrany').boundingBox())!;
     const karta = (await page.locator('.mac__karta').boundingBox())!;
     const osa = (await page.locator('.mac__posuvnik').boundingBox())!;
     if (w > 900) expect(l.x + l.width).toBeLessThanOrEqual(karta.x);

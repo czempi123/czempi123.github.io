@@ -16,6 +16,7 @@ Autor po části 2: mapa je malá, a proto nepřehledná; má být větší, roz
 | Mapa se posouvá a přibližuje; po přiblížení ukáže podrobnosti a místa, kde právě nikdo není | Přehled a podrobnost nejde dát do jednoho pohledu, aniž by se popisky mačkaly |
 | Vlastní kamera nad naším podkladem, ne mapová knihovna | Podklad je kreslený po obdobích a nic se nenačítá zvenku; knihovna by přidala stovky kB |
 | Lísteček se otevírá tam, kde je místo, a mapa si uhne | Lísteček přes ovládání nebo za okrajem okna je nepřehlednost, kterou autor viděl |
+| Štítek místa je ústřižek s polem v barvě doby a ikonou člověka, lesklý špendlík zmizel; bod místa leží vedle štítku | Autor 22. 12.: štítky chtěl hezčí; stejný papír jako na zbytku stránek a místo pod štítkem nezmizí |
 | Hledání člověka a místa přímo na mapě | Kdo někoho hledá, nemá listovat roky |
 | Přepínač navazujících má vysvětlení rovnou u sebe v panelu Co na mapě ukázat, otazník zmizel | Panel se otevírá, jen když ho student chce; druhé rozklikávání nemá smysl |
 | Tlačítko „Víc“ zmizelo; mapa si pamatuje jen otevřenou řeku a sbalenou výpravu | První i další návštěva mají stejné rozvržení |

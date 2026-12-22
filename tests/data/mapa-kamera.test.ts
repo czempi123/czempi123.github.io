@@ -72,7 +72,7 @@ describe('rozvinutý lísteček', () => {
 
   it('výška končí u ovládání a zvolený směr se drží', () => {
     const lista: Obdelnik = [500, 300, 900, 360];
-    expect(rozvinListek([600, 100], 300, volno, [lista], { doleva: false, nahoru: false }).h).toBe(212);
+    expect(rozvinListek([600, 100], 300, volno, [lista], { doleva: false, nahoru: false }).h).toBe(191);
   });
 
   it('místo se posune tak, aby se lísteček vešel celý a nic nezakryl', () => {
@@ -82,7 +82,7 @@ describe('rozvinutý lísteček', () => {
       // Pár px se smí obětovat za menší posun mapy.
       expect(m.smer.h).toBeGreaterThanOrEqual(385);
       const [x, y] = m.bod;
-      const box: Obdelnik = [m.smer.doleva ? x - 288 : x - 12, m.smer.nahoru ? y - 373 : y - 12, m.smer.doleva ? x + 12 : x + 288, m.smer.nahoru ? y + 12 : y + 373];
+      const box: Obdelnik = [m.smer.doleva ? x - 309 : x + 9, m.smer.nahoru ? y - 394 : y + 9, m.smer.doleva ? x - 9 : x + 309, m.smer.nahoru ? y - 9 : y + 394];
       for (const p of prekazky) expect(prekryva(box, p), `${bod}`).toBe(false);
     }
   });

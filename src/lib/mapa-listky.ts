@@ -6,10 +6,10 @@ import { zivotOsoby, kdeVRoce } from './cas-mapy';
 import { stredRazitka } from './razitko';
 import type { UdajeRazitka } from '../components/ostrovy/bloky-typy';
 
-/** Roh lístečku, ve kterém je špendlík: lísteček leží od místa vpravo dolů, vlevo nahoru, vpravo nahoru, vlevo dolů. */
+/** Roh štítku, který míří k místu: štítek leží od místa vpravo dolů, vlevo nahoru, vpravo nahoru, vlevo dolů. */
 export type Roh = 'pd' | 'ln' | 'pn' | 'ld';
-/** Špendlík leží 13 px od svislé a 11 px od vodorovné hrany lístečku (plátno MapaCas, .mst). */
-export const SPENDLIK: [number, number] = [13, 11];
+/** Místo leží mimo štítek, 9 px šikmo od jeho rohu: bod na mapě je vždycky vidět a se štítkem ho spojí krátká čára. */
+export const SPENDLIK: [number, number] = [-9, -9];
 
 export interface BodMapy {
   id: string;
@@ -19,6 +19,8 @@ export interface BodMapy {
   /** rozměr zavřeného lístečku */
   w: number;
   h: number;
+  /** vybraný člověk: jeho štítek smí zakrýt i cizí špendlík, jen aby na mapě nechyběl */
+  prednost?: boolean;
 }
 export type Obdelnik = [number, number, number, number];
 export interface Umisteni {
@@ -86,7 +88,7 @@ export function rozmistiListky(body: BodMapy[], sirka: number, vyska: number, ok
         if (j === i) continue;
         const p = prekryv(k.box, s);
         cena += p * 0.06;
-        if (tvrde && p > 0) volny = false;
+        if (tvrde && p > 0 && !b.prednost) volny = false;
       }
       // Posunutý lísteček je až poslední možnost: přirážka podle vzdálenosti od místa.
       cena += Math.abs(k.posun) * 0.2;
