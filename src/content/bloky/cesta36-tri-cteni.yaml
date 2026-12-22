@@ -3,8 +3,9 @@
 # stojí v textu kroku 4 a v hlasu na otázce 7). al-Ghazálí: SEP al-Ghazali 4 (nedokázáno, nekonečná řada dní
 # od Filopona, tři nauky a odpadlík v závěru Nesoudržnosti; trest jen v listu pro učitele). Averroes: Rozhodné
 # pojednání 10–11 (obrazný výklad), 21–26 (svět mezi vzniklým a věčným, spor skoro o jména), 27 (trůn na vodě, 11, 7).
-# Maimonides: Průvodce II, 25 (výklad by změnil, kdyby přišel důkaz; místa o Božím těle vykládá obrazně).
-# Past: kdyby vypadá jako Averroes, doslova jako al-Ghazálí; zpětná vazba kdyz to vysvětlí. Srovnání je třetí hlas
+# Maimonides: Průvodce II, 25 (stvoření drží, protože věčnost dokázaná není; obrazný výklad by uměl jako u Božího těla,
+# ale s Aristotelovým důkazem by padlo celé učení Písma; revize 22. 12. 2026).
+# Past: kdyby i doslova vypadají jako al-Ghazálí; zpětná vazba kdyz to vysvětlí. Srovnání je třetí hlas
 # v textu (plán, Cesta 36 › Spor na dálku). Vlastní kartu blok nemá: vlastní věta o víře by byla zpověď.
 druh: roztrid
 obdobi: 3
@@ -47,19 +48,20 @@ karty:
       Averroes, Rozhodné pojednání. Korán podle něj nikde jasně neříká, že svět vznikl z ničeho, a verš o trůnu
       na vodě ukazuje, že něco bylo už před tímto světem. Čte tady Korán obrazně, nebo doslova?
   - id: kdyby
-    text: Kdyby to někdo dokázal, vyložil bych Písmo jinak.
+    text: Kdyby tohle Aristotelés dokázal, nezbylo by z Písma nic.
     zpetna: >-
-      Maimonides, Průvodce zbloudilých. Místa, kde Písmo mluví o Božím těle, už obrazně vykládal, a se stvořením
-      by to podle něj šlo stejně. Proč to tedy neudělal?
+      Maimonides, Průvodce zbloudilých. Slova o stvoření by obrazně vyložit uměl, udělal to i s místy o Božím těle.
+      Ve světě, který běží odjakživa podle neměnných zákonů, by ale nezbylo místo pro zázraky. Co bys dělal s důkazem,
+      který ti bere to hlavní?
     kdyz:
-      averroes: >-
-        Vypadá to jako Averroes, a v jednom se shodují: o výkladu rozhoduje důkaz. Tahle věta ale patří Maimonidovi
-        a pokračuje jinak. Co podle tebe přijde po ní?
+      ghazali: >-
+        Vypadá to jako al-Ghazálí, a oba hájili totéž: svět podle nich začal. Tahle věta ale patří Maimonidovi, a ten
+        v ní přiznává, že poslední slovo by měl důkaz. Kdo má poslední slovo u tebe?
   - id: doslova
     text: Dokázané to není, a tak Písmo beru doslova.
     zpetna: >-
       Maimonides, Průvodce zbloudilých. Stvoření drží, protože věčnost světa nikdo nedokázal, ani Aristotelés.
-      Kdyby důkaz přišel, změnil by výklad. Je to víra, nebo opatrnost?
+      Je to víra, nebo opatrnost?
     kdyz:
       ghazali: >-
         Vypadá to jako al-Ghazálí, a závěr mají stejný: svět začal. Liší se v tom, na čem ten závěr stojí: u Maimonida
@@ -68,9 +70,9 @@ srovnani:
   osoba: maimonides
   nadpis: Třetí čtenář
   text: >-
-    Maimonides znal ten spor z obou stran. S al-Ghazálím se shodl, že svět začal, s Averroem, že o výkladu Písma
-    rozhoduje důkaz. Kdyby Aristotelés věčnost světa dokázal, vyložil by podle něj obrazně i první větu Bible,
-    tak jako vykládal místa o Božím těle. Jenže ten důkaz podle něj neměl nikdo.
+    Maimonides znal ten spor z obou stran. S al-Ghazálím se shodl, že svět začal, s Averroem, že kde je důkaz,
+    čte se Písmo obrazně. Tak vykládal místa o Božím těle. Pro věčnost světa ale důkaz podle něj neměl nikdo.
+    A věděl, co je v sázce: s takovým důkazem by se Písmo zhroutilo celé.
 
 
     *Kterou kartu jsi dal jinam, než patřila? A kterému ze tří čtenářů bys svěřil svůj rozpor z minulého kroku?*

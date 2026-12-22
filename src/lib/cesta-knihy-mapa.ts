@@ -11,7 +11,9 @@ import type { TBlokCestaKnihy } from './bloky-schema';
 
 /** Rozměr výřezu: široký pruh od Córdoby po Bucharu; na telefonu se zmenší celý. */
 export const SIRKA_CESTY = 1000;
-export const VYSKA_CESTY = 480;
+export const VYSKA_CESTY = 520;
+/** Kniha stojí nad bodem zastávky: nad nejsevernější nechá výřez o tolik stupňů víc, ať ji na telefonu neuřízne okraj. */
+const MISTO_NAD_KNIHOU = 2;
 
 /** Chyby obsahu proti datům: místa, osoby a délka vět. */
 export function chybyCestyKnihy(id: string, b: TBlokCestaKnihy): string[] {
@@ -27,7 +29,9 @@ export function chybyCestyKnihy(id: string, b: TBlokCestaKnihy): string[] {
 
 export function vyrezCestyKnihy(b: Pick<TBlokCestaKnihy, 'zastavky'>): Vyrez {
   const body = [...new Set(b.zastavky.map((z) => z.misto))].map((m) => mistaPodleId.get(m)!.souradnice as [number, number]);
-  return vyrezPodleMist(body, SIRKA_CESTY, VYSKA_CESTY);
+  const [delka, sirka] = body.reduce((a, b) => (b[1] > a[1] ? b : a));
+  const nad: [number, number] = [delka, sirka + MISTO_NAD_KNIHOU];
+  return vyrezPodleMist([...body, nad], SIRKA_CESTY, VYSKA_CESTY);
 }
 
 /** Výřezy všech bloků Cesta knihy pro sdílené soubory obrysu. */

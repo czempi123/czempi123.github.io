@@ -1272,7 +1272,7 @@
     - { misto: cordoba, role: pusobeni, od: 1182, do: 1195, priblizne: true, zdroj: sep-ibn-rushd }
     - { misto: lucena, role: exil, od: 1195, do: 1197, priblizne: true, zdroj: sep-ibn-rushd }
     - { misto: marrakes, role: smrt, rok: 1198, zdroj: sep-ibn-rushd }
-  kdo: Lékař a soudce z Córdoby, kterému chalífa svěřil vyložit Aristotelovy knihy tak, aby jim rozuměl každý.
+  kdo: Lékař a soudce z Córdoby, kterému chalífa svěřil vyložit Aristotelovy knihy tak, aby se daly pochopit.
   proc: Tvrdil, že pravda neodporuje pravdě, a v latinské Evropě mu říkali prostě Komentátor.
   atribut: { ikona: scales, nazev: váhy, proc: "Byl soudcem v Seville a v Córdobě jako jeho otec a dědeček.", zdroj: sep-ibn-rushd }
   obrazek: averroes-liber-de-herbis

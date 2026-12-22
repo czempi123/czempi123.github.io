@@ -20,11 +20,12 @@ podminky:
     zmena: >-
       Teď lékař ve videu ukáže studii: stovky lidí, polovina brala sirup, polovina ne, a kašel přešel všem stejně rychle.
     posun: >-
-      Posunul ses, když přibyl důkaz. Tak by rozhodl Averroes i Maimonides: podle toho, kdo něco dokázal, ne kdo je známější.
+      Posunul ses, když přibyl důkaz. Averroes i Maimonides by se taky
+      ptali, kdo něco dokázal, ne kdo je známější.
       Jak ale poznáš, že je studie dobrá, když ji sám neumíš přečíst?
     stejne: >-
-      Studie tvou odpověď nezměnila. Co by musela ukázat, abys změnil názor? A kdyby to nedokázala žádná, na čem tvoje
-      odpověď stojí?
+      Studie tvou odpověď nezměnila. Potvrdila ti ji, nestačí ti, nebo jí nevěříš?
+      A co by musela ukázat, abys změnil názor?
   - id: vzdycky
     prepinac: Doktorka řekne „to se tak vždycky dávalo“
     zmena: >-
@@ -33,7 +34,8 @@ podminky:
       Posunul ses, když se ukázalo, že doktorčin důvod je zvyk. Tak to viděl i al-Ghazálí: věřit tomu, co se tak vždycky
       dělalo, mu nestačilo. Je ale její zkušenost s pacienty jen zvyk?
     stejne: >-
-      Ani to tvou odpověď nezměnilo. Věříš doktorce, protože ji znáš, ne kvůli té větě. Kdy je to rozumné, a kdy už ne?
+      Ani to tvou odpověď nezměnilo. Zvyk pro tebe tedy nerozhodl. Kdy je rozumné spolehnout se na to,
+      co se dělalo vždycky, a kdy už ne?
   - id: tataz
     prepinac: Oba čtou tutéž studii
     zmena: >-

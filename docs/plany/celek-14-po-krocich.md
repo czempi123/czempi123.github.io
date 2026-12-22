@@ -1,6 +1,6 @@
-# Celek 14: záznamy hotových kroků P6, P6N, K1, K2, Sloučení, P7a a P7b
+# Celek 14: záznamy hotových kroků P6, P6N, K1, K2, Sloučení, P7a, P7b a P8
 
-Přesunuto z `docs/plany/celek-14.md` při Sloučení (15. 12. 2026), Po K2 při P7a (18. 12. 2026), Po Sloučení a Po P7a při P7b (21. 12. 2026), aby plán zůstal pod 35 kB. P8 z nich čte Po K1 (zastávky k ověření), Po K2 a Po P7a.
+Přesunuto z `docs/plany/celek-14.md` při Sloučení (15. 12. 2026), Po K2 při P7a (18. 12. 2026), Po Sloučení a Po P7a při P7b (21. 12. 2026), Po P7b při P8, Po P8 při R (22. 12. 2026), aby plán zůstal pod 35 kB. P8 z nich čte Po K1 (zastávky k ověření), Po K2 a Po P7a.
 
 ## Po P6 (12. 12. 2026)
 
@@ -115,3 +115,28 @@ Přesunuto z `docs/plany/celek-14.md` při Sloučení (15. 12. 2026), Po K2 při
 - **Kam dál** obou profilů zatím nemá cestu 36; odkaz přidá P8.
 
 **Co šlo jinak.** Tři výklady mohly být Odkryj; Volba nechá studenta rozhodnout dřív, než se dozví, co udělal Averroes. Kde to bylo? mohlo stát až za kapitolou; uvnitř student hádá dřív, než to text prozradí. Dva životy Averroa mohly přijmout Aristotela bez nové vlastnosti komponenty.
+
+## Po P8 (21. 12. 2026)
+
+**Hotovo.**
+- **Cesta 36** `co-kdyz-si-vira-a-rozum-odporuji` (8 kroků, 26 minut podle `scripts/slova-cesta.mjs`, mapa 1169 s Averroem): 1 Otázka u chalífy (Změň jednu věc `cesta36-chalifa`, citát `marrakusi-nebe`), 2 Kniha na cestách (Cesta knihy), 3 Dvě věty, které se hádají (Fyzika VIII, 1 a Gn 1, 1, spočítej o sobě, biologie a večer doma, Volba `cesta36-zacatek` jako první tah), 4 Tři čtení jedné věty (Roztřiď `cesta36-tri-cteni`, citát `averroes-fasl-10`), 5 Bavlna a oheň (Spor `cesta36-bavlna`, Volba Jen pro tebe `cesta36-ty` s `ukladat: false`), 6 Když nejde o víru (Změň `cesta36-video`, sirup na kašel), 7 Kdo stojí s tebou (Strany ke třem rozhodnutím, Kdo to řekl? `cesta36-kdo-rekl`), 8 Dopis do knihy (závěr nového druhu `dopis`, Návrat `cesta36-navrat`, Do hodiny ve trojici).
+- **Závěr `dopis`:** `content.config.ts` a `SLOVA_ZAVERU` v `src/lib/zaver.ts`. Spojuje bod 4 Co rozhodnout po P6 (dopis kamarádovi) se zadáním (komu bys knihu poslal dál).
+- **Cesta knihy:** obě zastávky ověřené, `kOvereni` pryč. Paříž 1210 je synoda biskupů (Chartularium I, č. 11, zakazuje i výklady). V Toledu Gerard z Cremony přeložil O nebi; Averroovy výklady se v Toledu nepřekládaly (SEP Hasse), věta je opravená. Na poslední zastávce padal fokus na začátek stránky; teď jde na Konec cesty (test v `cesta-knihy.spec.ts`).
+- **Směr** `islamska-filozofie` (pořadí 14, zakladatel al-Fárábí): Založení s al-Kindím a citátem `kindi-pravda` (SEP Adamson), myšlenky dvojí poznání (al-Fárábí, SEP Germann), svět stvořený a bez začátku (Avicenna), Létající člověk; Spor tři nauky al-Ghazálího; oddíl Na západ (Toledo, Komentátor, Tomáš; Averroes v perských školách 17. století); Zkus to žít Pravda odkudkoli. `smery` u al-Fárábího, Avicenny a Averroa; nový vztah avicenna → averroes (vliv-textem, SEP Ibn Rushd: vyložil lékařskou báseň a přel se s ním).
+- **Hlasy:** Avicenna na otázce 5, al-Ghazálí a Averroes na otázce 7, Avicenna (možnost 1, čistým přemýšlením) a Maimonides (možnost 2, ze světa) na otázce 9.
+- **Napojení:** cesta 36 v Kam dál Avicenny, Averroa, Maimonida, pokusu a islámu; směr u Avicenny, Averroa a islámu. Stránka období: Mapa a čas v roce 1190 s Averroem v Córdobě (dřív 410 s Augustinem). `ucitel/celek-14.md` s medínskými kmeny (Wikipedie Banu Qurayza a Banu Qaynuqa) a s al-Ghazálího trestem pro odpadlíky (SEP 4).
+- **Prameny a citáty:** `chartularium-1210`, `sep-arabic-islamic-influence`, `wikipedia-gerard-cremona`, `aristoteles-fyzika-viii`, `sep-al-kindi`, `sep-al-farabi-soc-rel`; citáty `marrakusi-nebe`, `gn-1-1`, `fyzika-viii-1`, `kindi-pravda`. Skripty `slova-cesta.mjs` a `snimky-cesta.mjs` umí Cestu knihy.
+
+**Testy.** Kontrola typů 0 chyb, vitest bez chyb. Playwright po třetinách na portu 4383: 1124 z 1133; všech 9 pádů byly staré počty (hlasy otázek 5 a 7, „zbývá 13 cest“, rok mapy období). Po úpravě prošlo všech pět souborů znovu, Cesta knihy a průchod po opravě fokusu taky. Snímky cesty, směru a otázek 5, 7 a 9 na 390 a 1440 px ve světlém i tmavém režimu v `Claude outputs/c14-p8/snimky/` (mimo git).
+
+**Nad čím jsem váhal.**
+- **Kdo to řekl? bez `averroes-fasl-10`.** Averroova věta pod razítkem („Tvrdil, že pravda neodporuje pravdě“) citát opisuje a `herna/citaty.ts` to nedovolí. Citát stojí v textu kroku 4 a v hlasu na otázce 7, Kdo to řekl? nese `averroes-tt-pricina` (v celku dvakrát: profil a cesta).
+- **Osa hlasů:** otázky 5 a 7 mají na telefonu pět řádků, protože se antika stlačí, když osa sahá za rok 1000. Výjimka v `osa-hlasu.test.ts` má stejný tvar jako v celku 15 pro otázku 2; při Sloučení 2 se seznamy `NEJVYS_RAD` spojí. O zlomené ose rozhodne karta z celku 15.
+- **Avicenna na otázce 9** u možnosti „čistým přemýšlením“: podle SEP (Lizzini 4.2) metafyzika dokazuje Boha bez smyslů a Averroes mu právě to vyčítal. Tomášův třetí důkaz by ho mohl řadit i ke „světu kolem nás“.
+- **Avicenna říká „já“** na otázce 5, kde test zakazuje „já“ jako podstatné jméno u antických hlasů. Je to jeho slovo z Knihy duše; test ho nezachytí („jeho já“) a komentář v `cesta2.spec.ts` to říká.
+- **al-Ghazálí u lékaře z videa** (krok 7) byl natažený; možnost zůstala bez zastánce jako doktorka.
+- **Pokus** má Kam dál nejvýš čtyři položky; směr se nevešel, cesta ano.
+- **Medínské kmeny** ověřené jen přes Wikipedii (Britannica z Macu přes curl nejde); R je může ověřit v Britannice ve vestavěném prohlížeči.
+- **Při Sloučení 2** se střetnou i druhy závěru (`dopis` tady, `prohlaseni` v celku 15) v `content.config.ts` a `zaver.ts`: ponechat oba.
+
+**Co šlo jinak.** Kdo to řekl? měl nést `averroes-fasl-10` (podklady › p); kontrola herny to nedovolila. Rok mapy období mohl zůstat 410; Córdoba 1190 ukáže Averroa i Maimonida a celek 14 na mapě.

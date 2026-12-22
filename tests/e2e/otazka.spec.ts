@@ -48,7 +48,7 @@ test('otázka: první názor klávesnicí, hlasy v pořadí, návrat na konci a 
   await expect(page.locator('.odpoved').nth(4)).toContainText('O pravdě rozhodují smysly');
   // Od celku 14 al-Ghazálí (zvyk nestačí) a Averroes (pravda pravdě neodporuje).
   await expect(page.locator('.odpoved').nth(5)).toContainText('a to nestačí');
-  await expect(page.locator('.odpoved').last()).toContainText('Pravda pravdě neodporuje');
+  await expect(page.locator('.odpoved').last()).toContainText('to nejspíš myslí jinak, než to zní');
   await page.keyboard.press('Tab');
   await expect(page.locator('.odpoved__odkaz').first()).toBeFocused();
   await page.keyboard.press('Enter');
