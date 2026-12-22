@@ -1130,6 +1130,11 @@
     - { misto: canterbury, role: pusobeni, od: 1107, do: 1109, zdroj: sep-anselm }
   kdo: Mnich z alpské Aosty, který vedl klášter Bec v Normandii a pak byl arcibiskupem v Canterbury.
   proc: V Proslogionu se pokusil jediným argumentem dokázat, že Bůh je, jen z toho, co slovo Bůh znamená.
+  atribut:
+    ikona: tablets
+    nazev: rozbité tabulky
+    proc: "Vypráví se, že druhý zápis jeho důkazu našli ráno na podlaze, vosk rozházený po kouscích."
+    zdroj: eadmer-rule
   zdroje: [sep-anselm, iep-anselm, anselm-proslogion, anselm-gaunilo, eadmer-rule]
 
 - id: tomas-akvinsky
@@ -1159,6 +1164,11 @@
     - { misto: fossanova, role: smrt, rok: 1274, zdroj: sep-aquinas }
   kdo: Dominikán z jižní Itálie a profesor teologie v Paříži, který spojil křesťanskou víru s Aristotelovou filozofií.
   proc: V Summě teologické dal každé otázce nejdřív slovo protivníkovi a tvrdil, že rozum dojde k Bohu ze světa, ne z pouhého pojmu.
+  atribut:
+    ikona: straw
+    nazev: sláma
+    proc: "Na konci života přestal psát: všechno, co napsal, mu prý připadalo jako sláma."
+    zdroj: proces-1319
   zdroje: [sep-aquinas, iep-aquinas, tomas-summa-i-2, proces-1319, tomas-in-metaph, tomas-scg-i-7]
 
 - id: ockham
@@ -1183,6 +1193,11 @@
     - { misto: mnichov, role: smrt, rok: 1347, zdroj: iep-ockham }
   kdo: Anglický františkán z vesnice Ockham, který studoval v Oxfordu a v noci utekl z papežského Avignonu k císaři.
   proc: Tvrdil, že ve světě jsou jen jednotlivé věci a obecné pojmy jako člověk nebo strom jsou jen znamení v mysli.
+  atribut:
+    ikona: razor
+    nazev: břitva
+    proc: Z každého vysvětlení odřezával všechno, co k němu nebylo potřeba.
+    zdroj: ockham-summa-logicae
   zdroje: [sep-ockham, iep-ockham, ockham-summa-logicae, thorburn-1918]
 
 # Celek 15, P7a (15. 12. 2026): Jan Hus, Petr Abelárd a Héloïsa (docs/podklady/celek-15-data.md › i, celek-15.md › a, c, d;

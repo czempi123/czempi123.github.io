@@ -36,3 +36,4 @@ Chyby, které se v hotových cestách opakovaly; projdi je, než cestu předáš
 - Odstavec v `Strana` navazuje na sousední odpověď („taky“, „druhá strana toho sporu“) a pod štítkem „Na tvé straně“ stojí bez opory; nebo úvodní věta oddílu odkazuje na odpověď, která může být sbalená.
 - Slož argument prozradí chybějící větu ve zpětné vazbě, `napadnout.proc` předběhne námitku dalšího kroku, nebo krok chce námitku napsat dvakrát (pole Proč v bloku a hned potom Odkryj).
 - Cesta má stejnou stavbu a stejný krok 2 jako jiná cesta období.
+- Text `Strana` v posledním kroku ukazuje na krok („jí“, „uprostřed“, „z konce videa“) místo na případ. Student ho čte i v deníku o týdny později: jmenuj, o co šlo (celek 15, R).

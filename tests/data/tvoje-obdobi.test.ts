@@ -41,6 +41,7 @@ const KATALOG: KatalogObdobi = {
     },
     {
       id: 'cesta34-odejit-spor', cesta: 'kam-mi-mizi-cas', adresa: '/cesta/kam-mi-mizi-cas/6/#cesta34-odejit-spor',
+      otazka: 'Kde vzít čas pro sebe?',
       popis: popisStran({ druh: 'spor', strany: [{ osoba: 'seneca' }, { osoba: 'marcus-aurelius' }] })!,
       odpovedi: [
         { kod: 'seneca', text: 'Odejít.', zastanci: [{ osoba: 'seneca' }, { osoba: 'epikuros', duvod: 'Moudrý se do veřejných věcí nepouští.' }] },
@@ -78,6 +79,18 @@ describe('Tvoje antika z deníku', () => {
     expect(p[0].ted).toBeUndefined();
     expect(p[0].blizci.map((b) => b.osoba.id)).toEqual(['epikuros']);
     expect(p[0].blizci[0]).toMatchObject({ duvod: 'Slast má strop.', stopy: [{ cesta: 'Kolik je dost?', odpoved: 'Vědět, co mi stačí.' }] });
+  });
+
+  it('postoj ze Sporu nese otázku, na kterou odpovídá, u blízkého i u odpůrce; Volba ji nemá', () => {
+    const d = prazdny();
+    d.bloky = { 'cesta34-dost-casu': { vyber: 1, proc: '', potvrzeno: true }, 'cesta34-odejit-spor': { prvni: 0, konecna: 0, duvod: '' } };
+    const [o] = prehledObdobi(d, KATALOG);
+    const stopy = o.blizci.flatMap((b) => b.stopy);
+    expect(stopy.filter((s) => s.adresa.endsWith('#cesta34-odejit-spor')).every((s) => s.otazka === 'Kde vzít čas pro sebe?')).toBe(true);
+    expect(stopy.filter((s) => s.adresa.endsWith('#cesta34-odejit-spor')).length).toBeGreaterThan(0);
+    expect(stopy.filter((s) => s.adresa.endsWith('#cesta34-dost-casu')).every((s) => s.otazka === undefined)).toBe(true);
+    d.bloky = { 'cesta34-odejit-spor': { prvni: 0, konecna: 0, duvod: '' } };
+    expect(prehledObdobi(d, KATALOG)[0].odpurce).toMatchObject({ osoba: { id: 'marcus-aurelius' }, otazka: 'Kde vzít čas pro sebe?', odpoved: 'Zůstat.' });
   });
 
   it('nepotvrzená volba a první poloha Sporu bez konečné se nepočítají', () => {

@@ -6,6 +6,14 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 22. 12. 2026: Po revizi celku 15 (R a O)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| V Porotě mluví místo krále Zikmunda neznámý člen koncilu, který Husovi radil odvolat, a stojí i v kroku 8 u odpovědi „Podepíšu“ | Autor 22. 12. 2026; žaloba neměla svůj nejsilnější důvod a student, který by podepsal, neměl zastánce |
+| Prohlášení na konci cesty 11 se ptá „Na čem trváš a co by tě přimělo to odvolat?“ | Autor 22. 12. 2026; staré znění uměl vyplnit jen ten, kdo by neodvolal |
+| Kvíz Co ti zůstalo? a kartičky vysvětlují hlas důvodem z myšlenky, citát je doplněk | Krátký citát („Lepší je mlčet.“) neřekne, proč je odpověď správná |
+
 ## 22. 12. 2026: Deník Tvoje středověk (celek 15, K3)
 
 | Rozhodnutí | Důvod |

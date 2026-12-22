@@ -115,7 +115,7 @@
                     <RazitkoCloveka razitko={razitka[p.osoba.id]} obdobi={p.osoba.obdobi} velikost={56} />
                     <div>
                       <p class="mf-jmeno">{#if p.osoba.adresa}<a href={p.osoba.adresa}>{p.osoba.jmeno}</a>{:else}{p.osoba.jmeno}{/if}</p>
-                      <p class="mf-kde"><a href={p.adresa}>{p.cesta}</a> · <span class="vizualne-skryte">{'zastával '}</span>{p.odpoved}</p>
+                      <p class="mf-kde"><a href={p.adresa}>{p.cesta}</a> · {#if p.otazka}<em>{p.otazka}</em>{' '}{/if}<span class="vizualne-skryte">{'zastával '}</span>{p.odpoved}</p>
                       {#if p.duvod}<p class="mf-duvod">{p.duvod}</p>{/if}
                     </div>
                   </div>
@@ -183,6 +183,8 @@
   .mf-odpurce { display: grid; grid-template-columns: 56px 1fr; gap: var(--s-3); align-items: start; margin-top: var(--s-2); }
   .mf-jmeno { margin: 6px 0 0; font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-ovladani-l); }
   .mf-kde { margin: var(--s-1) 0 0; font-family: var(--font-sans); font-size: var(--fs-popisek); color: var(--ink-2); }
+  /* otázka Sporu kurzívou před odpovědí */
+  .mf-kde em { margin-right: .25em; }
   .mf-duvod { margin: var(--s-2) 0 0; font-size: var(--fs-listek); line-height: 1.5; color: var(--ink-2); }
   .mf-upravit { margin: var(--s-4) 0 0; }
   .mf-upravit a { display: inline-flex; align-items: center; min-height: var(--dotyk); }

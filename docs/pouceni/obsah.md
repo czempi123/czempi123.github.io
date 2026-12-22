@@ -60,6 +60,12 @@ Co se v textu pro studenty nepovedlo: shrnutí pramenů a formulace, stavba celk
 - Kresba, která spojí dva obrazy z různých míst díla, má v podkladech u každého, o čem v originále mluví; most je náš. Obecnou větu z plánu čti v kontextu díla, u citlivého tématu z něj plyne hranice scénáře. U díla s více hlasy zapiš, kdo citát říká.
   → `skills/atlas-overeni/references/pasti-overeni.md`
 - Věta „co by myslitel udělal, kdyby…“ se ověřuje na konci téže kapitoly, ze které je citát (Maimonides, Průvodce II, 25; celek 14, R) (→ `skills/atlas-overeni/references/pasti-overeni.md`).
+- Datum listu a datum události, o které mluví, ověřuj každé zvlášť: Husův list z 10. 6. nebyl „den před rozsudkem“ (celek 15, R).
+  → `skills/atlas-overeni/references/pasti-overeni.md`
+- U soudu a sporu hledej i hlas protistrany, který radí ustoupit a má k tomu dobrý důvod; jinak student, který by ustoupil, nemá zastánce (celek 15, R).
+  → `skills/atlas-overeni/references/pasti-overeni.md`
+- U výzvy Zkus to žít zkontroluj, kdo mluví a ke komu: „že nemám pravdu?“ místo „že nemáš pravdu?“ obrátilo smysl (celek 15, R).
+  → `skills/atlas-osobnost/references/velke-myslenky.md`
 
 ## Celek
 

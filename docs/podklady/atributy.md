@@ -41,7 +41,7 @@ Schváleno (Co rozhodnout po P7, souhlas s doporučením). P8 9. 12. 2026 dokres
 
 ## Celek 13 (P7a, 13. 12. 2026)
 
-Čeká na schválení (`src/lib/cekajici.ts`). Ikony v `docs/design/atributy-ikony.json` zatím nejsou: všechny tři jsou nové a dokreslí je krok se skillem `atlas-komponenta` po schválení (jako `wheel` a `flames` v celku 12). Do té doby mají Anselm a Ockham na desce minci bez atributu.
+Schváleno autorem 13. 12. 2026. Krok O celku 15 (22. 12. 2026) dokreslil ikony `tablets`, `straw` a `razor` do `docs/design/atributy-ikony.json`, atributy zapsal do `lide.yaml` a seznam čekajících v `src/lib/cekajici.ts` vyprázdnil. Tomáš má na desce obraz (`tomas-met`), atribut se u něj ukáže na mapě, v razítku a v kartách.
 
 | Osobnost | Atribut | Proč (věta pro studenty) | Pramen | Ikona (klíč) |
 | --- | --- | --- | --- | --- |

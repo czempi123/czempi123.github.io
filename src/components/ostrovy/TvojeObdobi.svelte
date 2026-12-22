@@ -112,10 +112,11 @@
     <RazitkoCloveka razitko={b.osoba.razitko} obdobi={b.osoba.obdobi} velikost={56} />
     <div class="blizky__text">
       <p class="jmeno">{#if b.osoba.adresa}<a href={b.osoba.adresa}>{b.osoba.jmeno}</a>{:else}{b.osoba.jmeno}{/if}</p>
-      <!-- Cesta a odpověď nad důvodem: důvod začíná větou kroku („Jestli nemáš…“) a bez ní je hádanka (revize R, nález 7). -->
+      <!-- Cesta a odpověď nad důvodem: důvod začíná větou kroku („Jestli nemáš…“) a bez ní je hádanka (revize R, nález 7).
+           Postoj ze Sporu má před sebou i otázku Sporu (celek 15, R, nález 3). -->
       <ul class="stopy">
         {#each b.stopy as s (s.adresa + s.odpoved)}
-          <li class="t-popisek"><a href={s.adresa}>{s.cesta}</a> · <span class="vizualne-skryte">{'tvoje odpověď '}</span>{s.odpoved}</li>
+          <li class="t-popisek"><a href={s.adresa}>{s.cesta}</a> · {#if s.otazka}<em>{s.otazka}</em>{' '}{/if}<span class="vizualne-skryte">{'tvoje odpověď '}</span>{s.odpoved}</li>
         {/each}
       </ul>
       {#if b.duvod}<p class="duvod">{b.duvod}</p>{/if}
@@ -168,6 +169,8 @@
   .stopy { margin: 0; padding: 0; list-style: none; color: var(--ink-2); }
   .stopy li + li { margin-top: var(--s-1); }
   .stopy a { display: inline-block; min-height: 24px; }
+  /* Otázka Sporu kurzívou před odpovědí: šikmý otazník by se bez mezery opřel o první slovo odpovědi. */
+  .stopy em { margin-right: .25em; }
   .dalsi { margin-top: var(--s-2); border-top: 1px dashed var(--tuzka); }
   .dalsi summary { display: flex; align-items: center; min-height: 48px; cursor: pointer; font-weight: 600; }
   .dalsi summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

@@ -56,6 +56,9 @@ Co se nepovedlo v blocích knihovny (Volba, Odkryj, Roztřiď, Spor, hry, Video)
 - Zpětná vazba ve Změň jednu věc se čte pro každou výchozí volbu a nejmenuje volbu, kterou student neudělal (celek 14, R) (→ `skills/atlas-cesta/references/bloky-uvazovani.md`).
 - Formu závěru cesty vyber podle otázek `<ZaverCesty>` všech cest a jinou než pravidlo zapiš do pole `zaver` přehledu cesty (→ `skills/atlas-cesta/references/aktivity.md`).
 - Postava na točícím se kole se otáčí proti kolu kolem středu vlastního obrysu, který leží v bodě uchycení; běh a zastavení jsou dvě vrstvy přepínané `display` (→ `skills/atlas-komponenta/references/vzor-komponenty.md`).
+- První argument strany Sporu je důvod, ve kterém se myslitel liší: deník ukáže jen postoj a ten první (celek 15, R; → `skills/atlas-cesta/references/bloky-uvazovani.md`).
+- Text `Strana` jmenuje případ, ne místo v kroku („jí“, „uprostřed“, „z videa“): student ho čte i v deníku (celek 15, R; → `skills/atlas-cesta/references/caste-chyby.md`).
+- Otázku závěru cesty musí umět vyplnit student s kteroukoli odpovědí z prvního kroku (celek 15, R; → `skills/atlas-cesta/references/bloky-konec.md`).
 
 ## Co se skládá z dat
 
@@ -124,3 +127,5 @@ Co se nepovedlo v blocích knihovny (Volba, Odkryj, Roztřiď, Spor, hry, Video)
 - Stránka otázky jen s hlasy (`jenHlasy`) otevírá otázkou, má `moznosti` se zastánci z hlasů a hlas dává jen lidem s vlastní stránkou; hlídá to sestavení (→ `skills/atlas-cesta/references/stranky.md`).
 - Nový citát přeskládá hry Kdo to řekl? na medailoncích a vytáhne citát bez `oCem`; profil bez vztahu patří mezi výjimky testu Doby a lidí (→ `skills/atlas-data/references/caste-pasti.md`).
 - Otázka s možnostmi potřebuje i možnost „nedá se to zjistit“, když ji někdo z hlasů v datech drží (otázka 9, Xenofanés; → `skills/atlas-cesta/references/stranky.md`).
+- Kvíz vysvětlí hlas důvodem z myšlenky, citát je doplněk; kde k sobě nejdou, patří `uvod` do `VYSVETLENI_HLASU` (celek 15, O; → `skills/atlas-komponenta/references/pasti-ostrovu.md`).
+- Věta `kdo` stojí na první obrazovce profilu: přesně kdo co udělal a citlivý konec života ne (celek 15, R; → `skills/atlas-data/references/kdo-a-proc.md`).

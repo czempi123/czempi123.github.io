@@ -1,6 +1,7 @@
 # Porota · Kostnice 1415: má Hus odvolat? Data z docs/podklady/celek-15-data.md › f (P6), prameny z P7a v zdroje.yaml,
 # studentské znění z P8 (cesta 11, krok 2; skill atlas-psani). Svědectví jsou zkratky doložených postojů, ne citáty:
-# prameny jsou u každého v „Odkud to víme“. Zikmundova slova jen podle Mladoňovice, proto s ním jako svědkem v „kdo“.
+# prameny jsou u každého v „Odkud to víme“. Čtvrtý hlas žaloby je list neznámého člena koncilu, který Husovi radil odvolat
+# (revize R, nález 1; podklady celek-15.md › b); do té doby tu stála Zikmundova slova podle Mladoňovice.
 # Upálení jen jednou větou ve výsledku (zadání P8). Zastánci (Augustin, Sókratés) tu nejsou: doporučení P6, bod 3 po P6;
 # zastánce cesty nese krok 8. Blok stojí i v dílně (/dilna/bloky/#h-porota).
 druh: porota
@@ -50,9 +51,11 @@ svedectvi:
       druhé strany.
     pramen: Petr z Mladoňovic, slyšení 8. 6. 1415 (Lützow, s. 256)
   - strana: zaloba
-    kdo: Král Zikmund, jak ho slyšeli Husovi přátelé, kteří zůstali v sále
-    text: I kdyby odvolal, nevěřte mu. Vrátí se do Čech a bude šířit své učení dál.
-    pramen: Petr z Mladoňovic, po slyšení 8. 6. 1415 (Lützow, s. 258–259); Mladoňovic byl Husův přítel
+    kdo: Muž z koncilu, kterému Hus říká otče, v listu do vězení
+    text: >-
+      Kdyby to byla křivá přísaha, nepadne na tebe, ale na ty, kdo ji žádají. V koncilu je mnoho učených a svědomitých lidí.
+      Sám jsem se několikrát mýlil, a když mě opravili, rád jsem se vrátil.
+    pramen: List neznámého člena koncilu Husovi, kolem 20. 6. 1415 (Novotný, Korespondence, č. 137; Workman a Pope, s. 237–241)
   - strana: obhajoba
     kdo: Hus
     text: Přišel jsem dobrovolně, s glejtem, který mi dal král. Chtěl jsem vysvětlit, co učím.

@@ -73,6 +73,9 @@ test('všech pět cest: pět otázek podle čísla, pět forem závěru a lidé,
   await expect(page.locator('section.otazka > h3:has(+ .pravidla)')).toHaveText(['Tvoje prohlášení z cesty', 'Tvoje odpověď z cesty', 'Tvoje věta z cesty', 'Tvůj dopis z cesty', 'Tvoje otázka z cesty']);
   const prvniBlizky: [string, string][] = [['Má život smysl?', 'Boëthius'], ['Jsem svobodný?', 'Augustin'], ['Jak poznám, co je pravda?', 'Maimonides'], ['Je Bůh?', 'Tomáš Akvinský']];
   for (const [o, kdo] of prvniBlizky) await expect(otazka(page, o).locator('.blizci .jmeno').first()).toHaveText(kdo);
+  // Postoj ze Sporu má před sebou otázku Sporu, odpověď z Volby ne (celek 15, R, nález 3).
+  await expect(otazka(page, 'Má život smysl?').locator('.stopy li').first()).toContainText('Může být šťastný ten, kdo přišel o všechno? tvoje odpověď Co jde vzít, nebylo štěstí.');
+  await expect(otazka(page, 'Co je správné a co dlužím druhým?').locator('.stopy em')).toHaveCount(0);
   // Na začátku × Teď funguje stejně jako v antice.
   const o2 = otazka(page, 'Co je správné a co dlužím druhým?');
   await expect(o2.getByRole('heading', { name: 'Na začátku' })).toBeVisible();

@@ -68,6 +68,8 @@ export interface BlokKatalogu {
   cesta: string;
   /** krok, ve kterém blok stojí (s kotvou bloku) */
   adresa: string;
+  /** otázka Sporu: postoj strany („Ano. Jinak bys…“) bez ní po týdnech nic neříká; Volba a Změň jednu věc ji nemají */
+  otazka?: string;
   popis: PopisStran;
   odpovedi: OdpovedKatalogu[];
 }
@@ -90,6 +92,8 @@ export interface KatalogObdobi {
 export interface Stopa {
   cesta: string;
   adresa: string;
+  /** otázka Sporu, na kterou odpověď odpovídá */
+  otazka?: string;
   odpoved: string;
 }
 
@@ -143,6 +147,8 @@ export interface Odpurce {
   /** kde se rozešli: cesta, blok a odpověď, kterou zastával on */
   cesta: string;
   adresa: string;
+  /** otázka Sporu, na kterou odpověď odpovídá */
+  otazka?: string;
   odpoved: string;
 }
 
@@ -257,7 +263,7 @@ export function prehledObdobi(d: Partial<Denik> | null | undefined, k: KatalogOb
   // Stopy po otázkách: osoba → stopy a důvody z cest, v pořadí, jak přišly.
   const stopy = new Map<number, Map<string, { stopy: Stopa[]; duvody: string[]; poradi: number }>>();
   let poradi = 0;
-  const proti = new Map<number, Map<string, { pocet: number; poradi: number; duvody: string[]; cesta: string; adresa: string; odpoved: string }>>();
+  const proti = new Map<number, Map<string, { pocet: number; poradi: number; duvody: string[]; cesta: string; adresa: string; otazka?: string; odpoved: string }>>();
   for (const b of k.bloky) {
     const cesta = cestaPodleSlugu.get(b.cesta);
     if (!cesta) continue;
@@ -272,7 +278,7 @@ export function prehledObdobi(d: Partial<Denik> | null | undefined, k: KatalogOb
         if (!k.osoby[z.osoba]) continue;
         const uOtazky = proti.get(cesta.otazka) ?? new Map();
         proti.set(cesta.otazka, uOtazky);
-        const zaznam = uOtazky.get(z.osoba) ?? { pocet: 0, poradi: poradi++, duvody: [], cesta: cesta.nazev, adresa: b.adresa, odpoved: jina.text };
+        const zaznam = uOtazky.get(z.osoba) ?? { pocet: 0, poradi: poradi++, duvody: [], cesta: cesta.nazev, adresa: b.adresa, ...(b.otazka ? { otazka: b.otazka } : {}), odpoved: jina.text };
         zaznam.pocet++;
         if (z.duvod && !zaznam.duvody.includes(z.duvod)) zaznam.duvody.push(z.duvod);
         uOtazky.set(z.osoba, zaznam);
@@ -285,7 +291,7 @@ export function prehledObdobi(d: Partial<Denik> | null | undefined, k: KatalogOb
       const zaznam = uOtazky.get(z.osoba) ?? { stopy: [], duvody: [], poradi: poradi++ };
       if (z.duvod && !zaznam.duvody.includes(z.duvod)) zaznam.duvody.push(z.duvod);
       if (!zaznam.stopy.some((s: Stopa) => s.adresa === b.adresa && s.odpoved === odpoved.text)) {
-        zaznam.stopy.push({ cesta: cesta.nazev, adresa: b.adresa, odpoved: odpoved.text });
+        zaznam.stopy.push({ cesta: cesta.nazev, adresa: b.adresa, ...(b.otazka ? { otazka: b.otazka } : {}), odpoved: odpoved.text });
       }
       uOtazky.set(z.osoba, zaznam);
     }
@@ -338,7 +344,7 @@ export function prehledObdobi(d: Partial<Denik> | null | undefined, k: KatalogOb
     let odpurce: Odpurce | undefined;
     if (idProti && p) {
       const duvod = [...p.duvody, o.duvody[idProti]].find((x): x is string => !!x && !ukazane.has(x));
-      odpurce = { osoba: k.osoby[idProti], ...(duvod ? { duvod } : {}), cesta: p.cesta, adresa: p.adresa, odpoved: p.odpoved };
+      odpurce = { osoba: k.osoby[idProti], ...(duvod ? { duvod } : {}), cesta: p.cesta, adresa: p.adresa, ...(p.otazka ? { otazka: p.otazka } : {}), odpoved: p.odpoved };
     }
     vysledek.push({
       cislo: o.cislo,

@@ -77,7 +77,7 @@ export async function katalogObdobi(obdobi: number[], { jenSeStopou = false } = 
         zastanci.forEach((z) => pridejOsobu(z.osoba));
         return { kod, text: nezlomitelne(text.replace(/\s+/g, ' ').trim()), zastanci };
       });
-      if (odpovedi.some((o) => o.zastanci.length)) katalogBloku.push({ id, cesta: c.id, adresa: `${adresaKroku(c.id, n)}#${id}`, popis, odpovedi });
+      if (odpovedi.some((o) => o.zastanci.length)) katalogBloku.push({ id, cesta: c.id, adresa: `${adresaKroku(c.id, n)}#${id}`, ...(blok.druh === 'spor' ? { otazka: nezlomitelne(blok.otazka) } : {}), popis, odpovedi });
     }
   }
 

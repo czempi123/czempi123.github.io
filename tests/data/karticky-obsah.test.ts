@@ -202,8 +202,10 @@ describe('data kartiček z atlasu (antika)', () => {
     }
   });
   it('na stránku deníku jde výrazně méně než celý katalog kvízu', () => {
-    const vahaKvizu = JSON.stringify(katalog).length;
-    const vahaKarticek = JSON.stringify({ zustalo: data.zustalo, podnety: data.podnety }).length;
+    // Vysvětlení je v obou stejné (důvod a citát); úspora je v možnostech, místech a opakovaných podnětech.
+    const vaha = (x: unknown) => JSON.stringify(x, (klic, h) => (klic === 'vysvetleni' ? undefined : h)).length;
+    const vahaKvizu = vaha(katalog);
+    const vahaKarticek = vaha({ zustalo: data.zustalo, podnety: data.podnety });
     expect(vahaKarticek).toBeLessThan(vahaKvizu / 2);
   });
 });
