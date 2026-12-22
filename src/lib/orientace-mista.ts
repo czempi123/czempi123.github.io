@@ -1,6 +1,7 @@
 // Orientační města a krajiny pro mini mapy: podle čeho se student na mapě vyzná, i když u toho nebyl dotyčný člověk.
 // Nejsou to místa života (ta jsou v src/data/mista.yaml); kreslí se drobně a šedě a mizí, když by překážela.
 // `od` a `do` hlídají, ať na mapě není město, které za života dotyčného ještě nestálo nebo se jmenovalo jinak.
+// Ověřeno 22. 12. 2026 (poloha, název, roky): docs/podklady/mapa-orientace.md. Nové město tam nejdřív zapiš.
 // `vaha` 1 = velká města doby, 3 = menší; při stejné váze rozhoduje pořadí.
 
 export interface OrientacniMesto { nazev: string; xy: [number, number]; vaha: 1 | 2 | 3; od?: number; do?: number }
@@ -12,7 +13,7 @@ export const MESTA: readonly OrientacniMesto[] = [
   { nazev: 'Řím', xy: [12.48, 41.89], vaha: 1 },
   { nazev: 'Kartágo', xy: [10.323, 36.853], vaha: 1, do: 698 },
   { nazev: 'Alexandrie', xy: [29.92, 31.2], vaha: 1, od: -331 },
-  { nazev: 'Sparta', xy: [22.43, 37.08], vaha: 1, do: 390 },
+  { nazev: 'Sparta', xy: [22.43, 37.08], vaha: 1, do: 395 },
   { nazev: 'Byzantion', xy: [28.98, 41.01], vaha: 1, do: 329 },
   { nazev: 'Konstantinopol', xy: [28.98, 41.01], vaha: 1, od: 330 },
   { nazev: 'Milétos', xy: [27.28, 37.53], vaha: 2, do: 400 },
@@ -40,7 +41,7 @@ export const MESTA: readonly OrientacniMesto[] = [
   { nazev: 'Mediolanum', xy: [9.188, 45.464], vaha: 2, od: -222, do: 500 },
   { nazev: 'Vindobona', xy: [16.37, 48.21], vaha: 2, od: 90, do: 430 },
   { nazev: 'Lugdunum', xy: [4.835, 45.767], vaha: 1, od: -43, do: 450 },
-  { nazev: 'Londinium', xy: [-0.128, 51.507], vaha: 1, od: 50, do: 410 },
+  { nazev: 'Londinium', xy: [-0.089, 51.513], vaha: 1, od: 50, do: 410 },
   { nazev: 'Tarraco', xy: [1.25, 41.12], vaha: 2, od: -200, do: 700 },
   { nazev: 'Gades', xy: [-6.29, 36.53], vaha: 2, od: -206, do: 500 },
   { nazev: 'Salona', xy: [16.48, 43.54], vaha: 2, od: -78, do: 610 },
@@ -81,7 +82,7 @@ export const MESTA: readonly OrientacniMesto[] = [
   { nazev: 'Bordeaux', xy: [-0.58, 44.84], vaha: 2, od: 500 },
   { nazev: 'Toulouse', xy: [1.44, 43.6], vaha: 1, od: 500 },
   { nazev: 'Marseille', xy: [5.37, 43.3], vaha: 2, od: 500 },
-  { nazev: 'Londýn', xy: [-0.128, 51.507], vaha: 1, od: 800 },
+  { nazev: 'Londýn', xy: [-0.089, 51.513], vaha: 1, od: 800 },
   { nazev: 'York', xy: [-1.08, 53.96], vaha: 2, od: 900 },
   // Středověk: Itálie
   { nazev: 'Benátky', xy: [12.33, 45.44], vaha: 1, od: 810 },
@@ -90,12 +91,12 @@ export const MESTA: readonly OrientacniMesto[] = [
   { nazev: 'Florencie', xy: [11.26, 43.77], vaha: 1, od: 500 },
   { nazev: 'Bologna', xy: [11.34, 44.49], vaha: 2, od: 500 },
   { nazev: 'Neapol', xy: [14.249, 40.836], vaha: 2, od: 501 },
-  { nazev: 'Palermo', xy: [13.36, 38.12], vaha: 1, od: 700 },
+  { nazev: 'Palermo', xy: [13.36, 38.12], vaha: 1, od: 831 },
   // Středověk: Španělsko a Afrika
   { nazev: 'Toledo', xy: [-4.033, 39.867], vaha: 1, od: 550 },
   { nazev: 'Granada', xy: [-3.6, 37.18], vaha: 1, od: 1013 },
   { nazev: 'Lisabon', xy: [-9.14, 38.71], vaha: 1, od: 720 },
-  { nazev: 'Valencie', xy: [-0.38, 39.47], vaha: 2, od: 700 },
+  { nazev: 'Valencie', xy: [-0.38, 39.47], vaha: 2, od: 1010 },
   { nazev: 'Barcelona', xy: [2.17, 41.38], vaha: 2, od: 500 },
   { nazev: 'Fez', xy: [-5.003, 34.043], vaha: 1, od: 809 },
   { nazev: 'Ceuta', xy: [-5.31, 35.89], vaha: 2, od: 700 },
@@ -104,16 +105,16 @@ export const MESTA: readonly OrientacniMesto[] = [
   // Středověk: východ
   { nazev: 'Damašek', xy: [36.292, 33.513], vaha: 1 },
   { nazev: 'Halab', xy: [37.16, 36.2], vaha: 2, od: 640 },
-  { nazev: 'Mosul', xy: [43.13, 36.34], vaha: 2, od: 640 },
+  { nazev: 'Mosul', xy: [43.13, 36.34], vaha: 2, od: 641 },
   { nazev: 'Bagdád', xy: [44.366, 33.315], vaha: 1, od: 762 },
-  { nazev: 'Basra', xy: [47.8, 30.5], vaha: 1, od: 636 },
+  { nazev: 'Basra', xy: [47.7, 30.4], vaha: 1, od: 636 },
   { nazev: 'Mekka', xy: [39.826, 21.422], vaha: 1, od: 600 },
   { nazev: 'Isfahán', xy: [51.675, 32.653], vaha: 2, od: 640 },
   { nazev: 'Šíráz', xy: [52.53, 29.6], vaha: 2, od: 693 },
   { nazev: 'Raj', xy: [51.44, 35.59], vaha: 2, od: 640, do: 1220 },
   { nazev: 'Níšápúr', xy: [58.8, 36.21], vaha: 2, od: 640, do: 1221 },
   { nazev: 'Merv', xy: [62.19, 37.66], vaha: 1, od: 640, do: 1221 },
-  { nazev: 'Samarkand', xy: [66.96, 39.65], vaha: 1, od: 640 },
+  { nazev: 'Samarkand', xy: [66.96, 39.65], vaha: 1, od: 712 },
   { nazev: 'Herát', xy: [62.2, 34.34], vaha: 2, od: 640 },
   { nazev: 'Babylón', xy: [44.425, 32.537], vaha: 1, do: -200 },
 ];
@@ -134,7 +135,7 @@ export const KRAJINY_NAVIC: readonly OrientacniKrajina[] = [
   { nazev: 'Lotrinsko', xy: [6.0, 48.8], od: 900 },
   { nazev: 'Franky', xy: [10.3, 49.75], od: 920 },
   { nazev: 'Uhry', xy: [19.4, 47.2], od: 1000 },
-  { nazev: 'Svatá říše římská', xy: [10.2, 50.4], od: 1157 },
+  { nazev: 'Svatá říše římská', xy: [10.2, 50.4], od: 1254 },
   { nazev: 'Normandie', xy: [-0.2, 49.05], od: 911 },
   { nazev: 'Bretaň', xy: [-2.9, 48.15], od: 600 },
   { nazev: 'Champagne', xy: [4.4, 48.7], od: 950 },

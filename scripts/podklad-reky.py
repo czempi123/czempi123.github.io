@@ -24,7 +24,7 @@ R={
 'Marna':(2,['Marne']),'Yonna':(3,['Yonne']),'Saôna':(2,['Saône','Sane']),'Cher':(3,['Cher']),'Vienne':(3,['Vienne']),'Allier':(3,['Allier']),'Dordogne':(2,['Dordogne']),'Eura':(3,['Eure']),'Mayenne':(3,['Mayenne']),'Sarthe':(3,['Sarthe']),
 'Adiže':(2,['Adige']),'Adda':(3,['Adda']),'Ticino':(3,['Ticino']),'Tanaro':(3,['Tanaro']),'Dora Baltea':(3,['Dora Baltea']),'Volturno':(3,['Volturno']),
 'Dráva':(2,['Drava','Drau']),'Sáva':(2,['Sava']),'Tisa':(2,['Tisa','Tisza']),'Váh':(3,['Váh']),'Mures':(3,['Mures']),
-'Marica':(2,['Maritsa','Evros']),'Strymón':(2,['Strimonas','Strymnas','Struma']),'Axios':(2,['Vardar','Axios']),'Haliakmón':(3,['Haliacmon']),'Acheloos':(3,['Acheloos']),
+'Hebros':(2,['Maritsa','Evros']),'Strymón':(2,['Strimonas','Strymnas','Struma']),'Axios':(2,['Vardar','Axios']),'Haliakmón':(3,['Haliacmon']),'Acheloos':(3,['Acheloos']),
 'Halys':(2,['Kızılırmak','Kiz?lirmak','Kizilirmak']),'Sangarios':(3,['Sakarya']),'Maiandros':(3,['Büyük Menderes','Byk Menderes']),'Hermos':(3,['Gediz']),
 'Jordán':(2,['Jordan']),'Sebú':(3,['Oued Sebou']),'Dněstr':(2,['Dniester']),'Prut':(3,['Prut']),
 'Zeravšan':(2,['Zeravshan','Zarafshon','Zeravshon']),'Murgab':(2,['Murghab','Murgap','Morghab']),'Harírúd':(2,['Harirud','Tejen']),'Karche':(3,['Karkheh']),'Sefídrúd':(3,['Sefid','Qezel Owzan'])}
