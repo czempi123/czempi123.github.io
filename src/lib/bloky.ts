@@ -644,12 +644,12 @@ export function osaDvou(a: OsobaMapy, b: OsobaMapy): { od: number; do: number; a
 /** Odkazy bloku z YAML na data: osoby v lide.yaml a prameny v zdroje.yaml. Vrací seznam chyb. */
 export function chybyBloku(
   id: string,
-  blok: { druh: string; zdroje: string[]; coUdelal?: { osoba: string }; strany?: { osoba?: string }[]; srovnani?: { osoba?: string } },
+  blok: { druh: string; zdroje: string[]; coUdelal?: { osoba: string }; strany?: { osoba?: string }[]; srovnani?: { osoba?: string }; zastanci?: { osoba: string }[] },
   osoby: Set<string>,
   prameny: Set<string>,
 ): string[] {
   const chyby: string[] = [];
-  const osobyBloku = [blok.coUdelal?.osoba, blok.srovnani?.osoba, ...(blok.strany ?? []).map((s) => s.osoba)].filter(Boolean) as string[];
+  const osobyBloku = [blok.coUdelal?.osoba, blok.srovnani?.osoba, ...(blok.strany ?? []).map((s) => s.osoba), ...(blok.zastanci ?? []).map((z) => z.osoba)].filter(Boolean) as string[];
   for (const o of osobyBloku) if (!osoby.has(o)) chyby.push(`Blok „${id}“: osoba „${o}“ není v lide.yaml.`);
   for (const z of blok.zdroje) if (!prameny.has(z)) chyby.push(`Blok „${id}“: pramen „${z}“ není v zdroje.yaml.`);
   return chyby;

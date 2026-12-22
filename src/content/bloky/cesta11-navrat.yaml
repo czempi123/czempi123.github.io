@@ -1,0 +1,18 @@
+# Návrat · cesta 11 „Smím neposlechnout, když mi to zakazuje svědomí?“: odvolat, co jsem neudělal (podklady
+# celek-15-navrh › j, Tři případy pro Návrat, případ 1). Autorský případ bez historických osob, jiný než dorty a soupiska.
+# Závěr cesty je prohlášení (zaver: prohlaseni).
+druh: navrat
+obdobi: 3
+cesta: smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi
+pravidlo: cesta11-moje-prohlaseni
+nazev: Opsaná práce
+scena: >-
+  Představ si, že ti učitelka po hodině řekne, že tvoje práce je skoro stejná jako práce spolužáka. Ty jsi neopisoval.
+
+
+  Nabídne ti, že když teď přiznáš, že jsi opsal, nic dalšího se dít nebude. Když budeš trvat na svém, půjde to dál.
+  Stojíš u katedry a rozhoduješ se.
+po:
+  ano: Co ti tvoje prohlášení u té katedry říká udělat?
+  upravim: Co tvému prohlášení chybělo, když jde o tebe, a ne o Husa?
+  nevim: "Na čem to vázne: na tom, co víš, nebo na tom, co tě to bude stát?"

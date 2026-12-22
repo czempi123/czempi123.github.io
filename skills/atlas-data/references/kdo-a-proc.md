@@ -5,6 +5,7 @@ Dvě věty, které o člověku řeknou nejvíc. Stojí v kartě Mapy a času, v 
 ## Pravidla
 
 - **Kdo:** kým člověk byl, odkud a v jakém vztahu k tomu, co student zná. Smí to být jmenná věta („Stoik z Assu, Zénónův nástupce v čele školy.“).
+  Věta `kdo` stojí na první obrazovce profilu: přesně řekni, kdo co udělal (koncil Husa odsoudil, neupálil), a nezačínej popravou (celek 15, R).
 - **Proč:** jedna myšlenka, čin nebo dílo, kvůli kterému ho atlas vůbec má. Plná věta se slovesem („Napsal…“, „Učil, že…“, „Ukázal, že…“).
 - Každá **jedna věta, nejvýš 25 slov**, s tečkou. Kratší je lepší, pokud nic neztratí.
 - **Bez tykání a oslovení** (data se skládají do karet a popisů, kde „ty“ nesedí). Tykání patří do textů stránek.

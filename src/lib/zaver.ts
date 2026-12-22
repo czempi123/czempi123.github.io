@@ -6,15 +6,18 @@
  * Co student na konci cesty napíše: pravidlo, větu, nebo odpověď (pole `zaver` v přehledu cesty).
  * Odpověď: cesta 12 končí odpovědí Filozofii na otázku, na kterou student odpovídal už v rozhovoru (dřív a teď).
  * Otázka: cesta 9 končí otázkou, kterou si student odnáší (celek 13, P8); zapisuje otázku, ne odpověď.
+ * Prohlášení: cesta 11 končí prohlášením po vzoru Husova z 1. 7. 1415: co odvolám a na čem trvám (celek 15, P8).
  * Dopis: cesta 36 končí dopisem, který student vloží do knihy a pošle dál někomu, kdo neví, komu věřit (celek 14, P8).
  */
-export type DruhZaveru = 'pravidlo' | 'veta' | 'odpoved' | 'otazka' | 'dopis';
+export type DruhZaveru = 'pravidlo' | 'veta' | 'odpoved' | 'otazka' | 'prohlaseni' | 'dopis';
 
 /** Jak o závěru mluví Návrat, nabídka v deníku a sebehodnocení. Rod se mění se slovem („ho“, „ji“). */
 export const SLOVA_ZAVERU: Record<DruhZaveru, {
-  tvoje: string; zapises: string; zustava: string; otazka: string; upravim: string; otazkaZapisu: string; nabidka: string; vedle: string;
+  /** holé slovo („dopis z cesty …“ v Moje filozofie) */
+  slovo: string; tvoje: string; zapises: string; zustava: string; otazka: string; upravim: string; otazkaZapisu: string; nabidka: string; vedle: string;
 }> = {
   pravidlo: {
+    slovo: 'pravidlo',
     tvoje: 'Tvoje pravidlo',
     zapises: 'Své pravidlo si zapíšeš',
     zustava: 'Tvoje pravidlo zůstává beze změny.',
@@ -25,6 +28,7 @@ export const SLOVA_ZAVERU: Record<DruhZaveru, {
     vedle: 'vedle svého pravidla',
   },
   veta: {
+    slovo: 'věta',
     tvoje: 'Tvoje věta',
     zapises: 'Svou větu si zapíšeš',
     zustava: 'Tvoje věta zůstává beze změny.',
@@ -35,6 +39,7 @@ export const SLOVA_ZAVERU: Record<DruhZaveru, {
     vedle: 'vedle své věty',
   },
   odpoved: {
+    slovo: 'odpověď',
     tvoje: 'Tvoje odpověď',
     zapises: 'Svou odpověď si zapíšeš',
     zustava: 'Tvoje odpověď zůstává beze změny.',
@@ -45,6 +50,7 @@ export const SLOVA_ZAVERU: Record<DruhZaveru, {
     vedle: 'vedle své odpovědi',
   },
   otazka: {
+    slovo: 'otázka',
     tvoje: 'Tvoje otázka',
     zapises: 'Svou otázku si zapíšeš',
     zustava: 'Tvoje otázka zůstává beze změny.',
@@ -54,7 +60,19 @@ export const SLOVA_ZAVERU: Record<DruhZaveru, {
     nabidka: 'Zkusíš svou otázku na jednom novém případu?',
     vedle: 'vedle své otázky',
   },
+  prohlaseni: {
+    slovo: 'prohlášení',
+    tvoje: 'Tvoje prohlášení',
+    zapises: 'Své prohlášení si zapíšeš',
+    zustava: 'Tvoje prohlášení zůstává beze změny.',
+    otazka: 'Platí tvoje prohlášení i tady?',
+    upravim: 'Upravím ho',
+    otazkaZapisu: 'platí moje prohlášení i tady?',
+    nabidka: 'Zkusíš své prohlášení na jednom novém případu?',
+    vedle: 'vedle svého prohlášení',
+  },
   dopis: {
+    slovo: 'dopis',
     tvoje: 'Tvůj dopis',
     zapises: 'Svůj dopis si zapíšeš',
     zustava: 'Tvůj dopis zůstává beze změny.',

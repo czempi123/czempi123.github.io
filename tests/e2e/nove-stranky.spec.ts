@@ -118,16 +118,21 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   // Celek 12 (P7) přidal dvě životní události: Boëthiovu popravu a Hildegardin Rupertsberg;
   // celek 13 (P7a) tři: Proslogion v Becu, Tomášovu slámu a Ockhamův útěk z Avignonu;
   // celek 14 (P6N) hidžru 622, (P7a) čtyři: odchod al-Ghazálího, chalífovu otázku, Průvodce zbloudilých a Averroovo vyhnanství.
-  await expect(page.locator('.osa-udalosti li')).toHaveCount(18);
+  // celek 15 (P7a) čtyři: Kostnický koncil, Husovu smrt, Soissons a Sens.
+  await expect(page.locator('.osa-udalosti li')).toHaveCount(22);
   await expect(page.locator('.osa-udalosti li').first()).toContainText('Gótové vyplení Řím');
-  await expect(page.locator('.osa-udalosti li').last()).toContainText('Černá smrt v Evropě');
+  // Od celku 15 je poslední událostí Husova smrt 1415, už ne černá smrt 1347.
+  await expect(page.locator('.osa-udalosti li').last()).toContainText('Husovo upálení v Kostnici');
+  await expect(page.locator('.osa-udalosti')).toContainText('Černá smrt v Evropě');
   await expect(page.locator('.jinde')).toContainText('Šankara');
   await expect(page.getByRole('navigation', { name: 'Kam dál' })).toContainText('Období 4 · připravujeme');
   // S Augustinem v datech (celek 11, P7) má období lidi: Kam dál vede na Lidi a směry a do Mapy a času.
   // Od celku 14 (P8) otevírá středověk Mapu a čas v roce 1190 s Averroem v Córdobě. Rok 1190 leží jen v okně
   // období 3, proto adresa obdobi nenese (dřív rok 410 s Augustinem potřeboval obdobi=3, jinak by otevřel Helenismus a Řím).
   const kamDal3 = page.getByRole('navigation', { name: 'Kam dál' });
-  await expect(kamDal3.getByRole('link')).toHaveCount(2);
+  // Od celku 15 (K3) vede konec období 3 i na Tvoje středověk.
+  await expect(kamDal3.getByRole('link')).toHaveCount(3);
+  await expect(kamDal3.getByRole('link', { name: /Tvoje středověk/ })).toHaveAttribute('href', '/denik/stredovek/');
   await expect(kamDal3.getByRole('link', { name: /Mapa a čas/ })).toHaveAttribute('href', '/mapa/?rok=1190&osoba=averroes');
   // S Augustinovým portrétem má období Lidi a směry a mapu stránky.
   await expect(page.locator('#lide-a-smery').getByRole('link', { name: /Augustin/ })).toHaveAttribute('href', '/osobnost/augustin/');
@@ -137,8 +142,12 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
 test('křesťanství: Lidé v atlasu z pole nabozenstvi, Augustin odkazem na portrét; portrét vede zpět na křesťanství', async ({ page }) => {
   await page.goto('/nabozenstvi/krestanstvi/');
   const lide = page.locator('#lide');
-  // Celek 12 (P7): k Augustinovi přibyli Boëthius a Hildegarda z Bingenu; celek 13 Anselm a Ockham (P7a) a Tomáš (P7b).
-  await expect(lide.getByRole('link')).toHaveCount(6);
+  // Celek 12 (P7): k Augustinovi přibyli Boëthius a Hildegarda z Bingenu; celek 13 Anselm a Ockham (P7a) a Tomáš (P7b);
+  // celek 15 (P7a) Hus a (P7b) Abelárd a Héloïsa, oba na společný portrét s kotvou své karty.
+  await expect(lide.getByRole('link')).toHaveCount(9);
+  await expect(lide.getByRole('link', { name: /Petr Abelárd/ })).toHaveAttribute('href', '/osobnost/abelard-a-heloisa/#abelard');
+  await expect(lide.getByRole('link', { name: /Héloïsa/ })).toHaveAttribute('href', '/osobnost/abelard-a-heloisa/#heloisa');
+  await expect(lide.getByRole('link', { name: /Jan Hus/ })).toHaveAttribute('href', '/osobnost/hus/');
   await expect(lide.getByRole('link', { name: /Anselm z Canterbury/ })).toHaveAttribute('href', '/osobnost/anselm/');
   await expect(lide.getByRole('link', { name: /Tomáš Akvinský/ })).toHaveAttribute('href', '/osobnost/tomas-akvinsky/');
   await expect(lide.getByRole('link', { name: /Boëthius/ })).toHaveAttribute('href', '/osobnost/boethius/');

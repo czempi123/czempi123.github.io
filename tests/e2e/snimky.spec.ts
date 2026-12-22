@@ -14,7 +14,7 @@ const DENIK = JSON.parse(readFileSync(join(import.meta.dirname, 'data/denik-kapi
 const DEN = new Date('2026-11-16T10:00:00+01:00');
 const TOLERANCE = { threshold: 0.3, maxDiffPixelRatio: 0.04, animations: 'disabled', caret: 'hide' } as const;
 
-interface Obrazovka { nazev: string; adresa: string; sirka: 390 | 1440; rezim: 'light' | 'dark'; denik?: boolean; prvek?: string }
+interface Obrazovka { nazev: string; adresa: string; sirka: 390 | 1440; rezim: 'light' | 'dark'; denik?: boolean; prvek?: string; zarovnat?: boolean }
 const OBRAZOVKY: Obrazovka[] = [
   { nazev: 'domu-390-den', adresa: '/', sirka: 390, rezim: 'light' },
   { nazev: 'domu-1440-noc', adresa: '/', sirka: 1440, rezim: 'dark' },
@@ -29,7 +29,7 @@ const OBRAZOVKY: Obrazovka[] = [
   { nazev: 'pojem-390-den', adresa: '/pojem/ctnost/', sirka: 390, rezim: 'light' },
   { nazev: 'kresba-1440-noc', adresa: '/cesta/je-to-co-vidim-cela-skutecnost/1/', sirka: 1440, rezim: 'dark', prvek: '.kresba' },
   // Video (film-0, K3): Augustinovy hrušky před klepnutím, s vlastním náhledem (nic z YouTube).
-  { nazev: 'video-390-den', adresa: '/dilna/bloky/', sirka: 390, rezim: 'light', prvek: '#augustin-hrusky' },
+  { nazev: 'video-390-den', adresa: '/dilna/bloky/', sirka: 390, rezim: 'light', prvek: '#augustin-hrusky', zarovnat: true },
   // Hra herny (herna-v1, O): Seřaď na ose s napovědami na šňůře, svisle na telefonu a v čtenářském sloupci.
   { nazev: 'hra-serad-390-den', adresa: '/obdobi/pocatky-a-klasicke-recko/', sirka: 390, rezim: 'light', prvek: '#obdobi1-serad' },
   { nazev: 'hra-serad-1440-noc', adresa: '/obdobi/pocatky-a-klasicke-recko/', sirka: 1440, rezim: 'dark', prvek: '#obdobi1-serad' },
@@ -54,6 +54,13 @@ async function pripravit(page: Page, o: Obrazovka) {
     await page.locator(o.prvek).first().scrollIntoViewIfNeeded();
     // Obrázky v prvku (náhled videa) se načítají líně: snímek počká, až jsou celé.
     await page.locator(o.prvek).first().evaluate((el) => Promise.all([...el.querySelectorAll('img')].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; })))));
+    // Výška snímku se zaokrouhluje podle zlomku pixelu, na kterém prvek začíná. Bloky přidané nad něj ho posunou a snímek
+    // vyjde o pixel jinak vysoký, i když se prvek nezměnil (video v dílně po celku 14). Se `zarovnat` proto začíná na celém pixelu.
+    if (o.zarovnat) await page.locator(o.prvek).first().evaluate((el: HTMLElement) => {
+      const y = el.getBoundingClientRect().top + scrollY;
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      el.style.top = `${(parseFloat(getComputedStyle(el).top) || 0) + Math.round(y) - y}px`;
+    });
   }
   await page.waitForTimeout(400);
 }

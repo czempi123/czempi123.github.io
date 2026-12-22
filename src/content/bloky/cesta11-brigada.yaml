@@ -1,0 +1,32 @@
+# Volba · cesta 11, krok 3: současný případ bez party (odpověď autora 2 před prvním krokem; podklady celek-15-navrh › j).
+# Zastánci v kroku 8: A Augustin (Proti Faustovi XXII, 75, s podmínkou: jen když není jisté, že je rozkaz špatný),
+# B Sókratés (Obrana 32c–d, Leónt ze Salamíny; ověřeno v PerseusDL, Fowler, 18. 12. 2026) a Hus, C Tomáš (I-II q. 19,
+# a. 6 a k 3), D Abelárd (souhlas) s Héloïsinou otázkou na pokrytectví (Dopis 4).
+druh: volba
+obdobi: 3
+scena: >-
+  Představ si, že máš brigádu v kavárně. Před zavírací dobou ti vedoucí podá štítky: „Přelep na těch dortech datum.
+  Jsou dobré, škoda je vyhodit.“ Dorty jsou tři dny po datu. Tu práci potřebuješ a vedoucí je jinak fajn.
+otazka: Co uděláš?
+moznosti:
+  - text: Přelepím to. Rozhodl vedoucí, odpovídá on.
+    tah: spolehnout se na šéfa
+    zpetna: >-
+      Kdo dává příkaz, nese za něj odpovědnost, a ty nemusíš rozumět všemu, co se v kavárně děje.
+      Platí to ale i ve chvíli, kdy víš jistě, že zákazník dostane něco, co dostat nemá? Kde podle tebe tahle výmluva končí?
+  - text: Odmítnu a řeknu proč, i kdybych o brigádu přišel.
+    tah: odmítnout
+    zpetna: >-
+      Stojíš si za tím, co považuješ za správné, a jsi ochotný za to zaplatit. Co když ale vedoucí ví něco, co ty ne?
+      Čím by tě mohl přesvědčit?
+  - text: Nejdřív se zeptám proč. Možná něco nevím.
+    tah: zeptat se
+    zpetna: >-
+      Počítáš s tím, že se můžeš mýlit ty, a dáváš druhému šanci to vysvětlit.
+      Co ale uděláš, když odpověď bude jen „Protože to říkám já“?
+  - text: Přelepím je, ale sám je nikomu nenabídnu.
+    tah: najít cestu napůl
+    zpetna: >-
+      Hledáš, jak brigádu udržet a nemít to na svědomí. Jenže dorty se prodají i bez tvého doporučení.
+      Stačí, že jsi je nenabídl, když štítky lepily tvoje ruce?
+zdroje: [augustin-proti-faustovi, platon-obrana-perseus, tomas-summa-i-ii-19, abelard-etika, heloisa-dopisy]

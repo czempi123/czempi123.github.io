@@ -74,6 +74,13 @@ async function odpovez(blok: Locator): Promise<string> {
     await tlacitko('Mám roztříděno').click();
     return 'roztrid';
   }
+  if (await blok.locator('.hlas__moznost').count()) {
+    // Porota: první možnost předem, pak předvybraný hlas po každém svědectví, nakonec Vynést rozhodnutí.
+    await blok.locator('.hlas__moznost').first().click();
+    for (let i = 0; i < 12 && (await blok.locator('.hlas__moznost').count()); i++) await blok.locator('.blok__pata .blok__tl--hlavni').click();
+    await expect(blok.getByRole('region', { name: 'Rozhodnutí' })).toBeVisible();
+    return 'porota';
+  }
   if (await tlacitko('Tady stojím').count()) {
     await blok.getByRole('radio').nth(1).check({ force: true });
     await tlacitko('Tady stojím').click();

@@ -93,6 +93,7 @@ export const nahledKresby = (k: string) => ({ svetly: `/kresby/nahled/${k}-svetl
  * smysl?, 4 Jsem svobodný?, 5 Kdo vlastně jsem?, 6 Co je skutečné?, 7 Jak poznám, co je pravda?
  */
 export const BLIZKE_OTAZKY_KRESEB: Partial<Record<Kresba, number[]>> = {
+  Britva: [7], // škrtat zbytečné předpoklady je i rada, jak poznat pravdu
   DvePulky: [1], // co je v mých rukou, je i rada, jak žít
   Jeskyne: [7, 4], // stíny jsou i otázka poznání; vězni v poutech svádějí ke svobodě
   JeskyneVen: [7, 4],

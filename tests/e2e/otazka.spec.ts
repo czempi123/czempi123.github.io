@@ -298,7 +298,8 @@ test('vstupy: cesta a otázky jsou v hlavičce profilu, cesty u otázek v přehl
   await expect(page.locator('#jak-zit .cesta').last()).toHaveAttribute('href', '/cesta/kam-mi-mizi-cas/');
   await expect(page.locator('#jak-poznam-pravdu .cesta').first()).toHaveAttribute('href', '/cesta/kdy-mam-dobry-duvod-verit/');
   await expect(page.locator('#jak-poznam-pravdu .cesta').last()).toHaveAttribute('href', '/cesta/co-kdyz-si-vira-a-rozum-odporuji/');
-  await expect(page.locator('#co-je-spravne .cesta')).toHaveCount(0);
+  // Celek 15, P8: otázka 2 má první cestu (cesta 11).
+  await expect(page.locator('#co-je-spravne .cesta')).toHaveAttribute('href', '/cesta/smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi/');
   await page.locator('#jak-zit .hlasy').click();
   for (const c of await page.locator('#jak-zit .cesta').all()) expect((await c.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 
@@ -551,12 +552,12 @@ test('cesta 8 a otázka 3 jsou dosažitelné z profilů Seneky a Epikúra, z př
 
 // Větev antika-doplnky, T1: otázky 2 a 8 dostaly hlasy bez cesty. Otázka 8 otevírá otázkou místo „Představ si…“
 // (revize antiky, nález 10) a obě vedou v Kam dál tam, kde se o nich v atlasu mluví.
-test('otázky 2 a 8: šest a sedm hlasů (Augustin na otázce 8, celek 11), úvod bez myslitelů a Kam dál místo cest', async ({ page }) => {
+test('otázky 2 a 8: osm a sedm hlasů (Augustin na otázce 8, celek 11; Héloïsa a Hus na otázce 2, celek 15), úvod bez myslitelů a Kam dál', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const o of [
-    { slug: 'co-je-spravne', h1: 'Co je správné a co dlužím druhým?', zacatek: 'Představ si, že se tvůj kamarád', pripad: 'Vrátíš mu ho?', prvni: 'Prótagorás', kamDal: '/pokus/gyguv-prsten/', hlasu: 6 },
-    { slug: 'jak-spolu-mame-zit', h1: 'Jak spolu máme žít?', zacatek: 'Kdo má rozhodovat, když se třída nemůže shodnout?', pripad: 'Kdo má rozhodnout?', prvni: 'Prótagorás', kamDal: '/smer/stoicismus/#spor', hlasu: 7 },
+    { slug: 'co-je-spravne', h1: 'Co je správné a co dlužím druhým?', zacatek: 'Představ si, že se tvůj kamarád', pripad: 'Vrátíš mu ho?', prvni: 'Prótagorás', kamDal: '/pokus/gyguv-prsten/', hlasu: 8, cest: 1 },
+    { slug: 'jak-spolu-mame-zit', h1: 'Jak spolu máme žít?', zacatek: 'Kdo má rozhodovat, když se třída nemůže shodnout?', pripad: 'Kdo má rozhodnout?', prvni: 'Prótagorás', kamDal: '/smer/stoicismus/#spor', hlasu: 7, cest: 0 },
   ]) {
     await page.goto(`/otazka/${o.slug}/`);
     await hydratovano(page, 'PrvniNazor');
@@ -570,7 +571,7 @@ test('otázky 2 a 8: šest a sedm hlasů (Augustin na otázce 8, celek 11), úvo
     await expect(page.locator('.odpoved')).toHaveCount(o.hlasu);
     await expect(page.locator('.hlas')).toHaveCount(o.hlasu);
     await expect(page.locator('.hlas__jmeno').first()).toHaveText(o.prvni);
-    await expect(page.locator('.cesta-karta')).toHaveCount(0);
+    await expect(page.locator('.cesta-karta')).toHaveCount(o.cest);
     await expect(page.getByRole('navigation', { name: 'Kam dál' }).getByRole('link').first()).toHaveAttribute('href', o.kamDal);
   }
   await expect(page.locator('.uvod p').first()).not.toContainText('Představ si');

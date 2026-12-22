@@ -29,8 +29,10 @@ function rozeber(text: string): { fm: Record<string, unknown>; body: string } {
 }
 
 /**
- * Vysvětlení hlasu tam, kde citát u hlasu na stránce otázky mluví o jiné části myšlenky než odpověď (denik-v2, T):
- * citát, ze kterého odpověď je (ověřený v `zdroje.yaml`), nebo důvod z myšlenky hlasu. Klíč „otázka:osoba“.
+ * Výjimky z vysvětlení hlasu. Obvykle stojí první důvod z myšlenky hlasu a za ním citát jako doplněk (celek 15, R, nález 4:
+ * samotné „Lepší je mlčet.“ neřeklo, proč je správně Maimonides). `citat` nahradí citát hlasu tím, ze kterého odpověď je
+ * (denik-v2, T; ověřený v `zdroje.yaml`), `uvod` stojí místo důvodu, když citát potřebuje vlastní uvedení, a 'myslenka'
+ * nechá jen důvod, protože citát mluví o jiné části myšlenky. Klíč „otázka:osoba“.
  */
 export const VYSVETLENI_HLASU: Record<string, { citat?: string; uvod?: string } | 'myslenka'> = {
   // odpověď převádí B8, 38–41 („jen jménem“), citát u hlasu je B8, 9–10 o vzniku z ničeho
@@ -43,6 +45,8 @@ export const VYSVETLENI_HLASU: Record<string, { citat?: string; uvod?: string } 
   'co-je-spravne:platon': { uvod: 'V Platónově Ústavě to říká Sókratés:' },
   'jak-spolu-mame-zit:platon': { uvod: 'V Platónově Ústavě přirovnává Sókratés obec k lodi:' },
   'proc-nas-neco-dojima:platon': { uvod: 'V Platónově Symposiu to Sókratés vypráví slovy kněžky Diotimy:' },
+  // první odstavec myšlenky je o důkazech, citát o tom, co Bůh je: úvod spojí obojí (z `myslenka` hlasu na stránce otázky)
+  'je-buh:maimonides': { uvod: 'Maimonides nabídl několik důkazů, že Bůh je, a všechny začínají u světa. U otázky, co Bůh je, se ale zastavil. Každé slovo o Bohu ho podle něj přirovná k něčemu, čím není. Proto radil:' },
   // odpověď je o cizím mínění (myšlenka, Hovory XII, 4), citát o třech částech člověka
   'kdo-vlastne-jsem:marcus-aurelius': 'myslenka',
   // odpověď „spočítej, kolik opravdu potřebuješ“ je z myšlenky; citát je o příjemném a spravedlivém životě
@@ -63,6 +67,8 @@ export const BLIZKE_HLASY: Record<string, string[]> = {
   'jsem-svobodny:aristoteles': ['epikuros'],
   // fotka z roku 1926: oba říkají, že délka života nerozhoduje (Dopisy Luciliovi 61, 4; Hlavní myšlenky 19)
   'ma-zivot-smysl:seneca': ['epikuros'],
+  // Dá se na to přijít?: oba říkají, že ze světa se dá ukázat, že Bůh je (Summa I, q. 2, a. 3; Průvodce zbloudilých)
+  'je-buh:tomas-akvinsky': ['maimonides'],
 };
 
 const vysvetleniCitatem = (id: string | undefined) => {
@@ -124,7 +130,7 @@ export function vstupZustalo(obdobi: readonly number[]): VstupZustalo {
       const jine = VYSVETLENI_HLASU[`${o.slug}:${h.osoba}`];
       const citat = jine === 'myslenka' ? undefined : vysvetleniCitatem(jine?.citat ?? h.citat);
       const uvod = jine !== 'myslenka' ? jine?.uvod : undefined;
-      const vysvetleni = (citat && uvod ? `${uvod} ${citat}` : citat) ?? duvodZMyslenky(h.myslenka) ?? '';
+      const vysvetleni = [uvod ?? duvodZMyslenky(h.myslenka), citat].filter(Boolean).join(' ');
       const blizke = BLIZKE_HLASY[`${o.slug}:${h.osoba}`];
       return [{
         osoba: h.osoba, jmeno: os.jmeno, tvaryJmena: [os.jmeno, ...os.jmeno.split(' ').filter((s) => s.length > 3), ...(os.jmeno2 ? [os.jmeno2] : []), ...tvaryJmena(os.jmeno, os.jmeno2)],

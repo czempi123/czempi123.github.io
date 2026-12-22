@@ -1117,6 +1117,7 @@
   obdobi: 3
   hloubka: profil
   nabozenstvi: [krestanstvi]
+  smery: [scholastika]
   otazky: [9]
   linie: [vira-a-rozum]
   mista:
@@ -1129,6 +1130,11 @@
     - { misto: canterbury, role: pusobeni, od: 1107, do: 1109, zdroj: sep-anselm }
   kdo: Mnich z alpské Aosty, který vedl klášter Bec v Normandii a pak byl arcibiskupem v Canterbury.
   proc: V Proslogionu se pokusil jediným argumentem dokázat, že Bůh je, jen z toho, co slovo Bůh znamená.
+  atribut:
+    ikona: tablets
+    nazev: rozbité tabulky
+    proc: "Vypráví se, že druhý zápis jeho důkazu našli ráno na podlaze, vosk rozházený po kouscích."
+    zdroj: eadmer-rule
   zdroje: [sep-anselm, iep-anselm, anselm-proslogion, anselm-gaunilo, eadmer-rule]
 
 - id: tomas-akvinsky
@@ -1140,6 +1146,7 @@
   hloubka: portret
   obrazek: tomas-met
   nabozenstvi: [krestanstvi]
+  smery: [scholastika]
   otazky: [9]
   linie: [vira-a-rozum]
   mista:
@@ -1157,6 +1164,11 @@
     - { misto: fossanova, role: smrt, rok: 1274, zdroj: sep-aquinas }
   kdo: Dominikán z jižní Itálie a profesor teologie v Paříži, který spojil křesťanskou víru s Aristotelovou filozofií.
   proc: V Summě teologické dal každé otázce nejdřív slovo protivníkovi a tvrdil, že rozum dojde k Bohu ze světa, ne z pouhého pojmu.
+  atribut:
+    ikona: straw
+    nazev: sláma
+    proc: "Na konci života přestal psát: všechno, co napsal, mu prý připadalo jako sláma."
+    zdroj: proces-1319
   zdroje: [sep-aquinas, iep-aquinas, tomas-summa-i-2, proces-1319, tomas-in-metaph, tomas-scg-i-7]
 
 - id: ockham
@@ -1167,6 +1179,7 @@
   obdobi: 3
   hloubka: profil
   nabozenstvi: [krestanstvi]
+  smery: [scholastika]
   otazky: [6, 9]
   linie: [vira-a-rozum]
   mista:
@@ -1180,7 +1193,92 @@
     - { misto: mnichov, role: smrt, rok: 1347, zdroj: iep-ockham }
   kdo: Anglický františkán z vesnice Ockham, který studoval v Oxfordu a v noci utekl z papežského Avignonu k císaři.
   proc: Tvrdil, že ve světě jsou jen jednotlivé věci a obecné pojmy jako člověk nebo strom jsou jen znamení v mysli.
+  atribut:
+    ikona: razor
+    nazev: břitva
+    proc: Z každého vysvětlení odřezával všechno, co k němu nebylo potřeba.
+    zdroj: ockham-summa-logicae
   zdroje: [sep-ockham, iep-ockham, ockham-summa-logicae, thorburn-1918]
+
+# Celek 15, P7a (15. 12. 2026): Jan Hus, Petr Abelárd a Héloïsa (docs/podklady/celek-15-data.md › i, celek-15.md › a, c, d;
+# roky a místa Abelárda a Héloïsy ověřeny v Britannice 15. 12. 2026). Abelárd a Héloïsa mají společný portrét (P7b).
+# Atributy schválil autor 18. 12. 2026 (docs/podklady/atributy.md › Celek 15), ikony dokreslil K3; otázky (hlasy na otázce 2) z P8.
+- id: hus
+  jmeno: Jan Hus
+  jmeno2: Jana Husa
+  narozen: { rok: 1370, priblizne: true, rozmezi: [1369, 1372] }
+  zemrel: { rok: 1415 }
+  obdobi: 3
+  hloubka: profil
+  obrazek: hus-jensky-kodex
+  nabozenstvi: [krestanstvi]
+  otazky: [2]
+  mista:
+    - { misto: husinec, role: narozeni, zdroj: britannica-hus }
+    - { misto: praha, role: studium, od: 1390, do: 1396, priblizne: true, zdroj: britannica-hus }
+    - { misto: praha, role: pusobeni, od: 1396, do: 1412, zdroj: britannica-hus }
+    - { misto: kozi-hradek, role: pusobeni, od: 1412, do: 1414, priblizne: true, zdroj: lutzow-hus }
+    - { misto: kostnice, role: pobyt, od: 1414, do: 1415, zdroj: britannica-hus }
+    - { misto: kostnice, role: smrt, rok: 1415, zdroj: britannica-hus }
+  kdo: Kazatel Betlémské kaple a rektor pražské univerzity, kterého roku 1415 odsoudil jako kacíře koncil v Kostnici.
+  proc: Odmítl odvolat, co neučil, a žádal, aby mu omyl dokázali z Písma.
+  atribut:
+    ikona: pulpit
+    nazev: kazatelna
+    proc: V Betlémské kapli kázal česky, aby mu rozuměl každý.
+    zdroj: britannica-hus
+  zdroje: [britannica-hus, britannica-koncil-kostnice, lutzow-hus, hus-listy, novotny-korespondence, erben-hus-spisy, jp2-hus-1999]
+- id: abelard
+  jmeno: Petr Abelárd
+  jmeno2: Petra Abelárda
+  narozen: { rok: 1079, priblizne: true }
+  zemrel: { rok: 1142 }
+  obdobi: 3
+  hloubka: portret
+  nabozenstvi: [krestanstvi]
+  smery: [scholastika]
+  mista:
+    - { misto: le-pallet, role: narozeni, zdroj: britannica-abelard }
+    - { misto: pariz, role: studium, od: 1108, do: 1113, priblizne: true, zdroj: sep-abelard }
+    - { misto: pariz, role: pusobeni, od: 1113, do: 1118, priblizne: true, zdroj: sep-abelard }
+    - { misto: saint-denis, role: pobyt, od: 1118, do: 1121, priblizne: true, zdroj: britannica-abelard }
+    - { misto: paraclet, role: pusobeni, od: 1121, do: 1125, priblizne: true, zdroj: britannica-abelard }
+    - { misto: saint-gildas, role: pusobeni, od: 1125, do: 1135, priblizne: true, zdroj: britannica-abelard }
+    - { misto: pariz, role: pusobeni, od: 1135, do: 1141, priblizne: true, zdroj: britannica-abelard }
+    - { misto: cluny, role: pobyt, od: 1141, do: 1142, priblizne: true, zdroj: sep-abelard }
+    - { misto: saint-marcel, role: smrt, rok: 1142, zdroj: britannica-abelard }
+  kdo: Učitel logiky v Paříži, později mnich a opat, jehož knihy církevní soudy odsoudily v Soissons a v Sens.
+  proc: Učil, že o vině nerozhoduje čin, ale souhlas, a že pochybování vede ke zkoumání a zkoumání k pravdě.
+  atribut:
+    ikona: books
+    nazev: dvě knihy proti sobě
+    proc: V knize Ano a ne postavil proti sobě výroky autorit, které si odporují.
+    zdroj: abelard-sic-et-non
+  zdroje: [sep-abelard, britannica-abelard, abelard-historia, abelard-etika, abelard-sic-et-non, denzinger-sens]
+- id: heloisa
+  jmeno: Héloïsa
+  jmeno2: Héloïsy
+  zena: true
+  narozen: { rok: 1100, priblizne: true, rozmezi: [1090, 1101] }
+  zemrel: { rok: 1164 }
+  obdobi: 3
+  hloubka: portret
+  nabozenstvi: [krestanstvi]
+  otazky: [2]
+  mista:
+    - { misto: argenteuil, role: studium, zdroj: abelard-historia }
+    - { misto: pariz, role: studium, od: 1117, do: 1118, priblizne: true, zdroj: britannica-heloisa }
+    - { misto: argenteuil, role: pobyt, od: 1118, do: 1129, priblizne: true, zdroj: britannica-heloisa }
+    - { misto: paraclet, role: pusobeni, od: 1129, do: 1164, zdroj: britannica-heloisa }
+    - { misto: paraclet, role: smrt, rok: 1164, zdroj: britannica-heloisa }
+  kdo: Vzdělaná žena, kterou Abelárd nazval nejznámější v celém království, později abatyše kláštera Paraclet.
+  proc: Tvrdila, že vina není v činu, ale v úmyslu, se kterým ho člověk udělal.
+  atribut:
+    ikona: letter
+    nazev: dopis
+    proc: Abelárdovi psala dopisy, ve kterých soudila podle úmyslu i sama sebe.
+    zdroj: heloisa-dopisy
+  zdroje: [heloisa-dopisy, britannica-heloisa, abelard-historia, sep-abelard]
 
 # Celek 14, P7a (15. 12. 2026): al-Fárábí, Avicenna, al-Ghazálí, Averroes, Maimonides (docs/podklady/celek-14-data.md › i,
 # celek-14.md › a až e). Pět nových osob schválil autor s Kostrou středověku (docs/rozhodnuti.md, 29. 11. 2026).

@@ -41,7 +41,7 @@ Schváleno (Co rozhodnout po P7, souhlas s doporučením). P8 9. 12. 2026 dokres
 
 ## Celek 13 (P7a, 13. 12. 2026)
 
-Čeká na schválení (`src/lib/cekajici.ts`). Ikony v `docs/design/atributy-ikony.json` zatím nejsou: všechny tři jsou nové a dokreslí je krok se skillem `atlas-komponenta` po schválení (jako `wheel` a `flames` v celku 12). Do té doby mají Anselm a Ockham na desce minci bez atributu.
+Schváleno autorem 13. 12. 2026. Krok O celku 15 (22. 12. 2026) dokreslil ikony `tablets`, `straw` a `razor` do `docs/design/atributy-ikony.json`, atributy zapsal do `lide.yaml` a seznam čekajících v `src/lib/cekajici.ts` vyprázdnil. Tomáš má na desce obraz (`tomas-met`), atribut se u něj ukáže na mapě, v razítku a v kartách.
 
 | Osobnost | Atribut | Proč (věta pro studenty) | Pramen | Ikona (klíč) |
 | --- | --- | --- | --- | --- |
@@ -52,3 +52,18 @@ Schváleno (Co rozhodnout po P7, souhlas s doporučením). P8 9. 12. 2026 dokres
 - **Ockham: proč v datech nestojí břitva.** Atribut břitvu nese, a tak věta `proc` v `lide.yaml` mluví o znameních (pravidlo „proč neopakuje atribut“, `skills/atlas-data/references/caste-pasti.md`).
 - **Tomáš: proč ne „němý vůl“.** Přezdívka stojí jen na Vilémovi z Tocca, jehož text P6 neotevřel (podklady › c, 7); sláma má svědectví pod přísahou. Rozhodne P7b s portrétem; atribut se dá vyměnit.
 - **Anselm: záloha** „ostrov“ (Gaunilova námitka, kterou chtěl opisovat s knížkou), kdyby tabulky jako tradovaný příběh na desce vadily.
+
+## Celek 15 (P7a, 15. 12. 2026)
+
+Schváleno autorem 18. 12. 2026. K3 (22. 12. 2026) dokreslil ikony `pulpit`, `books` a `letter` do `docs/design/atributy-ikony.json` a atributy zapsal do `lide.yaml`; věty `proc` Abelárda a Héloïsy v `lide.yaml` přitom změnil, aby neopakovaly atribut. Hus má na desce iluminaci (`hus-jensky-kodex`), atribut se u něj ukáže na mapě, v razítku a v kartách. Abelárd a Héloïsa mají razítka na kartách společného portrétu (K2), tam bude atribut vidět nejvíc.
+
+| Osobnost | Atribut | Proč (věta pro studenty) | Pramen | Ikona (klíč) |
+| --- | --- | --- | --- | --- |
+| Jan Hus | kazatelna | V Betlémské kapli kázal česky, aby mu rozuměl každý. | Britannica (`britannica-hus`); Jenský kodex f. 38v | `pulpit` (nová) |
+| Petr Abelárd | dvě knihy proti sobě | V knize Ano a ne postavil proti sobě výroky autorit, které si odporují. | Ano a ne, předmluva (`abelard-sic-et-non`) | `books` (nová) |
+| Héloïsa | dopis | Abelárdovi psala dopisy, ve kterých soudila podle úmyslu i sama sebe. | Dopisy 2 a 4 (`heloisa-dopisy`) | `letter` (nová) |
+
+- **Hus: proč ne kalich ani husa.** Kalich je znamení husitů po jeho smrti, ne jeho. Husa je hříčka z jeho listu z roku 1412 (slabá husa a sokoli), patří do Pravý, nebo podvržený? v cestě 11 (P8); na desce by z Husa udělala vtip.
+- **Abelárd: proč ne svitek.** Svitek má Isokratés; dvě knihy proti sobě nesou Abelárdovu metodu a ve společném portrétu se nepletou s Héloïsiným dopisem.
+- **Héloïsa: dopis, ne pero.** Ikona pera už v atlasu je, ale mohla by patřit komukoli, kdo psal; dopis říká, v jaké formě promluvila. Ve společném portrétu jsou kapitoly dopisy, takže atribut sedí s formou stránky.
+

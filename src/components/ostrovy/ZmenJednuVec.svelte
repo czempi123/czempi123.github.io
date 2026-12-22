@@ -39,8 +39,11 @@
   let odpovedTed = $derived(aktivni ? (odpovedi[aktivni] ?? null) : null);
   let textMoznosti = (mid: string | null) => blok.moznosti.find((m) => m.id === mid)?.text ?? '';
   let nejakaOdpoved = $derived(Object.keys(odpovedi).length > 0);
+  /** Ukládá se, dokud blok výslovně neřekne ukladat: false (citlivý případ, jako u Volby). */
+  const uklada = $derived(blok.ukladat !== false);
 
   onMount(() => {
+    if (!uklada) return;
     const s = platnyStavZmeny(stavBloku(id), blok);
     if (!s) return;
     zaklad = s.zaklad;
@@ -51,6 +54,7 @@
   });
 
   function ulozStav() {
+    if (!uklada) return;
     ulozStavBloku(id, { zaklad, podminky: odpovedi, aktivni }, { odkaz, otazka: blok.otazka, druh: 'zmena', hotovo: Object.keys(odpovedi).length > 0 });
   }
 
@@ -77,7 +81,7 @@
     odpovedi = { ...odpovedi, [aktivni]: navrhPodminka };
     cerstve = true;
     ulozStav();
-    ulozZapis({ id, otazka: blok.otazka, odpoved: zapisZmeny(blok, { zaklad, podminky: odpovedi }), odkaz, druh: 'zmena' });
+    if (uklada) ulozZapis({ id, otazka: blok.otazka, odpoved: zapisZmeny(blok, { zaklad, podminky: odpovedi }), odkaz, druh: 'zmena' });
     await tick();
     oblast?.focus();
   }
@@ -89,8 +93,10 @@
     odpovedi = {};
     aktivni = null;
     cerstve = false;
-    smazStavBloku(id);
-    smazZapis(id);
+    if (uklada) {
+      smazStavBloku(id);
+      smazZapis(id);
+    }
     await tick();
     document.getElementById(id)?.querySelector<HTMLElement>('input, textarea')?.focus();
   }
@@ -159,7 +165,7 @@
   {cerstve}
   bind:vazbaPrvek={oblast}
   poVazbe={coUdelal}
-  ulozeno={zaklad && nejakaOdpoved ? 'Tvoje rozhodnutí jsou uložená v deníku.' : undefined}
+  ulozeno={zaklad && nejakaOdpoved ? (uklada ? 'Tvoje rozhodnutí jsou uložená v deníku.' : 'Tvoje odpovědi se nikam neukládají.') : undefined}
   znovu={zaklad ? znovu : undefined}
   hlavni={!zaklad || (nejakaOdpoved && dal) ? akce : undefined}
 >

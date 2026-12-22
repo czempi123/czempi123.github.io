@@ -1,5 +1,6 @@
-// Tvoje antika (deník na konci období): co student v cestách období udělal, seřazené po velkých otázkách,
-// a ke každé otázce myslitelé, kterým je nejblíž. Stránka /denik/antika/ (src/components/ostrovy/TvojeObdobi.svelte).
+// Tvoje antika, Tvoje středověk (deník na konci období): co student v cestách období udělal, seřazené po velkých otázkách,
+// a ke každé otázce myslitelé, kterým je nejblíž. Stránky /denik/antika/ a /denik/stredovek/
+// (src/components/denik/StrankaObdobiDeniku.astro, ostrov src/components/ostrovy/TvojeObdobi.svelte), texty TVOJE_OBDOBI.
 // Čisté funkce bez DOM a Astra. Katalog (otázky, cesty, bloky se zastánci) skládá při sestavení
 // src/components/denik/_katalog-obdobi.ts; tady se jen čte deník. Nic se nepočítá na procenta ani body:
 // pořadí myslitelů je jen pořadí, ve kterém se ukážou. Co student neudělal, ve výsledku není.
@@ -8,6 +9,7 @@ import { odpovedStudenta, kodyStrany, type PopisStran } from './strany';
 import { klicOtazky } from './otazky';
 import { volbaZeStavu, NIKDO } from './osa-hlasu';
 import { sebehodnoceniZDeniku } from './sebehodnoceni';
+import { SLOVA_ZAVERU, type DruhZaveru } from './zaver';
 import type { UdajeRazitka } from '../components/ostrovy/bloky-typy';
 
 export interface OsobaKatalogu {
@@ -42,6 +44,8 @@ export interface CestaKatalogu {
   otazka: number;
   /** id zápisu závěrečného pravidla (ZaverCesty) a adresa posledního kroku */
   pravidlo?: { id: string; adresa: string };
+  /** co student na konci cesty píše (pole `zaver`); chybí = pravidlo */
+  zaver?: DruhZaveru;
 }
 
 export interface ZastanceKatalogu {
@@ -64,6 +68,8 @@ export interface BlokKatalogu {
   cesta: string;
   /** krok, ve kterém blok stojí (s kotvou bloku) */
   adresa: string;
+  /** otázka Sporu: postoj strany („Ano. Jinak bys…“) bez ní po týdnech nic neříká; Volba a Změň jednu věc ji nemají */
+  otazka?: string;
   popis: PopisStran;
   odpovedi: OdpovedKatalogu[];
 }
@@ -75,12 +81,19 @@ export interface KatalogObdobi {
   /** bloky cest období v pořadí cest a kroků */
   bloky: BlokKatalogu[];
   osoby: Record<string, OsobaKatalogu>;
+  /**
+   * Otázku ukáže až stopa z těchto období: závěr nebo odpověď z jejich cest, nebo volba jejich člověka na ose hlasů.
+   * Bez pole stačí i názor ze stránky otázky (antika, Moje filozofie).
+   */
+  jenSeStopou?: number[];
 }
 
 /** Kde se student s myslitelem potkal: cesta a jeho vlastní odpověď v ní. */
 export interface Stopa {
   cesta: string;
   adresa: string;
+  /** otázka Sporu, na kterou odpověď odpovídá */
+  otazka?: string;
   odpoved: string;
 }
 
@@ -95,6 +108,8 @@ export interface PravidloCesty {
   cesta: string;
   adresa: string;
   text: string;
+  /** forma závěru cesty; chybí = pravidlo */
+  zaver?: DruhZaveru;
 }
 
 /** Sebehodnocení na konci cesty (herna-v1, K5): co student o sobě napsal, jen to, co napsal. */
@@ -132,6 +147,8 @@ export interface Odpurce {
   /** kde se rozešli: cesta, blok a odpověď, kterou zastával on */
   cesta: string;
   adresa: string;
+  /** otázka Sporu, na kterou odpověď odpovídá */
+  otazka?: string;
   odpoved: string;
 }
 
@@ -146,21 +163,82 @@ export interface Nejbliz {
 /** Kolik myslitelů u otázky stojí hned vidět; ostatní jsou pod „A další“. */
 export const NEJBLIZ = 3;
 
-/** Texty stránky a odkazů na ni (Můj deník, Kam dál stránky období 2) na jednom místě. */
-export const TVOJE_ANTIKA = {
+/** Texty jedné stránky deníku na konci období a odkazů na ni (Můj deník, Kam dál posledního období). */
+export interface TextyObdobi {
+  /** klíč stavu kvízu v deníku: `co-ti-zustalo/<klic>` */
+  klic: string;
+  /** období, která stránka skládá; za posledním z nich na ni vede Kam dál a jeho barvu stránka nese */
+  obdobi: number[];
+  adresa: string;
+  nazev: string;
+  nadtitulek: string;
+  uvod: string;
+  /** přehled bez jediné odpovědi z období */
+  prazdny: string;
+  /** popisek odkazu v Můj deník */
+  odkaz: string;
+  /**
+   * Otázku ukáže až stopa z cest období nebo volba někoho z jeho lidí na ose hlasů; samotný názor ze stránky otázky
+   * období nemá a nestačí. Antika (první stránka) ukazuje i ten.
+   */
+  jenSeStopou?: true;
+  /** oddíl Co ti zůstalo? pod přehledem (denik-v2, K2; texty T); `malo` stojí místo kvízu, když je otázek málo */
+  zustalo: { nadpis: string; uvod: string; malo: string };
+}
+
+/** Řádek s volbou na ose hlasů: „Na stránce otázky je ti nejblíž Epikúros.“ (odkaz na osu a na stránku osoby). */
+export const VETA_NEJBLIZ = { pred: 'Na ', odkaz: 'stránce otázky', po: ' je ti nejblíž ' } as const;
+
+export const TVOJE_ANTIKA: TextyObdobi = {
+  klic: 'antika',
+  obdobi: [1, 2],
   adresa: '/denik/antika/',
   nazev: 'Tvoje antika',
+  nadtitulek: 'Můj deník · období 1 a 2',
   uvod: 'Tvoje odpovědi na velké otázky a vedle nich filozofové, kteří to viděli podobně jako ty. Je tu jen to, co máš v atlasu napsané a zvolené, a svou odpověď můžeš kdykoli přepsat.',
-  /** popisek odkazu v Můj deník */
+  prazdny: 'Zatím tu nic není. Až v některé cestě antiky zvolíš odpověď nebo napíšeš svoje pravidlo, objeví se tady i s filozofy, kteří to viděli podobně.',
   odkaz: 'Tvoje odpovědi na velké otázky, kdo z antiky to viděl podobně a co ti z ní zůstalo.',
-  /** řádek s volbou na ose hlasů: „Na stránce otázky je ti nejblíž Epikúros.“ (odkaz na osu a na stránku osoby) */
-  nejbliz: { pred: 'Na ', odkaz: 'stránce otázky', po: ' je ti nejblíž ' },
-  /** oddíl Co ti zůstalo? pod přehledem (denik-v2, K2; texty T) */
   zustalo: {
     nadpis: 'Co ti zůstalo?',
     uvod: 'Poznáš Epikúrův klid, když pípne mobil, a víš, co by ti po hádce s kamarádem řekl Epiktétos? Tady zjistíš, co ti z antiky zůstalo a kde najdeš to, co ti vypadlo.',
+    malo: 'Otázky se tu ptají jen na to, co už z antiky znáš. Zatím by jich bylo málo.',
   },
-} as const;
+};
+
+export const TVOJE_STREDOVEK: TextyObdobi = {
+  klic: 'stredovek',
+  obdobi: [3],
+  adresa: '/denik/stredovek/',
+  nazev: 'Tvoje středověk',
+  nadtitulek: 'Můj deník · období 3',
+  uvod: 'Koho poslechneš, když ti svědomí říká něco jiného než lidé, kterým věříš? Tady najdeš, co jsi na takové otázky odpověděl na cestách středověkem, a vedle toho lidi, kteří to viděli podobně. Zjistíš, s kým by sis rozuměl a co bys dnes napsal jinak.',
+  prazdny: 'Zatím tu nic není. Až v některé cestě středověku zvolíš odpověď nebo napíšeš, co si z ní odnášíš, objeví se tady i s lidmi, kteří to viděli podobně.',
+  odkaz: 'Co jsi odpověděl na cestách středověkem, kdo to viděl podobně a co ti z nich zůstalo.',
+  jenSeStopou: true,
+  zustalo: {
+    nadpis: 'Co ti zůstalo?',
+    uvod: 'Poznáš Augustinův řetěz, když si potřetí za večer řekneš „ještě chvilku“, a víš, na co by se tě zeptala Héloïsa, když řekneš, že jsi to nemyslel zle? Tady zjistíš, co ti ze středověku zůstalo a kde najdeš to, co ti vypadlo.',
+    malo: 'Otázky se tu ptají jen na to, co už ze středověku znáš. Zatím by jich bylo málo.',
+  },
+};
+
+/** Stránky deníku na konci období v pořadí období; další období sem přidá svoje texty a stránku v src/pages/denik/. */
+export const TVOJE_OBDOBI: TextyObdobi[] = [TVOJE_ANTIKA, TVOJE_STREDOVEK];
+
+/** Období, jehož barvu stránka nese a za kterým na ni vede Kam dál: poslední ze svých. */
+export const posledniObdobi = (t: Pick<TextyObdobi, 'obdobi'>): number => Math.max(...t.obdobi);
+
+/**
+ * Nadpis nad tím, co student na konci cest napsal. Antika psala pravidla, středověk větu, odpověď, otázku, dopis
+ * a prohlášení (`SLOVA_ZAVERU`); různé formy u jedné otázky mají společné slovo.
+ */
+export function nadpisZaveru(pravidla: readonly Pick<PravidloCesty, 'zaver'>[]): string {
+  const druhy = new Set(pravidla.map((p) => p.zaver ?? 'pravidlo'));
+  if (druhy.size > 1) return 'Tvoje závěry z cest';
+  const [druh = 'pravidlo'] = druhy;
+  if (pravidla.length > 1) return druh === 'pravidlo' ? 'Tvoje pravidla z cest' : 'Tvoje závěry z cest';
+  return `${SLOVA_ZAVERU[druh].tvoje} z cesty`;
+}
 
 /** Text zápisu z deníku, nebo undefined (prázdný, chybějící, poškozený). */
 function textZapisu(zapisy: unknown, id: string): string | undefined {
@@ -185,7 +263,7 @@ export function prehledObdobi(d: Partial<Denik> | null | undefined, k: KatalogOb
   // Stopy po otázkách: osoba → stopy a důvody z cest, v pořadí, jak přišly.
   const stopy = new Map<number, Map<string, { stopy: Stopa[]; duvody: string[]; poradi: number }>>();
   let poradi = 0;
-  const proti = new Map<number, Map<string, { pocet: number; poradi: number; duvody: string[]; cesta: string; adresa: string; odpoved: string }>>();
+  const proti = new Map<number, Map<string, { pocet: number; poradi: number; duvody: string[]; cesta: string; adresa: string; otazka?: string; odpoved: string }>>();
   for (const b of k.bloky) {
     const cesta = cestaPodleSlugu.get(b.cesta);
     if (!cesta) continue;
@@ -200,7 +278,7 @@ export function prehledObdobi(d: Partial<Denik> | null | undefined, k: KatalogOb
         if (!k.osoby[z.osoba]) continue;
         const uOtazky = proti.get(cesta.otazka) ?? new Map();
         proti.set(cesta.otazka, uOtazky);
-        const zaznam = uOtazky.get(z.osoba) ?? { pocet: 0, poradi: poradi++, duvody: [], cesta: cesta.nazev, adresa: b.adresa, odpoved: jina.text };
+        const zaznam = uOtazky.get(z.osoba) ?? { pocet: 0, poradi: poradi++, duvody: [], cesta: cesta.nazev, adresa: b.adresa, ...(b.otazka ? { otazka: b.otazka } : {}), odpoved: jina.text };
         zaznam.pocet++;
         if (z.duvod && !zaznam.duvody.includes(z.duvod)) zaznam.duvody.push(z.duvod);
         uOtazky.set(z.osoba, zaznam);
@@ -213,7 +291,7 @@ export function prehledObdobi(d: Partial<Denik> | null | undefined, k: KatalogOb
       const zaznam = uOtazky.get(z.osoba) ?? { stopy: [], duvody: [], poradi: poradi++ };
       if (z.duvod && !zaznam.duvody.includes(z.duvod)) zaznam.duvody.push(z.duvod);
       if (!zaznam.stopy.some((s: Stopa) => s.adresa === b.adresa && s.odpoved === odpoved.text)) {
-        zaznam.stopy.push({ cesta: cesta.nazev, adresa: b.adresa, odpoved: odpoved.text });
+        zaznam.stopy.push({ cesta: cesta.nazev, adresa: b.adresa, ...(b.otazka ? { otazka: b.otazka } : {}), odpoved: odpoved.text });
       }
       uOtazky.set(z.osoba, zaznam);
     }
@@ -228,7 +306,7 @@ export function prehledObdobi(d: Partial<Denik> | null | undefined, k: KatalogOb
       .filter((c) => c.otazka === o.cislo && c.pravidlo)
       .flatMap((c) => {
         const text = textZapisu(zapisy, c.pravidlo!.id);
-        return text ? [{ cesta: c.nazev, adresa: c.pravidlo!.adresa, text }] : [];
+        return text ? [{ cesta: c.nazev, adresa: c.pravidlo!.adresa, text, ...(c.zaver && c.zaver !== 'pravidlo' ? { zaver: c.zaver } : {}) }] : [];
       });
     const sebehodnoceni: SebehodnoceniCesty[] = Array.isArray(zapisy)
       ? k.cesty
@@ -257,6 +335,7 @@ export function prehledObdobi(d: Partial<Denik> | null | undefined, k: KatalogOb
         return { osoba: k.osoby[id], ...(novy ? { duvod: novy } : {}), stopy: z.stopy };
       });
     if (!zacatek && !ted && !pravidla.length && !sebehodnoceni.length && !blizci.length && !nejbliz) continue;
+    if (k.jenSeStopou && !pravidla.length && !sebehodnoceni.length && !blizci.length && !(nejbliz && k.jenSeStopou.includes(nejbliz.osoba.obdobi))) continue;
     // Odpůrce: kdo nejčastěji zastával jinou odpověď než student, a přitom mu nikde nebyl blízko.
     const blizko = new Set([...blizci.map((b) => b.osoba.id), ...(nejbliz ? [nejbliz.osoba.id] : [])]);
     const [idProti, p] = [...(proti.get(o.cislo) ?? new Map()).entries()]
@@ -265,7 +344,7 @@ export function prehledObdobi(d: Partial<Denik> | null | undefined, k: KatalogOb
     let odpurce: Odpurce | undefined;
     if (idProti && p) {
       const duvod = [...p.duvody, o.duvody[idProti]].find((x): x is string => !!x && !ukazane.has(x));
-      odpurce = { osoba: k.osoby[idProti], ...(duvod ? { duvod } : {}), cesta: p.cesta, adresa: p.adresa, odpoved: p.odpoved };
+      odpurce = { osoba: k.osoby[idProti], ...(duvod ? { duvod } : {}), cesta: p.cesta, adresa: p.adresa, ...(p.otazka ? { otazka: p.otazka } : {}), odpoved: p.odpoved };
     }
     vysledek.push({
       cislo: o.cislo,

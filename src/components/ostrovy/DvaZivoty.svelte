@@ -17,7 +17,7 @@
     a: Clovek;
     /** výchozí druhý člověk (vychoziDvojice) */
     b: Clovek;
-    /** nabídka: nejdřív Doba a lidé, pak období; jen id, jména a roky jsou v /dva-zivoty.json */
+    /** nabídka: nejdřív Doba a lidé, pak období; jen id, jména a roky jsou v /dva-zivoty.json; prázdná = pevný pár */
     skupiny: { nazev: string; lide: string[] }[];
   }
   let { id, a, b: vychozi, skupiny }: Props = $props();
@@ -28,6 +28,8 @@
   let vybrany = $state(vychozi.id);
   let pripraveno = $state(false);
   onMount(() => {
+    // Rovnocenná dvojice (DvaZivotyDvojice.astro): jeden pár bez nabídky, nic se nestahuje.
+    if (!skupiny.length) return;
     fetch(ADRESA_DVA_ZIVOTY)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((lide: Record<string, Clovek>) => {

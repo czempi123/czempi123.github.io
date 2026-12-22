@@ -1,0 +1,41 @@
+# Spor · cesta 11, krok 4: Abelárd × Tomáš „Stačí jednat podle svědomí?“ (podklady celek-15.md › c a e, Nejsilnější
+# verze Sporu). Abelárd: Etika (souhlas jako pohrdání; dva muži a dar chudým podle SEP 6; Quod peccatum non est nisi
+# contra conscientiam, odsouzeno v Sens, Denzinger 377). Tomáš: I-II q. 19, a. 5 (vůle proti rozumu, i mylnému, je zlá),
+# a. 6 (sed contra J 16, 2; nevědomost o okolnosti × co vědět máš) a k 3 (omyl může odložit). Tomáš Abelárda v q. 19
+# nejmenuje: scéna říká, že se nepotkali, a podává Spor jako dvě odpovědi na tutéž otázku. Abelárdův třetí argument
+# odpovídá na Tomášovu námitku s apoštoly, proto ji nejdřív uvede. „Pohrdání Bohem“ převyprávěno i pro nevěřícího
+# (podklady celek-15-navrh › o). Tomášův první argument čte student i v Tvoje středověk (postoj a první argument):
+# musí nést jeho odpověď, ne to, v čem dává Abelárdovi za pravdu (R, 22. 12. 2026).
+druh: spor
+obdobi: 3
+nadtitulek: Spor
+scena: >-
+  Abelárd a Tomáš se nikdy nepotkali. Tomáš psal o sto let později a Abelárda v té otázce nejmenuje.
+  Oba ale věděli, že se svědomí může mýlit, a došli každý jinam. Kdo z nich má pravdu, rozhodni sám.
+otazka: Stačí jednat podle svědomí?
+strany:
+  - osoba: abelard
+    postoj: Stačí, když ho nezradíš.
+    argumenty:
+      - >-
+        O vině nerozhoduje čin, ale to, k čemu dáš souhlas. Hřích je podle Abelárda pohrdání Bohem: jít proti tomu,
+        co sám považuješ za správné. Kdo udělá něco zlého a neví o tom, nikým nepohrdá.
+      - >-
+        Jinak bychom soudili lidi podle náhody. Dva lidé chtějí ze svého postavit útulek pro chudé. Jednoho cestou okradou,
+        druhý útulek postaví. Je ten druhý lepší jen proto, že měl štěstí?
+      - >-
+        Že i ti, kdo zabíjeli apoštoly, byli přesvědčení, ho nezastaví. Podle něj nehřešili ani ti, kdo v nevědomosti
+        ukřižovali Krista, protože nejednali proti svědomí. Jejich čin byl zlý a jejich úmysl mylný, vinu ale neměli.
+  - osoba: tomas-akvinsky
+    postoj: Nestačí. Svědomí se musí ptát.
+    argumenty:
+      - >-
+        Přesvědčení samo nikoho neomlouvá. Ti, kdo zabíjeli apoštoly, si mysleli, že slouží Bohu, a přece jednali zle.
+        Omluví tě jen omyl v okolnosti, kterou jsi znát nemohl. Kdo neví, co vědět má, za svůj omyl odpovídá.
+      - >-
+        V jednom se s Abelárdem shodne: jít proti svědomí je vždycky zlé, i proti mylnému. Kdo dělá, co sám považuje
+        za špatné, chce zlo, ať je ta věc ve skutečnosti jakákoli.
+      - >-
+        Pak je ale člověk s mylným svědomím v pasti, hřeší, ať poslechne, nebo ne? Podle Tomáše není.
+        Svůj omyl může odložit: zeptat se, dozvědět se víc, nechat se opravit.
+zdroje: [abelard-etika, sep-abelard, denzinger-sens, tomas-summa-i-ii-19]
