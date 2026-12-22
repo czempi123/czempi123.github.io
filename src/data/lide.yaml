@@ -1065,7 +1065,7 @@
   obdobi: 3
   hloubka: profil
   nabozenstvi: [krestanstvi]
-  otazky: [3, 10]
+  otazky: [1, 3, 10]
   linie: [vira-a-rozum]
   mista:
     - { misto: rim, role: narozeni, rok: 477, priblizne: true, zdroj: sep-boethius }

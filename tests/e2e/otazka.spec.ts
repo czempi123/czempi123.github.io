@@ -123,7 +123,7 @@ test('přehled otázek vede na stránky otázek, otázky bez hlasů zůstávají
   await expect(page.locator('#je-buh a').first()).toHaveAttribute('href', '/otazka/je-buh/');
 });
 
-test('otázka 1: úvodní případ, pět hlasů, které se poznají, a cesty 4, 6, 7 a 34', async ({ page }) => {
+test('otázka 1: úvodní případ, šest hlasů, které se poznají, a cesty 4, 6, 7 a 34', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/otazka/jak-zit/');
@@ -132,7 +132,7 @@ test('otázka 1: úvodní případ, pět hlasů, které se poznají, a cesty 4, 
   // Úvod je vymyšlená situace bez historických osob a končí otázkami.
   const uvod = page.locator('.uvod');
   await expect(uvod).toContainText('Představ si, že máš na léto dvě nabídky.');
-  await expect(uvod).not.toContainText(/Epikúr|Diogen|Senec|Aristotel/);
+  await expect(uvod).not.toContainText(/Epikúr|Diogen|Senec|Aristotel|Boëthi/);
   await expect(uvod.locator('p').last()).toContainText('?');
   // Nejdřív student: hlasy se ukážou až po prvním názoru.
   await expect(page.locator('#jak-zit-po')).toBeHidden();
@@ -142,9 +142,9 @@ test('otázka 1: úvodní případ, pět hlasů, které se poznají, a cesty 4, 
   await page.keyboard.press('Enter');
   await expect(page.locator('#jak-zit-hlasy-nadpis')).toBeFocused();
   await expect(page.locator('#jak-zit-hlasy-nadpis')).toHaveText('Sklad, nebo tábor?');
-  await expect(page.locator('.oddil__nad').first()).toHaveText('Tentýž případ, pět odpovědí');
+  await expect(page.locator('.oddil__nad').first()).toHaveText('Tentýž případ, šest odpovědí');
   // Pořadí podle narození.
-  await expect(page.locator('.odpoved__jmeno')).toHaveText(['Diogenés', 'Aristotelés', 'Epikúros', 'Hipparchia', 'Seneca']);
+  await expect(page.locator('.odpoved__jmeno')).toHaveText(['Diogenés', 'Aristotelés', 'Epikúros', 'Hipparchia', 'Seneca', 'Boëthius']);
   const odpovedi = page.locator('.odpoved');
   // Každý hlas se pozná: zpochybněná volba, činnost a nástroje, klid a přátelé, kdo komu slouží.
   await expect(odpovedi.nth(0)).toContainText('Ptáš se špatně');
@@ -155,20 +155,23 @@ test('otázka 1: úvodní případ, pět hlasů, které se poznají, a cesty 4, 
   await expect(odpovedi.nth(3)).toContainText('kdo určil, kam má tvůj čas patřit');
   await expect(odpovedi.nth(3)).not.toContainText(/pro sebe|sobě/);
   await expect(odpovedi.nth(4)).toContainText('kdo komu slouží');
-  for (let i = 0; i < 5; i++) {
+  await expect(odpovedi.nth(5)).toContainText('vládnout sám sobě');
+  for (let i = 0; i < 6; i++) {
     const vet = (await odpovedi.nth(i).locator('.odpoved__text').innerText()).split(/(?<=[.?!])\s+/).length;
     expect(vet).toBeLessThanOrEqual(2);
   }
-  await expect(page.locator('.hlas__jmeno')).toHaveText(['Diogenés', 'Aristotelés', 'Epikúros', 'Hipparchia', 'Seneca']);
+  await expect(page.locator('.hlas__jmeno')).toHaveText(['Diogenés', 'Aristotelés', 'Epikúros', 'Hipparchia', 'Seneca', 'Boëthius']);
   // Odkaz na profil jen tam, kde profil je; od celku 6 má stránku i Seneca, od celku 8 Hipparchia (společný profil).
-  await expect(page.locator('.hlas__jmeno a')).toHaveText(['Diogenés', 'Aristotelés', 'Epikúros', 'Hipparchia', 'Seneca']);
+  await expect(page.locator('.hlas__jmeno a')).toHaveText(['Diogenés', 'Aristotelés', 'Epikúros', 'Hipparchia', 'Seneca', 'Boëthius']);
   await expect(page.locator('#hlas-hipparchia .hlas__jmeno a')).toHaveAttribute('href', '/osobnost/krates-a-hipparchia/');
-  await expect(page.locator('.hlas .citat')).toHaveCount(5);
+  await expect(page.locator('.hlas .citat')).toHaveCount(6);
   await expect(page.locator('#hlas-hipparchia .citat')).toContainText('Jsem to já, Theodóre.');
   await expect(page.locator('#hlas-aristoteles .citat')).toContainText('Jedna vlaštovka jaro nedělá');
   await expect(page.locator('#hlas-diogenes .citat')).toContainText('medové koláčky');
   await expect(page.locator('#hlas-epikuros .citat')).toContainText('rozumně, čestně a spravedlivě');
   await expect(page.locator('#hlas-seneca .citat')).toContainText('U moudrého slouží bohatství jemu');
+  // Boëthius má jiný citát než u otázky 3 a na Domů: proč štěstí, o které jde přijít, není celé.
+  await expect(page.locator('#hlas-boethius .citat')).toContainText('ustavičný strach mu nedá být šťastný');
   // U Seneky jedna věta o jeho bohatství; scéna s Neronem zůstává portrétu.
   await expect(page.locator('#hlas-seneca')).toContainText('Seneca sám byl velmi bohatý');
   await expect(page.locator('#hlas-seneca')).not.toContainText(/Nero|sesterci/);
