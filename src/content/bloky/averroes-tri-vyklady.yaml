@@ -1,0 +1,38 @@
+# Volba s důvodem · profil Averroa, kapitola 01 „Vyložit Aristotela“, před tím, co Averroes udělal.
+# Podklad: docs/podklady/celek-14.md › a, Nejsilnější příběhy 2 (chalífa si stěžuje na nejasnost Aristotela
+# a překladatelů, starší přítel úkol předá Averroovi; al-Marrákuší, Fagnan s. 210) a Tvrzení 6 (tři druhy výkladů:
+# shrnutí, parafráze, velký komentář; SEP 1.2). Možnosti a zpětné vazby jsou autorské.
+druh: volba
+obdobi: 3
+nadtitulek: Tvůj tah
+scena: >-
+  Vládce si stěžuje, že Aristotelovy knihy jsou temné a jejich překlady ještě temnější. Chce, aby je někdo
+  vyložil tak, aby jim rozuměl. Ten někdo jsi ty.
+otazka: Jak to uděláš?
+moznosti:
+  - text: Ke každé knize napíšu krátké shrnutí. Vládce nemá čas.
+    tah: krátké shrnutí
+    zpetna: >-
+      Krátký text přečte i ten, kdo spěchá. Ve shrnutí ale zůstanou závěry a zmizí důvody, které k nim vedly.
+      Uvěří čtenář tvrzení, u kterého nevidí, odkud se vzalo?
+  - text: Projdu knihu kus po kusu a ke každému napíšu, co znamená.
+    tah: výklad kus po kusu
+    zpetna: >-
+      Nic se neztratí a kdo chce, dojde až k jádru. Takový výklad ale bývá delší než kniha sama.
+      Kolik lidí ho dočte až do konce?
+  - text: Napíšu víc výkladů téže knihy, kratší i podrobnější, ať si každý vybere.
+    tah: víc výkladů
+    jeho: true
+    zpetna: >-
+      Každý čtenář dostane, na co stačí, a může jít o patro výš. Stojí to ale roky práce navíc.
+      Vyplatí se psát tutéž knihu několikrát?
+  - text: Přeložím ji znovu, jednodušší arabštinou.
+    tah: nový překlad
+    zpetna: >-
+      Míříš na skutečný problém: překlady byly opravdu těžké. Temnost ale nebyla jen v jazyce.
+      Pomůže jasnější slovo, když čtenář nechápe myšlenku?
+coUdelal:
+  osoba: averroes
+  stejne: Udělal totéž co ty. K řadě Aristotelových knih napsal tři výklady, krátký, střední a velký.
+  jinak: Udělal něco jiného. K řadě Aristotelových knih napsal tři výklady, krátký, střední a velký.
+zdroje: [marrakusi-mudzib, sep-ibn-rushd]

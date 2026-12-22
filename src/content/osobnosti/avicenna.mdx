@@ -1,0 +1,169 @@
+---
+osoba: avicenna
+nadtitulek: Lékař, který četl jednu knihu čtyřicetkrát · Avicennův profil
+titulek: Avicenna
+pointa: Lékař, který se ptal, co zbude z člověka bez těla.
+myslenka: "Avicenna chtěl rozumět tomu, co znamená být: člověk podle něj ví, že je, i když necítí vlastní tělo, a všechno, co jen může být, potřebuje něco, co je nutně."
+citat: avicenna-auto-metafyzika
+# Podklad: docs/podklady/celek-14.md › d (autobiografie podle Arberryho, Kniha duše I, 1), e (al-Fárábí);
+# celek-14-navrh.md › l (profil: knížka za čtyři dirhamy, Létající člověk, nutně jsoucí, Kdo žil dřív? s Anselmem).
+# SEP Ibn Sina 1.1 (knihovna, rok 999, dvory, vezír, Hamadán) a úvod (Kánon v latinských univerzitách do 17. století);
+# SEP Ibn Sina's Metaphysics 4.2 a 5.3 (možné a nutné, řetěz příčin, svět věčný a stvořený). Víno z autobiografie
+# vynecháno (čtení očima muslimského studenta, podklady › d, 2). Vězení a útěk z plánu v podkladech nejsou, proto nejsou
+# ani tady. Nálada stránky ne (autor 8. 12. 2026); pokus Létající člověk má vlastní stránku s Minutou ve vzduchu.
+kapitoly:
+  - cislo: "01"
+    kotva: ctyri-dirhamy
+    nazev: Za čtyři dirhamy
+    stav: hotovo
+    misto: buchara
+    rok: 997
+    priblizne: true
+  - cislo: "02"
+    kotva: od-dvora-ke-dvoru
+    nazev: Od dvora ke dvoru
+    stav: hotovo
+    misto: hamadan
+    rok: 1015
+    priblizne: true
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { KdoZilDriv, Odkryj } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+V Buchaře, kde sídlili samánovští vládci, se chlapec jménem Ibn Síná učil sám jednu vědu za druhou: logiku, přírodní vědy, matematiku. Evropa ho později znala jako Avicennu. Pak se pustil do knihy, která mu nešla. Byla to Aristotelova Metafyzika, kniha o tom, co to vůbec znamená být.
+
+Četl ji znovu a znovu. Co se dá dělat s knihou, které nerozumíš, i když ji umíš nazpaměť? Avicenna to později vyprávěl svému žákovi:
+
+</div>
+
+<div class="ctenarsky"><Citat id="avicenna-auto-metafyzika" velky /></div>
+
+<Kapitola cislo="01" kotva="ctyri-dirhamy" nazev="Za čtyři dirhamy">
+  <Fragment slot="titulek">Kniha, která se <em>nedá pochopit.</em></Fragment>
+
+Avicenna to vzdal. Ta kniha se podle něj pochopit nedala. Takový pocit zná každý, kdo se někdy zasekl nad úlohou nebo nad textem, který ostatním připadá jasný.
+
+<Odkryj
+  id="avicenna-ctyricetkrat"
+  otazka="Něco jsi četl tolikrát, že to umíš skoro nazpaměť, a pořád tomu nerozumíš. Co uděláš?"
+  tlacitko="Jak to dopadlo u Avicenny"
+  filozof="avicenna"
+  modelove={[
+    { text: 'Přečtu to ještě jednou, pomaleji.', komentar: 'Vytrvalost je dobrá, Avicenna jí měl dost. Jenže po čtyřicátém čtení už další kolo nepomáhá. Co by se muselo změnit, aby páté nebo padesáté čtení bylo jiné než to první?' },
+    { text: 'Najdu někoho, kdo mi to vysvětlí.', komentar: 'Přesně tohle Avicennovi chybělo. Učitele na Metafyziku neměl. Kde jinde se dá najít výklad, když nikdo kolem tomu nerozumí?' },
+  ]}
+  sebekontrola={[
+    'Vím, u čeho jsem se naposledy takhle zasekl.',
+    'Napsal jsem, co mi tehdy nakonec pomohlo, nebo co by pomoct mohlo.',
+  ]}
+>
+
+Avicennovi pomohla náhoda. Jednou v poledne procházel trhem knihkupců a dohazovač mu vnucoval tenký svazek. Avicenna mu ho netrpělivě vrátil, ale prodavač naléhal: kniha je levná, stojí jen čtyři dirhamy a majitel potřebuje peníze.
+
+Byla to knížka al-Fárábího o tom, co chce Aristotelova Metafyzika říct. Avicenna ji doma hned přečetl a najednou rozuměl. Celý text knihy totiž uměl nazpaměť a teď konečně viděl, kam míří. Druhý den z vděčnosti rozdal chudým almužnu.
+
+</Odkryj>
+
+Al-Fárábímu se v islámském světě říkalo druhý učitel. Prvním byl Aristotelés.
+
+*Kdy ti naposledy otevřel oči výklad někoho jiného?*
+</Kapitola>
+
+<Kapitola cislo="02" kotva="od-dvora-ke-dvoru" nazev="Od dvora ke dvoru">
+  <Fragment slot="titulek">Lékař, který <em>musel odejít.</em></Fragment>
+
+Asi v osmnácti letech vyléčil samánovského vládce. Za odměnu směl do palácové knihovny. Četl tam jednu knihu za druhou a viděl, kam kdo ve své vědě došel.
+
+Roku 999 ovládli Bucharu turečtí Karachánidé a vláda Samánovců skončila. Avicenna jim sloužil, a tak raději odešel. V autobiografii o tom napsal jen to, že ho k odchodu přiměla nutnost.
+
+Od té doby se nikde neusadil natrvalo. Putoval od jednoho dvora k druhému, přes Chórezm a Rej do Hamadánu a nakonec do Isfahánu. Vládcům sloužil jako lékař a rádce a v Hamadánu byl i vezírem. Psal v noci, u lampy, a o všem: o logice, o duši, o Bohu i o nemocech.
+
+Jeho Kánon medicíny přeložili do latiny a evropské univerzity z něj učily lékaře ještě v 17. století. Avicenna zemřel roku 1037 v Hamadánu.
+
+*Dá se přemýšlet o tom, co znamená být, když nevíš, kde budeš za rok?*
+</Kapitola>
+
+<div class="ctenarsky"><KdoZilDriv a="avicenna" b="anselm" druh="poradi" otazka="Avicenna i Anselm z Canterbury hledali, co o Bohu zmůže samotný rozum, každý na jiném konci světa. Kdo z nich žil dřív?" /></div>
+
+<DobaALide osoba={props.osoba}>
+
+Narodil se kolem roku 980 v Afšaně u Buchary. Po pádu Samánovců putoval po perských dvorech a nejdéle žil v Hamadánu a v Isfahánu. Zemřel roku 1037 v Hamadánu a je tam pohřben.
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Člověk">
+    <Fragment slot="titulek">Člověk, který <em>nic necítí.</em></Fragment>
+
+Co z tebe zbude, když nic nevidíš, nic neslyšíš a necítíš ani vlastní tělo? Než si přečteš Avicennu, zkus odpovědět sám.
+
+<MojeStanovisko client:visible id="avicenna-bez-tela" otazka="Představ si, že necítíš vůbec nic, ani vlastní ruce. Věděl bys pořád, že jsi? Napiš, podle čeho." odkaz="/osobnost/avicenna/#myslenky" />
+
+Avicenna si na to vymyslel pokus. Popsal ho v Knize duše:
+
+<Citat id="avicenna-nafs-i1" />
+
+Ví takový člověk, že je? Podle Avicenny ano, a nepochybuje o tom. Přitom neví nic o svých rukou, srdci ani mozku. To, o čem ví, že je, proto podle něj nemůže být totéž co tělo.
+
+Pokus si můžeš vyzkoušet sám, s minutou ve vzduchu: [Létající člověk](/pokus/letajici-clovek/).
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Bůh">
+    <Fragment slot="titulek">Něco, co nepotřebuje <em>žádné proč.</em></Fragment>
+
+<Odkryj
+  id="avicenna-retez"
+  otazka="Všechno kolem tebe má nějakou příčinu: ty máš rodiče, oni zase své. Musí ten řetěz někde začít, nebo může jít donekonečna?"
+  tlacitko="Co na to Avicenna"
+  filozof="avicenna"
+  modelove={[
+    { text: 'Musí někde začít, jinak by nebylo nic.', komentar: 'To je i Avicennův směr. Ale proč by nekonečný řetěz nemohl stát sám? Zkus říct, co přesně by mu chybělo.' },
+    { text: 'Klidně může jít donekonečna.', komentar: 'Proti tomu se těžko něco namítá: každý článek má příčinu v předchozím. Vysvětluje ale něco celý řetěz najednou?' },
+  ]}
+  sebekontrola={[
+    'Napsal jsem, jestli podle mě řetěz někde začíná.',
+    'Umím říct, co by se změnilo, kdyby byl nekonečný.',
+  ]}
+>
+
+Avicennovi na délce řetězu nezáleží. Každý článek je podle něj jen možný: může být, i nebýt, a proto potřebuje příčinu mimo sebe. Řetěz složený z takových článků je pořád jen možný, i kdyby byl nekonečný.
+
+Něco mimo něj ho tedy musí nést. Něco, co je nutné samo ze sebe, nemá žádnou příčinu a na otázku proč už odpověď nepotřebuje. Avicenna tomu říká nutně jsoucí a myslí tím Boha.
+
+</Odkryj>
+
+Z toho mu vyšlo i něco nečekaného. Bůh podle něj dává světu bytí pořád, bez začátku v čase. Svět je tedy stvořený, a přitom věčný. Skoro šedesát let po Avicennově smrti ho za to v Bagdádu napadl al-Ghazálí: kdo tohle učí, je podle něj nevěřící a odpadlík.
+
+*Stačí ti vysvětlit každý článek řetězu, nebo chceš vědět, proč je řetěz vůbec?*
+
+<MojeStanovisko client:visible id="avicenna-nutne" otazka="Může řetěz příčin jít donekonečna, nebo musí někde začít? Napiš, co tě přesvědčuje víc a proč." odkaz="/osobnost/avicenna/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="avicenna-vecer-zit" nazev="Jeden večer" odkaz="/osobnost/avicenna/#zkus-to-zit">
+
+Dnes večer zhasni a lež pět minut bez hnutí. Zkus si nevšímat peřiny, polštáře ani vlastních rukou. Co o sobě víš, i když tělo skoro necítíš? Ráno si to zapiš jednou větou a zeptej se: je to totéž, co o tobě vědí ostatní?
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/cesta/co-kdyz-si-vira-a-rozum-odporuji/', nadtitulek: 'Cesta', text: 'Co když si víra a rozum odporují?' },
+  { href: '/pokus/letajici-clovek/', nadtitulek: 'Pokus', text: 'Létající člověk' },
+  { href: '/otazka/kdo-vlastne-jsem/', nadtitulek: 'Velká otázka 5', text: 'Kdo vlastně jsem?' },
+  { href: '/osobnost/al-farabi/', nadtitulek: 'Medailonek', text: 'al-Fárábí: knížka, která otevřela Metafyziku' },
+  { href: '/osobnost/al-ghazali/', nadtitulek: 'Medailonek', text: 'al-Ghazálí: proč svět věčný není' },
+  { href: '/osobnost/tomas-akvinsky/', nadtitulek: 'Portrét', text: 'Tomáš Akvinský: co od Avicenny převzal' },
+  { href: '/smer/islamska-filozofie/', nadtitulek: 'Směr', text: 'Islámská filozofie: pravda, ať přijde odkudkoli' },
+  { href: '/nabozenstvi/islam/', nadtitulek: 'Náboženství', text: 'Islám' },
+  { href: '/obdobi/stredovek/', nadtitulek: 'Období 3', text: 'Středověk' },
+]} />

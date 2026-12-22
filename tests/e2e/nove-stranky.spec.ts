@@ -23,6 +23,9 @@ const STRANKY = [
   // Celek 11, P6N: křesťanství ze šablony tradice (scéna Areopag, Volba, Roztřiď, pět oddílů, mapka);
   // P7: Lidé v atlasu z pole `nabozenstvi` (LideTradice).
   { adresa: '/nabozenstvi/krestanstvi/', h1: 'Křesťanství.', oddily: ['Ježíš z Nazaretu', 'Kdo je můj bližní?', 'Od hrstky k říši', 'Jedna církev, nebo dvě?', 'Víra a filozofie', 'Lidé v atlasu', 'Kde a kdy'] },
+  // Celek 14, P6N: islám ze šablony tradice (scéna v jeskyni Hirá, Volba, pět oddílů, mapka Mekka a Medína);
+  // Lidé v atlasu přibudou s P7a (pole `nabozenstvi` u Avicenny, Averroa, al-Ghazálího a al-Fárábího).
+  { adresa: '/nabozenstvi/islam/', h1: 'Islám.', oddily: ['Korán: přednes', 'Odchod do Medíny', 'Pět pilířů', 'Kdo po prorokovi?', 'Víra a filozofie', 'Kde a kdy'] },
   // Pojmy (design-v2, krok P): stránka pojmu se všemi oddíly a seznam pojmů bez Pramenů (prameny má každý pojem).
   { adresa: '/pojem/ctnost/', h1: 'Ctnost.', oddily: ['Odkud je slovo', 'U koho co', 'Ze života', 'Kde v atlasu stojí'] },
   { adresa: '/pojmy/', h1: 'Slova, která unesou víc.', oddily: [], bezPramenu: true },
@@ -110,12 +113,13 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   const kamDal2 = page.getByRole('navigation', { name: 'Kam dál' });
   await expect(kamDal2.getByRole('link', { name: /Středověk/ })).toHaveAttribute('href', '/obdobi/stredovek/');
   await expect(kamDal2).not.toContainText('připravujeme');
-  // Středověk: kotvy od vyplenění Říma po černou smrt, Mezitím jinde, Kam dál na období 4 je jen „připravujeme“.
+  // Středověk: kotvy od vyplenění Říma po černou smrt (s hidžrou z celku 14, P6N), Mezitím jinde, Kam dál na období 4 je jen „připravujeme“.
   await page.goto('/obdobi/stredovek/');
   // Celek 12 (P7) přidal dvě životní události: Boëthiovu popravu a Hildegardin Rupertsberg;
   // celek 13 (P7a) tři: Proslogion v Becu, Tomášovu slámu a Ockhamův útěk z Avignonu;
+  // celek 14 (P6N) hidžru 622, (P7a) čtyři: odchod al-Ghazálího, chalífovu otázku, Průvodce zbloudilých a Averroovo vyhnanství.
   // celek 15 (P7a) čtyři: Kostnický koncil, Husovu smrt, Soissons a Sens.
-  await expect(page.locator('.osa-udalosti li')).toHaveCount(17);
+  await expect(page.locator('.osa-udalosti li')).toHaveCount(22);
   await expect(page.locator('.osa-udalosti li').first()).toContainText('Gótové vyplení Řím');
   // Od celku 15 je poslední událostí Husova smrt 1415, už ne černá smrt 1347.
   await expect(page.locator('.osa-udalosti li').last()).toContainText('Husovo upálení v Kostnici');
@@ -123,13 +127,14 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   await expect(page.locator('.jinde')).toContainText('Šankara');
   await expect(page.getByRole('navigation', { name: 'Kam dál' })).toContainText('Období 4 · připravujeme');
   // S Augustinem v datech (celek 11, P7) má období lidi: Kam dál vede na Lidi a směry a do Mapy a času.
-  // Rok 410 leží i v okně období 2, proto adresa nese obdobi=3 (jinak by mapa otevřela Helenismus a Řím).
+  // Od celku 14 (P8) otevírá středověk Mapu a čas v roce 1190 s Averroem v Córdobě. Rok 1190 leží jen v okně
+  // období 3, proto adresa obdobi nenese (dřív rok 410 s Augustinem potřeboval obdobi=3, jinak by otevřel Helenismus a Řím).
   const kamDal3 = page.getByRole('navigation', { name: 'Kam dál' });
   await expect(kamDal3.getByRole('link')).toHaveCount(2);
-  await expect(kamDal3.getByRole('link', { name: /Mapa a čas/ })).toHaveAttribute('href', '/mapa/?rok=410&obdobi=3&osoba=augustin');
+  await expect(kamDal3.getByRole('link', { name: /Mapa a čas/ })).toHaveAttribute('href', '/mapa/?rok=1190&osoba=averroes');
   // S Augustinovým portrétem má období Lidi a směry a mapu stránky.
   await expect(page.locator('#lide-a-smery').getByRole('link', { name: /Augustin/ })).toHaveAttribute('href', '/osobnost/augustin/');
-  await expect(page.getByRole('link', { name: /Otevřít Mapu a čas v roce 410/ })).toHaveAttribute('href', '/mapa/?rok=410&obdobi=3&osoba=augustin');
+  await expect(page.getByRole('link', { name: /Otevřít Mapu a čas v roce 1190/ })).toHaveAttribute('href', '/mapa/?rok=1190&osoba=averroes');
 });
 
 test('křesťanství: Lidé v atlasu z pole nabozenstvi, Augustin odkazem na portrét; portrét vede zpět na křesťanství', async ({ page }) => {
@@ -242,11 +247,12 @@ test('mapka tradice nese jen jména a popisky blízkých míst se nepřekrývaj�
   await page.goto('/nabozenstvi/judaismus/');
   const mapa = page.locator('.mista-tradice .minimapa');
   await expect(mapa.locator('.role tspan')).toHaveCount(0);
-  await expect(mapa.locator('svg')).toHaveAttribute('aria-label', 'Mapa: Jeruzalém; Babylón; Alexandrie; Javne');
+  await expect(mapa.locator('svg')).toHaveAttribute('aria-label', 'Mapa: Jeruzalém; Babylón; Alexandrie; Javne; Córdoba');
   const boxy = await mapa.locator('.nazev').evaluateAll((el) => el.map((e) => e.getBoundingClientRect().toJSON()));
   for (const [i, a] of boxy.entries()) {
     for (const b of boxy.slice(i + 1)) {
-      const prekryv = Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0;
+      // Řádky se smějí dotknout (Javne těsně nad shlukem Jeruzalém a Alexandrie, od P7a s Córdobou); počítá se překryv přes 1 px.
+      const prekryv = Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
       expect(prekryv).toBe(false);
     }
   }

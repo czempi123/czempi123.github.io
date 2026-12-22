@@ -1,0 +1,22 @@
+# Kdo to řekl? · cesta 36, krok 7 (vybav si, pravidlo pestrosti 5; podklady celek-14-navrh.md › k). Tři věty tří
+# čtenářů z kroků 4 a 5. averroes-fasl-10 sem nejde: Averroova věta pod razítkem (proc) ji opisuje, takže stojí
+# v kroku 4 a v hlasu na otázce 7. averroes-tt-pricina je v cestě jen tady (Spor v kroku 5 ji převypráví);
+# ghazali-tahafut-bavlna a pruvodce-ii-25-vse jinde v celku nejsou. Jiní jsou vždy zbylí dva čtenáři: student pozná myšlenku, ne jméno.
+druh: kdo-rekl
+obdobi: 3
+scena: "Tři věty tří čtenářů Aristotela. S každou ses v cestě potkal, jen ne slovo od slova."
+otazka: "Čí je ta věta?"
+karty:
+  - citat: averroes-tt-pricina
+    jini: [al-ghazali, maimonides]
+    napoveda: "Hledej toho, kdo v hádce o bavlnu a oheň hájil, že věci mají své příčiny."
+    pointa: "Kdo tvrdí, že oheň nepálí sám, bere rozumu to, čím rozumí světu: příčiny."
+  - citat: ghazali-tahafut-bavlna
+    jini: [averroes, maimonides]
+    napoveda: "Hledej toho, podle koho ti oči ukážou jen to, co jde po sobě."
+    pointa: "Že oheň pálí, nevidíš: vidíš jen, že bavlna hoří, když se jí oheň dotkne."
+  - citat: pruvodce-ii-25-vse
+    jini: [averroes, al-ghazali]
+    napoveda: "Hledej toho, kdo věčnost světa odmítal, protože ji nikdo nedokázal."
+    pointa: "Jednu větu by obrazně vyložit uměl, ale svět bez zázraků by podle něj vzal víře to hlavní."
+zdroje: [averroes-tahafut, maimonides-pruvodce]

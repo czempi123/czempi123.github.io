@@ -24,6 +24,9 @@ const CESTY = [
   // Cesta 9 (celek 13): bez Sporu (střet nese Článek v kroku 4), dvakrát Slož argument, Najdi slabé místo, Břitva
   // jako kresba bez bloku; závěr je otázka (zaver: otazka).
   { slug: 'muze-rozum-dokazat-boha', kroku: 8, pravidlo: 'cesta9-moje-otazka', spor: '', zacatek: 'Krok 1 · Jen přemýšlením', zaver: /Jakou otázku si z cesty odnášíš/ },
+  // Cesta 36 (celek 14): Cesta knihy v kroku 2 tlačítkem po zastávkách, Volba „Jen pro tebe“ v kroku 5 nic nezapíše,
+  // závěr je dopis (zaver: dopis) a počáteční tah je Volba v kroku 3.
+  { slug: 'co-kdyz-si-vira-a-rozum-odporuji', kroku: 8, pravidlo: 'cesta36-muj-dopis', spor: 'cesta36-bavlna', zacatek: 'Krok 3 · Dvě věty, které se hádají', zaver: /Napiš mu krátký dopis/ },
 ];
 
 // Společná příprava (tests/e2e/strany.ts): okamžitý posun, ostrovy do okna přes prvního potomka.
@@ -32,6 +35,11 @@ const pripravit = (page: Page) => pripravitStranku(page);
 /** Udělá v bloku jen to, co je k němu potřeba; nepovinná pole nechá být. Vrací druh bloku. */
 async function odpovez(blok: Locator): Promise<string> {
   const tlacitko = (nazev: string | RegExp) => blok.getByRole('button', { name: nazev });
+  if (await tlacitko(/^Další zastávka/).count()) {
+    // Cesta knihy (celek 14): tlačítkem po zastávkách až do cíle, bez tažení.
+    for (let i = 0; i < 12 && (await tlacitko(/^Další zastávka/).count()); i++) await tlacitko(/^Další zastávka/).click();
+    return 'cesta-knihy';
+  }
   if (await tlacitko('Tohle je můj tah').count()) {
     await blok.locator('.karta').nth(1).click();
     await tlacitko('Tohle je můj tah').click();
@@ -264,6 +272,7 @@ for (const c of CESTY) {
     if (c.slug === 'proc-delam-co-nechci') expect(druhy).toEqual(expect.arrayContaining(['uryvek', 'kdo-by', 'zmena']));
     if (c.slug === 'kde-je-stesti-kdyz-o-vsechno-prijdu') expect(druhy.filter((d) => d === 'dialog')).toHaveLength(5);
     if (c.slug === 'muze-rozum-dokazat-boha') expect(druhy).toEqual(expect.arrayContaining(['clanek', 'slabe', 'argument']));
+    if (c.slug === 'co-kdyz-si-vira-a-rozum-odporuji') expect(druhy).toEqual(expect.arrayContaining(['cesta-knihy', 'roztrid', 'spor', 'zmena', 'kdo-rekl']));
     expect(druhy.filter((d) => d !== 'pribeh').length).toBeGreaterThanOrEqual(c.kroku - 3);
     expect(chyby).toEqual([]);
 

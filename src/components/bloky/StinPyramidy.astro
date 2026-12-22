@@ -1,0 +1,16 @@
+---
+// Stín pyramidy: student posouvá slunce, měří stín pyramidy provazem a hledá chvíli i místo, odkud stín řekne
+// její výšku (profil Thaléta, kapitola Stín). Nic se neukládá a kresba nenabízí Kam dál.
+// Na notebooku je kresba širší než sloupec textu, na telefonu má vlastní rozvržení.
+// Použití v MDX: <StinPyramidy id="stin-pyramidy" />
+import Ostrov from '../ostrovy/StinPyramidy.svelte';
+
+interface Props {
+  /** kotva kresby */
+  id?: string;
+  /** barva období (1–8) */
+  obdobi?: number;
+}
+const { id = 'stin-pyramidy', obdobi = 1 } = Astro.props;
+---
+<Ostrov client:visible id={id} obdobi={obdobi} />

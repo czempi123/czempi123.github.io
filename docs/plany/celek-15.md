@@ -15,7 +15,7 @@ Celek 15 staví cestu 11 (`docs/architektura.md`, Katalog cest): Jan Hus stojí 
 | P7a | Tři lidé do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi: [krestanstvi]`), kotva Kostnický koncil 1414–1418, události ze životů; profil Jana Husa (Kostnice v něm kratší s odkazem na cestu); odkazy z křesťanství; stažení obrázků z P6 se zdrojem a licencí (odpověď 6); celé `npm test` hned po přidání lidí | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | hotovo 18. 12. 2026 (oddíl Po P7a) |
 | P7b | Společný portrét Abelárda a Héloïsy jako dopisy (šablona z K2); Héloïsa jako plný hlas, ne jako Abelárdova žačka | Opus 5.5 · high se skilly `atlas-osobnost` a `atlas-psani` | hotovo 18. 12. 2026 (oddíl Po P7b) |
 | P8 | Cesta 11 s Porotou v Kostnici, Sporem Abelárd × Tomáš, Páry a Pravý, nebo podvržený?; směr scholastika; hlasy Husa a Héloïsy na otázce 2 (osa hlasů: Sókratés a Hus); odstavec stránky období k otázce 2 a Kam dál; list pro učitele; celé `npm test` po hlasech | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | hotovo 18. 12. 2026 (oddíl Po P8) |
-| Sloučení 2 | Hlavní větev do `celek-15` po uzavření celku 14 (cesta 36, islám, falsafa) | Opus 5.5 · medium | čeká na uzavření celku 14 |
+| Sloučení 2 | Hlavní větev do `celek-15` po uzavření celku 14 (cesta 36, islám, falsafa) | Opus 5.5 · medium | hotovo 22. 12. 2026 (oddíl Po Sloučení 2) |
 | K3 | Tvoje středověk `/denik/stredovek/` (`katalogObdobi([3])`, vstup z deníku a z poslední stránky období) s Co ti zůstalo? a kartičkami s rozestupem z pěti cest středověku; texty stránky | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | čeká |
 | R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; čtení očima katolíka, evangelíka i nevěřícího a studenta, jehož svědomí jde proti rodičům; kontrola kurikula a pravidel pestrosti, osa hlasů otázky 2 na 390 px, Tvoje středověk se všemi pěti cestami | Opus 5.5 · high se skillem `atlas-revize` | čeká |
 | O | Opravy po revizi, poučení do referencí skillů, celé `npm test` | Opus 5.5 · high | čeká |
@@ -135,48 +135,40 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 6 ne.
 6. **Obrázky:** P6 navrhne obraz Husa a dvojice, každý se zdrojem a licencí. Doporučuji iluminace: Husovo upálení z Richentalovy kroniky kostnického koncilu (15. století) jen tam, kde nejde o první obrazovku, Hus z Jenského kodexu, Abelárd a Héloïsa z rukopisu Románu o růži (Chantilly, Musée Condé). **Stahuje se až s tvým výslovným souhlasem po P6; prázdná odpověď tady souhlas není.**
    Odpověď: Ano, staré iluminace; stáhnout po P6 se zdrojem a licencí (13. 12. 2026). Upálení ne na první obrazovku.
 
-Starší záznamy kroků (Po P6 až Po P7b, Co rozhodnout po P6 a po P7a) jsou v `docs/plany/celek-15-po-krocich.md`, provedená zadání (P6, K1, K2, Sloučení 1, P7a, P7b, P8) v `docs/plany/celek-15-zadani.md`.
+Starší záznamy kroků (Po P6 až Po P8, Co rozhodnout po P6, po P7a a po P8) jsou v `docs/plany/celek-15-po-krocich.md`, provedená zadání (P6, K1, K2, Sloučení 1, P7a, P7b, P8, Sloučení 2) v `docs/plany/celek-15-zadani.md`.
 
-## Po P8 (18. 12. 2026)
+## Po Sloučení 2 (22. 12. 2026)
 
-**Hotovo.** Cesta 11 `smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi` (8 kroků, 24 minut podle `scripts/slova-cesta.mjs`, `filozofove: [hus, abelard]`, `zaver: prohlaseni`):
-1. **Podepiš, že ses mýlil** (Volba `cesta11-zacatek`): papír k podpisu, pak Kostnice 1415; první čin do 120 slov.
-2. **Porota v Kostnici** (`kostnice.yaml` bez `kOvereni`, prameny z P7a: Novotný, Mladoňovic, Workman); upálení jen jednou větou ve výsledku Poroty.
-3. **Na brigádě** (Volba `cesta11-brigada`): vedoucí kavárny chce přelepit štítky na dortech po datu; před volbou počítání týdne v duchu (obecné počítadlo atlas nemá).
-4. **Co když se mýlíš** (citát `hus-pred-celym-svetem` z prohlášení 1. 7. 1415, Spor `cesta11-spor` Abelárd „Stačí, když ho nezradíš.“ × Tomáš „Nestačí. Svědomí se musí ptát.“).
-5. **Ano a ne** (Páry `cesta11-pary`, pojmy svědomí, úmysl, souhlas, nevědomost jako nové stránky pojmů; pasti souhlas s podmínkami aplikace a „mít na svědomí“ bábovku). Sluha s mečem tu není.
-6. **Co Hus opravdu napsal** (Pravý, nebo podvržený? `cesta11-pravy`: Pravda vítězí přepsaná, Hledej pravdu a Milujte se pravé, labuť nedoložená; „Svatá prostoto!“ vynechaná, vrátila by hranici).
-7. **A kdyby…** (Změň jednu věc `cesta11-soupiska`, trenér a věk v soupisce; podmínka „někdo, koho máš rád“ je citlivá). Blok umí nově `ukladat: false` (`bloky-schema.ts`, `ZmenJednuVec.svelte`): nic neukládá a řekne to.
-8. **Co odvolám a co ne**: zastánci všech odpovědí obou Voleb (Augustin, Sókratés s Leóntem, Hus, Tomáš s `tomas-omyl-odlozit`, Abelárd a Héloïsa), Tvoje prohlášení (nová forma závěru v `zaver.ts` a `content.config.ts`), Do hodiny. Návrat `cesta11-navrat` (opsaná práce).
+**Hotovo.** Hlavní větev (celek 14 sloučený v 6c53577, uzavření b85ccfa; profil Thaléta f64c032) je v `celek-15`. Přišli Avicenna, Averroes, Maimonides, al-Ghazálí a al-Fárábí, cesta 36, islám, směr islámská filozofie, pokus Létající člověk, bloky Cesta knihy a Minuta a kresba Stín pyramidy. Středověk má všech pět cest (10, 12, 9, 36, 11), K3 může začít.
 
-**Dál:** odkazy na cestu z `hus.mdx` (konec kapitoly Glejt, karta u Myšlenky 1, Kam dál), z `abelard-a-heloisa.mdx` (kapitola 04 na Spor, Kam dál) a z `tomas-akvinsky.mdx` (Kam dál). Hlasy Héloïsy (`heloisa-srdce`) a Husa (`hus-ukazte-z-pisma`) na otázce 2, `otazky: [2]` u obou. Směr `scholastika` (Založení, tři myšlenky, Kdo žil dřív? Anselm × Abelárd, rodokmen; `smery: [scholastika]` u Anselma, Abelárda, Tomáše a Ockhama). Odstavec středověku k otázce 2 bez upálení. List `ucitel/celek-15.md`. Čtyři nové citáty a čtyři připsání v `zdroje.yaml`, pramen `citaty-net-hus`.
+**Konflikty** (18 souborů) byly jen v místech, kam obě větve přidaly své; vždy zůstaly obě strany:
+- **Bloky:** `src/components/bloky/index.ts` a dílna (Porota, Cesta knihy, Minuta, Stín pyramidy), `src/lib/bloky-schema.ts` (`BlokPorota` i `BlokCestaKnihy` v unionu `Blok`).
+- **Závěry cest:** `src/lib/zaver.ts` a `src/content.config.ts` znají `prohlaseni` (cesta 11) i `dopis` (cesta 36).
+- **`DobaALide.astro`:** `rovnocenni` a `mistaNavic` (společný portrét) i `druhy` (Averroes a Maimonides). `druhy` platí jen pro jednu osobu, rovnocenná dvojice má Dva životy svoje.
+- **Data:** `lide.yaml`, `vztahy.yaml`, `zdroje.yaml` (citáty, prameny, obrázky). `sep-abelard` stál v obou větvích, zůstal jednou v novějším znění z P6 celku 15.
+- **Dokumenty:** `docs/rozhodnuti.md`, `docs/podklady/k-overeni.md`, `docs/plany/stredovek.md`, poznámka v `src/content/obdobi/stredovek.mdx`.
+- **Testy, sečtené počty:** druhy bloků, směry se stránkou (islámská filozofie i scholastika), osa hlasů s pěti řádky u otázek 2, 5 a 7, události středověku 22 (13 + 4 + 5), `domu.spec.ts` zbývá 14 cest (každá větev přidala jednu cestu k dvanácti; git to spojil bez konfliktu na 13 a zadání chybně čekalo o jednu méně, ale cest je teď 15 a jedna je hotová).
 
-**Nad čím jsem váhal.**
-- **Tomáš ve `filozofove`.** Nechal jsem jen Husa a Abelárda: Tomáš je v cestě strana Sporu a zastánce, jeho cesta je devítka.
-- **Citlivý krok 7.** Zadání říká Volba bez psaní; třetí Volba by ale porušila pestrost (Volba už je v krocích 1 a 3). Změň jednu věc s `ukladat: false` nechá studenta měnit podmínky a nic neuloží.
-- **Leónt ze Salamíny** u odpovědi B: Obrana 32d říká „možná“ bych zemřel, text to drží.
-- **Osa hlasů otázky 2** má s Héloïsou a Husem pět řádků (pět antických hlasů v jednom století, osa do roku 1415). Test `osa-hlasu.test.ts` pro tuhle otázku pouští pět řádků, ostatní drží čtyři; viz Co rozhodnout po P8.
-- **Tomášův citát** je převedený z angličtiny (New Advent), latina chybí; zapsáno do `k-overeni.md`.
+**Testy.** `astro check` 0 chyb, Vitest 2092 prošlo, sestavení prošlo. Playwright celý (1162 testů) místo třetin na dvě poloviny souběžně po dvou workerech (PW_PORT 4401 a 4402, asi 20 minut): 1160 prošlo, dva padly:
+- `domu.spec.ts:81`: špatně sečtený počet cest v testu, opraveno na 14; pak prošel.
+- `snimky.spec.ts` › `video-390-den`: známý rozdíl jednoho pixelu na výšku jen na Macu (398 místo 397 px), padá i sám a padal už v celcích 13 a 14; nechán.
 
-**Testy.** Vitest 2008 prošlo, `astro check` 0 chyb. Upravené: `data.test.ts` (připsání nejvýš 16), `stranky.test.ts` (scholastika má stránku), `osa-hlasu.test.ts` (pět řádků u otázky 2), `domu.spec.ts` (zbývá 13 cest), `otazka.spec.ts` (otázka 2 má cestu a 8 hlasů). Páry chtěly větu `vazba` o jedné větě. Celé `npm test` po třetinách (PW_PORT 4397, PW_BEZ_BUILDU): 447, 321 z 323 a 324 testů. Padly jen dva známé testy pod zátěží: `celek13-profily.spec.ts:93` sám prošel, `spor-reflexe.spec.ts:77` (cesta 6, pole nad lištou na telefonu, 780 px místo 772) kolísá i sám, 2 ze 4 běhů; P8 jeho stránky nemění. Po snímcích opraven překlep „Abeláda“ na „Abelárda“ všude (i `jmeno2` v `lide.yaml`, takže i „Učila se u Petra Abelárda“) a ve kroku 7 zdvojená věta o neukládání; pak nové sestavení, Vitest 2008 a spolecny-portret, pruchod, stranky-osob, cesta a letopocty-dist (63) prošly. Snímky cesty, otázky 2 s osou a scholastiky na 390 a 1440 px ve světlém i tmavém režimu jsou v `Claude outputs/cesta11-p8/` a v souborech projektu `celek-15/snimky-p8/`.
+## Zadání K3
 
-## Co rozhodnout po P8
-
-Prázdná odpověď znamená souhlas s doporučením.
-
-1. **Osa hlasů otázky 2 s pěti řádky.** S Héloïsou (zemřela 1164) a Husem (1415) sahá osa přes 1 800 let a pět antických mincí (Prótagorás až Epikúros, sto let) se na ní nevejde vedle sebe. Na telefonu je kresba asi 340 px vysoká. Doporučuji nechat (osa říká pravdu, že antika je tu namačkaná) a přerušenou osu zvážit až v revizi období. Jinak: přerušená osa mezi antikou a středověkem jako malá úprava komponenty v K3.
-   Odpověď: Nechat pět řádků (21. 12. 2026).
-
-## Zadání Sloučení 2
-
-Opus 5.5 · medium. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas), až bude celek 14 uzavřený a sloučený do hlavní větve. Dřív K3 nejde.
+Opus 5.5 · high, skilly `atlas-komponenta` a `atlas-psani`. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas).
 
 ```text
-Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-15 (větev celek-15). Hlavní kopie a ostatní worktree patří jiným krokům: na ně nesahej a nikdy nespouštěj git worktree prune. Git, npm a testy přes Desktop Commander. Úkol: Sloučení 2 celku 15, hlavní větev do celek-15 po uzavření celku 14.
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-15 (větev celek-15). Hlavní kopie a ostatní worktree patří jiným krokům: na ně nesahej a nikdy nespouštěj git worktree prune. Vzdálené souborové nástroje pod .claude/ nezapisují: piš přes device_bash, git, npm a testy přes Desktop Commander (zsh na Macu). Úkol: krok K3 celku 15 (deník Tvoje středověk) se skilly atlas-komponenta a atlas-psani. Čti jen to, co krok potřebuje.
 
-0. git status čistý, git log main ukazuje sloučený a uzavřený celek 14 (cesta 36, islám, falsafa, Avicenna, Averroes, Maimonides). Přečti CLAUDE.md, v docs/plany/celek-15.md tabulku kroků, Po P8 a Co rozhodnout po P8; v docs/plany/celek-15-po-krocich.md Po Sloučení 1.
-1. git merge main do celek-15. Konflikty čekám v seznamech, kam obě větve přidaly své: src/components/bloky/index.ts a dílna bloků (Cesta knihy, Minuta × Porota), src/lib/bloky-schema.ts (union Blok; ZmenJednuVec má z P8 pole ukladat), src/lib/denik.ts, src/lib/zaver.ts a content.config.ts (druhy závěru: dopis z cesty 36 i prohlaseni z cesty 11), src/data/lide.yaml (smery, otazky), zdroje.yaml (citáty a připsání), mista.yaml, udalosti.yaml, docs/rozhodnuti.md a docs/podklady/k-overeni.md. Spoj obě strany, nic nezahazuj. V testech sečti počty obou větví: tests/data/data.test.ts (počet připsání), tests/data/stranky.test.ts (směry se stránkou: falsafa i scholastika), tests/data/osa-hlasu.test.ts (řádky, když celek 14 přidal hlasy na otázku 2), tests/e2e/domu.spec.ts (zbývá N cest: o jednu méně než v každé větvi zvlášť), otazka.spec, stranky-osob.spec, hodina.spec, nove-stranky.spec (křesťanství, islám, středověk).
-2. npm run build a celé npm test po třetinách (awk 'NR%3==k', pole v zsh, volný PW_PORT přes lsof, PW_BEZ_BUILDU=1), stav po každé třetině. Opravy jen toho, co rozbilo sloučení. Co padá jen pod zátěží, pusť samotné.
-3. Do plánu Po Sloučení 2, v tabulce hotovo s datem, Zadání K3 (Opus 5.5 · high, skilly atlas-komponenta a atlas-psani); Po P8 a Co rozhodnout po P8 přesuň do celek-15-po-krocich.md, Zadání Sloučení 2 do celek-15-zadani.md. Commit sloučení česky. Na GitHub nic neposílej.
-4. Napiš mi krátce, co se sloučilo, co padalo a jak jsi to spravil, a hotové zadání K3 s modelem a úsilím.
+0. git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md a oba skilly. V docs/plany/celek-15.md tabulku kroků, oddíl Tvoje středověk a Po Sloučení 2; v docs/plany/stredovek-obsah.md oddíl 7 (Tvoje středověk). Vzor: src/pages/denik/antika.astro, src/lib/tvoje-obdobi.ts (TVOJE_ANTIKA), src/components/denik/_katalog-obdobi.ts, src/components/ostrovy/TvojeObdobi.svelte, src/lib/herna/zustalo.ts a zustalo-data.ts, src/components/denik/CoTiZustalo.astro, testy tvoje-antika.spec.ts, co-ti-zustalo.spec.ts a karticky.spec.ts.
+1. Stránka /denik/stredovek/ podle Tvoje antika: katalogObdobi([3]), odpovědi po velkých otázkách z pěti cest středověku (10, 12, 9, 36, 11) a myslitelé, kteří to viděli podobně. Texty období vyveď z TVOJE_ANTIKA tak, aby šablona sloužila oběma obdobím (TvojeObdobi.svelte bere větu o ose hlasů z TVOJE_ANTIKA přímo) a hodila se i pro další; antika se nesmí změnit. Chybové hlášky katalogu nesmějí mluvit jen o antice.
+2. Závěry cest středověku mají různé formy (věta, odpověď, otázka, dopis, prohlášení; src/lib/zaver.ts › SLOVA_ZAVERU): stránka jim nesmí říkat pravidlo. Bloky s ukladat: false (cesta 11 krok 7, Volba „Jen pro tebe“ v cestě 36) nic neukládají a v přehledu nesmějí po studentovi nic chtít. Porota (kostnice) a Cesta knihy v katalogu zastánců nejsou (blokyZMdx bere Volbu, Spor a Změň jednu věc); posuď, jestli hlas z Poroty do přehledu patří, a rozhodnutí zapiš.
+3. Co ti zůstalo? z období 3 (klic co-ti-zustalo/stredovek): ověř, že kvíz má z pojmů, hlasů a kreseb středověku dost otázek na kolo; když ne, řekni kolik chybí a kolo zkrať, nic nevymýšlej mimo hotová data. Kartičky s rozestupem berou otázky středověku stejně jako antiky.
+4. Vstupy: Můj deník (src/pages/denik/index.astro, konecObdobi dnes zná jen antiku) a Kam dál stránky středověku (src/pages/obdobi/[obdobi].astro, dnes jen období 2). Student, který má jen antiku, nebo jen středověk, vidí jen to, co k němu patří.
+5. Ikony atributů Husa (kazatelna, pulpit), Abelárda (dvě knihy proti sobě, books) a Héloïsy (dopis, letter), schválené autorem 18. 12. 2026: dokresli je podle docs/podklady/atributy.md › Celek 15, dej atributy do lide.yaml a osoby vyřaď z src/lib/cekajici.ts.
+6. Texty stránky se skillem atlas-psani: úvod řekne, co tu student najde a co si odnese; věta u Co ti zůstalo? stojí na lidech středověku, ne na antice.
+7. Testy: nový tvoje-stredovek.spec.ts podle tvoje-antika.spec.ts (prázdný deník, deník s několika cestami, všech pět cest, klávesnice, 390 a 1440 px, světlý i tmavý režim), stránka do STRANKY v prohlidka.spec.ts, testy antiky beze změny. V nove-stranky.spec.ts se u středověku změní počet odkazů v Kam dál. Snímky 390 a 1440 px ve světlém i tmavém režimu do Claude outputs/stredovek-k3/ a do souborů projektu celek-15/snimky-k3/.
+8. npm run build a celé npm test: astro check a sestavení nikdy zároveň; Playwright na dvě poloviny souběžně (--shard=1/2 a 2/2, --workers=2, každá svůj volný PW_PORT přes lsof a svůj --output, PW_BEZ_BUILDU=1), spuštěné odpojeně (perl POSIX::setsid). Co padá jen pod zátěží, pusť samotné.
+9. Do plánu Po K3, Co rozhodnout po K3 jen když je co, tabulka K3 hotovo s datem a Zadání R (Opus 5.5 · high, skill atlas-revize, podle řádku R v tabulce); Po Sloučení 2 do celek-15-po-krocich.md, Zadání K3 do celek-15-zadani.md, rozhodnutí do docs/rozhodnuti.md. Commit česky. Na GitHub nic neposílej.
+10. Napiš mi krátce, co je hotové, nad čím jsi váhal a co by šlo jinak, přilož snímky a hotové zadání R s modelem a úsilím.
 ```

@@ -72,11 +72,36 @@
 - { id: hippo, nazev: Hippo Regius, kde: "v Hippo Regiu", dnes: "Annaba, Alžírsko", souradnice: [7.750, 36.883], pleiades: "305090" }
 - { id: corduba, nazev: Corduba, kde: "v Cordubě", dnes: "Córdoba, Španělsko", souradnice: [-4.78, 37.88] }
 
+# Arábie (islám, celek 14, P6N; souřadnice z Wikidat Q5806 a Q35484, docs/podklady/islam.md › g).
+- { id: mekka, nazev: Mekka, kde: "v Mekce", dnes: "Mekka, Saúdská Arábie", souradnice: [39.826, 21.422] }
+- { id: medina, nazev: Medína, kde: "v Medíně", dobovy: Jathrib, dnes: "Medína, Saúdská Arábie", souradnice: [39.610, 24.470] }
+
 # Blízký východ (judaismus, docs/podklady/nabozenstvi-uvod.md › Kde a kdy; souřadnice reprPoint z Pleiad).
 # U Jeruzaléma pole dnes bez státu: atlas nerozhoduje, komu město patří.
 - { id: jeruzalem, nazev: Jeruzalém, kde: "v Jeruzalémě", dobovy: Hierosolyma, dnes: "Jeruzalém", souradnice: [35.235, 31.777], pleiades: "687928" }
 - { id: babylon, nazev: Babylón, kde: "v Babylónu", dnes: "u Hilly, Irák", souradnice: [44.425, 32.537], pleiades: "893951" }
 - { id: javne, nazev: Javne, kde: "v Javne", dobovy: Iamneia, dnes: "Javne, Izrael", souradnice: [34.738, 31.876], pleiades: "687925" }
+
+# Středověk: Cesta knihy (celek 14, K1; souřadnice z Wikidat, docs/podklady/celek-14-data.md › i).
+# Córdoba je táž poloha jako antická Corduba (Seneca): středověký Averroes a Maimonides dostali vlastní id.
+- { id: bagdad, nazev: Bagdád, kde: "v Bagdádu", dnes: "Bagdád, Irák", souradnice: [44.366, 33.315] }
+- { id: buchara, nazev: Buchara, kde: "v Buchaře", dnes: "Buchara, Uzbekistán", souradnice: [64.429, 39.775] }
+- { id: cordoba, nazev: Córdoba, kde: "v Córdobě", dnes: "Córdoba, Španělsko", souradnice: [-4.780, 37.890] }
+- { id: fustat, nazev: Fustát, kde: "ve Fustátu", dnes: "Káhira, Egypt", souradnice: [31.238, 30.005] }
+- { id: toledo, nazev: Toledo, kde: "v Toledu", dnes: "Toledo, Španělsko", souradnice: [-4.033, 39.867] }
+- { id: pariz, nazev: Paříž, kde: "v Paříži", dnes: "Paříž, Francie", souradnice: [2.352, 48.857] }
+
+# Středověk: životy Avicenny, al-Fárábího, al-Ghazálího, Averroa a Maimonida (celek 14, P7a, 15. 12. 2026).
+# Souřadnice z Wikidat (docs/podklady/celek-14-data.md › i); Tús ověřen 15. 12. 2026 (Q681427, staré město u Mašhadu).
+- { id: afsana, nazev: Afšana, kde: "v Afšaně", dnes: "Afšona u Buchary, Uzbekistán", souradnice: [64.379, 39.994] }
+- { id: hamadan, nazev: Hamadán, kde: "v Hamadánu", dnes: "Hamadán, Írán", souradnice: [48.517, 34.800] }
+- { id: isfahan, nazev: Isfahán, kde: "v Isfahánu", dnes: "Isfahán, Írán", souradnice: [51.675, 32.653] }
+- { id: tus, nazev: Tús, kde: "v Túsu", dnes: "u Mašhadu, Írán", souradnice: [59.518, 36.486] }
+- { id: damask, nazev: Damašek, kde: "v Damašku", dnes: "Damašek, Sýrie", souradnice: [36.292, 33.513] }
+- { id: sevilla, nazev: Sevilla, kde: "v Seville", dnes: "Sevilla, Španělsko", souradnice: [-5.995, 37.389] }
+- { id: lucena, nazev: Lucena, kde: "v Luceně", dnes: "Lucena, Španělsko", souradnice: [-4.485, 37.409] }
+- { id: marrakes, nazev: Marrákeš, kde: "v Marrákeši", dnes: "Marrákeš, Maroko", souradnice: [-7.981, 31.629] }
+- { id: fez, nazev: Fez, kde: "ve Fezu", dnes: "Fes, Maroko", souradnice: [-5.003, 34.043] }
 
 # Čína (okno „Mezitím jinde“)
 - { id: zou, nazev: Zou, kde: "v Zou", dnes: "Cou-čcheng, Šan-tung, Čína", souradnice: [116.97, 35.40] }
@@ -95,7 +120,6 @@
 - { id: roccasecca, nazev: Roccasecca, kde: "v Roccasecce", dnes: "Roccasecca, Itálie", souradnice: [13.667, 41.55] }
 - { id: monte-cassino, nazev: Monte Cassino, kde: "na Monte Cassinu", dnes: "Cassino, Itálie", souradnice: [13.814, 41.49] }
 - { id: neapol, nazev: Neapol, kde: "v Neapoli", dnes: "Neapol, Itálie", souradnice: [14.249, 40.836] }
-- { id: pariz, nazev: Paříž, kde: "v Paříži", dnes: "Paříž, Francie", souradnice: [2.352, 48.857] }
 - { id: kolin, nazev: Kolín, kde: "v Kolíně", dnes: "Kolín nad Rýnem, Německo", souradnice: [6.958, 50.942] }
 - { id: orvieto, nazev: Orvieto, kde: "v Orvietu", dnes: "Orvieto, Itálie", souradnice: [12.108, 42.718] }
 - { id: fossanova, nazev: Fossanova, kde: "ve Fossanově", dnes: "Fossanova u Priverna, Itálie", souradnice: [13.196, 41.438] }

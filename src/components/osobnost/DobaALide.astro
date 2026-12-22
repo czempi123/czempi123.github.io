@@ -11,6 +11,7 @@
 // bez nabídky (DvaZivotyDvojice), pod mapou stojí Kde se potkali (místa obou) a Přehrát život má každá osoba svůj.
 // `mistaNavic` jen pro dílnu s ukázkovými daty (místa, která v mista.yaml ještě nejsou).
 // Použití v MDX: <DobaALide osoba={props.osoba} dalsi={props.dalsi} rovnocenni={props.rovnocenni}> úvodní věty </DobaALide>
+// Volitelně druhy="<id>": výchozí druhý člověk Dvou životů, když ho pravidla z dat nevyberou (DvaZivoty.astro).
 import type { TMisto, TOsoba, TVztah } from '../../lib/schema';
 import { ODDILY } from '../../lib/oddily';
 import { adresaStranekOsob } from '../../lib/stranky-osob';
@@ -31,8 +32,8 @@ import { zapisAdresu } from '../../lib/adresa-mapy';
 import { data } from '../../lib/data';
 import { nezlomitelne } from '../../lib/sazba.js';
 
-interface Props { osoba: TOsoba; dalsi?: TOsoba[]; rovnocenni?: boolean; mistaNavic?: TMisto[] }
-const { osoba, dalsi = [], rovnocenni = false, mistaNavic } = Astro.props;
+interface Props { osoba: TOsoba; dalsi?: TOsoba[]; rovnocenni?: boolean; mistaNavic?: TMisto[]; druhy?: string }
+const { osoba, dalsi = [], rovnocenni = false, mistaNavic, druhy } = Astro.props;
 // Pod mini mapou odkaz „Přehrát život na mapě“ u lidí se zastávkami (aspoň dvě místa): Mapa a čas v roce narození,
 // karta otevřená a fokus na Přehrát; samo se nic nespustí (interaktivita-v2, K2). Ve společném profilu za osobu stránky.
 // Rovnocenná dvojice: odkaz pro každou osobu („Přehrát život Héloïsy“). Jen u lidí z lide.yaml (ne u ukázky v dílně).
@@ -85,7 +86,7 @@ const TYP_CARY: Record<TVztah['typ'], string> = { ucitel: 'plna', 'znali-se': 't
       <MiniOsa osoba={osoba} dalsi={dalsi} />
       <div class="doba__dva">
         <h3 class="t-ovladani-l">Dva životy</h3>
-        {rovnocenni ? <DvaZivotyDvojice osoby={osoby} /> : <DvaZivoty osoba={osoba} dalsi={dalsi} />}
+        {rovnocenni ? <DvaZivotyDvojice osoby={osoby} /> : <DvaZivoty osoba={osoba} dalsi={dalsi} druhy={druhy} />}
       </div>
     </div>
     <div class="doba__mapa">

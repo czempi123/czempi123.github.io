@@ -408,6 +408,43 @@ export const BlokKde = z
   })
   .strict();
 
+/**
+ * Cesta knihy (celek 14, K1): student táhne knihu po mapě ze zastávky na zastávku. Na každé zastávce rok, kdo
+ * a jedna věta, co se tam stalo s otázkou. Místa z mista.yaml, osoby z lide.yaml (kdo ještě v datech není, má
+ * jen `kdo`). Odbočka (`odbocka: true`) vede z předchozí zastávky stranou a kniha se z ní vrací na hlavní cestu.
+ */
+const ZastavkaKnihy = z
+  .object({
+    misto: Id,
+    /** rok zastávky (záporný př. n. l.; rok 0 není) */
+    rok: z.number().int().refine((r) => r !== 0, { message: 'Rok 0 neexistuje.' }),
+    priblizne: z.boolean().optional(),
+    /** kdo knihu četl, přeložil nebo zakázal: osoba z lide.yaml */
+    osoba: Id.optional(),
+    /** kdo, když osoba v datech není (jen v textu bloku) */
+    kdo: Text.optional(),
+    /** co se tu stalo s otázkou: do 25 slov */
+    veta: Text,
+    odbocka: z.boolean().optional(),
+  })
+  .strict()
+  .refine((s) => !(s.osoba && s.kdo), { message: 'Zastávka má buď osobu z dat, nebo kdo, ne obojí.' });
+
+export const BlokCestaKnihy = z
+  .object({
+    druh: z.literal('cesta-knihy'),
+    ...zaklad,
+    nazev: Text.optional(),
+    /** co student táhne, v 1. pádu pro popisek mapy a čtečku („Aristotelova kniha“) */
+    kniha: Text,
+    zastavky: z.array(ZastavkaKnihy).min(3).max(12),
+    /** po poslední zastávce: jedna až dvě věty */
+    zaver: Text.optional(),
+  })
+  .strict()
+  .refine((b) => !b.zastavky[0].odbocka && !b.zastavky.at(-1)!.odbocka, { message: 'Cesta knihy nezačíná ani nekončí odbočkou.' })
+  .refine((b) => b.zastavky.every((s, i) => !(s.odbocka && b.zastavky[i - 1]?.odbocka)), { message: 'Dvě odbočky za sebou nejdou.' });
+
 /** Doplň citát (K2): citát ze zdroje.yaml s vystřiženým slovem a dvěma záměnami s vazbou. */
 const Zamena = z
   .object({
@@ -842,7 +879,7 @@ export const BlokPorota = z
     message: 'Zastánce v Porotě musí stát u jedné z možností (moznost = id možnosti).',
   });
 
-export const Blok = z.union([BlokVolba, BlokUryvek, BlokClanek, BlokDialog, BlokZmena, BlokSpor, BlokRoztrid, BlokArgument, BlokNavrat, BlokSerad, BlokKdoRekl, BlokTipni, BlokKde, BlokDoplnit, BlokPary, BlokPravy, BlokSlabe, BlokKdoBy, BlokVideo, BlokPorota]);
+export const Blok = z.union([BlokVolba, BlokUryvek, BlokClanek, BlokDialog, BlokZmena, BlokSpor, BlokRoztrid, BlokArgument, BlokNavrat, BlokSerad, BlokKdoRekl, BlokTipni, BlokKde, BlokDoplnit, BlokPary, BlokPravy, BlokSlabe, BlokKdoBy, BlokVideo, BlokPorota, BlokCestaKnihy]);
 
 export type TBlokVolba = z.infer<typeof BlokVolba>;
 export type TBlokZmena = z.infer<typeof BlokZmena>;
@@ -868,4 +905,6 @@ export type TBlokSlabe = z.infer<typeof BlokSlabe>;
 export type TBlokKdoBy = z.infer<typeof BlokKdoBy>;
 export type TBlokVideo = z.infer<typeof BlokVideo>;
 export type TBlokPorota = z.infer<typeof BlokPorota>;
+export type TBlokCestaKnihy = z.infer<typeof BlokCestaKnihy>;
+export type TZastavkaKnihy = z.infer<typeof ZastavkaKnihy>;
 export type TBlok = z.infer<typeof Blok>;

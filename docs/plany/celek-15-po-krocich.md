@@ -126,3 +126,33 @@ Prázdná odpověď znamená souhlas s doporučením.
 - **Kapitoly bez místa.** Mapa při čtení dostala jen kapitoly 01 (Paříž, asi 1117), 05 (Cluny, asi 1141) a 06 (Paraclet, 1142); test bere místa jen hlavní osoby, Argenteuil u Abelárda není, a rok dopisů 2 až 4 podklady neurčují.
 
 **Co šlo jinak.** Nic. Sestavení prošlo, Vitest celý 1995, `astro check` 0 chyb. Dotčené e2e (139) prošly napoprvé až na `doba-odkazy.spec.ts:65`, který porovnával adresu osoby s adresou stránky i s kotvou karty; teď porovnává bez kotvy. Celé `npm test` po třetinách (PW_PORT 4395, PW_BEZ_BUILDU) prošlo bez jediného pádu: 447 + 323 + 324 = 1094 testů. Snímky portrétu 390 a 1440 px ve světlém i tmavém režimu (s mapou Kde žili na 390 px) jsou v `Claude outputs/abelard-p7b/` ve worktree i v hlavní složce Atlas; Paříž, Saint-Denis a Argenteuil stojí na mapě těsně, ale čitelně, stejně jako po P7a.
+
+## Po P8 (18. 12. 2026)
+
+**Hotovo.** Cesta 11 `smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi` (8 kroků, 24 minut podle `scripts/slova-cesta.mjs`, `filozofove: [hus, abelard]`, `zaver: prohlaseni`):
+1. **Podepiš, že ses mýlil** (Volba `cesta11-zacatek`): papír k podpisu, pak Kostnice 1415; první čin do 120 slov.
+2. **Porota v Kostnici** (`kostnice.yaml` bez `kOvereni`, prameny z P7a: Novotný, Mladoňovic, Workman); upálení jen jednou větou ve výsledku Poroty.
+3. **Na brigádě** (Volba `cesta11-brigada`): vedoucí kavárny chce přelepit štítky na dortech po datu; před volbou počítání týdne v duchu (obecné počítadlo atlas nemá).
+4. **Co když se mýlíš** (citát `hus-pred-celym-svetem` z prohlášení 1. 7. 1415, Spor `cesta11-spor` Abelárd „Stačí, když ho nezradíš.“ × Tomáš „Nestačí. Svědomí se musí ptát.“).
+5. **Ano a ne** (Páry `cesta11-pary`, pojmy svědomí, úmysl, souhlas, nevědomost jako nové stránky pojmů; pasti souhlas s podmínkami aplikace a „mít na svědomí“ bábovku). Sluha s mečem tu není.
+6. **Co Hus opravdu napsal** (Pravý, nebo podvržený? `cesta11-pravy`: Pravda vítězí přepsaná, Hledej pravdu a Milujte se pravé, labuť nedoložená; „Svatá prostoto!“ vynechaná, vrátila by hranici).
+7. **A kdyby…** (Změň jednu věc `cesta11-soupiska`, trenér a věk v soupisce; podmínka „někdo, koho máš rád“ je citlivá). Blok umí nově `ukladat: false` (`bloky-schema.ts`, `ZmenJednuVec.svelte`): nic neukládá a řekne to.
+8. **Co odvolám a co ne**: zastánci všech odpovědí obou Voleb (Augustin, Sókratés s Leóntem, Hus, Tomáš s `tomas-omyl-odlozit`, Abelárd a Héloïsa), Tvoje prohlášení (nová forma závěru v `zaver.ts` a `content.config.ts`), Do hodiny. Návrat `cesta11-navrat` (opsaná práce).
+
+**Dál:** odkazy na cestu z `hus.mdx` (konec kapitoly Glejt, karta u Myšlenky 1, Kam dál), z `abelard-a-heloisa.mdx` (kapitola 04 na Spor, Kam dál) a z `tomas-akvinsky.mdx` (Kam dál). Hlasy Héloïsy (`heloisa-srdce`) a Husa (`hus-ukazte-z-pisma`) na otázce 2, `otazky: [2]` u obou. Směr `scholastika` (Založení, tři myšlenky, Kdo žil dřív? Anselm × Abelárd, rodokmen; `smery: [scholastika]` u Anselma, Abelárda, Tomáše a Ockhama). Odstavec středověku k otázce 2 bez upálení. List `ucitel/celek-15.md`. Čtyři nové citáty a čtyři připsání v `zdroje.yaml`, pramen `citaty-net-hus`.
+
+**Nad čím jsem váhal.**
+- **Tomáš ve `filozofove`.** Nechal jsem jen Husa a Abelárda: Tomáš je v cestě strana Sporu a zastánce, jeho cesta je devítka.
+- **Citlivý krok 7.** Zadání říká Volba bez psaní; třetí Volba by ale porušila pestrost (Volba už je v krocích 1 a 3). Změň jednu věc s `ukladat: false` nechá studenta měnit podmínky a nic neuloží.
+- **Leónt ze Salamíny** u odpovědi B: Obrana 32d říká „možná“ bych zemřel, text to drží.
+- **Osa hlasů otázky 2** má s Héloïsou a Husem pět řádků (pět antických hlasů v jednom století, osa do roku 1415). Test `osa-hlasu.test.ts` pro tuhle otázku pouští pět řádků, ostatní drží čtyři; viz Co rozhodnout po P8.
+- **Tomášův citát** je převedený z angličtiny (New Advent), latina chybí; zapsáno do `k-overeni.md`.
+
+**Testy.** Vitest 2008 prošlo, `astro check` 0 chyb. Upravené: `data.test.ts` (připsání nejvýš 16), `stranky.test.ts` (scholastika má stránku), `osa-hlasu.test.ts` (pět řádků u otázky 2), `domu.spec.ts` (zbývá 13 cest), `otazka.spec.ts` (otázka 2 má cestu a 8 hlasů). Páry chtěly větu `vazba` o jedné větě. Celé `npm test` po třetinách (PW_PORT 4397, PW_BEZ_BUILDU): 447, 321 z 323 a 324 testů. Padly jen dva známé testy pod zátěží: `celek13-profily.spec.ts:93` sám prošel, `spor-reflexe.spec.ts:77` (cesta 6, pole nad lištou na telefonu, 780 px místo 772) kolísá i sám, 2 ze 4 běhů; P8 jeho stránky nemění. Po snímcích opraven překlep „Abeláda“ na „Abelárda“ všude (i `jmeno2` v `lide.yaml`, takže i „Učila se u Petra Abelárda“) a ve kroku 7 zdvojená věta o neukládání; pak nové sestavení, Vitest 2008 a spolecny-portret, pruchod, stranky-osob, cesta a letopocty-dist (63) prošly. Snímky cesty, otázky 2 s osou a scholastiky na 390 a 1440 px ve světlém i tmavém režimu jsou v `Claude outputs/cesta11-p8/` a v souborech projektu `celek-15/snimky-p8/`.
+
+## Co rozhodnout po P8
+
+Prázdná odpověď znamená souhlas s doporučením.
+
+1. **Osa hlasů otázky 2 s pěti řádky.** S Héloïsou (zemřela 1164) a Husem (1415) sahá osa přes 1 800 let a pět antických mincí (Prótagorás až Epikúros, sto let) se na ní nevejde vedle sebe. Na telefonu je kresba asi 340 px vysoká. Doporučuji nechat (osa říká pravdu, že antika je tu namačkaná) a přerušenou osu zvážit až v revizi období. Jinak: přerušená osa mezi antikou a středověkem jako malá úprava komponenty v K3.
+   Odpověď: Nechat pět řádků (21. 12. 2026).

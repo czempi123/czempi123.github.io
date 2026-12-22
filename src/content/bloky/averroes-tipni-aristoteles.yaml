@@ -1,0 +1,12 @@
+# Tipni si na profilu Averroa (celek 14, P7b): malá aktivita z dat podle pravidla pestrosti 4. Avicenna má
+# Kdo žil dřív? (s Anselmem), Maimonides Kde to bylo? (Fez); Averroes čte člověka, který zemřel asi 1450 let před
+# jeho narozením. Vzdálenost počítá vzdalenost() z lide.yaml, vztah Aristotelés → Averroes (vliv textem,
+# sep-ibn-rushd) je ve vztahy.yaml. Dva životy na téže stránce ukazují Maimonida (DobaALide druhy).
+druh: tipni
+obdobi: 3
+scena: "Averroes strávil velkou část života výkladem knih člověka, kterého nikdy neviděl."
+otazka: "Kolik lidských životů je mezi Aristotelem a Averroem?"
+a: aristoteles
+b: averroes
+vysvetleni: "Averroes znal Aristotela jen z knih, a to z arabských překladů. Dá se člověka poznat jen z toho, co napsal?"
+zdroje: [sep-ibn-rushd]

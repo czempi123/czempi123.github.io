@@ -6,6 +6,32 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 22. 12. 2026: Profil Thaléta a kresba Stín pyramidy (thales)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Profil Thaléta má tři kapitoly podle tří věcí (stín, voda, magnet) a společnou nit: jedno měřítko přiložené k věci, na kterou člověk nestačí. Studna a lisy na olivy zůstávají na stránce Co je filozofie?, profil na ni odkazuje | Příběhy se neopakují a stránka má vlastní myšlenku |
+| Kresba Stín pyramidy: student měří sám a výšku se dozví, až když najde chvíli i místo, odkud měřit. Čísla jsou skutečná, výšku studenta kresba neukládá. Na notebooku vystoupí ze sloupce textu (nejvýš 1040 px) a na telefonu má vlastní rozvržení | Délka stínu je obsah kresby a do 520 px se nevejde |
+
+## 21. 12. 2026: Profily Averroa a Maimonida (celek 14, P7b)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Dva životy berou volitelné `druhy` (výchozí druhý člověk ručně); Averroes ho má nastavené na Maimonida | Pravidla `vychoziDvojice` by daly Aristotela (četl); plán celku staví Dva životy Averroa a Maimonida na obou stránkách. Výjimka se píše jen tam, kde ji plán celku chce |
+| Malá aktivita Averroa je Tipni si (Aristotelés × Averroes), Maimonida Kde to bylo? (Fez) | Pravidlo 4 pestrosti: Avicenna už má Kdo žil dřív? |
+| Jeruzalém u Maimonida zůstává v mini mapě | Test mini mapy překryv s Fezem nehlásí |
+| Výřez hlavičky Averroa na levou půlku listu | Na pravé půlce Knihy o bylinách je Porfyrios |
+
+## 18. 12. 2026: Pět lidí islámského a židovského středověku v datech (celek 14, P7a)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Afšana a Buchara zůstávají v mini mapě Avicenny dvě místa | Bod 6 plánu celku 14: sloučit jen při překryvu; test mini mapy překryv nehlásí |
+| al-Ghazálí nemá v datech Jeruzalém | Na 390 px se popisek tloukl s Bagdádem; pobyt asi 1096 je jen zastávka na cestě, odchod nese Damašek |
+| Tomáš → Maimonides je polemika, ne vliv textem | Summa I, q. 13, a. 2 Maimonidův výklad jmen Boha cituje a odmítá |
+| Pokus Létající člověk bez srovnání s Descartem | Podklady srovnání pramenem neověřily |
+| Atributy Avicenny, Averroa a Maimonida (lampa, váhy, loď) z ikon antiky; al-Ghazálí bez atributu | Autor 18. 12. 2026 na kartičce: nechat; věty k atributům sedí na prameny |
+
 ## 18. 12. 2026: Cesta 11, scholastika a hlasy na otázce 2 (celek 15, P8)
 
 | Rozhodnutí | Důvod |
@@ -53,6 +79,24 @@ Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `
 | Malá aktivita z dat Kdo žil dřív? Tomáš, nebo Ockham (námitka, které se dnes říká Ockhamova břitva), ne Dva životy | Dva životy stojí v Době a lidech na každé stránce samy; otázka navazuje na kapitolu Summa a odpověď překvapí |
 | Velké myšlenky z Výkladu Metafyziky III, l. 1 (uzel) a Summy proti pohanům I, 7 (pravda neodporuje pravdě), velký citát o soudci z téže lekce | Pět cest a Anselm × Tomáš nese cesta 9, etiku a svědomí celek 15, štěstí Boëthius (celek 12) |
 | Albertova věta o němém volovi jen nepřímo a s „vypráví se“ | Vilém z Tocca nečten (`docs/podklady/k-overeni.md` › Celek 13) |
+
+## 12. 12. 2026: Minuta ve vzduchu a telefonní výřez středověku (celek 14, K2)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Minuta ve vzduchu je kresba na rámu `Kresba.svelte`, ne blok: nic neukládá, nenabízí Kam dál; tlačítko Zastavit pohyb rám nemá, pohyb zastavuje odpočet sám (Začít minutu, Zastavit, Pokračovat, Začít znovu) | Dvě tlačítka na zastavení by se pletla; zastavená minuta je zároveň klidový stav kresby |
+| Odpočet běží i při omezeném pohybu, jen bez pohybu: člověk se nevznáší, oblouk kolem něj chybí a čas nese číslo | Minuta je úkol, ne ozdoba; omezený pohyb nesmí studentovi pokus vzít |
+| Na konci minuty žádný zvuk ani vyskakující okno: člověk sundá pásku, plátno se projasní papírem období a pod kresbou je otázka do dalšího kroku | Student má zavřené oči; změnu má uvidět, až je otevře, a nic ho nemá vyrušit |
+| **Změna 13. 12. 2026:** na konci minuty zazní tichý tón (dva měkké údery skládané v prohlížeči, `src/lib/ton.ts`), kde to jde, telefon krátce zavibruje; pokyn zní „Až uslyšíš tichý tón, otevři oči.“ | Autor: se zavřenýma očima student odpočet nevidí a nepozná, že minuta uplynula |
+| Období 3 má vlastní výřez pro telefon (pole `mapa.telefon` v `obdobi.yaml`: střed 26° v. d., 38,5° s. š., měřítko 310), ostatní období dál odvozený | Odvozený výřez nechal Bagdád, Persii a Bucharu za okrajem; středověk sahá od Córdoby po Bucharu (bod 6 plánu období) |
+
+## 12. 12. 2026: Blok Cesta knihy (celek 14, K1)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Cesta knihy je blok v rámu aktivity bez odpovědi: neukládá do deníku, krok cesty na něj nečeká; uloží se jen zastávka, kam student došel | Je to hračka, ne názor; po návratu do hodiny student nemá procházet deset zastávek znovu |
+| Mapa bloku má vlastní výřez podle zastávek (`vyrezPodleMist`), ne výřez období | Na 390 px musí být vidět Paříž, Bagdád i Buchara (podklady celku 14, oddíl p) |
+| Popisek jen u běžící a příští zastávky, prošlá místa jsou tečky | Blízká města (Córdoba a Toledo, Alexandrie a Fustát) by se na telefonu překrývala |
 
 ## 12. 12. 2026: Břitva a Slož argument s výměnou (celek-13, K2)
 

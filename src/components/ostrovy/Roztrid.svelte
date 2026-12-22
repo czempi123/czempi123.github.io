@@ -14,6 +14,7 @@
   } from '../../lib/bloky';
   import type { TBlokRoztrid } from '../../lib/bloky-schema';
   import { prelet } from '../../lib/pohyb';
+  import { nezlomitelne } from '../../lib/sazba.js';
   import RamAktivity from './RamAktivity.svelte';
   import BlokFilozof from './BlokFilozof.svelte';
   import BlokDal from './BlokDal.svelte';
@@ -190,7 +191,7 @@
             {#each vKosi as c (c.id)}
               {@const z = zpetnaKarty(blok, c, k.id)}
               <li>
-                <p class={['vysledek__karta', c.vlastni && 'vysledek__karta--vlastni']}>{c.text}</p>
+                <p class={['vysledek__karta', c.vlastni && 'vysledek__karta--vlastni']}>{nezlomitelne(c.text)}</p>
                 {#if z}{#each odstavce(z) as o, j (j)}<p class="vysledek__zpetna">{@html o}</p>{/each}{/if}
               </li>
             {/each}
@@ -257,7 +258,7 @@
           <svg class="karta__uchyt" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true" focusable="false">
             <circle cx="3" cy="4" r="1.6" /><circle cx="9" cy="4" r="1.6" /><circle cx="3" cy="10" r="1.6" /><circle cx="9" cy="10" r="1.6" /><circle cx="3" cy="16" r="1.6" /><circle cx="9" cy="16" r="1.6" />
           </svg>
-          <span class="karta__text">{aktivni.text}</span>
+          <span class="karta__text">{nezlomitelne(aktivni.text)}</span>
         </div>
         <p class="stul__napoveda">Přetáhni kartu do kapsy, nebo u kapsy zvol Dát sem.</p>
         {#if aktivni.vlastni}
@@ -279,7 +280,7 @@
                 {#each vKosi as c, j (c.id)}
                   <li style={`--nat: ${[-1.4, 1, -.6, 1.3, -1, .7][j % 6]}deg`}>
                     <button class="zeton" type="button" data-karta={c.id} onclick={() => vrat(c)}>
-                      <span class={[c.vlastni && 'zeton__vlastni']}>{c.text}</span>
+                      <span class={[c.vlastni && 'zeton__vlastni']}>{nezlomitelne(c.text)}</span>
                       <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="/ikony/ui.svg#zavrit" /></svg>
                       <span class="vizualne-skryte">(vzít zpět z koše {k.nazev})</span>
                     </button>
@@ -308,7 +309,7 @@
 
     {#if smiPridat && blok.vlastni}
       <form class="vlastni" data-cast="duvod" onsubmit={pridej}>
-        <label class="blok__popis" for={`${id}-vlastni`}>{blok.vlastni.vyzva} <span class="nepovinne">Nepovinné</span></label>
+        <label class="blok__popis" for={`${id}-vlastni`}>{nezlomitelne(blok.vlastni.vyzva)} <span class="nepovinne">Nepovinné</span></label>
         <div class="vlastni__radek">
           <input class="vlastni__pole" id={`${id}-vlastni`} type="text" maxlength={DELKA_KARTY} bind:value={nova} autocomplete="off" />
           <button class="blok__tl blok__tl--vedlejsi" type="submit" disabled={!textVlastniKarty(nova)}>Přidat kartu</button>

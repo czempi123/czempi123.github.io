@@ -2,6 +2,20 @@
 
 Zadání kroků celku 15, které už proběhly, přesunutá z `docs/plany/celek-15.md`. Zadání dalšího kroku je v plánu.
 
+## Zadání Sloučení 2
+
+Opus 5.5 · medium. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas), až bude celek 14 uzavřený a sloučený do hlavní větve. Dřív K3 nejde.
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-15 (větev celek-15). Hlavní kopie a ostatní worktree patří jiným krokům: na ně nesahej a nikdy nespouštěj git worktree prune. Git, npm a testy přes Desktop Commander. Úkol: Sloučení 2 celku 15, hlavní větev do celek-15 po uzavření celku 14.
+
+0. git status čistý, git log main ukazuje sloučený a uzavřený celek 14 (cesta 36, islám, falsafa, Avicenna, Averroes, Maimonides). Přečti CLAUDE.md, v docs/plany/celek-15.md tabulku kroků, Po P8 a Co rozhodnout po P8; v docs/plany/celek-15-po-krocich.md Po Sloučení 1.
+1. git merge main do celek-15. Konflikty čekám v seznamech, kam obě větve přidaly své: src/components/bloky/index.ts a dílna bloků (Cesta knihy, Minuta × Porota), src/lib/bloky-schema.ts (union Blok; ZmenJednuVec má z P8 pole ukladat), src/lib/denik.ts, src/lib/zaver.ts a content.config.ts (druhy závěru: dopis z cesty 36 i prohlaseni z cesty 11), src/data/lide.yaml (smery, otazky), zdroje.yaml (citáty a připsání), mista.yaml, udalosti.yaml, docs/rozhodnuti.md a docs/podklady/k-overeni.md. Spoj obě strany, nic nezahazuj. V testech sečti počty obou větví: tests/data/data.test.ts (počet připsání), tests/data/stranky.test.ts (směry se stránkou: falsafa i scholastika), tests/data/osa-hlasu.test.ts (řádky, když celek 14 přidal hlasy na otázku 2), tests/e2e/domu.spec.ts (zbývá N cest: o jednu méně než v každé větvi zvlášť), otazka.spec, stranky-osob.spec, hodina.spec, nove-stranky.spec (křesťanství, islám, středověk).
+2. npm run build a celé npm test po třetinách (awk 'NR%3==k', pole v zsh, volný PW_PORT přes lsof, PW_BEZ_BUILDU=1), stav po každé třetině. Opravy jen toho, co rozbilo sloučení. Co padá jen pod zátěží, pusť samotné.
+3. Do plánu Po Sloučení 2, v tabulce hotovo s datem, Zadání K3 (Opus 5.5 · high, skilly atlas-komponenta a atlas-psani); Po P8 a Co rozhodnout po P8 přesuň do celek-15-po-krocich.md, Zadání Sloučení 2 do celek-15-zadani.md. Commit sloučení česky. Na GitHub nic neposílej.
+4. Napiš mi krátce, co se sloučilo, co padalo a jak jsi to spravil, a hotové zadání K3 s modelem a úsilím.
+```
+
 ## Zadání P8
 
 Opus 5.5 · high (xhigh při zaseknutí), skilly `atlas-cesta` a `atlas-psani`. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas).

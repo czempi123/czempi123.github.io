@@ -117,3 +117,18 @@
 - { od: abelard, k: heloisa, typ: ucitel, poznamka: "učil ji v Paříži, pak se tajně vzali a po letech si psali dopisy", zdroj: abelard-historia }
 - { od: augustin, k: hus, typ: vliv-textem, poznamka: "radil se s jeho listem, jestli smí z Prahy odejít", zdroj: hus-listy }
 - { od: augustin, k: abelard, typ: vliv-textem, poznamka: "v Etice ho cituje jako autoritu pro lásku, ne pro skutky", zdroj: abelard-etika }
+
+# Celek 14, P7a (15. 12. 2026): Avicenna, al-Fárábí, al-Ghazálí, Averroes, Maimonides (docs/podklady/celek-14-data.md › i).
+# Tomáš → Maimonides je polemika, ne vliv: Summa I, q. 13, a. 2 jeho výklad jmen Boha odmítá. Avicenna → Anselm vztah nemá
+# (žili souběžně, neznali se); Averroes a Maimonides se neznali (Friedländer), proto vliv textem.
+- { od: aristoteles, k: al-farabi, typ: vliv-textem, poznamka: "vykládal jeho logiku a Metafyziku", zdroj: sep-al-farabi }
+- { od: aristoteles, k: avicenna, typ: vliv-textem, poznamka: "Metafyziku přečetl přes čtyřicetkrát", zdroj: avicenna-autobiografie }
+- { od: al-farabi, k: avicenna, typ: vliv-textem, poznamka: "Metafyzice porozuměl až z jeho knížky", zdroj: avicenna-autobiografie }
+- { od: avicenna, k: averroes, typ: vliv-textem, poznamka: "vyložil jeho lékařskou báseň a v logice i v metafyzice se s ním přel", zdroj: sep-ibn-rushd }
+- { od: aristoteles, k: averroes, typ: vliv-textem, poznamka: "vyložil skoro všechny jeho spisy", zdroj: sep-ibn-rushd }
+- { od: al-ghazali, k: avicenna, typ: polemika, poznamka: "je svět věčný, nebo má počátek?", zdroj: sep-al-ghazali }
+- { od: averroes, k: al-ghazali, typ: polemika, poznamka: "mají věci své příčiny, nebo jedná jen Bůh?", zdroj: averroes-tahafut }
+- { od: averroes, k: maimonides, typ: vliv-textem, poznamka: "jeho výklady Aristotela četl až v Egyptě", zdroj: sep-ibn-rushd }
+- { od: aristoteles, k: maimonides, typ: vliv-textem, poznamka: "spor o věčnost světa", zdroj: maimonides-pruvodce }
+- { od: avicenna, k: tomas-akvinsky, typ: vliv-textem, poznamka: "převzal od něj, že rozum nejdřív pozná jsoucí", zdroj: sep-ibn-sina-metafyzika }
+- { od: tomas-akvinsky, k: maimonides, typ: polemika, poznamka: "říkáme o Bohu jen to, čím není?", zdroj: tomas-summa-i-13 }

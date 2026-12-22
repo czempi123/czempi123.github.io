@@ -188,6 +188,11 @@ export const Obdobi = z
         rovnobezky: z.tuple([z.number(), z.number()]),
         /** výřez převzatý ze schváleného návrhu, nebo návrh k doladění v P4 */
         stav: z.enum(['schvaleny', 'navrh']),
+        /**
+         * Vlastní výřez pro telefon (390 × 330), když odvozený z notebooku nestačí: období 3 sahá od Córdoby
+         * po Bucharu a odvozené měřítko nechalo východ za okrajem (celek 14, K2). Rovnoběžky jsou z notebooku.
+         */
+        telefon: z.object({ stred: z.tuple([z.number(), z.number()]), meritko: z.number().positive() }).strict().optional(),
       })
       .strict(),
   })

@@ -1,0 +1,33 @@
+# Volba s důvodem · stránka Islám (/nabozenstvi/islam/), hned za scénou v jeskyni Hirá.
+# Podklad: docs/podklady/islam.md › Nejsilnější příběhy 1 a h (Sahíh al-Buchárí 3, angl. M. Muhsin Khan): Muhammad se
+# vrátí roztřesený, Chadídža mu připomene jeho skutky a vezme ho k Varakovi. Otázka je o důvěře ke člověku, kterého
+# znáš, ne o tom, jestli student věří v anděla; zpětná vazba hodnotí důvod. Co Chadídža udělala, řekne text pod blokem.
+druh: volba
+obdobi: 3
+nadtitulek: Tvůj tah
+scena: >-
+  Člověk, kterého znáš léta a kterému věříš, přijde domů celý roztřesený. Zažil něco, co sám neumí vysvětlit,
+  a bojí se, co to s ním bude.
+otazka: Co uděláš jako první?
+moznosti:
+  - text: Řeknu mu, že je unavený a potřebuje se vyspat.
+    tah: hledat obyčejné vysvětlení
+    zpetna: >-
+      Začínáš tím nejjednodušším vysvětlením, a to je rozumné: samota a únava dělají s lidmi zvláštní věci.
+      Jenže on dny o samotě znal a únavu by poznal. Co uděláš, když ti řekne, že tohle nebyla únava?
+  - text: Připomenu mu, jaký je člověk, a že se nemá čeho bát.
+    tah: věřit člověku
+    zpetna: >-
+      Nevíš, co se stalo, ale víš, kdo je on, a to víš z let, ne z jedné noci. To je silný důvod ho podržet.
+      Řekne ti ale jeho poctivost něco o tom, co viděl? I poctivý člověk se může mýlit.
+  - text: Vyptám se ho přesně, co viděl a slyšel.
+    tah: chtít podrobnosti
+    zpetna: >-
+      Než cokoli řekneš, chceš vědět, co se doopravdy stalo. Tak postupuje každý dobrý svědek.
+      Jenže on je vyděšený a teď hlavně potřebuje, aby ho někdo vyslechl. Dá se ptát a zároveň být oporou?
+  - text: Vezmu ho za někým, kdo se v takových věcech vyzná.
+    tah: hledat moudřejšího
+    zpetna: >-
+      Víš, že sám to neposoudíš, a hledáš někoho, kdo ví víc. To chce pokoru i rozum.
+      Koho bys ale vybral: člověka, který zná posvátné knihy, lékaře, nebo kamaráda, který ho zná nejdéle?
+zdroje: [buchari-zjeveni]

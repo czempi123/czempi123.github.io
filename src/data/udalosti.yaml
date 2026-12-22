@@ -30,6 +30,8 @@
 # rozkol 1054 podle společné deklarace 1965 (vyloučili se legáti a patriarcha, ne papež a patriarcha);
 # univerzity od 1088, konvenčního roku Boloně podle univerzity samé (unibo-historie), do 1200 podle Britanniky (Oxford).
 - { id: vypleneni-rima, nazev: Gótové vyplení Řím, od: 410, obdobi: [2, 3], misto: rim, druh: kotva, zdroj: britannica-sack-of-rome }
+# Hidžra 622 (celek 14, P6N; docs/podklady/islam.md › a): odchod do Medíny; letopočet od ní zavedl chalífa Umar roku 639.
+- { id: hidzra, nazev: "Hidžra: Muhammad odchází z Mekky do Medíny", od: 622, obdobi: [3], misto: medina, druh: kotva, zdroj: britannica-hijrah }
 - { id: korunovace-karla, nazev: Korunovace Karla Velikého císařem, od: 800, obdobi: [3], misto: rim, druh: kotva, zdroj: britannica-leo-iii }
 - { id: dum-moudrosti, nazev: Dům moudrosti v Bagdádu, od: 813, do: 833, obdobi: [3], druh: kotva, zdroj: britannica-bayt-al-hikmah }
 - { id: boethius-poprava, nazev: Boëthius popraven u Pavie, od: 525, obdobi: [3], misto: pavia, osoby: [boethius], druh: zivot, zdroj: anonymus-valesianus }
@@ -40,6 +42,13 @@
 - { id: tomas-slama, nazev: Tomáš Akvinský v Neapoli přestává psát, od: 1273, obdobi: [3], misto: neapol, osoby: [tomas-akvinsky], druh: zivot, zdroj: proces-1319 }
 - { id: ockham-utek, nazev: Ockham v noci utíká z Avignonu, od: 1328, obdobi: [3], misto: avignon, osoby: [ockham], druh: zivot, zdroj: sep-ockham }
 - { id: krizove-vypravy, nazev: Křížové výpravy, od: 1095, do: 1291, obdobi: [3], druh: kotva, zdroj: britannica-crusades }
+# Celek 14, P7a (15. 12. 2026): události ze životů (docs/podklady/celek-14.md › a, b). Chalífova otázka „kolem 1169“
+# (al-Marrákuší rok nedává, EI² podle Wikipedie); vyhnanství Averroa 1195 podle SEP (Lucena) a EI².
+# al-Ghazálí: odchod z Bagdádu 1095 je krize životní cesty, ne dvouměsíční skepse z mládí (ta v datech není).
+- { id: ghazali-odchod, nazev: al-Ghazálí opouští Bagdád, od: 1095, obdobi: [3], misto: bagdad, osoby: [al-ghazali], druh: zivot, zdroj: ghazali-munqidh }
+- { id: chalifova-otazka, nazev: "Chalífa se ptá Averroa, jestli je nebe věčné", od: 1169, obdobi: [3], osoby: [averroes], druh: zivot, zdroj: marrakusi-mudzib }
+- { id: averroes-vyhnanstvi, nazev: Averroes ve vyhnanství v Luceně, od: 1195, do: 1197, obdobi: [3], misto: lucena, osoby: [averroes], druh: zivot, zdroj: sep-ibn-rushd }
+- { id: pruvodce-zbloudilych, nazev: Maimonides dokončuje ve Fustátu Průvodce zbloudilých, od: 1190, obdobi: [3], misto: fustat, osoby: [maimonides], druh: zivot, zdroj: sep-maimonides }
 - { id: cerna-smrt, nazev: Černá smrt v Evropě, od: 1347, do: 1351, obdobi: [3], druh: kotva, zdroj: britannica-black-death }
 
 # Celek 15, P7a (15. 12. 2026): kotva Kostnický koncil a události ze životů Husa a Abelárda (docs/podklady/celek-15-data.md › i).

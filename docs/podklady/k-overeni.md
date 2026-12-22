@@ -938,3 +938,11 @@ Podklady: `docs/podklady/celek-15.md` › c a d. Latinu Příběhu mých útrap 
 | --- | --- | --- |
 | Citát `tomas-omyl-odlozit` (Summa I-II, q. 19, a. 6, k 3) | Převod z anglického překladu New Advent; latinu corpusthomisticum.org nevydal (adresy vracely 404) | Doplnit `original` z latinského textu Summy |
 
+## Thalés (profil, 22. 12. 2026)
+
+Podklady: `docs/podklady/thales.md`.
+
+| Co | Stav | Co dál |
+| --- | --- | --- |
+| Řecké znění O duši 405a19–21 | V repozitářích Persea není, čten jen anglický překlad J. A. Smithe | Citát `o-dusi-405a` je bez `original`; po otevření řeckého textu doplnit |
+| Plinius, Přírodopis XXXVI, 82 (pyramidy a Thalés) | Místo nečteno | Nepoužito |
