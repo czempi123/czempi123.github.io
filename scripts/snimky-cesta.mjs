@@ -53,6 +53,10 @@ async function odpovez(blok) {
     const sem = blok.getByRole('button', { name: /^Dát sem kartu/ });
     for (let i = 0; (await sem.count()) > 0 && i < 20; i++) await sem.nth(i % 3).click({ force: true });
     await tl('Mám roztříděno').click();
+  } else if (await blok.locator('.hlas__moznost').count()) {
+    // Porota: první možnost předem, pak předvybraný hlas po každém svědectví, nakonec Vynést rozhodnutí.
+    await blok.locator('.hlas__moznost').first().click();
+    for (let i = 0; i < 12 && (await blok.locator('.hlas__moznost').count()); i++) await blok.locator('.blok__pata .blok__tl--hlavni').click();
   } else if (await tl('Tady stojím').count()) {
     await blok.getByRole('radio').nth(1).check({ force: true });
     await tl('Tady stojím').click();

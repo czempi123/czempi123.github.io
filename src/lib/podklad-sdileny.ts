@@ -12,10 +12,13 @@ import { ROLE_UDALOSTI } from './cas-mapy';
  * Místa osob mini mapy sloučená podle id, s rolemi a roky („narození 384 př. n. l.“, „smrt“). Společný profil
  * (víc osob) má u role, čí je („narození Hipparchie“).
  */
-export function mistaMiniMapy(osobyMapy: TOsoba[]): Map<string, MistoMiniMapy> {
+export function mistaMiniMapy(osobyMapy: TOsoba[], mistaNavic: readonly { id: string; nazev: string; souradnice: readonly number[] }[] = []): Map<string, MistoMiniMapy> {
   const mista = new Map<string, MistoMiniMapy>();
+  // `mistaNavic`: místa, která v mista.yaml ještě nejsou (dílna společného portrétu s ukázkovými daty, celek 15, K2).
+  const navic = new Map(mistaNavic.map((m) => [m.id, m]));
   for (const [o, m] of osobyMapy.flatMap((o) => o.mista.map((m) => [o, m] as const))) {
-    const misto = mistaPodleId.get(m.misto)!;
+    const misto = mistaPodleId.get(m.misto) ?? navic.get(m.misto);
+    if (!misto) throw new Error(`Místo „${m.misto}“ (${o.id}) není v mista.yaml`);
     const rok = m.rok ?? m.od;
     const koho = osobyMapy.length > 1 ? ` ${o.jmeno2 ?? o.jmeno}` : '';
     // Přibližný rok (priblizne v datech) nese „asi“, stejně jako letopočty života.

@@ -1,0 +1,57 @@
+# Změň jednu věc · společný portrét Abelárda a Héloïsy, kapitola 04 „Poznej sám sebe“.
+# Podklad: docs/podklady/celek-15.md › c, Etika: sluha a pán s mečem („Jakou zlou vůli měl? Chtěl zachránit život.“);
+# hřích je souhlas, ne čin ani přání. Podmínky jsou autorské: každá změní jednu věc, na které Abelárd staví
+# (možnost utéct, přání, omyl). Co Abelárd o sluhovi rozhodl jako soudce, podklady neuvádějí (docs/podklady/k-overeni.md);
+# oddíl proto říká jen, k čemu mu příklad slouží. Pozor pro P8: Páry cesty 11 měly mít sluhu jako situaci (podklady
+# -data.md › Páry); v portrétu už je, Páry ho mají nahradit dnešní situací.
+druh: zmena
+obdobi: 3
+nadtitulek: Myšlenkový pokus
+scena: >-
+  Abelárd vypráví o sluhovi, kterého krutý pán v zuřivosti pronásleduje s taseným mečem, aby ho zabil.
+  Sluha dlouho utíká a vyhýbá se, jak může. Nakonec, donucený a nerad, pána zabije, aby nezemřel sám.
+otazka: Je sluha vinen?
+moznosti:
+  - { id: vinen, text: Je vinen. }
+  - { id: castecne, text: Napůl. }
+  - { id: nevinen, text: Není vinen. }
+podminky:
+  - id: dvere
+    prepinac: Mohl utéct
+    zmena: >-
+      Teď si představ, že sluha stál u otevřených dveří ven. Mohl utéct, a přece se otočil a pána zabil.
+    posun: >-
+      Rozhodl ses jinak, když měl sluha kam utéct. Čin je pořád stejný: zabil pána, který ho chtěl zabít.
+      Co se tedy změnilo, když ne čin?
+    stejne: >-
+      Možnost utéct na tvém soudu nic nezměnila. Rozhoduje pro tebe tedy čin sám, nebo něco, co se nezměnilo?
+  - id: prani
+    prepinac: Přál si pánovu smrt
+    zmena: >-
+      Teď si představ, že všechno proběhlo stejně, jen sluha si už léta potají přál, aby pán zemřel.
+      Sám by mu ale nikdy neublížil.
+    posun: >-
+      Rozhodl ses jinak kvůli přání, které sluha nosil v sobě. Soudíš tedy i to, co si člověk přeje,
+      když podle toho nejedná. Je přání už vina?
+    stejne: >-
+      Tajné přání na tvém soudu nic nezměnilo. Přání tedy podle tebe nikoho vinným nedělá. Co tedy ano?
+  - id: omyl
+    prepinac: Spletl se
+    zmena: >-
+      Teď si představ, že pán sluhu zabít nechtěl. Běžel za ním s mečem, aby ho varoval před zloději.
+      Sluha byl přesvědčený, že jde o život, a zabil ho.
+    posun: >-
+      Rozhodl ses jinak, když se sluha mýlil. Záleží ti tedy na tom, jak věci opravdu byly, ne jen na tom,
+      co sluha věděl. Mohl to vědět?
+    stejne: >-
+      Omyl na tvém soudu nic nezměnil. Sluha jednal podle toho, co věděl. Stačí to vždycky?
+coUdelal:
+  osoba: abelard
+  nadpis: K čemu je příklad Abelárdovi
+  text: >-
+    Abelárd se ptá, jakou zlou vůli sluha měl. Žádnou: chtěl jen zachránit život, a zabít pána nechtěl.
+    Příkladem odděluje vůli od souhlasu.
+
+
+    Přání ani čin podle něj člověka vinným nedělají. Vinu hledá v tom, k čemu člověk dá souhlas.
+zdroje: [abelard-etika, sep-abelard]

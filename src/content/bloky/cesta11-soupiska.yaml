@@ -1,0 +1,42 @@
+# Změň jednu věc · cesta 11, krok 7: nový případ (podklady celek-15-navrh › j, Nový případ a Citlivé místo). Třetí
+# podmínka „někdo, koho máš rád“ je citlivá (student, jehož svědomí jde proti rodičům): bez pole na psaní, celý blok
+# s ukladat: false (nic do deníku), zpětná vazba nehodnotí poslušnost ani vzdor a neptá se na skutečnou rodinu.
+druh: zmena
+obdobi: 3
+nadtitulek: Nový případ
+scena: >-
+  Představ si, že tě trenér před turnajem požádá, abys do soupisky napsal, že je mladšímu spoluhráči patnáct.
+  Je mu čtrnáct a bez něj nemáte dost hráčů.
+otazka: Napíšeš to tam?
+ukladat: false
+moznosti:
+  - { id: napisu, text: Napíšu to. }
+  - { id: at-sam, text: "Řeknu, ať to napíše sám, já to nepodepíšu." }
+  - { id: nenapisu, text: Nenapíšu to a řeknu proč. }
+podminky:
+  - id: cena
+    prepinac: Odmítnutí tě bude stát místo v sestavě
+    zmena: Teď si představ, že trenér dodá, že kdo mu teď nepomůže, ten na turnaji hrát nebude.
+    posun: >-
+      Změnila se jen cena, kterou za odmítnutí zaplatíš. Změnilo se tím i to, co je správné?
+    stejne: >-
+      Cena odmítnutí tvou odpověď nepohnula. Co ji drží, když už tě něco stojí?
+  - id: nesmysl
+    prepinac: Pravidlo ti připadá nesmyslné
+    zmena: >-
+      Teď si představ, že spoluhráč je vyšší a lepší než většina patnáctiletých a pravidlo o věku podle tebe nikoho nechrání.
+    posun: >-
+      Rozhoduje pro tebe, jestli má pravidlo smysl. Kdo ale smí posoudit, které pravidlo platí a které ne?
+    stejne: >-
+      Ani to, jestli má pravidlo smysl, tvou odpověď nezměnilo. Na čem tedy stojí?
+  - id: blizky
+    prepinac: Žádá to někdo, koho máš rád
+    zmena: >-
+      Teď si představ, že to po tobě nechce trenér, ale někdo z tvých nejbližších, komu věříš a kdo to myslí dobře.
+    posun: >-
+      Když o něco žádá člověk, kterému věříš, váží jeho slovo víc. I jeho se ale smíš zeptat proč, a podle Tomáše máš.
+      Co bys od něj potřeboval slyšet? A co bys nenapsal, ani kdyby to chtěl on?
+    stejne: >-
+      Ani to, kdo o to žádá, tvou odpověď nezměnilo. Podle čeho ses rozhodoval: podle toho, kdo to chce, nebo podle toho,
+      co v soupisce bude stát?
+zdroje: [tomas-summa-i-ii-19, abelard-etika]

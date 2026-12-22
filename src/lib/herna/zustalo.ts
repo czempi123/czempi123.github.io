@@ -78,12 +78,12 @@ export const NAZVY_DRUHU: Record<DruhZustalo, string> = {
   kresba: 'Obraz a otázka',
 };
 
-/** Texty kvízu pro studenta na jednom místě (denik-v2, T; skill atlas-psani). Úvod oddílu je v TVOJE_ANTIKA. */
+/** Texty kvízu pro studenta na jednom místě (denik-v2, T; skill atlas-psani). Úvod oddílu a `malo` období jsou v TVOJE_OBDOBI. */
 export const TEXTY_ZUSTALO = {
   zadaniPojmu: 'Který pojem v tom poznáš?',
   zadaniKresby: 'Ke které velké otázce ta kresba patří?',
   /** pod čtyři otázky: místo kola věta a odkaz do první nedokončené cesty */
-  malo: 'Otázky se tu ptají jen na to, co už z antiky znáš. Zatím by jich bylo málo.',
+  malo: 'Otázky se tu ptají jen na to, co už znáš. Zatím by jich bylo málo.',
   pozvanka: 'Projdi cestu',
   dalsi: 'Další otázka',
   konec: 'Konec kola',

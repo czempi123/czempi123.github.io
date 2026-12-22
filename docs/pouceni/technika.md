@@ -194,3 +194,4 @@ Co se nepovedlo v kódu, testech, skriptech a nástrojích: rozvržení a pohyb,
 - Kresba s věcmi na klepnutí má plátno z HTML (`platno` v `Kresba.svelte`) a houpající se prvek se v Playwrightu klepe s `force` (→ `skills/atlas-komponenta/references/vzor-komponenty.md`, `skills/atlas-komponenta/references/pasti-testu.md`).
 - Prvek kreslený nad bodem mapy se zkouší na nejsevernější zastávce na 390 px (→ `skills/atlas-komponenta/references/kontrolni-seznam.md`).
 - „al-“ a jméno se nespojují znakem U+2060: Pagefind by stránku podle „Ghazálí“ nenašel (celek 14, O) (→ `skills/atlas-komponenta/references/caste-pasti.md`).
+- Prvek s `container-type: inline-size` ve flexu potřebuje vlastní šířku, jinak se smrskne na nulu (celek 15, R; → `skills/atlas-komponenta/references/pasti-stylu.md`).

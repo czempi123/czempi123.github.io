@@ -68,9 +68,11 @@ test('žádný odkaz v Době a lidech nevede na stránku, na které je, a každ�
     const hrefs = await page.locator('.doba a.jmeno-odkaz').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
     if (BEZ_VZTAHU.includes(profil)) expect(hrefs.length, profil).toBe(0);
     else expect(hrefs.length, profil).toBeGreaterThan(0);
+    // Osoba ze společného portrétu má adresu s kotvou své karty (/osobnost/abelard-a-heloisa/#abelard): porovnává se bez ní.
     for (const h of hrefs) {
-      expect(STRANKY, `${profil} → ${h}`).toContain(h);
-      expect(h, profil).not.toBe(profil);
+      const bezKotvy = h!.split('#')[0];
+      expect(STRANKY, `${profil} → ${h}`).toContain(bezKotvy);
+      expect(bezKotvy, profil).not.toBe(profil);
     }
   }
 });

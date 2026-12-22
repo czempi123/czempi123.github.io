@@ -136,11 +136,19 @@ describe('data antiky', () => {
     expect(soud.moznosti.map((m) => m.id)).not.toContain('v-nasi-moci');
   });
   it('hlas, u kterého citát mluví o jiné části myšlenky, má vysvětlení z citátu odpovědi nebo z myšlenky', () => {
-    expect(k.otazky.find((x) => x.id === 'hlas:co-je-skutecne:parmenides')!.vysvetleni).toMatch(/^„Proto je jen jménem všechno/);
+    expect(k.otazky.find((x) => x.id === 'hlas:co-je-skutecne:parmenides')!.vysvetleni).toMatch(/^Parmenidés psal ve verších .+ „Proto je jen jménem všechno/);
     expect(k.otazky.find((x) => x.id === 'hlas:kdo-vlastne-jsem:marcus-aurelius')!.vysvetleni).toMatch(/mínění o sobě si cení méně než cizího\.$/);
   });
+  it('hlas s citátem vysvětlí odpověď důvodem a citát nechá jako doplněk', () => {
+    const hlasy = [...k.otazky, ...katalogZustalo([3]).otazky].filter((x) => x.druh === 'hlas');
+    expect(hlasy.find((x) => x.id === 'hlas:jak-zit:seneca')!.vysvetleni).toMatch(/^Pro stoika Seneku je jediným dobrem ctnost\..+ „U moudrého slouží bohatství jemu/);
+    expect(hlasy.find((x) => x.id === 'hlas:je-buh:maimonides')!.vysvetleni).toMatch(/^Maimonides nabídl .+ Proto radil: „Lepší je mlčet\.“ \(Maimonides, /);
+    // samotný citát zůstane jen tam, kde myšlenka hlasu bez stránky otázky nedává smysl
+    const jenCitat = hlasy.filter((x) => x.vysvetleni.startsWith('„')).map((x) => x.id);
+    expect(jenCitat.length).toBeLessThan(hlasy.length / 5);
+  });
   it('blízké hlasy: seznam platí a blízká odpověď není v otázce ani jednoho z nich', () => {
-    expect(Object.keys(BLIZKE_HLASY).sort()).toEqual(['jsem-svobodny:aristoteles', 'kdo-vlastne-jsem:platon', 'ma-zivot-smysl:seneca']);
+    expect(Object.keys(BLIZKE_HLASY).sort()).toEqual(['je-buh:tomas-akvinsky', 'jsem-svobodny:aristoteles', 'kdo-vlastne-jsem:platon', 'ma-zivot-smysl:seneca']);
     for (const [klic, blizke] of Object.entries(BLIZKE_HLASY)) {
       const [slug, osoba] = klic.split(':');
       const ot = v.otazky.find((x) => x.slug === slug);

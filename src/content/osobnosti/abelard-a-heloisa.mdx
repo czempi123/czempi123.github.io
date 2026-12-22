@@ -1,0 +1,297 @@
+---
+osoba: abelard
+dalsi: [heloisa]
+rovnocenni: true
+obrazek: abelard-heloisa-ruze
+nadtitulek: Logik z Paříže a abatyše z Paraclet · společný portrét
+titulek: Abelárd a Héloïsa
+pointa: Záleží na tom, s jakým srdcem.
+myslenka: O vině nerozhoduje čin, ale srdce, se kterým ho člověk dělá; Héloïsa to napsala dřív než Abelárd a soudila tak i sebe.
+citat: heloisa-srdce
+kapitoly:
+  - cislo: "01"
+    kotva: utrapy
+    nazev: Příběh mých útrap
+    stav: hotovo
+    od: abelard
+    adresat: příteli
+    misto: pariz
+    rok: 1117
+    priblizne: true
+  - cislo: "02"
+    kotva: laska
+    nazev: Láska nad manželství
+    stav: hotovo
+    od: heloisa
+    komu: abelard
+  - cislo: "03"
+    kotva: pokrytec
+    nazev: Chválí mě jako cudnou
+    stav: hotovo
+    od: heloisa
+    komu: abelard
+  - cislo: "04"
+    kotva: souhlas
+    nazev: Poznej sám sebe
+    stav: hotovo
+    od: abelard
+    adresat: tomu, kdo chce poznat sám sebe
+  - cislo: "05"
+    kotva: ano-a-ne
+    nazev: Ano a ne
+    stav: hotovo
+    od: abelard
+    adresat: čtenáři
+    misto: cluny
+    rok: 1141
+    priblizne: true
+  - cislo: "06"
+    kotva: paraclet
+    nazev: Otázky abatyše
+    stav: hotovo
+    od: heloisa
+    komu: abelard
+    misto: paraclet
+    rok: 1142
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { Volba, Odkryj, ZmenJednuVec } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+Do kláštera Paraclet v Champagni kdosi přinesl opis dlouhého dopisu. Napsal ho Petr Abelárd, nejslavnější učitel Paříže, jednomu příteli pro útěchu. Abatyše Héloïsa v něm četla svůj vlastní život.
+
+Před lety ji Abelárd učil v domě jejího strýce. Měli spolu syna a tajně se vzali. Pak odešel každý do jiného kláštera. Teď mu po letech odepsala.
+
+V dopisech, které si potom vyměnili, se oba ptají na totéž. Za co je člověk vinen: za to, co udělal, nebo za to, s jakým srdcem to udělal? Héloïsa odpověděla jako první:
+
+</div>
+
+<div class="ctenarsky"><Citat id="heloisa-srdce" velky /></div>
+
+<div class="ctenarsky">
+
+Abelárd tu myšlenku později rozvinul v celé knize. Héloïsa ji ale nejdřív obrátila proti sobě.
+
+</div>
+
+<Kapitola cislo="01" kotva="utrapy" nazev="Příběh mých útrap" od="abelard" adresat="příteli">
+  <Fragment slot="titulek">Meč nechal <em>bratrům.</em></Fragment>
+
+Dopis začíná radou příteli, kterého potkalo neštěstí. Ať porovná svá trápení s Abelárdovými, a uvidí, že jsou malá. Pomůže to?
+
+<Volba id="abelard-utecha" />
+
+Abelárd věřil, že příklad zmůže víc než povzbuzování:
+
+<Citat id="abelard-priklady" />
+
+A tak vypráví. Narodil se v Le Pallet u Nantes jako nejstarší syn rytíře. Čekal ho meč a otcovo dědictví. Vybral si jinou zbraň:
+
+<Citat id="abelard-mec" />
+
+Do Paříže přišel bojovat argumenty. Podle vlastního vyprávění tam v debatě porazil svého učitele. Brzy učil sám, u katedrály Notre-Dame, a studentů u něj rychle přibývalo.
+
+V Paříži žila u strýce, kanovníka Fulberta, mladá Héloïsa. Abelárd o ní píše:
+
+<Citat id="abelard-nejznamejsi" />
+
+Fulbert ho vzal do domu, aby neteř učil. Učitel byl slavný a o hodně starší, žačka mladá a v domě, kde rozhodoval strýc. Abelárd sám přiznává, že ji chtěl svést a byl si jistý, že to půjde snadno.
+
+Narodil se jim syn Astrolábius. Abelárd nabídl Fulbertovi, že si Héloïsu vezme, jen potají, aby neutrpěla jeho pověst. Héloïsa mu sňatek rozmlouvala. Vzali se přesto. Fulbert se cítil podvedený a jeho lidé Abelárda zmrzačili.
+
+Abelárd vstoupil do kláštera Saint-Denis. Héloïsa na jeho příkaz do kláštera v Argenteuil, kde vyrůstala.
+
+*Zatím vypráví jen on. Jak by ten příběh zněl, kdyby ho psala ona?*
+</Kapitola>
+
+<Kapitola cislo="02" kotva="laska" nazev="Láska nad manželství" od="heloisa" komu="abelard">
+  <Fragment slot="titulek">Chtěla jsem tebe, ne <em>tvoje.</em></Fragment>
+
+Héloïsa dopis četla a staré rány se jí otevřely. Odepsala. V záhlaví ho nazvala svým pánem, nebo spíš otcem, a manželem, nebo spíš bratrem.
+
+Abelárd v dopise vypráví, jak mu sňatek rozmlouvala. Héloïsa dodává, co vynechal: lásku stavěla nad manželství a svobodu nad pouto. A připomíná mu proč:
+
+<Citat id="heloisa-tebe-ne-tvoje" />
+
+Kdyby si ji prý chtěl vzít sám císař a dal jí celý svět, raději by se jmenovala Abelárdovou milenkou než jeho císařovnou. Proč tolik trvá na tom, že nechtěla nic jeho? Protože tam vede hranici mezi láskou a obchodem:
+
+<Citat id="heloisa-mzda" />
+
+<Odkryj
+  id="heloisa-mzda-nebo-vdek"
+  otazka="Vymysli situaci, ve které někdo udělá druhému dobrou věc, a přece by mu podle Héloïsy patřila mzda, ne vděk."
+  tlacitko="Porovnat s Héloïsou"
+  filozof="heloisa"
+  modelove={[
+    { text: 'Spolužák mi pomůže s úkolem, protože ví, že mám auto a příští týden ho můžu svézt.', komentar: 'Pomoc je skutečná a úkol je hotový. Co ale chtěl: tebe, nebo tvoje auto? A jak bys to poznal, kdyby auto nebylo?' },
+    { text: 'Někdo dá velký dar na charitu, aby o tom psaly noviny.', komentar: 'Navenek dobrý skutek, uvnitř obchod: peníze za pověst. Héloïsa by řekla, že svou odměnu už dostal. Komu ale vadí, že charita peníze má?' },
+    { text: 'Brácha mi půjčí mobil, ale jen když za něj vynesu koš.', komentar: 'Tady se nikdo netváří, že dává zadarmo. Je to poctivý obchod. Héloïse vadilo něco jiného: když se obchod tváří jako láska. Je tvoje situace taková?' },
+  ]}
+  sebekontrola={[
+    'V mé situaci dělá ten člověk navenek totéž co ten, kdo to myslí upřímně.',
+    'Ukázal jsem, co by ten člověk chtěl místo druhého.',
+  ]}
+>
+
+Héloïsa mluví o nevěstě, která si vybere bohatšího. Navenek dělá totéž co každá jiná nevěsta: vdává se. Rozdíl je jen uvnitř, v tom, co chce. Kdo chce věci, nechce člověka, a dostal, co si koupil. Vděk mu nepatří.
+
+Přečti si svou situaci znovu. Je i v ní rozdíl jen uvnitř?
+
+</Odkryj>
+
+Potom napsala větu, kterou jsi četl na začátku: vina není v tom, co se stalo, ale v tom, s jakým srdcem to člověk udělal. Napsala ji dřív, než Abelárd sepsal svou Etiku.
+
+*Poznáš na druhých, jestli chtějí tebe, nebo to, co máš?*
+</Kapitola>
+
+<Kapitola cislo="03" kotva="pokrytec" nazev="Chválí mě jako cudnou" od="heloisa" komu="abelard">
+  <Fragment slot="titulek">Chválí mě ti, kdo mě <em>nevidí.</em></Fragment>
+
+Héloïsa je abatyší. Sestry ji poslouchají a lidé ji mají za vzor zbožné ženy. Ve druhém dopise Abelárdovi svěřuje, co o ní nikdo jiný neví: mládí a vzpomínky na rozkoš v ní pořád probouzejí touhu.
+
+Navenek přitom žije bez chyby. Jak má vzít chválu, o které ví, že neodpovídá tomu, co je uvnitř?
+
+<Volba id="heloisa-pochvala" />
+
+Héloïsa napsala Abelárdovi, jak se soudí sama:
+
+<Citat id="heloisa-cudna" />
+
+Abelárd učil, že touha ještě hřích není, hříchem je teprve souhlas. Héloïsa se tím neutěšuje. Soudí se podle srdce, a právě proto chválu za čistý život nebere.
+
+*Je taková přísnost k sobě poctivost? Nebo jen jiný druh pýchy?*
+</Kapitola>
+
+<Kapitola cislo="04" kotva="souhlas" nazev="Poznej sám sebe" od="abelard" adresat="tomu, kdo chce poznat sám sebe">
+  <Fragment slot="titulek">Vina je v <em>souhlasu.</em></Fragment>
+
+Později napsal Abelárd knihu o etice a dal jí jméno podle starého nápisu z Delf: Poznej sám sebe. Ptá se v ní na totéž co Héloïsa v dopisech. Kde je vina? Odpovídá příkladem, ve kterém jde o život.
+
+<ZmenJednuVec id="abelard-sluha" />
+
+Sluha zabít nechtěl. Přesto k tomu dal souhlas. A právě v souhlasu Abelárd hledá hřích, ne v přání a ne v činu:
+
+<Citat id="abelard-souhlas" />
+
+Kdo v Boha nevěří, může tu větu číst i takhle: vina je v tom, že jdeš proti tomu, co sám považuješ za správné. Abelárd z toho vyvodil, že kdo jedná podle svědomí, nehřeší, ani když udělá něco zlého. Kam ho ta myšlenka dovedla, ukáže soud v Sens.
+
+*Jak ale poznáš, že se tvoje svědomí nemýlí?*
+
+Jak mu o sto let později odpověděl Tomáš Akvinský, najdeš ve Sporu cesty [Smím neposlechnout, když mi to zakazuje svědomí?](/cesta/smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi/4/)
+</Kapitola>
+
+<Kapitola cislo="05" kotva="ano-a-ne" nazev="Ano a ne" od="abelard" adresat="čtenáři">
+  <Fragment slot="titulek">Kniha, která se pře <em>sama se sebou.</em></Fragment>
+
+Abelárd sesbíral výroky církevních otců, které si navzájem odporují, a postavil je vedle sebe. Knize dal název Ano a ne. Rozpory nerozhodl. V předmluvě radí čtenáři, jak je rozplést sám.
+
+<Odkryj
+  id="abelard-ano-a-ne"
+  otazka="Dvě přísloví si odporují: „Dvakrát měř, jednou řež.“ a „Kuj železo, dokud je žhavé.“ Najdi způsob, jak můžou platit obě."
+  tlacitko="Porovnat s Abelárdem"
+  filozof="abelard"
+  modelove={[
+    { text: 'Každé platí jindy. U řezání se počká, u kování ne, protože železo vychladne.', komentar: 'Rozpor zmizel, když ses podíval, kdy která rada platí. Abelárd radí totéž: co je jednou dovoleno, je jindy zakázané. Umíš říct, podle čeho se pozná, která chvíle nastala?' },
+    { text: 'Obě říkají „jednej správně“, jen jedna myslí opatrnost a druhá odvahu.', komentar: 'Hledáš, co mají společného. Abelárd by se ale ptal, jestli stejná slova neznamenají u každého něco jiného. Znamená „správně“ v obou totéž?' },
+    { text: 'Jedno z nich prostě neplatí. Kdo moc měří, nic neudělá.', komentar: 'Rozhodl ses pro jednu stranu. Abelárd tohle dovoluje, ale až nakonec, když ostatní cesty selžou. Zkusil jsi předtím najít situaci, kde platí i to druhé?' },
+  ]}
+  sebekontrola={[
+    'Nevybral jsem si rovnou jedno přísloví, ale hledal, kdy platí každé.',
+    'Umím říct, podle čeho poznám, které z nich se hodí teď.',
+  ]}
+>
+
+Abelárd radí čtenáři, aby se nejdřív ptal: není ten text podvržený nebo špatně opsaný? Neodvolal to autor později sám? Nemluví za někoho jiného? Neznamená totéž slovo u každého něco jiného? Neplatilo jedno pravidlo jindy než druhé?
+
+Teprve když nic z toho nepomůže, má čtenář dát přednost silnějšímu svědectví.
+
+</Odkryj>
+
+Proč dávat studentům do ruky rozpory? Abelárd odpovídá v předmluvě:
+
+<Citat id="abelard-pochybovani" />
+
+Ne každému se to líbilo. Už v Soissons musel Abelárd vlastní knihu o Trojici hodit do ohně, aniž ji s ním kdo probral.
+
+O dvacet let později jel do Sens, kde se měl utkat v debatě s opatem Bernardem z Clairvaux. Místo debaty našel soud. Odmítl odpovídat a odvolal se k papeži. Koncil odsoudil devatenáct vět z jeho knih. Mezi nimi i tu, že nehřešili ti, kdo z nevědomosti ukřižovali Krista.
+
+Papež ho odsoudil k mlčení. Zpráva ho zastihla v Cluny, kde ho přijal opat Petr Ctihodný.
+
+*Bylo odmítnout odpovídat zbabělé, nebo moudré?*
+</Kapitola>
+
+<Kapitola cislo="06" kotva="paraclet" nazev="Otázky abatyše" od="heloisa" komu="abelard">
+  <Fragment slot="titulek">Poslední slovo má <em>ona.</em></Fragment>
+
+Paraclet postavil kdysi Abelárd se svými studenty v pustině a pojmenoval ho po Duchu Utěšiteli. Když Héloïsu a její sestry vyhnali z Argenteuil, dal jim ho. Héloïsa v něm byla abatyší až do smrti.
+
+V dalších dopisech už nepsala o lásce. Prosila Abelárda, aby pro její sestry sepsal řeholi pro ženy. Posílala mu otázky k Písmu a on na ně odpovídal. Žačka z Fulbertova domu se teď ptala jako ten, kdo vede druhé.
+
+Abelárd zemřel roku 1142 v převorství Saint-Marcel u Chalonu. Pohřbili ho v Paraclet. Héloïsa ho přežila o dvaadvacet let. Dnes mají společný hrob na pařížském hřbitově Père-Lachaise.
+
+<MojeStanovisko client:visible id="abelard-heloisa-ci-pribeh" otazka="Jejich příběh se často vypráví jako příběh lásky slavného učitele. Čí je to podle tebe příběh: jeho, její, nebo obou? A co by se změnilo, kdyby ho vyprávěla jen ona?" odkaz="/osobnost/abelard-a-heloisa/#paraclet" />
+</Kapitola>
+
+<DobaALide osoba={props.osoba} dalsi={props.dalsi} rovnocenni={props.rovnocenni}>
+
+Abelárd se narodil v Le Pallet u Nantes, Héloïsa asi o dvacet let později a vyrůstala v klášteře v Argenteuil. Potkali se v Paříži. Abelárd zemřel v Saint-Marcel u Chalonu, Héloïsa jako abatyše v Paraclet.
+
+</DobaALide>
+
+<Myslenky titulek="Dvě velké myšlenky">
+  <Myslenka cislo={1} disciplina="Etika · Abelárd">
+    <Fragment slot="titulek">Nesuď podle toho, jak to <em>dopadlo.</em></Fragment>
+
+Dva lidé chtějí postavit útulek pro chudé a oba na něj mají peníze. Jednoho cestou okradou, druhý útulek postaví. Je ten druhý lepší člověk?
+
+Abelárd odpovídá, že ne. Kdo by to tvrdil, musel by říct, že čím je člověk bohatší, tím lepší může být. A to je podle něj vrchol šílenství. O člověku rozhoduje úmysl, se kterým jedná, a souhlas, který dá. Výsledek často řídí náhoda.
+
+Jenže kam až to platí? I pro toho, kdo ublíží a je přesvědčený, že koná dobro? Abelárd sám dodává, že dobrý úmysl musí opravdu být dobrý, ne se jen dobrý zdát. Kdo ale pozná rozdíl, když se dívá jen do vlastního srdce?
+
+*Kdo ti ublíží z přesvědčení, že je to správné, je vinen méně než ten, kdo ví, že dělá zle? A co dluží tobě?*
+
+<MojeStanovisko client:visible id="abelard-vysledek-nebo-umysl" otazka="Máš soudit lidi podle toho, co chtěli, nebo podle toho, co udělali? Vzpomeň si na situaci, kde by se ty dva soudy rozešly." odkaz="/osobnost/abelard-a-heloisa/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Etika · Héloïsa">
+    <Fragment slot="titulek">Kdo chce věci, nechce <em>člověka.</em></Fragment>
+
+Nevěsta, která miluje, a nevěsta, která si bere majetek, dělají navenek totéž. Obě stojí v kostele a obě řeknou ano. Podle Héloïsy je mezi nimi rozdíl jako mezi vděkem a mzdou. Ten rozdíl ale není vidět.
+
+Jak ho tedy poznat? Lidé o Héloïse dlouho nevěděli, co ji k Abelárdovi vedlo. Ona sama odpovídá, že to ukázal konec:
+
+<Citat id="heloisa-konec-ukaze" />
+
+Na jeho příkaz odešla do kláštera a zřekla se všeho, co s ním měla. Srdce podle ní vyjde najevo, když něco stojí.
+
+Je to ale spolehlivý důkaz? I ten, kdo vydrží, to může dělat ze vzdoru nebo z hrdosti. A sama Héloïsa ve druhém dopise píše, že navenek žije čistě, a uvnitř ne.
+
+<MojeStanovisko client:visible id="heloisa-veci-nebo-clovek" otazka="Podle čeho poznáš, že tě má někdo rád kvůli tobě, a ne kvůli tomu, co máš nebo umíš? Stačí čekat, jak to dopadne, jako Héloïsa?" odkaz="/osobnost/abelard-a-heloisa/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="abelard-heloisa-s-jakym-srdcem" nazev="S jakým srdcem" odkaz="/osobnost/abelard-a-heloisa/#zkus-to-zit">
+
+Každý večer tohoto týdne si vyber jednu věc, kterou jsi ten den udělal pro někoho jiného. Zeptej se, s jakým srdcem jsi ji udělal: kvůli němu, kvůli sobě, nebo kvůli tomu, kdo se díval. Nesuď se podle toho, jak to dopadlo. Na konci týdne si zapiš, co tě na tom překvapilo.
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/cesta/smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi/', nadtitulek: 'Cesta', text: 'Smím neposlechnout, když mi to zakazuje svědomí?' },
+  { href: '/otazka/co-je-spravne/', nadtitulek: 'Velká otázka 2', text: 'Co je správné a co dlužím druhým?' },
+  { href: '/osobnost/hus/', nadtitulek: 'Profil', text: 'Jan Hus: další, koho soudil koncil' },
+  { href: '/osobnost/tomas-akvinsky/', nadtitulek: 'Portrét', text: 'Tomáš Akvinský: co když se svědomí mýlí' },
+  { href: '/osobnost/augustin/', nadtitulek: 'Portrét', text: 'Augustin: autorita, kterou Abelárd v Etice cituje' },
+  { href: '/osobnost/krates-a-hipparchia/', nadtitulek: 'Společný profil', text: 'Kratés a Hipparchia: dvojice, která si vybrala jiný život' },
+  { href: '/nabozenstvi/krestanstvi/', nadtitulek: 'Náboženství', text: 'Křesťanství' },
+  { href: '/obdobi/stredovek/', nadtitulek: 'Období 3', text: 'Středověk' },
+]} />

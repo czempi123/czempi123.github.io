@@ -5,7 +5,7 @@ import { popisStran } from '../../src/lib/strany';
 import type { Denik } from '../../src/lib/denik';
 import {
   kapitolyDeniku, otevreneKapitoly, rozeberStavKapitol, adresaStranky, KAPITOLA_NAPRIC, NAZEV_NAPRIC,
-  type PodkladyKapitol, type MapaStranek,
+  type PodkladyKapitol, type MapaStranek, konceVDeniku
 } from '../../src/lib/zapisnik';
 
 const prazdny = (cast: Partial<Denik> = {}): Denik => ({ verze: 1, zapisy: [], vyzvy: [], navstivene: [], bloky: {}, aktivita: [], cesty: {}, ...cast });
@@ -166,5 +166,16 @@ describe('zapamatovaný stav kapitol', () => {
     expect(rozeberStavKapitol({ otevrene: 'obdobi-1', kdy: cas(1) })).toBeNull();
     expect(rozeberStavKapitol({ otevrene: ['obdobi-1', 3], kdy: cas(1), pohled: 'abeceda' })).toEqual({ otevrene: ['obdobi-1'], kdy: cas(1) });
     expect(rozeberStavKapitol({ otevrene: [], kdy: cas(1), pohled: 'data' })).toEqual({ otevrene: [], kdy: cas(1), pohled: 'data' });
+  });
+});
+
+describe('deníky na konci období', () => {
+  const KONCE = [{ obdobi: [1, 2] }, { obdobi: [3] }];
+  it('jen deník období, ze kterého student něco má, na konci jeho poslední kapitoly', () => {
+    expect(konceVDeniku(kapitolyDeniku(dveObdobi(), PODKLADY), KONCE)).toEqual([{ konec: KONCE[0], klic: 'obdobi-2' }]);
+  });
+  it('bez kapitoly některého z období zůstane první deník pod kapitolami; bez deníků nic', () => {
+    expect(konceVDeniku([], KONCE)).toEqual([{ konec: KONCE[0] }]);
+    expect(konceVDeniku(kapitolyDeniku(dveObdobi(), PODKLADY), [])).toEqual([]);
   });
 });

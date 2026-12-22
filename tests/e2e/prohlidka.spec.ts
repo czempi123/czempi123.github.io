@@ -22,6 +22,7 @@ const STRANKY: { cesta: string; nazev: string; nadpis: RegExp; preskocit?: strin
   { cesta: '/osobnost/hildegarda/', nazev: 'hildegarda', nadpis: /Hildegarda z Bingenu/ },
   { cesta: '/osobnost/anselm/', nazev: 'anselm', nadpis: /Anselm z Canterbury/ },
   { cesta: '/osobnost/ockham/', nazev: 'ockham', nadpis: /Vilém Ockham/ },
+  { cesta: '/osobnost/hus/', nazev: 'hus', nadpis: /Jan Hus/ },
   { cesta: '/osobnost/tomas-akvinsky/', nazev: 'tomas-akvinsky', nadpis: /Tomáš Akvinský/ },
   { cesta: '/osobnost/avicenna/', nazev: 'avicenna', nadpis: /Avicenna/ },
   { cesta: '/osobnost/averroes/', nazev: 'averroes', nadpis: /Averroes/ },
@@ -34,6 +35,7 @@ const STRANKY: { cesta: string; nazev: string; nadpis: RegExp; preskocit?: strin
   { cesta: '/osobnost/herakleitos/', nazev: 'herakleitos', nadpis: /Hérakleitos/ },
   { cesta: '/osobnost/parmenides/', nazev: 'parmenides', nadpis: /Parmenidés/ },
   { cesta: '/osobnost/krates-a-hipparchia/', nazev: 'krates-a-hipparchia', nadpis: /Kratés a Hipparchia/ },
+  { cesta: '/osobnost/abelard-a-heloisa/', nazev: 'abelard-a-heloisa', nadpis: /Abelárd a Héloïsa/ },
   { cesta: '/mapa/', nazev: 'mapa', nadpis: /Mapa a čas/ },
   { cesta: '/otazky/', nazev: 'otazky', nadpis: /Deset velkých otázek/ },
   { cesta: '/otazka/jak-poznam-pravdu/', nazev: 'otazka-7', nadpis: /Jak poznám, co je pravda\?/, preskocit: 'otazka-jak-poznam-pravdu' },
@@ -52,6 +54,7 @@ const STRANKY: { cesta: string; nazev: string; nadpis: RegExp; preskocit?: strin
   { cesta: '/cesta/staci-vedet-co-je-spravne/', nazev: 'cesta-4', nadpis: /Stačí vědět, co je správné\?/ },
   { cesta: '/cesta/proc-se-bat-smrti/', nazev: 'cesta-8', nadpis: /Proč se bát smrti\?/ },
   { cesta: '/cesta/jsem-porad-tentyz-kdyz-se-menim/', nazev: 'cesta-2', nadpis: /Jsem pořád tentýž, když se měním\?/ },
+  { cesta: '/denik/stredovek/', nazev: 'tvoje-stredovek', nadpis: /Tvoje středověk/ },
   { cesta: '/tyden/stoicky/', nazev: 'tyden-stoicky', nadpis: /Stoický týden/ },
 ];
 const SIRKY = [

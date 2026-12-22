@@ -1,0 +1,14 @@
+---
+// Dva životy rovnocenné dvojice (společný portrét, celek 15, K2): oba pruhy jedné dvojice na jedné ose, společná léta
+// šrafou a věta z časové logiky mapy („Žili současně 42 let“). Bez nabídky jiného člověka, a proto bez hydratace:
+// ostrov DvaZivoty se vykreslí jen na serveru. Pořadí je časové (poradiDvojice), ne podle `osoba` a `dalsi`.
+// Použití: <DvaZivotyDvojice osoby={[abelard, heloisa]} /> (v DobaALide.astro s `rovnocenni`, v dílně)
+import Ostrov from '../ostrovy/DvaZivoty.svelte';
+import type { TOsoba } from '../../lib/schema';
+import { vytahZivota } from '../../lib/dva-zivoty-data';
+import { poradiDvojice } from '../../lib/dvojice-portret';
+
+interface Props { osoby: TOsoba[] }
+const [a, b] = poradiDvojice(Astro.props.osoby);
+---
+<Ostrov id="dva-zivoty" a={vytahZivota(a)} b={vytahZivota(b)} skupiny={[]} />

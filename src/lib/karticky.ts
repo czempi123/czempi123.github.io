@@ -25,6 +25,8 @@ export interface PojemKarticky {
 /** Otázka Co ti zůstalo? jen s tím, co kartička potřebuje (celý katalog kvízu má 77 kB). */
 export interface OtazkaKarticky {
   id: string;
+  /** barva kartičky: období deníku, ze kterého otázka je */
+  obdobi?: number;
   /** index do `podnety` (hlasy téže otázky mají jeden případ) */
   podnet: number;
   zadani: string;
@@ -40,7 +42,7 @@ export interface DataKarticek {
   pojmy: Record<string, PojemKarticky>;
   zustalo: Record<string, OtazkaKarticky>;
   podnety: string[];
-  /** barva kartiček Co ti zůstalo? (období stránky Tvoje antika) */
+  /** barva kartiček Co ti zůstalo?, když ji otázka sama nemá */
   obdobiZustalo?: number;
 }
 
@@ -209,7 +211,7 @@ export function obsahKarticky(
   const o = data.zustalo[k.ref];
   if (!o) return null;
   return {
-    ...zaklad, obdobi: data.obdobiZustalo,
+    ...zaklad, obdobi: o.obdobi ?? data.obdobiZustalo,
     lic: { ...(o.obraz ? { obraz: o.obraz } : {}), odstavce: (data.podnety[o.podnet] ?? '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean), otazka: o.zadani },
     rub: { odpoved: o.spravna, odstavce: [o.vysvetleni], zpet: o.zpet },
   };

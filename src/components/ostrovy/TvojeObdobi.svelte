@@ -1,27 +1,28 @@
 <script lang="ts">
-  // Tvoje antika: deník na konci období. Po velkých otázkách studentova vlastní odpověď (Na začátku × Teď, Teď jde
-  // přepsat), pravidla z cest a pod nimi myslitelé, kteří to viděli podobně, s důvodem z jejich vlastní odpovědi.
+  // Tvoje antika, Tvoje středověk: deník na konci období. Po velkých otázkách studentova vlastní odpověď (Na začátku × Teď, Teď jde
+  // přepsat), závěry cest (pravidlo, věta, dopis…) a pod nimi myslitelé, kteří to viděli podobně, s důvodem z jejich vlastní odpovědi.
   // Jen z toho, co student v atlasu udělal (src/lib/tvoje-obdobi.ts); nic se nepočítá, nic se neodesílá.
   // Přehled se složí jednou při otevření stránky: když student smaže odpověď Teď, otázka mu pod rukama nezmizí.
-  // Použití (src/pages/denik/antika.astro): <TvojeObdobi client:load katalog={katalog} obdobi={2} prvniCesta={…} />
+  // Použití (src/components/denik/StrankaObdobiDeniku.astro):
+  // <TvojeObdobi client:load katalog={katalog} obdobi={2} prazdny={texty.prazdny} prvniCesta={…} />
   import { onMount } from 'svelte';
   import { nacti } from '../../lib/denik';
   import { klicOtazky } from '../../lib/otazky';
-  import { prehledObdobi, NEJBLIZ, TVOJE_ANTIKA, type Blizky, type KatalogObdobi, type OtazkaPrehledu } from '../../lib/tvoje-obdobi';
+  import { prehledObdobi, NEJBLIZ, VETA_NEJBLIZ, nadpisZaveru, type Blizky, type KatalogObdobi, type OtazkaPrehledu } from '../../lib/tvoje-obdobi';
   import MojeStanovisko from './MojeStanovisko.svelte';
   import RazitkoCloveka from '../ui/RazitkoCloveka.svelte';
   import { nezlomitelne } from '../../lib/sazba.js';
-
-  const PRAZDNY = nezlomitelne('Zatím tu nic není. Až v některé cestě antiky zvolíš odpověď nebo napíšeš svoje pravidlo, objeví se tady i s filozofy, kteří to viděli podobně.');
 
   interface Props {
     katalog: KatalogObdobi;
     /** barva období */
     obdobi: number;
+    /** věta místo přehledu, když student z období nic nemá (TextyObdobi › prazdny) */
+    prazdny: string;
     /** kam vést studenta, který zatím nic nemá */
     prvniCesta?: { nazev: string; adresa: string };
   }
-  let { katalog, obdobi, prvniCesta }: Props = $props();
+  let { katalog, obdobi, prazdny, prvniCesta }: Props = $props();
 
   let prehled = $state<OtazkaPrehledu[] | null>(null);
   onMount(() => {
@@ -34,7 +35,7 @@
 {#if prehled}
   {#if prehled.length === 0}
     <div class="prazdny">
-      <p>{PRAZDNY}</p>
+      <p>{nezlomitelne(prazdny)}</p>
       {#if prvniCesta}<p class="t-ovladani"><a class="cin" href={prvniCesta.adresa}>Začít cestou {prvniCesta.nazev}</a></p>{/if}
     </div>
   {:else}
@@ -64,7 +65,7 @@
         </div>
 
         {#if o.pravidla.length}
-          <h3 class="t-h3 podnadpis">{o.pravidla.length === 1 ? 'Tvoje pravidlo z cesty' : 'Tvoje pravidla z cest'}</h3>
+          <h3 class="t-h3 podnadpis">{nadpisZaveru(o.pravidla)}</h3>
           <ul class="seznam pravidla">
             {#each o.pravidla as p (p.adresa)}
               <li>
@@ -81,7 +82,7 @@
             <span class="paska paska--mala paska--nahore" aria-hidden="true"></span>
             <RazitkoCloveka razitko={o.nejbliz.osoba.razitko} obdobi={o.nejbliz.osoba.obdobi} velikost={56} />
             <div class="blizky__text">
-              <p class="nejbliz__veta">{TVOJE_ANTIKA.nejbliz.pred}<a href={o.nejbliz.adresa}>{TVOJE_ANTIKA.nejbliz.odkaz}</a>{TVOJE_ANTIKA.nejbliz.po}{#if o.nejbliz.osoba.adresa}<a class="jmeno-odkaz" href={o.nejbliz.osoba.adresa}>{o.nejbliz.osoba.jmeno}</a>{:else}<strong>{o.nejbliz.osoba.jmeno}</strong>{/if}.</p>
+              <p class="nejbliz__veta">{VETA_NEJBLIZ.pred}<a href={o.nejbliz.adresa}>{VETA_NEJBLIZ.odkaz}</a>{VETA_NEJBLIZ.po}{#if o.nejbliz.osoba.adresa}<a class="jmeno-odkaz" href={o.nejbliz.osoba.adresa}>{o.nejbliz.osoba.jmeno}</a>{:else}<strong>{o.nejbliz.osoba.jmeno}</strong>{/if}.</p>
               {#if o.nejbliz.duvod}<p class="duvod">{o.nejbliz.duvod}</p>{/if}
             </div>
           </div>
@@ -111,10 +112,11 @@
     <RazitkoCloveka razitko={b.osoba.razitko} obdobi={b.osoba.obdobi} velikost={56} />
     <div class="blizky__text">
       <p class="jmeno">{#if b.osoba.adresa}<a href={b.osoba.adresa}>{b.osoba.jmeno}</a>{:else}{b.osoba.jmeno}{/if}</p>
-      <!-- Cesta a odpověď nad důvodem: důvod začíná větou kroku („Jestli nemáš…“) a bez ní je hádanka (revize R, nález 7). -->
+      <!-- Cesta a odpověď nad důvodem: důvod začíná větou kroku („Jestli nemáš…“) a bez ní je hádanka (revize R, nález 7).
+           Postoj ze Sporu má před sebou i otázku Sporu (celek 15, R, nález 3). -->
       <ul class="stopy">
         {#each b.stopy as s (s.adresa + s.odpoved)}
-          <li class="t-popisek"><a href={s.adresa}>{s.cesta}</a> · <span class="vizualne-skryte">{'tvoje odpověď '}</span>{s.odpoved}</li>
+          <li class="t-popisek"><a href={s.adresa}>{s.cesta}</a> · {#if s.otazka}<em>{s.otazka}</em>{' '}{/if}<span class="vizualne-skryte">{'tvoje odpověď '}</span>{s.odpoved}</li>
         {/each}
       </ul>
       {#if b.duvod}<p class="duvod">{b.duvod}</p>{/if}
@@ -167,6 +169,8 @@
   .stopy { margin: 0; padding: 0; list-style: none; color: var(--ink-2); }
   .stopy li + li { margin-top: var(--s-1); }
   .stopy a { display: inline-block; min-height: 24px; }
+  /* Otázka Sporu kurzívou před odpovědí: šikmý otazník by se bez mezery opřel o první slovo odpovědi. */
+  .stopy em { margin-right: .25em; }
   .dalsi { margin-top: var(--s-2); border-top: 1px dashed var(--tuzka); }
   .dalsi summary { display: flex; align-items: center; min-height: 48px; cursor: pointer; font-weight: 600; }
   .dalsi summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

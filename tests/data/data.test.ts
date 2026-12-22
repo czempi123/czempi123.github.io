@@ -45,10 +45,11 @@ describe('připsání citátů (Pravý, nebo podvržený?)', () => {
   const p = data.zdroje.pripsani;
   // Osm z P6 a Prótagorás z revize R (cesta 1 potřebovala pravou větu člověka, kterého student potkal);
   // celek 13, P7a přidal dvojici o Ockhamově břitvě (pravá věta a zlidovělá). Připsání čtou jen bloky, ne náhodná hra:
+  // Celek 15, P8 přidal čtyři Husovy věty (cesta 11, krok 6).
   // hlídá se, aby pravé věty nepřevážily nad podvrženými.
-  it('jich je pět až dvanáct, pravé aspoň dvě a nejvýš polovina', () => {
+  it('jich je pět až šestnáct, pravé aspoň dvě a nejvýš polovina', () => {
     expect(p.length).toBeGreaterThanOrEqual(5);
-    expect(p.length).toBeLessThanOrEqual(12);
+    expect(p.length).toBeLessThanOrEqual(16);
     const pravych = p.filter((x) => x.verdikt === 'rekl').length;
     expect(pravych).toBeGreaterThanOrEqual(2);
     expect(pravych).toBeLessThanOrEqual(p.length / 2);

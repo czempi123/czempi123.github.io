@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   prehledObdobi, duvodZMyslenky, duvodStranySporu, prostyText, stranyZMdx, blokyZMdx, pravidloZMdx, zastanciOdpovedi,
+  nadpisZaveru, posledniObdobi, TVOJE_OBDOBI,
   type KatalogObdobi,
 } from '../../src/lib/tvoje-obdobi';
 import { popisStran } from '../../src/lib/strany';
@@ -40,6 +41,7 @@ const KATALOG: KatalogObdobi = {
     },
     {
       id: 'cesta34-odejit-spor', cesta: 'kam-mi-mizi-cas', adresa: '/cesta/kam-mi-mizi-cas/6/#cesta34-odejit-spor',
+      otazka: 'Kde vzít čas pro sebe?',
       popis: popisStran({ druh: 'spor', strany: [{ osoba: 'seneca' }, { osoba: 'marcus-aurelius' }] })!,
       odpovedi: [
         { kod: 'seneca', text: 'Odejít.', zastanci: [{ osoba: 'seneca' }, { osoba: 'epikuros', duvod: 'Moudrý se do veřejných věcí nepouští.' }] },
@@ -77,6 +79,18 @@ describe('Tvoje antika z deníku', () => {
     expect(p[0].ted).toBeUndefined();
     expect(p[0].blizci.map((b) => b.osoba.id)).toEqual(['epikuros']);
     expect(p[0].blizci[0]).toMatchObject({ duvod: 'Slast má strop.', stopy: [{ cesta: 'Kolik je dost?', odpoved: 'Vědět, co mi stačí.' }] });
+  });
+
+  it('postoj ze Sporu nese otázku, na kterou odpovídá, u blízkého i u odpůrce; Volba ji nemá', () => {
+    const d = prazdny();
+    d.bloky = { 'cesta34-dost-casu': { vyber: 1, proc: '', potvrzeno: true }, 'cesta34-odejit-spor': { prvni: 0, konecna: 0, duvod: '' } };
+    const [o] = prehledObdobi(d, KATALOG);
+    const stopy = o.blizci.flatMap((b) => b.stopy);
+    expect(stopy.filter((s) => s.adresa.endsWith('#cesta34-odejit-spor')).every((s) => s.otazka === 'Kde vzít čas pro sebe?')).toBe(true);
+    expect(stopy.filter((s) => s.adresa.endsWith('#cesta34-odejit-spor')).length).toBeGreaterThan(0);
+    expect(stopy.filter((s) => s.adresa.endsWith('#cesta34-dost-casu')).every((s) => s.otazka === undefined)).toBe(true);
+    d.bloky = { 'cesta34-odejit-spor': { prvni: 0, konecna: 0, duvod: '' } };
+    expect(prehledObdobi(d, KATALOG)[0].odpurce).toMatchObject({ osoba: { id: 'marcus-aurelius' }, otazka: 'Kde vzít čas pro sebe?', odpoved: 'Zůstat.' });
   });
 
   it('nepotvrzená volba a první poloha Sporu bez konečné se nepočítají', () => {
@@ -188,6 +202,47 @@ describe('Tvoje antika: volba na ose hlasů', () => {
     expect(p[0].zacatek).toBe('Neublížit.');
     expect(p[0].nejbliz?.osoba.id).toBe('epikuros');
     expect(p[0].nejbliz?.duvod).toBeUndefined();
+  });
+});
+
+describe('Tvoje středověk: jen se stopou z období a formy závěru', () => {
+  // Tentýž katalog, jako by cesty byly z období 2: názor ze stránky otázky sám nestačí.
+  const K: KatalogObdobi = { ...KATALOG, jenSeStopou: [2] };
+  const nazor = zapis('otazka-jak-zit-prvni', 'Neublížit.');
+
+  it('samotný názor ze stránky otázky otázku neukáže, se stopou z cesty stojí vedle ní', () => {
+    expect(prehledObdobi({ ...prazdny(), zapisy: [nazor] }, K)).toEqual([]);
+    const p = prehledObdobi({ ...prazdny(), zapisy: [nazor, zapis('cesta6-moje-pravidlo', 'Stačí málo.')] }, K);
+    expect(p.map((o) => [o.cislo, o.zacatek])).toEqual([[1, 'Neublížit.']]);
+  });
+
+  it('volba na ose hlasů stačí, jen když je to člověk z období', () => {
+    const s = (volba: string) => prehledObdobi({ ...prazdny(), bloky: { 'otazka-jak-zit-osa': { volba } } }, K).length;
+    expect(s('seneca')).toBe(1);
+    expect(s('diogenes')).toBe(0);
+  });
+
+  it('závěr nese svou formu a nadpis ji jmenuje; různé formy mají společné slovo', () => {
+    const k: KatalogObdobi = { ...KATALOG, cesty: KATALOG.cesty.map((c) => (c.cislo === 34 ? { ...c, zaver: 'dopis' as const } : c)) };
+    const [o] = prehledObdobi({ ...prazdny(), zapisy: [zapis('cesta34-moje-pravidlo', 'Milá babi…')] }, k);
+    expect(o.pravidla).toEqual([{ cesta: 'Kam mi mizí čas?', adresa: '/cesta/kam-mi-mizi-cas/8/#cesta34-moje-pravidlo', text: 'Milá babi…', zaver: 'dopis' }]);
+    expect(nadpisZaveru(o.pravidla)).toBe('Tvůj dopis z cesty');
+    expect(nadpisZaveru([{}])).toBe('Tvoje pravidlo z cesty');
+    expect(nadpisZaveru([{}, {}])).toBe('Tvoje pravidla z cest');
+    expect(nadpisZaveru([{ zaver: 'dopis' }, {}])).toBe('Tvoje závěry z cest');
+  });
+
+  it('Změň jednu věc, která nic neukládá, nemá pro přehled popis', () => {
+    const b = { druh: 'zmena' as const, moznosti: [{ id: 'a' }, { id: 'b' }] };
+    expect(popisStran(b)).not.toBeNull();
+    expect(popisStran({ ...b, ukladat: false })).toBeNull();
+  });
+
+  it('deníky období se nepřekrývají a každý má vlastní klíč, adresu a barvu', () => {
+    const vse = TVOJE_OBDOBI.flatMap((t) => t.obdobi);
+    expect(new Set(vse).size).toBe(vse.length);
+    expect(new Set(TVOJE_OBDOBI.map((t) => t.klic)).size).toBe(TVOJE_OBDOBI.length);
+    expect(TVOJE_OBDOBI.map((t) => [t.adresa, posledniObdobi(t)])).toEqual([['/denik/antika/', 2], ['/denik/stredovek/', 3]]);
   });
 });
 

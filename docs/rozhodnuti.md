@@ -6,6 +6,25 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 22. 12. 2026: Po revizi celku 15 (R a O)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| V Porotě mluví místo krále Zikmunda neznámý člen koncilu, který Husovi radil odvolat, a stojí i v kroku 8 u odpovědi „Podepíšu“ | Autor 22. 12. 2026; žaloba neměla svůj nejsilnější důvod a student, který by podepsal, neměl zastánce |
+| Prohlášení na konci cesty 11 se ptá „Na čem trváš a co by tě přimělo to odvolat?“ | Autor 22. 12. 2026; staré znění uměl vyplnit jen ten, kdo by neodvolal |
+| Kvíz Co ti zůstalo? a kartičky vysvětlují hlas důvodem z myšlenky, citát je doplněk | Krátký citát („Lepší je mlčet.“) neřekne, proč je odpověď správná |
+
+## 22. 12. 2026: Deník Tvoje středověk (celek 15, K3)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Deník na konci období je jedna šablona (`StrankaObdobiDeniku.astro`) a texty v `TVOJE_OBDOBI`; vstupy, kartičky a Moje filozofie berou všechna období odtud | Další období přidá jen svoje texty a stránku |
+| Hlas z Poroty do přehledu nepatří, zůstává jen v Můj deník | Student soudí Husovu věc, ne sebe, a Porota zastánce schválně nemá; kdo stojí s ním, říká krok 8 z Voleb a Sporu |
+| Středověk ukáže otázku až se stopou z období (závěr, odpověď v cestě, zvolený člověk středověku na ose); antika dál i s názorem ze stránky otázky | Kdo má jen antiku, neuvidí svoje antické odpovědi pod středověkem |
+| Závěr cesty se jmenuje podle své formy, víc forem u jedné otázky „Tvoje závěry z cest“ | Středověk pravidla nepíše |
+| Můj deník vede jen na deníky období, ze kterých student něco má | Zadání K3; prázdná stránka není k čemu |
+| Kolo kvízu se ze středověku nedoplňuje: 12 otázek, po jediné cestě pozvánka místo kola | Otázky vznikají jen z hotových dat |
+
 ## 22. 12. 2026: Profil Thaléta a kresba Stín pyramidy (thales)
 
 | Rozhodnutí | Důvod |
@@ -31,6 +50,45 @@ Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `
 | Tomáš → Maimonides je polemika, ne vliv textem | Summa I, q. 13, a. 2 Maimonidův výklad jmen Boha cituje a odmítá |
 | Pokus Létající člověk bez srovnání s Descartem | Podklady srovnání pramenem neověřily |
 | Atributy Avicenny, Averroa a Maimonida (lampa, váhy, loď) z ikon antiky; al-Ghazálí bez atributu | Autor 18. 12. 2026 na kartičce: nechat; věty k atributům sedí na prameny |
+
+## 18. 12. 2026: Cesta 11, scholastika a hlasy na otázce 2 (celek 15, P8)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Závěr cesty 11 má novou formu `prohlaseni` („Tvoje prohlášení“ ve dvou větách: co odvolám a na čem budu trvat) | Cesty 9, 10, 12 a 36 mají otázku, větu, odpověď a dopis; prohlášení vychází z Husova listu koncilu z 1. 7. 1415 |
+| Změň jednu věc umí `ukladat: false`: blok nic neukládá do prohlížeče ani do deníku a řekne to studentovi | Citlivý krok 7 (někdo blízký žádá něco, co student považuje za špatné) nemá nechat stopu; třetí Volba by porušila pestrost |
+| Cesta 11 má ve `filozofove` Husa a Abelárda, Tomáše ne | Tomáš je v cestě jen strana Sporu a zastánce odpovědi; jeho cesta je cesta 9 |
+| Porota `kostnice` bez kOvereni, s prameny z P7a; upálení jen jednou větou ve výsledku | Zadání P8; Kostnice se vypráví jako soud, ne jako poprava |
+| Pravý, nebo podvržený? se čtyřmi Husovými větami (Pravda vítězí přepsaná, Hledej pravdu a Milujte se pravé, labuť nedoložená); „Svatá prostoto!“ ne | Věta o stařence u hranice by vrátila upálení do kroku, který je o pramenech |
+| Počítání týdne v kroku 3 jen v textu (spočítej si v duchu), ne jako nový blok | Atlas obecné počítadlo nemá a krok nese Volba o brigádě |
+| Osa hlasů otázky 2 smí mít pět řádků (ostatní otázky čtyři) | Pět antických hlasů v jednom století vedle Héloïsy a Husa se na osu do roku 1415 nevejde jinak; přerušená osa by byla nová komponenta |
+
+## 18. 12. 2026: Společný portrét Abelárda a Héloïsy (celek 15, P7b)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Šest kapitol jako dopisy, po třech: Abelárd píše skutečným adresátům svých děl (příteli v Příběhu mých útrap, tomu, kdo chce poznat sám sebe, v Etice, čtenáři v Ano a ne), Héloïsa Abelárdovi (dopisy 2 a 4, řehole a otázky) | Abelárdovy dopisy Héloïse podklady neověřily; forma dopisů nemá nic vymýšlet |
+| Úvod začíná u Héloïsy a velký citát je její věta o vině v úmyslu; text dvakrát říká, že ji napsala dřív než Abelárd Etiku | Héloïsa jako plný hlas, ne postava jeho příběhu (zadání P7b, plán celku) |
+| Sluha a pán s mečem v portrétu jako Změň jednu věc; Páry cesty 11 ho nahradí dnešní situací | Portrét má mít Spor, nebo Změň jednu věc, a Spor Abelárd × Tomáš patří cestě; příklad se nemá opakovat |
+| Obraz z Románu o růži pod kartami na výšku 3 : 4 do 320 px | Odpověď autora po P7a, bod 2 (obraz má jen 324 × 431 px) |
+| Kdo žil dřív? v portrétu ne | Odpověď autora po K2 (14. 12. 2026) |
+
+## 15. 12. 2026: Profil Jana Husa a tři osoby v datech (celek 15, P7a)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Profil Husa ve formě rozhodnutí: Betlém (kázání přes zákaz), Mezi dvěma (odejít z Prahy, Odkryj), Glejt (Kostnice krátce, obraz odvádění z města, ne hranice) | Kostnici a rozhodnutí neodvolat vypráví cesta 11 (P8); profil ukazuje dřívější volbu, kterou cesta nemá, a neopakuje Ockhamovo Odkryj o autoritě |
+| Velké myšlenky „Vyvrať mě, nenuť mě“ (Výklad viery, list univerzitě 27. 6. 1415) a „Pravda pro každého“ (kázat a psát česky); velký citát z českého listu z 10. 6. 1415 | Myšlenka, kterou nese pramen v Husových slovech; staročeské znění ověřeno v Novotného a Erbenově edici, do dnešní češtiny vlastní převod |
+| Kdo žil dřív? Hus, nebo Ockham, i když Ockham už stojí v téže hře u Tomáše | Oba se postavili papeži, otázka u Husa míří jinam (útěk × neodvolat); jiná dvojice by neměla s Husem co společného |
+| Abelárd a Héloïsa jedním vztahem `ucitel` s poznámkou o manželství a dopisech | Jeden vztah mezi dvěma lidmi jednou (`skills/atlas-data/references/schema-a-priklady.md`) |
+| Sens v datech 1141, roky Abelárda a Héloïsy podle Britanniky (Saint-Gildas 1125, Héloïsa v Paříži kolem 1118) | Odpověď autora po P6, bod 5; SEP roky míst neuvádí |
+
+## 14. 12. 2026: Společný portrét rovnocenné dvojice (celek 15, K2)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Dvojici pozná šablona z frontmatteru stránky (`osoba`, `dalsi` a `rovnocenni: true`), ne z nového pole v `lide.yaml`. Dopis je kapitola s `od` a `komu` (nebo `adresat` pro adresáta mimo dvojici). | Kdo má jakou stránku, dnes říká jen kolekce `osobnosti` (adresaOsoby); druhé místo v datech by se mohlo rozejít. Vztah mezi nimi nese `vztahy.yaml`. |
+| V rovnocenné dvojici nic neříká, kdo je hlavní: karty, dopisy i Dva životy jdou v časovém pořadí (dřív narozený vlevo), obě strany vypadají stejně. Adresa každé osoby vede na společnou stránku s kotvou její karty (`#abelard`, `#heloisa`). | Zadání K2: Héloïsa ani Abelárd nesmějí být hlavní a vedlejší; pořadí podle data je jediné, které nic neznamená. |
 
 ## 14. 12. 2026: Portrét Tomáše Akvinského (celek-13, P7b)
 

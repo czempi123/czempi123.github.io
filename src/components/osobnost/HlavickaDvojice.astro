@@ -1,0 +1,113 @@
+---
+// Hlavička společného portrétu rovnocenné dvojice (`rovnocenni: true`, Abelárd a Héloïsa, celek 15, K2).
+// Titulek s pointou nad dvěma stejnými kartami osob vedle sebe (na telefonu pod sebou). Karta nese kotvu `#<id>`:
+// sem vedou odkazy z hlasů, z Lidí a směrů, z Doby a lidí i z hlavičky dopisu (adresaOsoby). Na kartě razítko,
+// jméno, roky a místo, kdo to byl, atribut a dopisy, které osoba napsala (štítky s odkazem na kapitolu).
+// Pořadí karet je časové (poradiDvojice), obě karty mají stejnou šířku, písmo i papír: žádná osoba není hlavní.
+// Společný obraz dvojice (`obrazek`, např. iluminace) stojí pod kartami; bez něj nic (razítka jsou na kartách).
+// Malý a na výšku (autor po P7a celku 15: iluminace z Románu o růži má jen 324 × 431 px), do šířky asi 320 px.
+// <HlavickaDvojice osoby={[abelard, heloisa]} titulek="Abelárd a Héloïsa" pointa="…" kapitoly={fm.kapitoly} obdobi={{ href, text }} />
+import type { TMisto, TOsoba } from '../../lib/schema';
+import RazitkoCloveka from '../ui/RazitkoCloveka.astro';
+import Deska from '../ui/Deska.astro';
+import { mistaPodleId } from '../../lib/data';
+import { zivot } from '../../lib/casy';
+import { nezlomitelne } from '../../lib/sazba.js';
+import { dopisyOsoby, poradiDvojice, type KapitolaDopisu } from '../../lib/dvojice-portret';
+
+interface Props {
+  osoby: TOsoba[];
+  titulek: string;
+  pointa: string;
+  kapitoly: KapitolaDopisu[];
+  obdobi: { href: string; text: string };
+  obrazek?: string;
+  /** jen dílna: místa, která v mista.yaml ještě nejsou */
+  mistaNavic?: TMisto[];
+}
+const { titulek, pointa, kapitoly, obdobi, obrazek, mistaNavic = [] } = Astro.props;
+const osoby = poradiDvojice(Astro.props.osoby);
+const navic = new Map(mistaNavic.map((m) => [m.id, m]));
+const misto = (o: TOsoba) => {
+  const m = o.mista.find((x) => x.role === 'narozeni') ?? o.mista.findLast((x) => x.role === 'pusobeni');
+  return m ? (mistaPodleId.get(m.misto) ?? navic.get(m.misto))?.nazev : undefined;
+};
+---
+<header class="dvojice">
+  <p class="razitko-mista data dvojice__nad"><a href={obdobi.href}>{obdobi.text}</a></p>
+  {/* Jména na vytrženém listu a pointa na pruhu; čtečka je čte jako jeden nadpis. */}
+  <h1 class="dvojice__h1">
+    <span class="titulek prichod-titulek"><span class="titulek__list"><span class="titulek__jmeno">{titulek}.</span></span></span>
+    {' '}<span class="titulek-pruh prichod-pruh"><span class="titulek-pruh__papir"><span class="titulek-pruh__text">{nezlomitelne(pointa)}</span></span></span>
+  </h1>
+  <div class="dvojice__karty">
+    {osoby.map((o) => {
+      const dopisy = dopisyOsoby(kapitoly, o.id);
+      return (
+        <section class="dvojice__karta papirovy-list" id={o.id} aria-labelledby={`${o.id}-jmeno`} data-osoba={o.id}>
+          <div class="dvojice__vrch">
+            <RazitkoCloveka osoba={o} velikost={84} class="dvojice__razitko" />
+            <div>
+              <h2 class="dvojice__jmeno" id={`${o.id}-jmeno`}>{o.jmeno}</h2>
+              <p class="dvojice__data t-popisek t-letopocet">{zivot(o)}{misto(o) && <> · {misto(o)}</>}</p>
+            </div>
+          </div>
+          <p class="dvojice__kdo">{nezlomitelne(o.kdo)}</p>
+          {o.atribut && <p class="dvojice__proc"><strong>Proč {o.atribut.nazev}?</strong> {nezlomitelne(o.atribut.proc)}</p>}
+          {dopisy.length > 0 && (
+            <nav class="dvojice__dopisy" aria-label={`Dopisy, které ${o.zena ? 'napsala' : 'napsal'} ${o.jmeno}`}>
+              <p class="dvojice__stitek t-popisek">{o.zena ? 'Napsala' : 'Napsal'}</p>
+              <ul>
+                {dopisy.map((k) => <li><a class="dvojice__dopis" href={`#${k.kotva}`}><b>{k.cislo}</b> {k.nazev}</a></li>)}
+              </ul>
+            </nav>
+          )}
+        </section>
+      );
+    })}
+  </div>
+  {obrazek && <div class="dvojice__obraz"><Deska obrazek={obrazek} obdobi={osoby[0].obdobi} pomer="3 / 4" osobni /></div>}
+</header>
+
+<style>
+  .dvojice { display: grid; gap: var(--s-5); padding-top: var(--s-5); }
+  .dvojice__nad { justify-self: start; margin: 0; }
+  .dvojice__nad a { color: inherit; text-underline-offset: .18em; }
+  .dvojice__h1 { margin: 0; font: inherit; }
+  .dvojice__h1 :is(.titulek__list, .titulek-pruh__papir, .titulek__jmeno) { display: block; }
+  .dvojice__h1 .titulek-pruh { display: table; }
+  .dvojice__h1 .titulek__jmeno { font-size: var(--fs-h1); line-height: 1.05; }
+  .dvojice__h1 .titulek-pruh__papir { font-size: var(--fs-ruka-l); }
+  /* Dvě stejné karty: stejná šířka (1fr 1fr), stejný papír, stejné písmo. Natočení zrcadlově, ne jedna výš. */
+  .dvojice__karty { display: grid; gap: var(--s-5); margin-top: var(--s-3); }
+  @media (min-width: 700px) { .dvojice__karty { grid-template-columns: 1fr 1fr; gap: var(--s-6); } }
+  .dvojice__karta { display: flex; flex-direction: column; gap: var(--s-3); padding: 20px 22px 18px; }
+  .dvojice__karta:nth-child(1) { rotate: calc(-.5deg * var(--natoceni)); }
+  .dvojice__karta:nth-child(2) { rotate: calc(.5deg * var(--natoceni)); }
+  /* Karta, na kterou vede odkaz (#heloisa): obrys inkoustem, bez pohybu. */
+  .dvojice__karta:target { box-shadow: 0 0 0 2px var(--ink), var(--lezi); }
+  .dvojice__vrch { display: flex; align-items: center; gap: var(--s-4); }
+  .dvojice__vrch :global(.dvojice__razitko) { flex: none; }
+  .dvojice__jmeno { margin: 0; font-family: var(--font-titul); font-size: var(--fs-h3, 1.6rem); font-weight: 400; line-height: 1.1; }
+  .dvojice__data { margin: var(--s-1) 0 0; color: var(--ink-2); }
+  .dvojice__kdo { margin: 0; font-family: var(--font-serif); font-size: var(--fs-text); line-height: 1.45; }
+  .dvojice__proc { margin: 0; font-family: var(--font-sans); font-size: var(--fs-drobny); line-height: 1.45; color: var(--ink-2); }
+  .dvojice__proc strong { color: var(--ink); font-weight: 600; }
+  .dvojice__dopisy { margin-top: auto; padding-top: var(--s-2); }
+  .dvojice__stitek { margin: 0 0 var(--s-2); color: var(--ink-3); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .dvojice__dopisy ul { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+  /* Dopis jako štítek z tužšího papíru: vypadá klikací sám o sobě (R7), ne kvůli šipce. */
+  .dvojice__dopis { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 6px 14px; border-radius: var(--r-ovladani); background: var(--papir); box-shadow: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton); color: var(--ink); font-family: var(--font-sans); font-size: var(--fs-ovladani); text-decoration: none; transition: transform var(--d-stisk) var(--k-stisk); }
+  .dvojice__dopis b { font-family: var(--font-ruka); font-size: var(--fs-titulek); color: var(--p); }
+  @media (hover: hover) { .dvojice__dopis:hover { transform: translateY(-2px); box-shadow: 0 0 0 1.5px var(--ink), 3px 5px 0 0 var(--karton); } }
+  .dvojice__dopis:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .dvojice__obraz { width: min(100%, 320px); justify-self: center; }
+  @media (max-width: 699px) {
+    .dvojice { gap: var(--s-4); padding-top: var(--s-2); }
+    .dvojice__h1 .titulek__jmeno { font-size: 34px; }
+    .dvojice__h1 .titulek-pruh__papir { font-size: var(--fs-titulek); padding: 3px 12px 5px; }
+    .dvojice__karta { padding: 16px 16px 14px; }
+    .dvojice__karta:nth-child(n) { rotate: 0deg; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dvojice__dopis { transition: none; } }
+</style>

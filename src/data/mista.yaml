@@ -129,3 +129,19 @@
 - { id: avignon, nazev: Avignon, kde: "v Avignonu", dnes: "Avignon, Francie", souradnice: [4.808, 43.949] }
 - { id: pisa, nazev: Pisa, kde: "v Pise", dnes: "Pisa, Itálie", souradnice: [10.4, 43.717] }
 - { id: mnichov, nazev: Mnichov, kde: "v Mnichově", dnes: "Mnichov, Německo", souradnice: [11.575, 48.138] }
+
+# Celek 15, P7a (15. 12. 2026): Jan Hus, Petr Abelárd a Héloïsa. Souřadnice z Wikidat (P625), ověřeno 15. 12. 2026:
+# Husinec Q1638949, Praha Q1085, Kozí Hrádek Q1012713, Kostnice Q3834, Le Pallet Q606296, Saint-Denis (bazilika, bývalé
+# opatství) Q184407, Paraclet (opatství) Q380385, Saint-Gildas-de-Rhuys Q127932, Cluny (opatství) Q220301,
+# Saint-Marcel (Saône-et-Loire) Q903247, Argenteuil Q181946.
+- { id: husinec, nazev: Husinec, kde: "v Husinci", dnes: "Husinec, Česko", souradnice: [13.987, 49.055] }
+- { id: praha, nazev: Praha, kde: "v Praze", dnes: "Praha, Česko", souradnice: [14.421, 50.087] }
+- { id: kozi-hradek, nazev: Kozí Hrádek, kde: "na Kozím Hrádku", dnes: "Kozí hrádek u Sezimova Ústí, Česko", souradnice: [14.723, 49.389] }
+- { id: kostnice, nazev: Kostnice, kde: "v Kostnici", dnes: "Kostnice (Konstanz), Německo", souradnice: [9.175, 47.663] }
+- { id: le-pallet, nazev: Le Pallet, kde: "v Le Pallet", dnes: "Le Pallet u Nantes, Francie", souradnice: [-1.336, 47.138] }
+- { id: saint-denis, nazev: Saint-Denis, kde: "v Saint-Denis", dnes: "Saint-Denis u Paříže, Francie", souradnice: [2.36, 48.936] }
+- { id: paraclet, nazev: Paraclet, kde: "v Paracletu", dnes: "Ferreux-Quincey u Nogent-sur-Seine, Francie", souradnice: [3.57, 48.467] }
+- { id: saint-gildas, nazev: Saint-Gildas, kde: "v Saint-Gildas", dnes: "Saint-Gildas-de-Rhuys, Bretaň, Francie", souradnice: [-2.838, 47.5] }
+- { id: cluny, nazev: Cluny, kde: "v Cluny", dnes: "Cluny, Francie", souradnice: [4.659, 46.434] }
+- { id: saint-marcel, nazev: Saint-Marcel, kde: "v Saint-Marcel", dnes: "Saint-Marcel u Chalon-sur-Saône, Francie", souradnice: [4.889, 46.776] }
+- { id: argenteuil, nazev: Argenteuil, kde: "v Argenteuil", dnes: "Argenteuil u Paříže, Francie", souradnice: [2.249, 48.948] }

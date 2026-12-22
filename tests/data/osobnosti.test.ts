@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'yaml';
 import { osoby, mistaPodleId } from '../../src/lib/data';
 import { Osobnost } from '../../src/lib/osobnost-schema';
+import { chybyDvojice } from '../../src/lib/dvojice-portret';
 
 const C = 'src/content/osobnosti';
 const stranky = readdirSync(C)
@@ -22,6 +23,10 @@ describe('stránky osobností', () => {
       return r.success ? [] : [`${s.soubor}: ${r.error.message}`];
     });
     expect(chyby).toEqual([]);
+  });
+
+  it('společný portrét: rovnocenná dvojice má dvě osoby a dopisy píše jedna z nich (celek 15, K2)', () => {
+    expect(stranky.flatMap((s) => chybyDvojice(s.data).map((c) => `${s.soubor}: ${c}`))).toEqual([]);
   });
 
   it('schéma hlídá nálado 0 až 1, rok bez nuly a místo jako id', () => {

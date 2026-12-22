@@ -19,6 +19,7 @@ import { osoba as najdiOsobu, obdobiPodleId, mistaPodleId, data } from '../../li
 import { zivot } from '../../lib/casy';
 import { nezlomitelne } from '../../lib/sazba.js';
 import { adresaStranekOsob, medailonky } from '../../lib/stranky-osob';
+import { bezKotvy } from '../../lib/adresa-osoby';
 import HraOsoby from './HraOsoby.astro';
 import { kamDalMedailonku, type CilStranky } from '../../lib/medailonek';
 import { tradiceOsoby } from '../../lib/lide-tradice';
@@ -47,7 +48,7 @@ const cil = (id: string): CilStranky | undefined => {
   const href = adresa(id);
   if (!href) return undefined;
   if (medailonky.includes(id)) return { href, druh: 'Medailonek', text: najdiOsobu(id).jmeno };
-  const p = profily.find((s) => href === `/osobnost/${s.id}/`)!;
+  const p = profily.find((s) => bezKotvy(href) === `/osobnost/${s.id}/`)!;
   const druh = najdiOsobu(p.data.osoba).hloubka === 'portret' ? 'Portrét' : 'Profil';
   return { href, druh, text: `${p.data.titulek}: ${p.data.pointa.charAt(0).toLowerCase()}${p.data.pointa.slice(1).replace(/\.$/, '')}` };
 };
