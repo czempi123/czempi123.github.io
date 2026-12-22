@@ -556,7 +556,7 @@ test('Roztřiď: tažení karty myší do koše, puštění mimo koš kartu vrá
   await expect(blok.locator('.zeton')).toHaveCount(1);
   await expect(blok.locator('.karta')).not.toHaveClass(/karta--tazena/);
   await tahni(blok.locator('[data-kos="nutne"]'));
-  await expect(blok.locator('[data-kos="nutne"] .zeton')).toHaveText(/Páteční pizza s kamarády/);
+  await expect(blok.locator('[data-kos="nutne"] .zeton')).toHaveText(/Páteční pizza s\skamarády/);
   // Krátké klepnutí na kartu bez pohybu nic nepřesune.
   await blok.locator('.karta').click();
   await expect(blok.locator('.zeton')).toHaveCount(2);
@@ -598,7 +598,7 @@ test('Roztřiď: prstem tažením i klepnutím (telefon), zápis v deníku a Za�
   const nazev = blok.locator('[data-kos="nutne"] .kos__nazev');
   await nazev.evaluate((e) => e.scrollIntoView({ block: 'center' }));
   await nazev.tap({ force: true });
-  await expect(blok.locator('[data-kos="nutne"] .zeton')).toHaveText(/Páteční pizza s kamarády/);
+  await expect(blok.locator('[data-kos="nutne"] .zeton')).toHaveText(/Páteční pizza s\skamarády/);
   for (let i = 0; i < 4; i++) await blok.locator('[data-kos="prazdne"] .kos__sem').tap();
   // Klepnutí na položenou kartu ji vrátí navrch.
   await blok.locator('[data-kos="prazdne"] .zeton').first().tap();

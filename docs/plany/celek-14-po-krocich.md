@@ -1,6 +1,6 @@
-# Celek 14: záznamy hotových kroků P6, P6N, K1, K2, Sloučení, P7a, P7b a P8
+# Celek 14: záznamy hotových kroků P6, P6N, K1, K2, Sloučení, P7a, P7b, P8 a R
 
-Přesunuto z `docs/plany/celek-14.md` při Sloučení (15. 12. 2026), Po K2 při P7a (18. 12. 2026), Po Sloučení a Po P7a při P7b (21. 12. 2026), Po P7b při P8, Po P8 při R (22. 12. 2026), aby plán zůstal pod 35 kB. P8 z nich čte Po K1 (zastávky k ověření), Po K2 a Po P7a.
+Přesunuto z `docs/plany/celek-14.md` při Sloučení (15. 12. 2026), Po K2 při P7a (18. 12. 2026), Po Sloučení a Po P7a při P7b (21. 12. 2026), Po P7b při P8, Po P8 při R a Po R při O (22. 12. 2026), aby plán zůstal pod 35 kB. P8 z nich čte Po K1 (zastávky k ověření), Po K2 a Po P7a.
 
 ## Po P6 (12. 12. 2026)
 
@@ -140,3 +140,25 @@ Přesunuto z `docs/plany/celek-14.md` při Sloučení (15. 12. 2026), Po K2 při
 - **Při Sloučení 2** se střetnou i druhy závěru (`dopis` tady, `prohlaseni` v celku 15) v `content.config.ts` a `zaver.ts`: ponechat oba.
 
 **Co šlo jinak.** Kdo to řekl? měl nést `averroes-fasl-10` (podklady › p); kontrola herny to nedovolila. Rok mapy období mohl zůstat 410; Córdoba 1190 ukáže Averroa i Maimonida a celek 14 na mapě.
+
+## Po R (22. 12. 2026)
+
+**Hotovo.** Revize celého celku, záznam `docs/revize/celek-14-2026-12-22.md`. Verdikt: připraveno ke kroku O.
+- **Maimonides** (blokující, bod 1 níž): krok 4, krok 7, Kdo to řekl?, profil a list pro učitele teď říkají totéž co Průvodce II, 25. S důkazem věčnosti světa by podle něj padlo celé učení Písma, jiný výklad by nestačil.
+- **Epikúros** (bod 2 níž) stojí v kroku 7 vedle al-Ghazálího u volby „Jeden z nich se mýlí“, aby zastánce našel i nevěřící student.
+- **Maimonides o Bohu:** profil dodává, že o Božích činech mluvit jde (Průvodce I, 52 až 54).
+- **Cesta knihy:** na telefonu mapa uřízla knihu nad Paříží; výřez je vyšší a nad nejsevernější zastávkou nechává místo (`src/lib/cesta-knihy-mapa.ts`).
+- **Drobnosti:** osm oprav znění (kroky 1, 5, 6 a 8, islám, směr, Averroes v `lide.yaml`, hlas Averroa na otázce 7, list pro učitele).
+
+**Testy.** `npm run build`, `astro check` 0 chyb, vitest 2035/2035 (jeden test pod zátěží vypršel, samotný prošel). Playwright (PW_BEZ_BUILDU=1), 24 dotčených souborů, 550 testů: 548 prošlo napoprvé, `otazka.spec.ts:23` hlídal staré znění (upraveno), `cesta.spec.ts:49` vypršel pod zátěží; oba pak prošly samotné. Celé `npm test` pustí krok O.
+
+**Nad čím jsem váhal.**
+- **Osa hlasů** otázek 5 a 7 má na telefonu pět řádků. Čte se dobře a nic se nepřekrývá, proto tu nic neměním; o zlomené ose rozhodne karta celku 15.
+- **Britannica** k medínským kmenům: vestavěný prohlížeč ji nepustí, list se opírá o záznam P7a z 15. 12. 2026.
+- **Prázdný kroužek** al-Ghazálího na ose hlasů: medailonky atribut nemají, stejně je na tom Xenofanés, Anselm a Tomáš. Nechávám.
+
+## Co rozhodnout po R
+
+Obojí je rozhodnuté kartičkami 22. 12. 2026, nic dalšího nečeká.
+1. Co by Maimonides udělal, kdyby Aristotelés svět bez začátku dokázal? **Odpověď:** opravit všude podle pramene (provedeno).
+2. Přidat do kroku 7 zastánce pro studenta, který dá za pravdu biologii? **Odpověď:** přidat Epikúra (provedeno).

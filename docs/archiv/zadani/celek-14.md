@@ -162,3 +162,19 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
 4. Drobnosti oprav rovnou (s dotčenými testy), zásadní nálezy seřaď podle dopadu s návrhem opravy do plánu jako oddíl Po R s „Co rozhodnout po R“ (prázdná odpověď = souhlas s doporučením) a hotové zadání O. Revizi ulož do docs/revize/celek-14-<datum>.md. Tabulka kroků: R hotovo s datem; zadání R přesuň do docs/archiv/zadani/celek-14.md, Po P8 do docs/plany/celek-14-po-krocich.md; plán drž pod 35 kB. Commit v celek-14, česky a stručně. Na GitHub nic neposílej.
 5. Pak se zastav a napiš mi krátce, co jsi opravil, nálezy k rozhodnutí jako kartičky (krátký kontext, 2 až 4 možnosti s důsledkem, doporučení) a hotové zadání O s modelem a úsilím.
 ```
+
+## Zadání O: opravy po revizi (provedeno 22. 12. 2026)
+
+Opus 5.5 · high. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas).
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-14 (větev celek-14). Hlavní kopii /Users/vojtechczempka/Atlas ani jiné worktree neměň, git worktree prune nikdy nespouštěj. Git, npm a testy přes Desktop Commander. Úkol: krok O celku 14, opravy po revizi. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. Ve worktree git status bez necommitnutých změn (složka Claude outputs je mimo git). Přečti v docs/plany/celek-14.md tabulku kroků, Po R a Co rozhodnout po R, a celý záznam docs/revize/celek-14-2026-12-22.md. Skilly atlas-komponenta (bod 1) a atlas-psani (bod 2).
+1. Zbylý nález: text karty v bloku Roztřiď prožeň funkcí nezlomitelne ze src/lib/sazba.js stejně jako zpětnou vazbu (týká se všech Roztřiď v atlasu). Pak v sazba.js zkus spojit „al-“ se jménem (U+2060 za spojovníkem), aby se al-Ghazálí na telefonu nerozdělil; ověř hledání (Pagefind najde „al-Ghazálí“ i „Ghazálí“), výstřižky citátů a testy. Když to něco rozbije, vrať to a napiš proč. Snímek kroku 4 cesty 36 na 390 px před a po.
+2. Moje připomínky k celku, pokud jsem nějaké napsal do vlákna: zapracuj je podle docs/styl.md. Testy hlídají přesné znění: před změnou textu grep v tests/ a test uprav v tomtéž commitu.
+3. Poučení z revize zapiš do referencí skillů a do docs/pouceni/ (docs/pouceni.md › rozcestník): věta „co by myslitel udělal, kdyby“ se ověřuje na konci téže kapitoly, ze které je citát; v kroku Kdo stojí s tebou má mít každá volba zastánce, který ji opravdu hájí, u sporu víry a vědy i nevěřící student; zpětná vazba ve Změň jednu věc se čte pro každou výchozí volbu a nesmí jmenovat volbu, kterou student neudělal; prvek kreslený nad bodem mapy se zkouší na nejsevernější zastávce na 390 px.
+4. npm run build, pak celé npm test po částech (PW_PORT na volném portu podle lsof, PW_BEZ_BUILDU=1, seznam přes awk, průběžně hlas stav). Revize pustila jen dotčené soubory. Po pádu pouštěj znovu jen to, co spadlo. Občas padají pod zátěží spor-reflexe.spec.ts:77 a celek13-profily.spec.ts:93, samotné procházejí.
+5. Do plánu Po O, tabulka kroků: O hotovo s datem, zadání O přesuň do docs/archiv/zadani/celek-14.md, Po R do docs/plany/celek-14-po-krocich.md a připiš hotové zadání Uzavření (Opus 5.5 · medium; sloučení do hlavní větve a push jen s mým výslovným souhlasem). Plán drž pod 35 kB. Commit v celek-14, česky a stručně. Na GitHub nic neposílej.
+6. Pak se zastav a napiš mi krátce, co jsi opravil a co nevyšlo, případná rozhodnutí jako kartičky (krátký kontext, 2 až 4 možnosti s důsledkem, doporučení) a hotové zadání Uzavření s modelem a úsilím.
+```

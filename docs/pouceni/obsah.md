@@ -59,6 +59,7 @@ Co se v textu pro studenty nepovedlo: shrnutí pramenů a formulace, stavba celk
 - Výklad scény připisuj osobě z jejího textu u téže scény a citát dataci jeho knihy, ne začátku díla (aréna a O svobodné vůli, celek 11) (→ `skills/atlas-overeni/references/pasti-overeni.md`).
 - Kresba, která spojí dva obrazy z různých míst díla, má v podkladech u každého, o čem v originále mluví; most je náš. Obecnou větu z plánu čti v kontextu díla, u citlivého tématu z něj plyne hranice scénáře. U díla s více hlasy zapiš, kdo citát říká.
   → `skills/atlas-overeni/references/pasti-overeni.md`
+- Věta „co by myslitel udělal, kdyby…“ se ověřuje na konci téže kapitoly, ze které je citát (Maimonides, Průvodce II, 25; celek 14, R) (→ `skills/atlas-overeni/references/pasti-overeni.md`).
 
 ## Celek
 
@@ -90,6 +91,7 @@ Co se v textu pro studenty nepovedlo: shrnutí pramenů a formulace, stavba celk
   → `skills/atlas-cesta/references/stranky.md`
 - Když poslední krok slíbí, že každá odpověď má zastánce, projdi možnosti prvního bloku jednu po druhé; shrnutí možností z minulého kroku jmenuje všechny, i tu, kterou volí věřící student.
   → `skills/atlas-cesta/references/soubory.md`
+- V kroku Kdo stojí s tebou má každá volba zastánce, který ji opravdu hájí; u sporu víry a vědy ho najde i nevěřící student (celek 14, R) (→ `skills/atlas-cesta/references/soubory.md`).
 - Zastánci v posledním kroku patří i odpovědím z ostatních Voleb cesty, ne jen z první: kdo ve čtvrtém kroku zvolil „obě“ nebo „žádná“, jinak odejde s pocitem, že odpověděl špatně.
   → `skills/atlas-cesta/references/soubory.md`
 - Nový případ a zastánci odpovědí jsou dva kroky, ne jeden: pod nadpisem případu student zastánce z deníku nenajde (cesta 2, krok 7 a 8).

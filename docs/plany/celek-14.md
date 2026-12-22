@@ -16,8 +16,8 @@ Celek 14 staví novou cestu 36 (`docs/architektura.md`, Katalog cest; schválen�
 | P7a | Pět lidí do dat (`lide.yaml`, místa s rolí a časem, vztahy, citáty do `zdroje.yaml`, `nabozenstvi: [islam]` a `[judaismus]`), medailonky al-Ghazálího a al-Fárábího, profil Avicenny, pokus Létající člověk, odkazy z islámu a judaismu; celé `npm test` hned po přidání lidí | Opus 5.5 · high se skilly `atlas-data`, `atlas-osobnost` a `atlas-psani` | hotovo 18. 12. 2026 (Po P7a v `celek-14-po-krocich.md`) |
 | P7b | Profily Averroa a Maimonida s Dvěma životy a Mapou při čtení; chalífova otázka v profilu Averroa kratší s odkazem na cestu | Opus 5.5 · high se skilly `atlas-osobnost` a `atlas-psani` | hotovo 21. 12. 2026 (Po P7b v `celek-14-po-krocich.md`) |
 | P8 | Cesta 36 s Cestou knihy, třemi čteními jedné věty (Roztřiď) a Sporem Averroes × al-Ghazálí; směr islámská filozofie; hlasy Avicenny na otázce 5, Averroa a al-Ghazálího na otázce 7, Avicenny a Maimonida na otázce 9 (bod 2); stránka období (Córdoba s Averroem v Mapě a čase); list pro učitele; celé `npm test` po hlasech | Opus 5.5 · high (xhigh při zaseknutí) se skilly `atlas-cesta` a `atlas-psani` | hotovo 21. 12. 2026 (Po P8 v `celek-14-po-krocich.md`) |
-| R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; čtení očima věřícího i nevěřícího všech tří tradic, kontrola kurikula a pravidel pestrosti, osa hlasů na 390 px, mapa na telefonu | Opus 5.5 · high se skillem `atlas-revize` | hotovo 22. 12. 2026 (`docs/revize/celek-14-2026-12-22.md`, oddíl Po R) |
-| O | Opravy po revizi, poučení do referencí skillů, celé `npm test` | Opus 5.5 · high | čeká |
+| R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; čtení očima věřícího i nevěřícího všech tří tradic, kontrola kurikula a pravidel pestrosti, osa hlasů na 390 px, mapa na telefonu | Opus 5.5 · high se skillem `atlas-revize` | hotovo 22. 12. 2026 (`docs/revize/celek-14-2026-12-22.md`, Po R v `celek-14-po-krocich.md`) |
+| O | Opravy po revizi, poučení do referencí skillů, celé `npm test` | Opus 5.5 · high | hotovo 22. 12. 2026 (oddíl Po O) |
 | Uzavření | Schválení autorem, sloučení do hlavní větve, hlavní větev na GitHub, návrh skillů (navrhuje koordinátor), plán a zadání do archivu | Opus 5.5 · medium | čeká |
 
 Každý krok běží ve vlastním vlákně projektu; drobnosti k právě hotovému kroku zůstávají v jeho vlákně.
@@ -161,40 +161,31 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 1 ne.
 8. **Medínské židovské kmeny na stránce islám** (Po P6N). Autor 13. 12. 2026: ano, jednou věcnou větou v oddílu Odchod do Medíny (v Medíně žily i židovské kmeny, dohoda platila i pro ně, vztahy se později rozpadly ve spor); podrobnosti do listu pro učitele. Doplní P7a.
 9. **Volba `islam-chadidza` o důvěře** (podklady islám, bod 1). Autor 13. 12. 2026: nechat.
 
-## Po R (22. 12. 2026)
+## Po O (22. 12. 2026)
 
-**Hotovo.** Revize celého celku, záznam `docs/revize/celek-14-2026-12-22.md`. Verdikt: připraveno ke kroku O.
-- **Maimonides** (blokující, bod 1 níž): krok 4, krok 7, Kdo to řekl?, profil a list pro učitele teď říkají totéž co Průvodce II, 25. S důkazem věčnosti světa by podle něj padlo celé učení Písma, jiný výklad by nestačil.
-- **Epikúros** (bod 2 níž) stojí v kroku 7 vedle al-Ghazálího u volby „Jeden z nich se mýlí“, aby zastánce našel i nevěřící student.
-- **Maimonides o Bohu:** profil dodává, že o Božích činech mluvit jde (Průvodce I, 52 až 54).
-- **Cesta knihy:** na telefonu mapa uřízla knihu nad Paříží; výřez je vyšší a nad nejsevernější zastávkou nechává místo (`src/lib/cesta-knihy-mapa.ts`).
-- **Drobnosti:** osm oprav znění (kroky 1, 5, 6 a 8, islám, směr, Averroes v `lide.yaml`, hlas Averroa na otázce 7, list pro učitele).
+**Hotovo.**
+- **Roztřiď** (všechny cesty): text karty na stole, v kapse i ve výsledku a výzva k vlastní kartě procházejí funkcí `nezlomitelne`. V kroku 4 cesty 36 na 390 px už předložka „z“ nezůstane na konci řádku.
+- **Poučení z revize** jsou v referencích skillů `atlas-overeni`, `atlas-cesta` a `atlas-komponenta` a v `docs/pouceni/`.
+- **Připomínky autora** k celku do vlákna nepřišly žádné.
 
-**Testy.** `npm run build`, `astro check` 0 chyb, vitest 2035/2035 (jeden test pod zátěží vypršel, samotný prošel). Playwright (PW_BEZ_BUILDU=1), 24 dotčených souborů, 550 testů: 548 prošlo napoprvé, `otazka.spec.ts:23` hlídal staré znění (upraveno), `cesta.spec.ts:49` vypršel pod zátěží; oba pak prošly samotné. Celé `npm test` pustí krok O.
+**Co nevyšlo.** „al-“ spojené se jménem znakem U+2060 zlomy odstranilo, ale Pagefind pak slovo za spojovníkem nerozdělil: „Ghazálí“ našlo 10 stránek místo 11 a „Ghazálího“ 2 místo 3. Vráceno podle zadání, jméno se na telefonu může dál zlomit za „al-“ (krok 1, 5 a 7, směr, medailonky). Poučení je v `skills/atlas-komponenta/references/caste-pasti.md`.
 
-**Nad čím jsem váhal.**
-- **Osa hlasů** otázek 5 a 7 má na telefonu pět řádků. Čte se dobře a nic se nepřekrývá, proto tu nic neměním; o zlomené ose rozhodne karta celku 15.
-- **Britannica** k medínským kmenům: vestavěný prohlížeč ji nepustí, list se opírá o záznam P7a z 15. 12. 2026.
-- **Prázdný kroužek** al-Ghazálího na ose hlasů: medailonky atribut nemají, stejně je na tom Xenofanés, Anselm a Tomáš. Nechávám.
+**Testy.** `npm run build`, `astro check` 0 chyb, vitest 2035/2035. Celé Playwright (3 dávky, PW_PORT 4427, 1133 testů) pod velkou zátěží dalších dvou vláken: 1126 prošlo napoprvé.
+- `bloky.spec.ts:527` a `:574` čekaly regulárním výrazem obyčejnou mezeru za „s“; upraveno, prošly.
+- `minuta.spec.ts` (4 testy) padla na čase pod zátěží; samotná prošla celá.
+- `snimky.spec.ts` › `video-390-den` padá dál i samotný: prvek má na Macu 398 px místo 397. Je to známý rozdíl o pixel u filmu s Augustinem, celku 14 se netýká, nesaháno.
 
-## Co rozhodnout po R
+## Zadání Uzavření
 
-Obojí je rozhodnuté kartičkami 22. 12. 2026, nic dalšího nečeká.
-1. Co by Maimonides udělal, kdyby Aristotelés svět bez začátku dokázal? **Odpověď:** opravit všude podle pramene (provedeno).
-2. Přidat do kroku 7 zastánce pro studenta, který dá za pravdu biologii? **Odpověď:** přidat Epikúra (provedeno).
-
-## Zadání O: opravy po revizi
-
-Opus 5.5 · high. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas).
+Opus 5.5 · medium. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas), až celek schválíš. Sloučení a push jdou jen s tvým výslovným souhlasem v bodě 1.
 
 ```text
-Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-14 (větev celek-14). Hlavní kopii /Users/vojtechczempka/Atlas ani jiné worktree neměň, git worktree prune nikdy nespouštěj. Git, npm a testy přes Desktop Commander. Úkol: krok O celku 14, opravy po revizi. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+Uzavření větve celek-14 (celek 14 „Co když si víra a rozum odporují?“). Slučuje se v hlavní kopii /Users/vojtechczempka/Atlas (má být na main); worktree celek-14 jen čti. Jiné worktree neměň, git worktree prune nespouštěj. Git, npm a testy přes Desktop Commander. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
 
-0. Ve worktree git status bez necommitnutých změn (složka Claude outputs je mimo git). Přečti v docs/plany/celek-14.md tabulku kroků, Po R a Co rozhodnout po R, a celý záznam docs/revize/celek-14-2026-12-22.md. Skilly atlas-komponenta (bod 1) a atlas-psani (bod 2).
-1. Zbylý nález: text karty v bloku Roztřiď prožeň funkcí nezlomitelne ze src/lib/sazba.js stejně jako zpětnou vazbu (týká se všech Roztřiď v atlasu). Pak v sazba.js zkus spojit „al-“ se jménem (U+2060 za spojovníkem), aby se al-Ghazálí na telefonu nerozdělil; ověř hledání (Pagefind najde „al-Ghazálí“ i „Ghazálí“), výstřižky citátů a testy. Když to něco rozbije, vrať to a napiš proč. Snímek kroku 4 cesty 36 na 390 px před a po.
-2. Moje připomínky k celku, pokud jsem nějaké napsal do vlákna: zapracuj je podle docs/styl.md. Testy hlídají přesné znění: před změnou textu grep v tests/ a test uprav v tomtéž commitu.
-3. Poučení z revize zapiš do referencí skillů a do docs/pouceni/ (docs/pouceni.md › rozcestník): věta „co by myslitel udělal, kdyby“ se ověřuje na konci téže kapitoly, ze které je citát; v kroku Kdo stojí s tebou má mít každá volba zastánce, který ji opravdu hájí, u sporu víry a vědy i nevěřící student; zpětná vazba ve Změň jednu věc se čte pro každou výchozí volbu a nesmí jmenovat volbu, kterou student neudělal; prvek kreslený nad bodem mapy se zkouší na nejsevernější zastávce na 390 px.
-4. npm run build, pak celé npm test po částech (PW_PORT na volném portu podle lsof, PW_BEZ_BUILDU=1, seznam přes awk, průběžně hlas stav). Revize pustila jen dotčené soubory. Po pádu pouštěj znovu jen to, co spadlo. Občas padají pod zátěží spor-reflexe.spec.ts:77 a celek13-profily.spec.ts:93, samotné procházejí.
-5. Do plánu Po O, tabulka kroků: O hotovo s datem, zadání O přesuň do docs/archiv/zadani/celek-14.md, Po R do docs/plany/celek-14-po-krocich.md a připiš hotové zadání Uzavření (Opus 5.5 · medium; sloučení do hlavní větve a push jen s mým výslovným souhlasem). Plán drž pod 35 kB. Commit v celek-14, česky a stručně. Na GitHub nic neposílej.
-6. Pak se zastav a napiš mi krátce, co jsi opravil a co nevyšlo, případná rozhodnutí jako kartičky (krátký kontext, 2 až 4 možnosti s důsledkem, doporučení) a hotové zadání Uzavření s modelem a úsilím.
+0. V hlavní kopii git status a git branch --show-current (nesledované soubory a „Claude outputs/“ nech být; když tam pracuje jiné vlákno nebo kopie není na main, zastav se a napiš mi), ve worktree celek-14 git status bez necommitnutých změn. Přečti v docs/plany/celek-14.md tabulku kroků a Po O. Zjisti, co v main od založení větve přibylo (git log celek-14..main --oneline). Bez mého souhlasu v bodě 1 nic neslučuj a nic neposílej na GitHub; jen se mě zeptej kartičkou.
+1. Když jsem celek schválil: v hlavní kopii git merge --no-ff celek-14 s českou zprávou (konflikty ve výčtech bloků a dat: ponechat obojí), npm run build a celé npm test po třetinách (seznam přes awk 'NR%3==k', PW_PORT na volném portu podle lsof, PW_BEZ_BUILDU=1, průběžně hlas stav; po pádu znovu jen to, co spadlo; pod zátěží občas padají spor-reflexe.spec.ts:77 a celek13-profily.spec.ts:93 a minuta.spec.ts, samotné procházejí; snimky.spec.ts video-390-den padá na Macu o 1 px i samotný, nesahej na něj). Pak git push origin main a ověř přes curl api.github.com/repos/czempi123/czempi123.github.io/actions/runs, že Pages doběhl, a že se načte https://czempi123.github.io/cesta/co-kdyz-si-vira-a-rozum-odporuji/, /smer/islamska-filozofie/ a /nabozenstvi/islam/.
+2. Změny ve skills/ z větve (git diff main~1..main --stat -- skills/) předej koordinátorovi k návrhu do účtu nástrojem propose_skills (vlákno ho nemá), každý skill zvlášť.
+3. Plán docs/plany/celek-14.md a celek-14-po-krocich.md přesuň do docs/archiv/plany/, tohle zadání připiš do docs/archiv/zadani/celek-14.md a záznam revize docs/revize/celek-14-2026-12-22.md přesuň do docs/archiv/revize/; podklady zůstanou. V docs/plan-vetve.md, docs/plan.md a docs/plany/stredovek.md zapiš celek 14 jako hotový a další krok: Sloučení 2 hlavní větve do celek-15 (docs/plany/celek-15.md na jeho větvi). Odkazy na přesunuté soubory oprav (grep). Commit v main, push jen v rámci souhlasu z bodu 1.
+4. V Projektu Claude odeber plán celku 14 a nahraj aktualizovaný docs/plan-vetve.md a docs/plan.md.
+5. Pak se zastav a napiš mi krátce, co je sloučené a nasazené, a hotový prompt dalšího kroku (celek 15, Sloučení 2) s modelem a úsilím.
 ```
