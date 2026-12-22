@@ -185,6 +185,28 @@ const PREPINAC_STINU = 'Ukázat i ty, na které někdo navazuje';
 const prekryv = (a: { x: number; y: number; width: number; height: number }, b: { x: number; y: number; width: number; height: number }) =>
   a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 
+/** Body panelu vrstev (rohy a střed), na kterých nahoře leží něco jiného. */
+const zakrytePanely = (page: Page) => page.locator('#mapa-vrstvy').evaluate((p) => {
+  const r = p.getBoundingClientRect();
+  return [[r.left + 6, r.top + 6], [r.right - 6, r.top + 6], [r.left + 6, r.bottom - 6], [r.right - 6, r.bottom - 6], [r.left + r.width / 2, r.top + r.height / 2]]
+    .map(([x, y]) => document.elementFromPoint(x, y)).filter((e) => !e || !p.contains(e)).map((e) => e?.className ?? 'mimo okno');
+});
+
+for (const [w, h, cesta] of [[1440, 900, '/mapa/?rok=-360'], [1100, 700, '/mapa/?rok=1414&osoba=hus'], [390, 844, '/mapa/?rok=-360'], [390, 700, '/mapa/?rok=1414&osoba=hus']] as const) {
+  test(`mapa · Co na mapě ukázat nic nezakrývá · ${w} × ${h} · ${cesta}`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(cesta);
+    await pripravit(page);
+    // Tlačítka mapy jsou celá vidět: na každém leží nahoře ono samo.
+    expect(await page.locator('.nastroj').evaluateAll((t) => t.filter((e) => { const r = e.getBoundingClientRect(); return !e.contains(document.elementFromPoint(r.x + r.width / 2, r.bottom - 4)); }).length)).toBe(0);
+    await page.getByRole('button', { name: VRSTVY }).click();
+    expect(await zakrytePanely(page)).toEqual([]);
+    const kdo = page.locator('.mac__kdo');
+    if (await kdo.isVisible()) expect(prekryv((await page.locator('#mapa-vrstvy').boundingBox())!, (await kdo.boundingBox())!)).toBe(false);
+  });
+}
+
 test('mapa · navazující: Co na mapě ukázat jde klávesnicí, vysvětlení stojí u přepínače a Esc panel zavře', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -206,6 +228,9 @@ test('mapa · navazující: Co na mapě ukázat jde klávesnicí, vysvětlení s
   expect(prekryv(b!, o!)).toBe(false);
   expect(b!.x).toBeGreaterThanOrEqual(mapa!.x);
   expect(b!.y + b!.height).toBeLessThanOrEqual(mapa!.y + mapa!.height);
+
+  // Nic neleží přes panel: ani hledání člověka, ani výprava (autor 22. 12. 2026).
+  expect(await zakrytePanely(page)).toEqual([]);
 
   // Zesnulý Sókratés se ukáže vybledle.
   await page.keyboard.press('Tab');

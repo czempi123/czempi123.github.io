@@ -52,6 +52,22 @@ function nactiPevninu(rozliseni: '10m' | '50m'): Polygon['coordinates'][] {
   return polygony;
 }
 
+/** Leží bod [délka, šířka] na pevnině? Obrys 1:50m; jezera a moře uvnitř pevniny (Kaspické) jsou voda. */
+export function naPevnine([x, y]: [number, number]): boolean {
+  for (const polygon of nactiPevninu('50m')) {
+    let uvnitr = false;
+    for (const kruh of polygon) {
+      for (let i = 0, j = kruh.length - 1; i < kruh.length; j = i++) {
+        const [xi, yi] = kruh[i];
+        const [xj, yj] = kruh[j];
+        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) uvnitr = !uvnitr;
+      }
+    }
+    if (uvnitr) return true;
+  }
+  return false;
+}
+
 /**
  * Rezerva kolem výřezu (podíl šířky a výšky): Mapa a čas leží pod celou plochou nástroje a dá se posouvat,
  * podklad proto pokračuje daleko za výřez období. Mapa světa už další okolí nemá, tam stačí třetina.
@@ -367,7 +383,7 @@ function krokSite(meritko: number): number {
  * Obal projekce, který v pixelech vynechá body bližší než `tolerance` k poslednímu zachovanému bodu.
  * Pobřeží 10m má tisíce bodů na pixel; tohle je zmenší zhruba desetkrát bez viditelného rozdílu.
  */
-function zjednodusena(proj: ReturnType<typeof projekce>, tolerance: number) {
+export function zjednodusena(proj: ReturnType<typeof projekce>, tolerance: number) {
   return {
     stream(vystup: any) {
       let px = NaN;
@@ -489,6 +505,8 @@ export interface PodkladObdobi {
   /** pozice míst v pixelech výřezu (i mimo výřez, kvůli štítkům u okraje) */
   mista: Record<string, [number, number]>;
   krajiny: { id: string; nazev: string; dnes?: string; druh: 'more' | 'krajina'; xy: [number, number] }[];
+  /** řeky podle velikosti a jezera; `meritko` výřezu říká, od jakého přiblížení se ukážou menší (src/lib/vodstvo.ts) */
+  voda?: { reky: [string, string, string]; jezera: string; meritko: number };
   /** převody do ostatních období, pro plynulý přesun kamery */
   prevody: Record<string, Prevod>;
   popis: string;

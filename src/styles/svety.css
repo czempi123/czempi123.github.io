@@ -118,3 +118,9 @@
   :root[data-svet] .hlavicka .hledat :is(span, kbd) { display: none; }
   :root[data-svet] .hlavicka .nastroje { gap: 8px; }
 }
+/* Nejužší notebook a tablet na šířku: vstupy se přitáhnou k sobě, jinak „Lidé a směry“ narazí do lupy. */
+@media (min-width: 900px) and (max-width: 1040px) {
+  :root[data-svet] .hlavicka .vstupy ul { gap: 0; }
+  :root[data-svet] .hlavicka .vstupy a,
+  :root[data-svet] .hlavicka .vstupy a[aria-current='page'] { padding: 0 9px; }
+}

@@ -558,6 +558,23 @@
   // Vrstvy: co navíc ukázat. Vysvětlení říká, co dělá stinOdkazu v src/lib/cas-mapy.ts.
   let vrstvy = $state(false);
   let tlVrstvy: HTMLButtonElement | undefined = $state();
+  /** Panel leží v nejvyšší vrstvě prohlížeče (popover), takže ho nezakryje výprava, hledání ani osa. Otevře se vedle
+      svého tlačítka; když by přesáhl volnou část mapy, posune se nahoru, nejvýš k hraně nástrojů. */
+  function panelVrstev(panel: HTMLElement) {
+    panel.showPopover();
+    $effect(() => {
+      void [sirka, vyska, volno.h, zakryto.vpravo];
+      const tl = tlVrstvy!.getBoundingClientRect();
+      const nastroje = tlVrstvy!.parentElement!.getBoundingClientRect();
+      const dno = (panel.parentElement as HTMLElement).getBoundingClientRect().top + volno.h - 10;
+      const vpravo = document.documentElement.clientWidth - nastroje.left + (telefon ? 10 : 14);
+      panel.style.right = `${vpravo}px`;
+      panel.style.maxWidth = `calc(100vw - ${vpravo + 10}px)`;
+      // Vedle karty je nahoře volno (hledání je v kartě) a níž by panel zakryl vybraného člověka.
+      const chci = zakryto.vpravo ? nastroje.top : tl.top;
+      panel.style.top = `${Math.max(nastroje.top, Math.min(chci, dno - panel.offsetHeight))}px`;
+    });
+  }
   function klepnuti(e: PointerEvent) {
     const t = e.target as Element | null;
     if (vrstvy && !t?.closest?.('.vrstvy, .nastroj--vrstvy')) vrstvy = false;
@@ -826,14 +843,14 @@
   {/if}
 
   <!-- Ovládání mapy: přiblížit, oddálit, celé období a co navíc ukázat. -->
-  <div class="nastroje" data-prekazka style:right="{zakryto.vpravo + (telefon ? 10 : 18)}px" role="group" aria-label="Ovládání mapy">
+  <div class="nastroje" class:nastroje--nizke={telefon && volno.h < 200} data-prekazka style:right="{zakryto.vpravo + (telefon ? 10 : 18)}px" role="group" aria-label="Ovládání mapy">
     <button type="button" class="nastroj" aria-label="Přiblížit mapu" onclick={() => zmenPriblizeni(1.6)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg></button>
     <button type="button" class="nastroj" aria-label="Oddálit mapu" onclick={() => zmenPriblizeni(1 / 1.6)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" /></svg></button>
     <button type="button" class="nastroj" aria-label="Ukázat celé období" onclick={celaMapa}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5" /></svg></button>
     <button type="button" class="nastroj nastroj--vrstvy" bind:this={tlVrstvy} aria-label="Co na mapě ukázat" aria-expanded={vrstvy} aria-controls="mapa-vrstvy" class:nastroj--zapnuty={stin} onclick={() => (vrstvy = !vrstvy)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 18 7.5 10 12 2 7.5ZM3 11.5 10 15.5 17 11.5" /></svg></button>
   </div>
   {#if vrstvy}
-    <div class="vrstvy" id="mapa-vrstvy" style:right="{zakryto.vpravo + (telefon ? 64 : 76)}px">
+    <div class="vrstvy" id="mapa-vrstvy" popover="manual" {@attach panelVrstev}>
       <label class="prepinac-stinu">
         <input type="checkbox" checked={stin} aria-describedby="stin-vysvetleni" onchange={(e) => onstin((e.currentTarget as HTMLInputElement).checked)} />
         <span>Ukázat i ty, na které někdo navazuje</span>
@@ -855,6 +872,13 @@
     <use href="#pevnina-{p.obdobi}-{p.druh}" class="linka" />
     <use href="#pevnina-{p.obdobi}-{p.druh}" class="mezera" />
     <use href="#pevnina-{p.obdobi}-{p.druh}" class="pevnina" />
+    {#if p.voda}
+      <!-- Menší řeky až zblízka: v celém období by z nich byla jen šmouha. -->
+      {#each p.voda.reky as d, i (i)}
+        {#if d && p.voda.meritko * kam.s >= [0, 1400, 3000][i]}<path {d} class="reka reka--{i + 1}" />{/if}
+      {/each}
+      <path d={p.voda.jezera} class="jezero" />
+    {/if}
     {#each p.krajiny as k (k.id)}
       <text x={k.xy[0]} y={k.xy[1]} class="krajina krajina--{k.druh}" class:krajina--zakryta={zakryteKrajiny.has(k.id)} text-anchor="middle">
         {k.druh === 'more' ? k.nazev : k.nazev.toLocaleUpperCase('cs')}
@@ -900,6 +924,10 @@
   .linka { fill: none; stroke: var(--tuzka); stroke-linejoin: round; stroke-width: calc(11px * var(--k)); opacity: 0.34; }
   .mezera { fill: none; stroke: var(--more); stroke-linejoin: round; stroke-width: calc(8px * var(--k)); }
   .pevnina { fill: var(--list); stroke: var(--ink-2); stroke-width: calc(1.3px * var(--k)); stroke-linejoin: round; }
+  .reka, .jezero { --voda: color-mix(in srgb, color-mix(in srgb, var(--pero) 45%, var(--tuzka)) 52%, var(--list)); fill: none; stroke: var(--voda); stroke-linejoin: round; stroke-linecap: round; stroke-width: calc(1.2px * var(--k)); }
+  .reka--1 { stroke-width: calc(2.4px * var(--k)); }
+  .reka--2 { stroke-width: calc(1.8px * var(--k)); }
+  .jezero { fill: var(--more); }
   .krajina { font-family: var(--font-sans); font-size: calc(12px * var(--k)); font-weight: 500; letter-spacing: 0.18em; fill: var(--ink-3); paint-order: stroke; stroke: var(--list); stroke-width: calc(4px * var(--k)); stroke-linejoin: round; transition: opacity var(--d-listek); }
   .krajina--more { font-family: var(--font-serif); font-style: italic; font-size: calc(19px * var(--k)); font-weight: 400; letter-spacing: 0.08em; fill: var(--ink-2); stroke: var(--more); }
   .krajina--zakryta { opacity: 0; }
@@ -1054,7 +1082,7 @@
   @media (hover: hover) { .nastroj:hover { background: var(--listek); } }
   .nastroj:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
   .nastroj[aria-expanded='true'], .nastroj--zapnuty { background: var(--ink); color: var(--na-inkoustu); }
-  .vrstvy { position: absolute; top: 18px; z-index: 14; width: 290px; max-width: calc(100% - 90px); padding: var(--s-3) var(--s-4) var(--s-4); background: var(--list); box-shadow: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), var(--lezi); cursor: auto; }
+  .vrstvy { position: fixed; inset: auto; margin: 0; border: 0; width: 290px; color: var(--ink); padding: var(--s-3) var(--s-4) var(--s-4); background: var(--list); box-shadow: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), var(--lezi); cursor: auto; }
   .prepinac-stinu { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--fs-ovladani); font-weight: 600; line-height: 1.25; color: var(--ink); cursor: pointer; }
   .prepinac-stinu input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
   .vrstvy p { margin: 4px 0 0; font-size: var(--fs-drobny); line-height: 1.45; color: var(--ink-2); }
@@ -1070,7 +1098,11 @@
     .listek__odkaz { min-height: 32px; }
     .okraj { height: 44px; }
     .tiche { height: 44px; margin-top: -22px; }
-    .nastroje, .vrstvy { top: 10px; }
+    .nastroje { top: 10px; }
+    /* Nad otevřeným listem na nízkém telefonu by poslední tlačítko zajelo pod osu: nástroje stojí po dvou. */
+    .nastroje--nizke { display: grid; grid-template-columns: 44px 44px; }
+    .nastroje--nizke .nastroj:nth-child(2) { border-top: 0; }
+    .nastroje--nizke .nastroj:nth-child(even) { border-left: 1px solid var(--linka); }
     .zprava { top: 70px; }
     .zprava p { white-space: normal; text-align: center; width: max-content; max-width: 78vw; }
   }

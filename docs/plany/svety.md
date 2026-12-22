@@ -36,6 +36,8 @@ Mapa je plocha celé stránky pod pásem období a všechno ostatní leží nad 
 - **Štítky**: ústřižek papíru s polem v barvě doby. Na poli je ikona člověka, když je tu sám, jinak kolik lidí tu je; bez ikony první písmeno jména. Místo ukazuje bod vedle štítku a spojí je čára. Štítek člověka mimo výřez má na poli šipku. Na celém období jméno místa a lidé, na telefonu a v tísni místo a počet, nejvzdálenější pohled jen špendlík. Po přiblížení se ukážou i místa, kde právě nikdo není („kdo tu kdy byl“).
 - **Řeka životů a karta jsou zásuvky.** Na počítači ucho nad osou a list vpravo, na telefonu dvě záložky a list zespodu. Mapa si pamatuje jen to, jestli byla řeka otevřená.
 - **Život vybraného:** když by zastávky jeho života ležely na celém období moc blízko u sebe (Hus, Abelárd), kamera se přiblíží na ně (`pohledNaZivot`). Celá mapa nebo zavření karty vrátí celé období.
+- **Řeky a jezera** jsou součástí podkladu (`voda` v `/mapa/podklad/…json`): veletoky vždy, menší řeky až po přiblížení. Bez nich je život ve vnitrozemí prázdný papír.
+- **Panel Co na mapě ukázat** leží ve vrchní vrstvě prohlížeče (`popover`), vedle svého tlačítka: nic ho nezakryje a on nezakryje kartu.
 - **Trasa života** vybraného vede přes jeho zastávky, projitá část plně, zbytek tečkovaně.
 
 ## Tři hotové světy
