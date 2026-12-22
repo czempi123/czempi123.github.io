@@ -1,0 +1,32 @@
+# Citlivá Volba · cesta 36, krok 5: otázka na vlastní víru (plán celek-14 › Cesta 36, Student, kterého se téma
+# bolestně týká; podklady celek-14-navrh.md › o). Bez pole na psaní a bez ukládání (jako cesta10-sam-bych-nesel):
+# nic do deníku, stavu bloku ani aktivity, Strany ji nepřijmou. Možnosti bez táborů „víra“ a „rozum“; věřící
+# i nevěřící dostanou myslitele, ne hodnocení; poslední možnost je mlčet. Averroes: Rozhodné pojednání (zákon
+# k filozofii vyzývá); Maimonides: Průvodce psaný pro žáka, který nevěděl, jestli jít za filozofií, nebo za učením
+# své víry (sep-maimonides). Odpověď nevěřícímu nepředpokládá, že student věří.
+druh: volba
+obdobi: 3
+nadtitulek: Jen pro tebe
+otazka: Tluče se ti někdy víra s tím, co se učíš?
+bezDuvodu: true
+ukladat: false
+moznosti:
+  - text: Věřím a rozum mi s tím spíš pomáhá.
+    tah: věřit a přemýšlet
+    zpetna: >-
+      Tak to viděl Averroes: víra podle něj k přemýšlení přímo vyzývá. Kdy ti rozum ve víře pomohl naposledy?
+  - text: Věřím, a někdy se mi to s tím, co se učím, tluče.
+    tah: unést rozpor
+    zpetna: >-
+      Pro takového čtenáře psal Maimonides svou největší knihu: pro žáka, který nevěděl, jestli jít za filozofií,
+      nebo za učením své víry. Nechtěl po něm, aby jedno z toho zahodil. Které místo se ti tluče nejvíc?
+  - text: Nevěřím, nebo nevím.
+    tah: hledat bez víry
+    zpetna: >-
+      I pro tebe tu zůstává otázka celé cesty: co dělat, když si dvě věci, kterým věříš, odporují. Averroes
+      i Maimonides by řekli, že rozhoduje důkaz, a to platí i bez víry. Komu věříš ty, když si nemůžeš ověřit sám?
+  - text: Tohle si nechám pro sebe.
+    tah: nechat si to pro sebe
+    zpetna: >-
+      V pořádku. Na tuhle otázku nemusíš odpovídat nikomu, ani sobě nahlas.
+zdroje: [averroes-fasl, sep-maimonides]

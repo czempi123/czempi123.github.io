@@ -93,8 +93,8 @@ describe('malá aktivita na všech medailoncích', () => {
   const vyber = aktivityStranekOsob(k, profily);
   const poradi = poradiLidi(data.lide.filter((o) => maStranku(o.id)));
 
-  it('medailonků je 33 a každý má aktivitu; profil nemá vybranou (má svou v MDX)', () => {
-    expect(medailonky).toHaveLength(33);
+  it('medailonků je 35 a každý má aktivitu; profil nemá vybranou (má svou v MDX)', () => {
+    expect(medailonky).toHaveLength(35); // + al-Ghazálí a al-Fárábí (celek 14, P7a)
     for (const id of medailonky) expect(vyber.get(id), id).toBeTruthy();
     for (const id of profily) if (vyber.has(id)) expect(vyber.get(id)).toBeNull();
   });

@@ -16,6 +16,8 @@ const STRANKY = [
   { druh: 'medailonek', adresa: '/osobnost/anaximandros/', a: 'Anaximandros', b: 'Thalés', veta: 'Žili současně asi 64 let.', psat: 'Hypa', vybrany: 'Hypatia', nova: /^Dělí je asi \d+ let\. To (je|jsou) (asi|víc než|skoro) .+ lidsk(ých životů|é životy|ý život)\.$/ },
   { druh: 'profil', adresa: '/osobnost/diogenes/', a: 'Diogenés', b: 'Antisthenés', veta: 'Žili současně asi 46 let.', psat: 'Epikt', vybrany: 'Epiktétos', nova: /^Dělí je asi \d+ let\. To (je|jsou) (asi|víc než|skoro) .+ lidsk/ },
   { druh: 'portrét', adresa: '/osobnost/sokrates/', a: 'Sókratés', b: 'Platón', veta: 'Žili současně asi 28 let.', psat: 'Aristot', vybrany: 'Aristotelés', nova: /^Dělí je (asi )?15 let\.$/ },
+  // Výchozí dvojici určila stránka ručně (DobaALide druhy): pravidla by daly Aristotela, kterého Averroes četl (celek 14, P7b).
+  { druh: 'profil, dvojice ze stránky', adresa: '/osobnost/averroes/', a: 'Averroes', b: 'Maimonides', veta: 'Žili současně asi 60 let.', psat: 'Avic', vybrany: 'Avicenna', nova: /^Dělí je asi \d+ let\./ },
 ] as const;
 
 const ostrov = 'astro-island[component-url*="DvaZivoty"]';

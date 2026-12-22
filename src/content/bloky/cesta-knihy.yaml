@@ -1,0 +1,56 @@
+# Cesta knihy pro cestu 36 (celek 14; K1 blok, P8 cesta). Zastávky a zdroje: docs/podklady/celek-14-data.md › f.
+# P8 ověřil obě zastávky z kOvereni: Paříž 1210 v Chartulariu I, č. 11 (zákaz platí i pro výklady, „nec commenta“;
+# synoda zasedala v Paříži, ne v Sens), Toledo podle SEP (Hasse) a Wikipedie (Grant 1974): Gerard přeložil z arabštiny
+# i knihu O nebi; Averroovy výklady se do latiny překládaly až po roce 1220 jinde (Michael Scotus), proto z věty zmizely.
+druh: cesta-knihy
+obdobi: 3
+otazka: "Kniha tvrdí, že svět nikdy nezačal. Kdo ji cestou přečte a kdo se jí lekne?"
+kniha: Aristotelova kniha
+zastavky:
+  - misto: athenes
+    rok: -335
+    osoba: aristoteles
+    veta: "V Lykeiu učí, že nikdy nebyl čas bez pohybu. Svět podle něj nezačal a neskončí."
+  - misto: alexandrie
+    rok: 529
+    kdo: Jan Filoponos
+    veta: "Křesťanský učenec napíše knihu proti věčnosti světa. Téhož roku ukončí císař Justinián pohanskou výuku filozofie v Athénách."
+  - misto: bagdad
+    rok: 830
+    priblizne: true
+    kdo: překladatelé kolem al-Kindího
+    veta: "Aristotelés se učí arabsky. Překladatelé ho převádějí na zakázku chalífova dvora a s ním i Filoponovy námitky."
+  - misto: buchara
+    rok: 997
+    priblizne: true
+    osoba: avicenna
+    veta: "Avicenna čte Metafyziku přes čtyřicetkrát, než jí porozumí. Svět mu pak vyjde věčný, a přesto stvořený Bohem."
+  - misto: bagdad
+    rok: 1095
+    osoba: al-ghazali
+    veta: "Al-Ghazálí napíše, že věčnost světa dokázat nejde. Kdo ji učí, odpadl podle něj od víry."
+  - misto: cordoba
+    rok: 1169
+    priblizne: true
+    osoba: averroes
+    veta: "Chalífa se Averroa zeptá, jestli je nebe věčné. Averroes se bojí odpovědět, a pak celý život vykládá Aristotela."
+  - misto: fustat
+    rok: 1190
+    osoba: maimonides
+    odbocka: true
+    veta: "Maimonides píše, že věčnost světa nikdo nedokázal. Drží se proto Písma, podle kterého svět začal."
+  - misto: toledo
+    rok: 1175
+    priblizne: true
+    kdo: Gerard z Cremony
+    veta: "Gerard z Cremony přeloží z arabštiny do latiny i Aristotelovu knihu O nebi. Otázka z chalífova dvora míří do Evropy."
+  - misto: pariz
+    rok: 1210
+    kdo: biskupové na synodě v Paříži
+    veta: "V Paříži se Aristotelovy knihy o přírodě ani výklady k nim nesmějí číst, veřejně ani soukromě."
+  - misto: pariz
+    rok: 1277
+    kdo: biskup Štěpán Tempier
+    veta: "Biskup zakáže učit 219 tezí, mezi nimi věčnost světa. Averroista je tu nadávka."
+zaver: "Věta z Athén prošla řečtinou, arabštinou i latinou, mezi křesťany, muslimy i židy. Každý čtenář v ní našel něco jiného, podle toho, čemu věřil a koho se bál.\n\nKterému z nich rozumíš nejvíc?"
+zdroje: [sep-aristotle, sep-philoponus, sep-arabic-greek, britannica-bayt-al-hikmah, avicenna-autobiografie, sep-ibn-sina-metafyzika, sep-al-ghazali, marrakusi-mudzib, sep-ibn-rushd, sep-maimonides, maimonides-pruvodce, sep-arabic-islamic-influence, wikipedia-gerard-cremona, chartularium-1210, sep-condemnation-1277]

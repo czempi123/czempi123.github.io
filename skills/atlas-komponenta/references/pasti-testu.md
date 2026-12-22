@@ -3,7 +3,7 @@
 Chyby v testech v Playwrightu a ve snímcích, kvůli kterým test padal nebo neviděl, co měl.
 
 - Chromium nevyfotí najednou stránku vyšší než asi 16 000 px; dlouhé stránky foť po částech (`scripts/snimky-listy.mjs`).
-- Studentské věty hlídají testy přesným zněním. Než opravíš větu, najdi ji v `tests/` (`grep -rn`) a test uprav v tomtéž commitu. Věta s jednopísmennou předložkou má v sestavené stránce nezlomitelnou mezeru: `toContainText` ji snese, `textContent.includes` ne. Výpis nezkracuj: průchod cesty bez odkrytí hlídá věty každého kroku až na konci souboru (`cesta8.spec.ts:314`).
+- Studentské věty hlídají testy přesným zněním. Než opravíš větu, najdi ji v `tests/` (`grep -rn`) a test uprav v tomtéž commitu. Věta s jednopísmennou předložkou má v sestavené stránce nezlomitelnou mezeru: `toHaveText` a `toContainText` ji s řetězcem snesou, s regulárním výrazem ne (piš `s\skamarády`), `textContent.includes` také ne. Výpis nezkracuj: průchod cesty bez odkrytí hlídá věty každého kroku až na konci souboru (`cesta8.spec.ts:314`).
 - `scripts/kontrola-fokus.mjs` ohlásí stránce klávesu sám (stránka dorovnává jen po fokusu z klávesnice): pole pod lištou, které hlásí, už není planý poplach.
 - V testu najde `getByLabel('Druh')` i tlačítko s `aria-label` „Přidat do hodiny: Zkus to žít: Druhé ucho“ (podřetězec bez ohledu na velikost písmen), a `locator('details', { hasText })` i text ve sbalených potomcích: pole s krátkým popiskem hledej podle id nebo s `exact`, skupinu podle jejího nadpisu (hodiny-v1, H2).
 - V Chromiu na Macu šipka dolů na zavřeném `<select>` otevře nabídku a hodnotu nezmění; v testu vybírej klávesnicí napsáním začátku názvu možnosti (`keyboard.type('Ote')`), ne šipkami (hodiny-v1, H4).

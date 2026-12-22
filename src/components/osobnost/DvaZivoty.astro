@@ -3,6 +3,8 @@
 // Výchozí dvojice a nabídka se skládají z dat (src/lib/dvojice.ts). Stránka nese jen osobu, výchozího druhého
 // člověka a id lidí v nabídce; jména a roky ostatních si ostrov stáhne ze sdíleného /dva-zivoty.json (revize R, otázka 4).
 // Použití: <DvaZivoty osoba={osoba} dalsi={dalsi} /> (jen v DobaALide.astro)
+// Výjimka z pravidel: `druhy` (id z lide.yaml) určí výchozího druhého člověka ručně, když stránka stojí na dvojici,
+// kterou pravidla nevyberou (Averroes a Maimonides, celek 14 P7b: Averroes četl jen Aristotela, pravidla by daly jeho).
 import Ostrov from '../ostrovy/DvaZivoty.svelte';
 import type { TOsoba } from '../../lib/schema';
 import { data, vztahyOsoby } from '../../lib/data';
@@ -10,12 +12,15 @@ import { vytahZivota } from '../../lib/dva-zivoty-data';
 import { adresaStranekOsob } from '../../lib/stranky-osob';
 import { soucasniciNaOse, vychoziDvojice, vyberDruhehoZivota } from '../../lib/dvojice';
 
-interface Props { osoba: TOsoba; dalsi?: TOsoba[] }
-const { osoba, dalsi = [] } = Astro.props;
+interface Props { osoba: TOsoba; dalsi?: TOsoba[]; druhy?: string }
+const { osoba, dalsi = [], druhy } = Astro.props;
 const osoby = [osoba, ...dalsi];
 const naStrance = new Set(osoby.map((o) => o.id));
 const adresa = await adresaStranekOsob();
-const vychozi = vychoziDvojice(osoba, data.lide, data.vztahy, (id) => !!adresa(id), naStrance);
+if (druhy && (naStrance.has(druhy) || !data.lide.some((o) => o.id === druhy))) {
+  throw new Error(`Dva životy: druhý člověk „${druhy}“ není v lide.yaml, nebo je osobou stránky.`);
+}
+const vychozi = druhy ? { id: druhy } : vychoziDvojice(osoba, data.lide, data.vztahy, (id) => !!adresa(id), naStrance);
 // „Z Doby a lidí“: lidé ze vztahů a z mini osy, tedy ti, které student na stránce právě viděl.
 const zDoby = new Set([
   ...osoby.flatMap((o) => vztahyOsoby(o.id).map((v) => v.druhy.id)),

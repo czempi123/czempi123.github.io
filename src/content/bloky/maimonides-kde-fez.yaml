@@ -1,0 +1,12 @@
+# Kde to bylo? na profilu Maimonida (celek 14, P7b): daleká cesta z Córdoby přes Fez a Akko do Egypta (pravidlo
+# pestrosti 4; podklady celek-14-navrh.md › l). Stojí v kapitole 01 dřív, než text Fez jmenuje; Mapa při čtení
+# ukazuje jen Córdobu a Fustát. Pobyt z lide.yaml (fez, pobyt 1160–1165, sep-maimonides); plavba do Akka
+# z Friedländerova úvodu k Průvodci (podklady celek-14.md › c, Tvrzení 4). Věta po odhalení se skládá z dat.
+druh: kde
+obdobi: 3
+otazka: "Na pět let se rodina usadila v jednom městě v severní Africe. Kde?"
+osoba: maimonides
+misto: fez
+role: pobyt
+kde: "ve Fezu"
+zdroje: [sep-maimonides, maimonides-pruvodce]

@@ -192,3 +192,5 @@ Co se nepovedlo v kódu, testech, skriptech a nástrojích: rozvržení a pohyb,
 - Server na portu 4322 z jiné kopie repozitáře Playwright tiše převezme: v druhé kopii pusť testy s vlastním portem (→ `skills/atlas-komponenta/references/pasti-testu.md`).
 - Referenční snímky jsou zvlášť pro Mac a Linux, linuxové obnoví workflow `snimky-linux.yml`; řádek, který má vyjít celý, potřebuje rezervu (→ `skills/atlas-komponenta/references/pasti-testu.md`).
 - Kresba s věcmi na klepnutí má plátno z HTML (`platno` v `Kresba.svelte`) a houpající se prvek se v Playwrightu klepe s `force` (→ `skills/atlas-komponenta/references/vzor-komponenty.md`, `skills/atlas-komponenta/references/pasti-testu.md`).
+- Prvek kreslený nad bodem mapy se zkouší na nejsevernější zastávce na 390 px (→ `skills/atlas-komponenta/references/kontrolni-seznam.md`).
+- „al-“ a jméno se nespojují znakem U+2060: Pagefind by stránku podle „Ghazálí“ nenašel (celek 14, O) (→ `skills/atlas-komponenta/references/caste-pasti.md`).

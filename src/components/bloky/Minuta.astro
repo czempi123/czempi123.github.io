@@ -1,0 +1,17 @@
+---
+// Minuta ve vzduchu: časovač pro pokus Létající člověk (celek 14, K2). Student zavře oči a nechá běžet minutu;
+// odpočet jde zastavit a pustit, na konci čeká otázka do dalšího kroku. Nic se neukládá a kresba nenabízí Kam dál.
+// Použití v MDX: <Minuta id="minuta-ve-vzduchu" />
+import Ostrov from '../ostrovy/Minuta.svelte';
+
+interface Props {
+  /** kotva kresby */
+  id?: string;
+  /** barva období (1–8) */
+  obdobi?: number;
+  /** délka v sekundách (výchozí minuta) */
+  delka?: number;
+}
+const { id = 'minuta-ve-vzduchu', obdobi = 3, delka = 60 } = Astro.props;
+---
+<Ostrov client:visible id={id} obdobi={obdobi} delka={delka} />

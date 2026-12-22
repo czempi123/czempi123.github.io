@@ -1,0 +1,47 @@
+# Změň jednu věc · cesta 36, krok 6: nový případ bez víry (docs/podklady/celek-14-navrh.md › j, Nový případ).
+# Lékař ve videu a doktorka; místo léku sirup na kašel bez receptu, ať případ nikoho nevede k vysazení léku.
+# Podmínky: studie (důkaz, Averroes a Maimonides), „vždycky“ (zvyk a převzetí, al-Ghazálí: tomu, co se tradovalo,
+# věřit nestačí), tatáž studie (jeden text, dvě čtení: Averroes). Autorský případ, bez historických tvrzení.
+druh: zmena
+obdobi: 3
+nadtitulek: Nový případ
+scena: >-
+  Představ si, že ti kamarádka pošle video. Lékař v něm tvrdí, že sirup na kašel, který se prodává v každé lékárně,
+  nefunguje. Tvoje doktorka ti ho přitom minulý týden doporučila a tvrdí opak.
+otazka: Komu uvěříš?
+moznosti:
+  - { id: video, text: "Lékaři z videa." }
+  - { id: doktorka, text: "Své doktorce." }
+  - { id: dukaz, text: "Nikomu, dokud nezjistím, kdo má důkaz." }
+  - { id: obema, text: "Oběma kousek. Nějak to půjde dohromady." }
+podminky:
+  - id: studie
+    prepinac: Lékař ve videu ukáže studii
+    zmena: >-
+      Teď lékař ve videu ukáže studii: stovky lidí, polovina brala sirup, polovina ne, a kašel přešel všem stejně rychle.
+    posun: >-
+      Posunul ses, když přibyl důkaz. Averroes i Maimonides by se taky
+      ptali, kdo něco dokázal, ne kdo je známější.
+      Jak ale poznáš, že je studie dobrá, když ji sám neumíš přečíst?
+    stejne: >-
+      Studie tvou odpověď nezměnila. Potvrdila ti ji, nestačí ti, nebo jí nevěříš?
+      A co by musela ukázat, abys změnil názor?
+  - id: vzdycky
+    prepinac: Doktorka řekne „to se tak vždycky dávalo“
+    zmena: >-
+      Teď se doktorky zeptáš proč, a ona řekne jen: „To se tak vždycky dávalo.“
+    posun: >-
+      Posunul ses, když se ukázalo, že doktorčin důvod je zvyk. Tak to viděl i al-Ghazálí: věřit tomu, co se tak vždycky
+      dělalo, mu nestačilo. Je ale její zkušenost s pacienty jen zvyk?
+    stejne: >-
+      Ani to tvou odpověď nezměnilo. Zvyk pro tebe tedy nerozhodl. Kdy je rozumné spolehnout se na to,
+      co se dělalo vždycky, a kdy už ne?
+  - id: tataz
+    prepinac: Oba čtou tutéž studii
+    zmena: >-
+      Teď se ukáže, že lékař z videa i doktorka se odvolávají na tutéž studii. Jen ji každý čte jinak.
+    posun: >-
+      Posunul ses, když se spor přesunul z lidí na text. To je Averroova situace: jedna kniha a dvě čtení.
+      Co uděláš jako první: přečteš si studii sám, nebo se zeptáš, jak ji kdo čte?
+    stejne: >-
+      Tvoje odpověď stojí, i když oba čtou totéž. Pak už nejde o to, komu věřit, ale jak číst. Kdo z nich čte pozorněji?

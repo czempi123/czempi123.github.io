@@ -19,7 +19,10 @@ async function projed(page) {
 
 async function odpovez(blok) {
   const tl = (nazev) => blok.getByRole('button', { name: nazev });
-  if (await tl('Tohle je můj tah').count()) {
+  if (await tl(/^Další zastávka/).count()) {
+    // Cesta knihy (celek 14): tlačítkem po zastávkách až do cíle (bez tažení).
+    for (let i = 0; i < 12 && (await tl(/^Další zastávka/).count()); i++) await tl(/^Další zastávka/).click();
+  } else if (await tl('Tohle je můj tah').count()) {
     await blok.locator('.karta').nth(1).click();
     await tl('Tohle je můj tah').click();
   } else if (await tl('Tohle je moje odpověď').count()) {

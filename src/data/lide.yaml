@@ -1181,3 +1181,121 @@
   kdo: Anglický františkán z vesnice Ockham, který studoval v Oxfordu a v noci utekl z papežského Avignonu k císaři.
   proc: Tvrdil, že ve světě jsou jen jednotlivé věci a obecné pojmy jako člověk nebo strom jsou jen znamení v mysli.
   zdroje: [sep-ockham, iep-ockham, ockham-summa-logicae, thorburn-1918]
+
+# Celek 14, P7a (15. 12. 2026): al-Fárábí, Avicenna, al-Ghazálí, Averroes, Maimonides (docs/podklady/celek-14-data.md › i,
+# celek-14.md › a až e). Pět nových osob schválil autor s Kostrou středověku (docs/rozhodnuti.md, 29. 11. 2026).
+# Avicenna: SEP dává narození „v 70. letech 10. století“, atlas tradiční 980 s priblizne. al-Fárábí zemřel v prosinci 950
+# nebo v lednu 951. al-Ghazálí: dvě krize (dvouměsíční skepse v mládí a odchod z Bagdádu 1095) se nesmějí slít.
+- id: al-farabi
+  jmeno: al-Fárábí
+  jmeno2: al-Fárábího
+  narozen: { rok: 870, priblizne: true }
+  zemrel: { rok: 950 }
+  obdobi: 3
+  hloubka: medailonek
+  medailonek: true
+  smery: [islamska-filozofie]
+  tradice: islamska
+  nabozenstvi: [islam]
+  linie: [vira-a-rozum]
+  mista:
+    - { misto: bagdad, role: pusobeni, do: 943, priblizne: true, zdroj: sep-al-farabi }
+    - { misto: damask, role: smrt, rok: 950, zdroj: sep-al-farabi }
+  kdo: Filozof, který v Bagdádu vykládal Aristotela a kterému říkali druhý učitel; prvním byl Aristotelés.
+  proc: Napsal knihu o tom, jak by žili obyvatelé ctnostné obce, a největší středověké pojednání o hudbě v islámských zemích.
+  atribut: { ikona: keys, nazev: klíč, proc: "Avicennovi dal klíč k Aristotelově Metafyzice, které ani po čtyřiceti čteních nerozuměl.", zdroj: avicenna-autobiografie }
+  zdroje: [sep-al-farabi, avicenna-autobiografie]
+
+- id: avicenna
+  jmeno: Avicenna
+  jmeno2: Avicenny
+  narozen: { rok: 980, priblizne: true }
+  zemrel: { rok: 1037 }
+  obdobi: 3
+  obrazek: avicenna-kanon-wellcome
+  hloubka: profil
+  smery: [islamska-filozofie]
+  tradice: islamska
+  nabozenstvi: [islam]
+  otazky: [5, 9]
+  linie: [vira-a-rozum]
+  mista:
+    - { misto: afsana, role: narozeni, rok: 980, priblizne: true, zdroj: sep-ibn-sina }
+    - { misto: buchara, role: studium, do: 999, zdroj: sep-ibn-sina }
+    - { misto: hamadan, role: pusobeni, od: 1015, do: 1024, priblizne: true, zdroj: sep-ibn-sina }
+    - { misto: isfahan, role: pusobeni, od: 1024, do: 1037, priblizne: true, zdroj: sep-ibn-sina }
+    - { misto: hamadan, role: smrt, rok: 1037, zdroj: sep-ibn-sina }
+  kdo: Lékař a filozof z Buchary, který putoval od jednoho perského dvora k druhému a v Hamadánu byl vezírem.
+  proc: Spojil Aristotela s vírou v jediného Boha a vymyslel člověka, který se vznáší ve vzduchu a stejně ví, že je.
+  atribut: { ikona: lantern, nazev: lampa, proc: "Podle vlastního vyprávění četl a psal v noci u lampy.", zdroj: avicenna-autobiografie }
+  zdroje: [sep-ibn-sina, avicenna-autobiografie, avicenna-nafs]
+
+- id: al-ghazali
+  jmeno: al-Ghazálí
+  jmeno2: al-Ghazálího
+  narozen: { rok: 1056, priblizne: true }
+  zemrel: { rok: 1111 }
+  obdobi: 3
+  hloubka: medailonek
+  medailonek: true
+  tradice: islamska
+  nabozenstvi: [islam]
+  otazky: [7]
+  linie: [vira-a-rozum]
+  mista:
+    - { misto: tus, role: narozeni, zdroj: sep-al-ghazali }
+    - { misto: bagdad, role: pusobeni, od: 1091, do: 1095, zdroj: sep-al-ghazali }
+    - { misto: damask, role: pobyt, od: 1095, do: 1097, priblizne: true, zdroj: ghazali-munqidh }
+    - { misto: tus, role: pusobeni, od: 1097, do: 1111, priblizne: true, zdroj: sep-al-ghazali }
+    - { misto: tus, role: smrt, rok: 1111, zdroj: sep-al-ghazali }
+  kdo: Nejslavnější učitel Bagdádu, který na vrcholu kariéry nemohl promluvit, rozdal majetek a odešel do Damašku.
+  proc: V Nesoudržnosti filozofů tvrdil, že filozofové své nauky nedokázali a že bavlnu nespálí oheň sám od sebe.
+  zdroje: [sep-al-ghazali, ghazali-munqidh, averroes-tahafut]
+
+- id: averroes
+  jmeno: Averroes
+  jmeno2: Averroa
+  narozen: { rok: 1126 }
+  zemrel: { rok: 1198 }
+  obdobi: 3
+  hloubka: profil
+  smery: [islamska-filozofie]
+  tradice: islamska
+  nabozenstvi: [islam]
+  otazky: [7]
+  linie: [vira-a-rozum]
+  mista:
+    - { misto: cordoba, role: narozeni, rok: 1126, zdroj: sep-ibn-rushd }
+    - { misto: sevilla, role: pusobeni, od: 1169, do: 1182, priblizne: true, zdroj: sep-ibn-rushd }
+    - { misto: marrakes, role: pusobeni, rok: 1182, priblizne: true, zdroj: sep-ibn-rushd }
+    - { misto: cordoba, role: pusobeni, od: 1182, do: 1195, priblizne: true, zdroj: sep-ibn-rushd }
+    - { misto: lucena, role: exil, od: 1195, do: 1197, priblizne: true, zdroj: sep-ibn-rushd }
+    - { misto: marrakes, role: smrt, rok: 1198, zdroj: sep-ibn-rushd }
+  kdo: Lékař a soudce z Córdoby, kterému chalífa svěřil vyložit Aristotelovy knihy tak, aby se daly pochopit.
+  proc: Tvrdil, že pravda neodporuje pravdě, a v latinské Evropě mu říkali prostě Komentátor.
+  atribut: { ikona: scales, nazev: váhy, proc: "Byl soudcem v Seville a v Córdobě jako jeho otec a dědeček.", zdroj: sep-ibn-rushd }
+  obrazek: averroes-liber-de-herbis
+  zdroje: [sep-ibn-rushd, marrakusi-mudzib, averroes-fasl, averroes-tahafut]
+
+- id: maimonides
+  jmeno: Maimonides
+  jmeno2: Maimonida
+  narozen: { rok: 1138, priblizne: true }
+  zemrel: { rok: 1204 }
+  obdobi: 3
+  hloubka: profil
+  tradice: zidovska
+  nabozenstvi: [judaismus]
+  otazky: [9]
+  linie: [vira-a-rozum]
+  mista:
+    - { misto: cordoba, role: narozeni, rok: 1138, priblizne: true, zdroj: sep-maimonides }
+    - { misto: fez, role: pobyt, od: 1160, do: 1165, zdroj: sep-maimonides }
+    - { misto: jeruzalem, role: pobyt, rok: 1165, zdroj: maimonides-pruvodce }
+    - { misto: fustat, role: pusobeni, od: 1166, do: 1204, zdroj: sep-maimonides }
+    - { misto: fustat, role: smrt, rok: 1204, zdroj: sep-maimonides }
+  kdo: Rabín a lékař z Córdoby, který před pronásledováním odešel přes Fez do Egypta.
+  proc: Napsal Průvodce zbloudilých pro žáka, kterého trápilo, jak spojit víru a filozofii.
+  atribut: { ikona: ship, nazev: loď, proc: "Ukázal na lodi, jak se k pravdě blížit tím, co o věci popřeme.", zdroj: maimonides-pruvodce }
+  obrazek: maimonides-autograf-wellcome
+  zdroje: [sep-maimonides, maimonides-pruvodce]

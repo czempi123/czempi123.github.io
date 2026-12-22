@@ -1,0 +1,14 @@
+# Návrat · cesta 36 „Co když si víra a rozum odporují?“: dvě verze jedné hádky (podklady celek-14-navrh.md › j,
+# Tři případy pro Návrat, první). Autorský případ bez historických osob, jiný než biologie (krok 3) a video (krok 6).
+# Závěr cesty je dopis (zaver: dopis).
+druh: navrat
+obdobi: 3
+cesta: co-kdyz-si-vira-a-rozum-odporuji
+pravidlo: cesta36-muj-dopis
+nazev: Dvě verze jedné hádky
+scena: >-
+  Představ si, že ti dva kamarádi vyprávějí tutéž hádku. Každý úplně jinak, a oba přísahají, že říkají pravdu.
+po:
+  ano: Co by sis od každého z nich nechal ukázat, než bys rozhodl?
+  upravim: Co tvému dopisu chybělo, když tu nejde o víru ani o knihu, ale o dva lidi, které máš rád?
+  nevim: "Jde tu o to, kdo lže, nebo o to, že každý viděl jen půlku?"

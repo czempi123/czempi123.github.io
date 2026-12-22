@@ -1,0 +1,44 @@
+# Spor · cesta 36 „Co když si víra a rozum odporují?“, krok 5: al-Ghazálí × Averroes „Hoří bavlna proto, že se jí dotkl oheň?“
+# Podklad: docs/podklady/celek-14-navrh.md › k, Spor (nejsilnější verze); P8 četl znovu Nesoudržnost Nesoudržnosti,
+# O přírodních vědách, první rozprava (Van den Bergh, muslimphilosophy.com tt-ns): al-Ghazálí: souběh neukazuje příčinu,
+# slepý od narození a víčka; Bůh v nás stvořil vědění, že takové možné věci dělat nebude, a dlouhý zvyk je upevní.
+# Averroes: popírat příčiny je sofistika, člověk popírá jazykem, co má v mysli; rozum je poznání věcí s příčinami,
+# kdo popírá příčiny, musí popřít rozum (citát averroes-tt-pricina v cestě není); kdo popírá nutné vědění, musí
+# přiznat, že ani jeho tvrzení není nutné; Bůh zvyk mít nemůže, Korán: v Božím postupu nenajdeš změnu.
+# Třetí argument každé strany odpovídá na námitku druhé. Že se nepotkali, říká scéna. Nikdo tu není „proti rozumu“.
+druh: spor
+obdobi: 3
+nadtitulek: Spor
+scena: >-
+  Al-Ghazálí napsal Nesoudržnost filozofů kolem roku 1095 v Bagdádu. Averroes se narodil patnáct let po jeho smrti
+  a odpověděl mu z druhého konce islámského světa.
+
+
+  Nikdy se nepotkali. Kdo z nich má pravdu, rozhodni sám.
+otazka: Hoří bavlna proto, že se jí dotkl oheň?
+strany:
+  - osoba: al-ghazali
+    postoj: To nevidíš. Vidíš jen, co jde po sobě.
+    argumenty:
+      - >-
+        Vidíš, že bavlna hoří, když se jí dotkne oheň. Že ji pálí oheň, ale nevidíš. Oči ti ukážou, co přichází spolu,
+        ne co co způsobilo.
+      - >-
+        Představ si slepého od narození, kterému ve dne sejmou blánu z očí. Bude si myslet, že vidí proto, že má oči otevřené.
+        Teprve když zapadne slunce, pozná, že bez světla nevidí nic.
+      - >-
+        Neříkám, že se máš bát, že se ti doma kniha promění v koně. Bůh v nás stvořil vědění, že takové věci dělat nebude,
+        a dlouhý zvyk to vědění upevní. Tvrdím jen, že nic z toho není nutné: Bůh by to mohl zařídit jinak.
+  - osoba: averroes
+    postoj: Ano. Jinak bys nevěděl vůbec nic.
+    argumenty:
+      - >-
+        Kdo popírá příčiny, které vidí, říká jazykem něco jiného, než má v mysli. Nebo ho zmátla pochybnost,
+        která jen vypadá chytře.
+      - >-
+        Rozum není nic jiného než poznání věcí s jejich příčinami. Kdo popře příčiny, popře i rozum,
+        a s ním to, že se dá vůbec něco vědět.
+      - >-
+        Kdo tvrdí, že nic nevíme nutně, nemůže ani o tomhle svém tvrzení říct, že ho ví. A o Božím zvyku mluvit nejde:
+        zvyk si dělá ten, kdo se mění, a Korán říká, že v Božím postupu změnu nenajdeš.
+zdroje: [averroes-tahafut, sep-al-ghazali, sep-ibn-rushd]

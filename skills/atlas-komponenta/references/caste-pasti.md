@@ -3,6 +3,7 @@
 Chyby, na kterých stavba komponent v atlasu už jednou spadla, a jak se jim vyhnout.
 
 - Nezlomitelnou mezeru v TypeScriptu piš jako `'\u00a0'`, v šabloně jako `&nbsp;`. Znak vložený přímo se při úpravách souboru může změnit na obyčejnou mezeru. Za jednopísmenné předložky a spojky ji doplňuje sestavení (`src/lib/sazba.js`): v MDX plugin `sazbaMdast`, v textech bloků `radek` a `odstavce`. Komponenta, která vypisuje text z dat nebo z atributu, zavolá `nezlomitelne()` sama: každý text z dat v obalu bloku, i věty `proc` cizích lidí ve hře, i ten, který v YAML letopočet nikdy neměl.
+- „al-“ a jméno nespojuj znakem U+2060: řádek se sice nezlomí, ale Pagefind pak slovo za spojovníkem nerozdělí a stránka se podle „Ghazálí“ nenajde (11 → 10 stránek, „Ghazálího“ 3 → 2). Jméno zlomené za „al-“ je menší škoda než stránka, kterou student nenajde (celek 14, O).
 - `requestAnimationFrame`, `matchMedia`, `localStorage` a `history` nejsou při sestavení (SSR) k dispozici: používej je jen v `onMount`, v obsluze událostí nebo za kontrolou `typeof`.
 - Efekt (`$effect`), který zapisuje stav, jenž sám čte, se zacyklí nebo si zruší vlastní práci; čtení zabal do `untrack`.
 - Ostrov s `client:visible` se hydratuje až po posunu k němu; test musí počkat na `astro-island[component-url*="Jmeno"]:not([ssr])`, jinak klikne dřív než skript.
