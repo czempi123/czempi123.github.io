@@ -58,12 +58,12 @@ hlasy:
   - osoba: heloisa
     odpoved: "Nejdřív se poctivě zeptej sám sebe, proč mu ho nechceš dát. Ze strachu o něj, nebo protože chceš mít navrch? Navenek to vypadá stejně, ale správné je jen jedno."
     myslenka: >-
-      Nikdo z ostatních se neptá, s jakým srdcem rozhoduješ ty. Héloïsa se na to ptala celý život.
+      Héloïsa se u každého činu ptala, s jakým srdcem ho člověk dělá. Co je vidět zvenku, jí nestačilo.
       V dlouhém dopise Abelárdovi psala o tom, za co je člověk vinen, a soudila tak i sama sebe:
     citat: heloisa-srdce
     zdroje: [heloisa-dopisy]
   - osoba: hus
-    odpoved: "Řekni mu do očí, proč mu ho teď nedáš, a nech ho, ať ti ukáže, v čem se mýlíš. Když tě přesvědčí, vrať mu ho. Když ne, nevracej, i kdyby se zlobil."
+    odpoved: "Řekni mu rovnou, proč mu ho teď nedáš, a nech ho, ať ti ukáže, v čem se mýlíš. Když tě přesvědčí, vrať mu ho. Když ne, nevracej, i kdyby se zlobil."
     myslenka: >-
       Kostnický koncil chtěl po Husovi, aby odvolal všechno, co z jeho knih vybral. Nechat se opravit Hus neodmítal,
       jen se nechtěl nechat přinutit. Z vězení to vysvětlil přátelům v Praze:
@@ -73,7 +73,7 @@ kamDal:
   - { href: /pokus/gyguv-prsten/, nadtitulek: Myšlenkový pokus, text: Gýgův prsten }
   - { href: /osobnost/sokrates/#posledni-den, nadtitulek: Portrét Sókrata, text: Poslední den }
   - { href: /cesta/staci-vedet-co-je-spravne/, nadtitulek: Cesta, text: "Stačí vědět, co je správné?" }
-  - { href: /osobnost/hus/, nadtitulek: Profil, text: "Jan Hus: neodvolal, dokud ho nevyvrátí" }
+  - { href: /osobnost/hus/, nadtitulek: Profil, text: "Jan Hus: chtěl být vyvrácen, ne přinucen" }
 ---
 
 Představ si, že se tvůj kamarád večer pohádal s přítelkyní. Aby jí ve vzteku nenapsal něco, čeho by litoval, dal ti mobil na uschování. Řekl: „Vrať mi ho, kdykoli si o něj řeknu.“

@@ -178,6 +178,8 @@ const mapaCteni = !dvojice && krokyCteni(fm.kapitoly).length >= 2;
 
 <style>
   .vstupy-dvojice { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); margin-top: var(--s-6); }
+  /* Lístky cest jsou kontejner (inline-size), bez vlastní šířky by se ve flexu smrskly na pahýl. */
+  .vstupy-dvojice > :global(.vstupy-osoby--cesty) { flex: 0 1 320px; min-width: 0; margin-top: 0; }
   .osobnost__hlavicka {
     display: grid;
     gap: var(--s-6);

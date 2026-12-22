@@ -1,6 +1,6 @@
 # Pro učitele: celek 15 „Smím neposlechnout, když mi to zakazuje svědomí?“
 
-Podklady pro toho, kdo s celkem pracuje ve třídě. Patří k němu cesta 11 „Smím neposlechnout, když mi to zakazuje svědomí?“ (`/cesta/smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi/`, osm kroků, asi sedmadvacet minut), profil Jana Husa (`/osobnost/hus/`), společný portrét Petra Abelárda a Héloïsy (`/osobnost/abelard-a-heloisa/`), stránka směru scholastika (`/smer/scholastika/`) a hlasy Husa a Héloïsy na otázce 2 „Co je správné a co dlužím druhým?“ (`/otazka/co-je-spravne/`). Studenti tenhle soubor nevidí a web na něj neodkazuje. Stojí na podkladových listech `docs/podklady/celek-15.md`, `celek-15-data.md` a `celek-15-navrh.md`, kde je u každého tvrzení pramen.
+Podklady pro toho, kdo s celkem pracuje ve třídě. Patří k němu cesta 11 „Smím neposlechnout, když mi to zakazuje svědomí?“ (`/cesta/smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi/`, osm kroků, asi čtyřiadvacet minut), profil Jana Husa (`/osobnost/hus/`), společný portrét Petra Abelárda a Héloïsy (`/osobnost/abelard-a-heloisa/`), stránka směru scholastika (`/smer/scholastika/`) a hlasy Husa a Héloïsy na otázce 2 „Co je správné a co dlužím druhým?“ (`/otazka/co-je-spravne/`). Studenti tenhle soubor nevidí a web na něj neodkazuje. Stojí na podkladových listech `docs/podklady/celek-15.md`, `celek-15-data.md` a `celek-15-navrh.md`, kde je u každého tvrzení pramen.
 
 ## Na jednu hodinu, nebo na dvě
 

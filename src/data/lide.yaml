@@ -1205,7 +1205,7 @@
     - { misto: kozi-hradek, role: pusobeni, od: 1412, do: 1414, priblizne: true, zdroj: lutzow-hus }
     - { misto: kostnice, role: pobyt, od: 1414, do: 1415, zdroj: britannica-hus }
     - { misto: kostnice, role: smrt, rok: 1415, zdroj: britannica-hus }
-  kdo: Kazatel Betlémské kaple a rektor pražské univerzity, kterého kostnický koncil roku 1415 odsoudil a upálil.
+  kdo: Kazatel Betlémské kaple a rektor pražské univerzity, kterého roku 1415 odsoudil jako kacíře koncil v Kostnici.
   proc: Odmítl odvolat, co neučil, a žádal, aby mu omyl dokázali z Písma.
   atribut:
     ikona: pulpit

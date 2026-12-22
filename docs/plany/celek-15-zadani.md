@@ -1,6 +1,6 @@
 # Celek 15: provedená zadání
 
-Zadání kroků celku 15, které už proběhly, přesunutá z `docs/plany/celek-15.md`. Zadání dalšího kroku je v plánu.
+Zadání kroků celku 15, které už proběhly, přesunutá z `docs/plany/celek-15.md`.
 
 ## Zadání Sloučení 2
 
@@ -160,4 +160,20 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
 8. npm run build a celé npm test: astro check a sestavení nikdy zároveň; Playwright na dvě poloviny souběžně (--shard=1/2 a 2/2, --workers=2, každá svůj volný PW_PORT přes lsof a svůj --output, PW_BEZ_BUILDU=1), spuštěné odpojeně (perl POSIX::setsid). Co padá jen pod zátěží, pusť samotné.
 9. Do plánu Po K3, Co rozhodnout po K3 jen když je co, tabulka K3 hotovo s datem a Zadání R (Opus 5.5 · high, skill atlas-revize, podle řádku R v tabulce); Po Sloučení 2 do celek-15-po-krocich.md, Zadání K3 do celek-15-zadani.md, rozhodnutí do docs/rozhodnuti.md. Commit česky. Na GitHub nic neposílej.
 10. Napiš mi krátce, co je hotové, nad čím jsi váhal a co by šlo jinak, přilož snímky a hotové zadání R s modelem a úsilím.
+```
+
+## Zadání R
+
+Opus 5.5 · high se skillem `atlas-revize` (a `atlas-psani` pro perspektivu Lidský hlas). Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas).
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-15 (větev celek-15). Hlavní kopie a ostatní worktree patří jiným krokům: na ně nesahej a nikdy nespouštěj git worktree prune. Vzdálené souborové nástroje pod .claude/ nezapisují: piš přes device_bash, git, npm a testy přes Desktop Commander (zsh na Macu). Úkol: krok R celku 15, revize celku „Smím neposlechnout, když mi to zakazuje svědomí?“. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. git status bez necommitnutých změn (složka Claude outputs je mimo git). Přečti CLAUDE.md, docs/styl.md, rozcestník docs/pouceni.md, skilly atlas-revize a atlas-psani, v docs/plany/celek-15.md tabulku kroků, Obsah větve a Po K3; v docs/plany/celek-15-po-krocich.md Po P8 a Nad čím jsem váhal u Po P7a a Po P7b. Podklady docs/podklady/celek-15*.md čti jen tam, kde ověřuješ konkrétní tvrzení (nejdřív grep -n '^## ').
+1. Projdi celek: cesta 11 (8 kroků), profil Jana Husa, společný portrét Abelárda a Héloïsy, směr scholastika, hlasy Husa a Héloïsy na otázce 2, čtyři nové stránky pojmů (svědomí, úmysl, souhlas, nevědomost), odstavec středověku k otázce 2, list ucitel/celek-15.md a deník Tvoje středověk. Pět perspektiv skillu atlas-revize (filozof, historik, student, učitel, uživatel) a Lidský hlas podle atlas-psani.
+2. Zvlášť: čtení očima katolíka, evangelíka i nevěřícího (Hus není národní svatý ani kacíř, o kterém je rozhodnuto; koncil nejsou „ti zlí“ a žaloba v Porotě má svůj nejsilnější důvod) a studenta, jehož svědomí jde proti rodičům (kroky 1, 3 a 7, podmínka „někdo, koho máš rád“, zpětné vazby); upálení jen věcně a ne na první obrazovce; Héloïsa jako plný hlas, ne postava Abelárdova příběhu; kontrola kurikula (7 otázek, skills/atlas-obdobi/references/kontrola-kurikula.md) a pravidel pestrosti (skills/atlas-cesta/references/aktivity.md); opakování scén a citátů v celku (nejvýš dvakrát); osa hlasů otázky 2 na 390 px (pět řádků, autor 21. 12. 2026 nechal).
+3. Tvoje středověk se všemi pěti cestami (vzorový deník tests/e2e/denik-stredovek.json): čti odstavce Kdo to viděl podobně jako ty tak, jak je student uvidí o týdny později a bez kroku cesty. Věty, které ukazují na něco v kroku (např. „z konce videa“ u Augustina v cestě 10), uprav tak, aby seděly na obou místech. Projdi i Moje filozofie a kvíz Co ti zůstalo? (výpis: npx vite-node scripts/zustalo-vypis.ts stredovek).
+4. Prohlídka v prohlížeči: cesta, profil, portrét, scholastika a deník na 390 a 1440 px ve světlém i tmavém režimu, jen klávesnicí a jednou bez odkrytí bloků. Snímky do Claude outputs/c15-r/ (node scripts/staticky-server.mjs na volném portu, ZAKLAD; snimky-cesta.mjs, snimky-tvoje-stredovek.mjs). Playwright s PW_PORT na volném portu (lsof) a PW_BEZ_BUILDU=1 po npm run build; astro check a sestavení nikdy zároveň.
+5. Drobnosti oprav rovnou (s dotčenými testy), zásadní nálezy seřaď podle dopadu s návrhem opravy do plánu jako oddíl Po R s „Co rozhodnout po R“ (prázdná odpověď = souhlas s doporučením) a hotové zadání O (Opus 5.5 · high; celé npm test, poučení do referencí skillů). Do zadání O dej i ikony tablets (Anselm), straw (Tomáš) a razor (Ockham), schválené autorem 13. 12. 2026 v celku 13 a dosud nenakreslené (docs/podklady/atributy.md, src/lib/cekajici.ts). Revizi ulož do docs/revize/celek-15-<datum>.md. Tabulka kroků: R hotovo s datem; Zadání R přesuň do docs/plany/celek-15-zadani.md, Po K3 do docs/plany/celek-15-po-krocich.md; plán drž pod 35 kB. Commit v celek-15, česky a stručně. Na GitHub nic neposílej.
+6. Pak se zastav a napiš mi krátce, co jsi opravil, nálezy k rozhodnutí jako kartičky (krátký kontext, 2 až 4 možnosti s důsledkem, doporučení) a hotové zadání O s modelem a úsilím.
 ```

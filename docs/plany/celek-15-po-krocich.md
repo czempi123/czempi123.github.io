@@ -172,3 +172,24 @@ Prázdná odpověď znamená souhlas s doporučením.
 **Testy.** `astro check` 0 chyb, Vitest 2092 prošlo, sestavení prošlo. Playwright celý (1162 testů) místo třetin na dvě poloviny souběžně po dvou workerech (PW_PORT 4401 a 4402, asi 20 minut): 1160 prošlo, dva padly:
 - `domu.spec.ts:81`: špatně sečtený počet cest v testu, opraveno na 14; pak prošel.
 - `snimky.spec.ts` › `video-390-den`: známý rozdíl jednoho pixelu na výšku jen na Macu (398 místo 397 px), padá i sám a padal už v celcích 13 a 14; nechán.
+
+## Po K3 (22. 12. 2026)
+
+**Hotovo.** Deník Tvoje středověk `/denik/stredovek/` nad stejnou šablonou jako Tvoje antika.
+- **Šablona pro víc období:** stránku skládá `src/components/denik/StrankaObdobiDeniku.astro`, texty drží `TVOJE_OBDOBI` v `src/lib/tvoje-obdobi.ts` (`TVOJE_ANTIKA`, `TVOJE_STREDOVEK`). Další období přidá svoje texty a stránku o jednom řádku; vstupy, kartičky a Moje filozofie si ho vezmou samy. Antika vypadá stejně a její testy prošly beze změny. Chybové hlášky katalogu říkají „Deník období …“.
+- **Závěry cest** se jmenují podle své formy (`nadpisZaveru`: Tvoje prohlášení z cesty, Tvůj dopis z cesty…), i v Moje filozofie („dopis z cesty …“).
+- **Bloky, které nic neukládají** (`cesta11-soupiska`, `cesta36-ty`, `cesta12-ty`, `cesta10-sam-bych-nesel`), přehled nečte, ani kdyby jejich stav v deníku byl.
+- **Jen se stopou z období:** otázka se ve středověku ukáže, až když k ní má student závěr nebo odpověď z cesty středověku, nebo zvolil člověka středověku na ose hlasů. Samotný názor ze stránky otázky nestačí.
+- **Vstupy:** Můj deník má na konci poslední kapitoly každého období odkaz jen na ten deník, ze kterého student něco má. Kam dál stránky Středověk vede na Tvoje středověk, konec Helenismu a Říma dál na Tvoje antika. Moje filozofie čte cesty všech tří období (dřív jen antiku).
+- **Co ti zůstalo?** má ze středověku 12 otázek: 4 pojmy (svědomí, úmysl, souhlas, nevědomost), 5 hlasů k případu Je Bůh? a 3 kresby (Kolo Štěstěny, Řetěz, Břitva). Po všech pěti cestách i se stránkami otázek je kolo plné (8), bez stránky Je Bůh? má 7. Jedna cesta sama dá nejvýš 3 otázky a na kolo jsou potřeba 4, takže místo kvízu stojí pozvánka do další cesty. Nic nebylo vymyšlené navíc. Kartičky berou otázky středověku stejně jako antiky, v barvě období.
+- **Tomáš a Maimonides** se v kvízu nepotkají jako dvě možnosti (oba dokazují Boha z pohybu) a u Břitvy se nenabízí otázka 7, ke které by taky patřila.
+- **Ikony** `pulpit`, `books` a `letter` jsou dokreslené, atributy Husa, Abelárda a Héloïsy v `lide.yaml`, osoby venku z `src/lib/cekajici.ts`. Věty `proc` Abelárda a Héloïsy jsem přepsal, protože opakovaly atribut.
+
+**Nad čím jsem váhal.**
+- **Hlas z Poroty do přehledu nepatří.** Student v ní rozhoduje o Husově věci, ne o sobě, a Porota zastánce schválně nemá; kdo stojí s ním, říká krok 8 z Voleb a Sporu. Hlas zůstává zapsaný v Můj deník. Cesta knihy nic neukládá.
+- **Názor ze stránky otázky.** Antika ho ukazuje sama (byla první). Ve středověku by student, který má jen antiku, viděl svoje antické odpovědi pod nadpisem středověku.
+- **Úvod** začíná otázkou svědomí z cesty 11, i když k ní student ještě nemusel dojít: je to otázka období, kterou pochopí i bez cesty.
+
+**Co šlo jinak.** Atributy Anselma (tabulky), Tomáše (sláma) a Ockhama (břitva), schválené 13. 12. 2026 v celku 13, ikony pořád nemají a osoby stojí v `src/lib/cekajici.ts`. K3 je v zadání neměl; dal jsem je do Zadání R jako bod pro krok O.
+
+**Testy.** `astro check` 0 chyb, Vitest 2100 prošlo, sestavení prošlo. Celý Playwright (1179 testů) na dvě poloviny souběžně (PW_PORT 4399 a 4401, asi 30 minut, vedle běžely testy jiného vlákna): 1174 prošlo. Čtyři pády v `minuta.spec.ts` (zkušební hodiny pod zátěží) prošly, když běžel soubor sám (7 ze 7). Zůstává `snimky.spec.ts` › `video-390-den`, známý rozdíl jednoho pixelu na výšku jen na Macu (398 místo 397 px). Snímky 390 a 1440 px ve světlém i tmavém režimu (`scripts/snimky-tvoje-stredovek.mjs`) jsou v `Claude outputs/stredovek-k3/` a v souborech projektu `celek-15/snimky-k3/`.
