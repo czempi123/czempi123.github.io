@@ -6,7 +6,7 @@ import { projedStranku } from './strany';
 
 // `preskocit`: stránka otázky skrývá hlasy do prvního názoru; v prohlídce je chceme vidět celé.
 const STRANKY: { cesta: string; nazev: string; nadpis: RegExp; preskocit?: string }[] = [
-  { cesta: '/', nazev: 'domu', nadpis: /Velké otázky mají/ },
+  { cesta: '/', nazev: 'domu', nadpis: /Jak mám/ },
   { cesta: '/lide/', nazev: 'lide', nadpis: /Lidé a směry/ },
   { cesta: '/osobnost/sokrates/', nazev: 'sokrates', nadpis: /Sókratés/ },
   { cesta: '/osobnost/platon/', nazev: 'platon', nadpis: /Platón/ },
@@ -75,7 +75,10 @@ for (const s of STRANKY) {
         // Režim odpovídá nastavení systému (papír --papir ve dne a v nočním zápisníku).
         // Stránka s náladou (Augustin, K3) míchá papír jen v kapitolách; na začátku stránky je papír z tokenů.
         const pozadi = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-        expect(pozadi).toBe(rezim === 'light' ? 'rgb(238, 232, 218)' : 'rgb(29, 27, 24)');
+        // Stránka se světem doby (data-svet: Domů, Otázky) má místo papíru neutrální list (docs/plany/svety.md).
+        const svet = await page.locator('html').getAttribute('data-svet');
+        const list = svet === null ? ['rgb(238, 232, 218)', 'rgb(29, 27, 24)'] : ['rgb(251, 251, 248)', 'rgb(27, 27, 29)'];
+        expect(pozadi).toBe(list[rezim === 'light' ? 0 : 1]);
         // Žádné vodorovné posouvání stránky.
         const presah = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         expect(presah).toBeLessThanOrEqual(0);

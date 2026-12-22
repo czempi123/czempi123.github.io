@@ -18,7 +18,7 @@
   nazev: Helenismus a Řím
   kratce: Helenismus a Řím
   okno: { od: -350, do: 550 }
-  pigment: tyrský purpur
+  pigment: verde antico
   barva: --p-2
   ornament: { index: 1, nazev: mozaika a oblouk }
   mapa: { popis: Středomoří, stred: [15, 38.5], meritko: 900, rovnobezky: [30, 45], stav: navrh }
@@ -58,7 +58,7 @@
   nazev: 19. století
   kratce: 19. století
   okno: { od: 1780, do: 1900 }
-  pigment: smaragdová zeleň
+  pigment: mauvein
   barva: --p-6
   ornament: { index: 5, nazev: ozubená kola a koleje }
   mapa: { popis: "Evropa a Nová Anglie", stred: [2, 49], meritko: 950, rovnobezky: [40, 56], stav: navrh }

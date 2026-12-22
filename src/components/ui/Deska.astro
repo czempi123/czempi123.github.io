@@ -1,6 +1,6 @@
 ---
 // Deska: obraz (busta, freska, rytina) na ležícím listu se dvěma páskami v papíru období (design-v2, K3).
-// Fotka je ve filtru --foto (šedá s nádechem sépie, v noci ztlumená), ne v duotónu období.
+// Obraz má pravé barvy, v noci je jen ztlumený (--foto); telefon dostane menší verzi (src/lib/obrazky.js).
 // Dokud obraz chybí, je na tečkovaném papíru razítko člověka s atributem (nikdy generická silueta). Pod deskou vždy popisek.
 // `osobni` (hlavička osoby): pásky se přilepí při příchodu na stránku a deska je cílem letu fotky z karty
 // (Zakladni.astro, global.css › Příchod na profil a Let fotky).
@@ -9,6 +9,7 @@ import { data } from '../../lib/data';
 import RazitkoCloveka from './RazitkoCloveka.astro';
 import { ornamenty } from '../../lib/ornamenty.js';
 import { nezlomitelne } from '../../lib/sazba.js';
+import { srcsetObrazku } from '../../lib/obrazky.js';
 
 interface Props {
   /** osoba: dává barvu období, razítko s atributem a výchozí obraz */
@@ -40,7 +41,10 @@ const vyrezStyl = [obrazek?.vyrez && `--vyrez:${obrazek.vyrez}`, obrazek?.vyrezN
     <span class:list={['paska', 'paska--vpravo', { 'prichod-paska-p': osobni }]} aria-hidden="true"></span>
     <div class:list={['deska__plocha', { papir: !obrazek }]} style={`aspect-ratio:${pomer}`}>
       {obrazek ? (
-        <img src={`/${obrazek.soubor}`} alt={obrazek.popisek} loading={osobni ? 'eager' : 'lazy'} style={vyrezStyl} />
+        <picture>
+          <source type="image/webp" srcset={srcsetObrazku(obrazek.soubor)} sizes={osobni ? '(max-width: 899px) 92vw, 460px' : '(max-width: 699px) 92vw, 680px'} />
+          <img src={`/${obrazek.soubor}`} alt={obrazek.popisek} loading={osobni ? 'eager' : 'lazy'} fetchpriority={osobni ? 'high' : undefined} style={vyrezStyl} />
+        </picture>
       ) : (
         osoba ? <RazitkoCloveka osoba={osoba} velikost={104} popis class="deska__razitko" /> : (
           <svg class="deska__orn" viewBox="0 0 160 128" focusable="false" aria-hidden="true" data-ornament-obdobi={obdobi}>
@@ -71,6 +75,7 @@ const vyrezStyl = [obrazek?.vyrez && `--vyrez:${obrazek.vyrez}`, obrazek?.vyrezN
     place-items: center;
     overflow: hidden;
   }
+  .deska__plocha picture { display: contents; }
   .deska__plocha img {
     position: absolute;
     inset: 0;

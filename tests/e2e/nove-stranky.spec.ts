@@ -164,7 +164,7 @@ test('stránka směru: rodokmen z dat a Stoický týden jako Zkus to žít', asy
 
 test('odkazy na nové stránky: Domů, Lidé a směry, otázky, medailonek, drobečky profilu a týdne', async ({ page }) => {
   await page.goto('/');
-  const pas = page.getByRole('navigation', { name: 'Osm období' });
+  const pas = page.getByRole('navigation', { name: 'Období', exact: true });
   await expect(pas.getByRole('link', { name: /Počátky a klasické Řecko/ })).toHaveAttribute('href', '/obdobi/pocatky-a-klasicke-recko/');
   await expect(pas.getByRole('link', { name: /Helenismus a Řím/ })).toHaveAttribute('href', '/obdobi/helenismus-a-rim/');
   await expect(pas.getByRole('link', { name: /Středověk/ })).toHaveAttribute('href', '/obdobi/stredovek/');

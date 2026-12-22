@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { kontrast } from './_kontrast';
 
 const css = readFileSync(join(import.meta.dirname, '../../src/styles/tokens.css'), 'utf8');
 function tokeny(blok: string): Record<string, string> {
@@ -14,14 +15,6 @@ const den = tokeny(css.slice(od(':root {'), od('@media (max-width')));
 // Noc mění jen část tokenů; papír období a text na něm zůstávají z denního bloku.
 const noc = { ...den, ...tokeny(css.slice(od(":root[data-theme='dark']"), od('@media print'))) };
 
-const lum = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-export const kontrast = (a: string, b: string) => {
-  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
-  return (x + 0.05) / (y + 0.05);
-};
 // Razítko místa a razítko člověka (K3) mají průhlednost 0,96 (global.css): počítá se barva smíchaná s papírem pod ním.
 const smichat = (a: string, b: string, podil: number) =>
   '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * podil + parseInt(b.slice(i, i + 2), 16) * (1 - podil)).toString(16).padStart(2, '0')).join('');

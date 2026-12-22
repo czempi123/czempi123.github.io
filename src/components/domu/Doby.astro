@@ -1,0 +1,42 @@
+---
+// Doby, které už mají svůj svět: každá plný pás ve své barvě s ornamentem, celý vede na stránku období.
+import { data, obdobiPodleId } from '../../lib/data';
+import { rozpeti } from '../../lib/casy';
+import { SVETY } from '../../lib/svety';
+
+interface Props { odkaz: (id: number) => string | undefined }
+const { odkaz } = Astro.props;
+const doby = SVETY.map((s) => obdobiPodleId.get(s.obdobi)!);
+const zbyva = data.obdobi.filter((o) => !doby.includes(o)).map((o) => o.nazev);
+---
+<nav class="doby" aria-label="Období">
+  <ul>
+    {doby.map((o) => (
+      <li class={`svet-${o.id}`}>
+        <a href={odkaz(o.id)}>
+          <span class="doby__nazev">{o.nazev}</span>
+          <span class="doby__roky t-letopocet">{rozpeti(o.okno.od, o.okno.do)}</span>
+        </a>
+        <span class="svet-ornament doby__ornament" aria-hidden="true"></span>
+      </li>
+    ))}
+  </ul>
+  <p class="doby__zbyva">Připravujeme: {zbyva.join(', ')}.</p>
+</nav>
+
+<style>
+  ul { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+  li { position: relative; overflow: hidden; background: var(--pole); color: var(--na); transition: translate 250ms cubic-bezier(.22, 1, .36, 1); }
+  a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-1) var(--s-5); padding: clamp(20px, 2.6vw, 36px) clamp(16px, 2.4vw, 36px); color: inherit; text-decoration: none; }
+  a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .doby__nazev { font-size: clamp(30px, 4.6vw, 66px); line-height: 1; letter-spacing: -.025em; font-weight: 500; }
+  .doby__roky { font-size: var(--fs-ovladani-l); color: var(--na2); }
+  .doby__ornament { display: block; height: 32px; background: var(--pas); -webkit-mask-position: 0 0; }
+  li:not(.svet-1) .doby__ornament { background: var(--kus); }
+  a:focus-visible { outline: none; }
+  li:has(a:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+  @media (hover: hover) { li:hover { translate: 10px 0; } li:hover .doby__nazev { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; } }
+  @media (prefers-reduced-motion: reduce) { li { transition: none; } li:hover { translate: none; } }
+  :global(:root[data-klidny]) li:hover { translate: none; }
+  .doby__zbyva { margin: var(--s-4) 0 0; font-size: var(--fs-maly); color: var(--ink-2); }
+</style>

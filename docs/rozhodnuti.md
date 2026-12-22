@@ -6,6 +6,20 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 22. 12. 2026: Každá doba má svůj svět, část 1 (revize-atlasu)
+
+Autor schválil celý směr podle vzorníku. Pravidla a postup: `docs/plany/svety.md`.
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Domů otevírá otázka „Jak mám žít?“ a svět zvolené doby; barva, ornament a předmět patří době | Papír byl všude stejný a doba na něm nebyla poznat; tři odpovědi na jednu otázku ukážou, co atlas dělá, dřív než popis |
+| Pod polem je neutrální list, na Domů a Otázkách bez pásek, teček a stínů | Barva pak znamená jedině dobu a text se čte v klidu |
+| Hlavní tlačítko na Domů začíná cestu zvolené doby; první cesta atlasu je níž pod „Nevíš, kde začít?“ | Student, kterého zaujala odpověď, pokračuje k ní; kdo neví, má svůj začátek |
+| Období 2 je zelené (verde antico) a období 6 převzalo purpur (mauvein) | Tři hotové doby musí jít rozeznat na první pohled, terakota a purpur vedle sebe splývaly |
+| Obrazy mají své barvy, sépiový filtr zmizel | Barva sochy, kodexu a vázy je první informace o době |
+| Obrázky mají menší verze WebP v repozitáři (`npm run obrazky`) | Telefon stahoval plný JPEG; web je statický a nic nenačítá zvenku |
+| Profily, období a kroky cest zatím zůstávají na papíře | Celky 14 a 15 na nich právě pracují; přijdou po jejich sloučení |
+
 ## 14. 12. 2026: Portrét Tomáše Akvinského (celek-13, P7b)
 
 | Rozhodnutí | Důvod |

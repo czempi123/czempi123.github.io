@@ -288,6 +288,7 @@ test('vstupy: cesta a otázky jsou v hlavičce profilu, cesty u otázek v přehl
   await expect(page.locator('#jak-zit .cesta').last()).toHaveAttribute('href', '/cesta/kam-mi-mizi-cas/');
   await expect(page.locator('#jak-poznam-pravdu .cesta')).toHaveAttribute('href', '/cesta/kdy-mam-dobry-duvod-verit/');
   await expect(page.locator('#co-je-spravne .cesta')).toHaveCount(0);
+  await page.locator('#jak-zit .hlasy').click();
   for (const c of await page.locator('#jak-zit .cesta').all()) expect((await c.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 
   // Lidé: karta člověka s profilem říká, která cesta k němu patří.

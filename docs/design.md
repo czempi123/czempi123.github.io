@@ -22,9 +22,10 @@ Všechno v `src/styles/tokens.css`; komponenta bere barvy, stíny, písma i dél
 | Období | `--p-N` inkoust, `--pp-N` papír (pruh, páska, lístek pásu); třída `.obdobi-N` nastaví `--p` a `--pp` | inkoust se v noci zesvětlí, papír zůstává |
 | Pero studenta | `--pero` (modré, fialové, sépiové podle `data-pero` na `<html>`), `--cervena-tuzka` | co student napíše nebo zvolí; červená tužka jen v Najdi slabé místo |
 | Stíny | `--karton` (tloušťka výřezu), `--vyst`, `--vyst-m`, `--zved`, `--vtla` (zvolené: obrys inkoustu 2 px), `--vtla-mele` (drážka a pole: obrys tužkou), `--vtla-hl` (stisk), `--vyst-ink`, `--zved-ink`, `--vtla-ink`, `--mekky-ink`, `--mekky-ink-zved`, `--lezi`, `--lezi-zved`, `--lezi-tlak`, `--deska`, `--odlep`, `--lista-stin`, `--hlavicka-stin` | výřez z kartonu, zvednutý při najetí, zatlačený, ležící papír. Hranu hlavního tlačítka v barvě období skládá `global.css` z `--p` (`--hrana-p`) |
-| Tvary | `--trh` (vytržený okraj), `--paska-tvar`, `--paska-a`, `--paska-b`, `--foto` (filtr fotky), `--tecky-krok`, `--zrno` (šum papíru pod tečkou), `--natoceni` | `--natoceni` násobí malá natočení papíru (Klidný režim ho dá na 0) |
+| Tvary | `--trh` (vytržený okraj), `--paska-tvar`, `--paska-a`, `--paska-b`, `--foto` (ve dne nic, v noci lehké ztlumení; obrazy mají své barvy), `--tecky-krok`, `--zrno` (šum papíru pod tečkou), `--natoceni` | `--natoceni` násobí malá natočení papíru (Klidný režim ho dá na 0) |
 | Písma | `--font-titul` Fraunces (nadpisy h1 až h3, titul, jméno na listu; redesign-v4), `--font-serif` Newsreader (čtení), `--font-sans` Instrument Sans (ovládání, popisky), `--font-ruka` Kalam (poznámky, pruh se jménem, studentova ruka) | všechna lokálně (`Pisma.astro`) |
 | Stupnice | `--fs-display` (titul Domů), `--fs-jmeno`, `--fs-h1` až `--fs-h3`, `--fs-titulek` (karta, lístek, 20–24), `--fs-citat`, `--fs-perex`, `--fs-text`, `--fs-listek` (text lístku a zpětné vazby, 17–19), `--fs-maly` 16, `--fs-drobny` 14, `--fs-ruka-l`, `--fs-ruka`, `--fs-ovladani-l` 17, `--fs-ovladani` 16, `--fs-popisek`, `--fs-nadtitulek` (prostrkání `.1em`) (s `--lh-*`, `--ls-*`); třídy `.t-display`, `.t-titulek`, `.t-listek`, `.t-maly`, `.t-drobny` | plynule mezi 390 a 1440 px; `--meritko` zvětší vše (promítání 1,5). Komponenta nebere velikost v pixelech, ale stupeň (redesign-v4) |
+| Světy dob | `--pole`, `--na`, `--na2`, `--kus`, `--nakus`, `--pas`, `--napas`, `--orn` (třída `.svet-N` nebo `data-svet` na `<html>`), tečky `--t-1` až `--t-3` | plné pole doby, text na něm, tlačítko, pás s ornamentem; `src/styles/svety.css`, pravidla v `docs/plany/svety.md`. Stránka se světem má pod polem neutrální list bez teček, stínů a pásek |
 | Mezery a rozvržení | `--s-1` až `--s-10` (4 až 96 px), `--okraj`, `--ctenarsky-sloupec` 680 px, `--hlavicka`, `--spodni-lista`, `--dotyk` 44 px, `--hodina` | |
 | Zaoblení | `--r-papir` 0, `--r-razitko` 3 px, `--r-ovladani` 10 px, `--r-plne` | papír se nezaobluje |
 | Pohyb | délky `--d-*` a křivky `--k-*` (oddíl Pohyb) | při omezeném pohybu všechny délky 0 |
@@ -134,12 +135,14 @@ Kresby s pohybem a pohyb bloků po činu studenta zůstávají; výjimka je hern
 ## Rozvržení
 
 - **Hlavička** (`rozvrzeni/Hlavicka.astro`): logo Agora, vstupy jako záložky zápisníku visící od horního okraje (aktuální delší, papír lístku, proužek období; redesign-v4), hledání ve vtlačené drážce (`/`), Můj deník s tichou tečkou, když čeká Návrat, Klidný režim a přepínač dne a noci. Na telefonu Zpět místo loga a spodní lišta s pěti vstupy (`SpodniLista.astro`).
+- **Hlavička na poli doby** (stránky s vlastností `svet` v `Zakladni.astro`, zatím Domů a Otázky): leží rovnou na poli, bez záložek; aktuální stránka je plný kus v barvě tlačítka.
 - **Čtenářský sloupec** 680 px na středové ose; přes celou šířku jen hlavičky s deskou a oddíly na mřížce (Doba a lidé, Velké myšlenky, Zkus to žít, Kam dál). Blok v profilu má 680 px, v kroku cesty až 960 px.
 - **Pevné lišty** (telefon, krok cesty, lišta hodiny) nesmějí zakrýt prvek s fokusem: `scroll-padding` a dorovnání po fokusu z klávesnice v `Zakladni.astro` (test `fokus-lista.spec.ts`). Nová pevná lišta patří do jeho selektoru.
 - **Čin na kartě** (`.cin`): řádek s činem uvnitř karty, která celá vede jinam, je malé tlačítko z kartonu; po najetí na kartu se zvedne (redesign-v4).
 - **Klikací je poznat tvarem** (autor 5. 12. 2026): co vede jinam, je z kartonu (obrys tužkou, hrana kartonu `--karton`, po najetí obrys inkoustem); šipka nikdy není jediný znak. Karty odkazů, listy otázek, lidé v Době a lidech i lístky na začátek proto šipku nemají.
 - **Ležící karta** (`.lezi-odkaz`) je jediný způsob, jak udělat papír, který vede jinam: natočení `--nat` násobí `--natoceni`, stín najetí jen průhledností vrstev. Rozcestník a lístky „na začátek“ na Domů i Kam dál na přehledu cesty ho používají (designový průchod 5. 12. 2026).
-- **Domů** je stůl s věcmi k vzetí: jeden začátek (Začít první cestu), první lístek cesty, úvod jako koláž (titul ve stupni display přímo na papíře, zakroužkované „otázky“, busta Sókrata s páskou a lístek první cesty), hned pod ním čtyři vstupy jako předměty s obrazem (Mapa a čas, Otázky, Lidé a směry, Můj deník; redesign-v4), dnešní pokus a pohlednice (střídají se po dnech, `vyberDne`), složená mapa, pruh zápisníku, pás období a lístky „na začátek“.
+- **Domů** (`svet={1}`): otázka „Jak mám žít?“, odpověď jedné doby, její předmět a cesta (`domu/UvodSvetu.astro`); osa dob pod nimi mění celý svět úvodu, volba přežije návrat zpět. Dole Nevíš, kde začít? s první cestou, čtyři vstupy s obrazem, dnešní pokus a pohlednice (střídají se po dnech, `vyberDne`), složená mapa, pruh zápisníku, pásy dob (`domu/Doby.astro`) a dvě stránky na začátek.
+- **Otázky** (`svet={0}`): řádek otázky vede na její stránku, tečky na ose ukazují, kdy na ni kdo odpovídal; po rozbalení jména podle dob a lístky cest. Bez skriptu je vše rozbalené.
 
 ## Bloky a aktivity
 
@@ -183,7 +186,8 @@ Jen co komponenta dělá a kde je; props a ukázka použití jsou v úvodním ko
 | Oblast | Soubory | Co |
 | --- | --- | --- |
 | Rám webu | `rozvrzeni/Hlavicka.astro`, `SpodniLista.astro`, `Drobecky.astro`, `KlidnyRezim.astro`, `PrepinacRezimu.astro`, `ListaHodiny.astro`, `Pisma.astro`; `layouts/Zakladni.astro` | hlavička, lišty, přepínače, písma, skripty v hlavičce (režim, klid, pero, hodina, přechody) |
-| Papír a znaky | `ui/Deska.astro`, `ui/Citat.astro`, `ui/Nuzky.svelte`, `ui/RazitkoCloveka.astro` (`.svelte` pro ostrovy), `ui/Pojem.astro`, `ui/PasObdobi.astro`, `ui/Ikona.astro`, `ui/Tlacitko.astro`, `ui/GrafKrivek.astro`, `ui/RadekPomoci.astro` | deska s fotkou a páskami (`<Deska osoba={o} osobni />`), citát z dat (`<Citat id="…" kompaktni />`), razítko, pojem s poznámkou (`<Pojem id="…">slovo</Pojem>`), pás období, ikony ze spritů |
+| Papír a znaky | `ui/Deska.astro`, `ui/Citat.astro`, `ui/Nuzky.svelte`, `ui/RazitkoCloveka.astro` (`.svelte` pro ostrovy), `ui/Pojem.astro`, `ui/Ikona.astro`, `ui/Tlacitko.astro`, `ui/GrafKrivek.astro`, `ui/RadekPomoci.astro` | deska s fotkou a páskami (`<Deska osoba={o} osobni />`), citát z dat (`<Citat id="…" kompaktni />`), razítko, pojem s poznámkou (`<Pojem id="…">slovo</Pojem>`), ikony ze spritů |
+| Domů | `domu/UvodSvetu.astro`, `domu/Doby.astro` (data `src/lib/svety.ts`) | úvod se světem doby a pásy dob |
 | Bloky do MDX | `bloky/*.astro` (index `bloky/index.ts`) | `<Volba id="…" />`, `<Dialog id="…" />`, `<Odkryj id="…" otazka="…" tlacitko="…">`, `<Pribeh id="…" osoba="…" nadtitulek="…" titulek="…" popisek="…">`, `<Spor id="…" />`, `<Roztrid id="…" />`, `<ZmenJednuVec id="…" />`, `<SlozArgument id="…" />`, `<SeradNaOse id="…" />`, `<KdoToRekl id="…" />`, `<TipniSi id="…" />`, `<KdeToBylo id="…" />`, `<DoplnCitat id="…" />`, `<Pary id="…" />`, `<PravyNeboPodvrzeny id="…" />`, `<NajdiSlabeMisto id="…" />`, `<KdoByToRekl id="…" />`, `<Video id="…" />`, `<Uryvek id="…" />`, `<Clanek id="…" />`, `<KdoZilDriv a="…" b="…" />`, `<Strany blok="…">`, `<ZaverCesty id="…" otazka="…" />` a kresby (`<Jeskyne />`, `<Lod />`, `<TretiCara />`, `<Retez />`, `<Britva />`…) |
 | Ostrovy (Svelte) | `ostrovy/*.svelte` | stav bloků, kresby, deník, hledání (Pagefind), Pokračuj, první názor a Změnil se na stránce otázky, osa hlasů, Dva životy, Tvoje antika, Co ti zůstalo? (`CoTiZustalo.svelte`, kvíz z dat, logika `src/lib/herna/zustalo.ts`), týden |
 | Cesta | `cesta/CestaHlavicka.astro`, `CestaLista.astro`, `ListekCesty.astro`, `ListyKroku.astro`, `CestaKarta.astro`, `PostupCesty.svelte` | lišta kroku s postupem, pevná lišta Předchozí/Další (další je vedlejší karton, dokud student neodpoví, pak hlavní na inkoustu), lístek cesty s pahýlem, listy kroku |
@@ -206,6 +210,10 @@ Jednopísmenné předložky a spojky a letopočty („423 př. n. l.“) mají n
 ## Přístupnost
 
 WCAG 2.1 AA ve dne i v noci. Každý stav má druhý znak mimo stín a barvu. Dotykový cíl aspoň 44 × 44 px. Ikony mají `aria-hidden`, razítko a mince nesou jméno. Rozbalovací kapitola deníku je `details` s nadpisem v `summary`. Ověření VoiceOverem v Safari čeká na autora u Macu (postup v `docs/archiv/plany/herna-v1.md` › Po R, stav v Po O). Mapa a čas: lístečky a místa jsou tlačítka, řeka má textovou alternativu, popisky krajů pod lístečkem, měřítkem nebo špendlíkem se schovají a překryté lístečky přejdou na špendlík. Hlídají to axe v testech nových stránek, `scripts/kontrola-fokus.mjs` a `scripts/revize-tabulator.mjs`.
+
+## Obrázky
+
+Obrázek z `public/obrazky/` má menší verze WebP 480, 800 a 1200 px v `public/obrazky/w/`. Po přidání obrázku spusť `npm run obrazky` a verze commitni; adresy skládá `src/lib/obrazky.js` (`variantaObrazku`, `srcsetObrazku`), `Deska.astro` je bere sama.
 
 ## Referenční snímky
 

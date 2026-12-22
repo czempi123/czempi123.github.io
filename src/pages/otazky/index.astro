@@ -1,87 +1,165 @@
 ---
-// Otázky: deset velkých otázek atlasu a cesty, které k nim vedou.
+// Otázky: deset velkých otázek atlasu (docs/plany/svety.md). Stránka patří všem dobám, proto neutrální list; barva v ní
+// znamená vždycky dobu: tečky na časové ose ukazují, kdo a kdy na otázku odpovídal, po rozbalení jsou u nich jména.
+// Název otázky vede na její stránku, lístky na cesty. Bez skriptu jsou všechny řádky rozbalené.
 import { getCollection } from 'astro:content';
 import Zakladni from '../../layouts/Zakladni.astro';
 import CestaKarta from '../../components/cesta/CestaKarta.astro';
-import { maStranku } from '../../lib/otazky';
+import { maStranku, seradHlasy } from '../../lib/otazky';
 import { cestyOtazky } from '../../lib/vstupy';
-const otazky = (await getCollection('otazky')).sort((a, b) => a.data.cislo - b.data.cislo);
+import { data, osoba, osoby } from '../../lib/data';
+import { interval } from '../../lib/casy';
+import { SVETY } from '../../lib/svety';
+import { adresaStranekOsob } from '../../lib/stranky-osob';
+const adresa = await adresaStranekOsob();
 const cesty = (await getCollection('cesty')).map((c) => ({ slug: c.id, ...c.data }));
+const doby = SVETY.map((s) => data.obdobi.find((o) => o.id === s.obdobi)!);
+// Osa všech řádků má stejné okno: od nejstaršího hlasu po konec poslední doby, která má svůj svět.
+const OD = -600;
+const DO = Math.max(...doby.map((o) => o.okno.do));
+const otazky = (await getCollection('otazky')).sort((a, b) => a.data.cislo - b.data.cislo).map((o) => {
+  const hlasy = seradHlasy(o.data.hlasy ?? [], osoby).map((h) => {
+    const clovek = osoba(h.osoba);
+    const od = interval(clovek)?.[0] ?? OD;
+    return { clovek, href: adresa(h.osoba), misto: Math.min(100, Math.max(0, ((od - OD) / (DO - OD)) * 100)).toFixed(1) };
+  });
+  return { ...o, hlasy, cesty: cestyOtazky(o.data.cislo, cesty) };
+});
+const odpovedi = (n: number) => `${n}\u00a0${n === 1 ? 'odpověď' : n > 1 && n < 5 ? 'odpovědi' : 'odpovědí'}`;
 ---
-<Zakladni titulek="Otázky" sekce="otazky" drobecky={[{ text: 'Otázky' }]}>
+<Zakladni titulek="Otázky" sekce="otazky" svet={0} drobecky={[{ text: 'Otázky' }]}>
   <div class="stranka">
-    <header class="hlava bez-obdobi">
-      <div class="titulek"><div class="titulek__list"><h1 class="titulek__jmeno">Deset velkých otázek.</h1></div></div>
+    <header class="hlava">
+      <h1>Deset velkých otázek.</h1>
       <p class="t-perex perex">Na tyhle otázky odpovídá každá doba po svém. U otázek najdeš místo pro svou první odpověď, hlasy filozofů a cesty, které k nim vedou.</p>
-      <a class="uvodni" href="/co-je-filozofie/">
-        <span class="t-nadtitulek uvodni__nad">Na začátek</span>
-        <span class="uvodni__nazev">Co je filozofie?</span>
-      </a>
-      <a class="uvodni uvodni--druhy" href="/argumentacni-klamy/">
-        <span class="t-nadtitulek uvodni__nad">Do každého sporu</span>
-        <span class="uvodni__nazev">Argumentační klamy a manipulace</span>
-      </a>
+      <ul class="legenda" aria-label="Barvy dob">
+        {doby.map((o) => <li><i class={`tecka tecka--${o.id}`} aria-hidden="true"></i>{o.nazev}</li>)}
+      </ul>
     </header>
     <ol class="otazky">
       {otazky.map((o) => (
-        <li id={o.id} class:list={['otazka', { 'otazka--bez': !maStranku(o.data) }]}>
-          <span class="cislo t-letopocet">{o.data.cislo}</span>
-          <span class="text">
-            {maStranku(o.data)
+        <li id={o.id} class="otazka">
+          <span class="cislo" aria-hidden="true">{o.data.cislo}</span>
+          <div class="nazev">
+            <h2>{maStranku(o.data)
               ? <a class="otazka__nazev" href={`/otazka/${o.id}/`}>{o.data.otazka}</a>
-              : <span class="otazka__nazev">{o.data.otazka}</span>}
-            <span class="t-popisek">{o.data.disciplina}</span>
-            {cestyOtazky(o.data.cislo, cesty).length > 0 && (
+              : <span class="otazka__nazev">{o.data.otazka}</span>}</h2>
+            <p class="disciplina">{o.data.disciplina}</p>
+          </div>
+          {o.hlasy.length > 0 && (
+            <button class="hlasy" type="button" aria-expanded="true" aria-controls={`${o.id}-hlasy`} hidden>
+              <span class="osa" aria-hidden="true">
+                {[...o.hlasy].reverse().map((h) => <i class={`tecka tecka--${h.clovek.obdobi}`} style={`left:${h.misto}%`}></i>)}
+              </span>
+              <span class="hlasy__popis"><span>{odpovedi(o.hlasy.length)}<span class="vizualne-skryte"> na otázku {o.data.otazka}</span></span><span class="znamenko" aria-hidden="true"></span></span>
+            </button>
+          )}
+          <div class="telo" id={`${o.id}-hlasy`}>
+            <div class="doby">
+              {doby.map((d) => {
+                const jeji = o.hlasy.filter((h) => h.clovek.obdobi === d.id);
+                return (
+                  <section class={jeji.length ? `doba svet-${d.id}` : 'doba doba--nic'}>
+                    <h3>{d.nazev}</h3>
+                    {jeji.length
+                      ? <ul>{jeji.map((h) => <li>{h.href ? <a href={h.href}>{h.clovek.jmeno}</a> : h.clovek.jmeno}</li>)}</ul>
+                      : <p>Z téhle doby tu odpověď není.</p>}
+                  </section>
+                );
+              })}
+            </div>
+            {o.cesty.length > 0 && (
               <ul class="cesty" aria-label={`Cesty k otázce ${o.data.cislo}`}>
-                {cestyOtazky(o.data.cislo, cesty).map((c) => (
-                  <li><CestaKarta slug={c.slug} maly class="cesta" /></li>
-                ))}
+                {o.cesty.map((c) => <li><CestaKarta slug={c.slug} maly class="cesta" /></li>)}
               </ul>
             )}
-          </span>
+          </div>
         </li>
       ))}
     </ol>
+    <script is:inline>
+      // Řádky se zavřou před vykreslením, ať seznam neposkočí; otázka z adresy (#jak-zit) zůstane otevřená.
+      (function () {
+        var kotva = decodeURIComponent(location.hash.slice(1));
+        document.querySelectorAll('.otazka').forEach(function (li) {
+          var b = li.querySelector('.hlasy');
+          if (!b) return;
+          var telo = document.getElementById(b.getAttribute('aria-controls'));
+          b.hidden = false;
+          var nastav = function (otevrit) { b.setAttribute('aria-expanded', String(otevrit)); telo.hidden = !otevrit; };
+          nastav(li.id === kotva);
+          b.addEventListener('click', function () { nastav(telo.hidden); });
+          addEventListener('hashchange', function () { if (location.hash.slice(1) === li.id) nastav(true); });
+        });
+      })();
+    </script>
+    <ul class="uvody" aria-label="Než začneš">
+      <li><a class="uvodni" href="/co-je-filozofie/">
+        <span class="uvodni__nad">Na začátek</span>
+        <span class="uvodni__nazev">Co je filozofie?</span>
+      </a></li>
+      <li><a class="uvodni" href="/argumentacni-klamy/">
+        <span class="uvodni__nad">Do každého sporu</span>
+        <span class="uvodni__nazev">Argumentační klamy a manipulace</span>
+      </a></li>
+    </ul>
   </div>
 </Zakladni>
 
 <style>
-  .hlava { max-width: 960px; padding: var(--s-6) 0 var(--s-6); }
-  .perex { max-width: var(--ctenarsky-sloupec); margin: var(--s-5) 0 0; }
-  /* Úvod jako lístek k vzetí, ne rámeček. */
-  .uvodni {
-    display: inline-flex; align-items: center; gap: var(--s-3); min-height: var(--dotyk); margin-top: var(--s-5); padding: 12px 18px;
-    background: var(--listek); box-shadow: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), var(--lezi); color: var(--ink); text-decoration: none; rotate: calc(-.8deg * var(--natoceni));
-    transition: transform var(--d-stisk) var(--k-stisk);
+  [hidden] { display: none !important; }
+  .hlava { padding: var(--s-5) 0 clamp(28px, 4vw, 52px); }
+  h1 { font-size: clamp(50px, 9.6vw, 148px); line-height: .9; letter-spacing: -.035em; margin-left: -.03em; }
+  .perex { max-width: 56ch; margin: var(--s-5) 0 0; }
+  .legenda { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: var(--s-5) 0 0; padding: 0; list-style: none; font: 500 var(--fs-maly) / 1.4 var(--font-sans); }
+  .legenda li { display: inline-flex; align-items: center; gap: var(--s-2); }
+  .tecka { display: block; width: 14px; height: 14px; border-radius: 50%; }
+  .tecka--1 { background: var(--t-1); } .tecka--2 { background: var(--t-2); } .tecka--3 { background: var(--t-3); }
+
+  /* Řádek: číslo, otázka jako odkaz, osa s tečkami jako tlačítko; pod ním jména a cesty. */
+  .otazky { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+  .otazka { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) minmax(240px, 440px); gap: 0 var(--s-5); align-items: center; border-bottom: 1px solid var(--linka); }
+  .cislo { font-size: 24px; line-height: 1; font-weight: 500; color: var(--ink-3); }
+  .nazev { padding-block: var(--s-4); }
+  .otazka__nazev { display: inline-block; padding-block: 2px; font-size: clamp(27px, 3.3vw, 46px); line-height: 1.06; letter-spacing: -.018em; color: var(--ink); text-wrap: balance; text-decoration-color: var(--tuzka); text-decoration-thickness: 2px; text-underline-offset: .13em; }
+  a.otazka__nazev:hover { text-decoration-color: currentColor; text-decoration-thickness: 3px; }
+  .disciplina { margin: 6px 0 0; font: 400 var(--fs-maly) / 1.4 var(--font-sans); color: var(--ink-3); }
+  .hlasy { min-height: 64px; padding: 6px 16px 8px; border: 0; background: var(--vlozka); color: var(--ink); text-align: start; cursor: pointer; font: 600 var(--fs-maly) / 1.3 var(--font-sans); }
+  .hlasy:focus-visible { outline-offset: 2px; }
+  @media (hover: hover) { .hlasy:hover { box-shadow: inset 0 0 0 2px var(--ink); } }
+  .osa { position: relative; display: block; height: 28px; margin-inline: 9px; }
+  .osa::before { content: ""; position: absolute; left: -9px; right: -9px; top: 13px; border-top: 2px solid var(--tuzka); }
+  .osa .tecka { position: absolute; top: 5px; width: 18px; height: 18px; margin-left: -9px; box-shadow: 0 0 0 2px var(--vlozka); }
+  .hlasy__popis { display: flex; align-items: center; justify-content: space-between; }
+  .znamenko { position: relative; width: 16px; height: 16px; }
+  .znamenko::before, .znamenko::after { content: ""; position: absolute; inset: 7px 0; background: currentColor; }
+  .znamenko::after { inset: 0 7px; transition: scale 300ms cubic-bezier(.22, 1, .36, 1); }
+  [aria-expanded='true'] .znamenko::after { scale: 1 0; }
+  .telo { grid-column: 2 / -1; padding-block: var(--s-2) var(--s-6); }
+  .doby { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .doba { padding: 16px 18px 18px; background: var(--pole); color: var(--na); }
+  .doba h3 { font: 600 var(--fs-maly) / 1.3 var(--font-sans); }
+  .doba ul { display: flex; flex-wrap: wrap; gap: 0 18px; margin: var(--s-1) 0 0; padding: 0; list-style: none; }
+  .doba li { font-size: 22px; line-height: 1.2; font-weight: 500; }
+  .doba a { display: inline-flex; align-items: center; min-height: var(--dotyk); color: inherit; text-decoration-color: currentColor; }
+  .doba a:hover { text-decoration-thickness: 3px; }
+  .doba a:focus-visible { outline-color: var(--na); }
+  .doba--nic { background: var(--vlozka); color: var(--ink-2); }
+  .doba--nic p { margin: var(--s-2) 0 0; font-size: var(--fs-maly); }
+  .cesty { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: var(--s-5) 0 0; padding: 0; list-style: none; }
+
+  .uvody { display: grid; gap: var(--s-3); margin: clamp(48px, 7vw, 96px) 0 0; padding: 0; list-style: none; }
+  .uvodni { display: flex; flex-direction: column; gap: var(--s-1); height: 100%; padding: var(--s-5); background: var(--ink); color: var(--na-inkoustu); text-decoration: none; }
+  .uvodni__nad { font: 500 var(--fs-maly) / 1.4 var(--font-sans); }
+  .uvodni__nazev { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.1; letter-spacing: -.015em; font-weight: 500; text-wrap: balance; }
+  @media (hover: hover) { .uvodni:hover .uvodni__nazev { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; } }
+  @media (min-width: 760px) { .uvody { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 899px) {
+    .otazka { grid-template-columns: 1.8rem minmax(0, 1fr); gap: 0 var(--s-2); }
+    .cislo { align-self: start; padding-top: 24px; font-size: 20px; }
+    .nazev { padding-bottom: var(--s-3); }
+    .hlasy { grid-column: 1 / -1; margin-bottom: var(--s-4); }
+    .telo { grid-column: 1 / -1; padding-top: 0; }
   }
-  /* Druhý lístek vedle prvního, natočený na druhou stranu (na telefonu pod ním). */
-  .uvodni--druhy { margin-left: var(--s-4); rotate: calc(.6deg * var(--natoceni)); }
-  @media (max-width: 699px) { .uvodni--druhy { margin-left: 0; } }
-  @media (hover: hover) { .uvodni:hover { transform: translateY(-2px); box-shadow: 0 0 0 1.5px var(--ink), 3px 5px 0 0 var(--karton), var(--lezi-zved); } }
-  .uvodni:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-  .uvodni__nad { color: var(--ink-2); }
-  .uvodni__nazev { font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 600; }
-  /* Otázky jako listy na stole (redesign-v4): každá otázka je vytržený list s číslem rukou, otázka velkým písmem
-     a cesty k ní jako lístky s pahýlem. Otázka bez stránky leží čárkovaně, bez stínu. */
-  .otazky { display: grid; align-items: start; gap: var(--s-5) var(--s-5); margin: var(--s-4) 0 0; padding: 0; list-style: none; }
-  /* List otázky se stránkou je z kartonu a celý klikací (odkaz otázky roztažený přes list, cesty leží nad ním). */
-  .otazka { position: relative; display: flex; gap: var(--s-3); align-items: baseline; padding: var(--s-4) var(--s-5) var(--s-5); background: var(--list); box-shadow: var(--lezi); rotate: calc(-.5deg * var(--natoceni)); }
-  .otazka:nth-child(2n) { rotate: calc(.6deg * var(--natoceni)); }
-  .otazka:nth-child(3n) { rotate: calc(-.2deg * var(--natoceni)); }
-  .otazka:not(.otazka--bez) { box-shadow: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), var(--lezi); transition: transform var(--d-stisk) var(--k-stisk); }
-  @media (hover: hover) { .otazka:not(.otazka--bez):hover { box-shadow: 0 0 0 1.5px var(--ink), 3px 5px 0 0 var(--karton), var(--lezi-zved); transform: translateY(-2px); } }
-  a.otazka__nazev::after { content: ""; position: absolute; inset: 0; }
-  a.otazka__nazev:focus-visible { outline: none; }
-  .otazka:has(a.otazka__nazev:focus-visible) { outline: 2px solid var(--ink); outline-offset: 4px; }
-  .cesty { position: relative; z-index: 1; }
-  .otazka--bez { background: transparent; box-shadow: none; outline: 1.5px dashed var(--tuzka); outline-offset: -1.5px; rotate: 0deg; }
-  .cislo { flex: none; width: 2ch; font-family: var(--font-ruka); font-size: var(--fs-titulek); line-height: 1; color: var(--ink-2); }
-  .text { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
-  .otazka__nazev { display: block; padding-block: 6px; font-size: var(--fs-titulek); line-height: var(--lh-titulek); letter-spacing: var(--ls-titulek); font-family: var(--font-titul); color: var(--ink); text-decoration: none; text-wrap: balance; }
-  a.otazka__nazev :global(svg) { display: inline-block; margin-left: .25em; vertical-align: .08em; color: var(--ink-3); }
-  .otazka--bez .otazka__nazev { color: var(--ink-2); }
-  .text > .t-popisek { color: var(--ink-2); }
-  .cesty { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); margin: var(--s-3) 0 0; padding: 0; list-style: none; }
-  @media (min-width: 900px) { .otazky { grid-template-columns: 1fr 1fr; gap: var(--s-5); } }
-  @media (min-width: 1300px) { .otazky { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 759px) { .doby { grid-template-columns: minmax(0, 1fr); } }
 </style>

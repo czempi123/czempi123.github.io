@@ -40,8 +40,8 @@
 
   /* Osm období: inkoust --p-N (text, razítko, kroužek tužkou, pahýl) a papír --pp-N (pruh, páska, lístek pásu).
      Papír je ve dne i v noci stejný, inkoust se v noci zesvětlí. Pro podstrom je nastaví třída .obdobi-N (global.css). */
-  --p-1: #A34329; --p-2: #7B3565; --p-3: #2D4E9B; --p-4: #865B0F; --p-5: #1C5B6B; --p-6: #3D6B38; --p-7: #A12538; --p-8: #5A4A9C;
-  --pp-1: #A34329; --pp-2: #7B3565; --pp-3: #2D4E9B; --pp-4: #865B0F; --pp-5: #1C5B6B; --pp-6: #3D6B38; --pp-7: #A12538; --pp-8: #5A4A9C;
+  --p-1: #A34329; --p-2: #24613F; --p-3: #2D4E9B; --p-4: #865B0F; --p-5: #1C5B6B; --p-6: #7B3565; --p-7: #A12538; --p-8: #5A4A9C;
+  --pp-1: #A34329; --pp-2: #24613F; --pp-3: #2D4E9B; --pp-4: #865B0F; --pp-5: #1C5B6B; --pp-6: #7B3565; --pp-7: #A12538; --pp-8: #5A4A9C;
 
   /* Stíny (redesign-v4): ovládání je výřez z tužšího papíru (karton). Obrys tužkou drží hranici 3 : 1,
      ostrý stín pod hranou je tloušťka kartonu (--karton), měkký pod ním ho zvedá nad stůl. Najetí: obrys inkoustem
@@ -69,10 +69,11 @@
   --lista-stin: 0 -10px 18px -12px rgb(60 50 40 / .35);
   --hlavicka-stin: 0 10px 18px -12px rgb(60 50 40 / .35); /* pod hlavičkou, až po posunu stránky */
 
-  /* Páska (pruhy po 7 px v papíru období) a filtr fotky na desce */
+  /* Páska (pruhy po 7 px v papíru období) a filtr fotky na desce: ve dne pravé barvy, v noci jen ztlumené
+     (revize atlasu: šedá se sépií dělala ze všech obrazů jeden) */
   --paska-a: 62%;
   --paska-b: 42%;
-  --foto: grayscale(1) sepia(.22) contrast(1.06);
+  --foto: none;
 
   /* Tečkovaný papír: tečka po 22 px (na telefonu 20 px). */
   --tecky-krok: 22px;
@@ -180,7 +181,7 @@
     --linka: #3D3832; --tuzka: #8C8476; --ink: #EEE8DD; --ink-2: #D3CBBE; --ruka: #C6BDAE; --ink-3: #A89F90;
     --na-inkoustu: #1D1B18;
     --pero-modra: #9DB7F5; --pero-fialova: #D2A6EE; --pero-sepiova: #E0AE7C; --cervena-tuzka: #F08A7E;
-    --p-1: #E48B68; --p-2: #D48DBF; --p-3: #95ACEE; --p-4: #E0B359; --p-5: #6DBFCE; --p-6: #93C486; --p-7: #F0848F; --p-8: #B5A8F0;
+    --p-1: #E48B68; --p-2: #72BC90; --p-3: #95ACEE; --p-4: #E0B359; --p-5: #6DBFCE; --p-6: #D48DBF; --p-7: #F0848F; --p-8: #B5A8F0;
     --karton: #0D0C0A;
     --svetlo: radial-gradient(ellipse 90% 70% at 35% 0%, rgb(255 225 180 / .07), transparent 70%), radial-gradient(ellipse 130% 110% at 50% 35%, transparent 45%, rgb(0 0 0 / .5));
     --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
@@ -205,7 +206,7 @@
     --lista-stin: 0 -10px 18px -12px rgb(0 0 0 / .8);
     --hlavicka-stin: 0 10px 18px -12px rgb(0 0 0 / .8);
     --paska-a: 52%; --paska-b: 34%;
-    --foto: grayscale(1) sepia(.18) contrast(1.02) brightness(.8);
+    --foto: brightness(.86);
     color-scheme: dark;
   }
 }
@@ -216,7 +217,7 @@
   --linka: #3D3832; --tuzka: #8C8476; --ink: #EEE8DD; --ink-2: #D3CBBE; --ruka: #C6BDAE; --ink-3: #A89F90;
   --na-inkoustu: #1D1B18;
   --pero-modra: #9DB7F5; --pero-fialova: #D2A6EE; --pero-sepiova: #E0AE7C; --cervena-tuzka: #F08A7E;
-  --p-1: #E48B68; --p-2: #D48DBF; --p-3: #95ACEE; --p-4: #E0B359; --p-5: #6DBFCE; --p-6: #93C486; --p-7: #F0848F; --p-8: #B5A8F0;
+  --p-1: #E48B68; --p-2: #72BC90; --p-3: #95ACEE; --p-4: #E0B359; --p-5: #6DBFCE; --p-6: #D48DBF; --p-7: #F0848F; --p-8: #B5A8F0;
   --karton: #0D0C0A;
   --svetlo: radial-gradient(ellipse 90% 70% at 35% 0%, rgb(255 225 180 / .07), transparent 70%), radial-gradient(ellipse 130% 110% at 50% 35%, transparent 45%, rgb(0 0 0 / .5));
   --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
@@ -241,7 +242,7 @@
   --lista-stin: 0 -10px 18px -12px rgb(0 0 0 / .8);
   --hlavicka-stin: 0 10px 18px -12px rgb(0 0 0 / .8);
   --paska-a: 52%; --paska-b: 34%;
-  --foto: grayscale(1) sepia(.18) contrast(1.02) brightness(.8);
+  --foto: brightness(.86);
   color-scheme: dark;
 }
 

@@ -3,7 +3,7 @@
 // jen při nové návštěvě, let fotky z karty na desku a ikona Agory v záložce prohlížeče.
 import { test, expect } from '@playwright/test';
 
-test('hlavička profilu: jméno na listu, pointa na pruhu, razítko místa, deska se dvěma páskami a filtrem fotky', async ({ page }) => {
+test('hlavička profilu: jméno na listu, pointa na pruhu, razítko místa, deska se dvěma páskami a obrazem ve svých barvách', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/osobnost/sokrates/');
   const h1 = page.getByRole('heading', { level: 1 });
@@ -18,8 +18,12 @@ test('hlavička profilu: jméno na listu, pointa na pruhu, razítko místa, desk
   await expect(page.locator('.osobnost__hlavicka .razitko-mista').getByRole('link')).toHaveText(/období 1/);
   const deska = page.locator('#deska-osoby');
   await expect(deska.locator('.paska')).toHaveCount(2);
-  const filtr = await deska.locator('img').evaluate((e) => getComputedStyle(e).filter);
-  expect(filtr).toContain('grayscale');
+  // Obraz má ve dne své barvy, v noci je jen lehce ztlumený (docs/plany/svety.md).
+  const filtr = () => deska.locator('img').evaluate((e) => getComputedStyle(e).filter);
+  await page.emulateMedia({ colorScheme: 'light' });
+  expect(await filtr()).toBe('none');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await filtr()).toBe('brightness(0.86)');
   expect(await deska.locator('img').evaluate((e) => getComputedStyle(e).mixBlendMode)).toBe('normal');
   // Proč kalich: ikona atributu ve vtlačeném kolečku, pro čtečku skrytá.
   await expect(deska.locator('.proc .vlys')).toHaveAttribute('aria-hidden', 'true');
