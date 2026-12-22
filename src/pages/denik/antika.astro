@@ -15,12 +15,13 @@ const { katalog, prvniCesta } = await katalogObdobi([1, 2]);
 <Zakladni
   titulek={TVOJE_ANTIKA.nazev}
   sekce="denik"
+  svet="tvuj"
   drobecky={[{ text: 'Můj deník', href: '/denik/' }, { text: TVOJE_ANTIKA.nazev }]}
   zpet={{ href: '/denik/', text: 'Můj deník' }}
   hledat={false}
 >
   <div class="stranka ctenarsky obdobi-2">
-    <header class="hlava">
+    <header class="pole-hlava">
       <p class="t-nadtitulek nadtitulek">Můj deník · období 1 a 2</p>
       <div class="titulek"><div class="titulek__list"><h1 class="titulek__jmeno">{TVOJE_ANTIKA.nazev}.</h1></div></div>
       <div><div class="titulek-pruh"><p class="titulek-pruh__papir"><span class="titulek-pruh__text">Tvoje odpovědi, kdo s tebou stál a co ti zůstalo.</span></p></div></div>
@@ -37,7 +38,6 @@ const { katalog, prvniCesta } = await katalogObdobi([1, 2]);
 
 <style>
   .stranka { padding-bottom: var(--s-8); }
-  .hlava { padding: var(--s-6) 0 var(--s-2); }
   .nadtitulek { margin: 0 0 var(--s-4); color: var(--p); }
   .perex { margin: var(--s-5) 0 0; }
   .zustalo { margin-top: var(--s-8); padding-top: var(--s-6); border-top: 1px dashed var(--tuzka); }

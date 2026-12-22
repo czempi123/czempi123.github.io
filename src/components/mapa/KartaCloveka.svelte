@@ -36,12 +36,14 @@
     onprehrat?: () => void;
     onzastavit?: () => void;
     onzastavka?: (rok: number) => void;
+    /** ukázat místo na mapě (z hledání) */
+    onmisto?: (id: string) => void;
     /** koho student už potkal (deník): u nich razítko */
     potkani?: Set<string>;
   }
   let {
     osoba, rok, lide, podleId, vztahy, mista, udalosti, obdobi, zijici, srovnat, onvyber, onsrovnat, onzavrit,
-    zastavky = [], prehrava = false, mohuPrehrat = true, onprehrat, onzastavit, onzastavka, potkani = new Set(),
+    zastavky = [], prehrava = false, mohuPrehrat = true, onprehrat, onzastavit, onzastavka, onmisto, potkani = new Set(),
   }: Props = $props();
 
   // ── Život na mapě ──────────────────────────────────────────────────────────
@@ -132,6 +134,14 @@
   const PRIORITA = { portret: 0, profil: 1, medailonek: 2 } as const;
   let zijiciRazene = $derived([...zijici].sort((a, b) => PRIORITA[a.hloubka] - PRIORITA[b.hloubka] || a.jmeno.localeCompare(b.jmeno, 'cs')));
   let coSeDelo = $derived(udalosti.filter((u) => rok >= u.od && rok <= (u.do ?? u.od)).sort((a, b) => Number(a.druh !== 'kotva') - Number(b.druh !== 'kotva') || a.od - b.od).slice(0, 6));
+  // Hledání: člověk z celého atlasu (karta pak sama posune rok do jeho života) nebo místo na mapě; bez diakritiky.
+  let hledani = $state('');
+  const bezDiakritiky = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const zacina = (nazev: string, h: string) => bezDiakritiky(nazev).split(/[\s-]+/).some((slovo) => slovo.startsWith(h)) || bezDiakritiky(nazev).startsWith(h);
+  let hledam = $derived(bezDiakritiky(hledani.trim()));
+  let mistaSLidmi = $derived(new Set(lide.flatMap((o) => (o.mista ?? []).map((m) => m.misto))));
+  let nalezeniLide = $derived(hledam ? lide.filter((o) => zacina(o.jmeno, hledam)).slice(0, 12) : []);
+  let nalezenaMista = $derived(hledam ? [...mista.values()].filter((m) => mistaSLidmi.has(m.id) && (zacina(m.nazev, hledam) || (m.dnes && zacina(m.dnes, hledam)))).slice(0, 6) : []);
   const lidi = (n: number) => (n === 1 ? 'člověk' : n < 5 ? 'lidé' : 'lidí');
   const kdeJe = (o: OsobaV) => {
     const p = kdeVRoce(o, rok);
@@ -299,6 +309,31 @@
   {/key}
 {:else}
   <div class="karta karta--prazdna">
+    <div class="najit">
+      <label class="najit__pole">
+        <svg width="20" height="20" aria-hidden="true"><use href="/ikony/ui.svg#hledat" /></svg>
+        <span class="vizualne-skryte">Najdi člověka nebo místo</span>
+        <input id="hledat-na-mape" type="search" placeholder="Najdi člověka nebo místo" autocomplete="off" bind:value={hledani} />
+      </label>
+      <button type="button" class="zavrit" onclick={onzavrit} aria-label="Zavřít seznam">
+        <svg width="20" height="20" aria-hidden="true"><use href="/ikony/ui.svg#zavrit" /></svg>
+      </button>
+    </div>
+    {#if hledam}
+      <ul class="zijici" aria-label="Nalezeno">
+        {#each nalezeniLide as o (o.id)}
+          <li class="obdobi-{o.obdobi}">
+            <button type="button" onclick={() => onvyber(o.id)}><span class="zijici__prazdne zijici__prazdne--doba" aria-hidden="true"></span><span class="zijici__jmeno">{o.jmeno}</span><span class="zijici__kde">{o.zivot}</span></button>
+          </li>
+        {/each}
+        {#each nalezenaMista as m (m.id)}
+          <li>
+            <button type="button" onclick={() => onmisto?.(m.id)}><span class="najit__misto" aria-hidden="true"></span><span class="zijici__jmeno">{m.nazev}</span><span class="zijici__kde">místo</span></button>
+          </li>
+        {/each}
+      </ul>
+      <p class="prazdna__pokyn" role="status">{nalezeniLide.length + nalezenaMista.length ? '' : 'Nikoho ani nic takového v atlasu nemáme. Zkus jiné jméno.'}</p>
+    {:else}
     <h2 class="karta__jmeno">Rok {rokText(rok)}</h2>
     {#if coSeDelo.length}
       <section aria-labelledby="delo-nadpis">
@@ -312,7 +347,7 @@
     {/if}
     <section aria-labelledby="zijici-nadpis">
       <h3 id="zijici-nadpis" class="nadtitulek">{zijici.length > 1 && zijici.length < 5 ? 'Žijí' : 'Žije'} {zijici.length} {lidi(zijici.length)} z atlasu</h3>
-      <p class="prazdna__pokyn">Klepni na jméno, nebo otevři lísteček na mapě. Razítko mají ti, které jsi už potkal v cestách a na stránkách.</p>
+      <p class="prazdna__pokyn">Klepni na jméno, nebo na místo na mapě. Razítko mají ti, které jsi už potkal v cestách a na stránkách.</p>
       <ul class="zijici">
         {#each zijiciRazene as o (o.id)}
           <li class="obdobi-{o.obdobi}">
@@ -329,6 +364,7 @@
         {/each}
       </ul>
     </section>
+    {/if}
   </div>
 {/if}
 
@@ -409,6 +445,15 @@
   .zivot__tl--hlavni { overflow: hidden; text-overflow: ellipsis; }
   .zivot__tl--hlavni svg { fill: currentColor; }
   .zivot__vpravo { transform: scaleX(-1); }
+  .najit { display: flex; align-items: center; gap: 4px; margin: 0 -10px 0 0; }
+  .najit .zavrit { align-self: center; }
+  .najit__pole input::-webkit-search-cancel-button { display: none; }
+  .najit__pole { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; height: 46px; padding: 0 12px; background: var(--list); box-shadow: inset 0 0 0 1.5px var(--ink); border-radius: 3px; }
+  .najit__pole input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--ink); font: 500 16px/1 var(--font-sans); outline: none; }
+  .najit__pole input::placeholder { color: var(--ink-3); opacity: 1; }
+  .najit__pole:focus-within { box-shadow: inset 0 0 0 2.5px var(--ink); }
+  .najit__misto { width: 14px; height: 14px; margin: 0 11px; border: 2.5px solid var(--ink-2); border-radius: 50%; }
+  .zijici__prazdne--doba { border: 0; background: var(--pp); }
   .karta--prazdna section { margin-top: var(--s-2); }
   .delo { margin: 0; padding: 0 0 0 18px; font-family: var(--font-serif); font-size: var(--fs-listek); line-height: 1.45; }
   .prazdna__pokyn { margin: 0 0 var(--s-2); font-size: var(--fs-drobny); color: var(--ink-2); }

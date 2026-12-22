@@ -25,9 +25,10 @@ interface Props {
   zpet?: { href: string; text: string };
   /** období stránky (1 až 8): velké A v logu nese jeho papír; bez období je v inkoustu */
   obdobi?: number;
-  /** svět doby (src/styles/svety.css): 1 až 3 = barevné pole doby, 0 = stránka všech dob na neutrálním listu;
+  /** svět doby (src/styles/svety.css): 1 až 3 = barevné pole doby, 0 = stránka všech dob na neutrálním listu,
+      'tvuj' = pole v inkoustu pro to, co si student nebo učitel dělá sám (deník, sbírka, hodina);
       bez hodnoty rozhodne období stránky (svetStranky) */
-  svet?: 0 | 1 | 2 | 3;
+  svet?: 0 | 1 | 2 | 3 | 'tvuj';
   /** stránka, kterou má Pagefind indexovat */
   hledat?: boolean;
   /** celoobrazovkový nástroj (Mapa a čas): bez drobečků a patičky, obsah vyplní okno */

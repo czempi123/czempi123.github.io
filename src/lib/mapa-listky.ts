@@ -143,6 +143,18 @@ export function coTuBylo(misto: string, rok: number, lide: OsobaV[], udalosti: U
   return { drive: drive.map((d) => d.o), udalosti: u };
 }
 
+/** Všichni z atlasu, kdo v místě kdy byli, s prvním rokem pobytu; od nejstaršího (tiché místo na přiblížené mapě). */
+export function kdoTuKdy(misto: string, lide: OsobaV[]): { o: OsobaV; rok: number }[] {
+  const out: { o: OsobaV; rok: number }[] = [];
+  for (const o of lide) {
+    const z = zivotOsoby(o);
+    if (!z) continue;
+    const roky = (o.mista ?? []).filter((m) => m.misto === misto).map((m) => m.rok ?? m.od ?? m.do ?? z.od);
+    if (roky.length) out.push({ o, rok: Math.min(z.do, Math.max(z.od, Math.min(...roky))) });
+  }
+  return out.sort((a, b) => a.rok - b.rok || a.o.jmeno.localeCompare(b.o.jmeno, 'cs'));
+}
+
 /** Razítko člověka z výtahu dat mapy (jako clovek() v blocích): jméno, roky, atribut, bez něj rodiště. */
 export function razitkoOsoby(o: OsobaV, mista: Map<string, MistoV>): UdajeRazitka {
   return {
@@ -154,5 +166,5 @@ export function razitkoOsoby(o: OsobaV, mista: Map<string, MistoV>): UdajeRazitk
 
 // První výprava (Sókratés 424 př. n. l.) a další výpravy období jsou od herna-v1 K4 v src/data/vypravy.yaml.
 
-/** Klíč v localStorage: student už mapu viděl celou (klepl na Víc). */
+/** Klíč v localStorage: 1 = řeka životů otevřená, 0 = zavřená; bez klíče první návštěva (výprava rozbalená). */
 export const KLIC_MAPA_VIC = 'atlas-mapa-vic';

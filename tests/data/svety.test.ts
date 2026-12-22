@@ -16,9 +16,9 @@ const blok = (text: string, vzor: string) => {
   expect(od, vzor).toBeGreaterThanOrEqual(0);
   return text.slice(od, text.indexOf('}', od));
 };
-const svet = (n: number) => barvy(blok(css, `[data-svet='${n}'], .svet-${n} {`));
+const svet = (n: number | 'tvuj') => barvy(blok(css, `[data-svet='${n}'], .svet-${n} {`));
 
-describe.each([1, 2, 3])('svět %i', (n) => {
+describe.each([1, 2, 3, 'tvuj'] as const)('svět %s', (n) => {
   const s = svet(n);
   it('písmo na poli, na tlačítku a na pásu splňuje AA', () => {
     for (const [a, b] of [['na', 'pole'], ['na2', 'pole'], ['nakus', 'kus'], ['napas', 'pas']]) {
@@ -44,6 +44,13 @@ describe.each([
   it('tečky hlasů jsou na listu vidět (3 : 1)', () => {
     for (const n of [1, 2, 3]) expect(kontrast(tecky[`t-${n}`], list.papir)).toBeGreaterThanOrEqual(3);
   });
+});
+
+it('pole v inkoustu má v noci dost kontrastu (obě zápisy noci stejné)', () => {
+  const noc = [...css.matchAll(/\[data-svet='tvuj'\] \{ --pole: (#[0-9A-F]{6}); \}/g)].map((m) => m[1]);
+  expect(noc).toHaveLength(2);
+  expect(noc[0]).toBe(noc[1]);
+  for (const p of ['na', 'na2']) expect(kontrast(svet('tvuj')[p], noc[0]), p).toBeGreaterThanOrEqual(4.5);
 });
 
 it('noc podle systému a noc zvolená ručně mají na listu stejné barvy', () => {

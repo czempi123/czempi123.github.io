@@ -24,18 +24,18 @@
 /* ─── Pole doby pod hlavičkou stránky: přes celou šířku okna, dole ustřižené. Písmo na něm přejmenuje barvy listu. ─── */
 :root[data-svet] :is(.hlavicka, .cesta-hlavicka) { background-image: var(--zrno-pole); }
 :root[data-svet='0'] :is(.hlavicka, .cesta-hlavicka) { background-image: var(--zrno); }
-:root:is([data-svet='1'], [data-svet='2'], [data-svet='3']) .drobecky { background: var(--zrno-pole) var(--pole); box-shadow: 0 0 0 100vmax var(--pole); clip-path: inset(0 -100vmax -1px); color: var(--na2); }
-:root:is([data-svet='1'], [data-svet='2'], [data-svet='3']) .drobecky a { color: inherit; }
-:root:is([data-svet='1'], [data-svet='2'], [data-svet='3']) :is(.hlavicka-stranky, .krok__hlava, .cesta__hlava, .osobnost__titulek, .cesta-hlavicka) {
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .drobecky { background: var(--zrno-pole) var(--pole); box-shadow: 0 0 0 100vmax var(--pole); clip-path: inset(0 -100vmax -1px); color: var(--na2); }
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .drobecky a { color: inherit; }
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) :is(.hlavicka-stranky, .pole-hlava, .krok__hlava, .cesta__hlava, .osobnost__titulek, .cesta-hlavicka) {
   --ink: var(--na); --ink-2: var(--na2); --ink-3: var(--na2); --p: var(--na); --tuzka: var(--na2); --ruka: var(--na2); color: var(--na);
 }
-:root:is([data-svet='1'], [data-svet='2'], [data-svet='3']) :is(.hlavicka-stranky, .krok__hlava, .cesta__hlava, .osobnost__hlavicka, .medailonek__uvod) { position: relative; isolation: isolate; }
-:root:is([data-svet='1'], [data-svet='2'], [data-svet='3']) :is(.hlavicka-stranky, .krok__hlava, .cesta__hlava, .osobnost__hlavicka, .medailonek__uvod)::before {
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) :is(.hlavicka-stranky, .pole-hlava, .krok__hlava, .cesta__hlava, .osobnost__hlavicka, .medailonek__uvod) { position: relative; isolation: isolate; }
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) :is(.hlavicka-stranky, .pole-hlava, .krok__hlava, .cesta__hlava, .osobnost__hlavicka, .medailonek__uvod)::before {
   content: ""; position: absolute; z-index: -2; top: -1px; bottom: 0; left: calc(50% - 50vw); width: 100vw;
   background: var(--zrno-pole) var(--pole); clip-path: var(--strih-pole); pointer-events: none;
 }
 /* Razítko člověka na poli je celé v barvě písma pole. */
-:root:is([data-svet='1'], [data-svet='2'], [data-svet='3']) :is(.hlavicka-stranky, .cesta__hlava) .razitko-cloveka { --p: var(--na); }
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) :is(.hlavicka-stranky, .cesta__hlava) .razitko-cloveka { --p: var(--na); }
 /* Kus papíru položený na poli má zase barvy listu. Na telefonu jsou cesty osobnosti odkazy přímo na poli. */
 :root[data-svet] .cesta-hlavicka .listek-cesty { --ink: var(--l-ink); --ink-2: var(--l-ink-2); --ink-3: var(--l-ink-3); --tuzka: var(--l-tuzka); --p: var(--l-p); color: var(--l-ink); }
 @media (min-width: 900px) {
@@ -114,7 +114,7 @@
 :root[data-svet] .katalog::before { content: none; }
 
 /* Hra vedle lístku leží na poli doby: štítek v její barvě by zmizel, proto je v inkoustu. */
-:root:is([data-svet='1'], [data-svet='2'], [data-svet='3']) .medailonek__uvod .blok { --pp: var(--l-ink); --na-pp: var(--l-papir); }
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .medailonek__uvod .blok { --pp: var(--l-ink); --na-pp: var(--l-papir); }
 
 /* Stránka doby: předmět doby vpravo na poli. */
 :root[data-svet] .hlavicka-stranky .odtrzeny { display: none; }
@@ -125,16 +125,22 @@
   :root[data-svet] .hlavicka-stranky--deska .hlavicka-stranky__text { max-width: none; padding-right: 36%; }
 }
 @media (min-width: 1240px) { .hlavicka-stranky__predmet { right: 170px; } }
+/* Hlava stránky, která nepatří jedné době (deník, sbírka, hodina, nenalezená stránka): pole sahá až k hlavičce webu. */
+:root[data-svet] .pole-hlava { padding: var(--s-6) 0 var(--s-7); --na-inkoustu: var(--pole); z-index: 1; }
+:root[data-svet] .pole-hlava > :is(.titulek, h1) { margin-top: 0; }
+:root[data-svet] .pole-hlava :is(a, button):focus-visible { outline-color: var(--na); }
+:root[data-svet] .pole-hlava .blok__tl--vedlejsi { --vy-dno: transparent; --vy-plocha: transparent; --vy-stin: inset 0 0 0 1.5px var(--na); --vy-zved: inset 0 0 0 2.5px var(--na); --vy-tlak: inset 0 0 0 2.5px var(--na); color: var(--na); }
+@media (min-width: 900px) { :root[data-svet] .pole-hlava { padding-bottom: var(--s-8); } }
 /* Záložky oddílů jsou papírky: stojí jednou na poli doby, jednou na listu. */
 :root[data-svet] .okraj .okraj__zalozka { background: var(--list); box-shadow: var(--vyst-m); color: var(--ink); text-shadow: none; }
 :root[data-svet] .okraj .okraj__zalozka[aria-current] { background: var(--ink); color: var(--na-inkoustu); }
 /* Krok a přehled cesty. Přehled na notebooku: pole pod názvem i úvodem, jízdní řád vpravo přes něj visí na list. */
 :root[data-svet] .cesta__hlava { padding-bottom: var(--s-6); }
 @media (min-width: 1100px) {
-  :root:is([data-svet='1'], [data-svet='2'], [data-svet='3']) .cesta__hlava { position: static; isolation: auto; }
-  :root:is([data-svet='1'], [data-svet='2'], [data-svet='3']) .cesta__obalka { position: relative; isolation: isolate; }
-  :root:is([data-svet='1'], [data-svet='2'], [data-svet='3']) .cesta__hlava::before { bottom: 56px; }
-  :root:is([data-svet='1'], [data-svet='2'], [data-svet='3']) .cesta__obalka > .uvod { margin-bottom: calc(56px + var(--s-7)); color: var(--na); }
+  :root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .cesta__hlava { position: static; isolation: auto; }
+  :root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .cesta__obalka { position: relative; isolation: isolate; }
+  :root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .cesta__hlava::before { bottom: 56px; }
+  :root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .cesta__obalka > .uvod { margin-bottom: calc(56px + var(--s-7)); color: var(--na); }
 }
 :root[data-svet] .krok { overflow-x: visible; }
 :root[data-svet] .krok__hlava { padding-bottom: var(--s-6); }

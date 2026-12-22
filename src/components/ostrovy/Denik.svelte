@@ -5,6 +5,7 @@
   // kapitolyDeniku v src/lib/zapisnik.ts): rozpracované cesty a otázky, záznamy jako lístky podle cest (nebo podle data)
   // a sbírka období (razítka, pahýly, vystřižené citáty). Pak výzvy, hodiny, pero a záloha s přenosem jednou pro celý
   // deník. Vše jen v tomto prohlížeči; nic se nehodnotí.
+  import { svetStranky } from '../../lib/svety';
   import { onMount, tick } from 'svelte';
   import { nacti, exportuj, stavBloku, ulozStavBloku, type Denik } from '../../lib/denik';
   import { nabidkaNavratu, platnyStavNavratu, type NavratDeniku } from '../../lib/navrat';
@@ -184,7 +185,7 @@
       <section class="kapitoly" aria-labelledby="kapitoly-n">
         <h2 class="t-h2 kapitoly__nadpis" id="kapitoly-n">Kapitoly</h2>
         {#each kapitoly as k (k.klic)}
-          <details class={['kapitola', k.obdobi ? `obdobi-${k.obdobi}` : 'bez-obdobi']} open={otevrene[k.klic] ?? false} ontoggle={(e) => prepni(k.klic, e.currentTarget.open)}>
+          <details class={['kapitola', k.obdobi ? `obdobi-${k.obdobi} svet-${svetStranky(k.obdobi) || 'tvuj'}` : 'bez-obdobi svet-tvuj']} open={otevrene[k.klic] ?? false} ontoggle={(e) => prepni(k.klic, e.currentTarget.open)}>
             <summary class="kapitola__listek">
               <span class="kapitola__hl">
                 <span class="kapitola__nad">{k.obdobi ? `období ${k.obdobi}` : 'velké otázky'}</span>
@@ -473,6 +474,7 @@
   .kapitoly { margin-top: var(--s-8); }
   .kapitoly__nadpis { margin: 0 0 var(--s-2); }
   .kapitola { margin-top: var(--s-6); }
+  /* Hlava kapitoly je pole své doby, jako kus mozaiky na Domů. */
   .kapitola__listek {
     position: relative;
     display: flex;
@@ -480,11 +482,10 @@
     gap: var(--s-4);
     min-height: var(--dotyk);
     padding: 16px 18px 12px 22px;
-    border-bottom: 6px solid color-mix(in srgb, var(--p) 34%, var(--listek));
-    border-radius: 2px 2px 3px 3px;
-    background: var(--listek);
-    box-shadow: var(--lezi);
-    color: var(--ink);
+    border-radius: 2px;
+    background: var(--zrno-pole) var(--pole);
+    box-shadow: 2px 3px 0 0 var(--karton);
+    color: var(--na);
     list-style: none;
     cursor: pointer;
     rotate: calc(-.4deg * var(--natoceni));
@@ -497,10 +498,10 @@
   @media (hover: hover) { .kapitola__listek:hover { translate: 0 -2px; } }
   .kapitola__listek:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .kapitola__hl { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
-  .kapitola__nad { font-family: var(--font-ruka); font-size: var(--fs-ruka); line-height: 1.1; color: var(--p); }
+  .kapitola__nad { font-family: var(--font-ruka); font-size: var(--fs-ruka); line-height: 1.1; color: var(--na2); }
   .kapitola__nazev { margin: 0; font-family: var(--font-serif); font-weight: 500; font-size: var(--fs-h3); line-height: 1.15; }
-  .kapitola__pod { color: var(--ink-2); }
-  .kapitola__znak { flex: none; position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--plocha); box-shadow: var(--vyst-m); }
+  .kapitola__pod { color: var(--na2); }
+  .kapitola__znak { flex: none; position: relative; width: 40px; height: 40px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; }
   .kapitola__znak::before {
     content: "";
     position: absolute;
@@ -508,8 +509,8 @@
     top: 50%;
     width: 9px;
     height: 9px;
-    border-right: 2px solid var(--ink-2);
-    border-bottom: 2px solid var(--ink-2);
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
     translate: -50% -70%;
     rotate: 45deg;
     transition: rotate var(--d-stisk) var(--k-stisk), translate var(--d-stisk) var(--k-stisk);

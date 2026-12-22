@@ -2,7 +2,7 @@
 // Další doba = nový záznam tady, barvy v svety.css a předmět v public/vystrizky/.
 
 /** Barva pole doby pro lištu prohlížeče (theme-color); stejná jako --pole v svety.css, hlídá tests/data/svety.test.ts. */
-export const POLE: Record<number, string> = { 1: '#D2692F', 2: '#1D5541', 3: '#1B2978' };
+export const POLE: Record<number | 'tvuj', string> = { 1: '#D2692F', 2: '#1D5541', 3: '#1B2978', tvuj: '#2A2521' };
 
 /** Svět stránky podle jejího období: doba, která svět nemá, a stránka bez období jsou na neutrálním listu (0). */
 export const svetStranky = (obdobi?: number): 0 | 1 | 2 | 3 => (obdobi && obdobi in POLE ? (obdobi as 1 | 2 | 3) : 0);

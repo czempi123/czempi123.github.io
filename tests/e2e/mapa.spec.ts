@@ -4,7 +4,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-// Úplná mapa (řeka životů, navazující, všichni žijící) jako po „Víc“; první návštěvu hlídá mapa-k7a.spec.ts.
+// Otevřená řeka životů, jak si ji mapa pamatuje; první návštěvu hlídá mapa-k7a.spec.ts, posun a přiblížení mapa-velka.spec.ts.
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => { try { localStorage.setItem('atlas-mapa-vic', '1'); } catch {} });
 });
@@ -180,89 +180,71 @@ const VYSVETLENI = 'Kdo zemřel, z mapy zmizí. Takhle tam vybledle zůstane, do
 const LEGENDA = ['učitel a žák', 'osobně se znali', 'vliv přes texty', 'polemika', 'slabší čára: vypráví se'];
 // Výchozí řeka (K7a) ukazuje jen učitele a žáky; ostatní čáry přidá Všechny čáry.
 const LEGENDA_VYCHOZI = ['učitel a žák', 'slabší čára: vypráví se'];
-const OTAZKA_STINU = 'Koho to ukáže?';
+const VRSTVY = 'Co na mapě ukázat';
 const PREPINAC_STINU = 'Ukázat i ty, na které někdo navazuje';
 const prekryv = (a: { x: number; y: number; width: number; height: number }, b: { x: number; y: number; width: number; height: number }) =>
   a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 
-test('mapa · navazující: vysvětlení jen klávesnicí, Esc ho zavře a přepínač zůstává vidět a ovladatelný', async ({ page }) => {
+test('mapa · navazující: Co na mapě ukázat jde klávesnicí, vysvětlení stojí u přepínače a Esc panel zavře', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/mapa/?rok=-360');
   await pripravit(page);
-  const otazka = page.getByRole('button', { name: OTAZKA_STINU });
+  const vrstvy = page.getByRole('button', { name: VRSTVY });
   const prepinac = page.getByRole('checkbox', { name: PREPINAC_STINU });
-  const text = page.locator('#stin-vysvetleni');
-  await expect(otazka).toHaveAttribute('aria-expanded', 'false');
-  await expect(text).toHaveText('');
+  await expect(vrstvy).toHaveAttribute('aria-expanded', 'false');
+  await expect(prepinac).toHaveCount(0);
 
-  // Tabulátorem z přepínače na otazník, Enter otevře.
-  await prepinac.focus();
-  await page.keyboard.press('Tab');
-  await expect(otazka).toBeFocused();
+  await vrstvy.focus();
   await page.keyboard.press('Enter');
-  await expect(otazka).toHaveAttribute('aria-expanded', 'true');
-  await expect(text).toHaveText(VYSVETLENI);
-  // Jedna až dvě věty a zazní i ve čtečce.
+  await expect(vrstvy).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#stin-vysvetleni')).toHaveText(VYSVETLENI);
+  await expect(prepinac).toHaveAccessibleDescription(VYSVETLENI);
   expect(VYSVETLENI.split(/(?<=\.)\s/).length).toBeLessThanOrEqual(2);
-  await expect(text).toHaveAttribute('role', 'status');
-  // Vysvětlení nezakrývá přepínač ani otazník a vejde se do mapy.
-  const [b, p, o, mapa] = await Promise.all([text.locator('p').boundingBox(), page.locator('.prepinac-stinu').boundingBox(), otazka.boundingBox(), page.locator('.mapa').boundingBox()]);
-  expect(prekryv(b!, p!)).toBe(false);
+  // Panel nezakrývá tlačítko, které ho otevřelo, a vejde se do mapy.
+  const [b, o, mapa] = await Promise.all([page.locator('#mapa-vrstvy').boundingBox(), vrstvy.boundingBox(), page.locator('.mapa').boundingBox()]);
   expect(prekryv(b!, o!)).toBe(false);
-  expect(b!.y).toBeGreaterThanOrEqual(p!.y + p!.height);
-  expect(b!.x + b!.width).toBeLessThanOrEqual(mapa!.x + mapa!.width);
+  expect(b!.x).toBeGreaterThanOrEqual(mapa!.x);
   expect(b!.y + b!.height).toBeLessThanOrEqual(mapa!.y + mapa!.height);
-  expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(0);
 
-  // S otevřeným vysvětlením jde stín zapnout: zesnulý Sókratés se ukáže vybledle.
-  await page.keyboard.press('Shift+Tab');
+  // Zesnulý Sókratés se ukáže vybledle.
+  await page.keyboard.press('Tab');
   await expect(prepinac).toBeFocused();
   await page.keyboard.press('Space');
   await expect(prepinac).toBeChecked();
   await expect(page.locator('.stin[aria-label^="Sókratés"]')).toBeVisible();
-  await expect(text).toHaveText(VYSVETLENI);
   const axe = await new AxeBuilder({ page }).include('.mac').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
   await page.screenshot({ path: 'test-results/snimky/mapa-stin-vysvetleni-1440-svetly.png' });
 
-  // Esc zavře a vrátí fokus na otazník; druhé Esc už nic nerozbije.
+  // Esc zavře a vrátí fokus na tlačítko; stín zůstane zapnutý.
   await page.keyboard.press('Escape');
-  await expect(text).toHaveText('');
-  await expect(otazka).toHaveAttribute('aria-expanded', 'false');
-  await expect(otazka).toBeFocused();
-  await expect(prepinac).toBeChecked();
-  // Mezerník otevře znovu, druhé stisknutí zavře.
-  await page.keyboard.press('Space');
-  await expect(text).toHaveText(VYSVETLENI);
-  await page.keyboard.press('Space');
-  await expect(text).toHaveText('');
+  await expect(prepinac).toHaveCount(0);
+  await expect(vrstvy).toBeFocused();
+  await expect(page).toHaveURL(/stin/);
 });
 
 for (const rezim of REZIMY) {
-  test(`mapa · telefon · ${rezim === 'light' ? 'světlý' : 'tmavý'}: vysvětlení stínu klepnutím, legenda v řece a připravovaná období`, async ({ page }) => {
+  test(`mapa · telefon · ${rezim === 'light' ? 'světlý' : 'tmavý'}: navazující klepnutím, legenda v řece a připravovaná období`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ colorScheme: rezim, reducedMotion: 'reduce' });
     await page.goto('/mapa/?rok=-360&osoba=platon');
     await pripravit(page);
     const r = rezim === 'light' ? 'svetly' : 'tmavy';
 
-    // Vysvětlení stínu: klepnutí otevře, nezakryje přepínač, klepnutí vedle zavře.
-    const otazka = page.getByRole('button', { name: OTAZKA_STINU });
-    const text = page.locator('#stin-vysvetleni');
-    await otazka.click();
-    await expect(text).toHaveText(VYSVETLENI);
-    const [b, p, mapa] = await Promise.all([text.locator('p').boundingBox(), page.locator('.prepinac-stinu').boundingBox(), page.locator('.mapa').boundingBox()]);
-    expect(prekryv(b!, p!)).toBe(false);
+    // Navazující: klepnutí otevře panel v mapě, klepnutí vedle ho zavře.
+    const vrstvy = page.getByRole('button', { name: VRSTVY });
+    await vrstvy.click();
+    await expect(page.locator('#stin-vysvetleni')).toHaveText(VYSVETLENI);
+    const [b, o, mapa] = await Promise.all([page.locator('#mapa-vrstvy').boundingBox(), vrstvy.boundingBox(), page.locator('.mapa').boundingBox()]);
+    expect(prekryv(b!, o!)).toBe(false);
     expect(b!.x).toBeGreaterThanOrEqual(0);
     expect(b!.x + b!.width).toBeLessThanOrEqual(390);
     expect(b!.y + b!.height).toBeLessThanOrEqual(mapa!.y + mapa!.height);
-    // Dotykový cíl otazníku je aspoň 44 px: klepnutí těsně vedle kroužku pořád patří jemu.
-    const o = (await otazka.boundingBox())!;
-    expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('button')?.getAttribute('aria-label'), [o.x + o.width / 2, o.y + o.height + 4])).toBe(OTAZKA_STINU);
+    expect(Math.min(o!.width, o!.height)).toBeGreaterThanOrEqual(44);
     await page.screenshot({ path: `test-results/snimky/mapa-stin-vysvetleni-390-${r}.png` });
     await page.locator('.mac__posuvnik .letopocet').click();
-    await expect(text).toHaveText('');
+    await expect(page.locator('#mapa-vrstvy')).toHaveCount(0);
 
     // Pás období: připravované období se pozná bez najetí myší a nejen z barvy (šrafování a čárkovaný rámeček).
     const segmenty = page.locator('.mseg');
@@ -488,15 +470,17 @@ test('mapa · posuvník: bitva uvnitř války je tečka na pruhu, název ukáže
   // Cíl pro myš není velký jen jako tečka.
   expect((await kotva('Bitva u Marathónu').boundingBox())!.width).toBeGreaterThanOrEqual(12);
 
-  // Název války ustoupil ke konci svého pruhu, takže se vedle něj vejde Sókratův proces nad svou tečkou.
+  // Vedle názvu války se vejde Sókratův proces nad svou tečkou.
   await expect(kotva('Peloponéská válka').locator('.kotva__text')).toBeVisible();
   await expect(kotva('Sókratův proces').locator('.kotva__text')).toBeVisible();
   const valka = await obd('Peloponéská válka', 'text');
   const valkaPruh = await obd('Peloponéská válka', 'znak');
   const proces = await obd('Sókratův proces', 'text');
   const procesTecka = await obd('Sókratův proces', 'znak');
-  // Šířka názvu se měří s rezervou pár pixelů, proto tolerance.
-  expect(Math.abs(valka.x + valka.width - (valkaPruh.x + valkaPruh.width))).toBeLessThanOrEqual(4);
+  // Osa jde přes celou šířku okna: název války stojí nad svým pruhem (šířka se měří s rezervou, proto tolerance).
+  expect(valka.x + valka.width).toBeGreaterThan(valkaPruh.x);
+  expect(valka.x).toBeLessThan(valkaPruh.x + valkaPruh.width);
+  expect(Math.abs(valka.x + valka.width - (valkaPruh.x + valkaPruh.width))).toBeLessThanOrEqual(24);
   expect(Math.abs(proces.x - procesTecka.x)).toBeLessThanOrEqual(2);
   expect(proces.x - (valka.x + valka.width)).toBeGreaterThanOrEqual(8);
 
@@ -508,13 +492,11 @@ test('mapa · posuvník: bitva uvnitř války je tečka na pruhu, název ukáže
   await page.keyboard.press('Enter');
   await expect(page.getByRole('slider', { name: 'Rok' })).toHaveAttribute('aria-valuenow', '-490');
 
-  // Na užší obrazovce se název procesu vedle války nevejde: zbude tečka a název se ukáže při fokusu.
+  // Osa přes celou šířku okna: oba názvy se vejdou i na 1024 px (dřív tam z procesu zbyla jen tečka).
   await page.setViewportSize({ width: 1024, height: 800 });
   await page.goto('/mapa/?rok=-360');
   await pripravit(page);
   await expect(kotva('Peloponéská válka').locator('.kotva__text')).toBeVisible();
-  await expect(kotva('Sókratův proces').locator('.kotva__text')).toBeHidden();
-  await kotva('Sókratův proces').focus();
   await expect(kotva('Sókratův proces').locator('.kotva__text')).toBeVisible();
 });
 

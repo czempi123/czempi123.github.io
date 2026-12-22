@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { rozmistiListky, boxListku, coTuBylo, razitkoOsoby, sirkaListku, type BodMapy, type Obdelnik } from '../../src/lib/mapa-listky';
+import { rozmistiListky, boxListku, coTuBylo, kdoTuKdy, razitkoOsoby, sirkaListku, type BodMapy, type Obdelnik } from '../../src/lib/mapa-listky';
 import { vstupMapy } from '../../src/lib/mapa-vstup-build';
 import { zijeVRoce, kdeVRoce } from '../../src/lib/cas-mapy';
 
@@ -86,5 +86,16 @@ describe('lísteček bez místa', () => {
     const viditelne = [...u.values()].filter((x) => !x.jenSpendlik).map((x) => x.box);
     expect([...u.values()].some((x) => x.jenSpendlik)).toBe(true);
     for (let i = 0; i < viditelne.length; i++) for (let j = i + 1; j < viditelne.length; j++) expect(prekryva(viditelne[i], viditelne[j])).toBe(false);
+  });
+});
+
+describe('kdo na místě kdy byl', () => {
+  it('jmenuje lidi podle roku a dá rok, kdy tu byli a žili', () => {
+    const { lide } = vstupMapy(() => undefined);
+    const tu = kdoTuKdy('syrakusy', lide);
+    expect(tu.map((t) => t.o.id)).toContain('platon');
+    expect(tu.map((t) => t.rok)).toEqual([...tu.map((t) => t.rok)].sort((a, b) => a - b));
+    for (const t of tu) expect(zijeVRoce(t.o, t.rok), t.o.jmeno).toBe(true);
+    expect(kdoTuKdy('nikde', lide)).toEqual([]);
   });
 });

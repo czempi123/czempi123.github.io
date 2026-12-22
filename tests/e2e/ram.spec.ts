@@ -20,9 +20,12 @@ test('logo: odkaz „Agora, domů“, písmena čtečka nečte, stránka nese sv
   expect(naProfilu.podklad).toBe('rgb(22, 13, 7)');
   expect(naProfilu.svet).toBe('1');
   expect(naProfilu.druhe).toBe('rgb(246, 239, 226)');
-  // Stránka bez období: svět bez doby.
+  // Deník nepatří žádné době: inkoustové pole toho, co je studentovo.
   await page.goto('/denik/');
   await expect(page.getByRole('link', { name: 'Agora, domů' })).toHaveClass(/bez-obdobi/);
+  expect((await barvy()).svet).toBe('tvuj');
+  // Stránka všech dob: neutrální list.
+  await page.goto('/otazky/');
   expect((await barvy()).svet).toBe('0');
 });
 

@@ -6,6 +6,21 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 22. 12. 2026: Každá doba má svůj svět, část 3: velká mapa a inkoust (revize-atlasu)
+
+Autor po části 2: mapa je malá, a proto nepřehledná; má být větší, rozklikávací a lépe se v ní orientovat. Nový vzhled ještě není všude.
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Mapa je plocha celé stránky a ostatní leží nad ní; řeka životů a karta jsou zásuvky | Mapa měla na notebooku nejvýš polovinu okna, protože si místo dělila s řekou a kartou, i když je student nepotřeboval |
+| Mapa se posouvá a přibližuje; po přiblížení ukáže podrobnosti a místa, kde právě nikdo není | Přehled a podrobnost nejde dát do jednoho pohledu, aniž by se popisky mačkaly |
+| Vlastní kamera nad naším podkladem, ne mapová knihovna | Podklad je kreslený po obdobích a nic se nenačítá zvenku; knihovna by přidala stovky kB |
+| Lísteček se otevírá tam, kde je místo, a mapa si uhne | Lísteček přes ovládání nebo za okrajem okna je nepřehlednost, kterou autor viděl |
+| Hledání člověka a místa přímo na mapě | Kdo někoho hledá, nemá listovat roky |
+| Přepínač navazujících má vysvětlení rovnou u sebe v panelu Co na mapě ukázat, otazník zmizel | Panel se otevírá, jen když ho student chce; druhé rozklikávání nemá smysl |
+| Tlačítko „Víc“ zmizelo; mapa si pamatuje jen otevřenou řeku a sbalenou výpravu | První i další návštěva mají stejné rozvržení |
+| Deník, sbírka, hodina, dílna a 404 mají inkoustové pole | Nepatří žádné době; barva by lhala, bílá hlavička by z atlasu vypadla |
+
 ## 22. 12. 2026: Každá doba má svůj svět, část 2: papír a výstřižky (revize-atlasu)
 
 Autor po části 1: směr Domů se mu líbí, doby chce jako jednu velkou mozaiku, papír jako lehce sjednocující téma, klidně výstřižky, a nový vzhled i pro mapu, osobnosti a interaktivní prvky.

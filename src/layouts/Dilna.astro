@@ -5,19 +5,19 @@ import Zakladni from './Zakladni.astro';
 interface Props { frontmatter: { titulek: string; perex?: string } }
 const { frontmatter } = Astro.props;
 ---
-<Zakladni titulek={frontmatter.titulek} hledat={false} noindex drobecky={[{ text: 'Dílna' }, { text: frontmatter.titulek }]}>
+<Zakladni titulek={frontmatter.titulek} hledat={false} noindex svet="tvuj" drobecky={[{ text: 'Dílna' }, { text: frontmatter.titulek }]}>
   <div class="stranka dilna obdobi-1">
-    <header class="dilna__hlava ctenarsky">
+    <header class="dilna__hlava pole-hlava">
       <p class="t-nadtitulek dilna__nadtitulek">Dílna</p>
       <h1 class="t-h1">{frontmatter.titulek}</h1>
-      {frontmatter.perex && <p class="t-perex">{frontmatter.perex}</p>}
+      {frontmatter.perex && <p class="t-perex dilna__perex">{frontmatter.perex}</p>}
     </header>
     <slot />
   </div>
 </Zakladni>
 
 <style>
-  .dilna__hlava { padding: var(--s-6) 0 var(--s-4); }
+  .dilna__perex { max-width: var(--ctenarsky-sloupec); }
   .dilna__nadtitulek { margin: 0 0 var(--s-3); color: var(--p); }
   .dilna h1 { margin-bottom: var(--s-4); }
   .dilna :global(.ukazka) { margin-top: var(--s-9); padding-top: var(--s-6); border-top: 1px solid var(--linka); }

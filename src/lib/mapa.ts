@@ -52,12 +52,16 @@ function nactiPevninu(rozliseni: '10m' | '50m'): Polygon['coordinates'][] {
   return polygony;
 }
 
-/** Rezerva kolem výřezu (podíl šířky a výšky), aby kamera při přechodu a jiný poměr stran neukázaly prázdno. */
-const REZERVA = 0.35;
+/**
+ * Rezerva kolem výřezu (podíl šířky a výšky): Mapa a čas leží pod celou plochou nástroje a dá se posouvat,
+ * podklad proto pokračuje daleko za výřez období. Mapa světa už další okolí nemá, tam stačí třetina.
+ */
+const rezervaPodkladu = (v: Vyrez): [number, number] => (v.meritko < 250 ? [0.35, 0.35] : [0.55, 0.95]);
 
-export function projekce(v: Vyrez, rezerva = 20) {
-  const rx = typeof rezerva === 'number' && rezerva < 1 ? v.sirka * rezerva : rezerva;
-  const ry = typeof rezerva === 'number' && rezerva < 1 ? v.vyska * rezerva : rezerva;
+export function projekce(v: Vyrez, rezerva: number | [number, number] = 20) {
+  const [ax, ay] = typeof rezerva === 'number' ? [rezerva, rezerva] : rezerva;
+  const rx = ax < 1 ? v.sirka * ax : ax;
+  const ry = ay < 1 ? v.vyska * ay : ay;
   return geoConicConformal()
     .parallels(v.rovnobezky)
     .rotate([-v.stred[0], 0])
@@ -331,10 +335,11 @@ export interface Podklad {
 }
 
 /** Hranice výřezu (s rezervou) ve stupních. */
-function hranice(v: Vyrez, rezerva: number) {
+function hranice(v: Vyrez, rezerva: number | [number, number]) {
   const proj = projekce(v, 0);
-  const rx = v.sirka * rezerva + 40;
-  const ry = v.vyska * rezerva + 40;
+  const [ax, ay] = typeof rezerva === 'number' ? [rezerva, rezerva] : rezerva;
+  const rx = v.sirka * ax + 40;
+  const ry = v.vyska * ay + 40;
   const body: [number, number][] = [];
   for (let i = 0; i <= 8; i++) {
     const x = -rx + ((v.sirka + 2 * rx) * i) / 8;
@@ -402,7 +407,7 @@ function zjednodusena(proj: ReturnType<typeof projekce>, tolerance: number) {
 }
 
 /** Spočítá cesty SVG pro výřez. Polygony mimo výřez se vynechají (jako v referenčním generátoru). */
-export function podklad(v: Vyrez, rezerva = 0): Podklad {
+export function podklad(v: Vyrez, rezerva: number | [number, number] = 0): Podklad {
   const proj = projekce(v, rezerva || 20);
   const cesta = geoPath(zjednodusena(proj, 0.9) as any).digits(1);
   const h = hranice(v, rezerva);
@@ -476,6 +481,8 @@ export interface PodkladObdobi {
   druh: DruhVyrezu;
   sirka: number;
   vyska: number;
+  /** o kolik jednotek podklad pokračuje za výřez (vodorovně, svisle) */
+  rezerva: [number, number];
   pevnina: string;
   sit: string;
   meritko: { px: number; km: number };
@@ -496,7 +503,8 @@ export function podkladObdobi(
   krajiny: TKrajina[],
 ): PodkladObdobi {
   const v = vyrezObdobi(o, druh);
-  const p = podklad(v, REZERVA);
+  const rezerva = rezervaPodkladu(v);
+  const p = podklad(v, rezerva);
   const prevody: Record<string, Prevod> = {};
   for (const jine of vsechna) if (jine.id !== o.id) prevody[jine.id] = prevod(v, vyrezObdobi(jine, druh));
   return {
@@ -504,6 +512,7 @@ export function podkladObdobi(
     druh,
     sirka: v.sirka,
     vyska: v.vyska,
+    rezerva: [Math.round(v.sirka * rezerva[0]), Math.round(v.vyska * rezerva[1])],
     pevnina: p.pevnina,
     sit: p.sit,
     meritko: p.meritko,
