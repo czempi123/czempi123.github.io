@@ -1,4 +1,4 @@
-// Katalog pro Tvoje antika (src/lib/tvoje-obdobi.ts): otázky s důvody z hlasů, cesty období se závěrečným pravidlem
+// Katalog pro Tvoje antika, Tvoje středověk a Moje filozofie (src/lib/tvoje-obdobi.ts): otázky s důvody z hlasů, cesty období se závěrečným pravidlem
 // a bloky cest (Volba, Spor, Změň jednu věc) se zastánci každé odpovědi. Skládá se při sestavení z kolekcí;
 // zastánce bere z oddílů Kdo je na tvé straně (atribut `osoby` u <Strana>) a ze stran Sporů.
 import { getCollection } from 'astro:content';
@@ -19,8 +19,11 @@ import {
 /** Odpověď studenta, který ve Sporu zůstal uprostřed. */
 const UPROSTRED_TEXT = 'Uprostřed sporu';
 
-/** Katalog cest daných období (antika: 1 a 2) a první cesta období pro prázdný stav. */
-export async function katalogObdobi(obdobi: number[]): Promise<{ katalog: KatalogObdobi; prvniCesta?: { nazev: string; adresa: string } }> {
+/**
+ * Katalog cest daných období (antika: 1 a 2, středověk: 3) a první cesta období pro prázdný stav.
+ * `jenSeStopou`: otázku ukáže až něco z těchto období, ne samotný názor ze stránky otázky (TextyObdobi).
+ */
+export async function katalogObdobi(obdobi: number[], { jenSeStopou = false } = {}): Promise<{ katalog: KatalogObdobi; prvniCesta?: { nazev: string; adresa: string } }> {
   const adresaOsoby = await adresaStranekOsob();
   const cesty = (await getCollection('cesty')).filter((c) => obdobi.includes(c.data.obdobi)).sort((a, b) => a.data.cislo - b.data.cislo);
   const kroky = (await getCollection('kroky')).map((k) => ({ ...k.data, body: k.body ?? '' }));
@@ -30,7 +33,7 @@ export async function katalogObdobi(obdobi: number[]): Promise<{ katalog: Katalo
   const osoby: Record<string, OsobaKatalogu> = {};
   const pridejOsobu = (id: string) => {
     const o = osobyDat.get(id);
-    if (!o) throw new Error(`Tvoje antika: osoba „${id}“ není v src/data/lide.yaml.`);
+    if (!o) throw new Error(`Deník období ${obdobi.join(' a ')}: osoba „${id}“ není v src/data/lide.yaml.`);
     const adresa = adresaOsoby(id);
     const stred = stredRazitka(o, (m) => mistaPodleId.get(m)?.nazev);
     const razitko = { id, jmeno: o.jmeno, roky: zivot(o), ...(o.atribut ? { ikona: o.atribut.ikona, atribut: o.atribut.nazev } : {}), ...(stred ? { stred } : {}) };
@@ -48,6 +51,7 @@ export async function katalogObdobi(obdobi: number[]): Promise<{ katalog: Katalo
       nazev: c.data.nazev,
       cislo: c.data.cislo,
       otazka: c.data.otazka,
+      ...(c.data.zaver && c.data.zaver !== 'pravidlo' ? { zaver: c.data.zaver } : {}),
       ...(idPravidla ? { pravidlo: { id: idPravidla, adresa: `${adresaKroku(c.id, posledni.krok)}#${idPravidla}` } } : {}),
     });
 
@@ -96,7 +100,7 @@ export async function katalogObdobi(obdobi: number[]): Promise<{ katalog: Katalo
 
   const prvni = cesty[0];
   return {
-    katalog: { otazky: katalogOtazek, cesty: katalogCest, bloky: katalogBloku, osoby },
+    katalog: { otazky: katalogOtazek, cesty: katalogCest, bloky: katalogBloku, osoby, ...(jenSeStopou ? { jenSeStopou: obdobi } : {}) },
     ...(prvni ? { prvniCesta: { nazev: prvni.data.nazev, adresa: adresaCesty(prvni.id) } } : {}),
   };
 }

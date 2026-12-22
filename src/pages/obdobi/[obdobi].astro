@@ -24,7 +24,7 @@ import { castiStrankyObdobi } from '../../lib/obdobi-stranka';
 import { pramenyZTextu } from '../../lib/prameny-stranky';
 import { nezlomitelne } from '../../lib/sazba.js';
 import { odstavce } from '../../lib/bloky';
-import { TVOJE_ANTIKA } from '../../lib/tvoje-obdobi';
+import { TVOJE_OBDOBI, posledniObdobi } from '../../lib/tvoje-obdobi';
 
 export async function getStaticPaths() {
   await strankyAtlasu(); // zastaví sestavení, když soubor nesedí na obdobi.yaml
@@ -46,9 +46,10 @@ const od = (klic: KlicOddiluObdobi) => ODDILY_OBDOBI.find((x) => x.klic === klic
 // Kam dál: další období (připravujeme, dokud nemá stránku), Lidé a směry, Mapa a čas.
 const dalsi = obdobiPodleId.get(o.id + 1);
 const adresaDalsiho = dalsi ? odkazy.obdobi(dalsi.id) : undefined;
-// Za posledním obdobím antiky vede Kam dál i do deníku na konci období (Tvoje antika).
+// Za posledním obdobím deníku (antika: 2, středověk: 3) vede Kam dál i do něj.
+const denikObdobi = TVOJE_OBDOBI.find((t) => posledniObdobi(t) === o.id);
 const kamDal = [
-  ...(o.id === 2 ? [{ href: TVOJE_ANTIKA.adresa, nadtitulek: 'Můj deník', text: TVOJE_ANTIKA.nazev }] : []),
+  ...(denikObdobi ? [{ href: denikObdobi.adresa, nadtitulek: 'Můj deník', text: denikObdobi.nazev }] : []),
   ...(dalsi ? [{ href: adresaDalsiho?.startsWith('/obdobi/') ? adresaDalsiho : undefined, nadtitulek: `Období ${dalsi.id}`, text: dalsi.nazev }] : []),
   // Lidé a směry ani Mapa a čas období bez lidí neukážou (mapa ho neotevře): karty přibudou s prvním člověkem.
   ...(lideObdobi.length > 0 ? [

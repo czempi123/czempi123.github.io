@@ -63,6 +63,8 @@ export const BLIZKE_HLASY: Record<string, string[]> = {
   'jsem-svobodny:aristoteles': ['epikuros'],
   // fotka z roku 1926: oba říkají, že délka života nerozhoduje (Dopisy Luciliovi 61, 4; Hlavní myšlenky 19)
   'ma-zivot-smysl:seneca': ['epikuros'],
+  // Dá se na to přijít?: oba říkají, že ze světa se dá ukázat, že Bůh je (Summa I, q. 2, a. 3; Průvodce zbloudilých)
+  'je-buh:tomas-akvinsky': ['maimonides'],
 };
 
 const vysvetleniCitatem = (id: string | undefined) => {

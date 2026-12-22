@@ -9,18 +9,18 @@ import { dataZapisniku } from '../../components/denik/_zapisnik-data';
 import { dataKarticek } from '../../components/denik/_karticky-data';
 import { getCollection } from 'astro:content';
 import { adresaTydne } from '../../lib/tydny';
-import { TVOJE_ANTIKA } from '../../lib/tvoje-obdobi';
+import { TVOJE_OBDOBI, posledniObdobi } from '../../lib/tvoje-obdobi';
 import { nezlomitelne } from '../../lib/sazba.js';
 
 // Návraty cest: deník z nich nabídne nejvýš jeden, a to až pár dní po dokončení cesty.
 const navraty = await nactiNavraty();
 // Týdny cvičení: deník ukáže přijatý týden mezi výzvami s počtem hotových dnů, nepřijatý jako tichý odkaz.
 const tydny = (await getCollection('tydny')).map((t) => ({ id: t.id, nazev: t.data.nazev, odkaz: adresaTydne(t.id), vstup: t.data.vstup, pocet: t.data.dny.length }));
-// Moje filozofie stojí na katalogu Tvoje antika (otázky, cesty, zastánci odpovědí); další období ho rozšíří.
-const { katalog, prvniCesta } = await katalogObdobi([1, 2]);
+// Moje filozofie stojí na katalogu všech období, která mají svůj deník (otázky, cesty, zastánci odpovědí).
+const { katalog, prvniCesta } = await katalogObdobi(TVOJE_OBDOBI.flatMap((t) => t.obdobi));
 const zapisnik = await dataZapisniku(Object.keys(katalog.osoby));
 // Kartičky: pojmy a z kvízu Co ti zůstalo? jen to, co je na lícu a na rubu (src/components/denik/_karticky-data.ts).
-const karticky = dataKarticek([1, 2], 2);
+const karticky = dataKarticek(TVOJE_OBDOBI.map((t) => ({ obdobi: t.obdobi, barva: posledniObdobi(t) })));
 ---
 <Zakladni titulek="Můj deník" sekce="denik" drobecky={[{ text: 'Můj deník' }]} hledat={false}>
   <div class="stranka ctenarsky bez-obdobi">
@@ -34,7 +34,7 @@ const karticky = dataKarticek([1, 2], 2);
       client:load
       navraty={navraty}
       tydny={tydny}
-      konecObdobi={{ adresa: TVOJE_ANTIKA.adresa, nazev: TVOJE_ANTIKA.nazev, odkaz: nezlomitelne(TVOJE_ANTIKA.odkaz), obdobi: [1, 2] }}
+      konceObdobi={TVOJE_OBDOBI.map((t) => ({ adresa: t.adresa, nazev: t.nazev, odkaz: nezlomitelne(t.odkaz), obdobi: t.obdobi }))}
       katalog={katalog}
       razitka={zapisnik.razitka}
       osoby={zapisnik.osoby}

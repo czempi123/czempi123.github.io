@@ -1187,7 +1187,7 @@
 
 # Celek 15, P7a (15. 12. 2026): Jan Hus, Petr Abelárd a Héloïsa (docs/podklady/celek-15-data.md › i, celek-15.md › a, c, d;
 # roky a místa Abelárda a Héloïsy ověřeny v Britannice 15. 12. 2026). Abelárd a Héloïsa mají společný portrét (P7b).
-# Atributy čekají na schválení autorem (docs/podklady/atributy.md › Celek 15); otázky (hlasy na otázce 2) z P8.
+# Atributy schválil autor 18. 12. 2026 (docs/podklady/atributy.md › Celek 15), ikony dokreslil K3; otázky (hlasy na otázce 2) z P8.
 - id: hus
   jmeno: Jan Hus
   jmeno2: Jana Husa
@@ -1207,6 +1207,11 @@
     - { misto: kostnice, role: smrt, rok: 1415, zdroj: britannica-hus }
   kdo: Kazatel Betlémské kaple a rektor pražské univerzity, kterého kostnický koncil roku 1415 odsoudil a upálil.
   proc: Odmítl odvolat, co neučil, a žádal, aby mu omyl dokázali z Písma.
+  atribut:
+    ikona: pulpit
+    nazev: kazatelna
+    proc: V Betlémské kapli kázal česky, aby mu rozuměl každý.
+    zdroj: britannica-hus
   zdroje: [britannica-hus, britannica-koncil-kostnice, lutzow-hus, hus-listy, novotny-korespondence, erben-hus-spisy, jp2-hus-1999]
 - id: abelard
   jmeno: Petr Abelárd
@@ -1228,7 +1233,12 @@
     - { misto: cluny, role: pobyt, od: 1141, do: 1142, priblizne: true, zdroj: sep-abelard }
     - { misto: saint-marcel, role: smrt, rok: 1142, zdroj: britannica-abelard }
   kdo: Učitel logiky v Paříži, později mnich a opat, jehož knihy církevní soudy odsoudily v Soissons a v Sens.
-  proc: Učil, že o vině nerozhoduje čin, ale souhlas, a v knize Ano a ne stavěl proti sobě výroky autorit.
+  proc: Učil, že o vině nerozhoduje čin, ale souhlas, a že pochybování vede ke zkoumání a zkoumání k pravdě.
+  atribut:
+    ikona: books
+    nazev: dvě knihy proti sobě
+    proc: V knize Ano a ne postavil proti sobě výroky autorit, které si odporují.
+    zdroj: abelard-sic-et-non
   zdroje: [sep-abelard, britannica-abelard, abelard-historia, abelard-etika, abelard-sic-et-non, denzinger-sens]
 - id: heloisa
   jmeno: Héloïsa
@@ -1247,7 +1257,12 @@
     - { misto: paraclet, role: pusobeni, od: 1129, do: 1164, zdroj: britannica-heloisa }
     - { misto: paraclet, role: smrt, rok: 1164, zdroj: britannica-heloisa }
   kdo: Vzdělaná žena, kterou Abelárd nazval nejznámější v celém království, později abatyše kláštera Paraclet.
-  proc: V dopisech Abelárdovi tvrdila, že vina není v činu, ale v úmyslu, a soudila tak i sama sebe.
+  proc: Tvrdila, že vina není v činu, ale v úmyslu, se kterým ho člověk udělal.
+  atribut:
+    ikona: letter
+    nazev: dopis
+    proc: Abelárdovi psala dopisy, ve kterých soudila podle úmyslu i sama sebe.
+    zdroj: heloisa-dopisy
   zdroje: [heloisa-dopisy, britannica-heloisa, abelard-historia, sep-abelard]
 
 # Celek 14, P7a (15. 12. 2026): al-Fárábí, Avicenna, al-Ghazálí, Averroes, Maimonides (docs/podklady/celek-14-data.md › i,

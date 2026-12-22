@@ -36,7 +36,7 @@ export interface CestaVZapisniku {
 
 /**
  * Záznamy deníku seřazené podle cest a v cestě podle kroků. Cesty jdou od naposledy otevřené; cesta bez jediného
- * záznamu se neukáže (rozpracovaná je nahoře v deníku zvlášť). Volba slovy jen z katalogu bloků (Tvoje antika).
+ * záznamu se neukáže (rozpracovaná je nahoře v deníku zvlášť). Volba slovy jen z katalogu bloků (deníky období).
  */
 export function zaznamyPodleCest(d: Pick<Denik, 'zapisy' | 'cesty' | 'bloky'>, k?: Pick<KatalogObdobi, 'bloky'>): CestaVZapisniku[] {
   const podle = new Map<string, ZaznamCesty[]>();
@@ -307,6 +307,23 @@ export function kapitolyDeniku(d: DenikKapitol, p: PodkladyKapitol): KapitolaDen
   return [...kap.values()]
     .map((k) => ({ ...k, skupiny: k.skupiny.sort((a, b) => b.kdy.localeCompare(a.kdy)) }))
     .sort((a, b) => (a.obdobi ?? Infinity) - (b.obdobi ?? Infinity));
+}
+
+/** Je v kapitole něco studentova? Filozof, kterého potkal jen jako hosta cesty jiného období, nestačí. */
+const maVlastni = (k: KapitolaDeniku) =>
+  !!(k.naposledy || k.cesty.length || k.otazky.length || k.skupiny.length || k.podleData.length || k.pahyly.length || k.citaty.length);
+
+/**
+ * Deníky na konci období (Tvoje antika, Tvoje středověk), které student uvidí, a kapitola, na jejímž konci odkaz stojí:
+ * poslední kapitola jejich období. Kdo z období nic nemá, jeho deník nevidí. Když student nemá kapitolu žádného z nich
+ * (jen názory ze stránek otázek), zůstane první deník pod kapitolami (`klic` chybí).
+ */
+export function konceVDeniku<T extends { obdobi: number[] }>(kapitoly: readonly KapitolaDeniku[], konce: readonly T[]): { konec: T; klic?: string }[] {
+  const ven = konce.flatMap((konec) => {
+    const jeho = kapitoly.filter((k) => k.obdobi !== null && konec.obdobi.includes(k.obdobi));
+    return jeho.some(maVlastni) ? [{ konec, klic: jeho.at(-1)!.klic }] : [];
+  });
+  return ven.length || !konce.length ? ven : [{ konec: konce[0] }];
 }
 
 /** Zapamatovaný stav kapitol: které má student otevřené, kdy je naposledy otevřel nebo zavřel a jak řadí záznamy. */

@@ -6,6 +6,17 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 22. 12. 2026: Deník Tvoje středověk (celek 15, K3)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Deník na konci období je jedna šablona (`StrankaObdobiDeniku.astro`) a texty v `TVOJE_OBDOBI`; vstupy, kartičky a Moje filozofie berou všechna období odtud | Další období přidá jen svoje texty a stránku |
+| Hlas z Poroty do přehledu nepatří, zůstává jen v Můj deník | Student soudí Husovu věc, ne sebe, a Porota zastánce schválně nemá; kdo stojí s ním, říká krok 8 z Voleb a Sporu |
+| Středověk ukáže otázku až se stopou z období (závěr, odpověď v cestě, zvolený člověk středověku na ose); antika dál i s názorem ze stránky otázky | Kdo má jen antiku, neuvidí svoje antické odpovědi pod středověkem |
+| Závěr cesty se jmenuje podle své formy, víc forem u jedné otázky „Tvoje závěry z cest“ | Středověk pravidla nepíše |
+| Můj deník vede jen na deníky období, ze kterých student něco má | Zadání K3; prázdná stránka není k čemu |
+| Kolo kvízu se ze středověku nedoplňuje: 12 otázek, po jediné cestě pozvánka místo kola | Otázky vznikají jen z hotových dat |
+
 ## 22. 12. 2026: Profil Thaléta a kresba Stín pyramidy (thales)
 
 | Rozhodnutí | Důvod |

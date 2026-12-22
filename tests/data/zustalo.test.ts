@@ -140,7 +140,7 @@ describe('data antiky', () => {
     expect(k.otazky.find((x) => x.id === 'hlas:kdo-vlastne-jsem:marcus-aurelius')!.vysvetleni).toMatch(/mínění o sobě si cení méně než cizího\.$/);
   });
   it('blízké hlasy: seznam platí a blízká odpověď není v otázce ani jednoho z nich', () => {
-    expect(Object.keys(BLIZKE_HLASY).sort()).toEqual(['jsem-svobodny:aristoteles', 'kdo-vlastne-jsem:platon', 'ma-zivot-smysl:seneca']);
+    expect(Object.keys(BLIZKE_HLASY).sort()).toEqual(['je-buh:tomas-akvinsky', 'jsem-svobodny:aristoteles', 'kdo-vlastne-jsem:platon', 'ma-zivot-smysl:seneca']);
     for (const [klic, blizke] of Object.entries(BLIZKE_HLASY)) {
       const [slug, osoba] = klic.split(':');
       const ot = v.otazky.find((x) => x.slug === slug);

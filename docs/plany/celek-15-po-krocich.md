@@ -156,3 +156,19 @@ Prázdná odpověď znamená souhlas s doporučením.
 
 1. **Osa hlasů otázky 2 s pěti řádky.** S Héloïsou (zemřela 1164) a Husem (1415) sahá osa přes 1 800 let a pět antických mincí (Prótagorás až Epikúros, sto let) se na ní nevejde vedle sebe. Na telefonu je kresba asi 340 px vysoká. Doporučuji nechat (osa říká pravdu, že antika je tu namačkaná) a přerušenou osu zvážit až v revizi období. Jinak: přerušená osa mezi antikou a středověkem jako malá úprava komponenty v K3.
    Odpověď: Nechat pět řádků (21. 12. 2026).
+
+## Po Sloučení 2 (22. 12. 2026)
+
+**Hotovo.** Hlavní větev (celek 14 sloučený v 6c53577, uzavření b85ccfa; profil Thaléta f64c032) je v `celek-15`. Přišli Avicenna, Averroes, Maimonides, al-Ghazálí a al-Fárábí, cesta 36, islám, směr islámská filozofie, pokus Létající člověk, bloky Cesta knihy a Minuta a kresba Stín pyramidy. Středověk má všech pět cest (10, 12, 9, 36, 11), K3 může začít.
+
+**Konflikty** (18 souborů) byly jen v místech, kam obě větve přidaly své; vždy zůstaly obě strany:
+- **Bloky:** `src/components/bloky/index.ts` a dílna (Porota, Cesta knihy, Minuta, Stín pyramidy), `src/lib/bloky-schema.ts` (`BlokPorota` i `BlokCestaKnihy` v unionu `Blok`).
+- **Závěry cest:** `src/lib/zaver.ts` a `src/content.config.ts` znají `prohlaseni` (cesta 11) i `dopis` (cesta 36).
+- **`DobaALide.astro`:** `rovnocenni` a `mistaNavic` (společný portrét) i `druhy` (Averroes a Maimonides). `druhy` platí jen pro jednu osobu, rovnocenná dvojice má Dva životy svoje.
+- **Data:** `lide.yaml`, `vztahy.yaml`, `zdroje.yaml` (citáty, prameny, obrázky). `sep-abelard` stál v obou větvích, zůstal jednou v novějším znění z P6 celku 15.
+- **Dokumenty:** `docs/rozhodnuti.md`, `docs/podklady/k-overeni.md`, `docs/plany/stredovek.md`, poznámka v `src/content/obdobi/stredovek.mdx`.
+- **Testy, sečtené počty:** druhy bloků, směry se stránkou (islámská filozofie i scholastika), osa hlasů s pěti řádky u otázek 2, 5 a 7, události středověku 22 (13 + 4 + 5), `domu.spec.ts` zbývá 14 cest (každá větev přidala jednu cestu k dvanácti; git to spojil bez konfliktu na 13 a zadání chybně čekalo o jednu méně, ale cest je teď 15 a jedna je hotová).
+
+**Testy.** `astro check` 0 chyb, Vitest 2092 prošlo, sestavení prošlo. Playwright celý (1162 testů) místo třetin na dvě poloviny souběžně po dvou workerech (PW_PORT 4401 a 4402, asi 20 minut): 1160 prošlo, dva padly:
+- `domu.spec.ts:81`: špatně sečtený počet cest v testu, opraveno na 14; pak prošel.
+- `snimky.spec.ts` › `video-390-den`: známý rozdíl jednoho pixelu na výšku jen na Macu (398 místo 397 px), padá i sám a padal už v celcích 13 a 14; nechán.

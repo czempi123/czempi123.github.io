@@ -11,7 +11,7 @@
   import { SLOVA_ZAVERU } from '../../lib/zaver';
   import { prehledObdobi, type KatalogObdobi, type OtazkaPrehledu } from '../../lib/tvoje-obdobi';
   import {
-    potkaniFilozofove, pripomenutiZalohy, kapitolyDeniku, otevreneKapitoly, rozeberStavKapitol, KLIC_KAPITOL,
+    potkaniFilozofove, pripomenutiZalohy, kapitolyDeniku, otevreneKapitoly, konceVDeniku, rozeberStavKapitol, KLIC_KAPITOL,
     type MapaPotkanych, type MapaStranek, type ObdobiZapisniku, type SkupinaZaznamu,
   } from '../../lib/zapisnik';
   import type { UdajeRazitka } from './bloky-typy';
@@ -26,13 +26,14 @@
   import { zapisSTextem, type DataKarticek } from '../../lib/karticky';
   import { cisteDny, hotoveDnyText, idVyzvyTydne } from '../../lib/tydny';
 
+  interface KonecObdobi { adresa: string; nazev: string; odkaz: string; obdobi: number[] }
   interface Props {
     /** návraty všech cest (obsah z YAML); který a kdy nabídnout, rozhodne nabidkaNavratu */
     navraty?: NavratDeniku[];
     /** týdny cvičení (Stoický týden): přijatý se ukáže mezi výzvami s počtem hotových dnů, nepřijatý jako tichý odkaz */
     tydny?: { id: string; nazev: string; odkaz: string; vstup: string; pocet: number }[];
-    /** deník na konci období (Tvoje antika): tichý odkaz, jakmile v deníku něco je */
-    konecObdobi?: { adresa: string; nazev: string; odkaz: string; obdobi?: number[] };
+    /** deníky na konci období (Tvoje antika, Tvoje středověk): tichý odkaz, jakmile student z období něco má */
+    konceObdobi?: KonecObdobi[];
     /** katalog otázek, cest a zastánců (Moje filozofie, volby v záznamech) */
     katalog?: KatalogObdobi;
     razitka?: Record<string, UdajeRazitka>;
@@ -46,7 +47,7 @@
     /** kartičky (denik-v2, K3): pojmy a otázky Co ti zůstalo?, ze kterých se skládá líc a rub */
     karticky?: DataKarticek;
   }
-  let { navraty = [], tydny = [], konecObdobi, katalog, razitka = {}, osoby = {}, potkani = { stranky: {}, cesty: {} }, obdobiCest = {}, prvniCesta, stranky = {}, obdobi = [], karticky }: Props = $props();
+  let { navraty = [], tydny = [], konceObdobi = [], katalog, razitka = {}, osoby = {}, potkani = { stranky: {}, cesty: {} }, obdobiCest = {}, prvniCesta, stranky = {}, obdobi = [], karticky }: Props = $props();
 
   let denik = $state<Denik | null>(null);
   // Nabídka se určí jednou při otevření deníku: po odložení nebo skrytí se hned nenabídne další.
@@ -66,8 +67,8 @@
   let hodiny = $derived(denik?.hodiny ?? []);
   let nabidkaTydnu = $derived(denik ? tydny.filter((t) => !denik!.vyzvy.some((v) => v.id === idVyzvyTydne(t.id))) : []);
   let kapitoly = $derived(denik ? kapitolyDeniku(denik, { obdobi, stranky, katalog, potkani: potkaniFilozofove(denik, potkani), osoby }) : []);
-  // Tvoje antika stojí na konci poslední kapitoly svých období; bez takové kapitoly pod kapitolami.
-  let klicKonce = $derived([...kapitoly].reverse().find((k) => k.obdobi !== null && konecObdobi?.obdobi?.includes(k.obdobi))?.klic);
+  // Deník období stojí na konci poslední kapitoly svých období; bez takové kapitoly pod kapitolami (konceVDeniku).
+  let konce = $derived(konceVDeniku(kapitoly, konceObdobi));
   const DRUH_SKUPINY: Record<SkupinaZaznamu['druh'], string> = { cesta: 'cesta', otazka: 'otázka', stranka: 'stránka' };
   let zaloha = $derived(denik ? pripomenutiZalohy(denik) : null);
   let prazdny = $derived(!!denik && denik.zapisy.length === 0 && denik.vyzvy.length === 0 && cesty.length === 0 && rozpracovane.length === 0 && hodiny.length === 0 && !denik.citaty?.length && !Object.keys(denik.karticky ?? {}).length);
@@ -176,7 +177,7 @@
       </div>
     {/if}
 
-    {#if katalog}<MojeFilozofie {prehled} {razitka} upravit={konecObdobi?.adresa} {prvniCesta} />{/if}
+    {#if katalog}<MojeFilozofie {prehled} {razitka} upravit={konce.map((x) => x.konec)} {prvniCesta} />{/if}
 
     <!-- Kapitoly (K6 dodatek): jedno další členění, kapitola na období. Rozbalovací lístek; otevřená je kapitola, kde
          student naposledy byl, a ty, které si nechal otevřené. -->
@@ -280,13 +281,13 @@
 
               <SbirkaDeniku uroven={4} klic={k.klic} potkani={k.potkani} {razitka} {osoby} pahyly={k.pahyly} citaty={k.citaty} {obdobiCest} />
 
-              {#if konecObdobi && k.klic === klicKonce}{@render konec_obdobi()}{/if}
+              {#each konce.filter((x) => x.klic === k.klic) as x (x.konec.adresa)}{@render konec_obdobi(x.konec)}{/each}
             </div>
           </details>
         {/each}
       </section>
     {/if}
-    {#if konecObdobi && !klicKonce}{@render konec_obdobi()}{/if}
+    {#each konce.filter((x) => !x.klic) as x (x.konec.adresa)}{@render konec_obdobi(x.konec)}{/each}
 
     {#if hodiny.length}
       <h2 class="t-h3 nadpis" id="denik-hodiny">Hodiny</h2>
@@ -325,11 +326,11 @@
   <PrenosDeniku cast="zaloha" />
 {/if}
 
-{#snippet konec_obdobi()}
-  <a class="konec obdobi-2" href={konecObdobi!.adresa}>
+{#snippet konec_obdobi(k: KonecObdobi)}
+  <a class={`konec obdobi-${Math.max(...k.obdobi)}`} href={k.adresa}>
     <span class="konec__nad">na konci období</span>
-    <span class="konec__nazev">{konecObdobi!.nazev}</span>
-    <span class="t-popisek konec__popis">{konecObdobi!.odkaz}</span>
+    <span class="konec__nazev">{k.nazev}</span>
+    <span class="t-popisek konec__popis">{k.odkaz}</span>
   </a>
 {/snippet}
 

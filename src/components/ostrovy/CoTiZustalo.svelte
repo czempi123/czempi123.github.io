@@ -24,8 +24,10 @@
     obdobi: number;
     /** dílna: místa, která „student prošel“, místo deníku */
     ukazka?: string[];
+    /** věta místo kvízu, když student z období zná málo otázek */
+    malo?: string;
   }
-  let { katalog, klic, obdobi, ukazka }: Props = $props();
+  let { katalog, klic, obdobi, ukazka, malo: vetaMalo = T.malo }: Props = $props();
 
   const uid = $derived(klic.replace(/[^a-z0-9-]/g, '-'));
   const podleId = $derived(new Map(katalog.otazky.map((o) => [o.id, o])));
@@ -138,7 +140,7 @@
 {#if pripraveno && stav}
   {#if malo}
     <div class="zustalo__pozvanka" id={uid}>
-      <p>{@html radek(T.malo)}</p>
+      <p>{@html radek(vetaMalo)}</p>
       {#if pozvani}<p class="t-ovladani"><a class="cin" href={pozvani.adresa}>{@html radek(`${T.pozvanka} ${pozvani.nazev}`)}</a></p>{/if}
     </div>
   {:else if konec}

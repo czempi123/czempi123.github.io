@@ -130,7 +130,9 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   // Od celku 14 (P8) otevírá středověk Mapu a čas v roce 1190 s Averroem v Córdobě. Rok 1190 leží jen v okně
   // období 3, proto adresa obdobi nenese (dřív rok 410 s Augustinem potřeboval obdobi=3, jinak by otevřel Helenismus a Řím).
   const kamDal3 = page.getByRole('navigation', { name: 'Kam dál' });
-  await expect(kamDal3.getByRole('link')).toHaveCount(2);
+  // Od celku 15 (K3) vede konec období 3 i na Tvoje středověk.
+  await expect(kamDal3.getByRole('link')).toHaveCount(3);
+  await expect(kamDal3.getByRole('link', { name: /Tvoje středověk/ })).toHaveAttribute('href', '/denik/stredovek/');
   await expect(kamDal3.getByRole('link', { name: /Mapa a čas/ })).toHaveAttribute('href', '/mapa/?rok=1190&osoba=averroes');
   // S Augustinovým portrétem má období Lidi a směry a mapu stránky.
   await expect(page.locator('#lide-a-smery').getByRole('link', { name: /Augustin/ })).toHaveAttribute('href', '/osobnost/augustin/');

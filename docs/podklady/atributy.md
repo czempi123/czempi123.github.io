@@ -55,7 +55,7 @@ Schváleno (Co rozhodnout po P7, souhlas s doporučením). P8 9. 12. 2026 dokres
 
 ## Celek 15 (P7a, 15. 12. 2026)
 
-Čeká na schválení (`src/lib/cekajici.ts`). Všechny tři ikony jsou nové; dokreslí je krok se skillem `atlas-komponenta` po schválení. Hus má na desce iluminaci (`hus-jensky-kodex`), atribut se u něj ukáže na mapě, v razítku a v kartách. Abelárd a Héloïsa mají razítka na kartách společného portrétu (K2), tam bude atribut vidět nejvíc.
+Schváleno autorem 18. 12. 2026. K3 (22. 12. 2026) dokreslil ikony `pulpit`, `books` a `letter` do `docs/design/atributy-ikony.json` a atributy zapsal do `lide.yaml`; věty `proc` Abelárda a Héloïsy v `lide.yaml` přitom změnil, aby neopakovaly atribut. Hus má na desce iluminaci (`hus-jensky-kodex`), atribut se u něj ukáže na mapě, v razítku a v kartách. Abelárd a Héloïsa mají razítka na kartách společného portrétu (K2), tam bude atribut vidět nejvíc.
 
 | Osobnost | Atribut | Proč (věta pro studenty) | Pramen | Ikona (klíč) |
 | --- | --- | --- | --- | --- |

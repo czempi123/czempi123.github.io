@@ -141,3 +141,23 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
 
 3. Pak se zastav a napiš mi krátce, co jsi ověřil, co se nedalo ověřit, co je k rozhodnutí a hotová zadání K1 a K2 s modelem a úsilím.
 ```
+
+## Zadání K3
+
+Opus 5.5 · high, skilly `atlas-komponenta` a `atlas-psani`. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas).
+
+```text
+Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/Atlas/.claude/worktrees/celek-15 (větev celek-15). Hlavní kopie a ostatní worktree patří jiným krokům: na ně nesahej a nikdy nespouštěj git worktree prune. Vzdálené souborové nástroje pod .claude/ nezapisují: piš přes device_bash, git, npm a testy přes Desktop Commander (zsh na Macu). Úkol: krok K3 celku 15 (deník Tvoje středověk) se skilly atlas-komponenta a atlas-psani. Čti jen to, co krok potřebuje.
+
+0. git status bez necommitnutých změn. Přečti CLAUDE.md, docs/styl.md, docs/pouceni.md a oba skilly. V docs/plany/celek-15.md tabulku kroků, oddíl Tvoje středověk a Po Sloučení 2; v docs/plany/stredovek-obsah.md oddíl 7 (Tvoje středověk). Vzor: src/pages/denik/antika.astro, src/lib/tvoje-obdobi.ts (TVOJE_ANTIKA), src/components/denik/_katalog-obdobi.ts, src/components/ostrovy/TvojeObdobi.svelte, src/lib/herna/zustalo.ts a zustalo-data.ts, src/components/denik/CoTiZustalo.astro, testy tvoje-antika.spec.ts, co-ti-zustalo.spec.ts a karticky.spec.ts.
+1. Stránka /denik/stredovek/ podle Tvoje antika: katalogObdobi([3]), odpovědi po velkých otázkách z pěti cest středověku (10, 12, 9, 36, 11) a myslitelé, kteří to viděli podobně. Texty období vyveď z TVOJE_ANTIKA tak, aby šablona sloužila oběma obdobím (TvojeObdobi.svelte bere větu o ose hlasů z TVOJE_ANTIKA přímo) a hodila se i pro další; antika se nesmí změnit. Chybové hlášky katalogu nesmějí mluvit jen o antice.
+2. Závěry cest středověku mají různé formy (věta, odpověď, otázka, dopis, prohlášení; src/lib/zaver.ts › SLOVA_ZAVERU): stránka jim nesmí říkat pravidlo. Bloky s ukladat: false (cesta 11 krok 7, Volba „Jen pro tebe“ v cestě 36) nic neukládají a v přehledu nesmějí po studentovi nic chtít. Porota (kostnice) a Cesta knihy v katalogu zastánců nejsou (blokyZMdx bere Volbu, Spor a Změň jednu věc); posuď, jestli hlas z Poroty do přehledu patří, a rozhodnutí zapiš.
+3. Co ti zůstalo? z období 3 (klic co-ti-zustalo/stredovek): ověř, že kvíz má z pojmů, hlasů a kreseb středověku dost otázek na kolo; když ne, řekni kolik chybí a kolo zkrať, nic nevymýšlej mimo hotová data. Kartičky s rozestupem berou otázky středověku stejně jako antiky.
+4. Vstupy: Můj deník (src/pages/denik/index.astro, konecObdobi dnes zná jen antiku) a Kam dál stránky středověku (src/pages/obdobi/[obdobi].astro, dnes jen období 2). Student, který má jen antiku, nebo jen středověk, vidí jen to, co k němu patří.
+5. Ikony atributů Husa (kazatelna, pulpit), Abelárda (dvě knihy proti sobě, books) a Héloïsy (dopis, letter), schválené autorem 18. 12. 2026: dokresli je podle docs/podklady/atributy.md › Celek 15, dej atributy do lide.yaml a osoby vyřaď z src/lib/cekajici.ts.
+6. Texty stránky se skillem atlas-psani: úvod řekne, co tu student najde a co si odnese; věta u Co ti zůstalo? stojí na lidech středověku, ne na antice.
+7. Testy: nový tvoje-stredovek.spec.ts podle tvoje-antika.spec.ts (prázdný deník, deník s několika cestami, všech pět cest, klávesnice, 390 a 1440 px, světlý i tmavý režim), stránka do STRANKY v prohlidka.spec.ts, testy antiky beze změny. V nove-stranky.spec.ts se u středověku změní počet odkazů v Kam dál. Snímky 390 a 1440 px ve světlém i tmavém režimu do Claude outputs/stredovek-k3/ a do souborů projektu celek-15/snimky-k3/.
+8. npm run build a celé npm test: astro check a sestavení nikdy zároveň; Playwright na dvě poloviny souběžně (--shard=1/2 a 2/2, --workers=2, každá svůj volný PW_PORT přes lsof a svůj --output, PW_BEZ_BUILDU=1), spuštěné odpojeně (perl POSIX::setsid). Co padá jen pod zátěží, pusť samotné.
+9. Do plánu Po K3, Co rozhodnout po K3 jen když je co, tabulka K3 hotovo s datem a Zadání R (Opus 5.5 · high, skill atlas-revize, podle řádku R v tabulce); Po Sloučení 2 do celek-15-po-krocich.md, Zadání K3 do celek-15-zadani.md, rozhodnutí do docs/rozhodnuti.md. Commit česky. Na GitHub nic neposílej.
+10. Napiš mi krátce, co je hotové, nad čím jsi váhal a co by šlo jinak, přilož snímky a hotové zadání R s modelem a úsilím.
+```

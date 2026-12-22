@@ -156,8 +156,23 @@ describe('prázdné kartičky', () => {
   });
 });
 
+describe('data kartiček z antiky a středověku', () => {
+  const data = dataKarticek([{ obdobi: [1, 2], barva: 2 }, { obdobi: [3], barva: 3 }]);
+  const antika = katalogZustalo([1, 2]).otazky.map((o) => o.id);
+  const stredovek = katalogZustalo([3]).otazky.map((o) => o.id);
+  it('kartička nese barvu svého období; otázky z obou deníků se nepletou', () => {
+    expect(Object.keys(data.zustalo).sort()).toEqual([...new Set([...antika, ...stredovek])].sort());
+    for (const id of stredovek.filter((x) => !antika.includes(x))) {
+      expect(data.zustalo[id].obdobi, id).toBe(3);
+      const d = sKartickou(prazdny(), 'zustalo', id, T);
+      expect(obsahKarticky(d.karticky![`zustalo:${id}`], d, data, new Set())!.obdobi, id).toBe(3);
+    }
+    for (const id of antika) expect(data.zustalo[id].obdobi, id).toBe(2);
+  });
+});
+
 describe('data kartiček z atlasu (antika)', () => {
-  const data = dataKarticek([1, 2], 2);
+  const data = dataKarticek([{ obdobi: [1, 2], barva: 2 }]);
   const katalog = katalogZustalo([1, 2]);
   it('každá otázka kvízu má kartičku, správnou odpověď z možností a podnět jednou', () => {
     expect(Object.keys(data.zustalo).sort()).toEqual(katalog.otazky.map((o) => o.id).sort());

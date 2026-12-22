@@ -1,24 +1,25 @@
 <script lang="ts">
   // Moje filozofie (design-v2, K6; plán větve › Mapa a deník: funkce): hlavní pohled deníku po velkých otázkách.
-  // U každé otázky studentova odpověď na začátku a teď (perem, jen ke čtení; přepsat jde v Tvoje antika), pravidla
+  // U každé otázky studentova odpověď na začátku a teď (perem, jen ke čtení; přepsat jde v deníku období), závěry
   // z cest, pod nimi sebehodnocení z konce cest (herna-v1, K5), kdo stál s ním a kdo by mu nejvíc odporoval. Jen z toho, co student udělal (prehledObdobi
   // v src/lib/tvoje-obdobi.ts); nic se nehodnotí. Tlačítko Vytisknout dá na papír jen tenhle oddíl (global.css › Tisk).
-  // <MojeFilozofie prehled={…} razitka={…} upravit="/denik/antika/" prvniCesta={…} />
+  // <MojeFilozofie prehled={…} razitka={…} upravit={[{ adresa: '/denik/antika/', nazev: 'Tvoje antika' }]} prvniCesta={…} />
   import RazitkoCloveka from '../ui/RazitkoCloveka.svelte';
   import type { OtazkaPrehledu, OsobaKatalogu } from '../../lib/tvoje-obdobi';
   import type { UdajeRazitka } from '../ostrovy/bloky-typy';
   import { NEJBLIZ } from '../../lib/tvoje-obdobi';
+  import { SLOVA_ZAVERU } from '../../lib/zaver';
   import { OTAZKY_SEBEHODNOCENI, type CastSebehodnoceni } from '../../lib/sebehodnoceni';
   import type { SebehodnoceniCesty } from '../../lib/tvoje-obdobi';
 
   interface Props {
     prehled: OtazkaPrehledu[];
     razitka: Record<string, UdajeRazitka>;
-    /** kde se odpověď Teď dá přepsat (Tvoje antika) */
-    upravit?: string;
+    /** kde se odpověď Teď dá přepsat: deníky období, ze kterých student něco má */
+    upravit?: { adresa: string; nazev: string }[];
     prvniCesta?: { nazev: string; adresa: string };
   }
-  let { prehled, razitka, upravit, prvniCesta }: Props = $props();
+  let { prehled, razitka, upravit = [], prvniCesta }: Props = $props();
 
   /** Kdo stál se studentem: volba na ose hlasů první, pak myslitelé z cest; každý jednou, nejvýš tři. */
   const sNim = (o: OtazkaPrehledu): OsobaKatalogu[] => {
@@ -28,6 +29,8 @@
 
   /** Obě poznámky sebehodnocení v pevném pořadí; nenapsaná zůstane prázdná. */
   const castiSebe = (s: SebehodnoceniCesty): [CastSebehodnoceni, string | undefined][] => [['umim', s.umim], ['nejsem', s.nejsem]];
+
+  const slovo = (p: OtazkaPrehledu['pravidla'][number]) => SLOVA_ZAVERU[p.zaver ?? 'pravidlo'].slovo;
 
   function vytisknout() {
     const html = document.documentElement;
@@ -61,7 +64,7 @@
               {#if o.zacatek}<p class="mf-pero">{o.zacatek}</p>{:else}<p class="mf-pero mf-nic">Bez první odpovědi.</p>{/if}
             </div>
             <div class="mf-sloupec">
-              <p class="mf-popis">Teď{#if !o.ted && o.pravidla.length}<span class="mf-zdroj"> · pravidlo z cesty <a href={o.pravidla[0].adresa}>{o.pravidla[0].cesta}</a></span>{/if}</p>
+              <p class="mf-popis">Teď{#if !o.ted && o.pravidla.length}<span class="mf-zdroj"> · {slovo(o.pravidla[0])} z cesty <a href={o.pravidla[0].adresa}>{o.pravidla[0].cesta}</a></span>{/if}</p>
               {#if o.ted}<p class="mf-pero">{o.ted}</p>{:else if o.pravidla.length}<p class="mf-pero">{o.pravidla[0].text}</p>{:else}<p class="mf-pero mf-nic">Ještě nenapsáno.</p>{/if}
             </div>
           </div>
@@ -85,7 +88,7 @@
           {#if o.pravidla.length > (o.ted ? 0 : 1)}
             <ul class="mf-pravidla">
               {#each o.pravidla.slice(o.ted ? 0 : 1) as p (p.adresa)}
-                <li><p class="mf-kde">pravidlo z cesty <a href={p.adresa}>{p.cesta}</a></p><p class="mf-pero">{p.text}</p></li>
+                <li><p class="mf-kde">{slovo(p)} z cesty <a href={p.adresa}>{p.cesta}</a></p><p class="mf-pero">{p.text}</p></li>
               {/each}
             </ul>
           {/if}
@@ -123,7 +126,11 @@
         </li>
       {/each}
     </ol>
-    {#if upravit}<p class="t-ovladani mf-upravit netisk"><a href={upravit}>Přepsat svoje odpovědi a vidět všechny filozofy</a></p>{/if}
+    {#if upravit.length === 1}
+      <p class="t-ovladani mf-upravit netisk"><a href={upravit[0].adresa}>Přepsat svoje odpovědi a vidět všechny filozofy</a></p>
+    {:else if upravit.length}
+      <p class="t-ovladani mf-upravit netisk">Přepsat svoje odpovědi a vidět všechny filozofy: {#each upravit as u, i (u.adresa)}{i ? ', ' : ''}<a href={u.adresa}>{u.nazev}</a>{/each}</p>
+    {/if}
   {/if}
 </section>
 

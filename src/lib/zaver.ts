@@ -13,9 +13,11 @@ export type DruhZaveru = 'pravidlo' | 'veta' | 'odpoved' | 'otazka' | 'prohlasen
 
 /** Jak o závěru mluví Návrat, nabídka v deníku a sebehodnocení. Rod se mění se slovem („ho“, „ji“). */
 export const SLOVA_ZAVERU: Record<DruhZaveru, {
-  tvoje: string; zapises: string; zustava: string; otazka: string; upravim: string; otazkaZapisu: string; nabidka: string; vedle: string;
+  /** holé slovo („dopis z cesty …“ v Moje filozofie) */
+  slovo: string; tvoje: string; zapises: string; zustava: string; otazka: string; upravim: string; otazkaZapisu: string; nabidka: string; vedle: string;
 }> = {
   pravidlo: {
+    slovo: 'pravidlo',
     tvoje: 'Tvoje pravidlo',
     zapises: 'Své pravidlo si zapíšeš',
     zustava: 'Tvoje pravidlo zůstává beze změny.',
@@ -26,6 +28,7 @@ export const SLOVA_ZAVERU: Record<DruhZaveru, {
     vedle: 'vedle svého pravidla',
   },
   veta: {
+    slovo: 'věta',
     tvoje: 'Tvoje věta',
     zapises: 'Svou větu si zapíšeš',
     zustava: 'Tvoje věta zůstává beze změny.',
@@ -36,6 +39,7 @@ export const SLOVA_ZAVERU: Record<DruhZaveru, {
     vedle: 'vedle své věty',
   },
   odpoved: {
+    slovo: 'odpověď',
     tvoje: 'Tvoje odpověď',
     zapises: 'Svou odpověď si zapíšeš',
     zustava: 'Tvoje odpověď zůstává beze změny.',
@@ -46,6 +50,7 @@ export const SLOVA_ZAVERU: Record<DruhZaveru, {
     vedle: 'vedle své odpovědi',
   },
   otazka: {
+    slovo: 'otázka',
     tvoje: 'Tvoje otázka',
     zapises: 'Svou otázku si zapíšeš',
     zustava: 'Tvoje otázka zůstává beze změny.',
@@ -56,6 +61,7 @@ export const SLOVA_ZAVERU: Record<DruhZaveru, {
     vedle: 'vedle své otázky',
   },
   prohlaseni: {
+    slovo: 'prohlášení',
     tvoje: 'Tvoje prohlášení',
     zapises: 'Své prohlášení si zapíšeš',
     zustava: 'Tvoje prohlášení zůstává beze změny.',
@@ -66,6 +72,7 @@ export const SLOVA_ZAVERU: Record<DruhZaveru, {
     vedle: 'vedle svého prohlášení',
   },
   dopis: {
+    slovo: 'dopis',
     tvoje: 'Tvůj dopis',
     zapises: 'Svůj dopis si zapíšeš',
     zustava: 'Tvůj dopis zůstává beze změny.',
