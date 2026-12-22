@@ -16,6 +16,8 @@ const STRANKY = [
   { druh: 'medailonek', adresa: '/osobnost/anaximandros/', a: 'Anaximandros', b: 'Thalés', veta: 'Žili současně asi 64 let.', psat: 'Hypa', vybrany: 'Hypatia', nova: /^Dělí je asi \d+ let\. To (je|jsou) (asi|víc než|skoro) .+ lidsk(ých životů|é životy|ý život)\.$/ },
   { druh: 'profil', adresa: '/osobnost/diogenes/', a: 'Diogenés', b: 'Antisthenés', veta: 'Žili současně asi 46 let.', psat: 'Epikt', vybrany: 'Epiktétos', nova: /^Dělí je asi \d+ let\. To (je|jsou) (asi|víc než|skoro) .+ lidsk/ },
   { druh: 'portrét', adresa: '/osobnost/sokrates/', a: 'Sókratés', b: 'Platón', veta: 'Žili současně asi 28 let.', psat: 'Aristot', vybrany: 'Aristotelés', nova: /^Dělí je (asi )?15 let\.$/ },
+  // Výchozí dvojici určila stránka ručně (DobaALide druhy): pravidla by daly Aristotela, kterého Averroes četl (celek 14, P7b).
+  { druh: 'profil, dvojice ze stránky', adresa: '/osobnost/averroes/', a: 'Averroes', b: 'Maimonides', veta: 'Žili současně asi 60 let.', psat: 'Avic', vybrany: 'Avicenna', nova: /^Dělí je asi \d+ let\./ },
 ] as const;
 
 const ostrov = 'astro-island[component-url*="DvaZivoty"]';
@@ -146,14 +148,14 @@ test('malá hra je na každém medailonku nad Dobou a lidmi, profil ji nemá', a
 });
 
 test('Kdo žil dřív? na medailonku: odhad, odhalení a odkaz do mapy', async ({ page }) => {
-  await page.goto('/osobnost/anaximandros/');
-  // Druhý člověk s Anaximandrem nežil (interaktivita-v1, O): odpověď je jeden z nich, ne „Žili ve stejné době“.
-  const blok = page.locator('#kdo-anaximandros-parmenides-poradi');
-  await expect(blok.getByRole('heading')).toHaveText('Kdo žil dřív: Anaximandros, nebo Parmenidés?');
+  await page.goto('/osobnost/empedokles/');
+  // Druhý člověk s Empedoklem nežil (interaktivita-v1, O): odpověď je jeden z nich, ne „Žili ve stejné době“.
+  const blok = page.locator('#kdo-empedokles-aristoteles-poradi');
+  await expect(blok.getByRole('heading')).toHaveText('Kdo žil dřív: Empedoklés, nebo Aristotelés?');
   await blok.scrollIntoViewIfNeeded();
   await expect(page.locator('astro-island[component-url*="KdoZilDriv"]:not([ssr])')).toHaveCount(1);
-  await blok.getByRole('radio', { name: 'Anaximandros', exact: true }).check({ force: true });
+  await blok.getByRole('radio', { name: 'Empedoklés', exact: true }).check({ force: true });
   await blok.getByRole('button', { name: 'Odhalit' }).click();
-  expect(bezNbsp(await blok.locator('.blok__zpetna-titulek').innerText())).toBe('Dělí je asi 31 let.');
-  await expect(blok.getByRole('link', { name: /Ukázat na mapě v roce/ })).toHaveAttribute('href', /osoba=anaximandros&srovnat=parmenides/);
+  expect(bezNbsp(await blok.locator('.blok__zpetna-titulek').innerText())).toBe('Dělí je asi 46 let.');
+  await expect(blok.getByRole('link', { name: /Ukázat na mapě v roce/ })).toHaveAttribute('href', /osoba=empedokles&srovnat=aristoteles/);
 });

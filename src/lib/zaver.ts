@@ -6,8 +6,9 @@
  * Co student na konci cesty napíše: pravidlo, větu, nebo odpověď (pole `zaver` v přehledu cesty).
  * Odpověď: cesta 12 končí odpovědí Filozofii na otázku, na kterou student odpovídal už v rozhovoru (dřív a teď).
  * Otázka: cesta 9 končí otázkou, kterou si student odnáší (celek 13, P8); zapisuje otázku, ne odpověď.
+ * Dopis: cesta 36 končí dopisem, který student vloží do knihy a pošle dál někomu, kdo neví, komu věřit (celek 14, P8).
  */
-export type DruhZaveru = 'pravidlo' | 'veta' | 'odpoved' | 'otazka';
+export type DruhZaveru = 'pravidlo' | 'veta' | 'odpoved' | 'otazka' | 'dopis';
 
 /** Jak o závěru mluví Návrat, nabídka v deníku a sebehodnocení. Rod se mění se slovem („ho“, „ji“). */
 export const SLOVA_ZAVERU: Record<DruhZaveru, {
@@ -52,6 +53,16 @@ export const SLOVA_ZAVERU: Record<DruhZaveru, {
     otazkaZapisu: 'hodí se moje otázka i sem?',
     nabidka: 'Zkusíš svou otázku na jednom novém případu?',
     vedle: 'vedle své otázky',
+  },
+  dopis: {
+    tvoje: 'Tvůj dopis',
+    zapises: 'Svůj dopis si zapíšeš',
+    zustava: 'Tvůj dopis zůstává beze změny.',
+    otazka: 'Hodí se tvůj dopis i sem?',
+    upravim: 'Upravím ho',
+    otazkaZapisu: 'hodí se můj dopis i sem?',
+    nabidka: 'Zkusíš svůj dopis na jednom novém případu?',
+    vedle: 'vedle svého dopisu',
   },
 };
 

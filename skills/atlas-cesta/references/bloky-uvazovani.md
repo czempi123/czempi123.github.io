@@ -28,6 +28,6 @@ Jak psát otázku bloku, Volbu, Dialog, Odkryj, Změň jednu věc, rozbor argume
   - *Kam dál na kotvu pod blokem,* když pod ním v kroku stojí text nebo další blok: `<SlozArgument id="…" dal={{ href: '#veta-ktera-chybi', text: 'Věta, která v dopise chybí' }} />`.
   - *Čas na štítku* (`minut`) po přidání bloku přepočítej (`node scripts/slova-cesta.mjs <slug>`): počítá viditelný text po odpovědích, tedy i zpětné vazby bloku, a k tomu ovládání.
 - Věty do 25 slov, odstavce do 4 vět, tykání, české uvozovky, jména podle `lide.yaml`.
-- Změň jednu věc: možnosti dávají smysl v každé podmínce a zpětná vazba neusuzuje z možnosti, kterou student nezvolil. Nadpis „Co udělal…“ nestojí nad domněnkou; tam patří „Co by na to řekli“.
+- Změň jednu věc: možnosti dávají smysl v každé podmínce a zpětná vazba neusuzuje z možnosti, kterou student nezvolil. Každou vazbu si přečti pro každou výchozí volbu zvlášť: nesmí jmenovat volbu, kterou student neudělal („Věříš doktorce“ četl i ten, kdo zůstal u videa; celek 14, R). Nadpis „Co udělal…“ nestojí nad domněnkou; tam patří „Co by na to řekli“.
 - Kde by vlastní karta byla zpověď (strachy ze smrti), blok ji nemá: student třídí cizí věty a text to říká.
 - Autor, který ve Sporu mluví za jednu stranu, patří do dat aspoň jako medailonek s atributem (Plútarchos): prázdnou minci vedle plné autor 9. 10. 2026 odmítl. Strana jen s `oznaceni` zůstává pro nouzi; cizí mince by tvrdila, že mluví někdo jiný.

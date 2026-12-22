@@ -26,11 +26,12 @@ export const VYREZY_OBDOBI_1 = {
 
 export type DruhVyrezu = 'notebook' | 'telefon';
 
-/** Výřez období pro notebook (z obdobi.yaml) a telefon (u období 1 schválený, jinak odvozený). */
+/** Výřez období pro notebook (z obdobi.yaml) a telefon (u období 1 schválený, s polem mapa.telefon vlastní, jinak odvozený). */
 export function vyrezObdobi(o: Pick<TObdobi, 'id' | 'mapa'>, druh: DruhVyrezu): Vyrez {
   if (o.id === 1) return VYREZY_OBDOBI_1[druh];
   const notebook: Vyrez = { sirka: 1032, vyska: 456, stred: o.mapa.stred, meritko: o.mapa.meritko, rovnobezky: o.mapa.rovnobezky };
   if (druh === 'notebook') return notebook;
+  if (o.mapa.telefon) return { sirka: 390, vyska: 330, stred: o.mapa.telefon.stred, meritko: o.mapa.telefon.meritko, rovnobezky: o.mapa.rovnobezky };
   // Telefon: stejný střed, měřítko ve stejném poměru jako u schváleného výřezu období 1.
   const pomer = VYREZY_OBDOBI_1.telefon.meritko / VYREZY_OBDOBI_1.notebook.meritko;
   return { sirka: 390, vyska: 330, stred: o.mapa.stred, meritko: Math.round(o.mapa.meritko * pomer), rovnobezky: o.mapa.rovnobezky };
@@ -513,4 +514,42 @@ export function podkladObdobi(
     prevody,
     popis: o.mapa.popis,
   };
+}
+
+/**
+ * Výřez, do kterého se vejdou zadaná místa s okrajem (Cesta knihy, celek 14 K1): ne výřez období, ale jen
+ * oblast, kudy vede cesta, aby na telefonu byl vidět Bagdád, Buchara i Paříž. Okraj je v jednotkách výřezu
+ * a dává místo popiskům vedle bodu a nad ním. Měřítko se zmenšuje, dokud se všechna místa nevejdou.
+ */
+export function vyrezPodleMist(
+  souradnice: [number, number][],
+  sirka: number,
+  vyska: number,
+  { okrajX = 70, okrajY = 40, rovnobezky = [30, 50] as [number, number] } = {},
+): Vyrez {
+  if (!souradnice.length) throw new Error('vyrezPodleMist: žádná místa');
+  const delky = souradnice.map((s) => s[0]);
+  const sirky = souradnice.map((s) => s[1]);
+  let stred: [number, number] = [(Math.min(...delky) + Math.max(...delky)) / 2, (Math.min(...sirky) + Math.max(...sirky)) / 2];
+  let v: Vyrez = { sirka, vyska, stred, meritko: 8000, rovnobezky };
+  for (let meritko = 8000; meritko >= 100; meritko = Math.floor(meritko * 0.97)) {
+    v = { sirka, vyska, stred, meritko, rovnobezky };
+    // Střed dorovnáme na střed obalu bodů v pixelech (kuželová projekce obal křiví).
+    for (let k = 0; k < 3; k++) {
+      const p = projekce(v, 1e6);
+      const xy = souradnice.map((s) => p(s) as [number, number]);
+      const x0 = Math.min(...xy.map((b) => b[0])), x1 = Math.max(...xy.map((b) => b[0]));
+      const y0 = Math.min(...xy.map((b) => b[1])), y1 = Math.max(...xy.map((b) => b[1]));
+      const novy = p.invert!([(x0 + x1) / 2, (y0 + y1) / 2]) as [number, number];
+      stred = [Math.round(novy[0] * 100) / 100, Math.round(novy[1] * 100) / 100];
+      v = { ...v, stred };
+    }
+    const p = projekce(v, 1e6);
+    const vse = souradnice.every((s) => {
+      const [x, y] = p(s) as [number, number];
+      return x >= okrajX && x <= sirka - okrajX && y >= okrajY && y <= vyska - okrajY;
+    });
+    if (vse) return v;
+  }
+  return v;
 }

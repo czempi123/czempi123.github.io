@@ -127,10 +127,15 @@ describe('osa hlasů: řádky mincí', () => {
     expect(rozlozeniOsy(o.hlasy, 'uzka').mince.every((m) => !m.popisek)).toBe(true);
     expect(rozlozeniOsy(o.hlasy, 'siroka').mince.every((m) => !!m.popisek)).toBe(true);
   });
-  it('kresby nejsou vyšší, než je třeba: nejvýš čtyři řádky', () => {
+  // Celek 14, P8: otázky 5 a 7 mají pět antických hlasů blízko u sebe a k nim Avicennu, al-Ghazálího a Averroa.
+  // Osa pak sahá za rok 1000 a pět antických mincí se na telefonu nevejde vedle sebe, takže potřebují pět řádků.
+  // Ostatní otázky drží čtyři. (Celek 15 má stejnou výjimku pro otázku 2; při sloučení se seznamy spojí.)
+  const NEJVYS_RAD: Record<string, number> = { 'jak-poznam-pravdu': 5, 'kdo-vlastne-jsem': 5 };
+  it('kresby nejsou vyšší, než je třeba: nejvýš čtyři řádky (otázky 5 a 7 pět)', () => {
     for (const o of OTAZKY) {
-      expect(rozlozeniOsy(o.hlasy, 'uzka').rad, o.slug).toBeLessThanOrEqual(4);
-      expect(rozlozeniOsy(o.hlasy, 'siroka').rad, o.slug).toBeLessThanOrEqual(4);
+      const n = NEJVYS_RAD[o.slug] ?? 4;
+      expect(rozlozeniOsy(o.hlasy, 'uzka').rad, o.slug).toBeLessThanOrEqual(n);
+      expect(rozlozeniOsy(o.hlasy, 'siroka').rad, o.slug).toBeLessThanOrEqual(n);
     }
   });
 });
@@ -177,8 +182,8 @@ describe('osa hlasů: letopočty, zlom a dnešek', () => {
       }
     }
     // Devět stránek sahá přes přelom (revize R: na telefonu u nich chyběl letopočet n. l.); od celku 13 i otázka 9
-    // a otázka 6 s Ockhamem.
-    expect(presPrelom).toBe(9);
+    // a otázka 6 s Ockhamem, od celku 14 i otázka 7 s al-Ghazálím a Averroem.
+    expect(presPrelom).toBe(10);
   });
   it('dlouhá osa na telefonu (Platón až Hildegarda) dá rok př. n. l. o řádek výš a osu posune dolů', () => {
     const o = OTAZKY.find((x) => x.slug === 'proc-nas-neco-dojima')!;
@@ -199,8 +204,9 @@ describe('osa hlasů: letopočty, zlom a dnešek', () => {
     expect(zaokrouhliLeta(321)).toBe(320);
     expect(zaokrouhliLeta(66)).toBe(66);
     const kdo = OTAZKY.find((x) => x.slug === 'kdo-vlastne-jsem')!;
-    expect(letDoDneska(kdo.hlasy)).toEqual({ let: 1850, asi: true });
-    expect(bezNb(rozlozeniOsy(kdo.hlasy, 'uzka').doDneska)).toBe('asi 1 850 let');
+    // Od celku 14 končí otázka 5 Avicennou (zemřel 1037): do roku 2026 je to 989 let.
+    expect(letDoDneska(kdo.hlasy)).toEqual({ let: 990, asi: true });
+    expect(bezNb(rozlozeniOsy(kdo.hlasy, 'uzka').doDneska)).toBe('asi 990 let');
     // Od celku 13 má otázka 6 Ockhama (zemřel 1347): do roku 2026 je to 679 let.
     const skut = OTAZKY.find((x) => x.slug === 'co-je-skutecne')!;
     expect(letDoDneska(skut.hlasy)).toEqual({ let: 680, asi: true });
@@ -208,8 +214,8 @@ describe('osa hlasů: letopočty, zlom a dnešek', () => {
   });
   it('popis pro čtečky říká rozsah a dnešek', () => {
     const kdo = OTAZKY.find((x) => x.slug === 'kdo-vlastne-jsem')!;
-    // Hérakleitův rok narození je přibližný, Markův rok smrti ne.
-    expect(bezNb(popisOsy(kdo.hlasy))).toBe('Hlasy na ose času v poměru let, od roku asi 540 př. n. l. do roku 180 n. l., a pak asi 1 850 let do dneška.');
+    // Hérakleitův rok narození je přibližný, Avicennův rok smrti ne (od celku 14 je posledním hlasem otázky 5).
+    expect(bezNb(popisOsy(kdo.hlasy))).toBe('Hlasy na ose času v poměru let, od roku asi 540 př. n. l. do roku 1037 n. l., a pak asi 990 let do dneška.');
   });
   it('čísla od tisíce mají nezlomitelnou mezeru', () => {
     expect(cislo(2300)).toBe(`2${NB}300`);
@@ -240,7 +246,7 @@ describe('osa hlasů: věty po volbě', () => {
   it('nejdál od sebe na každé otázce', () => {
     const cekane: Record<string, string> = {
       'jak-zit': 'Nejdál od sebe tu žili Diogenés a Boëthius: dělí je asi 800 let.',
-      'kdo-vlastne-jsem': 'Nejdál od sebe tu žili Hérakleitos a Marcus Aurelius: dělí je asi 600 let.',
+      'kdo-vlastne-jsem': 'Nejdál od sebe tu žili Hérakleitos a Avicenna: dělí je asi 1 450 let.',
       'proc-nas-neco-dojima': 'Nejdál od sebe tu žili Platón a Hildegarda z Bingenu: dělí je asi 1 450 let.',
     };
     for (const o of OTAZKY) {

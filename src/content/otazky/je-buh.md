@@ -4,7 +4,9 @@ otazka: "Je Bůh?"
 disciplina: "Filozofie náboženství, víra a rozum"
 pripad: "Dá se na to přijít?"
 # Stránka s cestou 9 (šablona K2, hlasy P8; podklady docs/podklady/celek-13-cesta.md › f). Úvod otevírá otázkou.
-# Zastánci možností: 1 Anselm (Proslogion 2–4), 2 Tomáš (Summa I, q. 2, a. 3) s Augustinem (Vyznání X, 6, 9),
+# Zastánci možností: 1 Anselm (Proslogion 2–4) a Avicenna (P8 celku 14: metafyzika dokáže Boha bez smyslů, SEP Ibn
+# Sina's Metaphysics 4.2, Ilāhiyyāt I, 3), 2 Tomáš (Summa I, q. 2, a. 3) s Augustinem (Vyznání X, 6, 9) a Maimonidem
+# (P8 celku 14: důkazy z Průvodce II, 1 začínají u světa, SEP Maimonides 4),
 # 3 Epikúros (Dopis Menoikeovi 123), 4 Xenofanés (B34; O po revizi, bod 1: kdo si myslí, že se to zjistit nedá,
 # musí mít co zvolit). Ockham bez hlasu: citát z Quodlibet se v originále
 # nepodařilo ověřit (OTh IX na Internet Archive jen s výpůjčkou), proto podle Co rozhodnout po P6, bod 4 bez hlasu
@@ -12,9 +14,9 @@ pripad: "Dá se na to přijít?"
 # netvrdí a hlas se nesmí vymyslet (podklady › l). Pět cest nese cesta 9 (krok 6) a portrét Tomáše; tady jen citát.
 moznosti:
   - text: "Dá se na to přijít čistým přemýšlením."
-    zastanci: [anselm]
+    zastanci: [anselm, avicenna]
   - text: "Dá se na to přijít ze světa kolem nás."
-    zastanci: [tomas-akvinsky, augustin]
+    zastanci: [tomas-akvinsky, augustin, maimonides]
   - text: "Bůh, jak si ho lidé obvykle představují, není."
     zastanci: [epikuros]
   - text: "Jistě to vědět nejde."
@@ -69,6 +71,25 @@ hlasy:
       Rozum proto musí začít u toho, co zná, u světa. V Summě teologické to napsal hned na začátku odpovědi:
     citat: tomas-pet-cest
     zdroje: [tomas-summa-i-2, sep-aquinas]
+  - osoba: avicenna
+    odpoved: "Dá se, a nemusíš se ani rozhlížet. Stačí, že vůbec něco je: co by mohlo i nebýt, potřebuje příčinu, a celá řada příčin potřebuje něco, co nebýt nemůže."
+    myslenka: >-
+      Avicenna rozlišil dvojí bytí. Většina věcí by klidně mohla nebýt, a když jsou, mají to od nějaké příčiny. I kdyby se
+      řada příčin táhla donekonečna, celá by potřebovala něco mimo sebe, co je samo od sebe a nebýt nemůže.
+
+
+      Tomu říkal nutně jsoucí. Metafyzika se k němu podle Avicenny dostane, aniž by se musela opřít o smysly.
+    zdroje: [sep-ibn-sina-metafyzika]
+  - osoba: maimonides
+    odpoved: "Že Bůh je, se dá ukázat ze světa: pohyb nebe potřebuje příčinu. Co Bůh je, ti ale neřekne nikdo. Víš jen, čím není."
+    myslenka: >-
+      Maimonides nabídl několik důkazů, že Bůh je, a všechny začínají u světa, jak ho známe. Podle jednoho z nich potřebuje
+      věčný pohyb nebeských těles hybatele, který sám není tělo.
+
+
+      U otázky, co Bůh je, se ale zastavil. Každé slovo o Bohu ho podle něj přirovná k něčemu, čím není. Proto radil:
+    citat: pruvodce-i-59
+    zdroje: [maimonides-pruvodce, sep-maimonides]
 kamDal:
   - { href: /nabozenstvi/, nadtitulek: Úvod, text: Co je náboženství? }
   - { href: /nabozenstvi/krestanstvi/, nadtitulek: Náboženství, text: Křesťanství }

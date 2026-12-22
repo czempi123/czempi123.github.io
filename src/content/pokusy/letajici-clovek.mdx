@@ -1,0 +1,50 @@
+---
+nazev: Létající člověk
+obdobi: 3
+otazka: 5
+osoby: [avicenna]
+pramen: Avicenna, Kniha duše (Šifá) I, 1
+# Podklad: docs/podklady/celek-14.md › d (Kniha duše I, 1 podle Adamsona a Benevicha 2018), celek-14-navrh.md › l
+# (šablona pokusu: zadání, minuta, co jsi věděl, Avicennův závěr a námitka). Minuta ve vzduchu je kresba z K2
+# (src/lib/minuta.ts); její otázka na konci je táž, kterou pak nese Volba pokus-letajici-co-jsi-vedel.
+# Descartes (Meditace II) do stránky nepatří, dokud ho atlas neověří a nemá v datech. Námitka Marmury je
+# z úvodu studie Adamsona a Benevicha (pokus prý předpokládá, co chce dokázat).
+perex: Zavři oči, nehýbej se a zkus na minutu necítit vůbec nic. Co ti zbude? Perský lékař Avicenna si před tisíci lety vymyslel člověka, který visí ve vzduchu a nevnímá ani vlastní tělo, a ptal se, jestli takový člověk ví, že je.
+hlasy:
+  - osoba: avicenna
+    myslenka: >-
+      Avicenna byl přesvědčený, že člověk ve vzduchu o sobě ví, i když o svém těle neví nic.
+      To, o čem ví, že je, proto podle něj nemůže být totéž co ruce, srdce nebo mozek.
+
+
+      Člověk ve vzduchu by si tak byl jistý jedinou věcí, totiž sám sebou. Avicenna to v Knize duše říká takhle:
+    citat: avicenna-nafs-i1-ja
+    zdroje: [avicenna-nafs, sep-ibn-sina]
+kamDal:
+  - { href: /otazka/kdo-vlastne-jsem/, nadtitulek: Velká otázka 5, text: "Kdo vlastně jsem?" }
+  - { href: /osobnost/avicenna/, nadtitulek: Profil, text: Avicenna }
+  - { href: /cesta/co-kdyz-si-vira-a-rozum-odporuji/, nadtitulek: Cesta, text: "Co když si víra a rozum odporují?" }
+  - { href: /pokus/gyguv-prsten/, nadtitulek: Pokus, text: Gýgův prsten }
+---
+import { Pribeh, Minuta, Volba } from '../../components/bloky';
+import Citat from '../../components/ui/Citat.astro';
+
+<Pribeh id="clovek-ve-vzduchu" osoba="avicenna" nadtitulek="Hamadán, 11. století" titulek="Člověk, který *nic necítí*" popisek="Hamadán. Tady Avicenna sloužil vládcům jako lékař a vezír.">
+
+Avicenna byl lékař. Věděl, z čeho je lidské tělo, a vládcům léčil jejich nemoci. Ve své knize o duši se ale ptal na něco, co žádný lékař nahmatat nemůže: co je to, co v nás říká „já“?
+
+Místo důkazu si vymyslel pokus. Přečti si ho pomalu a zkus si to představit:
+
+</Pribeh>
+
+<div class="ctenarsky">
+
+<Citat id="avicenna-nafs-i1" />
+
+Takový člověk nikdy nic neviděl a ničeho se nedotkl. Neví, jak vypadá, ani že má ruce. Zkus mu být na minutu co nejblíž.
+
+</div>
+
+<Minuta id="minuta-ve-vzduchu" />
+
+<Volba id="pokus-letajici-co-jsi-vedel" />

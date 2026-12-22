@@ -3,7 +3,7 @@ layout: ../../../layouts/Dilna.astro
 titulek: Bloky
 perex: Všech deset bloků, hry, hra na stránce osoby, trasy mini mapy, graf, čtrnáct kreseb s pohybem a film o dvou částech na jednom místě. Ve skutečném atlasu je najdeš v cestách „Kdy mám dobrý důvod věřit?“ a „Kolik je dost?“ a u Sókrata. Návrat nabízí deník pár dní po dokončení cesty.
 ---
-import { Pribeh, Volba, Odkryj, Roztrid, ZmenJednuVec, Spor, KdoZilDriv, SlozArgument, SeradNaOse, KdoToRekl, TipniSi, KdeToBylo, DoplnCitat, Pary, PravyNeboPodvrzeny, NajdiSlabeMisto, KdoByToRekl, DoHodiny, Navrat, Jeskyne, JeskyneVen, Saty, StejnyVitr, DvePulky, KolikJeDost, ZdvojCtverec, KdeJeStred, Zrcadlo, Lod, TretiCara, PresypaciHodiny, Maska, Video, Uryvek, Clanek, Dialog, Retez, Britva, KoloStesteny } from '../../../components/bloky';
+import { Pribeh, Volba, Odkryj, Roztrid, ZmenJednuVec, Spor, KdoZilDriv, SlozArgument, SeradNaOse, KdoToRekl, TipniSi, KdeToBylo, DoplnCitat, Pary, PravyNeboPodvrzeny, NajdiSlabeMisto, KdoByToRekl, DoHodiny, Navrat, Jeskyne, JeskyneVen, Saty, StejnyVitr, DvePulky, KolikJeDost, ZdvojCtverec, KdeJeStred, Zrcadlo, Lod, TretiCara, PresypaciHodiny, Maska, Video, Uryvek, Clanek, Dialog, Retez, Britva, KoloStesteny, CestaKnihy, Minuta, StinPyramidy } from '../../../components/bloky';
 import GrafKrivek from '../../../components/ui/GrafKrivek.astro';
 import HraOsoby from '../../../components/osobnost/HraOsoby.astro';
 import MiniMapa from '../../../components/osobnost/MiniMapa.astro';
@@ -151,6 +151,18 @@ Sókratés by se tě nejdřív zeptal, jestli ten člověk ví, kde jeho věděn
 <KdeToBylo id="dilna-kde-seneca" />
 </section>
 
+<section class="ukazka" aria-labelledby="h-cesta-knihy">
+<h2 class="t-h2" id="h-cesta-knihy">Cesta knihy</h2>
+
+<CestaKnihy id="cesta-knihy" />
+</section>
+
+<section class="ukazka" aria-labelledby="h-minuta">
+<h2 class="t-h2" id="h-minuta">Minuta ve vzduchu</h2>
+
+<Minuta id="minuta-ve-vzduchu" />
+</section>
+
 <section class="ukazka" aria-labelledby="h-doplnit">
 <h2 class="t-h2" id="h-doplnit">Doplň citát</h2>
 
@@ -290,6 +302,8 @@ U většiny lidí nálada s příjmem roste dál. Asi u pětiny lidí, těch nej
 <Retez />
 
 <KoloStesteny obdobi={3} />
+
+<StinPyramidy />
 </section>
 
 <section class="ukazka" aria-labelledby="h-film">

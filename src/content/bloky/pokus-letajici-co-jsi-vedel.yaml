@@ -1,0 +1,19 @@
+# Volba po Minutě ve vzduchu · stránka pokusu Létající člověk (/pokus/letajici-clovek/).
+# Otázka je táž, kterou minuta ukáže na konci (OTAZKA_MINUTY v src/lib/minuta.ts, Po K2). Možnosti podle návrhu
+# pokusu (docs/podklady/celek-14-navrh.md › l: že jsem / že mám tělo / nic). Zpětné vazby nehodnotí odpověď,
+# jen ukážou, kam vede: první k Avicennovi, druhá k námitce z těla, třetí k námitce, že pokus předpokládá, co dokazuje.
+druh: volba
+obdobi: 3
+nadtitulek: Po minutě
+otazka: Co jsi celou tu dobu věděl jistě, i když jsi nic necítil?
+moznosti:
+  - text: Že jsem. Že tu někdo je, kdo čeká.
+    tah: vědět o sobě bez těla
+    zpetna: "Stojíš u Avicenny: o sobě víš, i když tělo necítíš. Jenže jsi ho celou minutu měl a ve vzduchu jsi nevisel. Věděl by o sobě i člověk, který nikdy nic necítil?"
+  - text: Že mám tělo. Pořád jsem cítil židli a dech.
+    tah: nepustit tělo z hlavy
+    zpetna: "Tělo se nedá vypnout, a to je poctivé zjištění. Avicenna proto svého člověka posadil do vzduchu, kde se ho nic nedotýká. Zkus si ho představit: zmizela by s tělem i jistota, že jsi?"
+  - text: Nic jistého. Myšlenky mi jen tak přicházely a odcházely.
+    tah: nevidět za myšlenkami žádné já
+    zpetna: "Všiml sis myšlenek, ale ne nikoho, kdo by je měl. Někteří Avicennovi čtenáři namítají přesně tohle: pokus předpokládá já, které chce dokázat. Kdo si ty myšlenky všímal?"
+zdroje: [avicenna-nafs]
