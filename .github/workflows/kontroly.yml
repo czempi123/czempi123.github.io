@@ -1,4 +1,6 @@
 # Sestavení a kontroly Atlasu myšlení. Web nasazuje pages.yml; tady se jen sestaví a zkontroluje.
+# Testy v prohlížeči běží ve dvou částech vedle sebe: vcelku od celku 14 přesáhly limit 30 minut (22. 12. 2026).
+# Až se nevejdou ani tak, přidej do cast další číslo a uprav jmenovatel v --shard.
 name: Sestavení a kontroly
 
 on:
@@ -10,6 +12,10 @@ jobs:
   kontroly:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        cast: [1, 2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,15 +25,17 @@ jobs:
       - name: Instalace závislostí
         run: npm ci
       - name: Kontroly dat a kontrastu tokenů
+        if: matrix.cast == 1
         run: npx vitest run
       - name: Kontrola typů
+        if: matrix.cast == 1
         run: npx astro check
       - name: Sestavení a vyhledávací index
         run: npm run build
       - name: Prohlížeč pro testy
         run: npx playwright install --with-deps chromium
       - name: Testy v prohlížeči (390 a 1440 px, světlý i tmavý režim, kontrast, odkazy)
-        run: npx playwright test
+        run: npx playwright test --shard=${{ matrix.cast }}/2
         env:
           CI: true
           PW_BEZ_BUILDU: 1
@@ -35,7 +43,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: snimky-a-zprava
+          name: snimky-a-zprava-${{ matrix.cast }}
           path: |
             test-results/
             playwright-report/
