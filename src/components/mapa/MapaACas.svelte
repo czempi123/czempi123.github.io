@@ -34,6 +34,7 @@
   import { potkaniFilozofove, type MapaPotkanych } from '../../lib/zapisnik';
   import { nacti } from '../../lib/denik';
   import { obarviLogo } from '../../lib/logo';
+  import { svetStranky } from '../../lib/svety';
 
   interface Props {
     vstup: VstupMapy;
@@ -54,6 +55,8 @@
   let obdobi = $state(obdobiProRok(untrack(() => vstup.obdobi), untrack(() => vychoziRok)));
   // Velké A v logu hlavičky nese papír zvoleného období (src/lib/logo.ts).
   $effect(() => obarviLogo(obdobi));
+  // Stránka jde s rokem: hlavička a pás období dostanou barvu doby, ve které student právě je.
+  $effect(() => { document.documentElement.dataset.svet = String(svetStranky(obdobi)); });
   let osobaId: string | undefined = $state();
   let srovnatId: string | undefined = $state();
   let stin = $state(false);
@@ -637,7 +640,7 @@
     grid-template-columns: minmax(0, 1fr) 420px;
     grid-template-rows: 66px minmax(240px, 1fr) 76px clamp(208px, calc(100dvh - var(--hlavicka) - 66px - 76px - 390px), 296px);
     grid-template-areas:
-      'pas karta'
+      'pas pas'
       'mapa karta'
       'posuvnik karta'
       'reka karta';
@@ -646,27 +649,28 @@
   }
   /* První návštěva: bez řeky, mapa je vyšší. Před hydratací to pozná skript na stránce (data-mapa-prvni). */
   .mac--prvni, :global(html[data-mapa-prvni]) .mac {
-    grid-template-rows: 66px minmax(240px, min(56vh, 560px)) 76px;
-    align-content: start;
-    grid-template-areas: 'pas karta' 'mapa karta' 'posuvnik karta';
+    grid-template-rows: 66px minmax(240px, 1fr) 90px;
+    grid-template-areas: 'pas pas' 'mapa karta' 'posuvnik karta';
   }
   :global(html[data-mapa-prvni]) .mac :is(.mac__reka, .mac__zalozky) { display: none; }
-  /* Stránka atlasu (redesign-v4): pás, mapa, posuvník a řeka leží na jednom velkém listu (pseudo-prvek v mřížce),
+  /* Stránka atlasu: pás období je na poli doby pod hlavičkou, mapa, posuvník a řeka leží na jednom velkém listu (pseudo-prvek v mřížce),
      karta člověka a výprava vpravo jsou lístky položené vedle na stole. */
   .mac { position: relative; }
-  .mac::before { content: ""; grid-column: 1; grid-row: 1 / -1; z-index: 0; margin: 10px 6px 12px 14px; background: var(--list); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tuzka) 40%, transparent), var(--deska); pointer-events: none; }
+  .mac::before { content: ""; grid-column: 1; grid-row: 2 / -1; z-index: 0; margin: 14px 6px 12px 14px; background: var(--zrno) var(--list); clip-path: var(--strih-1); pointer-events: none; }
   .mac > * { position: relative; z-index: 1; }
   /* Pás nese rozbalovací Přehled dějin: musí ležet nad mapou a posuvníkem pod ním. */
   .mac > .mac__pas { z-index: 10; }
   /* Mapa je vytištěná na stránce atlasu: pásky výstřižku na ní nejsou. */
   .mac__mapa :global(.vystrizek > .paska) { display: none; }
+  /* Pás leží na poli doby; tlačítka a rozbalený přehled jsou papír a berou si barvy listu. */
+  .mac__pas { --linka: var(--na2, var(--tuzka)); }
   .mac__kartuse { flex: none; display: inline-flex; flex-direction: column; justify-content: center; gap: 2px; margin: -2px var(--s-4) 0 0; padding: 0 var(--s-4) 0 0; border-right: 1.5px solid var(--linka); line-height: 1.05; }
-  .mac__kartuse-nazev { font-family: var(--font-titul); font-size: var(--fs-listek); color: var(--ink); white-space: nowrap; }
-  .mac__kartuse-okno { font-family: var(--font-sans); font-size: var(--fs-popisek); color: var(--p); font-weight: 600; white-space: nowrap; }
-  .mac__pas { grid-area: pas; display: flex; align-items: flex-start; gap: var(--s-2); min-width: 0; padding: 20px var(--s-6) 0 var(--s-7); }
+  .mac__kartuse-nazev { font-family: var(--font-titul); font-size: var(--fs-titulek); font-weight: 500; color: var(--na, var(--ink)); white-space: nowrap; }
+  .mac__kartuse-okno { font-family: var(--font-sans); font-size: var(--fs-popisek); color: var(--na2, var(--p)); font-weight: 600; white-space: nowrap; }
+  .mac__pas { grid-area: pas; display: flex; align-items: flex-start; gap: var(--s-2); min-width: 0; padding: 14px var(--s-6) 0 var(--s-7); background: var(--zrno-pole) var(--pole, var(--papir)); }
   .mac__pasek { flex: 1; min-width: 0; height: 100%; }
   /* Přehrát období: tlačítko jako Přehled v pásu (pilulka 32 px), cíl dotyku 44 px kolem ní. */
-  .prehrat-obdobi { display: flex; flex: none; margin-top: -6px; }
+  .prehrat-obdobi { display: flex; gap: var(--s-2); flex: none; margin-top: -6px; }
   .po { position: relative; display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font-family: var(--font-sans); font-size: var(--fs-popisek); font-weight: 600; cursor: pointer; }
   .po__pilulka { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 var(--s-3); border-radius: var(--r-plne); background: var(--plocha); box-shadow: var(--vyst-m); white-space: nowrap; }
   .po--hlavni .po__pilulka svg { fill: var(--p); }
@@ -743,13 +747,13 @@
     .mac {
       --zlab: 16px;
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: 46px 300px 80px 44px minmax(0, 1fr);
+      grid-template-rows: 54px 300px 80px 44px minmax(0, 1fr);
       grid-template-areas: 'pas' 'mapa' 'posuvnik' 'zalozky' 'list';
       height: calc(100dvh - var(--hlavicka) - var(--spodni-lista) - env(safe-area-inset-bottom));
       min-height: 520px;
     }
-    .mac[data-zalozka='reka'] { grid-template-rows: 46px 200px 80px 44px minmax(0, 1fr); }
-    .mac--prvni, :global(html[data-mapa-prvni]) .mac { grid-template-rows: 46px 320px 80px minmax(0, 1fr); grid-template-areas: 'pas' 'mapa' 'posuvnik' 'list'; }
+    .mac[data-zalozka='reka'] { grid-template-rows: 54px 200px 80px 44px minmax(0, 1fr); }
+    .mac--prvni, :global(html[data-mapa-prvni]) .mac { grid-template-rows: 54px 320px 80px minmax(0, 1fr); grid-template-areas: 'pas' 'mapa' 'posuvnik' 'list'; }
     .mac::before, .mac__kartuse { display: none; }
     .mac__pas { padding: 8px var(--s-2) 0 var(--s-3); gap: 2px; }
     .mac__posuvnik { padding: 0; }

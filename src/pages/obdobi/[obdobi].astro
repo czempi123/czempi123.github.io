@@ -23,6 +23,7 @@ import { ODDILY_OBDOBI, ODDIL_UVOD, type KlicOddiluObdobi } from '../../lib/stra
 import { castiStrankyObdobi } from '../../lib/obdobi-stranka';
 import { pramenyZTextu } from '../../lib/prameny-stranky';
 import { nezlomitelne } from '../../lib/sazba.js';
+import { SVETY } from '../../lib/svety';
 import { odstavce } from '../../lib/bloky';
 import { TVOJE_ANTIKA } from '../../lib/tvoje-obdobi';
 
@@ -59,6 +60,8 @@ const kamDal = [
 // Hra pod Lidmi a směry (herna-v1, T) přidá do Pramenů prameny svého bloku.
 const zdrojeHry = fm.hra ? ((await getEntry('bloky', fm.hra))?.data.zdroje ?? []) : [];
 const prameny = await pramenyZTextu(zaznam.body, { prameny: [...udalosti.map((u) => u.zdroj), ...zdrojeHry] });
+// Předmět doby v hlavičce je taky obrázek s licencí (src/lib/svety.ts).
+const predmetDoby = SVETY.find((s) => s.obdobi === o.id)?.predmet.obrazek;
 const stranka = `/obdobi/${zaznam.id}/`;
 const okno = rozpeti(o.okno.od, o.okno.do, o.id === 8);
 ---
@@ -172,7 +175,7 @@ const okno = rozpeti(o.okno.od, o.okno.do, o.id === 8);
     <div class="siroky-pas"><KamDal odkazy={kamDal} /></div>
 
     <div class="ctenarsky">
-      <Prameny prameny={prameny.prameny} citaty={prameny.citaty} obrazky={prameny.obrazky} />
+      <Prameny prameny={prameny.prameny} citaty={prameny.citaty} obrazky={[...(predmetDoby ? [predmetDoby] : []), ...prameny.obrazky]} />
     </div>
   </article>
 </Zakladni>

@@ -162,11 +162,10 @@ test('Seneca: text drží pravidla celku (smrt na rozkaz, kdo co vypráví, co p
 });
 
 test('Seneca: deska s hermou, licence v Pramenech a Doba a lidé', async ({ page }) => {
-  const stred = () => page.locator('.osobnost__deska img').evaluate((img) => getComputedStyle(img).objectPosition);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(SENECA);
-  expect(await stred()).toBe('45% 34%');
-  await expect(page.locator('.osobnost__deska img')).toHaveAttribute('src', /seneca-smb\.jpg$/);
+  // V hlavičce je hlava z hermy vystřižená z papíru (docs/plany/svety.md, část 2).
+  await expect(page.locator('.osobnost__deska img')).toHaveAttribute('src', /vystrizky\/seneca\.webp$/);
   await expect(page.locator('.obraz-popisek')).toContainText('jediná antická podobizna s jeho jménem');
   // Celá herma stojí v poslední kapitole; popisek říká, co to je, odkud a z kdy.
   const herma = page.locator('#co-zustalo .pribeh');
@@ -182,6 +181,4 @@ test('Seneca: deska s hermou, licence v Pramenech a Doba a lidé', async ({ page
   const mapa = await page.locator('.doba .minimapa svg').getAttribute('aria-label');
   expect(mapa!.replace(/\s/g, ' ')).toContain('Řím (působení 49 n. l., smrt 65 n. l.)');
   expect(mapa!.replace(/\s/g, ' ')).toContain('Korsika (vyhnanství 41 n. l.)');
-  await page.setViewportSize({ width: 1440, height: 900 });
-  expect(await stred()).toBe('45% 30%');
 });

@@ -129,7 +129,7 @@ const prvni = svety[0];
   .uvod {
     position: relative; isolation: isolate; overflow: hidden;
     display: grid; grid-template-rows: 1fr auto; min-height: max(560px, calc(100svh - var(--hlavicka)));
-    background: var(--pole); color: var(--na);
+    background: var(--zrno-pole) var(--pole); color: var(--na);
   }
   .scena { position: relative; display: grid; align-items: center; }
   .scena__text { position: relative; z-index: 2; padding-block: var(--s-3) var(--s-5); }
@@ -176,7 +176,7 @@ const prvni = svety[0];
   /* Jediný větší pohyb: nová doba se rozlije z tečky na ose. */
   .rozliv { display: none; }
   @media (prefers-reduced-motion: no-preference) {
-    :global(:root:not([data-klidny])) .uvod :global(.rozliv) { position: absolute; inset: 0; z-index: 0; background: var(--pole); animation: rozliv 850ms cubic-bezier(.22, 1, .36, 1) both; }
+    :global(:root:not([data-klidny])) .uvod :global(.rozliv) { position: absolute; inset: 0; z-index: 0; background: var(--zrno-pole) var(--pole); animation: rozliv 850ms cubic-bezier(.22, 1, .36, 1) both; }
     :global(:root:not([data-klidny])) .uvod--zmena .predmet { animation: predmet-prijde 900ms cubic-bezier(.22, 1, .36, 1) 120ms both; }
     :global(:root:not([data-klidny])) .uvod--zmena .hlas-doby { animation: hlas-prijde 600ms cubic-bezier(.22, 1, .36, 1) 200ms both; }
   }

@@ -85,9 +85,8 @@ for (const s of STRANKY) {
         // Režim odpovídá nastavení systému (papír --papir ve dne a v nočním zápisníku).
         // Stránka s náladou (Augustin, K3) míchá papír jen v kapitolách; na začátku stránky je papír z tokenů.
         const pozadi = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-        // Stránka se světem doby (data-svet: Domů, Otázky) má místo papíru neutrální list (docs/plany/svety.md).
-        const svet = await page.locator('html').getAttribute('data-svet');
-        const list = svet === null ? ['rgb(238, 232, 218)', 'rgb(29, 27, 24)'] : ['rgb(251, 251, 248)', 'rgb(27, 27, 29)'];
+        // Všechny stránky mají pod polem doby týž neutrální list (docs/plany/svety.md).
+        const list = ['rgb(245, 243, 236)', 'rgb(27, 27, 29)'];
         expect(pozadi).toBe(list[rezim === 'light' ? 0 : 1]);
         // Žádné vodorovné posouvání stránky.
         const presah = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -122,7 +121,7 @@ test('ruční přepínač režimu přebije systém a zapamatuje si volbu', async
   expect(await page.evaluate(() => localStorage.getItem('atlas-rezim'))).toBe('dark');
   await page.goto('/lide/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(29, 27, 24)');
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(27, 27, 29)');
   await page.locator('[data-prepinac-rezimu]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
@@ -177,11 +176,11 @@ test('Nejdřív sám: odpověď se odkryje až po pokusu a uloží do deníku', 
   await expect(page.getByText('Moudrý je ten, kdo umí přiznat chybu.')).toBeVisible();
 });
 
-// Rytina na výšku: deska v hlavičce je na telefonu na šířku (16 : 10) a potřebuje jiný střed výřezu než na notebooku,
-// jinak přijde o hlavu (zdroje.yaml, vyrez a vyrezNaSirku).
-test('deska osobnosti: rytina má na telefonu vlastní střed výřezu', async ({ page }) => {
+// Obraz bez výstřižku: deska v hlavičce je na telefonu na šířku a potřebuje jiný střed výřezu než na notebooku,
+// jinak přijde o hlavu (zdroje.yaml, vyrez a vyrezNaSirku). Výstřižek je celý a výřez nepotřebuje (src/lib/svety.ts).
+test('deska osobnosti: obraz má na telefonu vlastní střed výřezu, výstřižek je celý', async ({ page }) => {
   const stred = () => page.locator('.osobnost__deska img').evaluate((img) => getComputedStyle(img).objectPosition);
-  for (const [id, uzky, siroky] of [['epiktetos', '50% 34%', '50% 60%'], ['marcus-aurelius', '50% 8%', '50% 28%']]) {
+  for (const [id, uzky, siroky] of [['avicenna', '50% 28%', '50% 30%'], ['krates-a-hipparchia', '50% 40%', '50% 50%']]) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/osobnost/${id}/`);
     expect(await stred(), `${id} · 390 px`).toBe(uzky);
@@ -189,11 +188,9 @@ test('deska osobnosti: rytina má na telefonu vlastní střed výřezu', async (
     expect(await stred(), `${id} · 1440 px`).toBe(siroky);
   }
   // Pod deskou stojí vedle atributu i popisek obrázku: u rytiny říká, čí je to představa (revize P10).
+  await page.goto('/osobnost/marcus-aurelius/');
+  await expect(page.locator('.osobnost__deska img')).toHaveAttribute('src', /vystrizky\/marcus\.webp$/);
   await expect(page.locator('.obraz-popisek')).toContainText('Marcus Aurelius na koni.');
   await page.goto('/osobnost/epiktetos/');
   await expect(page.locator('.obraz-popisek')).toContainText('jak si ho představil rytec roku 1715');
-  // Obrázek bez vlastního výřezu na šířku drží svůj běžný střed i na telefonu.
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/osobnost/diogenes/');
-  expect(await stred()).toBe('50% 12%');
 });

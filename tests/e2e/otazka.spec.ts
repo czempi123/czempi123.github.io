@@ -266,14 +266,16 @@ test('vstupy: cesta a otázky jsou v hlavičce profilu, cesty u otázek v přehl
   await expect(vstupy.locator('.vstup__meta').first()).toBeHidden();
   for (const o of await otazkyNav.getByRole('link').all()) expect((await o.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   expect(prvniOtazka.y).toBeGreaterThan((await page.locator('.obsah .uvod').first().boundingBox())!.y);
-  // Notebook: cesty a pod nimi otázky vlevo, deska vpravo vedle nich.
+  // Notebook: cesty vlevo na poli doby, člověk vpravo vedle nich, otázky na listu pod polem a pořád na první obrazovce.
   await page.setViewportSize({ width: 1440, height: 900 });
-  const deskaN = (await page.locator('.osobnost__deska').boundingBox())!;
+  const deskaN = (await page.locator('.osobnost__deska .deska__list').boundingBox())!;
   const otazkaN = (await otazkyNav.getByRole('link').first().boundingBox())!;
   const cestaN = (await vstupy.getByRole('link').last().boundingBox())!;
   expect(otazkaN.x + otazkaN.width).toBeLessThan(deskaN.x);
   expect(otazkaN.y).toBeGreaterThan(cestaN.y + cestaN.height);
-  expect(otazkaN.y).toBeLessThan(deskaN.y + deskaN.height);
+  expect(cestaN.y).toBeGreaterThan(deskaN.y);
+  expect(cestaN.y + cestaN.height).toBeLessThan(deskaN.y + deskaN.height);
+  expect(otazkaN.y + otazkaN.height).toBeLessThan(900);
   await page.setViewportSize({ width: 390, height: 844 });
   await vstupy.getByRole('link').first().click();
   await expect(page).toHaveURL('/cesta/kolik-je-dost/');

@@ -6,7 +6,7 @@ test('Boëthius: rozhovor ve čtyřech otázkách, iluminace na desce, Řím, Ra
   await page.goto('/osobnost/boethius/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Boëthius');
   for (const k of ['kdo-te-vychoval', 'co-jsi-chtel-stihnout', 'proc-ses-jich-zastal', 'co-ti-zustalo']) await expect(page.locator(`#${k}`)).toHaveCount(1);
-  await expect(page.locator('img[src*="boethius-filozofie-bsb"]').first()).toBeVisible();
+  await expect(page.locator('.osobnost__deska img[src="/vystrizky/boethius.webp"]').first()).toBeVisible();
   for (const m of ['rim', 'ravenna', 'pavia']) await expect(page.locator(`.mapa-cteni [data-misto="${m}"]`)).toHaveCount(1);
   await expect(page.getByText('Nehledám stěny tvé knihovny').first()).toBeVisible();
   await expect(page.getByText('udělal jsem to i já a celý senát')).toBeVisible();

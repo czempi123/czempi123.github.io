@@ -9,6 +9,7 @@ import { data } from '../../lib/data';
 import RazitkoCloveka from './RazitkoCloveka.astro';
 import { ornamenty } from '../../lib/ornamenty.js';
 import { nezlomitelne } from '../../lib/sazba.js';
+import { VYSTRIZKY } from '../../lib/svety';
 import { srcsetObrazku } from '../../lib/obrazky.js';
 
 interface Props {
@@ -33,14 +34,18 @@ if (idObrazku && !obrazek) throw new Error(`Obrázek „${idObrazku}“ není v 
 // Střed výřezu jde do proměnných: --vyrez platí všude, --vyrez-sirka pro desku na šířku (hlavička osobnosti na telefonu).
 // Bez obrazu i bez osoby (scéna v Příběhu): ornament období z pásu na Domů, ne prázdný papír (revize R).
 const orn = !obrazek && !osoba ? ornamenty.orn(obdobi - 1) : undefined;
+// Člověk v hlavičce své stránky jako výstřižek (public/vystrizky), když se jeho obraz dá vystřihnout.
+const vystrizek = osobni && idObrazku ? VYSTRIZKY[idObrazku] : undefined;
 const vyrezStyl = [obrazek?.vyrez && `--vyrez:${obrazek.vyrez}`, obrazek?.vyrezNaSirku && `--vyrez-sirka:${obrazek.vyrezNaSirku}`].filter(Boolean).join(';') || undefined;
 ---
-<figure class:list={['deska', `obdobi-${obdobi}`, trida]} id={osobni ? 'deska-osoby' : undefined} data-deska-osoby={osobni ? '' : undefined}>
-  <div class="deska__list">
+<figure class:list={['deska', `obdobi-${obdobi}`, { 'deska--vystrizek': vystrizek }, trida]}>
+  <div class="deska__list" id={osobni ? 'deska-osoby' : undefined} data-deska-osoby={osobni ? '' : undefined}>
     <span class:list={['paska', 'paska--vlevo', { 'prichod-paska-l': osobni }]} aria-hidden="true"></span>
     <span class:list={['paska', 'paska--vpravo', { 'prichod-paska-p': osobni }]} aria-hidden="true"></span>
     <div class:list={['deska__plocha', { papir: !obrazek }]} style={`aspect-ratio:${pomer}`}>
-      {obrazek ? (
+      {vystrizek ? (
+        <img src={`/${vystrizek.soubor}`} alt={obrazek!.popisek} width={vystrizek.sirka} height={vystrizek.vyska} loading="eager" fetchpriority="high" />
+      ) : obrazek ? (
         <picture>
           <source type="image/webp" srcset={srcsetObrazku(obrazek.soubor)} sizes={osobni ? '(max-width: 899px) 92vw, 460px' : '(max-width: 699px) 92vw, 680px'} />
           <img src={`/${obrazek.soubor}`} alt={obrazek.popisek} loading={osobni ? 'eager' : 'lazy'} fetchpriority={osobni ? 'high' : undefined} style={vyrezStyl} />

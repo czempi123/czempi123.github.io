@@ -145,7 +145,7 @@
   });
   let uvnitr = $derived(znacky.filter((z) => z.uvnitr));
 
-  // Šířka zavřeného lístečku změřená písmem Kalam (název a počet); do načtení písma odhad.
+  // Šířka zavřeného lístečku změřená písmem lístečku (název a počet); do načtení písma odhad.
   let mereni: CanvasRenderingContext2D | null = null;
   let pismoPripraveno = $state(0);
   onMount(() => {
@@ -156,7 +156,7 @@
   function sirkaZavreneho(nazev: string, pocet: number) {
     void pismoPripraveno;
     if (!mereni) return sirkaListku(nazev, pocet, telefon);
-    mereni.font = `700 ${telefon ? 14 : 17}px Kalam, cursive`;
+    mereni.font = `700 ${telefon ? 14 : 17}px 'Instrument Sans', sans-serif`;
     const nazevW = mereni.measureText(nazev).width;
     mereni.font = `600 12px 'Instrument Sans', sans-serif`;
     const pocetW = mereni.measureText(String(pocet)).width;
@@ -172,10 +172,10 @@
       const x = z.ex * sirka;
       const y = z.ey * vyska;
       const text = `${z.lide[0].jmeno}${z.lide.length > 1 ? ` +${z.lide.length - 1}` : ''}`;
-      // šipka 14 px, mezery a okraje 26 px, text Kalamem 15 px (do načtení písma odhad)
+      // šipka 14 px, mezery a okraje 26 px, text 15 px (do načtení písma odhad)
       void pismoPripraveno;
       let tw = text.length * 8;
-      if (mereni) { mereni.font = '700 15px Kalam, cursive'; tw = mereni.measureText(text).width; }
+      if (mereni) { mereni.font = "700 15px 'Instrument Sans', sans-serif"; tw = mereni.measureText(text).width; }
       const w = tw + 42;
       return [x - w / 2, y - 18, x + w / 2, y + 18];
     });
@@ -605,13 +605,15 @@
     height: 100%;
     overflow: hidden;
     /* Redesign-v4 (přehlednost): moře klidným tónem papíru bez šraf, pevnina světlá, jedna vlnka kolem pobřeží. */
-    background: color-mix(in srgb, var(--tuzka) 17%, var(--list));
+    /* Moře nese tón doby, ve které mapa právě je. */
+    --more: color-mix(in srgb, var(--pp) 13%, color-mix(in srgb, var(--tuzka) 9%, var(--list)));
+    background: var(--more);
     font-family: var(--font-sans);
     contain: strict;
   }
   .podklad { position: absolute; inset: 0; width: 100%; height: 100%; }
   .linka { fill: none; stroke: var(--tuzka); stroke-linejoin: round; }
-  .mezera { fill: none; stroke: color-mix(in srgb, var(--tuzka) 17%, var(--list)); stroke-linejoin: round; }
+  .mezera { fill: none; stroke: var(--more); stroke-linejoin: round; }
   .linka--1, .mezera--1, .linka--2, .mezera--2 { display: none; }
   .linka--1 { stroke-width: calc(30px * var(--k)); opacity: 0.16; }
   .mezera--1 { stroke-width: calc(25px * var(--k)); }

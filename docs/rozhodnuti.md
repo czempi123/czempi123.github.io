@@ -6,6 +6,23 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 22. 12. 2026: Každá doba má svůj svět, část 2: papír a výstřižky (revize-atlasu)
+
+Autor po části 1: směr Domů se mu líbí, doby chce jako jednu velkou mozaiku, papír jako lehce sjednocující téma, klidně výstřižky, a nový vzhled i pro mapu, osobnosti a interaktivní prvky.
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Papír nesou zrno, střižená hrana a výstřižky; pásky, tečky a natržené okraje se nevracejí | Papír má sjednocovat, ne dominovat; starý vzhled měl papírových nápadů víc, než stránka unesla |
+| Doby na Domů jsou jedna mozaika: tři otevřené velké s předmětem, pět dalších menších s ornamentem | Celé dějiny jsou vidět najednou a je poznat, kam se dá vejít |
+| Osobnost stojí jako výstřižek na poli své doby a přesahuje na list; obraz, který vystřihnout nejde, leží celý s okrajem papíru | Člověk je první, co student vidí; rukopis ani dvojici nejde vyříznout bez ztráty smyslu |
+| Tváře jsou i na kartách v Lidech a směrech, kdo obraz nemá, má dál razítko | Lidé se poznají dřív podle tváře než podle ikony; nic se nedomýšlí |
+| Každá stránka má svět: svého období, nebo neutrální list | Jeden vzhled v celém atlase místo dvou vedle sebe |
+| Mapa mění barvu hlavičky, moře a pásu podle roku | Posuvník roku má být poznat i jinak než číslem |
+| Blok má nahoře štítek přes celou šířku v barvě doby s ornamentem, možnosti mají písmeno na čtverečku a zvolené dál kroužkuje pero | Podle štítku student pozná, že teď hraje on; chování bloků se nezměnilo |
+| Logo Agora zůstává ze skládaných útržků papíru, velké A je na kusu v barvě doby | Autor 22. 12.: papírky se mu líbily víc než prostý nápis; k výstřižkům patří |
+| Kalamem je jen to, co píše student (`.ruka-studenta`, `.blok__pole`, `.blok__ruka`), a písmo se nepřednačítá | Ruka na stránce pak vždy znamená studenta; první obrazovka se načte dřív |
+| Skoro všechno je v `vystrizky.css`, značky se měnily jen nezbytně | Celek 15 mění tytéž komponenty osob a sloučení má být klidné |
+
 ## 22. 12. 2026: Každá doba má svůj svět, část 1 (revize-atlasu)
 
 Autor schválil celý směr podle vzorníku. Pravidla a postup: `docs/plany/svety.md`.
@@ -18,7 +35,7 @@ Autor schválil celý směr podle vzorníku. Pravidla a postup: `docs/plany/svet
 | Období 2 je zelené (verde antico) a období 6 převzalo purpur (mauvein) | Tři hotové doby musí jít rozeznat na první pohled, terakota a purpur vedle sebe splývaly |
 | Obrazy mají své barvy, sépiový filtr zmizel | Barva sochy, kodexu a vázy je první informace o době |
 | Obrázky mají menší verze WebP v repozitáři (`npm run obrazky`) | Telefon stahoval plný JPEG; web je statický a nic nenačítá zvenku |
-| Profily, období a kroky cest zatím zůstávají na papíře | Celky 14 a 15 na nich právě pracují; přijdou po jejich sloučení |
+| Profily, období a kroky cest zůstaly v části 1 na papíře (změnila část 2) | Celky 14 a 15 na nich právě pracovaly |
 
 ## 22. 12. 2026: Profil Thaléta a kresba Stín pyramidy (thales)
 

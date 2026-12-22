@@ -1,42 +1,106 @@
 ---
-// Doby, které už mají svůj svět: každá plný pás ve své barvě s ornamentem, celý vede na stránku období.
+// Mozaika dob na Domů: osm období jako kusy barevného papíru složené k sobě, spáry střižené šikmo. Tři doby se svým
+// světem jsou velké, nesou svůj předmět jako výstřižek a vedou na stránku období; pět dalších je menších s ornamentem.
+// Na telefonu velké přes celou šířku, malé po dvou. Šikmost spáry drží --l a --r (vodorovná poloha hrany nahoře).
 import { data, obdobiPodleId } from '../../lib/data';
 import { rozpeti } from '../../lib/casy';
+import { ornamenty } from '../../lib/ornamenty.js';
 import { SVETY } from '../../lib/svety';
 
 interface Props { odkaz: (id: number) => string | undefined }
 const { odkaz } = Astro.props;
-const doby = SVETY.map((s) => obdobiPodleId.get(s.obdobi)!);
-const zbyva = data.obdobi.filter((o) => !doby.includes(o)).map((o) => o.nazev);
+const doby = SVETY.map((s) => ({ ...obdobiPodleId.get(s.obdobi)!, predmet: s.predmet }));
+const dalsi = data.obdobi.filter((o) => !doby.some((d) => d.id === o.id)).map((o) => ({ ...o, orn: ornamenty.orn(o.id - 1) }));
 ---
 <nav class="doby" aria-label="Období">
-  <ul>
+  <ul class="doby__rada doby__rada--velke">
     {doby.map((o) => (
-      <li class={`svet-${o.id}`}>
+      <li class={`dil dil--${o.id} svet-${o.id}`}>
         <a href={odkaz(o.id)}>
-          <span class="doby__nazev">{o.nazev}</span>
-          <span class="doby__roky t-letopocet">{rozpeti(o.okno.od, o.okno.do)}</span>
+          <span class="dil__nazev">{o.nazev}</span>
+          <span class="dil__roky t-letopocet">{rozpeti(o.okno.od, o.okno.do)}</span>
         </a>
-        <span class="svet-ornament doby__ornament" aria-hidden="true"></span>
+        <span class="svet-ornament dil__pas" aria-hidden="true"></span>
+        <img class="dil__predmet" src={`/${o.predmet.soubor}`} alt="" width={o.predmet.sirka} height={o.predmet.vyska} loading="lazy" />
       </li>
     ))}
   </ul>
-  <p class="doby__zbyva">Připravujeme: {zbyva.join(', ')}.</p>
+  <ul class="doby__rada doby__rada--male">
+    {dalsi.map((o) => (
+      <li class={`dil dil--${o.id} obdobi-${o.id}`}>
+        <span class="dil__nazev">{o.nazev}</span>
+        <span class="dil__roky t-letopocet">{rozpeti(o.okno.od, o.okno.do, o.id === 8)}</span>
+        <span class="dil__stav">Připravujeme</span>
+        <svg class="dil__orn" viewBox="0 0 160 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path class="dil__s" d={o.orn.solid} /><path class="dil__l" d={o.orn.line} /></svg>
+      </li>
+    ))}
+  </ul>
 </nav>
 
 <style>
-  ul { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
-  li { position: relative; overflow: hidden; background: var(--pole); color: var(--na); transition: translate 250ms cubic-bezier(.22, 1, .36, 1); }
-  a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-1) var(--s-5); padding: clamp(20px, 2.6vw, 36px) clamp(16px, 2.4vw, 36px); color: inherit; text-decoration: none; }
-  a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-  .doby__nazev { font-size: clamp(30px, 4.6vw, 66px); line-height: 1; letter-spacing: -.025em; font-weight: 500; }
-  .doby__roky { font-size: var(--fs-ovladani-l); color: var(--na2); }
-  .doby__ornament { display: block; height: 32px; background: var(--pas); -webkit-mask-position: 0 0; }
-  li:not(.svet-1) .doby__ornament { background: var(--kus); }
+  .doby { --spara: 6px; --sikmo: 26px; margin-inline: calc(50% - min(50vw - var(--okraj), 780px)); }
+  .doby__rada { display: flex; margin: 0; padding: 0; list-style: none; }
+  .doby__rada--velke { position: relative; z-index: 1; }
+  .doby__rada--male { margin-top: var(--spara); }
+  .dil { --l: 0px; --r: 0px; --lz: calc(var(--sikmo) - var(--l)); --rz: calc(var(--sikmo) - var(--r)); position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; color: var(--na); }
+  .dil::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--zrno-pole) var(--pole); }
+  .dil__nazev { font-weight: 500; letter-spacing: -.025em; line-height: 1; text-wrap: balance; }
+  .doby__rada--velke .dil { min-height: clamp(380px, 34vw, 520px); }
+  .doby__rada--velke a { display: flex; flex-direction: column; gap: var(--s-3); padding: clamp(24px, 2.6vw, 40px) clamp(22px, 3vw, 48px); color: inherit; text-decoration: none; }
+  .doby__rada--velke a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .doby__rada--velke .dil__nazev { max-width: 8ch; font-size: clamp(34px, 3.4vw, 56px); }
+  .dil__roky { font-size: var(--fs-ovladani-l); color: var(--na2); }
+  .dil__predmet { position: absolute; z-index: 0; right: 5%; bottom: -16px; width: auto; height: 84%; max-width: none; pointer-events: none; filter: drop-shadow(0 2px 1px rgb(0 0 0 / .22)) drop-shadow(0 14px 16px rgb(0 0 0 / .26)); transition: translate 450ms cubic-bezier(.22, 1, .36, 1), rotate 450ms cubic-bezier(.22, 1, .36, 1); }
+  .dil--1 .dil__predmet { height: 86%; right: 0; rotate: 3deg; }
+  .dil--2 .dil__predmet { height: 63%; }
+  .dil--3 .dil__predmet { height: 74%; rotate: -2deg; }
+  .dil__pas { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 32px; background: var(--pas); -webkit-mask-position: 0 0; }
+  .dil:not(.dil--1) .dil__pas { background: var(--kus); }
+  .doby__rada--male .dil { flex: 1; gap: 4px; min-height: 252px; padding: 20px 22px; --pole: var(--pp); --na: var(--na-pp); --na2: var(--na-pp); }
+  .doby__rada--male .dil__nazev { font-size: clamp(19px, 1.65vw, 25px); line-height: 1.1; }
+  .doby__rada--male .dil__roky, .dil__stav { font-size: var(--fs-maly); }
+  .dil__stav { font-family: var(--font-sans); }
+  .dil__orn { position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; height: 106px; }
+  .dil__s { fill: currentColor; opacity: .3; }
+  .dil__l { fill: none; stroke: currentColor; stroke-width: 1.4; opacity: .7; }
   a:focus-visible { outline: none; }
-  li:has(a:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
-  @media (hover: hover) { li:hover { translate: 10px 0; } li:hover .doby__nazev { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; } }
-  @media (prefers-reduced-motion: reduce) { li { transition: none; } li:hover { translate: none; } }
-  :global(:root[data-klidny]) li:hover { translate: none; }
-  .doby__zbyva { margin: var(--s-4) 0 0; font-size: var(--fs-maly); color: var(--ink-2); }
+  .dil:has(a:focus-visible) { outline: 3px solid var(--ink); outline-offset: 5px; }
+  @media (hover: hover) {
+    .doby__rada--velke .dil:hover .dil__nazev { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; }
+    .dil:hover .dil__predmet { translate: 0 -10px; rotate: 0deg; }
+  }
+  /* Šikmé spáry: sousední díly se překrývají o --sikmo a každý má hranu ustřiženou podle téže čáry. */
+  @media (min-width: 900px) {
+    .dil + .dil { margin-left: calc(-1 * var(--sikmo)); }
+    .dil::before, .dil__orn, .dil__pas { clip-path: polygon(var(--l) 0, calc(100% - var(--sikmo) + var(--r) - var(--rx, 0px)) 0, calc(100% - var(--rz) - var(--rx, 0px)) 100%, var(--lz) 100%); }
+    .dil__orn, .dil__pas { clip-path: polygon(calc(var(--l) * .5 + var(--lz) * .5) 0, calc(100% - var(--sikmo) * .5 - var(--rx, 0px)) 0, calc(100% - var(--rz) - var(--rx, 0px)) 100%, var(--lz) 100%); }
+    .dil + .dil::before { left: var(--spara); }
+    .dil--1 { flex: 5; --l: 0px; --lz: 0px; --r: 26px; }
+    .dil--2 { flex: 4.2; --l: 26px; --r: 4px; }
+    .dil--3 { flex: 4.4; --l: 4px; --r: 26px; --rz: 0px; }
+    .dil--4 { --l: 0px; --lz: 0px; --r: 6px; }
+    .dil--5 { --l: 6px; --r: 24px; }
+    .dil--6 { --l: 24px; --r: 2px; }
+    .dil--7 { --l: 2px; --r: 20px; }
+    .dil--8 { --l: 20px; --r: 26px; --rz: 0px; }
+    .dil + .dil { padding-left: 14px; }
+    .doby__rada--male .dil + .dil { padding-left: 40px; }
+  }
+  @media (max-width: 899px) {
+    .doby { margin-inline: 0; }
+    .doby__rada--velke { flex-direction: column; gap: var(--spara); }
+    .doby__rada--velke .dil { min-height: 250px; }
+    .doby__rada--velke .dil:nth-child(odd)::before { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), 0 100%); }
+    .doby__rada--velke .dil:nth-child(even)::before { top: -9px; clip-path: polygon(0 9px, 100% 0, 100% 100%, 0 calc(100% - 9px)); }
+    .doby__rada--velke .dil--3::before { top: -9px; clip-path: polygon(0 0, 100% 9px, 100% 100%, 0 100%); }
+    .dil__pas { display: none; }
+    .dil .dil__predmet { right: 8px; bottom: -8px; height: 92%; }
+    .doby__rada--velke .dil__nazev { max-width: 7ch; }
+    .doby__rada--male { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spara); }
+    .doby__rada--male .dil { min-height: 190px; padding: 16px; }
+    .doby__rada--male .dil:last-child { grid-column: 1 / -1; min-height: 150px; }
+    .dil__orn { height: 84px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dil__predmet { transition: none; } .dil:hover .dil__predmet { translate: none; } }
+  :global(:root[data-klidny]) .dil:hover .dil__predmet { translate: none; }
 </style>

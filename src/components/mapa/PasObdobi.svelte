@@ -127,7 +127,7 @@
 <style>
   .pas { position: relative; display: flex; align-items: center; gap: var(--s-3); height: 100%; }
   /* Odtrhávací lístky: papír období, perforace z teček mezi nimi, jemný reliéf; celý pás vystupuje z papíru. */
-  .pas__segmenty { display: flex; flex: 1; min-width: 0; height: 30px; filter: var(--pas-stin); }
+  .pas__segmenty { display: flex; flex: 1; min-width: 0; height: 30px; }
   .mseg {
     position: relative;
     flex: 1 1 0;
@@ -136,7 +136,7 @@
     border: 0;
     background: linear-gradient(155deg, rgb(255 255 255 / .08) 0%, transparent 40%, transparent 60%, rgb(0 0 0 / .14) 100%), var(--pp);
     box-shadow: inset 1.5px 1.5px 0 rgb(255 255 255 / .18), inset -2px -3px 6px rgb(0 0 0 / .22);
-    color: var(--na-papiru);
+    color: var(--na-pp);
     font-family: var(--font-sans);
     cursor: pointer;
     transition: transform var(--d-listek) var(--k-papir);
@@ -165,8 +165,9 @@
     background: repeating-linear-gradient(135deg, transparent 0 4px, rgb(0 0 0 / 26%) 4px 6px), var(--pp);
   }
   .mseg[aria-disabled='true']::before { content: ''; position: absolute; inset: 3px; z-index: 1; border: 1px dashed currentColor; border-radius: 2px; opacity: 0.75; pointer-events: none; }
-  /* Zvolené období je vtlačené. */
-  .mseg--aktivni { flex: 3.2 1 0; box-shadow: inset 3px 3px 9px rgb(0 0 0 / .5), inset -2px -2px 5px rgb(255 255 255 / .14); cursor: default; }
+  .mseg--aktivni { flex: 3.2 1 0; cursor: default; }
+  /* Zvolené období je lístek světlého papíru: na poli své doby by v její barvě zmizelo. */
+  .mseg.mseg--aktivni { --pp: var(--vystr); --na-pp: var(--na-vystr); translate: 0 -3px; height: 36px; box-shadow: 0 3px 6px -2px rgb(0 0 0 / .5); }
   .mseg svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .7; }
   .mseg__text {
     position: relative;
@@ -185,24 +186,24 @@
     border-radius: 2px;
     background: var(--pp);
     box-shadow: 0 0 3px 2px var(--pp);
-    color: var(--na-papiru);
+    color: var(--na-pp);
     line-height: 16px;
   }
   .mseg--aktivni .mseg__stitek { padding: 0 8px; box-shadow: 0 0 5px 3px var(--pp); }
   @media (min-width: 900px) {
     .mseg__text { font-size: 13px; }
   }
-  .mseg:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; z-index: 3; }
+  .mseg:focus-visible { outline: 2px solid var(--na, var(--ink)); outline-offset: 2px; z-index: 3; }
   .zavorka {
     position: absolute;
     bottom: -7px;
     height: 5px;
-    border: 1.5px solid var(--ink);
+    border: 1.5px solid var(--na, var(--ink));
     border-top: 0;
     border-radius: 0 0 2px 2px;
     pointer-events: none;
   }
-  .znacka { position: absolute; top: 62%; bottom: -8px; width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+  .znacka { position: absolute; top: 62%; bottom: -8px; width: 2px; margin-left: -1px; background: var(--na, var(--ink)); pointer-events: none; }
   .pas__prehled {
     flex: none;
     height: 32px;

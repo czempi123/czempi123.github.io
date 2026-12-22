@@ -50,7 +50,7 @@ it('noc podle systému a noc zvolená ručně mají na listu stejné barvy', () 
   expect(barvy(blok(css, ":root[data-svet]:not([data-theme='light']) {"))).toEqual(barvy(blok(css, ":root[data-theme='dark'][data-svet] {")));
 });
 
-it('každý svět má předmět v public/svety/ a citát se zkrátí po celých větách', () => {
+it('každý svět má předmět v public/vystrizky/ a citát se zkrátí po celých větách', () => {
   for (const s of SVETY) expect(existsSync(join(koren, 'public', s.predmet.soubor)), s.predmet.soubor).toBe(true);
   expect(prvniVety('Jedna věta. Druhá? Třetí!', 2)).toBe('Jedna věta. Druhá?');
   expect(prvniVety('Bez tečky', 1)).toBe('Bez tečky');

@@ -20,8 +20,8 @@ test('Volba v rámu: značky, lístky, kroužek perem, lístek s páskou, pata a
   await page.goto(KROK2);
   await pripravitStranku(page);
   const blok = await hydratovany(page, VOLBA);
-  // Rám je čtverečkovaný pracovní list (redesign-v4): bez okraje, plocha listu a mřížka ze dvou přechodů.
-  const styl = await blok.evaluate((e) => { const s = getComputedStyle(e); return { okraj: s.borderTopStyle, obrazek: s.backgroundImage, barva: s.backgroundColor }; });
+  // Rám je čtverečkovaný pracovní list bez okraje; plochu a mřížku ze dvou přechodů kreslí ustřižený list pod obsahem (::after).
+  const styl = await blok.evaluate((e) => { const s = getComputedStyle(e, '::after'); return { okraj: s.borderTopStyle, obrazek: s.backgroundImage, barva: s.backgroundColor }; });
   expect(styl.okraj).toBe('none');
   expect(styl.obrazek.match(/linear-gradient/g)).toHaveLength(2);
   expect(styl.barva).not.toBe('rgba(0, 0, 0, 0)');

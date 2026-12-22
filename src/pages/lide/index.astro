@@ -3,6 +3,7 @@
 import { getCollection } from 'astro:content';
 import Zakladni from '../../layouts/Zakladni.astro';
 import RazitkoCloveka from '../../components/ui/RazitkoCloveka.astro';
+import { VYSTRIZKY } from '../../lib/svety';
 import { data } from '../../lib/data';
 import { zivot, rozpeti } from '../../lib/casy';
 import { cestyOsoby } from '../../lib/vstupy';
@@ -69,10 +70,13 @@ const HLOUBKY = [
                   {skupina.map((l) => {
                     const stranka = adresa(l.id);
                     const Tag = stranka ? 'a' : 'div';
+                    const v = l.obrazek ? VYSTRIZKY[l.obrazek] : undefined;
                     return (
                       <li id={l.id}>
                         <Tag class:list={['karta', { 'karta--odkaz lezi-odkaz': stranka }]} href={stranka}>
-                          <RazitkoCloveka osoba={l} velikost={h.id === 'medailonek' ? 48 : h.id === 'profil' ? 64 : 72} />
+                          {v
+                            ? <img class="karta__vystrizek" src={`/${v.soubor}`} alt="" width={v.sirka} height={v.vyska} loading="lazy" />
+                            : <RazitkoCloveka osoba={l} velikost={h.id === 'medailonek' ? 48 : h.id === 'profil' ? 64 : 72} />}
                           <span class="karta__text">
                             <span class="karta__jmeno">{l.jmeno}</span>
                             <span class="t-popisek karta__roky">{zivot(l)}{l.smery.length > 0 && <> · {l.smery.map((s) => nazevSmeru.get(s)).join(', ')}</>}</span>
@@ -100,7 +104,7 @@ const HLOUBKY = [
   /* Období: přetržený list zápisníku (čára tužkou), číslo a název v inkoustu období. */
   .obdobi { margin-top: var(--s-9); }
   /* Název období na pruhu papíru období s vytrženým okrajem (redesign-v4), jako pás období na Domů. */
-  .obdobi__hlavicka h2 { display: inline-block; margin-left: calc(-1 * var(--s-2)); padding: 12px 26px 14px; background: var(--pp); color: var(--na-pp); clip-path: var(--trh); rotate: calc(-1deg * var(--natoceni)); filter: var(--odlep-m); }
+  .obdobi__hlavicka h2 { display: inline-block; margin-left: calc(-1 * var(--s-2)); padding: 12px 26px 14px; background: var(--pp); color: var(--na-pp); clip-path: var(--strih-2, var(--trh)); rotate: calc(-1deg * var(--natoceni)); }
   .obdobi__hlavicka h2 .obdobi__odkaz { display: inline-block; padding-block: 4px; text-decoration-color: color-mix(in srgb, var(--na-pp) 55%, transparent); }
   .cislo { margin: 0 0 var(--s-2); color: var(--p); }
   .okno { margin: var(--s-2) 0 0; color: var(--ink-2); }
@@ -148,6 +152,9 @@ const HLOUBKY = [
   .karta--odkaz:hover .karta__jmeno { text-decoration-color: var(--ink); }
   .karta--odkaz:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .karta--odkaz .karta__jmeno { text-decoration: none; }
+  /* Člověk, který má výstřižek, na kartě ukáže tvář; ostatní mají razítko. */
+  .karta__vystrizek { flex: none; width: 92px; height: 124px; margin: -26px 0 0 -6px; object-fit: contain; object-position: 50% 0; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .25)) drop-shadow(0 6px 7px rgb(0 0 0 / .22)); }
+  .skupina--portret .karta__vystrizek { width: 108px; height: 146px; }
   .karta__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 4px; }
   .karta__jmeno { font-size: var(--fs-titulek); line-height: 1.25; }
   .skupina--portret .karta__jmeno { font-size: var(--fs-h3); }

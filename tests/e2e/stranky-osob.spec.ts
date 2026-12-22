@@ -10,26 +10,26 @@ test('hlavička profilu: jméno na listu, pointa na pruhu, razítko místa, desk
   await expect(h1).toHaveText(/^Sókratés\.\s*Muž, který se ptal\.$/);
   await expect(h1.locator('.titulek__list')).toHaveText('Sókratés.');
   await expect(h1.locator('.titulek-pruh__papir')).toHaveText('Muž, který se ptal.');
-  // Pruh nese papír období a písmo ruky.
+  // Pruh je ustřižek papíru na poli období a pointu sází knižní písmo (docs/plany/svety.md, část 2).
   const pruh = await h1.locator('.titulek-pruh__papir').evaluate((e) => ({ bg: getComputedStyle(e).backgroundColor, font: getComputedStyle(e).fontFamily }));
-  expect(pruh.bg).toBe('rgb(163, 67, 41)');
-  expect(pruh.font).toContain('Kalam');
+  expect(pruh.bg).toBe('rgb(246, 239, 226)');
+  expect(pruh.font).toContain('Newsreader');
   await expect(page.locator('.osobnost__hlavicka .razitko-mista')).toContainText('Athény');
   await expect(page.locator('.osobnost__hlavicka .razitko-mista').getByRole('link')).toHaveText(/období 1/);
   const deska = page.locator('#deska-osoby');
   await expect(deska.locator('.paska')).toHaveCount(2);
   // Obraz má ve dne své barvy, v noci je jen lehce ztlumený (docs/plany/svety.md).
-  const filtr = () => deska.locator('img').evaluate((e) => getComputedStyle(e).filter);
+  const filtr = () => deska.locator('.deska__plocha').evaluate((e) => getComputedStyle(e).filter);
   await page.emulateMedia({ colorScheme: 'light' });
   expect(await filtr()).toBe('none');
   await page.emulateMedia({ colorScheme: 'dark' });
   expect(await filtr()).toBe('brightness(0.86)');
   expect(await deska.locator('img').evaluate((e) => getComputedStyle(e).mixBlendMode)).toBe('normal');
   // Proč kalich: ikona atributu ve vtlačeném kolečku, pro čtečku skrytá.
-  await expect(deska.locator('.proc .vlys')).toHaveAttribute('aria-hidden', 'true');
-  await expect(deska.locator('.proc')).toContainText('Proč kalich?');
-  // Kalam 700 je přednačtený (pruh je na první obrazovce).
-  await expect(page.locator('link[rel="preload"][href*="kalam-latin-700"]')).toHaveCount(1);
+  await expect(page.locator('.osobnost__deska .proc .vlys')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('.osobnost__deska .proc')).toContainText('Proč kalich?');
+  // Kalamem píše jen student v aktivitách, na první obrazovce není, a proto se nepřednačítá.
+  await expect(page.locator('link[rel="preload"][href*="kalam"]')).toHaveCount(0);
 });
 
 test('lístky cest s pahýlem a záložky otázek; na telefonu záložky pod sebou až za úvodem', async ({ page }) => {
@@ -51,8 +51,8 @@ test('lístky cest s pahýlem a záložky otázek; na telefonu záložky pod seb
   await expect(page.locator('.osobnost__hlavicka')).not.toContainText('Sókratův portrét');
   const zalozky = page.locator('.vstup--otazka');
   await expect(zalozky).toHaveCount(3);
-  // Visačka v papíru lístku (redesign-v4), popisek čte čtečka celý.
-  expect(await zalozky.first().evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(246, 239, 217)');
+  // Visačka v papíru listu, popisek čte čtečka celý.
+  expect(await zalozky.first().evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(255, 254, 250)');
   await expect(zalozky.first()).toHaveAccessibleName(/^Velká otázka 7\s*Jak poznám, co je pravda\?$/);
   // Notebook: záložky vedle sebe.
   const [a, b] = [(await zalozky.nth(0).boundingBox())!, (await zalozky.nth(1).boundingBox())!];
@@ -248,7 +248,7 @@ test('čistý list: souvislý text kapitoly na listu s jednou páskou, aktivity 
   // List se nenatáčí, má papír listu a stín; text se vejde do 80 znaků na řádek.
   const list = page.locator('#delfy .cisty-list').first();
   expect(await list.evaluate((e) => getComputedStyle(e).rotate)).toBe('none');
-  expect(await list.evaluate((e) => getComputedStyle(e).boxShadow)).not.toBe('none');
+  expect(await list.evaluate((e) => getComputedStyle(e, '::before').boxShadow)).not.toBe('none');
   const znaku = async () => page.locator('#delfy .cisty-list p').first().evaluate((p) => {
     const r = document.createRange(); r.selectNodeContents(p);
     const radku = [...r.getClientRects()].reduce((s, x, i, a) => (i && Math.abs(x.top - a[i - 1].top) < 4 ? s : s + 1), 0);
@@ -282,10 +282,10 @@ test('vlepené věci se nelepí stejně: uchycení citátů podle pořadí, pás
     expect(await f.locator('.paska').evaluate((e) => getComputedStyle(e).display)).toBe('none');
   }
   expect(await page.locator('.citat--sponka').first().evaluate((e) => getComputedStyle(e, '::before').maskImage)).toContain('svg');
-  // Rukou na okraji: Kalam, bez papíru; na notebooku vedle listu (vpravo stojí Mapa při čtení, citát je proto vlevo),
+  // Poznámka na okraji: tiskem a bez papíru, rukou píše jen student; na notebooku vedle listu (vpravo stojí Mapa při čtení, citát je proto vlevo),
   // na telefonu v textu.
   const okraj = page.locator('.cisty-list > .citat--okraj').first();
-  expect(await okraj.locator('blockquote p').evaluate((e) => getComputedStyle(e).fontFamily)).toContain('Kalam');
+  expect(await okraj.locator('blockquote p').evaluate((e) => getComputedStyle(e).fontFamily)).not.toContain('Kalam');
   const list = (await page.locator('.cisty-list:has(> .citat--okraj)').first().boundingBox())!;
   const o1 = (await okraj.boundingBox())!;
   expect(o1.x + o1.width).toBeLessThanOrEqual(list.x);

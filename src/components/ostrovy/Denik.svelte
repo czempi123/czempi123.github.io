@@ -429,7 +429,7 @@
     border-bottom: 7px solid color-mix(in srgb, var(--pp-1) 72%, #000);
     border-radius: var(--r-ovladani) var(--r-ovladani) 3px 3px;
     background: linear-gradient(170deg, rgb(255 255 255 / .04), rgb(0 0 0 / .08)), var(--pp-1);
-    color: var(--na-papiru);
+    color: var(--na-pp);
     text-decoration: none;
     box-shadow: inset 1.5px 1.5px 0 rgb(255 255 255 / .16), var(--lezi);
     transition: transform var(--d-stisk) var(--k-stisk);

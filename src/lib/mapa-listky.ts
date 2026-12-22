@@ -106,7 +106,7 @@ export function rozmistiListky(body: BodMapy[], sirka: number, vyska: number, ok
   return out;
 }
 
-/** Odhad šířky zavřeného lístečku, dokud ostrov nezměří písmo (Kalam 700): název, počet a okraje. */
+/** Odhad šířky zavřeného lístečku, dokud ostrov nezměří písmo (Instrument Sans 700): název, počet a okraje. */
 export function sirkaListku(nazev: string, pocet: number, telefon: boolean): number {
   const znak = telefon ? 7.4 : 8.9;
   const text = nazev.length * znak + String(pocet).length * 7 + (telefon ? 44 : 50);

@@ -100,7 +100,7 @@
 
     {#each LIDE as clovek, i (clovek.id)}
       {@render postava(clovek.id)}
-      <KresbaListek x={STRED[clovek.id]} y={76} natoceni={i === 0 ? -3 : 2.5} sirka={96} semeno={i + 2} trida="rec" text={rec(stav[clovek.id])} />
+      <KresbaListek x={STRED[clovek.id]} y={76} natoceni={i === 0 ? -3 : 2.5} sirka={106} semeno={i + 2} trida="rec" text={rec(stav[clovek.id])} />
       <text class="k-popisek" x={STRED[clovek.id]} y="227" text-anchor="middle">{clovek.nazev}</text>
     {/each}
   {/snippet}

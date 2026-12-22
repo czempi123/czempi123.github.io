@@ -2,7 +2,7 @@
 
 <script lang="ts">
   // Lísteček s páskou v kresbě (koláž, design-v2 K7b; plátno project/KresbaVitr.dc.html › repliky):
-  // text v kresbě, který někdo říká nebo píše, stojí Kalamem na lístečku přilepeném páskou v papíru období.
+  // text v kresbě, který někdo říká nebo píše, stojí na ustřiženém lístečku v papíru období.
   // Popisky věcí v kresbě lísteček nemají (Instrument Sans, třída k-popisek).
   // Použití uvnitř snippetu kresba: <KresbaListek x={100} y={76} text="Je mi zima." natoceni={-3} />
   import { natrzenyList } from '../../lib/kresby';
@@ -23,8 +23,8 @@
     trida?: string;
   }
   let { x, y, text, natoceni = 0, sirka, bezPasky = false, semeno = 3, trida = '' }: Props = $props();
-  // Kalam 13,5 jednotky: znak vyjde asi na 6,4 jednotky; okraj 9 po stranách.
-  let s = $derived(sirka ?? Math.max(34, Math.round(text.length * 6.4 + 18)));
+  // Instrument Sans: znak vyjde asi na 7,2 jednotky; okraj 9 po stranách.
+  let s = $derived(sirka ?? Math.max(34, Math.round(text.length * 7.2 + 18)));
   let tvar = $derived(natrzenyList(-s / 2, -12.5, s, 25, { semeno }));
 </script>
 
