@@ -16,7 +16,7 @@ Plán 3. období, Středověk (400–1450), podle `docs/architektura.md` a skill
 | `antika-dluh` | Co antika dluží architektuře: devět profilů a pokusy Achilleus a želva a Karneadova deska | P6 Sonnet 5.5 · high s vyhledáváním, P7 Opus 5.5 · medium, K Opus 5.5 · high, R a O Opus 5.5 · high | čeká (mezi celky 12 a 13, odpověď 1) |
 | `celek-13` | „Může rozum dokázat Boha?“: profily Anselma z Canterbury a Viléma Ockhama, portrét Tomáše Akvinského, cesta 9, stránka otázky 9 | jako celek 11 | hotovo, schváleno a sloučeno 15. 12. 2026 (`docs/archiv/plany/celek-13.md`) |
 | `celek-14` | „Co když si víra a rozum odporují?“ (nová cesta 36): profily Avicenny, Averroa a Maimonida, islám, směr islámská filozofie, pokus Létající člověk | jako celek 11 | hotovo, schváleno a sloučeno 22. 12. 2026 (`docs/archiv/plany/celek-14.md`) |
-| `celek-15` | „Smím neposlechnout, když mi to zakazuje svědomí?“: profil Jana Husa, společný portrét Abelárda a Héloïsy, cesta 11, směr scholastika, Tvoje středověk | jako celek 11 | čeká |
+| `celek-15` | „Smím neposlechnout, když mi to zakazuje svědomí?“: profil Jana Husa, společný portrét Abelárda a Héloïsy, cesta 11, směr scholastika, Tvoje středověk | jako celek 11 | hotovo, schváleno a sloučeno 22. 12. 2026 (`docs/archiv/plany/celek-15.md`) |
 | `medailonky-stredovek` | Vlna medailonků (P9): Eriugena, Roger Bacon, Duns Scotus, Mistr Eckhart, Buridan s oslem, Christine de Pizan s hlasem na otázce 8 | Sonnet 5.5 · medium se skillem `atlas-data`; sporné prameny Opus 5.5 · high s `atlas-overeni` | čeká |
 | `jinde-asie` | Okno Mezitím jinde s vloženou mapkou: buddhismus, čínská tradice, hinduismus a Šankara | P6N Opus 5.5 · high, K Opus 5.5 · high, texty Opus 5.5 · high | čeká (po vlně medailonků, odpověď 1) |
 | `revize-stredoveku` | P11 souhrnná revize období, P13 úprava skillů | P11 Fable 5.2 · high, P13 Opus 5.5 · high | čeká |
@@ -178,6 +178,10 @@ Celek 11 je hotový, schválený, sloučený do hlavní větve a na GitHubu. Pl�
 ## Po Z12 (7. 12. 2026)
 
 Celek 12 má větev `celek-12` a plán `docs/plany/celek-12.md` s tabulkou kroků (P6, V, K1, K2, P7, P8, R, O, Uzavření), kontrolou kurikula, šesti body k rozhodnutí a zadáním P6. Provedené zadání Z12 je v `docs/archiv/zadani/stredovek.md`. Další krok je P6 celku 12 v novém chatu.
+
+## Po celku 15 (22. 12. 2026)
+
+Středověk má všech pět cest: 10 (Augustin), 12 (Boëthius), 9 (Anselm, Tomáš, Ockham), 36 (Averroes) a 11 (Hus). Deník období Tvoje středověk stojí na `/denik/stredovek/`. Zbývá vlna medailonků (`medailonky-stredovek`), dluh antiky (`antika-dluh`), okno do Asie (`jinde-asie`) a souhrnná revize (`revize-stredoveku`). Vedle toho čeká čtvrtá část nového vzhledu na větvi `revize-atlasu`.
 
 ## Uzavření plánu období
 

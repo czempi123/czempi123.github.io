@@ -1,6 +1,6 @@
 # Celek 15: záznamy po krocích
 
-Záznamy hotových kroků celku 15 („Po …“) a jejich rozhodnutí, přesunuté z `docs/plany/celek-15.md`, aby plán zůstal pod 35 kB. Nejnovější záznam zůstává v plánu.
+Záznamy hotových kroků celku 15 („Po …“) a jejich rozhodnutí, přesunuté z `docs/archiv/plany/celek-15.md`, aby plán zůstal pod 35 kB. Nejnovější záznam zůstává v plánu.
 
 ## Po P6 (13. 12. 2026)
 

@@ -1,10 +1,10 @@
 # Celek 15: záznamy po krocích, druhá část
 
-Pokračování `docs/plany/celek-15-po-krocich.md` (ten by s dalším záznamem přesáhl 35 kB).
+Pokračování `docs/archiv/plany/celek-15-po-krocich.md` (ten by s dalším záznamem přesáhl 35 kB).
 
 ## Po R (22. 12. 2026)
 
-**Verdikt: po opravách.** Obsah drží, nic neblokuje. Celý záznam s tím, co bylo ověřeno a opraveno rovnou, je v `docs/revize/celek-15-2026-12-22.md`.
+**Verdikt: po opravách.** Obsah drží, nic neblokuje. Celý záznam s tím, co bylo ověřeno a opraveno rovnou, je v `docs/archiv/revize/celek-15-2026-12-22.md`.
 
 **Nálezy podle dopadu**
 1. **Žaloba v Porotě nemá svůj nejsilnější důvod** a odpověď „Podepíšu“ nemá v kroku 8 zastánce (bod 1 níže).

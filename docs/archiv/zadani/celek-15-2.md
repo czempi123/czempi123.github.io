@@ -1,6 +1,6 @@
 # Celek 15: provedená zadání, druhá část
 
-Pokračování `docs/plany/celek-15-zadani.md` (ten by s dalším zadáním přesáhl 35 kB).
+Pokračování `docs/archiv/zadani/celek-15.md` (ten by s dalším zadáním přesáhl 35 kB).
 
 ## Zadání O
 
@@ -20,4 +20,19 @@ Pracuješ v repozitáři atlas na mém Macu, ve worktree /Users/vojtechczempka/A
 8. npm run build a celé npm test: astro check a sestavení nikdy zároveň; Playwright na dvě poloviny souběžně (--shard=1/2 a 2/2, --workers=2, každá svůj volný PW_PORT přes lsof a svůj --output, PW_BEZ_BUILDU=1), spuštěné odpojeně (nohup zsh skript &). Průběžně hlas stav. Po pádu pouštěj znovu jen to, co spadlo. Známé: snimky.spec.ts video-390-den (1 px, jen Mac); občas kolísají minuta.spec.ts, herna-k4.spec.ts:230 a spor-reflexe.spec.ts:77, při opakování procházejí.
 9. Do plánu Po O, tabulka kroků: O hotovo s datem, Zadání O k provedeným zadáním, Po R do záznamů po krocích (když by soubor přesáhl 35 kB, založ druhý) a hotové zadání Uzavření (Opus 5.5 · medium; sloučení do hlavní větve a push jen s mým výslovným souhlasem). Commit v celek-15, česky a stručně. Na GitHub nic neposílej.
 10. Pak se zastav a napiš mi krátce, co jsi opravil a co nevyšlo, případná rozhodnutí jako kartičky (krátký kontext, 2 až 4 možnosti s důsledkem, doporučení) a hotové zadání Uzavření s modelem a úsilím.
+```
+
+## Zadání Uzavření
+
+Opus 5.5 · medium. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas), až celek schválíš. Sloučení a push jdou jen s tvým výslovným souhlasem v bodě 1.
+
+```text
+Uzavření větve celek-15 (celek 15 „Smím neposlechnout, když mi to zakazuje svědomí?“, poslední celek středověku). Slučuje se v hlavní kopii /Users/vojtechczempka/Atlas (má být na main); worktree celek-15 jen čti. Jiné worktree neměň, git worktree prune nespouštěj. Git, npm a testy přes Desktop Commander. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+
+0. V hlavní kopii git status a git branch --show-current (nesledované soubory a „Claude outputs/“ nech být; když tam pracuje jiné vlákno nebo kopie není na main, zastav se a napiš mi), ve worktree celek-15 git status bez necommitnutých změn. Přečti v docs/plany/celek-15.md tabulku kroků a Po O. Zjisti, co v main od Sloučení 2 přibylo (git log celek-15..main --oneline; čekám rozdělení testů na GitHubu, opravu snímku videa a referenční snímky pro Linux). Bez mého souhlasu v bodě 1 nic neslučuj a nic neposílej na GitHub; jen se mě zeptej kartičkou.
+1. Když jsem celek schválil: v hlavní kopii git merge --no-ff celek-15 s českou zprávou (konflikty ve výčtech bloků a dat: ponechat obojí), npm run build a celé npm test: astro check a sestavení nikdy zároveň, Playwright na dvě poloviny souběžně (--shard=1/2 a 2/2, --workers=2, každá svůj volný PW_PORT přes lsof a svůj --output, PW_BEZ_BUILDU=1), spuštěné odpojeně (nohup zsh skript &), průběžně hlas stav; po pádu znovu jen to, co spadlo. Občas kolísají minuta.spec.ts, herna-k4.spec.ts:230 a spor-reflexe.spec.ts:77, při opakování procházejí. Pak git push origin main a ověř přes curl api.github.com/repos/czempi123/czempi123.github.io/actions/runs, že kontroly i Pages doběhly (když na GitHubu padají jen snímky *-linux.png, obnov je workflow snimky-linux.yml), a že se načte https://czempi123.github.io/cesta/smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi/, /osobnost/hus/, /osobnost/abelard-a-heloisa/, /smer/scholastika/ a /denik/stredovek/.
+2. Změny ve skills/ z větve (git diff main~1..main --stat -- skills/) předej koordinátorovi k návrhu do účtu nástrojem propose_skills (vlákno ho nemá), každý skill zvlášť.
+3. Plán docs/plany/celek-15.md, celek-15-po-krocich.md a celek-15-po-krocich-2.md přesuň do docs/archiv/plany/, celek-15-zadani.md a celek-15-zadani-2.md i s tímhle zadáním do docs/archiv/zadani/ a záznam revize docs/revize/celek-15-2026-12-22.md do docs/archiv/revize/; podklady zůstanou. V docs/plan-vetve.md, docs/plan.md a docs/plany/stredovek.md zapiš celek 15 jako hotový a středověk jako období se všemi pěti cestami; na řadě je větev medailonky-stredovek a třetí část větve revize-atlasu (docs/plany/svety.md na jejím worktree), která na sloučení celku 15 čeká. Odkazy na přesunuté soubory oprav (grep). Commit v main, push jen v rámci souhlasu z bodu 1.
+4. V Projektu Claude odeber plán celku 15 a nahraj aktualizovaný docs/plan-vetve.md, docs/plan.md a docs/plany/stredovek.md.
+5. Pak se zastav a napiš mi krátce, co je sloučené a nasazené, a hotový prompt dalšího kroku s modelem a úsilím. Co jde první, medailonky, nebo nový vzhled, nabídni jako kartičku s doporučením.
 ```
