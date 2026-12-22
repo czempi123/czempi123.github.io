@@ -1,9 +1,9 @@
 ---
-// Citát z pramene: ležící list s páskou v papíru období (design-v2, K3), Newsreader, pod ním autor, dílo, místo.
+// Citát z pramene: ležící list, Newsreader, pod ním autor, dílo, místo.
 // Kompaktní citát (uvnitř karty, na časové ose otázky, v týdnu) zůstává bez listu: linka v inkoustu nad ním.
 // Nůžky (Vystřihnout do deníku, ui/Nuzky.svelte) má každý citát, i kompaktní (denik-v2, K4).
-// Na stránkách osob se citáty nelepí stejně (K3 dodatek, bod 7): třídu citat--sponka, --spendlik, --roh nebo --okraj
-// jim podle pořadí na stránce doplní ListyProfilu.astro (uchytCitaty v src/lib/listy.ts); páska pak patří listu.
+// Na listu je citát ústřižek v tónu období, každý čtvrtý krátký stojí na okraji: třídu citat--listek nebo --okraj
+// jim podle pořadí na stránce doplní ListyProfilu.astro (uchytCitaty v src/lib/listy.ts).
 // Znění a údaje bere z src/data/zdroje.yaml, aby každý citát měl ověřený pramen a překlad.
 import { citatyPodleId } from '../../lib/data';
 import { nezlomitelne } from '../../lib/sazba.js';
@@ -17,7 +17,6 @@ const c = citatyPodleId.get(id);
 if (!c) throw new Error(`Citát „${id}“ není v zdroje.yaml`);
 ---
 <figure class:list={['citat', { 'citat--velky': velky, 'citat--kompaktni': kompaktni }]} data-delka={kompaktni ? undefined : c.cesky.length}>
-  {!kompaktni && <span class="paska paska--nahore" aria-hidden="true"></span>}
   <blockquote><p>„{nezlomitelne(c.cesky)}“</p></blockquote>
   <figcaption class="t-popisek">{c.autor}, <cite>{c.dilo}</cite> {c.misto}</figcaption>
   <Nuzky id={id} text={c.cesky} kde={udajeCitatu(c)} kompaktni={kompaktni} />
@@ -52,9 +51,9 @@ if (!c) throw new Error(`Citát „${id}“ není v zdroje.yaml`);
   figcaption { color: var(--ink-3); }
   /* Místo pro nůžky vpravo dole (Vystřihnout do deníku). */
   figcaption { padding-right: 44px; }
-  /* Citát uvnitř jiného přilepeného papíru (myšlenka, Zkus to žít, blok, lístek): druhá páska přes pásku
-     nevypadá dobře (autor 9. 11. 2026). Vnořený citát je proto lepicí lístek v barvě období: světlý papír
-     tónovaný papírem období, nahoře o stupeň tmavší lepicí proužek, bez pásky, s rohem nadzvednutým stínem. */
+  /* Citát uvnitř jiného přilepeného papíru (myšlenka, Zkus to žít, blok, lístek):
+     dva stejné papíry přes sebe nevypadají dobře (autor 9. 11. 2026). Vnořený citát je proto lepicí lístek v barvě období: světlý papír
+     tónovaný papírem období, nahoře o stupeň tmavší lepicí proužek, s rohem nadzvednutým stínem. */
   :global(:is(.papirovy-list, .listek-paska, .blok)) .citat:not(.citat--kompaktni) {
     padding: 26px 24px 18px;
     background:
@@ -63,61 +62,19 @@ if (!c) throw new Error(`Citát „${id}“ není v zdroje.yaml`);
     box-shadow: 0 1px 1px rgb(0 0 0 / .08), 8px 12px 14px -12px rgb(60 50 40 / .5);
     rotate: calc(.8deg * var(--natoceni));
   }
-  :global(:is(.papirovy-list, .listek-paska, .blok)) .citat:not(.citat--kompaktni) .paska { display: none; }
   :global(:is(.papirovy-list, .listek-paska, .blok)) .citat:not(.citat--kompaktni) figcaption { color: var(--ink-2); }
   :global(:root[data-theme='dark']) :global(:is(.papirovy-list, .listek-paska, .blok)) .citat:not(.citat--kompaktni) {
     box-shadow: 0 1px 1px rgb(0 0 0 / .3), 8px 12px 14px -12px rgb(0 0 0 / .8);
   }
   cite { font-style: italic; }
 
-  /* Vlepené věci se nelepí stejně (K3 dodatek, bod 7). Uchycení dává ListyProfilu.astro podle pořadí citátu na stránce,
-     takže se stránka při načtení nemění. Platí jen pro citát přímo na čistém listu kapitoly nebo v úvodu a pro samostatný
-     citát mezi kapitolami; vnořený citát (myšlenka, Zkus to žít) zůstává lepicím lístkem. Páska patří listu. */
-  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat:is(.citat--sponka, .citat--spendlik, .citat--roh, .citat--okraj) .paska { display: none; }
-  /* Sponka: drátek přes horní hranu, kreslený tužkou (maska z SVG, barva --tuzka). */
-  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--sponka::before {
-    content: "";
-    position: absolute;
-    /* Drátek končí nad prvním řádkem, ať nepřekrývá písmena (i na telefonu s okrajem 18 px). */
-    top: -22px;
-    left: 14px;
-    width: 15px;
-    height: 44px;
-    rotate: 6deg;
-    background: var(--tuzka);
-    -webkit-mask: var(--sponka) center / contain no-repeat;
-    mask: var(--sponka) center / contain no-repeat;
-    filter: drop-shadow(1px 2px 1px rgb(60 50 40 / .25));
-  }
-  /* Špendlík: hlavička v inkoustu období s odleskem a stínem. */
-  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--spendlik { rotate: calc(.7deg * var(--natoceni)); }
-  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--spendlik::before {
-    content: "";
-    position: absolute;
-    top: -6px;
-    left: calc(50% - 8px);
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 32%, color-mix(in srgb, var(--p) 25%, white) 0 2px, var(--p) 5px);
-    box-shadow: 2px 4px 4px -1px rgb(60 50 40 / .45);
-  }
-  /* Zastrčený roh: list zasunutý do dvou rohových kapsiček v inkoustu období (levý horní a pravý dolní). */
-  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--roh { rotate: calc(.4deg * var(--natoceni)); }
-  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--roh::before,
-  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--roh::after {
-    content: "";
-    position: absolute;
-    width: 34px;
-    height: 34px;
-    /* Inkoust období, ne papír období: papír se v noci nemění a na tmavém listu by kapsička zmizela (1,55 : 1). */
-    background: linear-gradient(135deg, color-mix(in srgb, var(--p) 78%, var(--list)) 0 50%, transparent 50%);
-    filter: drop-shadow(1px 1px 1px rgb(60 50 40 / .3));
-  }
-  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--roh::before { top: -5px; left: -5px; }
-  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--roh::after { bottom: -5px; right: -5px; rotate: 180deg; }
+  /* Citát na listu je ústřižek papíru v tónu období (docs/plany/svety.md, pravidlo 5: žádné sponky ani špendlíky).
+     Třídu dává uchytCitaty (src/lib/listy.ts) podle pořadí citátu na stránce, takže se při načtení nemění. Platí jen
+     pro citát přímo na čistém listu kapitoly nebo v úvodu a pro samostatný citát mezi kapitolami. */
+  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--listek { background: color-mix(in srgb, var(--pp) 16%, var(--listek)); }
+  :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--listek figcaption { color: var(--ink-2); }
   /* Rukou na okraji: krátký citát opsaný tužkou (Kalam). Na notebooku v okraji vedle listu, jinak v textu
-     s linkou tužkou vlevo; bez papíru a bez pásky. */
+     s linkou tužkou vlevo; bez papíru. */
   :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--okraj {
     margin: var(--s-6) 0;
     padding: 2px 0 2px var(--s-4);

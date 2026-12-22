@@ -87,7 +87,6 @@ const okno = rozpeti(o.okno.od, o.okno.do, o.id === 8);
         <OsaUdalosti udalosti={udalosti} adresa={adresa} />
         {fm.jinde && (
           <aside class="jinde listek-paska" aria-labelledby="jinde-nadpis">
-            <span class="paska paska--mala paska--nahore" aria-hidden="true"></span>
             <p class="t-nadtitulek jinde__nad" id="jinde-nadpis">Mezitím jinde</p>
             {odstavce(fm.jinde).map((p) => <p set:html={p} />)}
           </aside>

@@ -206,7 +206,7 @@
       onpointerup={zamceno ? undefined : pusteni}
       onpointercancel={zamceno ? undefined : pusteni}
     >
-      <!-- Prověšený provázek mezi dvěma špendlíky: stejná křivka jako poloha uzlíků (proves). -->
+      <!-- Prověšený provázek mezi oběma konci: stejná křivka jako poloha uzlíků (proves). -->
       <svg class="provazek" viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0Q50 48 100 0" /></svg>
       <span class="provazek__konec provazek__konec--l" aria-hidden="true"></span>
       <span class="provazek__konec provazek__konec--r" aria-hidden="true"></span>
@@ -325,10 +325,10 @@
     {#each odstavce(blok.scena) as o, i (i)}<p class="blok__scena" data-cast="scena">{@html o}</p>{/each}
   {/if}
   <h3 class="t-h3 blok__otazka" id={`${id}-otazka`} data-cast="otazka">{@html radek(blok.otazka)}</h3>
-  <!-- Dva přišpendlené lístky: každá strana visí na špendlíku v papíru svého období. -->
+  <!-- Dva ústřižky, každá strana v tónu svého období. -->
   <div class="postoje" data-cast="moznosti">
     {#each blok.strany as s, i (i)}
-      <p class="postoj obdobi-{lide[i].obdobi}"><span class="spendlik" aria-hidden="true"></span><span class="postoj__jmeno">{nadpisy[i]}</span> {@html radek(s.postoj)}</p>
+      <p class="postoj obdobi-{lide[i].obdobi}"><span class="postoj__jmeno">{nadpisy[i]}</span> {@html radek(s.postoj)}</p>
     {/each}
   </div>
 
@@ -364,7 +364,7 @@
 </RamAktivity>
 
 <style>
-  /* Postoje: dva ležící lístky přišpendlené špendlíkem v papíru období. */
+  /* Postoje: dva ústřižky v tónu období. */
   .postoje { display: grid; gap: var(--s-5) var(--s-4); margin: var(--s-5) 0 var(--s-4); }
   @container (min-width: 460px) {
     .postoje { grid-template-columns: 1fr 1fr; }
@@ -372,8 +372,8 @@
   .postoj {
     position: relative;
     margin: 0;
-    padding: 22px var(--s-4) var(--s-3);
-    background: var(--list);
+    padding: 18px var(--s-4) var(--s-3);
+    background: color-mix(in srgb, var(--pp) 16%, var(--listek));
     box-shadow: var(--lezi);
     rotate: calc(-1deg * var(--natoceni));
     font-size: var(--fs-listek);
@@ -381,16 +381,6 @@
   }
   .postoj + .postoj { rotate: calc(.8deg * var(--natoceni)); }
   .postoj__jmeno { display: block; margin-bottom: var(--s-1); font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 600; line-height: 1.3; color: var(--p); }
-  .spendlik {
-    position: absolute;
-    top: -7px;
-    left: calc(50% - 8px);
-    width: 16px;
-    height: 16px;
-    border-radius: var(--r-plne);
-    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--pp) 55%, #fff), var(--pp) 62%);
-    box-shadow: 1px 3px 4px rgb(0 0 0 / .35);
-  }
 
   .skala { margin: 0 0 var(--s-4); padding: 0; border: 0; min-width: 0; }
   .skala__konce { display: flex; justify-content: space-between; margin-bottom: var(--s-1); font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 600; }

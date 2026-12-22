@@ -4,7 +4,7 @@ Vzhled Spojení a jeho pohyb (větev design-v2, 7. až 15. 11. 2026). Hodnoty ž
 
 ## Principy
 
-1. **Papír, inkoust a páska.** Tečkovaný papír se zrnem je stůl, na kterém leží listy, lístky a výstřižky. Co jde zmáčknout, je výřez z tužšího papíru (karton: obrys tužkou, pod hranou jeho tloušťka); co je zatlačené s obrysem inkoustu, je zvolené nebo aktivní; co leží, se čte (redesign-v4).
+1. **Papír a inkoust.** Papír se zrnem je stůl, na kterém leží listy, lístky a výstřižky. Co jde zmáčknout, je výřez z tužšího papíru (karton: obrys tužkou, pod hranou jeho tloušťka); co je zatlačené s obrysem inkoustu, je zvolené nebo aktivní; co leží, se čte (redesign-v4).
 2. **Barva říká, kde v dějinách jsem.** Každé období má inkoust a papír; rozlišení nikdy nestojí jen na barvě, vždy je u ní číslo nebo název.
 3. **Klid pro čtení, hra pro dělání.** Souvislý text leží na čistém listu, aktivita na čtverečkovaném pracovním listu (redesign-v4). Student na první pohled pozná, kde čte a kde je na tahu.
 4. **Pohyb odpovídá na čin studenta.** Nic se nehýbe samo, aby si toho všiml.
@@ -16,13 +16,13 @@ Všechno v `src/styles/tokens.css`; komponenta bere barvy, stíny, písma i dél
 
 | Skupina | Tokeny | Kdy |
 | --- | --- | --- |
-| Papír a plochy | `--papir`, `--tecka`, `--list`, `--plocha`, `--plocha-m`, `--listek` | stůl, list ke čtení, vystouplé ovládání, malé vystouplé, lístek a poznámka |
+| Papír a plochy | `--papir`, `--list`, `--plocha`, `--plocha-m`, `--listek` | stůl, list ke čtení, vystouplé ovládání, malé vystouplé, lístek a poznámka |
 | Linky | `--linka` (řádky, perforace), `--tuzka` (hranice ovládání 3 : 1) | `--linka` nikdy jako jediná hranice ovládání |
 | Inkousty | `--ink`, `--ink-2`, `--ink-3`, `--ruka`, `--na-inkoustu`, `--na-papiru` | text, perex, popisek, poznámka rukou, text na hlavním tlačítku, text na pruhu období |
-| Období | `--p-N` inkoust, `--pp-N` papír (pruh, páska, lístek pásu); třída `.obdobi-N` nastaví `--p` a `--pp` | inkoust se v noci zesvětlí, papír zůstává |
+| Období | `--p-N` inkoust, `--pp-N` papír (pruh, lístek pásu); třída `.obdobi-N` nastaví `--p` a `--pp` | inkoust se v noci zesvětlí, papír zůstává |
 | Pero studenta | `--pero` (modré, fialové, sépiové podle `data-pero` na `<html>`), `--cervena-tuzka` | co student napíše nebo zvolí; červená tužka jen v Najdi slabé místo |
 | Stíny | `--karton` (tloušťka výřezu), `--vyst`, `--vyst-m`, `--zved`, `--vtla` (zvolené: obrys inkoustu 2 px), `--vtla-mele` (drážka a pole: obrys tužkou), `--vtla-hl` (stisk), `--vyst-ink`, `--zved-ink`, `--vtla-ink`, `--mekky-ink`, `--mekky-ink-zved`, `--lezi`, `--lezi-zved`, `--lezi-tlak`, `--deska`, `--odlep`, `--lista-stin`, `--hlavicka-stin` | výřez z kartonu, zvednutý při najetí, zatlačený, ležící papír. Hranu hlavního tlačítka v barvě období skládá `global.css` z `--p` (`--hrana-p`) |
-| Tvary | `--trh` (vytržený okraj), `--paska-tvar`, `--paska-a`, `--paska-b`, `--foto` (ve dne nic, v noci lehké ztlumení; obrazy mají své barvy), `--tecky-krok`, `--zrno` (šum papíru pod tečkou), `--natoceni` | `--natoceni` násobí malá natočení papíru (Klidný režim ho dá na 0) |
+| Tvary | `--strih-1`, `--strih-2` (střižená hrana), `--foto` (ve dne nic, v noci lehké ztlumení; obrazy mají své barvy), `--zrno` (šum papíru), `--natoceni` | `--natoceni` násobí malá natočení papíru (Klidný režim ho dá na 0) |
 | Písma | `--font-titul` Fraunces (nadpisy h1 až h3, titul, jméno na listu; redesign-v4), `--font-serif` Newsreader (čtení), `--font-sans` Instrument Sans (ovládání, popisky), `--font-ruka` Kalam (poznámky, pruh se jménem, studentova ruka) | všechna lokálně (`Pisma.astro`) |
 | Stupnice | `--fs-display` (titul Domů), `--fs-jmeno`, `--fs-h1` až `--fs-h3`, `--fs-titulek` (karta, lístek, 20–24), `--fs-citat`, `--fs-perex`, `--fs-text`, `--fs-listek` (text lístku a zpětné vazby, 17–19), `--fs-maly` 16, `--fs-drobny` 14, `--fs-ruka-l`, `--fs-ruka`, `--fs-ovladani-l` 17, `--fs-ovladani` 16, `--fs-popisek`, `--fs-nadtitulek` (prostrkání `.1em`) (s `--lh-*`, `--ls-*`); třídy `.t-display`, `.t-titulek`, `.t-listek`, `.t-maly`, `.t-drobny` | plynule mezi 390 a 1440 px; `--meritko` zvětší vše (promítání 1,5). Komponenta nebere velikost v pixelech, ale stupeň (redesign-v4) |
 | Světy dob | `--pole`, `--na`, `--na2`, `--kus`, `--nakus`, `--pas`, `--napas`, `--orn` (třída `.svet-N` nebo `data-svet` na `<html>`), tečky `--t-1` až `--t-3` | plné pole doby, text na něm, tlačítko, pás s ornamentem; `src/styles/svety.css`, pravidla v `docs/plany/svety.md`. Pod polem je neutrální list s jemným zrnem |
@@ -41,23 +41,23 @@ Přezdívky starých jmen (`--paper`, `--surface`, `--pc*`, `--period-N`, tinty 
 
 Schválené 7. 11. 2026 ze tří směrů na plátně:
 
-- **Z A (Cestovní deník):** tečkovaný papír, fotka a citát přilepené páskou v barvě období, razítko, cesty jako lístky s pahýlem, otázky vtlačené do papíru, pojem s poznámkou na okraji, zakroužkovaná vtlačená možnost a linkované pole; písma.
+- **Z A (Cestovní deník):** papír, fotka a citát jako ústřižky, razítko, cesty jako lístky s pahýlem, otázky vtlačené do papíru, pojem s poznámkou na okraji, zakroužkovaná vtlačená možnost a linkované pole; písma.
 - **Z B:** záhlaví (aktivní vstup a hledání vtlačené, Můj deník vystouplý) a Proč kalich (ikona ve vtlačeném kolečku).
 - **Z C:** jméno na vytrženém listu a pod ním pruh papíru v barvě období s větou o člověku (titulek s pruhem).
 
 **Titulky** (redesign-v4): `.titulek` se tiskne přímo na papír stolu bez vytrženého listu, `.titulek-pruh` se přelepí pod něj.
 
-**Hlavní třídy** (`global.css`): `.cisty-list` (souvislý text na listu), `.listek-paska` (lístek zpětné vazby s páskou), `.paska` s `--nahore`, `--vlevo`, `--vpravo`, `--mala`, `.vystouple` a `.vystouple--m` (vrstvy stínu najetí a stisku), `.lezi-odkaz` (ležící karta, která se po najetí zvedne), `.titulek` a `.titulek-pruh` (jméno na listu a pruh), `.rozlozit` (lístek se rozloží), `.blok` a `.blok__*` (rám aktivity). Deska s fotkou je `ui/Deska.astro`, razítko člověka `ui/RazitkoCloveka.astro`.
+**Hlavní třídy** (`global.css`): `.cisty-list` (souvislý text na listu), `.listek-paska` (lístek zpětné vazby), `.vystouple` a `.vystouple--m` (vrstvy stínu najetí a stisku), `.lezi-odkaz` (ležící karta, která se po najetí zvedne), `.titulek` a `.titulek-pruh` (jméno na listu a pruh), `.rozlozit` (lístek se rozloží), `.blok` a `.blok__*` (rám aktivity). Deska s fotkou je `ui/Deska.astro`, razítko člověka `ui/RazitkoCloveka.astro`.
 
-**Den** (redesign-v4): teplejší krémový papír `#EEE8DA`, list `#FCF9F1`, pod tečkou zrno a světlo lampy (`--zrno`, `--svetlo`).
+**Den** (redesign-v4): teplejší krémový papír `#EEE8DA`, list `#FCF9F1`, na něm zrno (`--zrno`).
 
-**Noc** (`data-theme="dark"` nebo nastavení systému): papír `#1D1B18`, list o stupeň světlejší, pruh a páska stejný papír období, fotka ztlumená. Tisk: bílý papír bez teček a stínů.
+**Noc** (`data-theme="dark"` nebo nastavení systému): papír `#1D1B18`, list o stupeň světlejší, pruh stejný papír období, fotka ztlumená. Tisk: bílý papír bez zrna a stínů.
 
 ### Pravidlo střídmosti
 
 Papír je kulisa, ne obsah.
 
-- **Na obrazovce nejvýš jedna ozdoba, která nic nenese, a nejvýš jedna páska.** Další papír drží sponka (`--sponka`), špendlík, ohyb, nebo prostě leží (revize R: Výprava v Mapě a čase bez pásky, druhý lístek „na začátek“ na Domů se sponkou, kapitoly deníku s ohybem dole, páska v deníku jen u Návratu, první kapitola profilu pod deskou bez pásky).
+- **Na obrazovce nejvýš jedna ozdoba, která nic nenese.** Pásky, sponky a špendlíky atlas od prosince 2026 nemá: papír prostě leží, drží ho střižená hrana a stín (`docs/plany/svety.md`, pravidlo 5).
 - **Text delší než dvě věty se nenatáčí.** Natočení je jen u lístků, karet a desek, vždy přes `calc(Xdeg * var(--natoceni))`.
 - **Rukou (Kalam) nic delšího než poznámka.** Zpětná vazba, citát a vysvětlení pojmu na stránce jsou tiskem; v Klidném režimu i poznámka na okraji.
 - **Nový předmět se staví z tokenů, které už jsou,** a má klidový stav pro omezený pohyb.
@@ -90,21 +90,21 @@ Každé ovládání má hranici 3 : 1 i bez stínu (obrys `--tuzka`, zvolené ob
 | --- | --- | --- |
 | `--d-stisk` | 120 ms, `--k-stisk` | najetí, stisk, vtlačení, zvednutí karty |
 | `--d-bod` | 180 ms | body lidí v Mapě a čase |
-| `--d-listek` | 240 ms, `--k-papir` (razítko a páska `--k-dopad`) | lístek zpětné vazby a pojmu, razítko, páska, krátký přechod |
+| `--d-listek` | 240 ms, `--k-papir` (razítko `--k-dopad`) | lístek zpětné vazby a pojmu, razítko, krátký přechod |
 | `--d-odkryti` | 280 ms | Odkryj |
 | `--d-tah` | 300 ms | tužka dokreslí kroužek |
 | `--d-presun` | 320 ms | karta do koše, mince po škále, Dva životy |
 | `--d-list` | 400 ms, `--k-list` | posun listu mezi kroky cesty, let fotky na desku |
 | `--d-otoceni` | 900 ms | otočení listu mezi stránkami |
-| `--d-prichod`, `--z-prichod` | 420 ms, krok 80 ms | příchod na profil: titulek, pruh, pásky po sobě |
+| `--d-prichod`, `--z-prichod` | 420 ms, krok 80 ms | příchod na profil: titulek a pruh po sobě |
 | `--z-karta` | krok 40 ms | rozdání karet po jedné (herna: `.rozdat` s `--i`) |
 | `--d-kamera` | 600 ms | kamera Mapy a času |
 
-Křivky: `--k-stisk` (stav prvku), `--k-papir` (papír se pokládá, nikdy nepřestřelí), `--k-list` (celý list a kamera), `--k-dopad` (razítko a páska dopadnou bez odskoku).
+Křivky: `--k-stisk` (stav prvku), `--k-papir` (papír se pokládá, nikdy nepřestřelí), `--k-list` (celý list a kamera), `--k-dopad` (razítko dopadne bez odskoku).
 
 ### Pravidla
 
-- **Kdy ano:** po činu studenta (stisk, volba, odkrytí, pojem, další krok, posun roku); jednou při příchodu na stránku s titulkem s pruhem nebo deskou s páskou; v kresbách, které pohyb mají v sobě.
+- **Kdy ano:** po činu studenta (stisk, volba, odkrytí, pojem, další krok, posun roku); jednou při příchodu na stránku s titulkem s pruhem nebo deskou; v kresbách, které pohyb mají v sobě.
 - **Kdy ne:** oddíly při posouvání nevyjíždějí, nic nebliká a neodskakuje. Pohyb nikdy neschovává obsah: text je čitelný i uprostřed přechodu.
 - **Jen `transform` a `opacity`;** výjimka je tah tužky (`stroke-dashoffset` v malém SVG).
 - **Omezený pohyb** (`prefers-reduced-motion`): délky v `tokens.css` jsou 0 a `global.css` zkrátí každý přechod na 0,01 ms. Klidový stav je konec pohybu, ne začátek: kroužek celý, lístek rozložený, nová stránka hned. Kresby stojí a text pod nimi říká totéž. Co má být skryté jen do připravení, skrývej přes `display`, ne `visibility`.
@@ -119,7 +119,7 @@ Křivky: `--k-stisk` (stav prvku), `--k-papir` (papír se pokládá, nikdy nepř
 | `krok-dal`, `krok-zpet` | sousední kroky téže cesty (`typPrechoduKroku`) | list se posune doleva nebo doprava (`--d-list`) |
 | `kratky` | pojistka plynulosti nebo Klidný režim | stará stránka jen zmizí nad novou (`--d-listek`, jen průhlednost) |
 
-Hlavička a spodní lišta stojí. **Příchod na profil** (titulek, pruh, pásky) jen při nové návštěvě, ne po Zpět; **let fotky** z karty na desku nastaví `view-transition-name` jen na kliknuté kartě a cílové desce. Firefox přechody mezi dokumenty nemá: stránka se přepne bez animace a nic nechybí.
+Hlavička a spodní lišta stojí. **Příchod na profil** (titulek, pruh) jen při nové návštěvě, ne po Zpět; **let fotky** z karty na desku nastaví `view-transition-name` jen na kliknuté kartě a cílové desce. Firefox přechody mezi dokumenty nemá: stránka se přepne bez animace a nic nechybí.
 
 ### Pojistka plynulosti
 
@@ -130,7 +130,7 @@ Hlavička a spodní lišta stojí. **Příchod na profil** (titulek, pruh, pásk
 Přepínač v záhlaví (`src/components/rozvrzeni/KlidnyRezim.astro`, ikona `klid`; bod 12 Vizuálních zlepšení) pro čtenáře, kterým zdobení ztěžuje čtení. Stav je v `localStorage` (`atlas-klidny` = `1`); atribut `data-klidny` na `<html>` nastaví první skript v hlavičce ještě před vykreslením, takže nic neproblikne. Zapnutý dá:
 
 - **krátké přechody** i bez nastavení systému: každý příchod typ `kratky` (i mezi kroky cesty), bez příchodu na profil a bez letu fotky;
-- **čistý papír:** `--tecka: transparent` a `--natoceni: 0` (`:root[data-klidny][data-klidny]`, dvojitý atribut drží váhu nad nočním režimem);
+- **čistý papír:** `--natoceni: 0` (`:root[data-klidny][data-klidny]`, dvojitý atribut drží váhu nad nočním režimem);
 - **poznámky pojmů na okraji tiskem** (Newsreader 16 px, `ui/Pojem.astro`); přepnutí rozmístí poznámky znovu (`resize`).
 
 Kresby s pohybem a pohyb bloků po činu studenta zůstávají; výjimka je herní pohyb (rozdání, otočení kartičky, otisk „sedí“), který stojí na konci stejně jako při omezeném pohybu. Ovládá se klávesnicí (tlačítko s `aria-pressed`). Test `tests/e2e/klidny-rezim.spec.ts` (390 a 1440 px, den a noc, axe, bez probliknutí, krátký přechod, poznámky tiskem).
@@ -151,7 +151,7 @@ Kresby s pohybem a pohyb bloků po činu studenta zůstávají; výjimka je hern
 
 Blok se do MDX vkládá jedním řádkem z `src/components/bloky/index.ts`; obsah Volby, Roztřiď, Změň jednu věc, Spor, Slož argument a her herny (Seřaď na ose, Kdo to řekl?, Tipni si, Kde to bylo?, Doplň citát, Páry, Pravý, nebo podvržený?, Najdi slabé místo, Kdo by to řekl?) je v YAML (`src/content/bloky/<id>.yaml`, schéma `src/lib/bloky-schema.ts`), Příběh, Odkryj a Kdo žil dřív? se píšou v MDX. Jak blok psát, drží skill `atlas-cesta`; jak ho stavět, `atlas-komponenta`. Všechny bloky a kresby jsou pohromadě v dílně `/dilna/bloky/`, všechny prvky ve všech stavech ve vzorníku `/dilna/vzornik/` (redesign-v4).
 
-- **Rám aktivity** (`ostrovy/RamAktivity.svelte`, bez stavu `bloky/RamAktivity.astro`): samostatný blok je čtverečkovaný pracovní list se štítkem rodiny aktivit v papíru období přes horní hranu a perforací nad patou (redesign-v4, R7); blok uvnitř jiného papíru je pole se čtyřmi rohovými značkami; hlava (nadtitulek z dat, tečka období, název, razítka lidí), zadání (`.blok__scena`, `.blok__otazka`), plocha, zpětná vazba jako lístek s páskou (snippet `vazba`), pata (`Začít znovu` vlevo, hlavní čin vpravo; snippety `hlavni`, `znovu`). Props `id`, `obdobi`, `nadtitulek`, `nazev`, `lide`, `labelledby`, `ulozeno`, `cerstve`, `bind:vazbaPrvek`. Nová hra je jen vnitřek plochy; kořen má třídu `.blok`.
+- **Rám aktivity** (`ostrovy/RamAktivity.svelte`, bez stavu `bloky/RamAktivity.astro`): samostatný blok je čtverečkovaný pracovní list se štítkem rodiny aktivit v papíru období přes horní hranu a perforací nad patou (redesign-v4, R7); blok uvnitř jiného papíru je pole se čtyřmi rohovými značkami; hlava (nadtitulek z dat, tečka období, název, razítka lidí), zadání (`.blok__scena`, `.blok__otazka`), plocha, zpětná vazba jako lístek (snippet `vazba`), pata (`Začít znovu` vlevo, hlavní čin vpravo; snippety `hlavni`, `znovu`). Props `id`, `obdobi`, `nadtitulek`, `nazev`, `lide`, `labelledby`, `ulozeno`, `cerstve`, `bind:vazbaPrvek`. Nová hra je jen vnitřek plochy; kořen má třídu `.blok`.
 - **Studentova ruka:** jediné místo pro Kalam; pole `.blok__pole` a zvolené `.blok__ruka` jsou Kalamem v barvě `--pero`; pero se vybírá jednou (`VolbaPera.svelte`).
 - **Co se ukládá:** vše jen v prohlížeči, záznam `atlas-denik` verze 1 (`src/lib/denik.ts`): zápisy do Mých odpovědí, stav bloků, aktivita, postup cest, čtení profilů, hodiny, výzvy a týdny. Při promítání hodiny pracuje deník promítání v `sessionStorage`. Bez `localStorage` bloky fungují do zavření stránky.
 - **Herní pohyb** (`global.css` › Herní pohyb, herna-v1): `.rozdat` (karta přiletí z balíčku, zpoždění `--i` × `--z-karta`), `.otocna` s `.otocna__vnitrek`, `.otocna__lic`, `.otocna__rub` a stavem `.otocena` (otočení `--d-list`, `--k-list`), `.herni-otisk` s `.otisk` (kulaté razítko „sedí“ v inkoustu období, dopad `--d-listek`, `--k-dopad`). Jen po činu studenta; při omezeném pohybu i v Klidném režimu stav hned na konci.
@@ -191,7 +191,7 @@ Jen co komponenta dělá a kde je; props a ukázka použití jsou v úvodním ko
 | Oblast | Soubory | Co |
 | --- | --- | --- |
 | Rám webu | `rozvrzeni/Hlavicka.astro`, `SpodniLista.astro`, `Drobecky.astro`, `KlidnyRezim.astro`, `PrepinacRezimu.astro`, `ListaHodiny.astro`, `Pisma.astro`; `layouts/Zakladni.astro` | hlavička, lišty, přepínače, písma, skripty v hlavičce (režim, klid, pero, hodina, přechody) |
-| Papír a znaky | `ui/Deska.astro`, `ui/Citat.astro`, `ui/Nuzky.svelte`, `ui/RazitkoCloveka.astro` (`.svelte` pro ostrovy), `ui/Pojem.astro`, `ui/Ikona.astro`, `ui/Tlacitko.astro`, `ui/GrafKrivek.astro`, `ui/RadekPomoci.astro` | deska s fotkou a páskami (`<Deska osoba={o} osobni />`), citát z dat (`<Citat id="…" kompaktni />`), razítko, pojem s poznámkou (`<Pojem id="…">slovo</Pojem>`), ikony ze spritů |
+| Papír a znaky | `ui/Deska.astro`, `ui/Citat.astro`, `ui/Nuzky.svelte`, `ui/RazitkoCloveka.astro` (`.svelte` pro ostrovy), `ui/Pojem.astro`, `ui/Ikona.astro`, `ui/Tlacitko.astro`, `ui/GrafKrivek.astro`, `ui/RadekPomoci.astro` | deska s fotkou (`<Deska osoba={o} osobni />`), citát z dat (`<Citat id="…" kompaktni />`), razítko, pojem s poznámkou (`<Pojem id="…">slovo</Pojem>`), ikony ze spritů |
 | Domů | `domu/UvodSvetu.astro`, `domu/Doby.astro` (data `src/lib/svety.ts`) | úvod se světem doby a mozaika dob |
 | Bloky do MDX | `bloky/*.astro` (index `bloky/index.ts`) | `<Volba id="…" />`, `<Dialog id="…" />`, `<Odkryj id="…" otazka="…" tlacitko="…">`, `<Pribeh id="…" osoba="…" nadtitulek="…" titulek="…" popisek="…">`, `<Spor id="…" />`, `<Roztrid id="…" />`, `<ZmenJednuVec id="…" />`, `<SlozArgument id="…" />`, `<SeradNaOse id="…" />`, `<KdoToRekl id="…" />`, `<TipniSi id="…" />`, `<KdeToBylo id="…" />`, `<DoplnCitat id="…" />`, `<Pary id="…" />`, `<PravyNeboPodvrzeny id="…" />`, `<NajdiSlabeMisto id="…" />`, `<KdoByToRekl id="…" />`, `<Video id="…" />`, `<Uryvek id="…" />`, `<Clanek id="…" />`, `<KdoZilDriv a="…" b="…" />`, `<Strany blok="…">`, `<ZaverCesty id="…" otazka="…" />` a kresby (`<Jeskyne />`, `<Lod />`, `<TretiCara />`, `<Retez />`, `<Britva />`…) |
 | Ostrovy (Svelte) | `ostrovy/*.svelte` | stav bloků, kresby, deník, hledání (Pagefind), Pokračuj, první názor a Změnil se na stránce otázky, osa hlasů, Dva životy, Tvoje antika a Tvoje středověk (`TvojeObdobi.svelte`, šablona `denik/StrankaObdobiDeniku.astro`, texty `TVOJE_OBDOBI` v `src/lib/tvoje-obdobi.ts`), Co ti zůstalo? (`CoTiZustalo.svelte`, kvíz z dat, logika `src/lib/herna/zustalo.ts`), týden |

@@ -26,11 +26,11 @@
 :root[data-svet='0'] :is(.hlavicka, .cesta-hlavicka) { background-image: var(--zrno); }
 :root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .drobecky { background: var(--zrno-pole) var(--pole); box-shadow: 0 0 0 100vmax var(--pole); clip-path: inset(0 -100vmax -1px); color: var(--na2); }
 :root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .drobecky a { color: inherit; }
-:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) :is(.hlavicka-stranky, .pole-hlava, .krok__hlava, .cesta__hlava, .osobnost__titulek, .cesta-hlavicka) {
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) :is(.hlavicka-stranky, .pole-hlava, .krok__hlava, .cesta__hlava, .osobnost__titulek, .dvojice__pole, .cesta-hlavicka) {
   --ink: var(--na); --ink-2: var(--na2); --ink-3: var(--na2); --p: var(--na); --tuzka: var(--na2); --ruka: var(--na2); color: var(--na);
 }
-:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) :is(.hlavicka-stranky, .pole-hlava, .krok__hlava, .cesta__hlava, .osobnost__hlavicka, .medailonek__uvod) { position: relative; isolation: isolate; }
-:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) :is(.hlavicka-stranky, .pole-hlava, .krok__hlava, .cesta__hlava, .osobnost__hlavicka, .medailonek__uvod)::before {
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) :is(.hlavicka-stranky, .pole-hlava, .krok__hlava, .cesta__hlava, .osobnost__hlavicka, .dvojice__pole, .medailonek__uvod) { position: relative; isolation: isolate; }
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) :is(.hlavicka-stranky, .pole-hlava, .krok__hlava, .cesta__hlava, .osobnost__hlavicka, .dvojice__pole, .medailonek__uvod)::before {
   content: ""; position: absolute; z-index: -2; top: -1px; bottom: 0; left: calc(50% - 50vw); width: 100vw;
   background: var(--zrno-pole) var(--pole); clip-path: var(--strih-pole); pointer-events: none;
 }
@@ -136,6 +136,7 @@
 :root[data-svet] .okraj .okraj__zalozka[aria-current] { background: var(--ink); color: var(--na-inkoustu); }
 /* Krok a přehled cesty. Přehled na notebooku: pole pod názvem i úvodem, jízdní řád vpravo přes něj visí na list. */
 :root[data-svet] .cesta__hlava { padding-bottom: var(--s-6); }
+@media (max-width: 1099px) { :root[data-svet] .cesta__obalka > .uvod { padding-top: var(--s-4); } }
 @media (min-width: 1100px) {
   :root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .cesta__hlava { position: static; isolation: auto; }
   :root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .cesta__obalka { position: relative; isolation: isolate; }

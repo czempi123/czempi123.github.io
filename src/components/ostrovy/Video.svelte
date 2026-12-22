@@ -296,7 +296,6 @@
 {/snippet}
 
 <section class="video obdobi-{blok.obdobi}" {id} aria-labelledby="{id}-nazev">
-  <span class="paska paska--mala video__paska" aria-hidden="true"></span>
   <header class="video__hlava">
     {#if blok.nadtitulek}<p class="t-nadtitulek video__nadtitulek">{nezlomitelne(blok.nadtitulek)}</p>{/if}
     <h3 class="t-h3 video__nazev" id="{id}-nazev">{@html radek(blok.nazev)}</h3>
@@ -397,7 +396,6 @@
   @media (min-width: 700px) {
     .video { padding: 30px var(--s-4) var(--s-4); }
   }
-  .video__paska { top: -11px; left: calc(50% - 45px); rotate: calc(-2deg * var(--natoceni)); }
   .video__hlava { margin: 0 0 var(--s-3); }
   .video__nadtitulek { margin: 0 0 var(--s-1); color: var(--p, var(--ink)); }
   .video__nazev { margin: 0; }
@@ -520,7 +518,7 @@
   /* Tisk: žádný přehrávač ani tlačítka; náhled a přepis odemčených částí. */
   @media print {
     .video { box-shadow: none; }
-    .video__prehravac, .video__play, .video__spustit-radek, .video__znovu, .video__upravit, .video__ulozeno, .video__paska { display: none !important; }
+    .video__prehravac, .video__play, .video__spustit-radek, .video__znovu, .video__upravit, .video__ulozeno { display: none !important; }
     .video__slovy::details-content { content-visibility: visible; }
     .video__slovy summary { text-decoration: none; }
   }

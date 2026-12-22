@@ -151,7 +151,6 @@
           <div class="navrat__blok" tabindex="-1" bind:this={obalNavratu}><Navrat navrat={nabidka} /></div>
         {:else}
           <div class="nabidka listek-paska obdobi-{nabidka.blok.obdobi}">
-            <span class="paska paska--mala paska--nahore" aria-hidden="true"></span>
             <p class="nabidka__kde">návrat ke cestě <span class="nabidka__cesta">{nabidka.nazevCesty}</span></p>
             <p class="nabidka__text">Tuhle cestu máš za sebou. {SLOVA_ZAVERU[nabidka.zaver ?? 'pravidlo'].nabidka}</p>
             <div class="blok__akce">
@@ -307,7 +306,6 @@
         {#each denik.vyzvy as v (v.id)}
           {@const t = tydenVyzvy(v.id)}
           <li class="vyzva">
-            <span class="paska paska--mala paska--nahore" aria-hidden="true"></span>
             <p class="t-popisek">přijato {datum(v.prijato)}</p>
             <p class="otazka"><a href={v.odkaz}>{v.nazev}</a></p>
             {#if t}

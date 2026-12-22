@@ -21,6 +21,15 @@ export const VYSTRIZKY: Record<string, { soubor: string; sirka: number; vyska: n
   'herakleitos-aic': { soubor: 'vystrizky/herakleitos.webp', sirka: 1277, vyska: 1080 },
   'boethius-filozofie-bsb': { soubor: 'vystrizky/boethius.webp', sirka: 708, vyska: 1003 },
   'averroes-liber-de-herbis': { soubor: 'vystrizky/averroes.webp', sirka: 546, vyska: 856 },
+  'hildegarda-scivias': { soubor: 'vystrizky/hildegarda.webp', sirka: 458, vyska: 1030 },
+  'abelard-heloisa-ruze': { soubor: 'vystrizky/abelard-heloisa.webp', sirka: 725, vyska: 798 },
+  'hus-jensky-kodex': { soubor: 'vystrizky/hus.webp', sirka: 680, vyska: 1087 },
+};
+
+/** Lidé ze společného obrazu na své kartě v Lidech a směrech: id osoby → její polovina výstřižku. */
+export const VYSTRIZKY_OSOB: Record<string, { soubor: string; sirka: number; vyska: number }> = {
+  abelard: { soubor: 'vystrizky/abelard.webp', sirka: 216, vyska: 492 },
+  heloisa: { soubor: 'vystrizky/heloisa.webp', sirka: 286, vyska: 538 },
 };
 
 export interface SvetDoby {

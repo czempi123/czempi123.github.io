@@ -2,7 +2,7 @@
 // a místo pro rozvinutý lísteček.
 import { describe, expect, it } from 'vitest';
 import {
-  MEZE_PRIBLIZENI, dostanDoVolna, mistoKRozvinuti, omezKameru, pribliz, rozmistiKraje, rozvinListek, vychoziPohled, type Kamera, type Volno,
+  MEZE_PRIBLIZENI, dostanDoVolna, mistoKRozvinuti, omezKameru, pohledNaZivot, pribliz, rozmistiKraje, rozvinListek, vychoziPohled, type Kamera, type Volno,
 } from '../../src/lib/mapa-kamera';
 import type { Obdelnik } from '../../src/lib/mapa-listky';
 
@@ -26,6 +26,23 @@ describe('kamera', () => {
     const [x, y] = naPlose(bod, pribliz(k, 1.6, 300, 200));
     expect(x).toBeCloseTo(300, 6);
     expect(y).toBeCloseTo(200, 6);
+  });
+
+  it('nahloučený život člověka mapa přiblíží a rozloží, rozlehlý a jediné místo nechá být', () => {
+    const doma = vychoziPohled(podklad, volno, false).s;
+    const hus: [number, number][] = [[520, 200], [524, 188], [470, 214]];
+    const k = pohledNaZivot(hus, podklad, volno, false)!;
+    expect(k.s).toBeGreaterThan(doma * 3);
+    expect(k.s).toBeLessThanOrEqual(doma * 4.5 + 1e-6);
+    for (const b of hus) {
+      const [x, y] = naPlose(b, k);
+      expect(x).toBeGreaterThan(volno.w * 0.15);
+      expect(x).toBeLessThan(volno.w * 0.85);
+      expect(y).toBeGreaterThan(volno.h * 0.15);
+      expect(y).toBeLessThan(volno.h * 0.85);
+    }
+    expect(pohledNaZivot([[100, 300], [700, 320]], podklad, volno, false)).toBeUndefined();
+    expect(pohledNaZivot([[500, 300]], podklad, volno, false)).toBeUndefined();
   });
 
   it('kamera drží meze přiblížení a volná část nikdy nevyjede z podkladu s rezervou', () => {

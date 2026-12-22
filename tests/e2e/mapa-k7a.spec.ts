@@ -147,7 +147,6 @@ test('lísteček jde klávesnicí: Enter rozvine, Esc zavře a vrátí fokus; ka
   await expect(page.locator('#karta-jmeno')).toBeVisible();
   const karta = page.locator('article.karta');
   await expect(karta).toHaveClass(/papirovy-list/);
-  await expect(karta.locator('.paska')).toHaveCount(1);
   await expect(karta.locator('.razitko-cloveka')).toHaveCount(1);
   // Rozvinutý lísteček zavře Esc a fokus se vrátí na jeho hlavu.
   await page.locator('[data-listek="athenes"] .listek__hlava').focus();

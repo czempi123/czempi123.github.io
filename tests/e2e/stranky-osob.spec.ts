@@ -17,7 +17,6 @@ test('hlavička profilu: jméno na listu, pointa na pruhu, razítko místa, desk
   await expect(page.locator('.osobnost__hlavicka .razitko-mista')).toContainText('Athény');
   await expect(page.locator('.osobnost__hlavicka .razitko-mista').getByRole('link')).toHaveText(/období 1/);
   const deska = page.locator('#deska-osoby');
-  await expect(deska.locator('.paska')).toHaveCount(2);
   // Obraz má ve dne své barvy, v noci je jen lehce ztlumený (docs/plany/svety.md).
   const filtr = () => deska.locator('.deska__plocha').evaluate((e) => getComputedStyle(e).filter);
   await page.emulateMedia({ colorScheme: 'light' });
@@ -238,9 +237,8 @@ test('čistý list: souvislý text kapitoly na listu s jednou páskou, aktivity 
   expect(n).toBe(5);
   for (let i = 0; i < n; i++) {
     const k = kapitoly.nth(i);
-    // Nadpis a první text leží na prvním listu; páska jen na něm, pokračovací list za aktivitou ji nemá.
+    // Nadpis a první text leží na prvním listu.
     await expect(k.locator('.cisty-list').first().locator('h2')).toHaveCount(1);
-    await expect(k.locator('.cisty-list > .paska')).toHaveCount(1);
     // Odstavce kapitoly jsou všechny na listu; bloky a ostrovy ne.
     expect(await k.evaluate((e) => [...e.querySelectorAll('.ctenarsky > p')].length)).toBe(0);
     expect(await k.locator('.cisty-list :is(.blok, astro-island, .kresba)').count()).toBe(0);
@@ -255,7 +253,7 @@ test('čistý list: souvislý text kapitoly na listu s jednou páskou, aktivity 
     return p.textContent!.length / Math.max(1, radku);
   });
   expect(await znaku()).toBeLessThanOrEqual(80);
-  // Telefon: list skoro po okraj obrazovky, kolem 8 px teček, a řádek do 45 znaků.
+  // Telefon: list skoro po okraj obrazovky, kolem 8 px stránky, a řádek do 45 znaků.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/osobnost/sokrates/');
   const r = (await page.locator('#delfy .cisty-list').first().boundingBox())!;
@@ -263,25 +261,19 @@ test('čistý list: souvislý text kapitoly na listu s jednou páskou, aktivity 
   expect(Math.round(390 - r.x - r.width)).toBe(8);
   expect(await znaku()).toBeLessThanOrEqual(45);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  // Medailonek: kdo a proč na listu bez pásky (vedle desky se dvěma páskami; odpověď 5 po K3 dodatku).
+  // Medailonek: kdo a proč na katalogovém listu.
   await page.goto('/osobnost/anaximandros/');
   await expect(page.locator('.katalog .jadro')).toHaveCount(1);
-  await expect(page.locator('.jadro-list > .paska')).toHaveCount(0);
 });
 
-test('vlepené věci se nelepí stejně: uchycení citátů podle pořadí, páska jen na listu (K3 dodatek, bod 7)', async ({ page }) => {
+test('citáty na listech: ústřižek, nebo okraj podle pořadí (K3 dodatek, bod 7)', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/osobnost/sokrates/');
-  const tridy = await page.locator('.obsah figure.citat:not(.citat--kompaktni)').evaluateAll((e) => e.map((x) => x.className.match(/citat--(sponka|spendlik|roh|okraj)/)?.[1]));
-  expect(tridy).toEqual(['sponka', 'spendlik', 'roh', 'okraj', 'sponka', 'spendlik']);
+  const tridy = await page.locator('.obsah figure.citat:not(.citat--kompaktni)').evaluateAll((e) => e.map((x) => x.className.match(/citat--(listek|okraj)/)?.[1]));
+  expect(tridy).toEqual(['listek', 'listek', 'listek', 'okraj', 'listek', 'listek']);
   // Po načtení znovu stejně (pořadí, ne náhoda).
   await page.reload();
-  expect(await page.locator('.obsah figure.citat:not(.citat--kompaktni)').evaluateAll((e) => e.map((x) => x.className.match(/citat--(sponka|spendlik|roh|okraj)/)?.[1]))).toEqual(tridy);
-  // Citát na stránce osoby nemá vlastní pásku; uchycení kreslí ::before.
-  for (const f of await page.locator('.obsah > .ctenarsky > .citat, .cisty-list > .citat').all()) {
-    expect(await f.locator('.paska').evaluate((e) => getComputedStyle(e).display)).toBe('none');
-  }
-  expect(await page.locator('.citat--sponka').first().evaluate((e) => getComputedStyle(e, '::before').maskImage)).toContain('svg');
+  expect(await page.locator('.obsah figure.citat:not(.citat--kompaktni)').evaluateAll((e) => e.map((x) => x.className.match(/citat--(listek|okraj)/)?.[1]))).toEqual(tridy);
   // Poznámka na okraji: tiskem a bez papíru, rukou píše jen student; na notebooku vedle listu (vpravo stojí Mapa při čtení, citát je proto vlevo),
   // na telefonu v textu.
   const okraj = page.locator('.cisty-list > .citat--okraj').first();
@@ -294,9 +286,6 @@ test('vlepené věci se nelepí stejně: uchycení citátů podle pořadí, pás
   const o2 = (await okraj.boundingBox())!;
   expect(o2.x).toBeGreaterThanOrEqual(l2.x);
   expect(o2.x + o2.width).toBeLessThanOrEqual(l2.x + l2.width + 1);
-  // Na stránce osoby je viditelná páska jen u listů a desky, ne u citátu.
-  const pasky = await page.locator('.obsah .paska').evaluateAll((e) => e.filter((x) => getComputedStyle(x).display !== 'none').map((x) => x.parentElement!.className));
-  for (const rodic of pasky) expect(rodic).toMatch(/cisty-list|papirovy-list|zkus|listek/);
 });
 
 test('obraz ke kapitole: vybledlé razítko předmětu jen tam, kde ho kapitola má (K3 dodatek a K7b, bod 9)', async ({ page }) => {

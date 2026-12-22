@@ -1,5 +1,5 @@
-/* Základní styly Atlasu myšlení: tečkovaný papír, patková typografie, fokus jen z klávesnice.
-   Od K1 větve design-v2 i prvky papíru (list, páska, razítka, titulek s pruhem, lístek s páskou),
+/* Základní styly Atlasu myšlení: papír, patková typografie, fokus jen z klávesnice.
+   Od K1 větve design-v2 i prvky papíru (list, razítka, titulek s pruhem, lístek zpětné vazby),
    vrstvy stínu pro najetí a stisk a pravidla pohybu; viz oddíl Papír níž a docs/archiv/plany/design-v2.md › Po K1. */
 
 *,
@@ -34,13 +34,10 @@ html[data-obsah-js] { scroll-padding-top: calc(var(--hlavicka) + var(--hodina) +
 body {
   margin: 0;
   min-height: 100vh;
-  /* Tečkovaný papír jen v CSS: tečka 1,1 px po 22 px (na telefonu 20 px). */
   background-color: var(--papir);
-  /* Redesign-v4: pod tečkou zrno papíru (SVG šum, stejný ve dne i v noci, tisk ho nemá). */
-  background-image: radial-gradient(circle at 1px 1px, var(--tecka) 1.1px, transparent 1.4px), var(--zrno), var(--svetlo);
-  /* Světlo lampy leží jen nahoře stránky (ne pevně k oknu): pevné pozadí zdražuje každé překreslení a otočení listu. */
-  background-size: var(--tecky-krok) var(--tecky-krok), 240px 240px, 100% 100vh;
-  background-repeat: repeat, repeat, no-repeat;
+  /* Zrno papíru (SVG šum, stejný ve dne i v noci, tisk ho nemá). */
+  background-image: var(--zrno);
+  background-size: 240px 240px;
   color: var(--ink);
   font-family: var(--font-serif);
   font-size: var(--fs-text);
@@ -146,7 +143,7 @@ em, i { font-style: italic; }
 .preskocit:focus { top: var(--s-2); }
 
 /* Barva období pro podstrom: třída .obdobi-N nastaví inkoust --p, papír --pp a text na papíru --na-pp.
-   Bez třídy (velká otázka, deník) je pruh i páska v inkoustu. */
+   Bez třídy (velká otázka, deník) je pruh v inkoustu. */
 :root { --p: var(--ink); --pp: var(--ink); --na-pp: var(--na-inkoustu); }
 .bez-obdobi { --p: var(--ink); --pp: var(--ink); --na-pp: var(--na-inkoustu); }
 .obdobi-1 { --p: var(--p-1); --pp: var(--pp-1); --na-pp: var(--na-papiru); }
@@ -172,9 +169,9 @@ em, i { font-style: italic; }
 }
 
 /* ─── Rám aktivity (design-v2, K4a; plátno Herna.dc.html › Rám aktivity, docs/design.md › Bloky a aktivity) ────
-   Každý blok i hra leží v jednom rámu: pole přímo na tečkovaném papíře, vymezené čtyřmi rohovými značkami tužkou
+   Každý blok i hra leží v jednom rámu: pole přímo na papíře, vymezené čtyřmi rohovými značkami tužkou
    (ne list: list patří čtení, bod 1). Hlava (rodina aktivit v inkoustu období, případně název), zadání (scéna
-   a otázka), plocha (předmět hry), zpětná vazba jako lístek s páskou, pata (Začít znovu vlevo, hlavní čin vpravo).
+   a otázka), plocha (předmět hry), zpětná vazba jako lístek, pata (Začít znovu vlevo, hlavní čin vpravo).
    Komponenty: src/components/ostrovy/RamAktivity.svelte a src/components/bloky/RamAktivity.astro. Třída zůstává
    .blok: hledají ji testy, průchod cest, promítání hodiny i katalog. Na telefonu jde rám od okraje k okraji
    a pata drží u spodní hrany nad lištou, v dosahu palce (bod 11). */
@@ -282,12 +279,12 @@ em, i { font-style: italic; }
 .blok__tl--tiche:active { color: var(--ink-2); transform: translateY(1px); }
 .blok__tl--tiche:disabled { cursor: not-allowed; color: var(--ink-3); text-decoration-style: dashed; }
 .blok__tl--tiche:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-/* Zpětná vazba: lístek s páskou tiskem (Newsreader, ne Kalam: má dvě až tři věty). Rozloží se při vložení
+/* Zpětná vazba: lístek tiskem (Newsreader, ne Kalam: má dvě až tři věty). Rozloží se při vložení
    (.rozlozit), jen po činu studenta; po obnovení stránky leží rovnou. */
 .blok__vazba { margin-top: var(--s-5); font-size: var(--fs-listek); line-height: 1.5; color: var(--ink-2); }
 .blok__vazba p { margin: 0 0 var(--s-3); }
 .blok__vazba > :last-child, .blok__vazba > astro-slot > :last-child { margin-bottom: 0; }
-/* Uvnitř jiného přilepeného papíru (myšlenka, Zkus to žít, lístek): lepicí lístek v barvě období bez pásky (Po K3).
+/* Uvnitř jiného přilepeného papíru (myšlenka, Zkus to žít, lístek): lepicí lístek v barvě období (Po K3).
    Papír období 12 % (ne 16 % jako vnořený citát): na lístku píše i studentovo pero a sépiové by v období 7 mělo 4,27 : 1 (K4b). */
 :is(.papirovy-list, .listek-paska, .cisty-list) .blok .blok__vazba {
   background:
@@ -296,7 +293,6 @@ em, i { font-style: italic; }
   box-shadow: 0 1px 1px rgb(0 0 0 / .08), 8px 12px 14px -12px rgb(60 50 40 / .5);
   rotate: calc(.8deg * var(--natoceni));
 }
-:is(.papirovy-list, .listek-paska, .cisty-list) .blok .blok__vazba > .paska { display: none; }
 .blok__zpetna-titulek { margin: 0 0 var(--s-2); font-family: var(--font-sans); font-size: var(--fs-ovladani-l); font-weight: 600; line-height: var(--lh-ovladani-l); color: var(--ink); }
 .blok__oddil { margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px dashed var(--tuzka); }
 .blok__ulozeno { margin: var(--s-3) 0 0; font-family: var(--font-sans); font-size: var(--fs-popisek); color: var(--ink-2); }
@@ -339,7 +335,7 @@ em, i { font-style: italic; }
   font-size: var(--fs-ruka);
   font-weight: 700;
   line-height: 1.2;
-  clip-path: var(--trh);
+  clip-path: var(--strih-1);
   rotate: calc(-1.5deg * var(--natoceni));
   filter: var(--odlep-m);
 }
@@ -408,9 +404,8 @@ em, i { font-style: italic; }
 }
 /* Popisek na tmavém papíře (skála, břeh, život z papíru období): světlý bez okraje. */
 .kresba .k-popisek--svetly { fill: var(--na-papiru); stroke: none; }
-/* Lísteček s páskou (KresbaListek.svelte): repliky Kalamem. */
+/* Lísteček (KresbaListek.svelte): repliky Kalamem. */
 .kresba .k-listek__papir { fill: var(--listek); }
-.kresba .k-listek__paska { fill: color-mix(in srgb, var(--pp) 55%, transparent); }
 .kresba .k-listek__text { font-family: var(--font-ruka); font-size: var(--fs-drobny); fill: var(--ink); }
 /* Posuvník kresby (snippet ovladani): popisek, posuvník s cílem 44 px a řádek „3 z 5 · název stupně“. */
 .kresba .k-posuvnik { font-family: var(--font-sans); font-size: var(--fs-ovladani); }
@@ -446,17 +441,14 @@ em, i { font-style: italic; }
 .kresba:not(.kresba--bezi) .k-hybe { animation-play-state: paused !important; }
 
 /* ─── Papír (design-v2, K1; plátno: project/DesignSystem.dc.html a Domu.dc.html) ─────────────────────
-   Natočení listů, pásek a razítek je ve vlastnosti rotate, ne v transform: animace rozložení a dopadu
+   Natočení listů a razítek je ve vlastnosti rotate, ne v transform: animace rozložení a dopadu
    (transform) a posun po najetí ho tak nepřepíšou. */
 
-/* Tečkovaný papír pro plochu uvnitř stránky (plátno mapy, kresby, moře). */
+/* Papír pro plochu uvnitř stránky (plátno mapy, kresby, moře). */
 .papir {
   background-color: var(--papir);
-  background-image: radial-gradient(circle at 1px 1px, var(--tecka) 1.1px, transparent 1.4px);
-  background-size: var(--tecky-krok) var(--tecky-krok);
 }
 /* Vytržený okraj (zubatý nahoře i dole) a stín, který ho sleduje: stín patří obalu, okraj vnitřku. */
-.trh { clip-path: var(--trh); }
 .odlep { filter: var(--odlep); }
 
 /* Ležící list, který se čte: citát, Zkus to žít, karta člověka, rám fotky. */
@@ -468,8 +460,7 @@ em, i { font-style: italic; }
 }
 
 /* Čistý list vlepený do zápisníku (K3 dodatek, bod 1; plátno Zlepseni.dc.html › .ct-list): souvislý text kapitoly
-   a úvodu profilu, nadpis kapitoly na prvním listu. Jedna páska na list (malá, vlevo nahoře), text se nenatáčí;
-   aktivity mezi listy zůstávají na tečkách. Na telefonu list skoro po okraj obrazovky (8 px teček kolem). */
+   a úvodu profilu, nadpis kapitoly na prvním listu. Text se nenatáčí. Na telefonu list skoro po okraj obrazovky (8 px kolem). */
 .cisty-list {
   position: relative;
   margin: var(--s-6) 0;
@@ -477,34 +468,10 @@ em, i { font-style: italic; }
   background: var(--list);
   box-shadow: var(--lezi);
 }
-.cisty-list > .paska { top: -11px; left: 36px; rotate: -3deg; }
 .cisty-list > :last-child { margin-bottom: 0; }
 @media (max-width: 699px) {
   .cisty-list { margin-inline: calc(8px - var(--okraj)); padding: 30px calc(var(--okraj) + 2px) 18px; }
-  .cisty-list > .paska { left: 24px; }
 }
-:root {
-  /* Sponka u citátu (Citat.astro › citat--sponka): obrys drátku jako maska, barvu dává --tuzka. */
-  --sponka: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 56'%3E%3Cpath d='M5 16v26a4 4 0 0 0 8 0V9A6 6 0 0 0 1 9v35a8 8 0 0 0 16 0V16' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
-}
-
-/* Páska v papíru období: pruhy po 7 px pod −45°, zubaté konce. Rodič potřebuje position: relative. */
-.paska {
-  position: absolute;
-  z-index: 2;
-  width: 120px;
-  height: 30px;
-  background: repeating-linear-gradient(-45deg,
-    color-mix(in srgb, var(--pp) var(--paska-a), transparent) 0 7px,
-    color-mix(in srgb, var(--pp) var(--paska-b), transparent) 7px 14px);
-  clip-path: var(--paska-tvar);
-  pointer-events: none;
-}
-.paska--nahore { top: -14px; left: calc(50% - 60px); rotate: -2deg; }
-.paska--vlevo { top: -10px; left: -34px; rotate: -34deg; }
-.paska--vpravo { top: -8px; right: -36px; rotate: 30deg; }
-.paska--mala { width: 90px; height: 24px; }
-.paska--mala.paska--nahore { top: -11px; left: calc(50% - 45px); }
 
 /* Razítko místa a času nad titulkem (dvojitý rámeček v inkoustu období). */
 .razitko-mista {
@@ -547,7 +514,7 @@ em, i { font-style: italic; }
   padding: 8px 26px 10px;
   background: var(--pp);
   color: var(--na-pp);
-  clip-path: var(--trh);
+  clip-path: var(--strih-1);
   font-family: var(--font-ruka);
   font-size: var(--fs-ruka-l);
   font-weight: 700;
@@ -656,7 +623,7 @@ em, i { font-style: italic; }
   color: var(--ink-2);
 }
 
-/* Lístek s páskou: místo tinty období (zpětná vazba Volby, věty po volbě, Návrat, srovnání). */
+/* Lístek (.listek-paska): místo tinty období (zpětná vazba Volby, věty po volbě, Návrat, srovnání). */
 .listek-paska {
   position: relative;
   margin-top: var(--s-5);
@@ -999,10 +966,10 @@ html:active-view-transition-type(kratky)::view-transition-new(root) { z-index: 0
    Přepínač v záhlaví (src/components/rozvrzeni/KlidnyRezim.astro), stav v localStorage (atlas-klidny), atribut
    data-klidny na <html> dá skript v hlavičce Zakladni.astro před vykreslením. Krátké prolnutí místo otočení listu
    i posunu mezi kroky (týž typ kratky jako pojistka plynulosti, nastaví ho pagereveal), bez příchodu na profil
-   a letu fotky; čistý papír bez teček (--tecka) a bez natočení (--natoceni násobí malá natočení v komponentách);
+   a letu fotky; papír bez natočení (--natoceni násobí malá natočení v komponentách);
    poznámky pojmů na okraji tiskem (Pojem.astro). Kresby s pohybem a vlastní pohyb bloků zůstávají: spouští je
    student. Omezený pohyb systému (výš) vypíná všechno navíc. Dvojitý atribut drží váhu nad tmavým režimem. */
-:root[data-klidny][data-klidny] { --tecka: transparent; --natoceni: 0; }
+:root[data-klidny][data-klidny] { --natoceni: 0; }
 
 /* ─── Nálada stránky (celek 11, K3) ──────────────────────────────────────────────────────────────────────────
    Stránka osobnosti, jejíž kapitoly mají náladu (src/components/osobnost/NaladaStranky.astro), dá <html> atribut
@@ -1048,18 +1015,16 @@ html.otaci-se .otoceni-ohyb {
 html.otaci-se--zpet .otoceni-ohyb__papir { animation-direction: reverse; }
 
 /* ─── Příchod na profil (design-v2, K3; Po D3 › Pravidla pohybu, plátno project/Pohyb.dc.html) ──────────────
-   Jednou při nové návštěvě (ne po Zpět): titulek, pruh a dvě pásky na desce po sobě, celé do 480 ms.
+   Jednou při nové návštěvě (ne po Zpět): titulek a pruh po sobě, celé do 480 ms.
    Třídu prichod dá <html> skript v hlavičce (Zakladni.astro) jen bez omezeného pohybu a mimo Firefox;
    po přechodu listu (K2) začne příchod, až se list odvine (prichod--po-listu). Klidový stav je konec pohybu:
    animace jen přidávají začátek, natočení zůstává ve vlastnosti rotate. Rozepsané vlastnosti, ne zkratka
    animation (minifikace, docs/pouceni.md). */
 @keyframes prichod-titulek { from { opacity: 0; transform: translateY(14px) rotate(-2.2deg); } }
 @keyframes prichod-pruh { from { opacity: 0; transform: translate(-16px, 6px) rotate(2.8deg); } }
-@keyframes prichod-paska-l { from { opacity: 0; transform: translateY(-10px) rotate(-8deg) scale(1.2); } }
-@keyframes prichod-paska-p { from { opacity: 0; transform: translateY(-10px) rotate(8deg) scale(1.2); } }
 html.prichod--po-listu { --prichod-start: calc(var(--d-otoceni) - 300ms); }
 @media (prefers-reduced-motion: no-preference) {
-  html.prichod :is(.prichod-titulek, .prichod-pruh, .prichod-paska-l, .prichod-paska-p) {
+  html.prichod :is(.prichod-titulek, .prichod-pruh) {
     animation-fill-mode: both;
     animation-duration: var(--d-prichod);
     animation-timing-function: var(--k-papir);
@@ -1067,9 +1032,6 @@ html.prichod--po-listu { --prichod-start: calc(var(--d-otoceni) - 300ms); }
   }
   html.prichod .prichod-titulek { animation-name: prichod-titulek; }
   html.prichod .prichod-pruh { animation-name: prichod-pruh; animation-delay: calc(var(--prichod-start, 0ms) + var(--z-prichod)); }
-  html.prichod :is(.prichod-paska-l, .prichod-paska-p) { animation-duration: var(--d-listek); animation-timing-function: var(--k-dopad); }
-  html.prichod .prichod-paska-l { animation-name: prichod-paska-l; animation-delay: calc(var(--prichod-start, 0ms) + var(--z-prichod) * 2); }
-  html.prichod .prichod-paska-p { animation-name: prichod-paska-p; animation-delay: calc(var(--prichod-start, 0ms) + var(--z-prichod) * 3); }
 }
 
 /* ─── Let fotky z karty na desku (design-v2, K3; Po D3 › Pravidla pohybu) ─────────────────────────────────
@@ -1110,7 +1072,7 @@ html.prichod--po-listu { --prichod-start: calc(var(--d-otoceni) - 300ms); }
 
 /* ─── Tisk sbírky (denik-v2, K4; stránka /denik/sbirka/ dá <html> data-tisk="sbirka") ──────────────────────
    Na A4 jdou jen lístky po dvou vedle sebe, každý celý na jedné stránce, s čárkovaným střihem místo stínu;
-   bez lišt, drobečků, pásky a tlačítek. Poznámka zůstává perem. */
+   bez lišt, drobečků a tlačítek. Poznámka zůstává perem. */
 @media print {
   html[data-tisk='sbirka'] body { background: none; }
   html[data-tisk='sbirka'] body > :not(main) { display: none !important; }
@@ -1122,7 +1084,6 @@ html.prichod--po-listu { --prichod-start: calc(var(--d-otoceni) - 300ms); }
   html[data-tisk='sbirka'] .vystrizky { grid-template-columns: 1fr 1fr; gap: 6mm; padding: 0; }
   html[data-tisk='sbirka'] .vyst-citat { rotate: 0deg; break-inside: avoid; }
   html[data-tisk='sbirka'] .vyst-citat__obal { filter: none; }
-  html[data-tisk='sbirka'] .vyst-citat .paska { display: none; }
   html[data-tisk='sbirka'] .vyst-citat__papir { clip-path: none; background: none; border: .6pt dashed #777; padding: 5mm 5mm 4mm; }
   html[data-tisk='sbirka'] .vyst-citat blockquote p { font-size: 12pt; color: #000; }
   html[data-tisk='sbirka'] .vyst-citat__kde { font-size: 9pt; }
@@ -1180,9 +1141,9 @@ html.promitani :is(.citat__nuzky, .nuzky__plna) { display: none; }
 .tecka-navratu[hidden] { display: none; }
 
 /* ─── Papírnictví období (design-v2, K6, bod 5; plátno Zlepseni.dc.html › 5, plán Po D5) ──────────────────────
-   Vedle barvy má každé období tři věci, všechny jen svým inkoustem a tenkou kresbou: vzor pásky (--vzor-pasky,
-   maska přes pásku v papíru období), ozdobu čísla na začátku kapitoly a tvar razítka místa. Žádné plné plochy,
-   druhá barva ani vložená písmena. Bez období (.bez-obdobi, pruh v inkoustu) páska zůstává jen s pruhy. */
+   Vedle barvy má každé období tři věci, všechny jen svým inkoustem a tenkou kresbou: vzor (--vzor-pasky,
+   maska na štítku bloku), ozdobu čísla na začátku kapitoly a tvar razítka místa. Žádné plné plochy,
+   druhá barva ani vložená písmena. */
 .obdobi-1 { --vzor-pasky: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='30' viewBox='0 0 16 30'%3E%3Cpath d='M0 23h4V8h9v9h-5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='butt'/%3E%3C/svg%3E"); --vzor-sirka: 16px; }
 .obdobi-2 { --vzor-pasky: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='30' viewBox='0 0 8 30'%3E%3Cpath d='M0 7h4M4 15h4M0 23h4' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='butt'/%3E%3C/svg%3E"); --vzor-sirka: 8px; }
 .obdobi-3 { --vzor-pasky: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='30' viewBox='0 0 16 30'%3E%3Cpath d='M0 5H16M0 25H16M8 11l4 4-4 4-4-4z' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='butt'/%3E%3C/svg%3E"); --vzor-sirka: 16px; }
@@ -1191,21 +1152,6 @@ html.promitani :is(.citat__nuzky, .nuzky__plna) { display: none; }
 .obdobi-6 { --vzor-pasky: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='30' viewBox='0 0 6 30'%3E%3Cpath d='M1 5h.01M4 11h.01M1 17h.01M4 23h.01' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); --vzor-sirka: 6px; }
 .obdobi-7 { --vzor-pasky: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='30' viewBox='0 0 9 30'%3E%3Cpath d='M2 11l5 8m0-8-5 8' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); --vzor-sirka: 9px; }
 .obdobi-8 { --vzor-pasky: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='30' viewBox='0 0 8 30'%3E%3Cpath d='M0 7.5H8M0 15H8M0 22.5H8M.5 0V30' fill='none' stroke='%23000' stroke-width='1' stroke-linecap='butt'/%3E%3C/svg%3E"); --vzor-sirka: 8px; }
-/* Páska s vzorem období: pod vzorem světlejší pruh papíru období, vzor plným papírem období (v noci inkoustem). */
-:is(.obdobi-1, .obdobi-2, .obdobi-3, .obdobi-4, .obdobi-5, .obdobi-6, .obdobi-7, .obdobi-8) .paska {
-  background: color-mix(in srgb, var(--pp) 42%, transparent);
-}
-:is(.obdobi-1, .obdobi-2, .obdobi-3, .obdobi-4, .obdobi-5, .obdobi-6, .obdobi-7, .obdobi-8) .paska::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: color-mix(in srgb, var(--pp) 90%, transparent);
-  -webkit-mask: var(--vzor-pasky) 0 50% / var(--vzor-sirka) 100% repeat-x;
-  mask: var(--vzor-pasky) 0 50% / var(--vzor-sirka) 100% repeat-x;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) :is(.obdobi-1, .obdobi-2, .obdobi-3, .obdobi-4, .obdobi-5, .obdobi-6, .obdobi-7, .obdobi-8) .paska::after { background: color-mix(in srgb, var(--p) 80%, transparent); } }
-:root[data-theme='dark'] :is(.obdobi-1, .obdobi-2, .obdobi-3, .obdobi-4, .obdobi-5, .obdobi-6, .obdobi-7, .obdobi-8) .paska::after { background: color-mix(in srgb, var(--p) 80%, transparent); }
-.bez-obdobi .paska::after { content: none; }
 
 /* Začátek kapitoly: číslo rukou a kolem něj tenká kresba období (třída obdobi-N nad kapitolou). */
 .obdobi-1 .kapitola__cislo b { padding: 0 8px 4px 6px; border-left: 2px solid var(--p); border-bottom: 2px solid var(--p); }

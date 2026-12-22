@@ -3,7 +3,7 @@
   // vztahy s poznámkou vůči zvolenému roku a Změř vzdálenost mezi dvěma lidmi.
   // Život na mapě (u lidí s aspoň dvěma místy): zastávky života, Předchozí a Další zastávka a Přehrát;
   // přehrávání samo běží v MapaACas.svelte, karta jen ukazuje, kde člověk právě je.
-  // Vzhled (design-v2, K7a): list s páskou, poštovní razítko člověka, rámeček „V roce…“ vtlačený do papíru;
+  // Vzhled (design-v2, K7a): list papíru, poštovní razítko člověka, rámeček „V roce…“ vtlačený do papíru;
   // při výběru jiného člověka se list vymění (--d-listek). Bez vybraného člověka ukáže, co se ten rok dělo,
   // a všechny žijící (razítko mají ti, které student už potkal).
   import { onMount } from 'svelte';
@@ -156,7 +156,6 @@
 {#if osoba}
   {#key osoba.id}
   <article class="karta papirovy-list obdobi-{osoba.obdobi}" aria-labelledby="karta-jmeno" in:vymena>
-    <span class="paska paska--nahore" aria-hidden="true"></span>
     <header class="karta__hlava">
       <RazitkoCloveka razitko={razitkoOsoby(osoba, mista)} obdobi={osoba.obdobi} velikost={78} />
       <div class="karta__titul">

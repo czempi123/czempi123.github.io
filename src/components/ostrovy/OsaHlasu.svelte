@@ -187,7 +187,6 @@
         </button>
       </div>
       <div class={['volba__vety', volba && 'volba__vety--plne listek-paska bez-obdobi']} aria-live="polite" data-cast="zpetna">
-        {#if volba}<span class="paska paska--mala paska--nahore" aria-hidden="true"></span>{/if}
         {#if vety.vzdalenost}<p>{vety.vzdalenost}</p>{/if}
         {#if vety.nejdal}<p>{vety.nejdal}</p>{/if}
         {#if vety.nikdo}<p>{VETA_NIKDO.text}<a href={VETA_NIKDO.kotva}>{VETA_NIKDO.odkaz}</a></p>{/if}

@@ -260,7 +260,7 @@ for (const druh of ['omezeny', 'klidny'] as const) {
     await page.goto(STRANKA);
     const blok = await priprav(page);
     await expect(cast(blok, 1).locator('.video__spustit')).toBeVisible();
-    if (druh === 'klidny') expect(await blok.locator('.video__paska').evaluate((e) => getComputedStyle(e).rotate)).toMatch(/^(none|0deg|-0deg)$/);
+    if (druh === 'klidny') expect(await blok.evaluate((e) => getComputedStyle(e).getPropertyValue('--natoceni').trim())).toBe('0');
     await cast(blok, 1).locator('img.video__nahled').click();
     await expect(cast(blok, 1).locator('iframe')).toHaveCount(1);
     expect(await fokusJe(page, 'iframe.video__prehravac')).toBe(true);

@@ -8,7 +8,7 @@ Větev `revize-atlasu`. Autor 22. 12. 2026 schválil celý směr podle vzorníku
 2. **Pole nahoře, list dole.** Pole nese otázku nebo jméno, předmět a jedno hlavní tlačítko. Čte se na neutrálním listu, stejném ve všech dobách.
 3. **Jeden předmět doby na obrazovku**, vyříznutý z pozadí a velký. Musí být skutečná věc z té doby s licencí v `zdroje.yaml`.
 4. **Jeden větší pohyb:** nová doba se rozlije z tečky na ose. Jinde jen odpověď na najetí a stisk. Omezený pohyb a Klidný režim ho vypnou.
-5. **Papír sjednocuje, nedominuje** (autor 22. 12. 2026). Jemné zrno na poli i na listu, hrana střižená nůžkami, předmět a člověk jako výstřižek. Co se čte, má jen měkký stín; co se dá stisknout, má obrys a tloušťku kartonu. Žádné pásky, sponky a tečkovaný stůl navíc.
+5. **Papír sjednocuje, nedominuje** (autor 22. 12. 2026). Jemné zrno na poli i na listu, hrana střižená nůžkami, předmět a člověk jako výstřižek. Co se čte, má jen měkký stín; co se dá stisknout, má obrys a tloušťku kartonu. Žádné pásky, sponky, špendlíky ani tečkovaný stůl. Citát na listu a postoj ve Sporu jsou ústřižky v tónu doby.
 6. **Inkoust je tvůj.** Stránka, kterou tvoří student nebo učitel (deník, sbírka, hodina, dílna) a chybová stránka, stojí na inkoustovém poli (`svet="tvuj"`). Není to doba, proto nemá ornament; barvu dob nesou jen kapitoly deníku.
 7. Ztmavení stránky podle čtení (nálada) patří jen k Augustinovi a se světy se nemíchá.
 
@@ -35,6 +35,7 @@ Mapa je plocha celé stránky pod pásem období a všechno ostatní leží nad 
 - **Volná část** je plocha bez karty a bez ovládání. Vybraný člověk, nalezené místo i rozvinutý lísteček se vždy posunou do ní. Prvek, který nad mapou něco zakrývá, dostane `data-prekazka`.
 - **Štítky**: ústřižek papíru s polem v barvě doby. Na poli je ikona člověka, když je tu sám, jinak kolik lidí tu je; bez ikony první písmeno jména. Místo ukazuje bod vedle štítku a spojí je čára. Štítek člověka mimo výřez má na poli šipku. Na celém období jméno místa a lidé, na telefonu a v tísni místo a počet, nejvzdálenější pohled jen špendlík. Po přiblížení se ukážou i místa, kde právě nikdo není („kdo tu kdy byl“).
 - **Řeka životů a karta jsou zásuvky.** Na počítači ucho nad osou a list vpravo, na telefonu dvě záložky a list zespodu. Mapa si pamatuje jen to, jestli byla řeka otevřená.
+- **Život vybraného:** když by zastávky jeho života ležely na celém období moc blízko u sebe (Hus, Abelárd), kamera se přiblíží na ně (`pohledNaZivot`). Celá mapa nebo zavření karty vrátí celé období.
 - **Trasa života** vybraného vede přes jeho zastávky, projitá část plně, zbytek tečkovaně.
 
 ## Tři hotové světy
@@ -58,29 +59,28 @@ Období 2 mělo v atlase purpur. Je zelené (verde antico) i na mapě, ose a u l
 
 1. Vyřízni postavu z obrazu, který už je v `zdroje.yaml`, dej jí okraj papíru `#F6EFE2` asi 1,5 % výšky a ulož do `public/vystrizky/<osoba>.webp`, na výšku do 1080 px.
 2. Do `VYSTRIZKY` v `svety.ts` přidej id obrázku a rozměry. Hlavička stránky osoby i karta v Lidech a směrech ho vezmou samy.
-3. Obraz, který se vystřihnout nedá (rukopis, deskový obraz, dvojice), do seznamu nepatří: hlavička ho ukáže celý s papírovým okrajem.
+3. Dvojice může mít jeden společný výstřižek (Abelárd a Héloïsa): hlavička `HlavickaDvojice.astro` ho postaví na pole a karty obou dá pod něj. Portrét každého zvlášť pro Lidi a směry patří do `VYSTRIZKY_OSOB`.
+4. Obraz, který se vystřihnout nedá (rukopis, postava drobná v deskovém obrazu, rytina přes celou plochu), do seznamu nepatří: hlavička ho ukáže celý s papírovým okrajem. Tak zůstali Tomáš, Avicenna, Maimonides a Kratés s Hipparchií.
 
 ## Postup
 
 - **Část 1 (22. 12. 2026):** základ světů, pravé barvy obrazů a menší verze pro telefon, Domů, Otázky. Autor schválil jako základ.
 - **Část 2 (22. 12. 2026):** papír a výstřižky, mozaika dob na Domů, hlavičky osobností, období, směrů, cest a kroků, Lidé a směry, Mapa a čas, bloky a kresby. Autorovi se líbí, chtěl větší a přehlednější mapu a dotáhnout sjednocení.
-- **Část 3 (22. 12. 2026, čeká na prohlédnutí):** velká mapa, inkoustový svět pro deník, sbírku, hodinu, dílnu a 404, pojmy a kapitoly deníku v barvách dob. Bez celku 15, ten ještě není v `main`.
-- **Část 4:** sloučení celku 15 (dvojice Abelárd a Héloïsa, Porota, nové obrazy, Tvoje středověk), výstřižky pro Husa a další lidi, úklid nepoužitých pravidel starého papíru.
+- **Část 3 (22. 12. 2026):** velká mapa, inkoustový svět pro deník, sbírku, hodinu, dílnu a 404, pojmy a kapitoly deníku v barvách dob. Autorovi se líbí, chtěl hezčí štítky na mapě (hotové).
+- **Část 4 (22. 12. 2026, čeká na prohlédnutí):** sloučený celek 15, výstřižky Husa, Hildegardy, Abelárda a Héloïsy, přiblížení mapy k životu člověka, úklid starého papíru (pásky, tečky, sponky, vytržené okraje, `public/svety/`).
 
-## Zadání části 4
+## Zadání uzavření
 
-Model a úsilí: **Opus 5.6 · high**. Pustit, až bude celek 15 v `main`.
+Model a úsilí: **Opus 5.5 · medium**. Pustit až s výslovným souhlasem autora se sloučením a zveřejněním.
 
 ```
-Pokračuj ve větvi revize-atlasu (worktree ~/Atlas/.claude/worktrees/revize-atlasu), část 4 „Každá doba má svůj svět“.
-Přečti docs/plany/svety.md, záznamy z 22. 12. 2026 v docs/rozhodnuti.md a skilly atlas-komponenta a frontend-design.
-1. Ověř, že celek 15 je v main, a slouč main do revize-atlasu. Spusť npm run obrazky. Prohlédni nové stránky
-   (Hus, Abelárd a Héloïsa, cesta 11, scholastika, Tvoje středověk) a blok Porota v novém vzhledu a oprav, co nesedí.
-   Přehled období v deníku (StrankaObdobiDeniku) dostane svet="tvuj" a hlavičku .pole-hlava jako antika.
-2. Přidej výstřižky lidem, jejichž obraz to dovolí (postup v svety.md). Bez nových obrazů, jen z těch v zdroje.yaml.
-3. Projdi Mapu a čas ve středověku s novými lidmi a místy (Praha, Kostnice, Paříž) na 390 a 1440 px a promítání hodiny.
-4. Smaž pravidla starého papíru, která po světech nic nedělají (pásky, tečky, vytržené okraje, natočení), a public/svety/.
-5. Pusť celou sadu testů, obnov referenční snímky pro Mac i Linux, změř LCP na telefonu u Sókrata a kroku cesty.
-6. Commituj česky do větve. Bez výslovného pokynu nic neslučuj do main a neposílej na GitHub.
-Na konci dej snímky, co jsi zvážil, a zadání dalšího kroku s modelem a úsilím.
+Uzavři větev revize-atlasu (worktree ~/Atlas/.claude/worktrees/revize-atlasu) „Každá doba má svůj svět“.
+Souhlasím se sloučením do main, odesláním na GitHub a zveřejněním.
+1. Přečti docs/plany/svety.md. Pokud main přibyl, slouč ho do větve a pusť dotčené testy.
+2. Pošli větev snimky-linux-svety, počkej na referenční snímky pro Linux, prohlédni je a vezmi je do větve revize-atlasu.
+3. Pusť celou sadu testů, slouč do main, pošli na GitHub a ověř kontroly i zveřejněnou stránku na počítači a telefonu.
+4. Přesuň docs/plany/svety.md do docs, kde ho najde každý další celek, a odkaž na něj z docs/design.md a CLAUDE.md.
+   Připrav doplnění skillů atlas-komponenta a atlas-osobnost (svět doby, výstřižek, bez pásek) jako návrh pro autora.
+5. Ukliď worktree a větev. Commituj česky.
+Na konci dej odkaz na web, co jsi zvážil, a zadání dalšího kroku s modelem a úsilím.
 ```

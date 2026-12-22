@@ -6,6 +6,16 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 22. 12. 2026: Každá doba má svůj svět, část 4: středověk a úklid (revize-atlasu)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Štítky na mapě jsou ústřižky s barevným polem doby a ikonou člověka nebo počtem lidí | Autor chtěl hezčí štítky; barva řekne dobu a číslo, že je tu lidí víc |
+| Výstřižek dostali Hus, Hildegarda a dvojice Abelárd a Héloïsa. Tomáš, Avicenna, Maimonides a Kratés s Hipparchií zůstávají jako celý obraz | Tomáš je na obraze drobný, ostatní obrazy jsou rukopisy a rytina; výstřižek by byl rozmazaný nebo by z nich zbyl kousek |
+| Společná hlavička dvojice má pole doby jako ostatní lidé a karty obou leží pod ním | Stránka dvojice byla jediný profil bez světa doby |
+| Mapa se přiblíží k životu vybraného člověka, když by jeho zastávky ležely na sobě | Hus žil mezi Prahou a Kostnicí a na mapě od Bagdádu po Oxford byla jeho cesta vidět jako jeden bod |
+| Pásky, tečky, sponky, špendlíky a vytržené okraje v kódu končí. Citát na listu je ústřižek v tónu doby, každý čtvrtý krátký zůstává na okraji | Pravidlo 5: papír sjednocuje, nedominuje. Citát se teď pozná podle barvy doby, ne podle ozdoby |
+
 ## 22. 12. 2026: Každá doba má svůj svět, část 3: velká mapa a inkoust (revize-atlasu)
 
 Autor po části 2: mapa je malá, a proto nepřehledná; má být větší, rozklikávací a lépe se v ní orientovat. Nový vzhled ještě není všude.

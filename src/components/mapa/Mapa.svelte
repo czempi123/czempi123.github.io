@@ -16,7 +16,7 @@
   import type { Zastavka } from '../../lib/zivot-na-mape';
   import { rok as rokText } from '../../lib/casy';
   import { rozmistiListky, sirkaListku, coTuBylo, kdoTuKdy, razitkoOsoby, SPENDLIK, type Roh, type Obdelnik as Box } from '../../lib/mapa-listky';
-  import { vychoziPohled, omezKameru, pribliz, dostanDoVolna, rozmistiKraje, rozvinListek, mistoKRozvinuti, type Kamera, type Volno } from '../../lib/mapa-kamera';
+  import { vychoziPohled, omezKameru, pribliz, dostanDoVolna, pohledNaZivot, rozmistiKraje, rozvinListek, mistoKRozvinuti, type Kamera, type Volno } from '../../lib/mapa-kamera';
   import RazitkoCloveka from '../ui/RazitkoCloveka.svelte';
 
   interface Props {
@@ -66,8 +66,12 @@
   let kam = $state<Kamera>({ x: 0, y: 0, s: 1 });
   let stoji = $state<Kamera>({ x: 0, y: 0, s: 1 });
   let hybe = $state(false);
+  /** kam kamera právě jede (v klidu totéž co `kam`): další změna navazuje na cíl, ne na půlku cesty */
+  let mirim: Kamera = { x: 0, y: 0, s: 1 };
   /** student si mapu posunul nebo přiblížil sám: další změny kolem ji nevracejí na výchozí pohled */
   let rucne = $state(false);
+  /** student chtěl celou mapu, i když má někoho vybraného */
+  let cela = false;
   let animace = 0;
   let odlozenyKlid: ReturnType<typeof setTimeout> | undefined;
 
@@ -82,12 +86,14 @@
     cancelAnimationFrame(animace);
     clearTimeout(odlozenyKlid);
     kam = k;
+    mirim = k;
     stoji = k;
     hybe = false;
   }
   function jed(cil: Kamera, delka = 420) {
     if (!zobrazeny || !sirka) return;
     cil = omezKameru(cil, zobrazeny, volno, telefon);
+    mirim = cil;
     clearTimeout(odlozenyKlid);
     if (omezitPohyb || (Math.abs(cil.s / kam.s - 1) < 1e-3 && Math.hypot(cil.x - kam.x, cil.y - kam.y) * kam.s < 1)) return postav(cil);
     const [od, kam2] = [vyrez(kam), vyrez(cil)];
@@ -110,9 +116,16 @@
     const b = bodVybraneho(p);
     return omezKameru(b ? dostanDoVolna(k, b, volno, okrajVyberu()) : k, p, volno, telefon);
   }
+  /** Pohled po výběru člověka: jeho nahloučený život zblízka, jinak celé období. Celá mapa ho do dalšího výběru vypne. */
+  function pohled(p: PodkladObdobi): Kamera {
+    const k = vybrany && !cela ? pohledNaZivot([...new Set(zastavky.map((z) => z.misto))].flatMap((m) => (p.mista[m] ? [p.mista[m]] : [])), p, volno, telefon) : undefined;
+    const b = bodVybraneho(p);
+    return k ? omezKameru(b ? dostanDoVolna(k, b, volno, okrajVyberu()) : k, p, volno, telefon) : domov(p);
+  }
   function celaMapa() {
     if (!zobrazeny) return;
     rucne = false;
+    cela = true;
     jed(domov(zobrazeny));
   }
 
@@ -129,12 +142,12 @@
       zobrazeny = novy;
       odchazejici = null;
       prechod = 0;
-      postav(domov(novy));
+      postav(pohled(novy));
       return;
     }
     // Plynulý přesun (--d-kamera): starý podklad jede ke svému obrazu nového výřezu, nový ze svého obrazu starého.
     const odStary = vyrez(kam);
-    const cil = domov(novy);
+    const cil = pohled(novy);
     const doNovy = vyrez(cil);
     const doStary = doStarych(doNovy, t);
     const odNovy = doNovych(odStary, t);
@@ -166,7 +179,19 @@
     untrack(() => {
       if (!zobrazeny || prechod || !sirka) return;
       if (rucne) jed(kam);
-      else jed(domov(zobrazeny));
+      else jed(pohled(zobrazeny));
+    });
+  });
+  // Nově vybraný člověk: mapa se přiblíží k jeho životu, když je nahloučený; po zavření karty se vrátí k celému období.
+  $effect(() => {
+    void vybrany;
+    untrack(() => {
+      cela = false;
+      if (!zobrazeny || prechod || !sirka) return;
+      if (vybrany) {
+        const k = pohled(zobrazeny);
+        if (k.s > kam.s * 1.02) { rucne = false; jed(k, 560); }
+      } else if (!rucne) jed(domov(zobrazeny));
     });
   });
   // Karta se otevřela nebo vybraný člověk odešel jinam: mapa se posune, jen když ho není vidět.
@@ -179,7 +204,7 @@
     untrack(() => {
       if (!zobrazeny || prechod || !sirka) return;
       const b = bodVybraneho(zobrazeny);
-      if (b) jed(dostanDoVolna(kam, b, volno, okrajVyberu()));
+      if (b) jed(dostanDoVolna(mirim, b, volno, okrajVyberu()));
     });
   });
   onDestroy(() => {
@@ -199,6 +224,7 @@
     rucne = true;
     hybe = true;
     kam = omezKameru(k, zobrazeny, volno, telefon);
+    mirim = kam;
   }
   function dojelo(zaMs = 0) {
     clearTimeout(odlozenyKlid);
@@ -951,7 +977,8 @@
   .listek__pole svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .listek--velky .listek__pole { width: 40px; font-size: 24px; }
   .listek__text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 0 12px 0 10px; }
-  .listek__nazev { overflow: hidden; text-overflow: ellipsis; font-family: var(--font-serif); font-weight: 500; font-size: 17px; line-height: 1.15; white-space: nowrap; }
+  /* Odsazení nahoře: ořez jinak vezme čárku nad velkým písmenem (Élis, Íos). */
+  .listek__nazev { margin-top: -.25em; padding-top: .25em; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-serif); font-weight: 500; font-size: 17px; line-height: 1.15; white-space: nowrap; }
   .listek--velky .listek__nazev { font-size: 21px; }
   .listek__kdo { overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 1.25; white-space: nowrap; color: var(--ink-2); }
   .listek__hlava:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }

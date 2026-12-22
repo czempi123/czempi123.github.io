@@ -49,6 +49,23 @@ export function dostanDoVolna(k: Kamera, bod: [number, number], v: Volno, okraj:
   return { s: k.s, x: k.x + (px - nx) / k.s, y: k.y + (py - ny) / k.s };
 }
 
+/** Kolik volné části má zabrat život člověka a pod kolik je tak nahloučený, že se k němu mapa přiblíží. */
+const ZIVOT = { cil: 0.58, malo: 0.36, krat: 4.5 };
+/**
+ * Pohled na vybraného člověka: když by jeho místa ležela při výchozím pohledu na sobě (Hus mezi Prahou a Kostnicí),
+ * přiblíží mapu tak, aby byl celý jeho život vidět rozložený. Jinak vrací undefined a mapa zůstane, jak je.
+ */
+export function pohledNaZivot(body: [number, number][], p: Rozmer, v: Volno, telefon: boolean): Kamera | undefined {
+  if (body.length < 2) return undefined;
+  const [xs, ys] = [body.map((b) => b[0]), body.map((b) => b[1])];
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const doma = vychoziPohled(p, v, telefon).s;
+  const zabira = Math.max(((x1 - x0) * doma) / v.w, ((y1 - y0) * doma) / v.h);
+  if (zabira < 1e-3 || zabira >= ZIVOT.malo) return undefined;
+  const s = doma * Math.min(ZIVOT.krat, ZIVOT.cil / zabira);
+  return omezKameru({ s, x: (x0 + x1) / 2 - (v.x + v.w / 2) / s, y: (y0 + y1) / 2 - (v.y + v.h / 2) / s }, p, v, telefon);
+}
+
 const protina = (a: Obdelnik, b: Obdelnik) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 
 export interface StitekKraje { id: string; x: number; y: number; w: number; h: number }

@@ -165,6 +165,10 @@ const skript = `(function () {
 
   /* Telefon (horní lišta kroku): menší místa, pahýl jen s počtem kroků. */
   @media (max-width: 899px) {
+    /* Osm kroků se musí vejít před perforaci i na 390 px. */
+    .listek-cesty--prehled .listek-cesty__hl { padding-inline: 12px; }
+    .listek-cesty--prehled .listek-cesty__mista { gap: 5px; }
+    .listek-cesty--prehled .listek-cesty__pahyl { width: 84px; }
     .listek-cesty--krok .listek-cesty__hl { gap: 2px; padding: 4px 8px 5px; }
     .listek-cesty--krok .listek-cesty__nazev { display: none; }
     .listek-cesty--krok .listek-cesty__radek { flex-direction: column-reverse; align-items: flex-start; gap: 2px; }

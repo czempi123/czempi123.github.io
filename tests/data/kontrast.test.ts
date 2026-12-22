@@ -11,7 +11,7 @@ function tokeny(blok: string): Record<string, string> {
   return Object.fromEntries([...blok.matchAll(/--([a-z0-9-]+):\s*(#[0-9A-Fa-f]{6})/g)].map((m) => [m[1], m[2]]));
 }
 const od = (vzor: string) => css.indexOf(vzor);
-const den = tokeny(css.slice(od(':root {'), od('@media (max-width')));
+const den = tokeny(css.slice(od(':root {'), od('@media (min-width')));
 // Noc mění jen část tokenů; papír období a text na něm zůstávají z denního bloku.
 const noc = { ...den, ...tokeny(css.slice(od(":root[data-theme='dark']"), od('@media print'))) };
 
@@ -81,11 +81,6 @@ describe.each([['den', den], ['noc', noc]])('kontrast tokenů · %s', (_, t) => 
       expect(kontrast(smichat(t[`p-${n}`], t[p], 0.96), t[p])).toBeGreaterThanOrEqual(4.5);
     },
   );
-  // Citát se zastrčeným rohem (K3 dodatek, Citat.astro › citat--roh): kapsička 78 % inkoustu období na listu
-  // je ozdoba, ale má být vidět ve dne i v noci jako hranice (3 : 1).
-  it.each([1, 2, 3, 4, 5, 6, 7, 8])('kapsička rohu citátu období %i na listu má 3 : 1', (n) => {
-    expect(kontrast(smichat(t[`p-${n}`], t.list, 0.78), t.list)).toBeGreaterThanOrEqual(3);
-  });
   // Vnořený citát jako lepicí lístek v barvě období (K3, Citat.astro): lístek tónovaný 16 % papíru období,
   // lepicí proužek o 14 % víc; text a podpis v --ink a --ink-2.
   it.each([1, 2, 3, 4, 5, 6, 7, 8].flatMap((n) => ['ink', 'ink-2'].map((x): [number, string] => [n, x])))(
@@ -136,14 +131,14 @@ describe.each([['den', den], ['noc', noc]])('kontrast tokenů · %s', (_, t) => 
     expect(kontrast(t.tuzka, tma)).toBeGreaterThanOrEqual(3);
     expect(kontrast(stin, t.papir)).toBeGreaterThanOrEqual(3);
   });
-  it.each([1, 2, 3, 4, 5, 6, 7, 8])('kresby: nositel barvy období %i na tečkovaném papíře má 3 : 1', (n) => {
+  it.each([1, 2, 3, 4, 5, 6, 7, 8])('kresby: nositel barvy období %i na papíře má 3 : 1', (n) => {
     expect(kontrast(t[`p-${n}`], t.papir)).toBeGreaterThanOrEqual(3);
   });
-  // Krok P, pojem (Pojem.astro): poznámka rukou na okraji leží na tečkovaném papíře (text přes tečku --tecka),
+  // Krok P, pojem (Pojem.astro): poznámka rukou na okraji leží na papíře,
   // po najetí na lístku; nadpis pojmu a „Celý pojem“ inkoustem, text lístku --ink-2; vlnovka tužkou je hranice
   // na listu i na lístku (3 : 1), po najetí inkoustem.
   it('pojem: poznámka na okraji, lístek a vlnovka', () => {
-    for (const [popredi, pozadi] of [['ruka', 'papir'], ['ruka', 'tecka'], ['ink', 'papir'], ['ink', 'listek'], ['ink-2', 'listek'], ['ink', 'list']]) {
+    for (const [popredi, pozadi] of [['ruka', 'papir'], ['ink', 'papir'], ['ink', 'listek'], ['ink-2', 'listek'], ['ink', 'list']]) {
       expect(kontrast(t[popredi], t[pozadi]), `${popredi} na ${pozadi}`).toBeGreaterThanOrEqual(4.5);
     }
     for (const pozadi of ['list', 'listek', 'papir']) expect(kontrast(t.tuzka, t[pozadi]), `tužka na ${pozadi}`).toBeGreaterThanOrEqual(3);

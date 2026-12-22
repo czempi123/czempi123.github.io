@@ -79,7 +79,6 @@
       tabindex="-1"
       bind:this={vazbaPrvek}
     >
-      <span class="paska paska--mala paska--nahore" aria-hidden="true"></span>
       {@render vazba()}
     </div>
   {/if}

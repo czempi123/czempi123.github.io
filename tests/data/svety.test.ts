@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { kontrast } from './_kontrast';
-import { POLE, SVETY, prvniVety } from '../../src/lib/svety';
+import { POLE, SVETY, prvniVety, VYSTRIZKY, VYSTRIZKY_OSOB } from '../../src/lib/svety';
 import { SIRKY, srcsetObrazku, variantaObrazku } from '../../src/lib/obrazky.js';
 
 const koren = join(import.meta.dirname, '../..');
@@ -59,6 +59,7 @@ it('noc podle systému a noc zvolená ručně mají na listu stejné barvy', () 
 
 it('každý svět má předmět v public/vystrizky/ a citát se zkrátí po celých větách', () => {
   for (const s of SVETY) expect(existsSync(join(koren, 'public', s.predmet.soubor)), s.predmet.soubor).toBe(true);
+  for (const v of [...Object.values(VYSTRIZKY), ...Object.values(VYSTRIZKY_OSOB)]) expect(existsSync(join(koren, 'public', v.soubor)), v.soubor).toBe(true);
   expect(prvniVety('Jedna věta. Druhá? Třetí!', 2)).toBe('Jedna věta. Druhá?');
   expect(prvniVety('Bez tečky', 1)).toBe('Bez tečky');
 });

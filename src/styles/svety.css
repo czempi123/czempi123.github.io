@@ -32,7 +32,7 @@
   --papir-cisty: #F5F3EC; --list-cisty: #FFFEFA; --tuzka-cisty: #7F7970;
   --linka: #D9D5CA; --tuzka: #7F7970; --ink: #17130F; --ink-2: #47423B; --ruka: #47423B; --ink-3: #625C55;
   --na-inkoustu: #FBFAF6; --karton: #CFC9BB;
-  --tecka: transparent; --svetlo: none; --natoceni: .6;
+  --natoceni: .6;
   --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .26 0 0 0 .3 -.12'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
   --font-titul: var(--font-serif);
 }
@@ -109,10 +109,9 @@
 }
 :root[data-svet] .cesta-karta :is(.cesta-karta__hl, .cesta-karta__pahyl) { border-radius: 0; box-shadow: 0 0 0 1px var(--tuzka); }
 :root[data-svet] .cesta-karta { border-radius: 0; }
-/* Popisky věcí na listu jsou tiskem; rukou zůstává jen to, co napsal student (třída .ruka-studenta). Páska a sponka na list nepatří. */
+/* Popisky věcí na listu jsou tiskem; rukou zůstává jen to, co napsal student (třída .ruka-studenta). */
 :root[data-svet] { --font-ruka: var(--font-sans); }
 :root[data-svet] :is(.ruka-studenta, .blok__pole, .blok__ruka) { font-family: 'Kalam', 'Bradley Hand', 'Segoe Print', cursive; }
-:root[data-svet] .paska { display: none; }
 /* Mezi tabletem a notebookem se vedle čtyř vstupů nevejde i pole hledání: zůstane z něj lupa. */
 @media (min-width: 900px) and (max-width: 1180px) {
   :root[data-svet] .hlavicka .hledat { width: 44px; min-width: 44px; padding: 0; justify-content: center; }

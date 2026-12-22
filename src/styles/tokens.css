@@ -1,5 +1,5 @@
 /*
- * Design tokeny Atlasu myšlení: papír, inkoust a páska (větev design-v2, krok K1).
+ * Design tokeny Atlasu myšlení: papír a inkoust (větev design-v2, krok K1).
  * Zdroj hodnot: plátno design-v2, project/DesignSystem.dc.html a project/Domu.dc.html (<helmet>),
  * pravidla v docs/archiv/plany/design-v2.md (Po D2, Po D3, Po D4).
  * Den je výchozí; noční zápisník podle nastavení systému, nebo ručně přes data-theme na <html>
@@ -13,7 +13,6 @@
 :root {
   /* Papír, plochy, inkousty (den) */
   --papir: #EEE8DA;       /* pozadí stránky; také vtlačená plocha (liší ji jen stín) */
-  --tecka: #C8BEAA;       /* tečky papíru, jen ozdoba */
   --list: #FCF9F1;        /* vytržený list, citát, rám fotky, karta */
   --plocha: #FAF6EE;      /* vystouplé: lístek cesty, možnost, vedlejší tlačítko */
   --plocha-m: #F5F0E5;    /* malé vystouplé: Můj deník, zpět, přepínač */
@@ -38,7 +37,7 @@
   --pero-modra: #1F4AA8; --pero-fialova: #6B2D8C; --pero-sepiova: #7B4420;
   --cervena-tuzka: #B3261E;
 
-  /* Osm období: inkoust --p-N (text, razítko, kroužek tužkou, pahýl) a papír --pp-N (pruh, páska, lístek pásu).
+  /* Osm období: inkoust --p-N (text, razítko, kroužek tužkou, pahýl) a papír --pp-N (pruh, lístek pásu).
      Papír je ve dne i v noci stejný, inkoust se v noci zesvětlí. Pro podstrom je nastaví třída .obdobi-N (global.css). */
   --p-1: #A34329; --p-2: #24613F; --p-3: #2D4E9B; --p-4: #865B0F; --p-5: #1C5B6B; --p-6: #7B3565; --p-7: #A12538; --p-8: #5A4A9C;
   --pp-1: #A34329; --pp-2: #24613F; --pp-3: #2D4E9B; --pp-4: #865B0F; --pp-5: #1C5B6B; --pp-6: #7B3565; --pp-7: #A12538; --pp-8: #5A4A9C;
@@ -69,21 +68,12 @@
   --lista-stin: 0 -10px 18px -12px rgb(60 50 40 / .35);
   --hlavicka-stin: 0 10px 18px -12px rgb(60 50 40 / .35); /* pod hlavičkou, až po posunu stránky */
 
-  /* Páska (pruhy po 7 px v papíru období) a filtr fotky na desce: ve dne pravé barvy, v noci jen ztlumené
+  /* Filtr fotky na desce: ve dne pravé barvy, v noci jen ztlumené
      (revize atlasu: šedá se sépií dělala ze všech obrazů jeden) */
-  --paska-a: 62%;
-  --paska-b: 42%;
   --foto: none;
 
-  /* Tečkovaný papír: tečka po 22 px (na telefonu 20 px). */
-  --tecky-krok: 22px;
-  /* Světlo lampy na stole (redesign-v4): papír je u horního okraje světlejší a k okrajům okna tmavne, jako list pod lampou. */
-  --svetlo: radial-gradient(ellipse 80% 60% at 30% 0%, rgb(255 251 240 / .9), transparent 72%), radial-gradient(ellipse 130% 110% at 50% 35%, transparent 45%, rgb(110 88 55 / .24));
-  /* Zrno papíru pod tečkou (redesign-v4): jemný šum v teplém tónu, v noci stejný obrázek (na tmavém papíře skoro mizí). */
+  /* Zrno papíru (redesign-v4): jemný šum v teplém tónu, v noci stejný obrázek (na tmavém papíře skoro mizí). */
   --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .34 0 0 0 0 .26 0 0 0 .8 -.28'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
-  /* Vytržený okraj listu a pruhu, zubaté konce pásky (clip-path). */
-  --trh: polygon(0 3px, 6% 0, 12% 4px, 19% 1px, 26% 5px, 33% 0, 40% 4px, 47% 1px, 54% 5px, 61% 0, 68% 4px, 75% 1px, 82% 5px, 89% 0, 95% 4px, 100% 1px, 100% calc(100% - 3px), 94% 100%, 88% calc(100% - 4px), 81% calc(100% - 1px), 74% calc(100% - 5px), 67% 100%, 60% calc(100% - 4px), 53% calc(100% - 1px), 46% calc(100% - 5px), 39% 100%, 32% calc(100% - 4px), 25% calc(100% - 1px), 18% calc(100% - 5px), 11% 100%, 5% calc(100% - 4px), 0 calc(100% - 1px));
-  --paska-tvar: polygon(3% 0, 97% 0, 100% 20%, 97% 40%, 100% 60%, 97% 80%, 100% 100%, 3% 100%, 0 80%, 3% 60%, 0 40%, 3% 20%);
   color-scheme: light;
 
   /* Písma */
@@ -142,13 +132,13 @@
   /* Pohyb (D3): délky, krok příchodu a čtyři křivky. */
   --d-stisk: 120ms;    /* najetí, stisk, vtlačení, zvednutí karty */
   --d-bod: 180ms;      /* body lidí v Mapě a čase */
-  --d-listek: 240ms;   /* lístek zpětné vazby a pojmu, razítko, páska */
+  --d-listek: 240ms;   /* lístek zpětné vazby a pojmu, razítko */
   --d-odkryti: 280ms;  /* Odkryj */
   --d-tah: 300ms;      /* tužka dokreslí kroužek */
   --d-presun: 320ms;   /* karta do koše, mince po škále */
   --d-list: 400ms;     /* další krok cesty, let fotky na desku */
   --d-otoceni: 900ms;  /* otočení listu mezi stránkami: ohyb od rohu ke hřbetu (autor 8. 11.) */
-  --d-prichod: 420ms;  /* příchod na profil: titulek, pruh, pásky */
+  --d-prichod: 420ms;  /* příchod na profil: titulek, pruh */
   --z-prichod: 80ms;   /* krok mezi částmi příchodu */
   --z-karta: 40ms;     /* krok mezi kartami při rozdání (herna, D5) */
   --d-kamera: 600ms;   /* kamera Mapy a času */
@@ -165,9 +155,6 @@
 :root[data-pero='fialova'] { --pero: var(--pero-fialova); }
 :root[data-pero='sepiova'] { --pero: var(--pero-sepiova); }
 
-@media (max-width: 699px) {
-  :root { --tecky-krok: 20px; }
-}
 
 @media (min-width: 900px) {
   :root { --hlavicka: 72px; }
@@ -176,14 +163,13 @@
 /* Noční zápisník. Stejné hodnoty dvakrát: podle systému (když student nezvolil den) a ručně. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --papir: #1D1B18; --tecka: #38332D; --list: #2A2723; --plocha: #27241F; --plocha-m: #23211D; --listek: #3A3426;
+    --papir: #1D1B18; --list: #2A2723; --plocha: #27241F; --plocha-m: #23211D; --listek: #3A3426;
     --papir-cisty: #1D1B18; --list-cisty: #2A2723; --papir-nalada: #322D27; --list-nalada: #3A342C; --tuzka-cisty: #8C8476; --tuzka-nalada: #8C8476; --nalada-okraj: #5A4C3A; --nalada-mix: screen;
     --linka: #3D3832; --tuzka: #8C8476; --ink: #EEE8DD; --ink-2: #D3CBBE; --ruka: #C6BDAE; --ink-3: #A89F90;
     --na-inkoustu: #1D1B18;
     --pero-modra: #9DB7F5; --pero-fialova: #D2A6EE; --pero-sepiova: #E0AE7C; --cervena-tuzka: #F08A7E;
     --p-1: #E48B68; --p-2: #72BC90; --p-3: #95ACEE; --p-4: #E0B359; --p-5: #6DBFCE; --p-6: #D48DBF; --p-7: #F0848F; --p-8: #B5A8F0;
     --karton: #0D0C0A;
-    --svetlo: radial-gradient(ellipse 90% 70% at 35% 0%, rgb(255 225 180 / .07), transparent 70%), radial-gradient(ellipse 130% 110% at 50% 35%, transparent 45%, rgb(0 0 0 / .5));
     --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
     --vyst: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), 2px 8px 14px -8px rgb(0 0 0 / .7);
     --vyst-m: 0 0 0 1px var(--tuzka), 1.5px 2px 0 0 var(--karton), 1px 5px 9px -6px rgb(0 0 0 / .65);
@@ -205,21 +191,19 @@
     --pas-stin: drop-shadow(5px 6px 7px rgb(0 0 0 / .6)) drop-shadow(-3px -3px 6px rgb(255 236 210 / .05));
     --lista-stin: 0 -10px 18px -12px rgb(0 0 0 / .8);
     --hlavicka-stin: 0 10px 18px -12px rgb(0 0 0 / .8);
-    --paska-a: 52%; --paska-b: 34%;
     --foto: brightness(.86);
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --papir: #1D1B18; --tecka: #38332D; --list: #2A2723; --plocha: #27241F; --plocha-m: #23211D; --listek: #3A3426;
+  --papir: #1D1B18; --list: #2A2723; --plocha: #27241F; --plocha-m: #23211D; --listek: #3A3426;
   --papir-cisty: #1D1B18; --list-cisty: #2A2723; --papir-nalada: #322D27; --list-nalada: #3A342C; --tuzka-cisty: #8C8476; --tuzka-nalada: #8C8476; --nalada-okraj: #5A4C3A; --nalada-mix: screen;
   --linka: #3D3832; --tuzka: #8C8476; --ink: #EEE8DD; --ink-2: #D3CBBE; --ruka: #C6BDAE; --ink-3: #A89F90;
   --na-inkoustu: #1D1B18;
   --pero-modra: #9DB7F5; --pero-fialova: #D2A6EE; --pero-sepiova: #E0AE7C; --cervena-tuzka: #F08A7E;
   --p-1: #E48B68; --p-2: #72BC90; --p-3: #95ACEE; --p-4: #E0B359; --p-5: #6DBFCE; --p-6: #D48DBF; --p-7: #F0848F; --p-8: #B5A8F0;
   --karton: #0D0C0A;
-  --svetlo: radial-gradient(ellipse 90% 70% at 35% 0%, rgb(255 225 180 / .07), transparent 70%), radial-gradient(ellipse 130% 110% at 50% 35%, transparent 45%, rgb(0 0 0 / .5));
   --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
   --vyst: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton), 2px 8px 14px -8px rgb(0 0 0 / .7);
   --vyst-m: 0 0 0 1px var(--tuzka), 1.5px 2px 0 0 var(--karton), 1px 5px 9px -6px rgb(0 0 0 / .65);
@@ -241,16 +225,15 @@
   --pas-stin: drop-shadow(5px 6px 7px rgb(0 0 0 / .6)) drop-shadow(-3px -3px 6px rgb(255 236 210 / .05));
   --lista-stin: 0 -10px 18px -12px rgb(0 0 0 / .8);
   --hlavicka-stin: 0 10px 18px -12px rgb(0 0 0 / .8);
-  --paska-a: 52%; --paska-b: 34%;
   --foto: brightness(.86);
   color-scheme: dark;
 }
 
-/* Tisk (přehled hodiny): vždy bílý papír bez teček a stínů, i když obrazovka běží v nočním zápisníku.
+/* Tisk (přehled hodiny): vždy bílý papír bez zrna a stínů, i když obrazovka běží v nočním zápisníku.
    Selektory s html:root mají větší váhu než noční režim výš, takže platí bez ohledu na pořadí. */
 @media print {
   html:root, html:root:not([data-theme="light"]), html:root[data-theme="dark"] {
-    --papir: #FFFFFF; --tecka: transparent; --zrno: none; --svetlo: none; --list: #FFFFFF; --plocha: #FFFFFF; --plocha-m: #FFFFFF; --listek: #FFFFFF;
+    --papir: #FFFFFF; --zrno: none; --list: #FFFFFF; --plocha: #FFFFFF; --plocha-m: #FFFFFF; --listek: #FFFFFF;
     --linka: #CFC5B4; --tuzka: #8A8277; --ink-3: #5E554A; --ruka: #3F3830; --ink-2: #3F3830; --ink: #14110D;
     --na-inkoustu: #FFFFFF;
     --vyst: none; --vyst-m: none; --zved: none; --vtla: none; --vtla-mele: none; --vtla-hl: none;

@@ -3,7 +3,7 @@
 import { getCollection } from 'astro:content';
 import Zakladni from '../../layouts/Zakladni.astro';
 import RazitkoCloveka from '../../components/ui/RazitkoCloveka.astro';
-import { VYSTRIZKY } from '../../lib/svety';
+import { VYSTRIZKY, VYSTRIZKY_OSOB } from '../../lib/svety';
 import { data } from '../../lib/data';
 import { zivot, rozpeti } from '../../lib/casy';
 import { cestyOsoby } from '../../lib/vstupy';
@@ -70,7 +70,7 @@ const HLOUBKY = [
                   {skupina.map((l) => {
                     const stranka = adresa(l.id);
                     const Tag = stranka ? 'a' : 'div';
-                    const v = l.obrazek ? VYSTRIZKY[l.obrazek] : undefined;
+                    const v = l.obrazek ? VYSTRIZKY[l.obrazek] : VYSTRIZKY_OSOB[l.id];
                     return (
                       <li id={l.id}>
                         <Tag class:list={['karta', { 'karta--odkaz lezi-odkaz': stranka }]} href={stranka}>
@@ -104,7 +104,7 @@ const HLOUBKY = [
   /* Období: přetržený list zápisníku (čára tužkou), číslo a název v inkoustu období. */
   .obdobi { margin-top: var(--s-9); }
   /* Název období na pruhu papíru období s vytrženým okrajem (redesign-v4), jako pás období na Domů. */
-  .obdobi__hlavicka h2 { display: inline-block; margin-left: calc(-1 * var(--s-2)); padding: 12px 26px 14px; background: var(--pp); color: var(--na-pp); clip-path: var(--strih-2, var(--trh)); rotate: calc(-1deg * var(--natoceni)); }
+  .obdobi__hlavicka h2 { display: inline-block; margin-left: calc(-1 * var(--s-2)); padding: 12px 26px 14px; background: var(--pp); color: var(--na-pp); clip-path: var(--strih-2); rotate: calc(-1deg * var(--natoceni)); }
   .obdobi__hlavicka h2 .obdobi__odkaz { display: inline-block; padding-block: 4px; text-decoration-color: color-mix(in srgb, var(--na-pp) 55%, transparent); }
   .cislo { margin: 0 0 var(--s-2); color: var(--p); }
   .okno { margin: var(--s-2) 0 0; color: var(--ink-2); }
