@@ -146,14 +146,14 @@ test('malá hra je na každém medailonku nad Dobou a lidmi, profil ji nemá', a
 });
 
 test('Kdo žil dřív? na medailonku: odhad, odhalení a odkaz do mapy', async ({ page }) => {
-  await page.goto('/osobnost/anaximandros/');
-  // Druhý člověk s Anaximandrem nežil (interaktivita-v1, O): odpověď je jeden z nich, ne „Žili ve stejné době“.
-  const blok = page.locator('#kdo-anaximandros-parmenides-poradi');
-  await expect(blok.getByRole('heading')).toHaveText('Kdo žil dřív: Anaximandros, nebo Parmenidés?');
+  await page.goto('/osobnost/empedokles/');
+  // Druhý člověk s Empedoklem nežil (interaktivita-v1, O): odpověď je jeden z nich, ne „Žili ve stejné době“.
+  const blok = page.locator('#kdo-empedokles-aristoteles-poradi');
+  await expect(blok.getByRole('heading')).toHaveText('Kdo žil dřív: Empedoklés, nebo Aristotelés?');
   await blok.scrollIntoViewIfNeeded();
   await expect(page.locator('astro-island[component-url*="KdoZilDriv"]:not([ssr])')).toHaveCount(1);
-  await blok.getByRole('radio', { name: 'Anaximandros', exact: true }).check({ force: true });
+  await blok.getByRole('radio', { name: 'Empedoklés', exact: true }).check({ force: true });
   await blok.getByRole('button', { name: 'Odhalit' }).click();
-  expect(bezNbsp(await blok.locator('.blok__zpetna-titulek').innerText())).toBe('Dělí je asi 31 let.');
-  await expect(blok.getByRole('link', { name: /Ukázat na mapě v roce/ })).toHaveAttribute('href', /osoba=anaximandros&srovnat=parmenides/);
+  expect(bezNbsp(await blok.locator('.blok__zpetna-titulek').innerText())).toBe('Dělí je asi 46 let.');
+  await expect(blok.getByRole('link', { name: /Ukázat na mapě v roce/ })).toHaveAttribute('href', /osoba=empedokles&srovnat=aristoteles/);
 });
