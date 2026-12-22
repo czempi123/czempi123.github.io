@@ -54,7 +54,8 @@ const karticky = dataKarticek([1, 2], 2);
   .hlava { padding: var(--s-6) 0 var(--s-2); }
   .perex { margin: var(--s-5) 0 0; }
   /* Deník jako sešit (redesign-v4, R7): obsah leží na listu kroužkového sešitu, kroužky vlevo, okraj červenou tužkou. */
-  .zapisnik { position: relative; margin-top: var(--s-7); padding: var(--s-6) var(--s-5) var(--s-6) calc(var(--s-5) + 34px); background: var(--list); box-shadow: var(--lezi); }
+  /* Obsah doplní až ostrov z prohlížeče: list je od začátku vysoký přes okno, aby patička neuskočila (CLS). */
+  .zapisnik { position: relative; min-height: 100svh; margin-top: var(--s-7); padding: var(--s-6) var(--s-5) var(--s-6) calc(var(--s-5) + 34px); background: var(--list); box-shadow: var(--lezi); }
   .zapisnik::before { content: ""; position: absolute; top: 18px; bottom: 18px; left: 10px; width: 16px; background: radial-gradient(circle at 8px 8px, var(--papir) 5px, var(--tuzka) 5.5px, var(--tuzka) 6.5px, transparent 7px) 0 0 / 16px 34px repeat-y; }
   .zapisnik::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--s-5) + 22px); border-left: 1.5px solid color-mix(in srgb, var(--cervena-tuzka) 40%, transparent); }
   @media (max-width: 699px) { .zapisnik { margin-inline: calc(-1 * var(--okraj)); padding: var(--s-5) var(--okraj) var(--s-5) calc(var(--okraj) + 26px); } .zapisnik::after { left: calc(var(--okraj) + 16px); } }

@@ -587,9 +587,10 @@ em, i { font-style: italic; }
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  /* Maska platí jen uvnitř rámečku prvku: rezerva kolem písmen, aby čárka nad Ó ani začátek S nebyly ustřižené. */
-  padding: .16em .12em .08em;
-  margin: -.16em -.12em -.08em;
+  /* Maska platí jen uvnitř rámečku prvku: rezerva kolem písmen, aby čárka nad Ó, začátek S ani dotažnice (y, j, g, ý)
+     nebyly ustřižené. Dole víc: řádkování jména je 0,9, dotažnice sahá 0,2 em pod řádek. */
+  padding: .16em .12em .26em;
+  margin: -.16em -.12em -.26em;
 }
 /* Ve dne písmo lehce vtlačené do listu; v noci ne (světlý okraj by na tmavém papíru zářil). */
 .titulek__jmeno { text-shadow: 0 1px 0 rgb(255 255 255 / .55); }
