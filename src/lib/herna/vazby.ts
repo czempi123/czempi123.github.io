@@ -12,7 +12,7 @@ export type OsobaVazby = Pick<TOsoba, 'id' | 'jmeno' | 'narozen' | 'zemrel' | 'a
   zena?: boolean;
   tradice?: string;
 };
-export type VztahVazby = Pick<TVztah, 'od' | 'k' | 'typ'> & { tradovany?: boolean; poznamka?: string };
+export type VztahVazby = Pick<TVztah, 'od' | 'k' | 'typ'> & { tradovany?: boolean; poznamka?: string; citat?: string };
 
 export interface VazbaDvou {
   druh: 'vztah' | 'potkat' | 'soucasne';

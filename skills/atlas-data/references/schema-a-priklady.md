@@ -113,6 +113,7 @@ Souřadnice jsou `[délka, šířka]` (pozor, ne obráceně). Nové místo ber z
 ```
 
 - `tradovany: true`: vztah podává antická tradice a moderní prameny ho neberou jako jistý. Na stránce dostane čárkovanou šipku a slovo „vypráví se“.
+- `citat: <id>` (nepovinné): citát jednoho z dvojice, který má u medailonku přednost v malé hře Kdo to řekl? (Boëthius → Christine de Pizan).
 - `poznamka`: malým písmenem, bez tečky, krátce; musí sedět na stránce obou lidí. U polemiky otázka, o kterou šlo; u setkání, co je spojuje.
 - Jeden vztah mezi dvěma lidmi jednou. Vztah k osobě se stránkou změní i její Doba a lidé: projdi pak její stránku na snímku.
 

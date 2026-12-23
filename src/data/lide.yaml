@@ -1397,3 +1397,126 @@
   atribut: { ikona: ship, nazev: loď, proc: "Ukázal na lodi, jak se k pravdě blížit tím, co o věci popřeme.", zdroj: maimonides-pruvodce }
   obrazek: maimonides-autograf-wellcome
   zdroje: [sep-maimonides, maimonides-pruvodce]
+
+# Medailonky středověku, krok D (22. 12. 2026): Jan Scotus Eriugena, Roger Bacon, Jan Duns Scotus, Mistr Eckhart, Jan Buridan
+# a Christine de Pizan (docs/podklady/medailonky-stredovek.md; osoby schválil autor 29. 11. 2026, docs/rozhodnuti.md, bod 2).
+# Eriugena: rodiště neznáme, dvůr se stěhoval, proto jen Laon a přibližně. Roger Bacon: narozen asi 1214, nebo
+# asi 1220; roky míst podle druhé chronologie SEP (narozen 1220).
+# Eckhart: místo smrti SEP neříká, proto bez role smrt; Tambach vynechán, na mini mapě se kryl s Erfurtem,
+# a Erfurt je bez roků (řádek s rokem se překryl s Kolínem; provinciálem 1303–1311, dominikánem tam už dřív); směr nemá,
+# mystika je jen štítek. Buridan: osla nikdy nenapsal. Christine: Poissy vynecháno, na mini mapě se krylo s Paříží, a pobyt
+# v Paříži proto nemá konec; hlas na otázce 8 (otazky: [8]) přidá krok H.
+- id: eriugena
+  jmeno: Jan Scotus Eriugena
+  jmeno2: Jana Scota Eriugeny
+  narozen: { rok: 800, priblizne: true }
+  zemrel: { rok: 877, priblizne: true }
+  obdobi: 3
+  hloubka: medailonek
+  medailonek: true
+  nabozenstvi: [krestanstvi]
+  linie: [vira-a-rozum]
+  mista:
+    - { misto: laon, role: pusobeni, od: 851, do: 877, priblizne: true, zdroj: sep-eriugena }
+  kdo: Učenec z Irska, který žil na dvoře krále Karla Holého a překládal z řečtiny do latiny.
+  proc: Hájil, že Bůh nikoho předem nezatratil a člověk se rozhoduje svobodně, a dva církevní sněmy jeho knihu odsoudily.
+  zdroje: [sep-eriugena, eriugena-periphyseon]
+
+- id: roger-bacon
+  jmeno: Roger Bacon
+  jmeno2: Rogera Bacona
+  narozen: { rok: 1220, priblizne: true, rozmezi: [1214, 1220] }
+  zemrel: { rok: 1292, priblizne: true }
+  obdobi: 3
+  hloubka: medailonek
+  medailonek: true
+  smery: [scholastika]
+  nabozenstvi: [krestanstvi]
+  mista:
+    - { misto: oxford, role: studium, od: 1234, do: 1242, priblizne: true, zdroj: sep-roger-bacon }
+    - { misto: pariz, role: pusobeni, od: 1242, do: 1247, priblizne: true, zdroj: sep-roger-bacon }
+    - { misto: oxford, role: pobyt, od: 1248, do: 1251, priblizne: true, zdroj: sep-roger-bacon }
+    - { misto: pariz, role: pobyt, od: 1251, do: 1279, priblizne: true, zdroj: sep-roger-bacon }
+    - { misto: oxford, role: pusobeni, od: 1280, do: 1292, priblizne: true, zdroj: sep-roger-bacon }
+    - { misto: oxford, role: smrt, rok: 1292, priblizne: true, zdroj: sep-roger-bacon }
+  kdo: Anglický františkán, který učil v Paříži a v Oxfordu a tajně psal papeži, i když to řád zakazoval.
+  proc: Tvrdil, že bez zkušenosti nejde nic dostatečně poznat, a na vlastní oči viděl, že diamant se rozbije i bez kozlí krve.
+  atribut: { ikona: lens, nazev: čočka, proc: "Papeži poslal s knihou i skleněnou čočku.", zdroj: sep-roger-bacon }
+  zdroje: [sep-roger-bacon, iep-roger-bacon, bacon-opus-maius]
+
+- id: duns-scotus
+  jmeno: Jan Duns Scotus
+  jmeno2: Jana Dunse Scota
+  narozen: { rok: 1264, priblizne: true }
+  zemrel: { rok: 1308 }
+  obdobi: 3
+  hloubka: medailonek
+  medailonek: true
+  smery: [scholastika]
+  nabozenstvi: [krestanstvi]
+  mista:
+    - { misto: duns, role: narozeni, rok: 1264, priblizne: true, zdroj: sep-duns-scotus }
+    - { misto: oxford, role: pusobeni, od: 1291, do: 1302, priblizne: true, zdroj: sep-duns-scotus }
+    - { misto: pariz, role: pusobeni, od: 1302, do: 1303, zdroj: sep-duns-scotus }
+    - { misto: oxford, role: exil, od: 1303, do: 1304, zdroj: sep-duns-scotus }
+    - { misto: pariz, role: pusobeni, od: 1304, do: 1307, zdroj: sep-duns-scotus }
+    - { misto: kolin, role: pusobeni, od: 1307, do: 1308, zdroj: sep-duns-scotus }
+    - { misto: kolin, role: smrt, rok: 1308, zdroj: sep-duns-scotus }
+  kdo: Skotský františkán, který dostal tři dny na odchod z Francie, protože se nepřidal ke králi proti papeži.
+  proc: Tvrdil, že v každém člověku je něco, čím je právě tímhle člověkem a co nikdo jiný mít nemůže.
+  zdroje: [sep-duns-scotus, iep-duns-scotus, duns-scotus-ordinatio]
+
+- id: eckhart
+  jmeno: Mistr Eckhart
+  jmeno2: Mistra Eckharta
+  narozen: { rok: 1260, priblizne: true }
+  zemrel: { rok: 1328, priblizne: true }
+  obdobi: 3
+  hloubka: medailonek
+  medailonek: true
+  nabozenstvi: [krestanstvi]
+  mista:
+    - { misto: erfurt, role: pusobeni, zdroj: sep-eckhart }
+    - { misto: pariz, role: pusobeni, od: 1311, do: 1313, zdroj: sep-eckhart }
+    - { misto: strasburk, role: pusobeni, od: 1313, do: 1323, priblizne: true, zdroj: sep-eckhart }
+    - { misto: kolin, role: pusobeni, od: 1323, do: 1327, priblizne: true, zdroj: sep-eckhart }
+    - { misto: avignon, role: pobyt, od: 1327, do: 1328, priblizne: true, zdroj: sep-eckhart }
+  kdo: Dominikán z Durynska, který učil v Paříži, německy kázal i jeptiškám a zemřel dřív, než skončil soud pro kacířství.
+  proc: Učil, že kdo ví o nemocném, který potřebuje polévku, má nechat i vytržení a jít mu ji donést.
+  zdroje: [sep-eckhart, eckhart-rdu]
+
+- id: buridan
+  jmeno: Jan Buridan
+  jmeno2: Jana Buridana
+  narozen: { rok: 1300, priblizne: true }
+  zemrel: { rok: 1360, priblizne: true }
+  obdobi: 3
+  hloubka: medailonek
+  medailonek: true
+  smery: [scholastika]
+  nabozenstvi: [krestanstvi]
+  mista:
+    - { misto: bethune, role: narozeni, rok: 1300, priblizne: true, zdroj: sep-buridan }
+    - { misto: pariz, role: pusobeni, od: 1325, do: 1360, priblizne: true, zdroj: sep-buridan }
+  kdo: Pařížský učitel, který studoval z podpory pro chudé a dvakrát vedl univerzitu jako rektor.
+  proc: Učil, že vůle smí s volbou počkat, dokud rozum neví, co je lepší; příběh o oslu mezi dvěma kupami sena mu připsali jiní.
+  zdroje: [sep-buridan]
+
+- id: christine-de-pizan
+  jmeno: Christine de Pizan
+  jmeno2: Christine de Pizan
+  zena: true
+  narozen: { rok: 1364, priblizne: true }
+  zemrel: { rok: 1430, priblizne: true }
+  obdobi: 3
+  hloubka: medailonek
+  medailonek: true
+  obrazek: christine-kralovna-harley
+  nabozenstvi: [krestanstvi]
+  mista:
+    - { misto: benatky, role: narozeni, rok: 1364, priblizne: true, zdroj: natgeo-christine }
+    - { misto: pariz, role: pusobeni, od: 1368, priblizne: true, zdroj: natgeo-christine }
+  kdo: Spisovatelka z Paříže, dcera králova lékaře, která v pětadvaceti ovdověla se třemi dětmi.
+  proc: V Knize o městě dam ukázala, že dívky se naučí totéž co chlapci, když je někdo pošle do školy.
+  atribut: { ikona: pen, nazev: pero, proc: "Psaním uživila celou rodinu.", zdroj: natgeo-christine }
+  zdroje: [natgeo-christine, arlima-christine, christine-mesto-dam]

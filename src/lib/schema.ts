@@ -149,6 +149,8 @@ export const Vztah = z
     /** tradovaný vztah (antická tradice, kterou odborné prameny nepotvrzují jistě) */
     tradovany: z.boolean().optional(),
     poznamka: z.string().optional(),
+    /** citát, který ke vztahu patří (Boëthiova Útěcha u Christine): malá hra Kdo to řekl? ho vezme přednostně */
+    citat: Id.optional(),
     zdroj: Id,
   })
   .strict();

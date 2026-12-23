@@ -34,7 +34,8 @@ for (const slug of [...readdirSync('src/content/osobnosti').filter((f) => f.ends
     const cil = adresa.get(jmenoNaId.get(j));
     const ma = odkazy.find(([jj]) => jj === j);
     if (cil && cil.slug !== slug && !ma) { console.log(`  CHYBÍ odkaz: ${j}`); chyby++; }
-    if (ma && (!cil || cil.url !== ma[1])) { console.log(`  ŠPATNÝ cíl: ${j} → ${ma[1]}`); chyby++; }
+    // Společný portrét má odkaz s kotvou karty (#abelard); porovnává se jen stránka.
+    if (ma && (!cil || cil.url !== ma[1].split('#')[0])) { console.log(`  ŠPATNÝ cíl: ${j} → ${ma[1]}`); chyby++; }
     if (ma && cil && cil.slug === slug) { console.log(`  ODKAZ NA SEBE: ${j}`); chyby++; }
   }
   const bez = unikatni.filter((j) => !odkazy.some(([jj]) => jj === j));

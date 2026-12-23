@@ -130,7 +130,7 @@ test('sousední stránky v seznamu Lidé mají různé hry a každý medailonek 
     druhy.push({ adresa, profil, hra: html.match(/data-hra="([a-z-]+)"/)?.[1] ?? (profil ? 'kdo-zil' : null) });
   }
   const medailonky = [...new Map(druhy.filter((d) => !d.profil).map((d) => [d.adresa, d])).values()];
-  expect(medailonky).toHaveLength(35); // celek 14 (P7a): al-Ghazálí a al-Fárábí
+  expect(medailonky).toHaveLength(41); // medailonky-stredovek (D): + šest lidí středověku
   for (const m of medailonky) expect(m.hra, m.adresa).not.toBeNull();
   // Dva medailonky vedle sebe nikdy stejná hra (profil má svou v textu; Thalés vedle Hérakleita jinou možnost nemá).
   for (let i = 1; i < druhy.length; i++) {

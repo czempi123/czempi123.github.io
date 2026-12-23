@@ -578,6 +578,23 @@ prameny:
   - { id: denzinger-sens, druh: pramen, nazev: "Odsouzení Abelárdových vět (koncil v Sens)", autor: Koncil v Sens, dilo: "H. Denzinger, Enchiridion symbolorum, Dz 368–377, angl. (clerus.org)", url: "https://www.clerus.org/bibliaclerusonline/EN/dwy.htm", overeno: 2026-12-13, poznamka: "Celek 15, P6. Denzinger dává 1140 nebo 1141; č. 10 (Dz 377): nehřešili, kdo nevědomky ukřižovali Krista. Rok 1141 v datech podle rozhodnutí autora (Co rozhodnout po P6, bod 5); novější bádání (Mews 2002) neotevřeno." }
   - { id: augustin-proti-faustovi, druh: pramen, nazev: "Proti Faustovi XXII, 75", autor: Augustin, dilo: "Contra Faustum, angl. (New Advent)", url: "https://www.newadvent.org/fathers/140622.htm", overeno: 2026-12-13, poznamka: "Celek 15, P6. Voják smí poslechnout krále, když není jisté, že je rozkaz zlý. Pro zastánce v případu cesty 11 (P8)." }
 
+  # Medailonky středověku, krok D (22. 12. 2026): docs/podklady/medailonky-stredovek.md.
+  - { id: sep-eriugena, druh: encyklopedie, nazev: "John Scottus Eriugena", autor: "Dermot Moran a Adrian Guiu", dilo: "Stanford Encyclopedia of Philosophy, rev. 30. 10. 2019", url: "https://plato.stanford.edu/entries/scottus-eriugena/", overeno: 2026-12-22, poznamka: "Žil asi 800–877, z Irska; od 850/851 u dvora Karla Holého (Remeš, Laon, Soissons, Compiègne); spor s Gottschalkem o předurčení na žádost Hincmara a Pardula z Laonu; odsouzen ve Valence 855 a v Langres 859; král ho chránil; kolem 860 přeložil Dionýsia Areopagitu." }
+  - { id: sep-roger-bacon, druh: encyklopedie, nazev: "Roger Bacon", autor: "Jeremiah Hackett", dilo: "Stanford Encyclopedia of Philosophy, rev. 15. 4. 2020", url: "https://plato.stanford.edu/entries/roger-bacon/", overeno: 2026-12-22, poznamka: "Narozen asi 1214, nebo 1220, zemřel asi 1292; Oxford, Paříž, františkánem kolem 1256/7, od 1280 Oxford (druhá chronologie: Oxford asi 1234–42, Paříž 1242–47, Oxford 1248–51, Paříž 1251–79); na příkaz papeže Klementa IV. (22. 6. 1266) Větší dílo a Menší dílo, s nimi čočka. Věznění 1277–1279 jen údajné." }
+  - { id: iep-roger-bacon, druh: encyklopedie, nazev: "Roger Bacon", autor: "Pia Antolic-Piper", dilo: Internet Encyclopedia of Philosophy, url: "https://iep.utm.edu/roger-bacon/", overeno: 2026-12-22, poznamka: "Papež chtěl spisy „as quickly and secretly as possible“ (červen 1266); generální kapitula v Narbonne 1260 zakázala františkánům přímý styk s papežskou kurií. Odtud věta kdo." }
+  - { id: sep-duns-scotus, druh: encyklopedie, nazev: "John Duns Scotus", autor: "Thomas Williams", dilo: "Stanford Encyclopedia of Philosophy, rev. 15. 12. 2025", url: "https://plato.stanford.edu/entries/duns-scotus/", overeno: 2026-12-22, poznamka: "Narozen nejspíš 1263/64 v Duns, knězem 17. 3. 1291; Oxford, od října 1302 Paříž; v červnu 1303 na straně papeže, tři dny na opuštění Francie, vyhnanství v Oxfordu, 1304–05 zpět; 1307 Kolín, zemřel tam 8. 11. 1308." }
+  - { id: iep-duns-scotus, druh: encyklopedie, nazev: "John Duns Scotus", autor: "Jeffrey Hause", dilo: Internet Encyclopedia of Philosophy, url: "https://iep.utm.edu/john-duns-scotus/", overeno: 2026-12-22, poznamka: "Společná přirozenost podle Avicenny (koňství), Ockhamova kritika, Jemný doktor." }
+  - { id: sep-eckhart, druh: encyklopedie, nazev: "Meister Eckhart", autor: "Amber L. Griffioen", dilo: "Stanford Encyclopedia of Philosophy, 1. 5. 2023", url: "https://plato.stanford.edu/entries/meister-eckhart/", overeno: 2026-12-22, poznamka: "Narozen asi 1260 v Tambachu u Erfurtu nebo poblíž; provinciál Saska 1303–1311; Paříž 1302–03 a 1311–13; léto 1313 Štrasburk, 1323/24 Kolín; 1327 Avignon; zemřel nejspíš 28. 1. 1328, místo SEP neříká; bula 27. 3. 1329." }
+  - { id: sep-buridan, druh: encyklopedie, nazev: "John Buridan", autor: "Jack Zupko", dilo: "Stanford Encyclopedia of Philosophy, rev. 24. 1. 2024", url: "https://plato.stanford.edu/entries/buridan/", overeno: 2026-12-22, poznamka: "Čteno i s poznámkami 54–57. Narozen asi 1300 u Béthune, kolej kardinála Lemoina, rektor 1328 a 1340, naposledy doložen 1358, roku 1361 už nežil. Osel v jeho spisech není, jméno doložené 1597. Vůle může rozhodnutí odložit (Otázky k Etice III, 5)." }
+  - { id: eriugena-periphyseon, druh: pramen, nazev: "O rozdělení přírody I", autor: Jan Scotus Eriugena, dilo: "Periphyseon, latinsky, vyd. H. J. Floss, Patrologia Latina 122 (1853), sl. 513 (Wikisource)", url: "https://la.wikisource.org/wiki/De_divisione_naturae_(Joannes_Scotus_Erigena)", overeno: 2026-12-22, poznamka: "Větu o autoritě a rozumu říká Žák a Učitel s ní souhlasí („Nullo modo. Ideoque prius ratione utendum est“)." }
+  - { id: bacon-opus-maius, druh: pramen, nazev: "Větší dílo VI, 1", autor: Roger Bacon, dilo: "Opus maius, latinsky, vyd. J. H. Bridges, sv. II (Internet Archive, OCR)", url: "https://archive.org/details/opusmajusofroger02bacouoft", overeno: 2026-12-22, poznamka: "S. 167: bez zkušenosti nelze nic dostatečně poznat. S. 168: diamant se rozbije i bez kozlí krve, „Hoc enim vidi oculis meis“." }
+  - { id: duns-scotus-ordinatio, druh: pramen, nazev: "Ordinatio I, 39", autor: Jan Duns Scotus, dilo: "Philosophical Writings, latinsky a anglicky, vyd. a přel. A. Wolter (Internet Archive)", url: "https://archive.org/details/JohnDunsScotusPhilosphicalWritings", overeno: 2026-12-22, poznamka: "S. 8–9: kdo popírá nahodilost, toho mučit; těsně předtím obdoba od Avicenny. Číslo místa podle Woltera." }
+  - { id: eckhart-rdu, druh: pramen, nazev: "Poučné rozhovory 4 a 10", autor: Mistr Eckhart, dilo: "Reden der Unterscheidung, středohornoněmecky, vyd. E. Diederichs (1913) (Internet Archive)", url: "https://archive.org/details/meistereckhartsr00died", overeno: 2026-12-22, poznamka: "Kap. 4: nepřemýšlet tolik, co dělat, ale jací jsme. Kap. 10: nechat vytržení a donést nemocnému polévku. Kritické vydání je DW V (Quint)." }
+  - { id: christine-mesto-dam, druh: pramen, nazev: "Kniha o městě dam I, 1 a 27", autor: Christine de Pizan, dilo: "Le Livre de la cité des dames, starofrancouzsky, rukopis Harley MS 4431, přepis University of Edinburgh; česky V. Soukupová (Argo 2018)", url: "https://www.pizan.lib.ed.ac.uk/", overeno: 2026-12-22, poznamka: "I, 1: Christine věří víc knihám než sobě, přijdou tři dámy. I, 27: Rozum o dívkách a škole. V téže kapitole Rozum říká, že do veřejných věcí se ženy plést nemusí. Český překlad jsem neotevřel." }
+  - { id: christine-cesta, druh: pramen, nazev: "Cesta dlouhého učení", autor: Christine de Pizan, dilo: "Le Chemin de long estude, starofrancouzsky, rukopis Harley MS 4431, přepis University of Edinburgh", url: "https://www.pizan.lib.ed.ac.uk/", overeno: 2026-12-22, poznamka: "V zármutku čte do půlnoci Boëthiovu Útěchu: „Un livre que moult amay, car il m'osta hors d'esmay“." }
+  - { id: natgeo-christine, druh: monografie, nazev: "Christine de Pizan (National Geographic History 3/2020)", dilo: National Geographic, url: "https://www.nationalgeographic.com/history/history-magazine/article/single-working-mom-europe-first-professional-woman-writer", overeno: 2026-12-22, poznamka: "Narozena v Benátkách asi 1364, od čtyř let v Paříži, otec lékař a astrolog Karla V.; v 25 vdova se třemi dětmi a matkou, uživila rodinu psaním; po 1415 Poissy; 1429 báseň o Janě z Arku." }
+  - { id: arlima-christine, druh: encyklopedie, nazev: "Christine de Pizan", dilo: "ARLIMA, Archives de littérature du Moyen Âge", url: "https://www.arlima.net/ad/christine_de_pizan.html", overeno: 2026-12-22, poznamka: "Životní data (asi 1365 až asi 1430) a datum Knihy o městě dam (1405)." }
+
 citaty:
   - id: obrana-38a
     osoba: sokrates
@@ -1460,6 +1477,7 @@ citaty:
     dilo: Etika Nikomachova
     misto: III, 5, 1114a17–19
     cesky: "Kdo hodil kámen, už ho zpátky nevezme. A přece bylo na něm, jestli ho hodí: počátek byl v něm."
+    oCem: Proč podle Aristotela člověk odpovídá i za to, co se už nedá napravit.
     original: "ὥσπερ οὐδʼ ἀφέντι λίθον ἔτʼ αὐτὸν δυνατὸν ἀναλαβεῖν· ἀλλʼ ὅμως ἐπʼ αὐτῷ τὸ βαλεῖν καὶ ῥῖψαι· ἡ γὰρ ἀρχὴ ἐν αὐτῷ"
     preklad:
       druh: vlastni
@@ -6314,7 +6332,80 @@ citaty:
       druh: vlastni
       podle: "anglický překlad v hesle SEP al-Kindi (P. Adamson): „We must not be ashamed to admire the truth or to acquire it, from wherever it comes. Even if it should come from far-flung nations and foreign peoples, there is for the student of truth nothing more important than the truth…“"
     zdroj: sep-al-kindi
+  # Medailonky středověku, krok D (22. 12. 2026): docs/podklady/medailonky-stredovek.md. Buridan citát nemá: místo o cestě
+  # do Avignonu uvádí jako názor druhých. Eckhartova věta o modlitbě „děkuji“ je podvržená.
+  - id: eriugena-periphyseon-i
+    osoba: eriugena
+    autor: Jan Scotus Eriugena
+    dilo: O rozdělení přírody
+    misto: "I (PL 122, sl. 513)"
+    cesky: "Autorita vzešla z pravého rozumu, ale rozum z autority nikdy. Každá autorita, kterou pravý rozum neschválí, se zdá slabá."
+    oCem: Co má podle Eriugeny přednost, když se přeme, komu věřit.
+    original: "Auctoritas siquidem ex vera ratione processit, ratio vero nequaquam ex auctoritate. Omnis enim auctoritas, quae vera ratione non approbatur, infirma videtur esse."
+    preklad:
+      druh: vlastni
+      podle: "latinský text (Patrologia Latina 122)"
+    zdroj: eriugena-periphyseon
+  - id: bacon-opus-maius-vi-1
+    osoba: roger-bacon
+    autor: Roger Bacon
+    dilo: Větší dílo
+    misto: "VI, 1"
+    cesky: "Bez zkušenosti nelze nic dostatečně poznat."
+    oCem: Proč Roger Bacon nevěřil tomu, co všichni jen opisovali o diamantu.
+    original: "sine experientia nihil sufficienter sciri potest"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (vyd. J. H. Bridges, sv. II, s. 167)"
+    zdroj: bacon-opus-maius
+  - id: duns-scotus-nahoda
+    osoba: duns-scotus
+    autor: Jan Duns Scotus
+    dilo: Ordinatio
+    misto: "I, 39"
+    cesky: "Kdo popírá, že něco mohlo být i jinak, toho je třeba mučit, dokud neuzná, že mučený být nemusel."
+    oCem: Nadsázka, kterou Duns Scotus zesměšnil názor, že se všechno muselo stát přesně tak, jak se stalo.
+    original: "isti, qui negant aliquod ens contingens, exponendi sunt tormentis, quousque concedant quod possibile est eos non torqueri"
+    preklad:
+      druh: vlastni
+      podle: "latinský text a anglický překlad A. Woltera (Philosophical Writings, s. 8–9)"
+    zdroj: duns-scotus-ordinatio
+  - id: eckhart-rdu-4
+    osoba: eckhart
+    autor: Mistr Eckhart
+    dilo: Poučné rozhovory
+    misto: "4"
+    cesky: "Lidé by neměli tolik přemýšlet o tom, co mají dělat. Měli by přemýšlet o tom, jací jsou."
+    oCem: Čím podle Eckharta začít, když chce člověk žít dobře.
+    original: "Die lut dörften nymer vil gedencken, was sie tätten; sie solten aber gedencken was sie wären."
+    preklad:
+      druh: vlastni
+      podle: "středohornoněmecký text (vyd. E. Diederichs 1913)"
+    zdroj: eckhart-rdu
+  - id: christine-mesto-dam-i-27
+    osoba: christine-de-pizan
+    autor: Christine de Pizan
+    dilo: Kniha o městě dam
+    misto: "I, 27 (mluví Rozum)"
+    cesky: "Kdyby bylo zvykem posílat malé dívky do školy a učit je vědám jako chlapce, naučily by se je stejně dokonale jako oni."
+    oCem: Proč ženy její doby věděly méně než muži.
+    original: "se coustume estoit de mettre les petites filles à l'escole et que suivamment on les feist apprendre les sciences comme on fait aux filz, qu'elles apprendroient aussi parfaictement et entendroient les soubtilletez de toutes les ars et sciences comme ilz font"
+    preklad:
+      druh: vlastni
+      podle: "starofrancouzský text (Harley MS 4431, přepis University of Edinburgh), zkráceno o závěr „a porozuměly by všem jemnostem umění a věd“"
+    zdroj: christine-mesto-dam
 obrazky:
+  # Medailonky středověku, krok D (22. 12. 2026): autor schválil právě tenhle jeden obrázek (Co rozhodnout, bod 2). Licence
+  # a popis ověřené na stránce souboru na Commons 22. 12. 2026 (Public domain, PD-old-100; soubor dodala British Library).
+  # Výřez 120, 380, 900 × 730 z originálu 1500 × 1159 (scripts/obrazek-vyrez.mjs), aby bylo vidět královnu, Christine a knihu.
+  - id: christine-kralovna-harley
+    soubor: obrazky/christine-kralovna-harley.jpg
+    popisek: "Christine de Pizan klečí v modrých šatech a podává svou knihu královně Isabele Bavorské. Iluminace z rukopisu, který pro královnu vznikl, Paříž, kolem let 1410 až 1414."
+    autor: "Mistr Města dam (Master of the Cité des Dames), kolem let 1410–1414; výřez"
+    instituce: "British Library, Londýn, Harley MS 4431"
+    licence: "volné dílo (Public Domain)"
+    url: "https://commons.wikimedia.org/wiki/File:Christine_de_Pisan_and_Queen_Isabeau_(2).jpg"
+    vyrez: "22% 50%"
   # Celek 15, P7a (15. 12. 2026): autor souhlasil se stažením starých iluminací (Co rozhodnout před prvním krokem, bod 6;
   # po P6, bod 1: kázající Hus do hlavičky). Licence ověřena na stránkách souborů na Commons 15. 12. 2026; soubory staženy
   # přes rozhraní Commons, zmenšeny na 1280 px. Jenský kodex má na Commons jen značku PD-US, dílo je z 90. let 15. století.

@@ -15,6 +15,14 @@ Každé tvrzení jsem četl v otevřeném textu 22. 12. 2026: hesla SEP a IEP ce
 | Buridan | Osel, kterého nikdy nenapsal | žádný (důvod v oddílu 5) | Odklad je taky volba: má smysl, jen když ještě něco zjišťuješ |
 | Christine de Pizan | Čte o ženách tak dlouho, až věří knihám víc než sobě | Dívky a škola (Kniha o městě dam I, 27) | Než řekneš „nerozumí tomu“, zeptej se, jestli ho to někdo učil |
 
+**Co krok D v datech změnil** (22. 12. 2026; YAML níž je původní návrh, platí `src/data/`):
+
+- **Roger Bacon:** narození 1220 patří ke druhé chronologii SEP (Oxford asi 1234–42, Paříž 1242–47, Oxford 1248–51, Paříž 1251–79, Oxford od 1280), návrh měl roky z první. „Rychle a tajně“ a zákaz řádu psát papeži jsou v IEP, ne v SEP.
+- **Eckhart:** bez Tambachu (kryl se s Erfurtem), Erfurt bez roků (řádek se překryl s Kolínem), Avignon 1327–1328, jinak ho mapa posílala „zpátky domů“.
+- **Christine:** bez Poissy (krylo se s Paříží), Paříž bez konce.
+- **Buridan:** Paříž do roku 1360, **Duns Scotus:** Kolín už od roku 1307, ze stejného důvodu jako Eckhart.
+- **Eriugena:** větu o autoritě má Wikisource, De divisione naturae.
+
 ## 1. Jan Scotus Eriugena
 
 | Tvrzení | Typ | Zdroj | Jak podat |
@@ -361,7 +369,7 @@ Poissy leží asi 25 km od Paříže a Tambach asi 40 km od Erfurtu: na minimap�
 | `natgeo-christine` | monografie | National Geographic History, 3/2020 | nationalgeographic.com/history/history-magazine/article/single-working-mom-europe-first-professional-woman-writer |
 | `arlima-christine` | encyklopedie | ARLIMA, Christine de Pizan | arlima.net |
 
-## Obrázky (nic nestaženo)
+## Obrázky (stažený jen první, krok D)
 
 | Osoba | Co je na Wikimedia Commons | Licence | Doporučení |
 | --- | --- | --- | --- |
