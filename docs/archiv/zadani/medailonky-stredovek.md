@@ -50,3 +50,27 @@ Hranice: commit česky do větve, nic neslučuj do main a neposílej na GitHub. 
 
 Na konci: co je opravené, nálezy k rozhodnutí, snímky a zadání Uzavření.
 ```
+
+## Zadání Uzavření
+
+Opus 5.5 · medium. Pusť jako nové vlákno v projektu Atlas filozofie, až vlnu schválíš.
+
+```text
+Uzavření větve medailonky-stredovek (šest medailonků středověku, hlas Christine de Pizan na otázce 8, hra Dvě kupy sena).
+Model a úsilí: Opus 5.5 · medium.
+
+Kde: slučuje se v hlavní kopii /Users/vojtechczempka/Atlas (má být na main); worktree /Users/vojtechczempka/Atlas/.claude/worktrees/medailonky-stredovek jen čti. Git, npm a testy přes Desktop Commander, soubory piš přes device_bash. Jiné worktree neměň, `git worktree prune` nespouštěj.
+
+Čti jen: `CLAUDE.md`, v `docs/plany/medailonky-stredovek.md` tabulku kroků a Po R + O.
+
+Udělej:
+0. V hlavní kopii `git status` a `git branch --show-current` (nesledované soubory a „Claude outputs/“ nech být; když tam pracuje jiné vlákno nebo kopie není na main, zastav se a napiš mi). Ve worktree nesmí být necommitnuté změny. Zjisti, co v main od posledního sloučení přibylo (`git log medailonky-stredovek..main --oneline`; mohla se sloučit větev `pruvodce`).
+1. Bez mého výslovného souhlasu nic neslučuj a nic neposílej na GitHub. Když souhlas ve vláknu není, polož kartičku.
+2. Se souhlasem: `git merge --no-ff medailonky-stredovek` s českou zprávou (konflikty ve výčtech dat a v počtech v testech: ponechat obojí a počty přepočítat), `npm run build` a celé `npm test`: Playwright na dvě poloviny (`--shard=1/2` a `2/2`, `--workers=2`, vlastní volný `PW_PORT` přes `lsof`, vlastní `--output`, `PW_BEZ_BUILDU=1`) na pozadí pod `caffeinate -i` s výstupem do souboru, asi 14 minut. Po pádu pusť znovu jen to, co spadlo.
+3. `git push origin main`. Ověř, že na GitHubu doběhly kontroly i Pages (když padají jen snímky `*-linux.png`, obnov je větví `snimky-linux-*` a obrázky si prohlédni). Načti https://czempi123.github.io/osobnost/buridan/, /osobnost/christine-de-pizan/, /osobnost/eckhart/, /osobnost/duns-scotus/, /osobnost/roger-bacon/, /osobnost/eriugena/ a /otazka/jak-spolu-mame-zit/.
+4. Archiv: plán do `docs/archiv/plany/`, tohle zadání do `docs/archiv/zadani/medailonky-stredovek.md`, revizi do `docs/archiv/revize/`; podklady zůstanou. V `docs/plan-vetve.md`, `docs/plan.md` a `docs/plany/stredovek.md` zapiš vlnu jako hotovou. Odkazy na přesunuté soubory oprav (`grep`). Nález o zaokrouhlení let v Dvou životech přenes do `docs/navraty.md`. Commit do main a push v rámci téhož souhlasu.
+5. Poučení do skillů: změny ve `skills/` z větve (`git diff main~2..main --stat -- skills/`, rozsah uprav podle skutečných commitů) předej koordinátorovi k návrhu, každý skill zvlášť. Vlákno samo skilly nenavrhuje.
+6. Na konci mi napiš krátce, co je nasazené, a hotové zadání dalšího kroku s modelem a úsilím. Podle `docs/plany/stredovek.md` přijde na řadu okno do Asie (`jinde-asie`) a souhrnná revize středověku; pořadí nabídni jako kartičku s doporučením.
+
+Hranice: větev ani worktree nemaž bez mého souhlasu. Obrázky nestahuj.
+```
