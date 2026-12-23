@@ -15,7 +15,6 @@ const idNadpisu = `tyden-karta-${tyden.id}`;
 const Nadpis = `h${uroven}` as 'h2' | 'h3';
 ---
 <section class={`tyden-karta obdobi-${t.obdobi}`} aria-labelledby={idNadpisu}>
-  <span class="paska paska--nahore" aria-hidden="true"></span>
   <p class="t-nadtitulek tyden-karta__nad">Zkus to žít · {t.dny.length} dní</p>
   <Nadpis class="t-h2 tyden-karta__nazev" id={idNadpisu}>{t.nazev}</Nadpis>
   <p class="tyden-karta__vstup">{nezlomitelne(`${t.vstup}. ${t.pravidla}`)}</p>

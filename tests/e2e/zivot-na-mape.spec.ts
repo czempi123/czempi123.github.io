@@ -4,7 +4,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-// Úplná mapa (řeka životů, navazující, všichni žijící) jako po „Víc“; první návštěvu hlídá mapa-k7a.spec.ts.
+// Otevřená řeka životů, jak si ji mapa pamatuje; první návštěvu hlídá mapa-k7a.spec.ts.
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => { try { localStorage.setItem('atlas-mapa-vic', '1'); } catch {} });
 });

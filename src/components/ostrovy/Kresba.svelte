@@ -65,7 +65,6 @@
 </script>
 
 <figure class="kresba obdobi-{obdobi}" class:kresba--pohyb={smiPohyb} class:kresba--bezi={bezi} {id} data-siroka={siroka ? '' : undefined} style:--k-vystrih="url(#{id}-vystrih)">
-  <span class="paska paska--mala kresba__paska" aria-hidden="true"></span>
   <figcaption class="kresba__hlava" data-cast="hlava">
     <p class="t-nadtitulek kresba__nadtitulek">{nadtitulek}</p>
     <p class="t-h3 kresba__nazev" id="{id}-nazev">{nazev}</p>
@@ -131,7 +130,6 @@
   @media (min-width: 700px) {
     .kresba { padding: 30px var(--s-4) var(--s-4); }
   }
-  .kresba__paska { top: -11px; left: calc(50% - 45px); rotate: -2deg; }
   .kresba__hlava { margin: 0 0 var(--s-3); }
   .kresba__nadtitulek { margin: 0 0 var(--s-1); color: var(--p, var(--ink)); }
   .kresba__nazev { margin: 0; }

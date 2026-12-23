@@ -1,0 +1,126 @@
+/* Světy dob (docs/svety.md): stránka s atributem data-svet na <html> má barevné pole doby, její ornament a pod ním
+   klidný neutrální list na čtení, stejný ve všech dobách. Barva pole vždycky znamená dobu; data-svet="0" je stránka,
+   která patří všem dobám (Otázky): pole je list a písmo inkoust. data-svet="tvuj" je pole v inkoustu: deník, sbírka a hodina.
+   Atribut dává Zakladni.astro (`svet`), na Domů ho mění osa dob. Bez vlastní hodnoty dostane stránka svět svého období, jinak 0 (svetStranky v src/lib/svety.ts).
+   Kontrast hlídá tests/data/svety.test.ts.
+
+   Pole: --pole plocha, --na písmo na ní, --na2 vedlejší písmo; --kus a --nakus tlačítko; --pas a --napas pás osy s ornamentem --orn. */
+:root {
+  /* Tečky hlasů a legenda na listu (3 : 1 proti listu ve dne i v noci). */
+  --t-1: #CB5F22; --t-2: #24704A; --t-3: #22359C;
+}
+[data-svet='0'] { --pole: var(--papir); --na: var(--ink); --na2: var(--ink-2); --kus: var(--ink); --nakus: var(--papir); }
+[data-svet='1'], .svet-1 {
+  --pole: #D2692F; --na: #160D07; --na2: #2E1507; --kus: #160D07; --nakus: #F3A368; --pas: #160D07; --napas: #EB8A49;
+  --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24'%3E%3Cpath d='M0 22H34V4H12V15H24V10' fill='none' stroke='%23000' stroke-width='3.4'/%3E%3Cpath d='M34 22H40' stroke='%23000' stroke-width='3.4'/%3E%3C/svg%3E");
+}
+[data-svet='2'], .svet-2 {
+  --pole: #1D5541; --na: #F4ECDC; --na2: #D5DCCD; --kus: #F4ECDC; --nakus: #123A2B; --pas: #EDE3CF; --napas: #1D5541;
+  --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24'%3E%3Cpath d='M0 24C10 24 12 4 24 4c8 0 11 6 9 10-2 4-8 3-8-1-3 6 3 11 15 11z'/%3E%3C/svg%3E");
+}
+[data-svet='3'], .svet-3 {
+  --pole: #1B2978; --na: #F6CF72; --na2: #E6DCC0; --kus: #F0C560; --nakus: #141D58; --pas: #F0C560; --napas: #1B2978;
+  --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='24'%3E%3Cpath d='M16 1 31 12 16 23 1 12z' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M16 8l5 4-5 4-5-4z'/%3E%3C/svg%3E");
+}
+
+/* Inkoust není doba: patří k tomu, co je tvoje (deník, sbírka, složená hodina). V noci je o stupeň světlejší než list. */
+[data-svet='tvuj'], .svet-tvuj { --pole: #2A2521; --na: #F4ECDC; --na2: #D9D0BF; --kus: #F4ECDC; --nakus: #2A2521; --pas: #F4ECDC; --napas: #2A2521; }
+
+/* List: neutrální papír bez teček, s jemným zrnem; střih a stíny věcí na něm jsou ve vystrizky.css. */
+:root[data-svet] {
+  --papir: #F5F3EC; --list: #FFFEFA; --plocha: #FFFEFA; --plocha-m: #FBF9F2; --listek: #EFEBE0; --vlozka: #ECE9DF;
+  --papir-cisty: #F5F3EC; --list-cisty: #FFFEFA; --tuzka-cisty: #7F7970;
+  --linka: #D9D5CA; --tuzka: #7F7970; --ink: #17130F; --ink-2: #47423B; --ruka: #47423B; --ink-3: #625C55;
+  --na-inkoustu: #FBFAF6; --karton: #CFC9BB;
+  --natoceni: .6;
+  --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .26 0 0 0 .3 -.12'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23z)'/%3E%3C/svg%3E");
+  --font-titul: var(--font-serif);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light'])[data-svet='tvuj'] { --pole: #3A332D; }
+  :root:not([data-theme='light']) { --t-1: #E27A3B; --t-2: #5FB287; --t-3: #8C9DF2; }
+  :root[data-svet]:not([data-theme='light']) {
+    --papir: #1B1B1D; --list: #262628; --papir-cisty: #1B1B1D; --list-cisty: #262628; --tuzka-cisty: #8E8A84; --plocha: #262628; --plocha-m: #232325; --listek: #2D2D30; --vlozka: #262628;
+    --linka: #3A393B; --tuzka: #8E8A84; --ink: #EFECE4; --ink-2: #CFCAC0; --ruka: #CFCAC0; --ink-3: #ABA69D;
+    --na-inkoustu: #1B1B1D; --karton: #0C0C0D;
+  }
+}
+:root[data-theme='dark'][data-svet='tvuj'] { --pole: #3A332D; }
+:root[data-theme='dark'] { --t-1: #E27A3B; --t-2: #5FB287; --t-3: #8C9DF2; }
+:root[data-theme='dark'][data-svet] {
+  --papir: #1B1B1D; --list: #262628; --papir-cisty: #1B1B1D; --list-cisty: #262628; --tuzka-cisty: #8E8A84; --plocha: #262628; --plocha-m: #232325; --listek: #2D2D30; --vlozka: #262628;
+  --linka: #3A393B; --tuzka: #8E8A84; --ink: #EFECE4; --ink-2: #CFCAC0; --ruka: #CFCAC0; --ink-3: #ABA69D;
+  --na-inkoustu: #1B1B1D; --karton: #0C0C0D;
+}
+@media print { :root[data-svet][data-svet] { --papir: #FFFFFF; --list: #FFFFFF; --ink: #14110D; --ink-2: #3F3830; } }
+:root[data-svet] :is(h1, h2, h3) { font-weight: 500; }
+
+/* Pás s ornamentem doby (osa dob na Domů, řádek dob). Ozdoba, nic nenese. */
+.svet-ornament { height: 24px; background: var(--napas); -webkit-mask: var(--orn) 0 0 / auto 24px repeat-x; mask: var(--orn) 0 0 / auto 24px repeat-x; }
+
+/* Hlavička leží přímo na poli doby: žádné záložky z papíru, aktuální stránka je plný kus v barvě tlačítka.
+   Barvy jdou na jednotlivé prvky, ne na hlavičku: okno hledání je uvnitř ní a zůstává listem. */
+:root[data-svet] .hlavicka { background: var(--pole); color: var(--na); }
+:root[data-svet] .hlavicka::after { box-shadow: 0 2px 0 0 color-mix(in srgb, var(--na) 22%, transparent); }
+:root[data-svet] .hlavicka .logo { color: var(--na); }
+/* Logo drží skládané útržky papíru (Vojta 22. 12. 2026): čtyři smetanové, velké A na kusu v barvě doby. */
+:root[data-svet] .hlavicka .logo__kolaz { filter: drop-shadow(0 1px 1px rgb(20 13 7 / .34)); }
+:root[data-svet] .hlavicka .lz { min-width: 23px; height: 30px; background: #F6EFE2; color: #17130F; font-weight: 600; }
+:root[data-svet] .hlavicka :is(.lz2, .lz4) { background: #E9DEC8; }
+:root[data-svet] .hlavicka .lz1 { min-width: 27px; height: 34px; background: var(--kus); color: var(--nakus); }
+:root[data-svet='2'] .hlavicka .lz1 { background: #0E2E22; color: #F4ECDC; }
+:root[data-svet='tvuj'] .hlavicka .lz1 { background: #FFFEFA; color: #17130F; }
+:root[data-svet] .hlavicka .zpet { color: var(--na); }
+:root[data-svet] .hlavicka .hledat { background: transparent; box-shadow: inset 0 0 0 1.5px var(--na); color: var(--na); }
+:root[data-svet] .hlavicka .hledat:hover { background: var(--kus); color: var(--nakus); }
+:root[data-svet] .hlavicka .hledat kbd { background: transparent; box-shadow: inset 0 0 0 1px currentColor; color: inherit; }
+:root[data-svet] .hlavicka .vystouple { background: transparent; box-shadow: inset 0 0 0 1.5px var(--na); color: var(--na); }
+:root[data-svet] .hlavicka .vystouple::before,
+:root[data-svet] .hlavicka .vystouple::after { display: none; }
+:root[data-svet] .hlavicka .vystouple:is(:hover, [aria-pressed='true'], [aria-current='page']) { background: var(--kus); color: var(--nakus); }
+:root[data-svet] .hlavicka :is(a, button):focus-visible { outline-color: var(--na); }
+@media (min-width: 900px) {
+  :root[data-svet] .hlavicka .lz { min-width: 27px; height: 35px; font-size: 25px; }
+  :root[data-svet] .hlavicka .lz1 { min-width: 33px; height: 40px; font-size: 31px; }
+  :root[data-svet] .hlavicka .vstupy ul { align-items: center; }
+  :root[data-svet] .hlavicka .vstupy a,
+  :root[data-svet] .hlavicka .vstupy a[aria-current='page'] {
+    align-items: center; min-height: var(--dotyk); padding: 0 16px; border-radius: 0; background: transparent; box-shadow: none; color: var(--na); font-weight: 600; transform: none;
+  }
+  :root[data-svet] .hlavicka .vstupy a:hover { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  :root[data-svet] .hlavicka .vstupy a[aria-current='page'] { background: var(--kus); color: var(--nakus); text-decoration: none; }
+}
+
+/* Spodní lišta telefonu: rovný pás, aktuální stránka plným kusem doby. */
+:root[data-svet] nav.lista { background: var(--papir); box-shadow: 0 -1px 0 0 var(--linka); }
+:root[data-svet] nav.lista a { height: calc(100% - 8px); border-radius: 0; background: transparent; box-shadow: none; }
+:root[data-svet] nav.lista ul { align-items: center; }
+:root[data-svet] nav.lista a[aria-current='page'] { height: calc(100% - 8px); background: var(--kus); box-shadow: none; color: var(--nakus); }
+/* Svět 2 a inkoust mají tlačítko v barvě mramoru, které na světlé liště nejde rozeznat: v liště se obrátí. */
+:root:is([data-svet='2'], [data-svet='tvuj']) nav.lista a[aria-current='page'] { background: var(--pole); color: var(--na); }
+
+/* Věci na listu: visačka a karta, která vede jinam, jsou rovné kusy s obrysem, bez hrany kartonu a dírky na provázek. */
+:root[data-svet] .cin { padding-left: 14px; border-radius: 0; background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }
+:root[data-svet] .cin::before { display: none; }
+:root[data-svet] .paticka__list { clip-path: none; filter: none; padding-inline: 0; background: transparent; border-top: 2px solid var(--ink); }
+:root[data-svet] .paticka__pozn { font-family: var(--font-serif); font-weight: 500; color: var(--ink); }
+@media (hover: hover) {
+  :root[data-svet] :is(a:hover .cin, a.cin:hover) { background: var(--ink); color: var(--na-inkoustu); box-shadow: none; }
+}
+:root[data-svet] .cesta-karta :is(.cesta-karta__hl, .cesta-karta__pahyl) { border-radius: 0; box-shadow: 0 0 0 1px var(--tuzka); }
+:root[data-svet] .cesta-karta { border-radius: 0; }
+/* Popisky věcí na listu jsou tiskem; rukou zůstává jen to, co napsal student (třída .ruka-studenta). */
+:root[data-svet] { --font-ruka: var(--font-sans); }
+:root[data-svet] :is(.ruka-studenta, .blok__pole, .blok__ruka) { font-family: 'Kalam', 'Bradley Hand', 'Segoe Print', cursive; }
+/* Mezi tabletem a notebookem se vedle čtyř vstupů nevejde i pole hledání: zůstane z něj lupa. */
+@media (min-width: 900px) and (max-width: 1180px) {
+  :root[data-svet] .hlavicka .hledat { width: 44px; min-width: 44px; padding: 0; justify-content: center; }
+  :root[data-svet] .hlavicka .hledat :is(span, kbd) { display: none; }
+  :root[data-svet] .hlavicka .nastroje { gap: 8px; }
+}
+/* Nejužší notebook a tablet na šířku: vstupy se přitáhnou k sobě, jinak „Lidé a směry“ narazí do lupy. */
+@media (min-width: 900px) and (max-width: 1040px) {
+  :root[data-svet] .hlavicka .vstupy ul { gap: 0; }
+  :root[data-svet] .hlavicka .vstupy a,
+  :root[data-svet] .hlavicka .vstupy a[aria-current='page'] { padding: 0 9px; }
+}

@@ -1,5 +1,6 @@
 // Licence obrázků na zveřejněném webu: každá stránka sestaveného webu (dist/), která ukazuje obrázek ze zdroje.yaml,
 // ukazuje i jeho licenci (profil v Pramenech, krok cesty pod popiskem Příběhu).
+import { VYSTRIZKY } from '../../src/lib/svety';
 import { test, expect } from '@playwright/test';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -39,7 +40,10 @@ test('stránka s obrázkem ukazuje jeho licenci a odkaz na zdroj', () => {
   for (const s of html(DIST)) {
     const text = dekoduj(readFileSync(s, 'utf8'));
     for (const o of obrazky) {
-      if (!text.includes(`src="/${o.soubor}"`)) continue;
+      // Výstřižek (src/lib/svety.ts) je týž obraz jako soubor v zdroje.yaml a platí pro něj táž licence.
+      const vystrizek = VYSTRIZKY[o.id]?.soubor;
+      const karta = `class="karta__vystrizek" src="/${vystrizek}"`; // karta v Lidech vede na stránku, kde licence stojí
+      if (!text.includes(`src="/${o.soubor}"`) && !(vystrizek && text.includes(`src="/${vystrizek}"`) && !text.includes(karta))) continue;
       vyskytu++;
       if (!text.includes(`>${o.licence}</a>`) || !text.includes(`href="${o.url}"`)) chyby.push(`${s.slice(DIST.length)}: ${o.soubor}`);
     }

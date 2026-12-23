@@ -298,9 +298,9 @@ test('otázka 1: pátý hlas Hipparchie mluví o tom, kdo o čase rozhoduje, a c
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   // Pořadí podle narození: Hipparchia za Diogenem a Epikúrem, před Senekou.
-  const JMENA = ['Aristotelés', 'Diogenés', 'Hipparchia', 'Epikúros', 'Seneca'];
+  const JMENA = ['Aristotelés', 'Diogenés', 'Hipparchia', 'Epikúros', 'Seneca', 'Boëthius'];
   const jmena = await page.locator('.odpoved__jmeno').allInnerTexts();
-  expect(jmena).toHaveLength(5);
+  expect(jmena).toHaveLength(6);
   expect(new Set(jmena)).toEqual(new Set(JMENA));
   expect(jmena.indexOf('Hipparchia')).toBeLessThan(jmena.indexOf('Seneca'));
   expect(jmena.indexOf('Diogenés')).toBeLessThan(jmena.indexOf('Hipparchia'));

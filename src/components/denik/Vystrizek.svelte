@@ -3,8 +3,7 @@
   // střiženým okrajem; citát v Newsreaderu, pod ním autor, dílo a místo jako odkaz zpět na stránku. Poznámka
   // „Proč sis ho vystřihl?“ je nepovinná a píše se perem studenta (ulozPoznamkuCitatu). Pod lístkem Do kartiček
   // a Vyndat ze sbírky: vyndání kartičku nemaže, jen ji schová, než se citát vrátí (denik.ts › maZdroj).
-  // Páska jen u prvního výstřižku na stránce Moje sbírka (pravidlo střídmosti: nejvýš jedna na obrazovce).
-  //   <ul class="vystrizky"><Vystrizek c={c} paska={i === 0} obdobi={3} /></ul>
+  //   <ul class="vystrizky"><Vystrizek c={c} obdobi={3} /></ul>
   //   obdobi: číslo období, null = bez období (inkoust), vynechané = barvu dá předek (kapitola deníku)
   import { tick } from 'svelte';
   import { ulozPoznamkuCitatu, zrusCitat, type CitatVDeniku } from '../../lib/denik';
@@ -15,9 +14,8 @@
   interface Props {
     c: CitatVDeniku;
     obdobi?: number | null;
-    paska?: boolean;
   }
-  let { c, obdobi, paska = false }: Props = $props();
+  let { c, obdobi }: Props = $props();
 
   let pise = $state(false);
   let text = $state('');
@@ -43,9 +41,8 @@
   }
 </script>
 
-<li class={['vyst-citat', obdobi === null ? 'bez-obdobi' : obdobi ? `obdobi-${obdobi}` : '', paska && 'vyst-citat--paska']} data-citat={c.id}>
+<li class={['vyst-citat', obdobi === null ? 'bez-obdobi' : obdobi ? `obdobi-${obdobi}` : '']} data-citat={c.id}>
   <div class="vyst-citat__obal">
-  {#if paska}<span class="paska paska--nahore paska--mala" aria-hidden="true"></span>{/if}
   <div class="vyst-citat__papir">
     <blockquote><p>„{nezlomitelne(c.text)}“</p></blockquote>
     <p class="t-popisek vyst-citat__kde"><a href={c.odkaz}>{c.kde}</a></p>
@@ -85,7 +82,6 @@
     clip-path: polygon(0 3px, 41% 0, 42% 2px, 100% 1px, calc(100% - 2px) 54%, 100% 100%, 63% calc(100% - 2px), 62% 100%, 2px calc(100% - 1px), 0 47%);
   }
   .vyst-citat__obal { position: relative; flex: 1; display: flex; flex-direction: column; filter: var(--odlep-m); }
-  .vyst-citat--paska .vyst-citat__papir { padding-top: 26px; }
   blockquote { margin: 0; }
   blockquote p { margin: 0 0 var(--s-2); font-family: var(--font-serif); font-size: var(--fs-listek); line-height: 1.45; color: var(--ink); }
   .vyst-citat__kde { margin: 0; color: var(--ink-2); }

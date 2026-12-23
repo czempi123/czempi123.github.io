@@ -205,11 +205,10 @@ test('Platón: vstupy do cesty 3 a otázky 6 v hlavičce, u věty o jeskyni, v p
 });
 
 test('Platón: deska, mini mapa a Doba a lidé sedí na text', async ({ page }) => {
-  const stred = () => page.locator('.osobnost__deska img').evaluate((img) => getComputedStyle(img).objectPosition);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(PLATON);
-  // Deska na telefonu je na šířku: odlitek má vlastní střed výřezu, aby zůstalo čelo i oči.
-  expect(await stred()).toBe('50% 16%');
+  // Odlitek stojí v hlavičce jako výstřižek, celý a bez ořezu.
+  await expect(page.locator('.osobnost__deska img')).toHaveAttribute('src', '/vystrizky/platon.webp');
   await expect(page.locator('.obraz-popisek')).toContainText('Sádrový odlitek římské mramorové hlavy');
   // Mini mapa: tři pobyty v Syrákúsách vedle Athén; přibližné roky nesou „asi“.
   const syrakusy = page.locator('.minimapa svg g.popisek', { hasText: 'Syrákúsy' });
@@ -225,6 +224,4 @@ test('Platón: deska, mini mapa a Doba a lidé sedí na text', async ({ page }) 
   await expect(skupina('Znali se a přeli se')).not.toContainText(/Parmenidés|Hérakleitos/);
   await expect(skupina('Koho četl')).toContainText('Parmenidés');
   await expect(skupina('Koho četl')).toContainText('Hérakleitos');
-  await page.setViewportSize({ width: 1440, height: 900 });
-  expect(await stred()).toBe('50% 36%');
 });

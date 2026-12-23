@@ -78,9 +78,9 @@ test('cesta: průchod, Kam dál z bloku, lišta Další, Pokračuj na Domů a v 
   await page.goto(CESTA);
   await pripravit(page);
   await expect(page.getByRole('link', { name: 'Začít cestu' })).toHaveAttribute('href', `${CESTA}1/`);
-  // Vstup z Domů: hlavní tlačítko vede rovnou na krok 1.
+  // Vstup z Domů: lístek první cesty vede rovnou na krok 1.
   await page.goto('/');
-  await page.getByRole('link', { name: 'Začít první cestu' }).click();
+  await page.locator('.prvni-cesta').click();
   await expect(page).toHaveURL(`${CESTA}1/`);
   await expect(page.locator('.postup-text')).toHaveText('Krok 1 z 7');
   // Lišta: Další krok.

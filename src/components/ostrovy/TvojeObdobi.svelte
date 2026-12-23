@@ -79,7 +79,6 @@
         {#if o.nejbliz}
           <!-- Volba na ose hlasů stránky otázky stojí nad mysliteli z cest: student ji udělal sám a výslovně. -->
           <div class="blizky nejbliz listek-paska">
-            <span class="paska paska--mala paska--nahore" aria-hidden="true"></span>
             <RazitkoCloveka razitko={o.nejbliz.osoba.razitko} obdobi={o.nejbliz.osoba.obdobi} velikost={56} />
             <div class="blizky__text">
               <p class="nejbliz__veta">{VETA_NEJBLIZ.pred}<a href={o.nejbliz.adresa}>{VETA_NEJBLIZ.odkaz}</a>{VETA_NEJBLIZ.po}{#if o.nejbliz.osoba.adresa}<a class="jmeno-odkaz" href={o.nejbliz.osoba.adresa}>{o.nejbliz.osoba.jmeno}</a>{:else}<strong>{o.nejbliz.osoba.jmeno}</strong>{/if}.</p>

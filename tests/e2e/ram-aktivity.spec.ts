@@ -20,8 +20,8 @@ test('Volba v rámu: značky, lístky, kroužek perem, lístek s páskou, pata a
   await page.goto(KROK2);
   await pripravitStranku(page);
   const blok = await hydratovany(page, VOLBA);
-  // Rám je čtverečkovaný pracovní list (redesign-v4): bez okraje, plocha listu a mřížka ze dvou přechodů.
-  const styl = await blok.evaluate((e) => { const s = getComputedStyle(e); return { okraj: s.borderTopStyle, obrazek: s.backgroundImage, barva: s.backgroundColor }; });
+  // Rám je čtverečkovaný pracovní list bez okraje; plochu a mřížku ze dvou přechodů kreslí ustřižený list pod obsahem (::after).
+  const styl = await blok.evaluate((e) => { const s = getComputedStyle(e, '::after'); return { okraj: s.borderTopStyle, obrazek: s.backgroundImage, barva: s.backgroundColor }; });
   expect(styl.okraj).toBe('none');
   expect(styl.obrazek.match(/linear-gradient/g)).toHaveLength(2);
   expect(styl.barva).not.toBe('rgba(0, 0, 0, 0)');
@@ -52,10 +52,9 @@ test('Volba v rámu: značky, lístky, kroužek perem, lístek s páskou, pata a
   const pole = blok.locator('textarea');
   expect(await pole.evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/Kalam/);
   await tah.click();
-  // Zpětná vazba je lístek s páskou; pata má Začít znovu vlevo. Další krok nabízí lišta (K5), blok ho neopakuje.
+  // Zpětná vazba je proužek papíru v tónu doby; pata má Začít znovu vlevo. Další krok nabízí lišta (K5), blok ho neopakuje.
   const vazba = blok.getByRole('region', { name: 'Zpětná vazba' });
   await expect(vazba).toHaveClass(/listek-paska/);
-  await expect(vazba.locator('> .paska')).toHaveCount(1);
   const znovu = blok.locator('.blok__pata').getByRole('button', { name: 'Začít znovu' });
   await expect(znovu).toBeVisible();
   await expect(blok.locator('.blok__pata').getByRole('link', { name: /Další krok/ })).toHaveCount(0);
@@ -123,15 +122,12 @@ test('Odkryj: přeložený papír, srovnání vznikne až odkrytím a papír se 
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('atlas-denik')!).zapisy.some((z: { id: string }) => z.id === 'sokrates-kdo-je-moudry'))).toBe(false);
 });
 
-test('krok cesty: text na čistém listu s jednou páskou, bloky mezi listy na tečkách', async ({ page }) => {
+test('krok cesty: text na čistém listu, bloky mezi listy vedle něj', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/cesta/kolik-je-dost/3/');
   await pripravitStranku(page);
   const obsah = page.locator('.krok__obsah');
   await expect(obsah.locator('.cisty-list')).toHaveCount(2);
-  await expect(obsah.locator('.cisty-list > .paska')).toHaveCount(1);
   expect(await obsah.locator('.cisty-list :is(.blok, astro-island, .kresba)').count()).toBe(0);
   expect(await obsah.evaluate((e) => [...e.querySelectorAll('.ctenarsky > p')].length)).toBe(0);
-  // Citát na listu nemá vlastní pásku (páska patří listu).
-  await expect(obsah.locator('.cisty-list > .citat .paska:visible')).toHaveCount(0);
 });

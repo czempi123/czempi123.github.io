@@ -16,7 +16,8 @@
     "check:data": "vitest run",
     "test": "astro check && vitest run && playwright test",
     "test:e2e": "playwright test",
-    "ikony": "node scripts/ikony.mjs"
+    "ikony": "node scripts/ikony.mjs",
+    "obrazky": "node scripts/obrazky-webp.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.0.2",

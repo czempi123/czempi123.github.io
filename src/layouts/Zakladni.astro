@@ -2,6 +2,8 @@
 // Základní rozvržení všech stránek: hlavička, drobečky, obsah, spodní lišta na telefonu.
 import '../styles/tokens.css';
 import '../styles/global.css';
+import '../styles/svety.css';
+import '../styles/vystrizky.css';
 import '../styles/promitani.css';
 import Pisma from '../components/rozvrzeni/Pisma.astro';
 import ListaHodiny from '../components/rozvrzeni/ListaHodiny.astro';
@@ -13,6 +15,7 @@ import { zapsatMereni, kratkyPrechod, platneMereni, KLIC_PLYNULOSTI } from '../s
 import Hlavicka, { type Sekce } from '../components/rozvrzeni/Hlavicka.astro';
 import SpodniLista from '../components/rozvrzeni/SpodniLista.astro';
 import Drobecky from '../components/rozvrzeni/Drobecky.astro';
+import { POLE, svetStranky } from '../lib/svety';
 
 interface Props {
   titulek: string;
@@ -22,14 +25,17 @@ interface Props {
   zpet?: { href: string; text: string };
   /** období stránky (1 až 8): velké A v logu nese jeho papír; bez období je v inkoustu */
   obdobi?: number;
+  /** svět doby (src/styles/svety.css): 1 až 3 = barevné pole doby, 0 = stránka všech dob na neutrálním listu,
+      'tvuj' = pole v inkoustu pro to, co si student nebo učitel dělá sám (deník, sbírka, hodina);
+      bez hodnoty rozhodne období stránky (svetStranky) */
+  svet?: 0 | 1 | 2 | 3 | 'tvuj';
   /** stránka, kterou má Pagefind indexovat */
   hledat?: boolean;
   /** celoobrazovkový nástroj (Mapa a čas): bez drobečků a patičky, obsah vyplní okno */
   aplikace?: boolean;
   /** stránka pro autora (dílna): vyhledávače ji neindexují */
   noindex?: boolean;
-  /** stránka osoby (profil, medailonek): Kalam 700 přednačtený (pruh se jménem je na první obrazovce)
-      a deska #deska-osoby musí být v DOM před prvním vykreslením (cíl letu fotky z karty) */
+  /** stránka osoby (profil, medailonek): deska #deska-osoby musí být v DOM před prvním vykreslením (cíl letu fotky z karty) */
   strankaOsoby?: boolean;
   /** stránka má desku osoby (#deska-osoby); medailonek bez obrazu a atributu ji nemá */
   deskaOsoby?: boolean;
@@ -41,11 +47,11 @@ interface Props {
 }
 // Název webu je Agora (design-v2, otázka 11 po D4); „atlas“ zůstává v textech o tom, jak se v něm pohybovat.
 const NAZEV_WEBU = 'Agora';
-const { titulek, popis = 'Agora: interaktivní atlas filozofie pro střední školy. Lidé, otázky, mapa a čas.', sekce, drobecky, zpet, obdobi, hledat = true, aplikace = false, noindex = false, strankaOsoby = false, deskaOsoby = strankaOsoby, ocekavat = [], tvary = [] } = Astro.props;
+const { titulek, popis = 'Agora: interaktivní atlas filozofie pro střední školy. Lidé, otázky, mapa a čas.', sekce, drobecky, zpet, obdobi, svet = svetStranky(obdobi), hledat = true, aplikace = false, noindex = false, strankaOsoby = false, deskaOsoby = strankaOsoby, ocekavat = [], tvary = [] } = Astro.props;
 const plnyTitulek = titulek === NAZEV_WEBU ? titulek : `${titulek} · ${NAZEV_WEBU}`;
 ---
 <!doctype html>
-<html lang="cs">
+<html lang="cs" data-svet={svet}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -64,8 +70,12 @@ const plnyTitulek = titulek === NAZEV_WEBU ? titulek : `${titulek} · ${NAZEV_WE
     {/* Do konce zkoušky se studenty: celý zveřejněný atlas mimo vyhledávače. Po zkoušce smaž tento řádek a vrať původní podmínku `noindex &&` (dílna zůstane mimo vyhledávače). */}
     {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="noindex" />}
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#EEE8DA" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1D1B18" media="(prefers-color-scheme: dark)" />
+    {svet ? <meta name="theme-color" content={POLE[svet]} /> : (
+      <>
+        <meta name="theme-color" content="#F5F3EC" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#1B1B1D" media="(prefers-color-scheme: dark)" />
+      </>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       // Ruční volba režimu (atlas-rezim) má přednost před nastavením systému; nastaví se před vykreslením.
@@ -202,7 +212,7 @@ const plnyTitulek = titulek === NAZEV_WEBU ? titulek : `${titulek} · ${NAZEV_WE
     </script>
     {deskaOsoby && <link rel="expect" href="#deska-osoby" blocking="render" />}
     {ocekavat.map((id) => <link rel="expect" href={`#${id}`} blocking="render" />)}
-    <Pisma ruka={strankaOsoby} />
+    <Pisma />
   </head>
   <body>
     <a class="preskocit" href="#obsah">Přeskočit na obsah</a>
@@ -258,7 +268,7 @@ const plnyTitulek = titulek === NAZEV_WEBU ? titulek : `${titulek} · ${NAZEV_WE
     gap: var(--s-3) var(--s-6);
     padding: var(--s-6) var(--s-5) var(--s-5);
     background: var(--list);
-    clip-path: var(--trh);
+    clip-path: var(--strih-1);
     filter: var(--odlep-m);
   }
   .paticka p { margin: 0; }

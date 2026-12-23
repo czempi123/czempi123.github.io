@@ -1,9 +1,10 @@
-// Domů: jeden jasný začátek. Ohyb na notebooku i telefonu, jediné hlavní tlačítko s údajem z dat cesty,
+// Domů: otázka, osa dob a jeden jasný začátek. Ohyb na notebooku i telefonu, změna doby, hlavní tlačítko s údajem z dat,
 // stav tlačítka u vracejícího se studenta bez probliknutí a Pokračuj jako tichý řádek.
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const CESTA = '/cesta/kdy-mam-dobry-duvod-verit/';
+const CESTA_RECKA = '/cesta/staci-vedet-co-je-spravne/';
 const denik = (cast: Record<string, unknown>) => JSON.stringify({ verze: 1, zapisy: [], vyzvy: [], navstivene: [], bloky: {}, aktivita: [], cesty: {}, ...cast });
 const SOKRATES = [{ odkaz: '/osobnost/sokrates/', nazev: 'Sókratés', kdy: '2026-10-02T09:00:00Z' }];
 const ROZPRACOVANA = { 'kdy-mam-dobry-duvod-verit': { nazev: 'Kdy mám dobrý důvod věřit?', pocet: 7, krok: 4, navstivene: [1, 2, 3, 4], kdy: '2026-10-03T08:00:00Z' } };
@@ -20,10 +21,10 @@ async function hrany(page: Page) {
     return {
       okno: { nahore: r('.hlavicka').dole, dole: getComputedStyle(lista).display === 'none' ? innerHeight : Math.round(lista.getBoundingClientRect().top) },
       nadpis: r('main h1'),
-      perex: r('.uvod .perex'),
+      hlas: r('.hlas-doby:not([hidden])'),
       tlacitko: r('[data-zacatek-tlacitko]'),
       udaj: r('[data-zacatek-udaj]'),
-      panel: r('.prvni-cesta'),
+      osa: r('.osa'),
       obdobi: r('#osm-obdobi'),
       posun: scrollY,
     };
@@ -31,34 +32,36 @@ async function hrany(page: Page) {
 }
 
 for (const { sirka, vyska } of [{ sirka: 1280, vyska: 720 }, { sirka: 390, vyska: 844 }]) {
-  test(`Domů · ohyb ${sirka} × ${vyska}: nadpis, perex a hlavní tlačítko jsou celé vidět bez posouvání`, async ({ page }) => {
+  test(`Domů · ohyb ${sirka} × ${vyska}: otázka, hlas, hlavní tlačítko a osa dob jsou celé vidět bez posouvání`, async ({ page }) => {
     await page.setViewportSize({ width: sirka, height: vyska });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
-    // Nadpis je titul s osou dějin přímo na papíře (redesign-v4).
-    await expect(page.locator('main h1')).toHaveClass(/(^|\s)uvod__h1(\s|$)/);
-    const m = await hrany(page);
-    expect(m.posun).toBe(0);
-    expect(m.nadpis.nahore).toBeGreaterThanOrEqual(m.okno.nahore);
-    for (const [co, prvek] of Object.entries({ nadpis: m.nadpis, perex: m.perex, tlacitko: m.tlacitko, udaj: m.udaj })) {
-      expect(prvek.dole, `${co} končí nad ohybem`).toBeLessThanOrEqual(m.okno.dole);
+    // Platí pro každou dobu: citáty a údaje jsou různě dlouhé.
+    for (const doba of ['1', '2', '3']) {
+      await page.locator(`.osa input[value="${doba}"]`).check({ force: true });
+      const m = await hrany(page);
+      expect(m.posun).toBe(0);
+      expect(m.nadpis.nahore).toBeGreaterThanOrEqual(m.okno.nahore);
+      for (const [co, prvek] of Object.entries({ nadpis: m.nadpis, hlas: m.hlas, tlacitko: m.tlacitko, udaj: m.udaj, osa: m.osa })) {
+        expect(prvek.dole, `doba ${doba}: ${co} končí nad ohybem`).toBeLessThanOrEqual(m.okno.dole);
+      }
     }
-    // Pod začátkem je vidět kus dalšího obsahu: lístek první cesty (na telefonu pod začátkem, na notebooku vedle něj).
-    expect(m.okno.dole - m.panel.nahore).toBeGreaterThanOrEqual(96);
     await page.screenshot({ path: `test-results/snimky/domu-ohyb-${sirka}x${vyska}.png` });
   });
 }
 
-test('Domů: jedna výzva k začátku, údaj z dat cesty a vedlejší odkaz na Sókrata', async ({ page }) => {
+test('Domů: jedna výzva k začátku s údajem z dat cesty a pod ní první cesta', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const hlavni = page.locator('main .tlacitko--hlavni');
   await expect(hlavni).toHaveCount(1);
-  await expect(hlavni).toHaveText('Začít první cestu');
-  await expect(hlavni).toHaveAttribute('href', `${CESTA}1/`);
-  await expect(page.locator('[data-zacatek-udaj]')).toHaveText('První cesta · asi 17 minut · 7 kroků');
-  await expect(page.locator('.uvod').getByRole('link', { name: 'Poznat Sókrata' })).toHaveAttribute('href', '/osobnost/sokrates/');
+  await expect(hlavni).toHaveText('Začít cestu');
+  await expect(hlavni).toHaveAttribute('href', `${CESTA_RECKA}1/`);
+  await expect(page.locator('[data-zacatek-udaj]')).toHaveText('Stačí vědět, co je správné? asi 30 minut · 8 kroků');
+  await expect(page.locator('.uvod').getByRole('link', { name: 'Aristotelés' })).toHaveAttribute('href', '/osobnost/aristoteles/');
+  // Cesta doby je na hlavním tlačítku, vedlejší odkaz na ni nový student nevidí.
+  await expect(page.locator('.hlas-doby__cesta:visible')).toHaveCount(0);
   // Mapa zůstává v hlavičce a ve třech vstupech, ne v úvodu; druhé tlačítko tu není. První cesta je týž lístek
   // jako všude (karta cesty, K6), jen velký a vede rovnou na krok 1.
   await expect(page.locator('.uvod a[href="/mapa/"]')).toHaveCount(0);
@@ -73,7 +76,7 @@ test('Domů: jedna výzva k začátku, údaj z dat cesty a vedlejší odkaz na S
   // Nový student žádné Pokračuj nevidí.
   await expect(page.locator('astro-island[component-url*="Pokracuj"]:not([ssr])')).toHaveCount(1);
   await expect(page.getByRole('navigation', { name: 'Pokračuj, kde jsi skončil' })).toHaveCount(0);
-  await hlavni.click();
+  await panel.click();
   await expect(page).toHaveURL(`${CESTA}1/`);
   await expect(page.locator('h1')).toHaveText('Odpověď z Delf');
 });
@@ -106,8 +109,8 @@ test('Domů: vracející se student má tlačítko podle deníku hned, bez ček�
   // Cizí nebo rozbitý záznam začátek nerozbije.
   await page.evaluate(() => localStorage.setItem('atlas-denik', '{"verze":1,"cesty":"nesmysl"'));
   await page.goto('/');
-  await expect(hlavni).toHaveText('Začít první cestu');
-  await expect(hlavni).toHaveAttribute('href', `${CESTA}1/`);
+  await expect(hlavni).toHaveText('Začít cestu');
+  await expect(hlavni).toHaveAttribute('href', `${CESTA_RECKA}1/`);
 });
 
 test('Domů: Pokračuj je tichý řádek, neopakuje hlavní tlačítko a po načtení neposune obsah', async ({ page }) => {
@@ -140,17 +143,61 @@ test('Domů: Pokračuj je tichý řádek, neopakuje hlavní tlačítko a po nač
   expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
 });
 
-test('Domů: celý úvod jde projít klávesnicí ve smysluplném pořadí', async ({ page }) => {
+test('Domů: osa dob se ovládá klávesnicí a změní barvu, předmět, hlas i cestu', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await page.locator('[data-zacatek-tlacitko]').focus();
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('data-svet', '1');
+  await page.getByRole('link', { name: 'Aristotelés' }).first().focus();
+  await page.keyboard.press('Tab');
   await expect(page.locator('[data-zacatek-tlacitko]')).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.locator('.prvni-cesta')).toBeFocused();
-  await page.keyboard.press('Tab');
-  await expect(page.locator('.uvod').getByRole('link', { name: 'Poznat Sókrata' })).toBeFocused();
-  await page.keyboard.press('Shift+Tab');
-  await page.keyboard.press('Shift+Tab');
-  await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(`${CESTA}1/`);
+  await expect(page.getByRole('radio', { name: 'Počátky a klasické Řecko' })).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('radio', { name: 'Helenismus a Řím' })).toBeChecked();
+  await expect(html).toHaveAttribute('data-svet', '2');
+  await expect(page.locator('.predmet--2')).toBeVisible();
+  await expect(page.locator('.predmet--1')).toBeHidden();
+  await expect(page.locator('.hlas-doby:visible')).toContainText('Epikúros');
+  await expect(page.locator('[data-zacatek-tlacitko]')).toHaveAttribute('href', '/cesta/kolik-je-dost/1/');
+  await expect(page.locator('[data-zacatek-udaj]')).toContainText('Kolik je dost?');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#1D5541');
+  // Doby bez obsahu jsou vypnuté a šipka je přeskočí zpátky na první.
+  await expect(page.locator('.osa input:disabled')).toHaveCount(5);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(html).toHaveAttribute('data-svet', '1');
+  await expect(page.locator('.rozliv')).toHaveCount(0);
+  for (const doba of ['1', '2', '3']) {
+    await page.locator(`.osa input[value="${doba}"]`).check({ force: true });
+    await page.waitForTimeout(1300);
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    expect(axe.violations.map((v) => `doba ${doba}: ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+  }
+});
+
+test('Domů: rozpracovanou cestu změna doby nepřepíše, cesta doby je vedlejší odkaz; po Zpět zůstane zvolená doba', async ({ page }) => {
+  await page.goto('/denik/');
+  await page.evaluate((d) => localStorage.setItem('atlas-denik', d), denik({ cesty: ROZPRACOVANA }));
+  await page.goto('/');
+  await page.locator('.osa input[value="3"]').check({ force: true });
+  await expect(page.locator('[data-zacatek-tlacitko]')).toHaveAttribute('href', `${CESTA}4/`);
+  const cestaDoby = page.locator('.hlas-doby__cesta:visible');
+  await expect(cestaDoby).toHaveCount(1);
+  await expect(cestaDoby).toHaveAttribute('href', '/cesta/kde-je-stesti-kdyz-o-vsechno-prijdu/1/');
+  await cestaDoby.click();
+  await expect(page).toHaveURL(/kde-je-stesti/);
+  await page.goBack();
+  await expect(page.locator('html')).toHaveAttribute('data-svet', '3');
+  await expect(page.locator('.hlas-doby:visible')).toContainText('Boëthius');
+});
+
+test('Domů: bez skriptů platí první doba a stránky dob jsou dostupné z odkazů', async ({ browser }) => {
+  const kontext = await browser.newContext({ javaScriptEnabled: false });
+  const page = await kontext.newPage();
+  await page.goto('/');
+  await expect(page.locator('.hlas-doby:visible')).toContainText('Aristotelés');
+  await expect(page.locator('[data-zacatek-tlacitko]')).toHaveAttribute('href', `${CESTA_RECKA}1/`);
+  await expect(page.getByRole('navigation', { name: 'Období' }).getByRole('link')).toHaveCount(3);
+  await kontext.close();
 });

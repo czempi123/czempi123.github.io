@@ -75,11 +75,9 @@ const navraty = JSON.stringify(await g.__navratyTecky);
     position: sticky;
     top: 0;
     z-index: 40;
-    /* Tečkovaný papír: u horního okraje sedí na tečky stránky. */
     background-color: var(--papir);
-    background-image: radial-gradient(circle at 1px 1px, var(--tecka) 1.1px, transparent 1.4px), var(--zrno), var(--svetlo);
-    background-size: var(--tecky-krok) var(--tecky-krok), 240px 240px, 100vw 100vh;
-    background-repeat: repeat, repeat, no-repeat;
+    background-image: var(--zrno);
+    background-size: 240px 240px;
     /* Při přechodu mezi stránkami hlavička stojí a otočí se jen list pod ní (global.css › Přechody). */
     view-transition-name: hlavicka;
   }

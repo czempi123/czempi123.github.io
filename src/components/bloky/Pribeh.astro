@@ -41,16 +41,20 @@ const [pw, ph] = pomer.split('/').map(Number);
 const obraz = obrazek ? data.zdroje.obrazky.find((o) => o.id === obrazek) : undefined;
 const kredit = obraz && Astro.url.pathname.startsWith('/cesta/') ? obraz : undefined;
 const naVysku = pw < ph;
+// Scéna bez obrazu i bez osoby nemá co na desce ukázat: deska odpadne a popisek stojí pod vyprávěním jako poznámka
+// (revize atlasu 12/2026: prázdný rám s ornamentem vypadal jako obrázek, který se nenačetl).
+const bezDesky = !obrazek && !osoba;
 ---
-<section class:list={['pribeh', `obdobi-${obdobi}`, { 'pribeh--na-vysku': naVysku }]} id={id}>
+<section class:list={['pribeh', `obdobi-${obdobi}`, { 'pribeh--na-vysku': naVysku, 'pribeh--bez-desky': bezDesky }]} id={id}>
   <div class="pribeh__mrizka">
-    <div class="pribeh__deska">
+    {!bezDesky && <div class="pribeh__deska">
       <Deska osoba={osoba} obdobi={obdobi} obrazek={obrazek} obrazOsoby={false} pomer={pomer}>{nezlomitelne(popisek)}{kredit && <span class="pribeh__kredit">{nezlomitelne(kredit.autor)}. Licence <a href={kredit.url} rel="noopener">{kredit.licence}</a>.</span>}</Deska>
-    </div>
+    </div>}
     <div class="pribeh__text cisty-list">
       {nadtitulek && <p class="t-nadtitulek pribeh__nadtitulek">{nezlomitelne(nadtitulek)}</p>}
       {titulek && <h3 class="t-h2 pribeh__titulek" set:html={radek(titulek)} />}
       <div class="pribeh__scena"><slot /></div>
+      {bezDesky && <p class="t-popisek pribeh__poznamka">{nezlomitelne(popisek)}</p>}
     </div>
   </div>
 </section>
@@ -67,6 +71,7 @@ const naVysku = pw < ph;
   .pribeh__titulek { margin-bottom: var(--s-5); max-width: 16ch; }
   .pribeh__scena { max-width: var(--ctenarsky-sloupec); }
   .pribeh__scena :global(p:last-child) { margin-bottom: 0; }
+  .pribeh__poznamka { margin: var(--s-5) 0 0; max-width: var(--ctenarsky-sloupec); }
   .pribeh__kredit { display: block; margin-top: var(--s-2); }
   /* Obraz na výšku by nad textem zabral celou obrazovku; držíme ho na šířce jedné karty. */
   .pribeh--na-vysku .pribeh__deska { max-width: 400px; }
@@ -76,6 +81,7 @@ const naVysku = pw < ph;
       gap: var(--s-7);
       align-items: start;
     }
+    .pribeh--bez-desky .pribeh__mrizka { grid-template-columns: minmax(0, 1fr); }
     .pribeh__deska { position: sticky; top: calc(var(--hlavicka) + var(--hodina) + var(--s-5)); }
     .pribeh--na-vysku .pribeh__deska { max-width: none; }
   }

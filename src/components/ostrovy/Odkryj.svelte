@@ -159,7 +159,6 @@
   <div class={['odkryj__slozka', odkryto && 'odkryj__slozka--odkryto']} data-cast="slozka">
     {#if odkryto}
       <div class="listek-paska blok__vazba odkryto" data-cast="zpetna" role="region" aria-label="Srovnání" aria-live="polite" tabindex="-1" bind:this={oblast}>
-        <span class="paska paska--mala paska--nahore" aria-hidden="true"></span>
         {#if children}{@render children()}{/if}
 
         {#if modelove.length}

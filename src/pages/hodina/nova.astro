@@ -8,18 +8,19 @@ import { data } from '../../lib/data';
 
 const obdobi = data.obdobi.map((o) => ({ id: o.id, nazev: o.nazev }));
 ---
-<Zakladni titulek="Připravit hodinu" popis="Složení hodiny z míst v atlasu: kroky cest, bloky, kapitoly a hlasy." drobecky={[{ text: 'Pro učitele' }, { text: 'Připravit hodinu' }]} hledat={false}>
+<Zakladni titulek="Připravit hodinu" popis="Složení hodiny z míst v atlasu: kroky cest, bloky, kapitoly a hlasy." drobecky={[{ text: 'Pro učitele' }, { text: 'Připravit hodinu' }]} hledat={false} svet="tvuj">
   <div class="stranka">
-    <header class="hlava ctenarsky">
+    <header class="pole-hlava hlava">
       <h1 class="t-h1">Připravit hodinu</h1>
-      <p class="t-perex">Vyber z atlasu kroky cest, bloky, kapitoly a hlasy, seřaď je a připiš si poznámky. Studentům pošli odkaz; poznámky zůstanou jen u tebe.</p>
+      <p class="t-perex ctenarsky">Vyber z atlasu kroky cest, bloky, kapitoly a hlasy, seřaď je a připiš si poznámky. Studentům pošli odkaz; poznámky zůstanou jen u tebe.</p>
     </header>
     <Skladatel client:load obdobi={obdobi} />
   </div>
 </Zakladni>
 
 <style>
-  .hlava { padding: var(--s-6) 0 var(--s-5); }
+  .hlava { margin-bottom: var(--s-6); }
+  .hlava .ctenarsky { margin-inline: 0; }
   @media print { .hlava { display: none; } }
   h1 { margin-bottom: var(--s-4); }
 </style>

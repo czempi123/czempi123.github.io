@@ -61,19 +61,19 @@
 {#if stav === 'nacitam'}
   <p class="t-ovladani nacitam">Načítám hodinu…</p>
 {:else if stav === 'neplatna'}
-  <div class="neplatna">
+  <div class="neplatna pole-hlava">
     <h1 class="t-h1">Hodina</h1>
     <p class="t-perex">Tenhle odkaz žádnou hodinu nenese. Zkus ho otevřít ještě jednou celý.</p>
     <p class="t-ovladani"><a class="domu" href="/">Domů</a></p>
   </div>
 {:else if stav === 'chyba'}
-  <div class="neplatna">
+  <div class="neplatna pole-hlava">
     <h1 class="t-h1">{nadpis}</h1>
     <p class="t-perex">Hodinu se nepodařilo načíst. Zkus stránku obnovit.</p>
     <p class="t-ovladani"><a class="domu" href="/">Domů</a></p>
   </div>
 {:else}
-  <header class="hlava">
+  <header class="pole-hlava hlava">
     <p class="t-nadtitulek nadtitulek">Hodina · {pocetZastaveni(zastaveni.length)}</p>
     <h1 class="t-h1">{nezlomitelne(nadpis)}</h1>
     {#if prvni !== null && aktivni}
@@ -134,7 +134,7 @@
   .neplatna h1 { margin-bottom: var(--s-4); }
   .domu { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; }
 
-  .hlava { padding: var(--s-6) 0 var(--s-5); }
+  .hlava { margin-bottom: var(--s-6); }
   .nadtitulek { margin: 0 0 var(--s-3); color: var(--ink-2); }
   h1 { margin: 0; overflow-wrap: anywhere; }
   .akce { margin-top: var(--s-5); }

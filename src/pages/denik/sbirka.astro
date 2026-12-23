@@ -11,10 +11,10 @@ const { stranky } = await dataZapisniku([]);
 const obdobiStranek: Record<string, number> = {};
 for (const [adresa, s] of Object.entries(stranky)) if (s.obdobi) obdobiStranek[adresa] = s.obdobi;
 ---
-<Zakladni titulek="Moje sbírka" sekce="denik" drobecky={[{ text: 'Můj deník', href: '/denik/' }, { text: 'Moje sbírka' }]} hledat={false}>
+<Zakladni titulek="Moje sbírka" sekce="denik" svet="tvuj" drobecky={[{ text: 'Můj deník', href: '/denik/' }, { text: 'Moje sbírka' }]} hledat={false}>
   <script is:inline>document.documentElement.dataset.tisk = 'sbirka';</script>
   <div class="stranka ctenarsky bez-obdobi">
-    <header class="hlava">
+    <header class="pole-hlava">
       <div class="titulek"><div class="titulek__list"><h1 class="titulek__jmeno">{TEXTY_SBIRKY.nadpis}</h1></div></div>
       <div class="netisk"><div class="titulek-pruh"><p class="titulek-pruh__papir"><span class="titulek-pruh__text">{TEXTY_SBIRKY.pruh}</span></p></div></div>
       <p class="t-perex perex netisk">{TEXTY_SBIRKY.perex}</p>
@@ -25,6 +25,5 @@ for (const [adresa, s] of Object.entries(stranky)) if (s.obdobi) obdobiStranek[a
 
 <style>
   .stranka { padding-bottom: var(--s-8); }
-  .hlava { padding: var(--s-6) 0 var(--s-2); }
   .perex { margin: var(--s-5) 0 0; }
 </style>

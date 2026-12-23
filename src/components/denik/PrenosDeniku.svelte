@@ -91,7 +91,6 @@
 
 {#if cast === 'prichozi' && (prichozi || zpravaPrichozi)}
   <div class="listek-paska prichozi" aria-live="polite">
-    <span class="paska paska--mala paska--nahore" aria-hidden="true"></span>
     {#if prichozi}
       <p class="prichozi__text">Tenhle odkaz nese deník z jiného prohlížeče. Přidat ho k tomu, co máš tady?</p>
       <div class="blok__akce">

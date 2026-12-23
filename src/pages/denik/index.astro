@@ -22,9 +22,9 @@ const zapisnik = await dataZapisniku(Object.keys(katalog.osoby));
 // Kartičky: pojmy a z kvízu Co ti zůstalo? jen to, co je na lícu a na rubu (src/components/denik/_karticky-data.ts).
 const karticky = dataKarticek(TVOJE_OBDOBI.map((t) => ({ obdobi: t.obdobi, barva: posledniObdobi(t) })));
 ---
-<Zakladni titulek="Můj deník" sekce="denik" drobecky={[{ text: 'Můj deník' }]} hledat={false}>
+<Zakladni titulek="Můj deník" sekce="denik" svet="tvuj" drobecky={[{ text: 'Můj deník' }]} hledat={false}>
   <div class="stranka ctenarsky bez-obdobi">
-    <header class="hlava">
+    <header class="pole-hlava">
       <div class="titulek"><div class="titulek__list"><h1 class="titulek__jmeno">Můj deník.</h1></div></div>
       <div><div class="titulek-pruh"><p class="titulek-pruh__papir"><span class="titulek-pruh__text">Jen tvůj, jen v tomhle prohlížeči.</span></p></div></div>
       <p class="t-perex perex">Tvoje odpovědi, stanoviska a výzvy. Nikdo jiný je nevidí a nic se nehodnotí.</p>
@@ -51,11 +51,11 @@ const karticky = dataKarticek(TVOJE_OBDOBI.map((t) => ({ obdobi: t.obdobi, barva
 
 <style>
   .stranka { padding-bottom: var(--s-8); }
-  .hlava { padding: var(--s-6) 0 var(--s-2); }
   .perex { margin: var(--s-5) 0 0; }
   /* Deník jako sešit (redesign-v4, R7): obsah leží na listu kroužkového sešitu, kroužky vlevo, okraj červenou tužkou. */
-  .zapisnik { position: relative; margin-top: var(--s-7); padding: var(--s-6) var(--s-5) var(--s-6) calc(var(--s-5) + 34px); background: var(--list); box-shadow: var(--lezi); }
+  /* Obsah doplní až ostrov z prohlížeče: list je od začátku vysoký přes okno, aby patička neuskočila (CLS). */
+  .zapisnik { position: relative; z-index: 2; min-height: 100svh; margin-top: calc(-1 * var(--s-5)); padding: var(--s-6) var(--s-5) var(--s-6) calc(var(--s-5) + 34px); background: var(--list); box-shadow: var(--lezi); }
   .zapisnik::before { content: ""; position: absolute; top: 18px; bottom: 18px; left: 10px; width: 16px; background: radial-gradient(circle at 8px 8px, var(--papir) 5px, var(--tuzka) 5.5px, var(--tuzka) 6.5px, transparent 7px) 0 0 / 16px 34px repeat-y; }
   .zapisnik::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--s-5) + 22px); border-left: 1.5px solid color-mix(in srgb, var(--cervena-tuzka) 40%, transparent); }
-  @media (max-width: 699px) { .zapisnik { margin-inline: calc(-1 * var(--okraj)); padding: var(--s-5) var(--okraj) var(--s-5) calc(var(--okraj) + 26px); } .zapisnik::after { left: calc(var(--okraj) + 16px); } }
+  @media (max-width: 699px) { .zapisnik { z-index: 0; margin-top: -12px; margin-inline: calc(-1 * var(--okraj)); padding: var(--s-5) var(--okraj) var(--s-5) calc(var(--okraj) + 26px); } .zapisnik::after { left: calc(var(--okraj) + 16px); } }
 </style>

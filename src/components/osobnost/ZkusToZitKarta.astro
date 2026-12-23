@@ -9,7 +9,6 @@ const { id, nazev, delka = 'jeden týden', odkaz } = Astro.props;
 const NAZEV = ODDILY.zkus.nazev;
 ---
 <section class="zkus papirovy-list" id={ODDILY.zkus.kotva} aria-labelledby="zkus-titulek" data-oddil={NAZEV}>
-  <span class="paska" aria-hidden="true"></span>
   <p class="t-nadtitulek zkus__nad">{NAZEV} · {delka}</p>
   <h2 class="t-h2" id="zkus-titulek">{nazev}</h2>
   <div class="ctenarsky zkus__text"><slot /></div>
@@ -21,9 +20,8 @@ const NAZEV = ODDILY.zkus.nazev;
     margin: var(--s-10) 0 var(--s-9);
     padding: var(--s-7) var(--s-5) var(--s-6);
   }
-  .zkus > .paska { top: -14px; left: 56px; rotate: -3deg; }
   .zkus__nad { margin: 0 0 var(--s-2); color: var(--p); }
   .zkus__text { margin: var(--s-4) 0 var(--s-5); }
   @media (min-width: 900px) { .zkus { padding: 40px 40px 36px; } }
-  @media (max-width: 699px) { .zkus { margin-top: var(--s-9); padding: 30px 16px 22px; } .zkus > .paska { left: 32px; } }
+  @media (max-width: 699px) { .zkus { margin-top: var(--s-9); padding: 30px 16px 22px; } }
 </style>

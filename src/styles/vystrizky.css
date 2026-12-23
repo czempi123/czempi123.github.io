@@ -1,0 +1,234 @@
+/* Papír a výstřižky ve světech dob (docs/svety.md › Papír): lehce sjednocující materiál, nikdy hlavní motiv.
+   Čtyři věci: jemné zrno na poli a na listu, hrana střižená nůžkami (rovné, ne úplně pravidelné strany), předměty
+   a lidé jako výstřižky s okrajem papíru (public/vystrizky) a tenký stín pod tím, co leží.
+   Co se čte, má jen měkký stín. Co se dá stisknout, má obrys a tloušťku kartonu. */
+:root[data-svet] {
+  /* Střih nůžkami: odchylka 2 až 4 px, kratší strany se nelámou. Pole má jen spodní hranu. */
+  --strih-1: polygon(0 3px, 31% 0, 68% 2px, 100% 0, calc(100% - 2px) 42%, 100% 100%, 57% calc(100% - 3px), 22% 100%, 2px calc(100% - 2px), 0 55%);
+  --strih-2: polygon(2px 0, 44% 2px, 100% 1px, 100% 38%, calc(100% - 3px) calc(100% - 2px), 66% 100%, 28% calc(100% - 2px), 0 100%, 2px 61%, 0 24%);
+  --strih-3: polygon(0 0, 52% 3px, 100% 2px, calc(100% - 2px) 100%, 40% calc(100% - 2px), 0 100%, 3px 47%);
+  --strih-pole: polygon(0 0, 100% 0, 100% calc(100% - 5px), 83% calc(100% - 1px), 62% calc(100% - 9px), 38% calc(100% - 2px), 17% calc(100% - 11px), 0 calc(100% - 3px));
+  --zrno-pole: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .34 -.13'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23z)'/%3E%3C/svg%3E");
+  /* Papír výstřižku je ve dne i v noci stejný: drží k předmětu, ne k listu. */
+  --vystr: #F6EFE2; --na-vystr: #1C140C;
+  /* Barvy listu pod jiným jménem: kus papíru na poli doby si je vezme zpátky (.osobnost__titulek .vstup). */
+  --l-ink: var(--ink); --l-ink-2: var(--ink-2); --l-ink-3: var(--ink-3); --l-tuzka: var(--tuzka); --l-papir: var(--papir);
+}
+.obdobi-1 { --l-p: var(--p-1); } .obdobi-2 { --l-p: var(--p-2); } .obdobi-3 { --l-p: var(--p-3); } .obdobi-4 { --l-p: var(--p-4); }
+.obdobi-5 { --l-p: var(--p-5); } .obdobi-6 { --l-p: var(--p-6); } .obdobi-7 { --l-p: var(--p-7); } .obdobi-8 { --l-p: var(--p-8); }
+@media print { :root[data-svet][data-svet] { --zrno: linear-gradient(transparent, transparent); --zrno-pole: linear-gradient(transparent, transparent); } }
+/* Klidný režim: hladký papír, nic natočeného. Střižená hrana zůstává, je to tvar věci, ne pohyb ani vzor. */
+:root[data-svet][data-klidny][data-klidny] { --natoceni: 0; --zrno: linear-gradient(transparent, transparent); --zrno-pole: linear-gradient(transparent, transparent); }
+:root[data-svet] main { overflow-x: clip; }
+
+/* ─── Pole doby pod hlavičkou stránky: přes celou šířku okna, dole ustřižené. Písmo na něm přejmenuje barvy listu. ─── */
+:root[data-svet] :is(.hlavicka, .cesta-hlavicka) { background-image: var(--zrno-pole); }
+:root[data-svet='0'] :is(.hlavicka, .cesta-hlavicka) { background-image: var(--zrno); }
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .drobecky { background: var(--zrno-pole) var(--pole); box-shadow: 0 0 0 100vmax var(--pole); clip-path: inset(0 -100vmax -1px); color: var(--na2); }
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .drobecky a { color: inherit; }
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) :is(.hlavicka-stranky, .pole-hlava, .krok__hlava, .cesta__hlava, .osobnost__titulek, .dvojice__pole, .cesta-hlavicka) {
+  --ink: var(--na); --ink-2: var(--na2); --ink-3: var(--na2); --p: var(--na); --tuzka: var(--na2); --ruka: var(--na2); color: var(--na);
+}
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) :is(.hlavicka-stranky, .pole-hlava, .krok__hlava, .cesta__hlava, .osobnost__hlavicka, .dvojice__pole, .medailonek__uvod) { position: relative; isolation: isolate; }
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) :is(.hlavicka-stranky, .pole-hlava, .krok__hlava, .cesta__hlava, .osobnost__hlavicka, .dvojice__pole, .medailonek__uvod)::before {
+  content: ""; position: absolute; z-index: -2; top: -1px; bottom: 0; left: calc(50% - 50vw); width: 100vw;
+  background: var(--zrno-pole) var(--pole); clip-path: var(--strih-pole); pointer-events: none;
+}
+/* Razítko člověka na poli je celé v barvě písma pole. */
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) :is(.hlavicka-stranky, .cesta__hlava) .razitko-cloveka { --p: var(--na); }
+/* Kus papíru položený na poli má zase barvy listu. Na telefonu jsou cesty osobnosti odkazy přímo na poli. */
+:root[data-svet] .cesta-hlavicka .listek-cesty { --ink: var(--l-ink); --ink-2: var(--l-ink-2); --ink-3: var(--l-ink-3); --tuzka: var(--l-tuzka); --p: var(--l-p); color: var(--l-ink); }
+@media (min-width: 900px) {
+  :root[data-svet] .osobnost__titulek :is(.vstup--cesta .vstup__text, .vstup__pahyl) { --ink: var(--l-ink); --ink-2: var(--l-ink-2); --ink-3: var(--l-ink-3); --tuzka: var(--l-tuzka); --p: var(--l-p); color: var(--l-ink); }
+}
+
+/* Jméno a název stránky: tisk na poli, bez masky a stínu. Pointa je proužek papíru přilepený pod jménem. */
+:root[data-svet] .titulek__list { padding-top: 10px; }
+:root[data-svet] .titulek__jmeno { font-weight: 500; text-shadow: none; -webkit-mask: none; mask: none; }
+:root[data-svet] .titulek-pruh { margin-left: 0; filter: none; rotate: calc(-1.6deg * var(--natoceni)); }
+:root[data-svet] .titulek-pruh__papir { background: var(--vystr); color: var(--na-vystr); clip-path: var(--strih-2); font-family: var(--font-serif); font-weight: 500; font-size: clamp(20px, 2.1vw, 30px); line-height: 1.2; padding: 9px 18px 11px; }
+:root[data-svet='0'] .titulek-pruh__papir { background: var(--ink); color: var(--na-inkoustu); }
+:root[data-svet] .titulek-pruh__papir::after { display: none; }
+:root[data-svet] .titulek-pruh__text { -webkit-mask: none; mask: none; text-shadow: none; }
+
+/* ─── Hlavička osobnosti: vlevo jméno, pointa a cesty, vpravo člověk jako výstřižek, který přesahuje přes hranu pole. ─── */
+:root[data-svet] .osobnost__hlavicka { padding-top: 0; }
+:root[data-svet] .osobnost__hlavicka::before { z-index: -1; }
+:root[data-svet] .osobnost__titulek { padding-block: var(--s-4) var(--s-5); }
+:root[data-svet] .osobnost .osobnost__nad { margin-bottom: var(--s-4); padding-left: 0; }
+:root[data-svet] .osobnost .razitko-mista { display: flex; flex-flow: row wrap; gap: 2px 14px; width: auto; height: auto; padding: 0; border: 0; outline: 0; border-radius: 0; rotate: none; opacity: 1; font-size: var(--fs-maly); text-align: left; letter-spacing: 0; }
+:root[data-svet] .osobnost .razitko-mista :is(b, strong) { font-weight: 600; }
+:root[data-svet] .osobnost .data--dvojice { display: block; }
+:root[data-svet] .osobnost:not(.osobnost--dvojice) .osobnost__h1 .titulek__jmeno { font-size: clamp(54px, 9vw, 136px); line-height: .9; letter-spacing: -.04em; }
+:root[data-svet] .osobnost__h1 .titulek-pruh { margin-top: var(--s-4); }
+:root[data-svet] .osobnost .vstup--cesta:focus-visible { outline-color: var(--na); }
+:root[data-svet] .deska--vystrizek .deska__list { padding: 0; background: none; box-shadow: none; rotate: none; }
+:root[data-svet] .deska--vystrizek .deska__plocha { display: block; overflow: visible; aspect-ratio: auto !important; }
+:root[data-svet] .deska--vystrizek .deska__plocha { filter: var(--foto); }
+:root[data-svet] .deska--vystrizek .deska__plocha img { position: static; width: auto; height: auto; max-width: 100%; margin-inline: auto; object-fit: contain; filter: drop-shadow(0 2px 1px rgb(0 0 0 / .22)) drop-shadow(0 14px 16px rgb(0 0 0 / .26)); }
+/* Obraz, který se vystřihnout nedá (kodex, rukopis, deskový obraz): celý list s okrajem papíru, střižený od ruky. */
+:root[data-svet] .osobnost__deska .deska:not(.deska--vystrizek) .deska__list { padding: 0; background: none; box-shadow: none; filter: drop-shadow(0 2px 1px rgb(0 0 0 / .22)) drop-shadow(0 12px 14px rgb(0 0 0 / .26)); rotate: calc(2.4deg * var(--natoceni)); }
+:root[data-svet] .osobnost__deska .deska:not(.deska--vystrizek) .deska__plocha { border: 10px solid var(--vystr); clip-path: var(--strih-1); background: var(--vystr); box-shadow: none; }
+/* Bez obrazu: atribut člověka na kolečku papíru. */
+:root[data-svet] .osobnost__deska .deska__plocha.papir { --p: var(--na-vystr); display: grid; aspect-ratio: 1 !important; border: 0; clip-path: polygon(50% 0, 66% 3%, 81% 10%, 92% 22%, 99% 38%, 100% 55%, 95% 72%, 85% 86%, 70% 96%, 52% 100%, 34% 97%, 18% 89%, 7% 76%, 1% 60%, 0 43%, 6% 27%, 16% 13%, 32% 4%); }
+:root[data-svet] .osobnost__deska .deska__razitko { width: 74%; height: auto; aspect-ratio: 1; rotate: none; }
+@media (max-width: 899px) {
+  :root[data-svet] .osobnost__hlavicka { gap: 0; }
+  :root[data-svet] .osobnost__hlavicka::before { bottom: 26px; }
+  :root[data-svet] .osobnost__deska { justify-self: end; max-width: 100%; padding: 0; }
+  :root[data-svet] .osobnost__titulek { padding-block: var(--s-2) var(--s-3); }
+  /* Společný profil má pod obrazem dvě „proč“ rovnou v hlavičce: leží na poli a píšou jeho barvou. */
+  :root[data-svet] .osobnost--dvojice .osobnost__hlavicka { padding-bottom: var(--s-2); }
+  :root[data-svet] .osobnost--dvojice .osobnost__titulek { padding-block: 0 var(--s-2); }
+  :root[data-svet] .osobnost--dvojice .osobnost__hlavicka::before { bottom: 0; }
+  :root[data-svet] .osobnost--dvojice .osobnost__deska figcaption { --ink: var(--na); --ink-2: var(--na2); --ink-3: var(--na2); --p: var(--na); --tuzka: var(--na2); color: var(--na); }
+  :root[data-svet] .osobnost--dvojice .osobnost__deska .vlys { color: var(--l-ink-2); }
+  :root[data-svet] .osobnost--dvojice .osobnost__titulek .vstup { --ink: var(--l-ink); --ink-2: var(--l-ink-2); --ink-3: var(--l-ink-3); --tuzka: var(--l-tuzka); --p: var(--l-p); color: var(--l-ink); }
+  :root[data-svet] .osobnost__titulek .osobnost__nad { margin-bottom: var(--s-3); }
+  :root[data-svet] .deska--vystrizek .deska__plocha img { max-height: min(270px, 34svh); }
+  :root[data-svet] .osobnost__deska .deska__plocha.papir { width: 190px; aspect-ratio: 1 !important; }
+  :root[data-svet] .osobnost:not(.osobnost--dvojice) .osobnost__deska .deska:not(.deska--vystrizek) .deska__plocha:not(.papir) { width: min(250px, 66vw); aspect-ratio: 5 / 4 !important; }
+}
+@media (min-width: 900px) {
+  /* Popisek obrazu a otázky leží až na listu pod polem, proto se figura rozpadne do mřížky hlavičky. */
+  :root[data-svet] .osobnost__hlavicka { grid-template-columns: minmax(0, 1fr) minmax(300px, 37%); grid-template-rows: auto auto; gap: 0 var(--s-7); }
+  :root[data-svet] .osobnost__hlavicka::before { position: relative; grid-area: 1 / 1 / 2 / -1; inset: auto; align-self: stretch; margin-left: calc(50% - 50vw); }
+  :root[data-svet] .osobnost__titulek { grid-area: 1 / 1; align-self: end; padding-block: var(--s-6) var(--s-8); }
+  :root[data-svet] .osobnost__hlavicka :is(.osobnost__deska, .deska) { display: contents; }
+  :root[data-svet] .osobnost__hlavicka .deska__list { grid-area: 1 / 2; align-self: end; justify-self: center; width: 100%; margin-bottom: -34px; }
+  :root[data-svet] .osobnost__hlavicka .deska:not(.deska--vystrizek) .deska__list { width: min(100%, 440px); margin-block: var(--s-5) -34px; }
+  /* Dvojice má pod obrazem dvě „proč“, proto je obraz menší: první odstavec má být vidět bez posouvání. */
+  :root[data-svet] .osobnost--dvojice .osobnost__hlavicka .deska:not(.deska--vystrizek) .deska__list { width: min(100%, 300px); margin-block: 0 -26px; }
+  :root[data-svet] .osobnost--dvojice .osobnost__titulek { padding-block: var(--s-1) var(--s-3); }
+  :root[data-svet] .osobnost__hlavicka .deska__plocha.papir { width: 360px; margin-inline: auto; }
+  :root[data-svet] .osobnost__hlavicka figcaption { grid-area: 2 / 2; margin: calc(34px + var(--s-4)) 0 0; }
+  :root[data-svet] .osobnost--dvojice .osobnost__hlavicka figcaption { margin-top: calc(26px + var(--s-3)); }
+  :root[data-svet] .osobnost__hlavicka .vstupy-osoby--otazky { grid-area: 2 / 1; margin-top: calc(34px + var(--s-4)); }
+  :root[data-svet] .deska--vystrizek .deska__plocha img { max-height: min(640px, 74svh); }
+}
+
+/* Medailonek: katalogový lístek leží přes spodní hranu pole. */
+:root[data-svet] .medailonek__uvod::before { bottom: auto; height: min(62%, 430px); }
+:root[data-svet] .katalog { background: none; box-shadow: none; padding-left: var(--s-6); }
+:root[data-svet] :is(.katalog::before, .katalog__dirka) { display: none; }
+:root[data-svet] .katalog::before { content: none; }
+
+/* Hra vedle lístku leží na poli doby: štítek v její barvě by zmizel, proto je v inkoustu. */
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .medailonek__uvod .blok { --pp: var(--l-ink); --na-pp: var(--l-papir); }
+
+/* Stránka doby: předmět doby vpravo na poli. */
+:root[data-svet] .hlavicka-stranky .odtrzeny { display: none; }
+.hlavicka-stranky__predmet { display: none; }
+@media (min-width: 900px) {
+  :root[data-svet] .hlavicka-stranky { padding-bottom: var(--s-8); }
+  .hlavicka-stranky__predmet { position: absolute; z-index: -1; right: 0; bottom: -40px; display: block; width: auto; max-width: 34%; height: auto; max-height: calc(100% + 20px); object-fit: contain; object-position: 100% 100%; filter: drop-shadow(0 2px 1px rgb(0 0 0 / .22)) drop-shadow(0 14px 16px rgb(0 0 0 / .26)); }
+  :root[data-svet] .hlavicka-stranky--deska .hlavicka-stranky__text { max-width: none; padding-right: 36%; }
+}
+@media (min-width: 1240px) { .hlavicka-stranky__predmet { right: 170px; } }
+/* Hlava stránky, která nepatří jedné době (deník, sbírka, hodina, nenalezená stránka): pole sahá až k hlavičce webu. */
+:root[data-svet] .pole-hlava { padding: var(--s-6) 0 var(--s-7); --na-inkoustu: var(--pole); z-index: 1; }
+:root[data-svet] .pole-hlava > :is(.titulek, h1) { margin-top: 0; }
+:root[data-svet] .pole-hlava :is(a, button):focus-visible { outline-color: var(--na); }
+:root[data-svet] .pole-hlava .blok__tl--vedlejsi { --vy-dno: transparent; --vy-plocha: transparent; --vy-stin: inset 0 0 0 1.5px var(--na); --vy-zved: inset 0 0 0 2.5px var(--na); --vy-tlak: inset 0 0 0 2.5px var(--na); color: var(--na); }
+@media (min-width: 900px) { :root[data-svet] .pole-hlava { padding-bottom: var(--s-8); } }
+/* Záložky oddílů jsou papírky: stojí jednou na poli doby, jednou na listu. */
+:root[data-svet] .okraj .okraj__zalozka { background: var(--list); box-shadow: var(--vyst-m); color: var(--ink); text-shadow: none; }
+:root[data-svet] .okraj .okraj__zalozka[aria-current] { background: var(--ink); color: var(--na-inkoustu); }
+/* Krok a přehled cesty. Přehled na notebooku: pole pod názvem i úvodem, jízdní řád vpravo přes něj visí na list. */
+:root[data-svet] .cesta__hlava { padding-bottom: var(--s-6); }
+@media (max-width: 1099px) { :root[data-svet] .cesta__obalka > .uvod { padding-top: var(--s-4); } }
+@media (min-width: 1100px) {
+  :root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .cesta__hlava { position: static; isolation: auto; }
+  :root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .cesta__obalka { position: relative; isolation: isolate; }
+  :root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .cesta__hlava::before { bottom: 56px; }
+  :root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .cesta__obalka > .uvod { margin-bottom: calc(56px + var(--s-7)); color: var(--na); }
+}
+:root[data-svet] .krok { overflow-x: visible; }
+:root[data-svet] .krok__hlava { padding-bottom: var(--s-6); }
+:root[data-svet] .krok__cislo { color: var(--na); opacity: .16; -webkit-text-stroke: 0; rotate: none; }
+:root[data-svet] .cesta-hlavicka { background-color: var(--pole); border-block-color: transparent; box-shadow: none; }
+
+/* ─── List a věci na něm: stříhaná hrana. Stín kreslí ::before (rovný obdélník o chlup menší), papír ::after. ─── */
+:root[data-svet] {
+  --lezi: 0 1px 1px rgb(50 40 28 / .14), 0 8px 14px -8px rgb(50 40 28 / .34);
+  --lezi-tlak: 0 1px 1px rgb(50 40 28 / .16), 0 3px 6px -3px rgb(50 40 28 / .3);
+  --lezi-zved: 0 1px 2px rgb(50 40 28 / .16), 0 16px 22px -12px rgb(50 40 28 / .42);
+  --vyst: 0 0 0 1.25px var(--tuzka), 2px 3px 0 0 var(--karton);
+  --vyst-m: 0 0 0 1.25px var(--tuzka), 1.5px 2px 0 0 var(--karton);
+  --zved: 0 0 0 2px var(--ink), 3px 5px 0 0 var(--karton);
+  --mekky-ink: 0 0 transparent; --mekky-ink-zved: 0 0 transparent;
+  --r-ovladani: 3px; --r-razitko: 2px;
+}
+:root[data-svet] :is(.cisty-list, .papirovy-list, .katalog) { isolation: isolate; background: none; box-shadow: none; }
+:root[data-svet] :is(.cisty-list, .papirovy-list, .katalog)::before,
+:root[data-svet] .katalog::before { content: ""; display: block; position: absolute; z-index: -2; inset: 3px; box-shadow: var(--lezi); border: 0; }
+:root[data-svet] :is(.cisty-list, .papirovy-list, .katalog)::after { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--zrno) var(--list); clip-path: var(--strih-1); }
+:root[data-svet] .cisty-list:nth-of-type(even)::after { clip-path: var(--strih-2); }
+
+/* Karta, která vede jinam: papír s obrysem tužkou a hranou kartonu, obojí podle střihu. Po najetí obrys zesílí. */
+:root[data-svet] .lezi-odkaz { background: none; box-shadow: none; filter: drop-shadow(2px 3px 0 var(--karton)); }
+:root[data-svet] .lezi-odkaz::before { box-shadow: none; background: var(--tuzka); clip-path: var(--strih-1); }
+:root[data-svet] .lezi-odkaz::after { opacity: 1; box-shadow: none; inset: 1.5px; background: var(--zrno) var(--list); clip-path: var(--strih-1); }
+:root[data-svet] li:nth-child(even) > .lezi-odkaz::before, :root[data-svet] li:nth-child(even) > .lezi-odkaz::after { clip-path: var(--strih-2); }
+@media (hover: hover) {
+  :root[data-svet] .lezi-odkaz:hover { filter: drop-shadow(4px 6px 0 var(--karton)); }
+  :root[data-svet] .lezi-odkaz:hover::before { background: var(--ink); }
+  :root[data-svet] .lezi-odkaz:hover::after { inset: 2.5px; }
+}
+:root[data-svet] .lezi-odkaz:active { filter: none; }
+:root[data-svet] .lezi-odkaz:active::before, :root[data-svet] .lezi-odkaz:active::after { opacity: 1; }
+/* Visačka otázky u osobnosti stejná jako čin na kartě. */
+:root[data-svet] .vstup--otazka { padding-left: 14px; border-radius: 3px; background: var(--list); box-shadow: var(--vyst-m); }
+:root[data-svet] .vstup--otazka::before { display: none; }
+
+/* ─── Interaktivní bloky: pracovní list se štítkem přes celou šířku v barvě doby. Podle něj student pozná, že tady hraje. ─── */
+:root[data-svet] .obdobi-1 { --pp: #D2692F; --na-pp: #160D07; }
+:root[data-svet] .obdobi-2 { --pp: #1D5541; --na-pp: #F4ECDC; }
+:root[data-svet] .obdobi-3 { --pp: #1B2978; --na-pp: #F6CF72; }
+:root[data-svet] { --vzor-pasky: linear-gradient(transparent, transparent); }
+:root[data-svet] .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) { isolation: isolate; margin-top: var(--s-7); padding: 0 28px 26px; background: none; box-shadow: none; }
+:root[data-svet] .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok)::before { content: ""; position: absolute; z-index: -2; inset: 3px; box-shadow: var(--lezi-zved); }
+:root[data-svet] .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok)::after {
+  content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--strih-1);
+  background: linear-gradient(var(--mrizka) 1px, transparent 1px) -1px -1px / 22px 22px, linear-gradient(90deg, var(--mrizka) 1px, transparent 1px) -1px -1px / 22px 22px, var(--list);
+}
+:root[data-svet] .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) { --mrizka: color-mix(in srgb, var(--l-tuzka) 13%, transparent); }
+:root[data-svet] .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__hlava { min-height: 48px; margin: 0 0 22px; padding-top: 70px; }
+:root[data-svet] .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__hlava:not(:has(.blok__nazev, .blok__mince)) { padding-top: 48px; }
+:root[data-svet] .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__hlava .blok__nadtitulek {
+  top: 0; left: -8px; right: -8px; min-height: 48px; padding: 8px 36px; background: var(--zrno-pole) var(--pp); clip-path: var(--strih-3); rotate: none; filter: none;
+  font-family: var(--font-sans); font-size: var(--fs-ovladani-l); font-weight: 700;
+}
+:root[data-svet] .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__hlava .blok__nadtitulek::before { display: none; }
+:root[data-svet] .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__hlava .blok__nadtitulek::after { content: ""; position: absolute; right: 24px; top: 9px; width: min(38%, 192px); height: 30px; background: currentColor; -webkit-mask: var(--vzor-pasky) 100% 50% / var(--vzor-sirka, 16px) 30px repeat-x; mask: var(--vzor-pasky) 100% 50% / var(--vzor-sirka, 16px) 30px repeat-x; opacity: .75; }
+:root[data-svet] .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__pata { border-top: 1.5px solid var(--linka); }
+@media (max-width: 699px) {
+  :root[data-svet] .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) { padding: 0 var(--okraj) var(--s-4); }
+  :root[data-svet] .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__hlava .blok__nadtitulek { left: 0; right: 0; padding-inline: var(--okraj); }
+  :root[data-svet] .blok:not(:is(.papirovy-list, .listek-paska, .cisty-list, .blok) .blok) > .blok__hlava .blok__nadtitulek::after { right: var(--okraj); width: 96px; }
+}
+/* Zvolená možnost: papír se přitiskne, dostane barvu doby a silný obrys. */
+:root[data-svet] :is(.vystouple, .blok__tl--vedlejsi):is([aria-pressed="true"], [aria-current="true"], [aria-selected="true"], .vystouple--zvoleno) { --vy-dno: color-mix(in srgb, var(--pp) 15%, var(--list)); --vy-tlak: inset 0 0 0 2.5px var(--ink); }
+/* Písmeno možnosti je na čtverečku v tónu doby; zvolené dál kroužkuje pero studenta (autor 14. 11. 2026). */
+:root[data-svet] .karta .pismeno { position: relative; isolation: isolate; display: grid; place-items: center; flex: none; align-self: center; width: 34px; height: 34px; margin: 0 14px 0 9px; color: var(--ink); font-family: var(--font-sans); font-size: 16px; font-weight: 700; line-height: 1; }
+:root[data-svet] .karta .okraj .pismeno { margin: 0; }
+:root[data-svet] .karta .pismeno::before { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--strih-3); background: color-mix(in srgb, var(--pp) 18%, var(--list)); }
+:root[data-svet] .karta .pismeno .kruh { width: 52px; height: 50px; stroke-width: 2.2; }
+:root[data-svet] .blok__tl--hlavni { border-radius: 2px; }
+/* Zpětná vazba: proužek papíru v tónu doby, střižený, s pruhem doby vlevo. */
+:root[data-svet] .listek-paska { isolation: isolate; background: none; box-shadow: none; rotate: none; padding: var(--s-5) var(--s-5) var(--s-4) calc(var(--s-5) + 8px); }
+:root[data-svet] .listek-paska::before { content: ""; position: absolute; z-index: -2; inset: 3px; box-shadow: var(--lezi-tlak); }
+:root[data-svet] .listek-paska::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--strih-2); background: linear-gradient(90deg, var(--pp) 8px, transparent 8px), color-mix(in srgb, var(--pp) 9%, var(--list)); }
+:root[data-svet] :is(.papirovy-list, .listek-paska, .cisty-list) .blok .blok__vazba { background: none; box-shadow: none; rotate: none; }
+/* Kresby: stejný papír jako bloky. */
+:root[data-svet] .kresba { isolation: isolate; background: none; box-shadow: none; }
+:root[data-svet] .kresba::before { content: ""; position: absolute; z-index: -2; inset: 3px; box-shadow: var(--lezi-zved); }
+:root[data-svet] .kresba::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--strih-1); background: linear-gradient(var(--pp) 9px, transparent 9px), var(--zrno) var(--list); }
+
+/* Číslo kapitoly: plná číslice v barvě doby, bez ručního rámečku. */
+:root[data-svet] .kapitola__cislo b { display: inline; width: auto; height: auto; padding: 0; border: 0; border-radius: 0; background: none; font-family: var(--font-serif); font-size: var(--fs-h3); font-weight: 500; line-height: 1; }
+:root[data-svet] .kapitola__cislo { padding: 0; border: 0; background: none; letter-spacing: 0; }
+:root[data-svet] .kapitola__velke-cislo { color: color-mix(in srgb, var(--pp) 88%, transparent); -webkit-text-stroke: 0; rotate: none; font-weight: 500; }
+
+@media (prefers-color-scheme: dark) { :root[data-svet]:not([data-theme='light']) { --lezi: 0 1px 1px rgb(0 0 0 / .4), 0 8px 14px -8px rgb(0 0 0 / .7); --lezi-tlak: 0 1px 1px rgb(0 0 0 / .4); --lezi-zved: 0 1px 2px rgb(0 0 0 / .4), 0 16px 22px -12px rgb(0 0 0 / .8); } }
+:root[data-svet][data-theme='dark'] { --lezi: 0 1px 1px rgb(0 0 0 / .4), 0 8px 14px -8px rgb(0 0 0 / .7); --lezi-tlak: 0 1px 1px rgb(0 0 0 / .4); --lezi-zved: 0 1px 2px rgb(0 0 0 / .4), 0 16px 22px -12px rgb(0 0 0 / .8); }

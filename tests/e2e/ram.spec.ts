@@ -2,7 +2,7 @@
 // vtlačená aktivní položka, stín hlavičky po posunu, stránka 404 a přechod mezi stránkami jen bez omezeného pohybu.
 import { test, expect } from '@playwright/test';
 
-test('logo: odkaz „Agora, domů“, písmena čtečka nečte, velké A v papíru období stránky', async ({ page }) => {
+test('logo: odkaz „Agora, domů“, písmena čtečka nečte, stránka nese svět svého období', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/osobnost/sokrates/');
   const logo = page.getByRole('link', { name: 'Agora, domů' });
@@ -10,16 +10,23 @@ test('logo: odkaz „Agora, domů“, písmena čtečka nečte, velké A v papí
   await expect(logo).toHaveAttribute('href', '/');
   await expect(logo.locator('.logo__kolaz')).toHaveAttribute('aria-hidden', 'true');
   await expect(logo).toHaveClass(/obdobi-1/);
-  const barvy = await page.evaluate(() => ({
-    a: getComputedStyle(document.querySelector('.lz1')!).backgroundColor,
-    pp: getComputedStyle(document.documentElement).getPropertyValue('--pp-1').trim(),
+  // Písmena leží na útržcích papíru; velké A na kusu v barvě doby, ostatní na smetanovém papíru (docs/svety.md).
+  const barvy = () => page.evaluate(() => ({
+    podklad: getComputedStyle(document.querySelector('.lz1')!).backgroundColor,
+    svet: document.documentElement.dataset.svet,
+    druhe: getComputedStyle(document.querySelector('.lz3')!).backgroundColor,
   }));
-  expect(barvy.pp.toLowerCase()).toBe('#a34329');
-  expect(barvy.a).toBe('rgb(163, 67, 41)');
-  // Stránka bez období: A v inkoustu.
-  await page.goto('/otazky/');
+  const naProfilu = await barvy();
+  expect(naProfilu.podklad).toBe('rgb(22, 13, 7)');
+  expect(naProfilu.svet).toBe('1');
+  expect(naProfilu.druhe).toBe('rgb(246, 239, 226)');
+  // Deník nepatří žádné době: inkoustové pole toho, co je studentovo.
+  await page.goto('/denik/');
   await expect(page.getByRole('link', { name: 'Agora, domů' })).toHaveClass(/bez-obdobi/);
-  expect(await page.locator('.lz1').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(36, 33, 29)');
+  expect((await barvy()).svet).toBe('tvuj');
+  // Stránka všech dob: neutrální list.
+  await page.goto('/otazky/');
+  expect((await barvy()).svet).toBe('0');
 });
 
 test('logo na telefonu: bez Zpět je vidět, se Zpět ustoupí', async ({ page }) => {
@@ -50,18 +57,21 @@ test('název Agora v titulku a v popisu pro sdílení', async ({ page }) => {
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Sókratés · Agora');
 });
 
-test('vstupy jsou záložky, aktivní má vtlačený okraj inkoustem; Můj deník a přepínač vystupují', async ({ page }) => {
+test('vstupy: aktivní stojí na plném ustřižku; Můj deník a přepínač vystupují', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/otazky/');
+  await page.goto('/lide/');
   const stin = (sel: string) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).boxShadow);
-  expect(await stin('nav.vstupy a[aria-current="page"]')).toContain('inset');
-  expect(await stin('nav.vstupy a:not([aria-current])')).not.toBe(await stin('nav.vstupy a[aria-current="page"]'));
+  const podklad = (sel: string) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).backgroundColor);
+  const PRUHLEDNA = 'rgba(0, 0, 0, 0)';
+  expect(await podklad('nav.vstupy a[aria-current="page"]')).not.toBe(PRUHLEDNA);
+  expect(await podklad('nav.vstupy a:not([aria-current])')).toBe(PRUHLEDNA);
   await expect(page.locator('a.denik')).toHaveClass(/vystouple/);
   await expect(page.locator('[data-prepinac-rezimu]')).toHaveClass(/vystouple/);
   expect(await stin('button.hledat')).toContain('inset');
-  // Telefon: aktivní položka spodní lišty je vtlačená.
+  // Telefon: aktivní položka spodní lišty stojí na plném ustřižku.
   await page.setViewportSize({ width: 390, height: 844 });
-  expect(await stin('nav.lista a[aria-current="page"]')).toContain('inset');
+  expect(await podklad('nav.lista a[aria-current="page"]')).not.toBe(PRUHLEDNA);
+  expect(await podklad('nav.lista a:not([aria-current])')).toBe(PRUHLEDNA);
 });
 
 test('stín hlavičky až po posunu stránky', async ({ page }) => {

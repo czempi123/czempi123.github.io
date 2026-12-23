@@ -60,7 +60,6 @@
     </div>
   {:else}
     <div class={['listek-paska', 'blok__vazba', 'srovnani', cerstve && 'rozlozit']} role="region" aria-label="Na začátku a teď" aria-live="polite" tabindex="-1" bind:this={srovnani}>
-      <span class="paska paska--mala paska--nahore" aria-hidden="true"></span>
       <div class="sloupce">
         <div>
           <h3 class="blok__zpetna-titulek">Na začátku</h3>

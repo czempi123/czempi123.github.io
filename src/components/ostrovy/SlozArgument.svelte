@@ -314,7 +314,6 @@
           {#if proc}<p class="tvuj-duvod" data-cast="duvod"><span class="t-popisek">Tvůj důvod:</span> <span class="blok__ruka">{proc}</span></p>{/if}
           {#if zvolena}
             <div class={['listek-paska', 'blok__vazba', cerstveVolba && 'rozlozit']} data-cast="zpetna" role="region" aria-label="K tvé volbě" aria-live="polite" tabindex="-1" bind:this={oblastVolby}>
-              <span class="paska paska--mala paska--nahore" aria-hidden="true"></span>
               {#each odstavce(zvolena.zpetna) as o, i (i)}<p>{@html o}</p>{/each}
               <div class="blok__oddil" data-cast="napadnout">
                 <h4 class="blok__zpetna-titulek">Kde se dá argument napadnout</h4>

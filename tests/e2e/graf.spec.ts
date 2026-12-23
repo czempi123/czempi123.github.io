@@ -51,7 +51,7 @@ for (const { sirka, vyska } of [{ sirka: 390, vyska: 844 }, { sirka: 1440, vyska
 
       // Barvy z tokenů: první křivka v barvě období, druhá inkoustem.
       const barvy = await graf.evaluate((f) => [...f.querySelectorAll<SVGPathElement>('.graf__krivka')].map((k) => getComputedStyle(k).stroke));
-      expect(barvy).toEqual(rezim === 'light' ? ['rgb(123, 53, 101)', 'rgb(36, 33, 29)'] : ['rgb(212, 141, 191)', 'rgb(238, 232, 221)']);
+      expect(barvy).toEqual(rezim === 'light' ? ['rgb(36, 97, 63)', 'rgb(23, 19, 15)'] : ['rgb(114, 188, 144)', 'rgb(239, 236, 228)']);
 
       const v = await new AxeBuilder({ page }).include(GRAF).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
       expect(v.violations.map((x) => `${x.id}: ${x.help}`)).toEqual([]);

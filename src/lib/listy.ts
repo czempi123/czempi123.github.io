@@ -116,27 +116,33 @@ export function useky(html: string): Usek[] {
   return vysledek;
 }
 
-/** Způsoby, jak je citát na stránce přichycený (bod 7). Páska patří listům, citát ji nebere. */
-export const UCHYCENI = ['sponka', 'spendlik', 'roh', 'okraj'] as const;
+/** Způsoby, jak je citát na stránce přichycený (bod 7): ústřižek v tónu období, nebo poznámka na okraji. */
+export const UCHYCENI = ['listek', 'okraj'] as const;
 export type Uchyceni = (typeof UCHYCENI)[number];
+
+/** Každý čtvrtý citát stojí na okraji. */
+const OKRAJ_PO = 4;
 
 /** Nejdelší citát, který smí být napsaný rukou na okraji (Pravidlo střídmosti: rukou jen poznámka). */
 export const OKRAJ_NEJVYS_ZNAKU = 110;
 
 /**
- * Uchycení citátů v pořadí na stránce: sponka, špendlík, zastrčený roh, rukou na okraji a znovu.
- * Rukou jen krátký citát, ne velký citát pod úvodem; ten okraj přeskočí a řada jde dál, ať se dva stejné nesejdou.
+ * Uchycení citátů v pořadí na stránce: tři ústřižky, pak poznámka na okraji a znovu.
+ * Na okraj jen krátký citát, ne velký citát pod úvodem; ten okraj přeskočí a řada jde dál.
  */
 export function uchyceniCitatu(citaty: { delka: number; velky: boolean }[]): Uchyceni[] {
   let p = 0;
   return citaty.map((c) => {
-    if (UCHYCENI[p % UCHYCENI.length] === 'okraj' && (c.velky || c.delka > OKRAJ_NEJVYS_ZNAKU)) p++;
-    return UCHYCENI[p++ % UCHYCENI.length];
+    const naOkraji = () => p % OKRAJ_PO === OKRAJ_PO - 1;
+    if (naOkraji() && (c.velky || c.delka > OKRAJ_NEJVYS_ZNAKU)) p++;
+    const druh = naOkraji() ? 'okraj' : 'listek';
+    p++;
+    return druh;
   });
 }
 
 /**
- * Doplní citátům v HTML stránky třídu uchycení podle pořadí (citat--sponka …). Kompaktní citát nic nedostane.
+ * Doplní citátům v HTML stránky třídu uchycení podle pořadí (citat--listek …). Kompaktní citát nic nedostane.
  * Citát nese data-delka a data-velky (Citat.astro); vnořený citát (lepicí lístek) třídu dostane, ale CSS ji nepoužije.
  */
 export function uchytCitaty(html: string): string {
@@ -154,18 +160,12 @@ export function uchytCitaty(html: string): string {
 }
 
 /**
- * Obsah kroku cesty na listech (K4a, bod 1): souvislý text leží na čistém listu, aktivity mezi listy na tečkách.
+ * Obsah kroku cesty na listech (K4a, bod 1): souvislý text leží na čistém listu, aktivity mezi listy vedle něj.
  * Text v kroku stojí v `<div class="ctenarsky">` (MDX) nebo přímo na nejvyšší úrovni; oboje se rozdělí na úseky
- * (useky) a textové úseky se obalí listem `.cisty-list`. Bloky a kresby zůstávají, jak jsou. Páska patří jen
- * prvnímu listu kroku (na obrazovce nejvýš jedna, jako u kapitoly). Vrací HTML.
+ * (useky) a textové úseky se obalí listem `.cisty-list`. Bloky a kresby zůstávají, jak jsou. Vrací HTML.
  */
 export function listyKroku(html: string): string {
-  let paska = true;
-  const list = (vnitrek: string) => {
-    const p = paska ? '<span class="paska paska--mala" aria-hidden="true"></span>' : '';
-    paska = false;
-    return `<div class="cisty-list">${p}${vnitrek}</div>`;
-  };
+  const list = (vnitrek: string) => `<div class="cisty-list">${vnitrek}</div>`;
   const rozdel = (vnitrek: string) => useky(vnitrek).map((u) => (u.druh === 'text' ? list(u.html) : u.html)).join('');
   let ven = '';
   let volny = '';

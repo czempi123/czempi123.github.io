@@ -56,8 +56,8 @@
       <span class="moje-sbirka__jmeno">{TEXTY_SBIRKY.jmenoTisk}<span class="moje-sbirka__linka"></span></span>
     </p>
     <ul class="vystrizky" aria-label="Vystřižené citáty">
-      {#each citaty as c, i (c.id)}
-        <Vystrizek {c} paska={i === 0} obdobi={obdobiVystrizku(c.odkaz, obdobiStranek) ?? null} />
+      {#each citaty as c (c.id)}
+        <Vystrizek {c} obdobi={obdobiVystrizku(c.odkaz, obdobiStranek) ?? null} />
       {/each}
     </ul>
   {:else if denik}

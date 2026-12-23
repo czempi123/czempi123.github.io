@@ -6,10 +6,10 @@ import { zivotOsoby, kdeVRoce } from './cas-mapy';
 import { stredRazitka } from './razitko';
 import type { UdajeRazitka } from '../components/ostrovy/bloky-typy';
 
-/** Roh lístečku, ve kterém je špendlík: lísteček leží od místa vpravo dolů, vlevo nahoru, vpravo nahoru, vlevo dolů. */
+/** Roh štítku, který míří k místu: štítek leží od místa vpravo dolů, vlevo nahoru, vpravo nahoru, vlevo dolů. */
 export type Roh = 'pd' | 'ln' | 'pn' | 'ld';
-/** Špendlík leží 13 px od svislé a 11 px od vodorovné hrany lístečku (plátno MapaCas, .mst). */
-export const SPENDLIK: [number, number] = [13, 11];
+/** Místo leží mimo štítek, 9 px šikmo od jeho rohu: bod na mapě je vždycky vidět a se štítkem ho spojí krátká čára. */
+export const SPENDLIK: [number, number] = [-9, -9];
 
 export interface BodMapy {
   id: string;
@@ -19,6 +19,8 @@ export interface BodMapy {
   /** rozměr zavřeného lístečku */
   w: number;
   h: number;
+  /** vybraný člověk: jeho štítek smí zakrýt i cizí špendlík, jen aby na mapě nechyběl */
+  prednost?: boolean;
 }
 export type Obdelnik = [number, number, number, number];
 export interface Umisteni {
@@ -86,7 +88,7 @@ export function rozmistiListky(body: BodMapy[], sirka: number, vyska: number, ok
         if (j === i) continue;
         const p = prekryv(k.box, s);
         cena += p * 0.06;
-        if (tvrde && p > 0) volny = false;
+        if (tvrde && p > 0 && !b.prednost) volny = false;
       }
       // Posunutý lísteček je až poslední možnost: přirážka podle vzdálenosti od místa.
       cena += Math.abs(k.posun) * 0.2;
@@ -106,7 +108,7 @@ export function rozmistiListky(body: BodMapy[], sirka: number, vyska: number, ok
   return out;
 }
 
-/** Odhad šířky zavřeného lístečku, dokud ostrov nezměří písmo (Kalam 700): název, počet a okraje. */
+/** Odhad šířky zavřeného lístečku, dokud ostrov nezměří písmo (Instrument Sans 700): název, počet a okraje. */
 export function sirkaListku(nazev: string, pocet: number, telefon: boolean): number {
   const znak = telefon ? 7.4 : 8.9;
   const text = nazev.length * znak + String(pocet).length * 7 + (telefon ? 44 : 50);
@@ -143,6 +145,18 @@ export function coTuBylo(misto: string, rok: number, lide: OsobaV[], udalosti: U
   return { drive: drive.map((d) => d.o), udalosti: u };
 }
 
+/** Všichni z atlasu, kdo v místě kdy byli, s prvním rokem pobytu; od nejstaršího (tiché místo na přiblížené mapě). */
+export function kdoTuKdy(misto: string, lide: OsobaV[]): { o: OsobaV; rok: number }[] {
+  const out: { o: OsobaV; rok: number }[] = [];
+  for (const o of lide) {
+    const z = zivotOsoby(o);
+    if (!z) continue;
+    const roky = (o.mista ?? []).filter((m) => m.misto === misto).map((m) => m.rok ?? m.od ?? m.do ?? z.od);
+    if (roky.length) out.push({ o, rok: Math.min(z.do, Math.max(z.od, Math.min(...roky))) });
+  }
+  return out.sort((a, b) => a.rok - b.rok || a.o.jmeno.localeCompare(b.o.jmeno, 'cs'));
+}
+
 /** Razítko člověka z výtahu dat mapy (jako clovek() v blocích): jméno, roky, atribut, bez něj rodiště. */
 export function razitkoOsoby(o: OsobaV, mista: Map<string, MistoV>): UdajeRazitka {
   return {
@@ -154,5 +168,5 @@ export function razitkoOsoby(o: OsobaV, mista: Map<string, MistoV>): UdajeRazitk
 
 // První výprava (Sókratés 424 př. n. l.) a další výpravy období jsou od herna-v1 K4 v src/data/vypravy.yaml.
 
-/** Klíč v localStorage: student už mapu viděl celou (klepl na Víc). */
+/** Klíč v localStorage: 1 = řeka životů otevřená, 0 = zavřená; bez klíče první návštěva (výprava rozbalená). */
 export const KLIC_MAPA_VIC = 'atlas-mapa-vic';

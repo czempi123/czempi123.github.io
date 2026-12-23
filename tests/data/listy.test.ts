@@ -46,23 +46,17 @@ describe('úseky kapitoly', () => {
 });
 
 describe('uchycení citátů (bod 7)', () => {
-  it('v pořadí na stránce sponka, špendlík, roh, rukou na okraji a znovu', () => {
+  it('v pořadí na stránce tři ústřižky, poznámka na okraji a znovu', () => {
     const k = { delka: 60, velky: false };
-    expect(uchyceniCitatu([k, k, k, k, k, k])).toEqual(['sponka', 'spendlik', 'roh', 'okraj', 'sponka', 'spendlik']);
+    expect(uchyceniCitatu([k, k, k, k, k, k])).toEqual(['listek', 'listek', 'listek', 'okraj', 'listek', 'listek']);
   });
 
-  it('rukou jen krátký citát a nikdy velký citát pod úvodem; dva stejné se nesejdou', () => {
+  it('na okraji jen krátký citát a nikdy velký citát pod úvodem', () => {
     const k = { delka: 60, velky: false };
     const dlouhy = { delka: OKRAJ_NEJVYS_ZNAKU + 1, velky: false };
     const r = uchyceniCitatu([k, k, k, dlouhy, k]);
-    expect(r[3]).toBe('sponka');
-    expect(uchyceniCitatu([k, k, k, { delka: 20, velky: true }])[3]).toBe('sponka');
-    for (let i = 1; i < r.length; i++) expect(r[i]).not.toBe(r[i - 1]);
-  });
-
-  it('páska patří listům: citát ji jako uchycení nikdy nedostane', () => {
-    const r = uchyceniCitatu(Array.from({ length: 12 }, (_, i) => ({ delka: i * 20, velky: i === 0 })));
-    expect(r).not.toContain('paska');
+    expect(r[3]).toBe('listek');
+    expect(uchyceniCitatu([k, k, k, { delka: 20, velky: true }])[3]).toBe('listek');
   });
 
   it('doplní třídu do HTML podle pořadí, kompaktní citát vynechá a výsledek je pokaždé stejný', () => {
@@ -70,9 +64,9 @@ describe('uchycení citátů (bod 7)', () => {
       + '<figure class="citat citat--kompaktni" data-astro-cid-x>B</figure>'
       + '<figure class="citat" data-delka="300" data-astro-cid-x>C</figure>';
     const v = uchytCitaty(html);
-    expect(v).toContain('class="citat citat--velky citat--sponka"');
+    expect(v).toContain('class="citat citat--velky citat--listek"');
     expect(v).toContain('class="citat citat--kompaktni"');
-    expect(v).toContain('class="citat citat--spendlik"');
+    expect(v).toContain('class="citat citat--listek"');
     expect(uchytCitaty(html)).toBe(v);
   });
 });
@@ -82,13 +76,13 @@ describe('obsah kroku cesty na listech (K4a)', () => {
     const html = '<div class="ctenarsky"><p>A</p><h2>Mezititulek</h2><p>B</p><astro-island uid="1"><section class="blok">x</section></astro-island><p>C</p></div>'
       + '<astro-island uid="2"><section class="blok">y</section></astro-island>';
     const ven = listyKroku(html);
-    expect(ven).toBe('<div class="ctenarsky"><div class="cisty-list"><span class="paska paska--mala" aria-hidden="true"></span><p>A</p><h2>Mezititulek</h2><p>B</p></div>'
+    expect(ven).toBe('<div class="ctenarsky"><div class="cisty-list"><p>A</p><h2>Mezititulek</h2><p>B</p></div>'
       + '<astro-island uid="1"><section class="blok">x</section></astro-island><div class="cisty-list"><p>C</p></div></div>'
       + '<astro-island uid="2"><section class="blok">y</section></astro-island>');
   });
   it('krok jen s blokem nemá list; text mimo čtenářský sloupec dostane sloupec i list', () => {
     const blok = '<astro-island uid="1"><section class="blok">x</section></astro-island>';
     expect(listyKroku(blok)).toBe(blok);
-    expect(listyKroku('<p>A</p>\n' + blok)).toBe('<div class="ctenarsky"><div class="cisty-list"><span class="paska paska--mala" aria-hidden="true"></span><p>A</p>\n</div></div>' + blok);
+    expect(listyKroku('<p>A</p>\n' + blok)).toBe('<div class="ctenarsky"><div class="cisty-list"><p>A</p>\n</div></div>' + blok);
   });
 });

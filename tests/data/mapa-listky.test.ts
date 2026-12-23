@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { rozmistiListky, boxListku, coTuBylo, razitkoOsoby, sirkaListku, type BodMapy, type Obdelnik } from '../../src/lib/mapa-listky';
+import { rozmistiListky, boxListku, coTuBylo, kdoTuKdy, razitkoOsoby, sirkaListku, type BodMapy, type Obdelnik } from '../../src/lib/mapa-listky';
 import { vstupMapy } from '../../src/lib/mapa-vstup-build';
 import { zijeVRoce, kdeVRoce } from '../../src/lib/cas-mapy';
 
 const prekryva = (a: Obdelnik, b: Obdelnik) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 
 describe('lístečky lidí na mapě', () => {
-  it('lísteček leží od špendlíku vpravo dolů, vlevo nahoru a do dalších rohů', () => {
+  it('štítek leží 9 px šikmo od místa, vpravo dolů, vlevo nahoru a do dalších rohů, a bod nechá volný', () => {
     const b: BodMapy = { id: 'a', x: 100, y: 100, w: 104, h: 36 };
-    expect(boxListku(b, 'pd')).toEqual([87, 89, 191, 125]);
-    expect(boxListku(b, 'ln')).toEqual([9, 75, 113, 111]);
+    expect(boxListku(b, 'pd')).toEqual([109, 109, 213, 145]);
+    expect(boxListku(b, 'ln')).toEqual([-13, 55, 91, 91]);
   });
 
   it('blízká místa dostanou lístečky, které se nepřekrývají a nepřesahují mapu', () => {
@@ -32,6 +32,13 @@ describe('lístečky lidí na mapě', () => {
       const pin: Obdelnik = [b.x - 7, b.y - 7, b.x + 7, b.y + 7];
       for (const [id, x] of u) if (id !== b.id && !x.jenSpendlik) expect(pin[0] >= x.box[0] && pin[2] <= x.box[2] && pin[1] >= x.box[1] && pin[3] <= x.box[3], `${id} zakrývá ${b.id}`).toBe(false);
     }
+  });
+
+  it('štítek s předností se ukáže, i když musí zakrýt cizí špendlík', () => {
+    const body: BodMapy[] = [{ id: 'a', x: 150, y: 100, w: 110, h: 44 }, ...[[80, 60], [220, 60], [80, 140], [220, 140], [150, 30], [150, 170]].map(([x, y], i) => ({ id: `s${i}`, x, y, w: 110, h: 44 }))];
+    const kde = (prednost: boolean) => rozmistiListky(body.map((b) => ({ ...b, prednost: prednost && b.id === 'a' })), 300, 200, 6, 4, [], 0, 44).get('a')!;
+    expect(kde(false).jenSpendlik).toBe(true);
+    expect(kde(true).jenSpendlik).toBeFalsy();
   });
 
   it('u pravého okraje se lísteček otočí doleva', () => {
@@ -86,5 +93,16 @@ describe('lísteček bez místa', () => {
     const viditelne = [...u.values()].filter((x) => !x.jenSpendlik).map((x) => x.box);
     expect([...u.values()].some((x) => x.jenSpendlik)).toBe(true);
     for (let i = 0; i < viditelne.length; i++) for (let j = i + 1; j < viditelne.length; j++) expect(prekryva(viditelne[i], viditelne[j])).toBe(false);
+  });
+});
+
+describe('kdo na místě kdy byl', () => {
+  it('jmenuje lidi podle roku a dá rok, kdy tu byli a žili', () => {
+    const { lide } = vstupMapy(() => undefined);
+    const tu = kdoTuKdy('syrakusy', lide);
+    expect(tu.map((t) => t.o.id)).toContain('platon');
+    expect(tu.map((t) => t.rok)).toEqual([...tu.map((t) => t.rok)].sort((a, b) => a - b));
+    for (const t of tu) expect(zijeVRoce(t.o, t.rok), t.o.jmeno).toBe(true);
+    expect(kdoTuKdy('nikde', lide)).toEqual([]);
   });
 });

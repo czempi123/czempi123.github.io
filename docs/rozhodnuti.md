@@ -6,6 +6,63 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 22. 12. 2026: Každá doba má svůj svět, část 4: středověk a úklid (revize-atlasu)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Štítky na mapě jsou ústřižky s barevným polem doby a ikonou člověka nebo počtem lidí | Autor chtěl hezčí štítky; barva řekne dobu a číslo, že je tu lidí víc |
+| Výstřižek dostali Hus, Hildegarda a dvojice Abelárd a Héloïsa. Tomáš, Avicenna, Maimonides a Kratés s Hipparchií zůstávají jako celý obraz | Tomáš je na obraze drobný, ostatní obrazy jsou rukopisy a rytina; výstřižek by byl rozmazaný nebo by z nich zbyl kousek |
+| Společná hlavička dvojice má pole doby jako ostatní lidé a karty obou leží pod ním | Stránka dvojice byla jediný profil bez světa doby |
+| Mapa se přiblíží k životu vybraného člověka, když by jeho zastávky ležely na sobě | Hus žil mezi Prahou a Kostnicí a na mapě od Bagdádu po Oxford byla jeho cesta vidět jako jeden bod |
+| Pásky, tečky, sponky, špendlíky a vytržené okraje v kódu končí. Citát na listu je ústřižek v tónu doby, každý čtvrtý krátký zůstává na okraji | Pravidlo 5: papír sjednocuje, nedominuje. Citát se teď pozná podle barvy doby, ne podle ozdoby |
+
+## 22. 12. 2026: Každá doba má svůj svět, část 3: velká mapa a inkoust (revize-atlasu)
+
+Autor po části 2: mapa je malá, a proto nepřehledná; má být větší, rozklikávací a lépe se v ní orientovat. Nový vzhled ještě není všude.
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Mapa je plocha celé stránky a ostatní leží nad ní; řeka životů a karta jsou zásuvky | Mapa měla na notebooku nejvýš polovinu okna, protože si místo dělila s řekou a kartou, i když je student nepotřeboval |
+| Mapa se posouvá a přibližuje; po přiblížení ukáže podrobnosti a místa, kde právě nikdo není | Přehled a podrobnost nejde dát do jednoho pohledu, aniž by se popisky mačkaly |
+| Vlastní kamera nad naším podkladem, ne mapová knihovna | Podklad je kreslený po obdobích a nic se nenačítá zvenku; knihovna by přidala stovky kB |
+| Lísteček se otevírá tam, kde je místo, a mapa si uhne | Lísteček přes ovládání nebo za okrajem okna je nepřehlednost, kterou autor viděl |
+| Štítek místa je ústřižek s polem v barvě doby a ikonou člověka, lesklý špendlík zmizel; bod místa leží vedle štítku | Autor 22. 12.: štítky chtěl hezčí; stejný papír jako na zbytku stránek a místo pod štítkem nezmizí |
+| Hledání člověka a místa přímo na mapě | Kdo někoho hledá, nemá listovat roky |
+| Přepínač navazujících má vysvětlení rovnou u sebe v panelu Co na mapě ukázat, otazník zmizel | Panel se otevírá, jen když ho student chce; druhé rozklikávání nemá smysl |
+| Tlačítko „Víc“ zmizelo; mapa si pamatuje jen otevřenou řeku a sbalenou výpravu | První i další návštěva mají stejné rozvržení |
+| Deník, sbírka, hodina, dílna a 404 mají inkoustové pole | Nepatří žádné době; barva by lhala, bílá hlavička by z atlasu vypadla |
+
+## 22. 12. 2026: Každá doba má svůj svět, část 2: papír a výstřižky (revize-atlasu)
+
+Autor po části 1: směr Domů se mu líbí, doby chce jako jednu velkou mozaiku, papír jako lehce sjednocující téma, klidně výstřižky, a nový vzhled i pro mapu, osobnosti a interaktivní prvky.
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Papír nesou zrno, střižená hrana a výstřižky; pásky, tečky a natržené okraje se nevracejí | Papír má sjednocovat, ne dominovat; starý vzhled měl papírových nápadů víc, než stránka unesla |
+| Doby na Domů jsou jedna mozaika: tři otevřené velké s předmětem, pět dalších menších s ornamentem | Celé dějiny jsou vidět najednou a je poznat, kam se dá vejít |
+| Osobnost stojí jako výstřižek na poli své doby a přesahuje na list; obraz, který vystřihnout nejde, leží celý s okrajem papíru | Člověk je první, co student vidí; rukopis ani dvojici nejde vyříznout bez ztráty smyslu |
+| Tváře jsou i na kartách v Lidech a směrech, kdo obraz nemá, má dál razítko | Lidé se poznají dřív podle tváře než podle ikony; nic se nedomýšlí |
+| Každá stránka má svět: svého období, nebo neutrální list | Jeden vzhled v celém atlase místo dvou vedle sebe |
+| Mapa mění barvu hlavičky, moře a pásu podle roku | Posuvník roku má být poznat i jinak než číslem |
+| Blok má nahoře štítek přes celou šířku v barvě doby s ornamentem, možnosti mají písmeno na čtverečku a zvolené dál kroužkuje pero | Podle štítku student pozná, že teď hraje on; chování bloků se nezměnilo |
+| Logo Agora zůstává ze skládaných útržků papíru, velké A je na kusu v barvě doby | Autor 22. 12.: papírky se mu líbily víc než prostý nápis; k výstřižkům patří |
+| Kalamem je jen to, co píše student (`.ruka-studenta`, `.blok__pole`, `.blok__ruka`), a písmo se nepřednačítá | Ruka na stránce pak vždy znamená studenta; první obrazovka se načte dřív |
+| Skoro všechno je v `vystrizky.css`, značky se měnily jen nezbytně | Celek 15 mění tytéž komponenty osob a sloučení má být klidné |
+
+## 22. 12. 2026: Každá doba má svůj svět, část 1 (revize-atlasu)
+
+Autor schválil celý směr podle vzorníku. Pravidla a postup: `docs/svety.md`.
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Domů otevírá otázka „Jak mám žít?“ a svět zvolené doby; barva, ornament a předmět patří době | Papír byl všude stejný a doba na něm nebyla poznat; tři odpovědi na jednu otázku ukážou, co atlas dělá, dřív než popis |
+| Pod polem je neutrální list, na Domů a Otázkách bez pásek, teček a stínů | Barva pak znamená jedině dobu a text se čte v klidu |
+| Hlavní tlačítko na Domů začíná cestu zvolené doby; první cesta atlasu je níž pod „Nevíš, kde začít?“ | Student, kterého zaujala odpověď, pokračuje k ní; kdo neví, má svůj začátek |
+| Období 2 je zelené (verde antico) a období 6 převzalo purpur (mauvein) | Tři hotové doby musí jít rozeznat na první pohled, terakota a purpur vedle sebe splývaly |
+| Obrazy mají své barvy, sépiový filtr zmizel | Barva sochy, kodexu a vázy je první informace o době |
+| Obrázky mají menší verze WebP v repozitáři (`npm run obrazky`) | Telefon stahoval plný JPEG; web je statický a nic nenačítá zvenku |
+| Profily, období a kroky cest zůstaly v části 1 na papíře (změnila část 2) | Celky 14 a 15 na nich právě pracovaly |
+
 ## 22. 12. 2026: Po revizi celku 15 (R a O)
 
 | Rozhodnutí | Důvod |
