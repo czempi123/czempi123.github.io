@@ -9,6 +9,7 @@ import RazitkoCloveka from '../ui/RazitkoCloveka.astro';
 import { ornamenty } from '../../lib/ornamenty.js';
 import { obdobiPodleId } from '../../lib/data';
 import { nezlomitelne } from '../../lib/sazba.js';
+import { SVETY } from '../../lib/svety';
 import { radek } from '../../lib/bloky';
 
 interface Props {
@@ -23,6 +24,8 @@ interface Props {
   mince?: TOsoba[];
 }
 const { obdobi, nadtitulek, titulek, perex, deska = false, pruh, mince = [] } = Astro.props;
+// Stránka doby se svým světem: její předmět jako výstřižek vpravo na poli.
+const predmet = deska ? SVETY.find((s) => s.obdobi === obdobi)?.predmet : undefined;
 const orn = ornamenty.orn(obdobi - 1);
 const o = obdobiPodleId.get(obdobi);
 // Název jako věta s tečkou (jako „Sókratés.“ v profilu); otázka si nechá otazník.
@@ -51,6 +54,7 @@ const nazev = /[.?!…]\**$/.test(titulek.trim()) ? titulek : `${titulek}.`;
     )}
     <p class="t-perex hlavicka-stranky__perex">{nezlomitelne(perex)}</p>
   </div>
+  {predmet && <img class="hlavicka-stranky__predmet" src={`/${predmet.soubor}`} alt="" width={predmet.sirka} height={predmet.vyska} />}
 </header>
 
 <style>
@@ -69,7 +73,7 @@ const nazev = /[.?!…]\**$/.test(titulek.trim()) ? titulek : `${titulek}.`;
     width: 220px;
     margin: 0 0 var(--s-5);
     padding: 10px 16px 14px;
-    color: var(--na-papiru);
+    color: var(--na-pp);
     background: linear-gradient(155deg, rgb(255 255 255 / .08) 0%, rgb(255 255 255 / 0) 40%, rgb(0 0 0 / 0) 60%, rgb(0 0 0 / .14) 100%), var(--pp);
     border-radius: var(--r-ovladani) 0 0 var(--r-ovladani);
     box-shadow: var(--vyst), inset 1.5px 1.5px 0 rgb(255 255 255 / .18), inset -2px -3px 6px rgb(0 0 0 / .22);

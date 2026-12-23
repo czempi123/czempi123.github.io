@@ -484,3 +484,7 @@ Do dat jen ty, které stránky opravdu použijí, s `preklad.druh: vlastni` a `p
 - Kresba, která spojí dva obrazy z různých knih (kolo Štěstěny II a kruhy IV, 6), potřebuje u každého ověřit, o čem v originále mluví: kruhy jsou o osudu a Bohu, ne o Štěstěně. Most zapiš do podkladů jako náš.
 - Věta, kterou plán formuluje jako obecnou („nic z toho nebylo tvoje“), ověř v kontextu: v Útěše míří na bohatství a pocty a o pár stran dál Filozofie výslovně řadí blízké lidi mimo Štěstěnu. U citlivého tématu tím vzniká hranice pro scénář.
 - U díla, kde mluví několik hlasů (Útěcha: vězeň, Filozofie, Štěstěna hlasem Filozofie), zapiš u každého citátu, kdo ho říká.
+
+## Hlas Boëthia na otázce 1 (22. 12. 2026, větev revize-atlasu)
+
+Autor schválil na kartě. Citát `utecha-ii-4-strach` (II, 4) znovu přečtený latinsky na Wikisource v celém oddílu: hned před ním stojí „si tui compos fueris, possidebis quod nec tu amittere umquam uelis nec fortuna possit auferre“, na tom stojí odpověď „vládnout sám sobě“. Otázka 3 a Domů mají `utecha-ii-4-v-sobe`, stránka otázky 1 ho neopakuje.

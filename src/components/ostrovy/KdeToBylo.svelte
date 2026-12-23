@@ -25,6 +25,8 @@
     vyska: number;
     pevnina?: string;
     pevninaCesta?: string;
+    /** řeky (r1 až r3 podle velikosti) a jezera (j): odkaz do sdíleného souboru, nebo cesta */
+    voda?: { druh: string; href?: string; d?: string }[];
     meritko: { px: number; km: number };
     misto: { nazev: string; xy: [number, number] };
     veta: string;
@@ -151,6 +153,9 @@
       <use href={pevnina} class="linka linka--3" />
       <use href={pevnina} class="mezera mezera--3" />
       <use href={pevnina} class="pevnina" />
+      {#each blok.voda ?? [] as v (v.druh)}
+        {#if v.href}<use href={v.href} class={`voda voda--${v.druh}`} />{:else}<path d={v.d} class={`voda voda--${v.druh}`} />{/if}
+      {/each}
       <g class="ram">
         <rect class="ram__vnejsi" {...ram(4)} />
         <rect class="ram__stupnice" {...ram(7)} />
@@ -205,6 +210,10 @@
   .linka--3 { stroke-width: calc(5px * var(--k)); opacity: 0.32; }
   .mezera--3 { stroke-width: calc(3px * var(--k)); }
   .pevnina { fill: var(--listek); stroke: var(--ink-2); stroke-width: calc(1.2px * var(--k)); stroke-linejoin: round; }
+  .voda { --voda: color-mix(in srgb, color-mix(in srgb, var(--pero) 45%, var(--tuzka)) 52%, var(--listek)); fill: none; stroke: var(--voda); stroke-width: calc(1.2px * var(--k)); stroke-linejoin: round; stroke-linecap: round; }
+  .voda--r1 { stroke-width: calc(3px * var(--k)); }
+  .voda--r2 { stroke-width: calc(2px * var(--k)); }
+  .voda--j { fill: color-mix(in srgb, var(--voda) 40%, var(--list)); }
   .ram { fill: none; stroke: var(--ink-2); }
   .ram__vnejsi { stroke-width: calc(1.4px * var(--k)); }
   .ram__stupnice { stroke-width: calc(3px * var(--k)); stroke-dasharray: calc(26px * var(--k)) calc(26px * var(--k)); }

@@ -2,7 +2,7 @@
 // na telefonu (větší písmo) ani na notebooku.
 import { test, expect } from '@playwright/test';
 
-const PROFILY = ['sokrates', 'platon', 'aristoteles', 'protagoras', 'epikuros', 'diogenes', 'epiktetos', 'marcus-aurelius', 'augustin', 'avicenna', 'al-ghazali', 'al-farabi', 'averroes', 'maimonides', 'eriugena', 'roger-bacon', 'duns-scotus', 'eckhart', 'buridan', 'christine-de-pizan'];
+const PROFILY = ['sokrates', 'platon', 'aristoteles', 'protagoras', 'epikuros', 'diogenes', 'epiktetos', 'marcus-aurelius', 'augustin', 'avicenna', 'al-ghazali', 'al-farabi', 'averroes', 'maimonides', 'hus', 'hildegarda', 'boethius', 'anselm', 'tomas-akvinsky', 'ockham', 'abelard-a-heloisa', 'eriugena', 'roger-bacon', 'duns-scotus', 'eckhart', 'buridan', 'christine-de-pizan'];
 
 for (const sirka of [390, 1440]) {
   test(`mini mapa: popisky míst se nepřekrývají · ${sirka} px`, async ({ page }) => {
@@ -16,9 +16,14 @@ for (const sirka of [390, 1440]) {
         const ramec = svg.getBoundingClientRect();
         const mista = [...svg.querySelectorAll('g.popisek')].map((g) => ({
           nazev: g.querySelector('.nazev')!.textContent ?? '',
-          radky: [...g.querySelectorAll('.nazev, .role tspan')].map((t) => t.getBoundingClientRect()),
+          radky: [...g.querySelectorAll('.nazev:not(:has(tspan)), .nazev tspan, .role tspan')].map((t) => t.getBoundingClientRect()),
         }));
         const out: string[] = [];
+        // Orientační popisky (města, řeky, krajiny doby) ustupují místům života i sobě navzájem.
+        const orientace = [...svg.querySelectorAll('.orientace text')].map((t) => {
+          const sikmo = t.classList.contains('reka-nazev');
+          return { nazev: t.textContent ?? '', sikmo, r: t.getBoundingClientRect() };
+        });
         // Řádek písma má nad a pod znaky volné místo; počítá se překryv větší než 2 px.
         const prekryv = (a: DOMRect, b: DOMRect) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 4;
         for (let i = 0; i < mista.length; i++) {
@@ -26,6 +31,13 @@ for (const sirka of [390, 1440]) {
           for (let j = i + 1; j < mista.length; j++) {
             if (mista[i].radky.some((a) => mista[j].radky.some((b) => prekryv(a, b)))) out.push(`${mista[i].nazev} × ${mista[j].nazev}`);
           }
+        }
+        for (const [i, o] of orientace.entries()) {
+          if (o.r.left < ramec.left - 1 || o.r.right > ramec.right + 1 || o.r.top < ramec.top - 1 || o.r.bottom > ramec.bottom + 1) out.push(`${o.nazev}: mimo mapu`);
+          // Šikmé jméno řeky má obal větší, než je samo; jeho polohu hlídá výpočet (src/lib/orientace.ts).
+          if (o.sikmo) continue;
+          for (const m of mista) if (m.radky.some((r) => prekryv(r, o.r))) out.push(`${m.nazev} × ${o.nazev}`);
+          for (const jiny of orientace.slice(i + 1)) if (!jiny.sikmo && prekryv(o.r, jiny.r)) out.push(`${o.nazev} × ${jiny.nazev}`);
         }
         return out;
       });
@@ -122,4 +134,32 @@ test('Doba a lidé: spor na dálku nestojí pod „Znali se a přeli se“', asy
   await page.goto('/osobnost/platon/');
   for (const jmeno of ['Aristotelés', 'Diogenés']) await expect(skupina('Znali se a přeli se')).toContainText(jmeno);
   await expect(skupina('Kdo se s ním přel později')).toHaveCount(0);
+});
+
+// Život ve vnitrozemí nesmí být prázdné plátno (Hus: moře v jeho výřezu není).
+test('mini mapa Husa: řeky, města doby a krajiny; slepá mapa má řeky beze jmen', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/osobnost/hus/');
+  const mapa = page.locator('.minimapa:not(.minimapa--cteni) svg');
+  await mapa.scrollIntoViewIfNeeded();
+  // Řeky se opravdu nakreslí: odkaz do sdíleného souboru má svou cestu.
+  for (const druh of ['r1', 'r2', 'r3']) {
+    const [soubor, id] = (await mapa.locator(`use[href$="#${druh}"]`).getAttribute('href'))!.split('#');
+    expect(await (await page.request.get(soubor)).text()).toContain(`<path id="${id}" d="M`);
+  }
+  await expect(mapa.locator('.reka-nazev', { hasText: 'Dunaj' })).toBeVisible();
+  expect(await mapa.locator('.mesto').count()).toBeGreaterThanOrEqual(3);
+  await expect(mapa.locator('.krajina').first()).toBeVisible();
+  await page.goto('/osobnost/anselm/');
+  await expect(page.locator('.slepa svg use.voda').first()).toBeAttached();
+  await expect(page.locator('.slepa svg text')).toHaveCount(0);
+});
+
+test('velká mapa: po přiblížení na Husův život přibudou menší řeky', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/mapa/?rok=1200&obdobi=3');
+  await expect(page.locator('.podklad .reka--1')).toBeAttached();
+  await expect(page.locator('.podklad .reka--2')).toHaveCount(0);
+  await page.goto('/mapa/?rok=1415&obdobi=3&osoba=hus');
+  await expect(page.locator('.podklad .reka--2').first()).toBeAttached();
 });

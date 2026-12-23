@@ -181,10 +181,9 @@ test('Aristotelés: text drží pravidla celku (co nese cesta 4, tradované př�
 });
 
 test('Aristotelés: deska s odlitkem, druhý obraz a Zkus to žít', async ({ page }) => {
-  const stred = () => page.locator('.osobnost__deska img').evaluate((img) => getComputedStyle(img).objectPosition);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(ARISTOTELES);
-  expect(await stred()).toBe('50% 20%');
+  await expect(page.locator('.osobnost__deska img')).toHaveAttribute('src', '/vystrizky/aristoteles.webp');
   const popisek = page.locator('.obraz-popisek');
   await expect(popisek).toContainText('Sádrový odlitek mramorové hlavy z Vídně');
   await expect(popisek).not.toContainText(/římsk|Lýsipp/i);
@@ -196,6 +195,4 @@ test('Aristotelés: deska s odlitkem, druhý obraz a Zkus to žít', async ({ pa
   await expect(rembrandt).toContainText('jak si ho roku 1653 představil Rembrandt');
   // Zkus to žít nemíří na člověka.
   await expect(page.locator('#zkus-to-zit')).toContainText('Nevybírej si člověka.');
-  await page.setViewportSize({ width: 1440, height: 900 });
-  expect(await stred()).toBe('50% 30%');
 });

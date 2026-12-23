@@ -253,7 +253,7 @@ test('Hérakleitos a Parmenidés: deska, licence obrazu a karty v Mapě a čase'
   // Věta atributu je zlomek B12 (znění A), ne Platónovo „dvakrát“.
   await expect(page.locator('.osobnost .proc')).toContainText('Do týchž řek vstupujeme, a pořád na nás tečou jiné vody.');
   await expect(page.locator('.osobnost .proc')).not.toContainText('dvakrát');
-  await expect(page.locator('.osobnost__deska img')).toHaveAttribute('src', /herakleitos-aic\.jpg$/);
+  await expect(page.locator('.osobnost__deska img')).toHaveAttribute('src', '/vystrizky/herakleitos.webp');
   const licence = page.locator('a[href="https://www.artic.edu/artworks/111428/heraclitus-the-weeping-philosopher"]');
   await expect(licence).toHaveText('CC0 (Public Domain Designation)');
   await expect(page.locator('li').filter({ has: licence })).toContainText('neznámý španělský malíř, kolem 1630 (soubor: The Art Institute of Chicago); zesvětleno');

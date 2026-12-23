@@ -245,7 +245,7 @@ describe('osa hlasů: věty po volbě', () => {
   });
   it('nejdál od sebe na každé otázce', () => {
     const cekane: Record<string, string> = {
-      'jak-zit': 'Nejdál od sebe tu žili Diogenés a Seneca: dělí je asi 320 let.',
+      'jak-zit': 'Nejdál od sebe tu žili Diogenés a Boëthius: dělí je asi 800 let.',
       'kdo-vlastne-jsem': 'Nejdál od sebe tu žili Hérakleitos a Avicenna: dělí je asi 1 450 let.',
       'proc-nas-neco-dojima': 'Nejdál od sebe tu žili Platón a Hildegarda z Bingenu: dělí je asi 1 450 let.',
     };
@@ -272,7 +272,7 @@ describe('osa hlasů: věty po volbě', () => {
   });
   it('věty mají nezlomitelnou mezeru za jednopísmennou spojkou', () => {
     const o = OTAZKY.find((x) => x.slug === 'jak-zit')!;
-    expect(vetaONejdelsiVzdalenosti(o.hlasy)).toContain(` a${NB}Seneca`);
+    expect(vetaONejdelsiVzdalenosti(o.hlasy)).toContain(` a${NB}Boëthius`);
   });
 });
 

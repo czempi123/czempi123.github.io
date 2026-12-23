@@ -34,7 +34,7 @@ async function nacist(page: Page, adresa: string, sirka: number, vyska: number) 
   await page.waitForTimeout(150);
 }
 
-test('notebook: vysvětlení stojí rukou na okraji vedle odstavce, čtečka ho slyší jako popis slova', async ({ page }) => {
+test('notebook: vysvětlení stojí na okraji vedle odstavce, čtečka ho slyší jako popis slova', async ({ page }) => {
   await nacist(page, PROFIL, 1440, 900);
   const slovo = page.getByRole('button', { name: 'věštírny', exact: true });
   await expect(slovo).toHaveAccessibleDescription(/^Věštírna: Svatyně, kde se lidé ptali boha na radu/);
@@ -43,7 +43,7 @@ test('notebook: vysvětlení stojí rukou na okraji vedle odstavce, čtečka ho 
   await expect(pozn).toHaveClass(/pojem-pozn--okraj/);
   await expect(pozn).toBeVisible();
   await expect(pozn).toHaveAttribute('aria-hidden', 'true');
-  await expect(pozn.locator('.pojem-pozn__text')).toHaveCSS('font-family', /Kalam/);
+  await expect(pozn.locator('.pojem-pozn__text')).toHaveCSS('font-family', /Instrument Sans/);
   const list = await page.locator('.ctenarsky', { has: slovo }).last().boundingBox();
   const p = await page.locator('p', { has: slovo }).boundingBox();
   const b = await pozn.boundingBox();

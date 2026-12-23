@@ -1,7 +1,7 @@
 ---
-// Obal obsahu kroku cesty ([krok].astro): souvislý text na čistém listu, aktivity na tečkách mezi listy
+// Obal obsahu kroku cesty ([krok].astro): souvislý text na čistém listu, aktivity mezi listy
 // (K4a, bod 1; listyKroku v src/lib/listy.ts). Citáty na listu se uchytí jako na stránkách osob (uchytCitaty):
-// páska patří listu, citát má sponku, špendlík, zastrčený roh nebo je napsaný rukou na okraji.
+// ústřižek v tónu období, nebo poznámka na okraji.
 import { listyKroku, uchytCitaty } from '../../lib/listy';
 
 const html = Astro.slots.has('default') ? await Astro.slots.render('default') : '';

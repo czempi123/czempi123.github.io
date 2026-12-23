@@ -129,15 +129,13 @@ test('plná sbírka: nůžky citát nevystřihnou a řeknou proč', async ({ pag
   await expect(page.locator('.nuzky__plna')).toHaveCount(0);
 });
 
-test('Moje sbírka: pořadí, páska jednou, poznámka klávesnicí, Do kartiček, Vyndat, text a tisk', async ({ page }) => {
+test('Moje sbírka: pořadí, poznámka klávesnicí, Do kartiček, Vyndat, text a tisk', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await otevri(page, '/denik/sbirka/', DENIK);
   await page.waitForSelector('astro-island[component-url*="MojeSbirka"]:not([ssr])', { state: 'attached' });
   const listky = page.locator('.vyst-citat');
   await expect(listky).toHaveCount(4);
   expect(await listky.evaluateAll((l) => l.map((e) => (e as HTMLElement).dataset.citat))).toEqual(['obrana-38a', 'seneca-ira-iii-36-otazky', 'rozpravy-i-16-20', 'etika-1156a']);
-  await expect(page.locator('.moje-sbirka .paska')).toHaveCount(1);
-  await expect(listky.first().locator('.paska')).toHaveCount(1);
   await expect(listky.nth(0)).toHaveClass(/obdobi-\d/);
   await expect(listky.nth(2)).toHaveClass(/bez-obdobi/);
   await expect(listky.nth(0).getByRole('link', { name: 'Platón, Obrana Sókratova 38a' })).toHaveAttribute('href', '/osobnost/sokrates/#myslenky');
@@ -205,7 +203,6 @@ test('Moje sbírka bez výstřižků a bez localStorage; odkaz z kapitoly deník
   await page.locator('details.kapitola').evaluateAll((d) => d.forEach((x) => ((x as HTMLDetailsElement).open = true)));
   const odkazy = page.getByRole('link', { name: 'Celá sbírka' });
   await expect(odkazy.first()).toHaveAttribute('href', '/denik/sbirka/');
-  await expect(page.locator('.kapitoly .paska')).toHaveCount(0);
 
   const druha = await page.context().newPage();
   await druha.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('Úložiště je vypnuté.'); } }); });

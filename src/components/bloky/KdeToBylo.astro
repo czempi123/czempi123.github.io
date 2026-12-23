@@ -6,6 +6,7 @@
 import Ostrov from '../ostrovy/KdeToBylo.svelte';
 import { osoby, mistaPodleId } from '../../lib/data';
 import { podklad, vyrezMiniMapy } from '../../lib/mapa';
+import { vodstvoVyrezu } from '../../lib/vodstvo';
 import { klicVyrezu, mistaMiniMapy, sdileneVyrezy } from '../../lib/podklad-sdileny';
 import { pobytOsoby, vetaPobytu } from '../../lib/herna';
 import { VYCHOZI_NADTITULKY } from '../../lib/nadtitulky';
@@ -26,6 +27,7 @@ if (!pobyt) throw new Error(`Blok „${id}“: „${o.id}“ nemá v lide.yaml p
 const vyrez = vyrezMiniMapy([...mistaMiniMapy([o]).values()]);
 const p = podklad(vyrez);
 const klic = klicVyrezu(vyrez);
+const voda = vodstvoVyrezu(vyrez);
 const sdileny = sdileneVyrezy().has(klic);
 const xy = p.bod(misto.souradnice as [number, number]);
 if (xy[0] < 0 || xy[0] > vyrez.sirka || xy[1] < 0 || xy[1] > vyrez.vyska) throw new Error(`Blok „${id}“: místo „${blok.misto}“ leží mimo výřez mapy.`);
@@ -42,6 +44,8 @@ const proOstrov = {
   // Sdílený obrys jako odkaz; jinak cesta pobřeží přímo (výřez, který nemá žádná stránka osoby).
   pevnina: sdileny ? `/podklad/${klic}.svg#p` : undefined,
   pevninaCesta: sdileny ? undefined : p.pevnina,
+  // Řeky a jezera beze jmen (src/lib/vodstvo.ts): ve vnitrozemí jsou jediné, podle čeho se dá na slepé mapě hádat.
+  voda: [...voda.reky.map((d, i) => [`r${i + 1}`, d]), ['j', voda.jezera]].filter(([, d]) => d).map(([druh, d]) => (sdileny ? { druh, href: `/podklad/${klic}.svg#${druh}` } : { druh, d })),
   meritko: p.meritko,
   misto: { nazev: misto.nazev, xy },
   // Věta z dat o tom, co ho tam přivedlo: „Na Korsice žil Seneca ve vyhnanství v letech 41–49 n. l.“

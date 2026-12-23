@@ -181,7 +181,7 @@ Celek 12 má větev `celek-12` a plán `docs/plany/celek-12.md` s tabulkou krok�
 
 ## Po celku 15 (22. 12. 2026)
 
-Středověk má všech pět cest: 10 (Augustin), 12 (Boëthius), 9 (Anselm, Tomáš, Ockham), 36 (Averroes) a 11 (Hus). Deník období Tvoje středověk stojí na `/denik/stredovek/`. Zbývá vlna medailonků (`medailonky-stredovek`), dluh antiky (`antika-dluh`), okno do Asie (`jinde-asie`) a souhrnná revize (`revize-stredoveku`). Vedle toho čeká čtvrtá část nového vzhledu na větvi `revize-atlasu`.
+Středověk má všech pět cest: 10 (Augustin), 12 (Boëthius), 9 (Anselm, Tomáš, Ockham), 36 (Averroes) a 11 (Hus). Deník období Tvoje středověk stojí na `/denik/stredovek/`. Zbývá vlna medailonků (`medailonky-stredovek`), dluh antiky (`antika-dluh`), okno do Asie (`jinde-asie`) a souhrnná revize (`revize-stredoveku`). Nový vzhled (světy dob, `docs/svety.md`) je hotový od 23. 12. 2026.
 
 ## Uzavření plánu období
 

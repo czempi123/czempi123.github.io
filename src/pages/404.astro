@@ -4,14 +4,16 @@
 import Zakladni from '../layouts/Zakladni.astro';
 import Tlacitko from '../components/ui/Tlacitko.astro';
 ---
-<Zakladni titulek="Stránka nenalezena" hledat={false}>
+<Zakladni titulek="Stránka nenalezena" hledat={false} svet="tvuj">
   <div class="stranka chyba bez-obdobi">
+    <header class="pole-hlava">
     <div class="titulek">
       <div class="titulek__list"><h1 class="titulek__jmeno">Tady nic není.</h1></div>
     </div>
     <div><div class="titulek-pruh"><p class="titulek-pruh__papir">Stránka nenalezena</p></div></div>
-    <div class="ctenarsky">
-      <p class="t-perex perex">Tahle stránka v atlasu neexistuje. Zkus hledání, nebo se vrať domů.</p>
+    <p class="t-perex perex">Tahle stránka v atlasu neexistuje. Zkus hledání, nebo se vrať domů.</p>
+    </header>
+    <div>
       <div class="kam">
         <Tlacitko href="/" ikona="dal">Domů</Tlacitko>
         <Tlacitko href="/otazky/" varianta="vedlejsi">Otázky</Tlacitko>
@@ -23,12 +25,8 @@ import Tlacitko from '../components/ui/Tlacitko.astro';
 </Zakladni>
 
 <style>
-  .chyba { padding-top: var(--s-8); }
   .titulek-pruh__papir { margin: 0; }
-  .perex { margin: var(--s-6) 0 var(--s-5); }
+  .perex { margin: var(--s-5) 0 0; }
   /* Cesta zpátky do atlasu: domů a tři vstupy (redesign-v4, landing B10: z každé stránky se dá vrátit). */
-  .kam { display: flex; flex-wrap: wrap; gap: var(--s-3); }
-  @media (max-width: 699px) {
-    .chyba { padding-top: var(--s-6); }
-  }
+  .kam { padding: var(--s-6) 0 var(--s-8); display: flex; flex-wrap: wrap; gap: var(--s-3); }
 </style>

@@ -39,7 +39,6 @@ const prvni = casti[0]?.druh === 'text' ? casti.shift()!.html : '';
   <div class="ctenarsky kapitola__sloupec">
     <span class="kapitola__velke-cislo" aria-hidden="true">{cislo}</span>
     <div class="cisty-list kapitola__list">
-      <span class="paska paska--mala" aria-hidden="true"></span>
       {predmet && (
         <svg class="kapitola__predmet" viewBox="0 0 100 100" aria-hidden="true" focusable="false" data-predmet={predmet}>
           <circle cx="50" cy="50" r="47" stroke-width="2.6" />
@@ -76,7 +75,6 @@ const prvni = casti[0]?.druh === 'text' ? casti.shift()!.html : '';
     .kapitola__velke-cislo { position: absolute; right: calc(100% + var(--s-5)); top: -.08em; display: block; font-family: var(--font-titul); font-size: calc(var(--meritko) * 150px); line-height: 1; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--p) 55%, transparent); rotate: calc(-4deg * var(--natoceni)); pointer-events: none; user-select: none; }
   }
   /* Pod deskou osoby se dvěma páskami je první list kapitoly bez pásky: jedna páska na obrazovku (revize R, otázka 1). */
-  .kapitola:first-of-type .kapitola__list > .paska { display: none; }
   .kapitola__list { isolation: isolate; }
   .kapitola__cislo {
     display: flex;

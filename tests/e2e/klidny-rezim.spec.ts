@@ -1,5 +1,5 @@
 // Klidný režim (design-v2, O; bod 12 Vizuálních zlepšení): přepínač v záhlaví, stav v localStorage nastavený před
-// vykreslením, krátký přechod místo otočení listu, papír bez teček a natočení, poznámky pojmů na okraji tiskem.
+// vykreslením, krátký přechod místo otočení listu, papír bez zrna a natočení, poznámky pojmů na okraji tiskem.
 // Na 390 a 1440 px ve dne i v noci, z klávesnice a s axe.
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
@@ -10,17 +10,17 @@ const klidny = (page: Page) => page.evaluate(() => document.documentElement.hasA
 
 for (const sirka of [390, 1440]) {
   for (const rezim of ['light', 'dark'] as const) {
-    test(`${sirka} px, ${rezim === 'light' ? 'den' : 'noc'}: z klávesnice zapnout, papír bez teček a natočení, axe`, async ({ page }) => {
+    test(`${sirka} px, ${rezim === 'light' ? 'den' : 'noc'}: z klávesnice zapnout, papír bez zrna a natočení, axe`, async ({ page }) => {
       await page.setViewportSize({ width: sirka, height: sirka < 700 ? 844 : 900 });
       await page.emulateMedia({ colorScheme: rezim });
       await page.goto(PROFIL);
       await expect(prepinac(page)).toBeVisible();
       await expect(prepinac(page)).toHaveAttribute('aria-pressed', 'false');
       await expect(prepinac(page)).toHaveAccessibleName('Klidný režim');
-      // Výchozí stav: deska natočená, papír s tečkami.
+      // Výchozí stav: deska natočená, papír se zrnem.
       const natoceni = () => page.locator('.osobnost__deska .deska__list').evaluate((e) => getComputedStyle(e).rotate);
       expect(await natoceni()).not.toBe('0deg');
-      expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--tecka').trim())).not.toBe('transparent');
+      expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--zrno'))).toContain('feTurbulence');
 
       // Z klávesnice: fokus na přepínač a mezerník.
       await prepinac(page).focus();
@@ -28,7 +28,7 @@ for (const sirka of [390, 1440]) {
       await expect(prepinac(page)).toHaveAttribute('aria-pressed', 'true');
       expect(await klidny(page)).toBe(true);
       expect(await page.evaluate(() => localStorage.getItem('atlas-klidny'))).toBe('1');
-      expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--tecka').trim())).toBe('transparent');
+      expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--zrno'))).not.toContain('feTurbulence');
       expect(['0deg', 'none']).toContain(await natoceni());
       // Záhlaví se na telefonu vejde i s přepínačem navíc.
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
@@ -87,12 +87,12 @@ test('přechod mezi stránkami je krátký, bez rubu listu a bez příchodu na p
   expect(await page.evaluate(() => document.documentElement.classList.contains('prichod'))).toBe(false);
 });
 
-test('poznámka pojmu na okraji je v Klidném režimu tiskem, jinak rukou', async ({ page }) => {
+test('poznámka pojmu na okraji je v Klidném režimu písmem textu, jinak písmem rozhraní', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/osobnost/diogenes/'); // bez Mapy při čtení: pravý okraj je volný pro poznámky
   const pozn = page.locator('.pojem-pozn--okraj').first();
   await expect(pozn).toBeVisible();
-  expect(await pozn.evaluate((e) => getComputedStyle(e).fontFamily)).toContain('Kalam');
+  expect(await pozn.evaluate((e) => getComputedStyle(e).fontFamily)).toContain('Instrument Sans');
   await prepinac(page).click();
   await expect.poll(() => pozn.evaluate((e) => getComputedStyle(e).fontFamily)).toContain('Newsreader');
   expect(await pozn.evaluate((e) => getComputedStyle(e).fontSize)).toBe('16px');

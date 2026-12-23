@@ -155,9 +155,15 @@ test('hra na medailonku bez localStorage funguje do zavření stránky', async (
   await expect(kdo.getByRole('group', { name: 'Rub karty' })).toContainText('Theofrastos se učil u Aristotela.');
   await page.goto('/mapa/?rok=-424&osoba=sokrates');
   await mapa(page);
-  await expect(page.locator('.vyprava__sedi')).toContainText('Sedí');
+  await expect(page.locator('#karta-jmeno')).toHaveText('Sókratés');
   expect(chyby).toEqual([]);
 });
+
+/** Na telefonu a po první návštěvě je výprava sbalená na otázku: rozbalí ji. */
+async function rozbalVypravu(page: Page) {
+  const tl = page.getByRole('button', { name: 'Rozbalit výpravu' });
+  if (await tl.count()) await tl.click();
+}
 
 // ─── Výpravy ────────────────────────────────────────────────────────────────
 
@@ -170,6 +176,7 @@ for (const { sirka, vyska } of SIRKY) {
       await page.emulateMedia({ colorScheme: rezim, reducedMotion: 'reduce' });
       await page.goto('/mapa/?rok=-520');
       await mapa(page);
+      await rozbalVypravu(page);
       const vyprava = page.locator('.vyprava');
       await expect(vyprava.locator('.vyprava__nad')).toHaveText('Výprava1 z 5');
       await expect(vyprava.getByRole('heading')).toHaveText(`Kde byl Sókratés roku 424${N}př.${N}n.${N}l.?`);
@@ -182,7 +189,7 @@ for (const { sirka, vyska } of SIRKY) {
       await snimek(page, vyprava, `herna-k4-vyprava-otazka-${pr}`);
 
       // Ověření na mapě: lísteček Krotónu, Pýthagorás. Razítko „sedí“ a odpověď z dat.
-      // Na telefonu leží Krotón za okrajem výřezu: Pýthagorás má štítek u okraje mapy.
+      // Když Krotón leží za okrajem výřezu, má Pýthagorás štítek u okraje mapy.
       if (await page.locator('[data-listek="kroton"]').count()) {
         await page.locator('[data-listek="kroton"] .listek__hlava').focus();
         await page.keyboard.press('Enter');
@@ -202,6 +209,7 @@ for (const { sirka, vyska } of SIRKY) {
       // Obnovení: výprava zůstane splněná (localStorage), bez dopadu razítka.
       await page.goto('/mapa/?rok=-520');
       await mapa(page);
+      await rozbalVypravu(page);
       await expect(page.locator('.vyprava__sedi')).toContainText('Sedí');
       await expect(page.locator('.vyprava')).not.toHaveClass(/vyprava--cerstva/);
 
@@ -213,7 +221,7 @@ for (const { sirka, vyska } of SIRKY) {
   }
 }
 
-test('výprava: Víc nechá splněnou výpravu nad kartou člověka, jiný člověk ji schová', async ({ page }) => {
+test('výprava zůstane vedle karty svého člověka, jiný člověk ji schová', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/mapa/?rok=-424&osoba=sokrates');
@@ -249,8 +257,8 @@ test('Přehrát období: rok běží sám, Zastavit, pak skoky po desetiletích 
   await expect(tl).toHaveText('Pokračovat');
   await expect(page.locator('#obdobi-zpet')).toBeVisible();
   await expect(page.locator('#obdobi-dal')).toBeVisible();
-  await axe(page, '.mac__pas');
-  await snimek(page, page.locator('.mac__pas'), 'herna-k4-obdobi-zastaveno-1440');
+  await axe(page, '.mac__usi');
+  await snimek(page, page.locator('.mac__usi'), 'herna-k4-obdobi-zastaveno-1440');
   await page.locator('#obdobi-dal').focus();
   await page.keyboard.press('Enter');
   const dal = rokAdresy(page);
@@ -290,8 +298,8 @@ for (const druh of ['omezeny', 'klidny'] as const) {
     await mapa(page);
     const anim = await page.locator('.mac').evaluate((e) => e.getAnimations({ subtree: true }).filter((a) => Number(a.effect?.getTiming().duration) > 1).length);
     expect(anim).toBe(0);
-    await axe(page, '.mac__pas');
-    await snimek(page, page.locator('.mac__pas'), `herna-k4-obdobi-${druh}-390`);
+    await axe(page, '.mac__usi');
+    await snimek(page, page.locator('.mac__usi'), `herna-k4-obdobi-${druh}-390`);
   });
 }
 
@@ -316,6 +324,7 @@ test('dotyk přes CDP: Přehrát období, Další výprava a hra medailonku str�
   expect(y).toBe(0);
   await klepniPrstem(page, cdp, page.locator('#obdobi-prehrat'));
   await expect(page.locator('#obdobi-prehrat')).toHaveAccessibleName('Pokračovat');
+  await rozbalVypravu(page);
   const dalsi = page.getByRole('button', { name: 'Další výprava' });
   await dalsi.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const y2 = await klepniPrstem(page, cdp, dalsi);
@@ -331,6 +340,7 @@ test('dotyk přes CDP: Přehrát období, Další výprava a hra medailonku str�
   // Cíle 44 px v pásu a ve výpravě.
   await page.goto('/mapa/?rok=-500');
   await mapa(page);
+  await rozbalVypravu(page);
   const male = await page.locator('.prehrat-obdobi, .vyprava').evaluateAll((v) => v.flatMap((e) => [...e.querySelectorAll('button')])
     .filter((x) => { const r = x.getBoundingClientRect(); return r.width > 1 && (r.height < 44 || r.width < 44); })
     .map((x) => x.textContent?.trim()));

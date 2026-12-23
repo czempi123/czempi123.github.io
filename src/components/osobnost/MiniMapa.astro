@@ -7,7 +7,11 @@ import { klicVyrezu, mistaMiniMapy, sdileneVyrezy } from '../../lib/podklad-sdil
 import { zastavkyZivota } from '../../lib/zivot-na-mape';
 import { obloukyCteni, trasyMiniMapy } from '../../lib/trasy-mapy';
 import { mistaCteni, trasyCteni, type KrokCteni } from '../../lib/mapa-pri-cteni';
-import { mistaPodleId } from '../../lib/data';
+import { data, mistaPodleId } from '../../lib/data';
+import { tokyRek, vodstvoVyrezu } from '../../lib/vodstvo';
+import { obdelnikyOblouku, orientaceMapy } from '../../lib/orientace';
+import { prekryv, radkyPopisku, type Obdelnik } from '../../lib/mapa';
+import { obdelnikRoku } from '../../lib/trasy-mapy';
 
 // Společný profil (`dalsi`): místa všech osob stránky; u role stojí, čí je („narození Hipparchie“).
 // Stránka období a tradice (od K1 větve antika-doplnky) předá místo osoby hotová místa (`mista`) a období.
@@ -21,6 +25,7 @@ const osobyMapy = Astro.props.osoba ? [Astro.props.osoba, ...(Astro.props.dalsi 
 const mista = mistaMiniMapy(osobyMapy, Astro.props.mistaNavic);
 for (const [i, m] of (Astro.props.mista ?? []).entries()) mista.set(`hotove-${i}`, m);
 const { vyrez = vyrezMiniMapy([...mista.values()]) } = Astro.props;
+const cteniMapy = Boolean(Astro.props.cteni);
 const obdobi = Astro.props.osoba?.obdobi ?? Astro.props.obdobi ?? 1;
 const p = podklad(vyrez);
 const body = [...mista.entries()].map(([id, m]) => ({ id, nazev: m.nazev, xy: p.bod(m.souradnice), popis: m.radky }));
@@ -32,7 +37,11 @@ const ram = (x: number) => ({ x: x * k, y: x * k, width: vyrez.sirka - 2 * x * k
 const pevninaId = `minimapa-pevnina-${obdobi}-${Math.round(vyrez.sirka)}-${Math.round(vyrez.vyska)}-${body.length}`;
 // Obrys pobřeží: sdílený soubor, když výřez mají i jiné stránky (revize R, otázka 4); jinak v stránce.
 const klic = klicVyrezu(vyrez);
-const pevnina = sdileneVyrezy().has(klic) ? `/podklad/${klic}.svg#p` : `#${pevninaId}`;
+const sdileny = sdileneVyrezy().has(klic);
+const pevnina = sdileny ? `/podklad/${klic}.svg#p` : `#${pevninaId}`;
+// Řeky a jezera ze stejného souboru (src/lib/vodstvo.ts): bez nich je mapa ve vnitrozemí prázdná.
+const voda = vodstvoVyrezu(vyrez);
+const odkazVody = (id: string) => (sdileny ? `/podklad/${klic}.svg#${id}` : `#${pevninaId}-${id}`);
 // Místa těsně u sebe, jejichž popisky by se potkaly (Thagaste, Madaura a Hippo Regius), dostanou jeden společný
 // popisek u nejsevernějšího z nich: jen jména pod sebou od severu k jihu; role a roky říká popis mapy pro čtečku
 // a Přehrát život (popiskyMist v src/lib/mapa.ts, výřez s ním počítá taky).
@@ -40,14 +49,26 @@ const popisky = popiskyMist(vidimne.map((b) => ({ xy: b.xy, nazev: b.nazev, radk
 const umisteni = umisteniPopisku(popisky, vyrez.sirka);
 // Trasy (herna-v1, K4; plátno D4): oblouk se šipkou a rokem, jen kde je rok příchodu v datech; u jedné osoby.
 // Rok se nepotká s popisky míst (src/lib/trasy-mapy.ts); měřítko vlevo dole je zabrané taky.
+// Popisek, kterému řádek jiného místa sahá těsně nad jméno (Husinec pod Kozím Hrádkem), se na telefonu o kousek sníží:
+// výpočet počítá jen tělo písmen a s větším písmem by se řádky dotkly.
+const radkyMist = popisky.map((b, i) => radkyPopisku({ xy: b.xy, nazev: b.nazev, radky: b.radky }, umisteni[i]));
+// Společný popisek shluku zůstává: je vysoký a dole by vyjel z mapy.
+const snizeni = radkyMist.map((moje, i) => (popisky[i].cleny.length > 1 ? 0 : Math.min(18, vyrez.vyska - 14 - moje[moje.length - 1][3], Math.max(0, ...radkyMist.flatMap((jine, j) => (j === i ? [] : jine))
+  .filter((r) => r[1] < moje[0][1] && prekryv([r[0], r[1], r[2], r[3] + 7], moje[0], 0)).map((r) => Math.ceil(r[3] + 7 - moje[0][1]))))));
+const sirkaMeritka = 18 * k + 6 + Math.max(p.meritko.px, 70) + 10;
+const vyskaMeritka = vyrez.vyska - 18 * k - 40;
+// Měřítko stojí vlevo dole; když tam sahá popisek místa (Kostnice u Husa na telefonu), přejde doprava.
+const vRohu = (x0: number, x1: number) => !cteniMapy && popisky.some((b, i) => radkyPopisku({ xy: b.xy, nazev: b.nazev, radky: b.radky }, umisteni[i]).some((r) => r[0] < x1 && r[2] > x0 && r[3] > vyskaMeritka));
+const meritkoVpravo = vRohu(0, sirkaMeritka) && !vRohu(vyrez.sirka - sirkaMeritka, vyrez.sirka);
+const rohMeritka: Obdelnik = meritkoVpravo ? [vyrez.sirka - sirkaMeritka, vyskaMeritka, vyrez.sirka, vyrez.vyska] : [0, vyskaMeritka, sirkaMeritka, vyrez.vyska];
 const osobaTras = Astro.props.osoba && !Astro.props.dalsi?.length ? Astro.props.osoba : undefined;
 const trasy = osobaTras ? trasyMiniMapy({
   zastavky: zastavkyZivota(osobaTras),
   xy: new Map(vidimne.map((b) => [b.id, b.xy])),
-  popisky: popisky.map((b, i) => ({ xy: b.xy, nazev: b.nazev, radky: b.radky, umisteni: umisteni[i] })),
+  popisky: popisky.map((b, i) => ({ xy: [b.xy[0], b.xy[1] + (umisteni[i].nahoru ? 0 : snizeni[i])] as [number, number], nazev: b.nazev, radky: b.radky, umisteni: umisteni[i] })),
   sirka: vyrez.sirka,
   vyska: vyrez.vyska,
-  meritko: [0, vyrez.vyska - 18 * k - 40, 18 * k + 6 + Math.max(p.meritko.px, 70) + 10, vyrez.vyska],
+  meritko: rohMeritka,
 }) : [];
 const nazevMista = new Map(body.map((b) => [b.id, b.nazev]));
 // Mapa při čtení: místa kapitol (každé jednou) a oblouky mezi kapitolami za sebou; popisek strany jako u mini mapy.
@@ -55,13 +76,47 @@ const cteni = Astro.props.cteni;
 const mistaKapitol = cteni ? mistaCteni(cteni).map((id) => ({ id, nazev: mistaPodleId.get(id)!.nazev, xy: p.bod(mistaPodleId.get(id)!.souradnice as [number, number]) })) : [];
 const obloukyKapitol = cteni ? obloukyCteni(trasyCteni(cteni), new Map(mistaKapitol.map((m) => [m.id, m.xy]))) : [];
 const vlevoCteni = (xy: [number, number]) => xy[0] > vyrez.sirka * 0.6;
+// Orientace (src/lib/orientace.ts): pár měst doby, jména řek a krajin tam, kde nepřekážejí místům života.
+const poslednich = osobyMapy.map((o) => o.zemrel?.rok ?? (o.narozen ? o.narozen.rok + 50 : undefined)).filter((r) => r !== undefined);
+const rokMapy = poslednich.length ? Math.max(...poslednich) : ({ 1: -400, 2: 100, 3: 1200 } as Record<number, number>)[obdobi] ?? 1200;
+// Mapa při čtení je malá (asi 280 px): písmo je v ní proti výřezu větší a popisků se vejde míň.
+const pismoCteni = vyrez.sirka / 280;
+const popiskyKapitol: Obdelnik[] = mistaKapitol.map((m) => {
+  const s = m.nazev.length * 8.6 * pismoCteni;
+  const x0 = vlevoCteni(m.xy) ? m.xy[0] - 12 * pismoCteni - s : m.xy[0] + 12 * pismoCteni;
+  return [x0, m.xy[1] - 10 * pismoCteni, x0 + s, m.xy[1] + 10 * pismoCteni];
+});
+const orientace = orientaceMapy({
+  vyrez,
+  rok: rokMapy,
+  mista: cteni ? mistaKapitol : vidimne,
+  zabrane: [
+    rohMeritka,
+    ...(cteni
+      ? [...popiskyKapitol, ...obloukyKapitol.flatMap((t) => obdelnikyOblouku(t.d))]
+      : [
+          // Společný popisek shluku má další jména stejně velká jako první, odhad je bere jako menší role: rezerva po stranách.
+          ...popisky.flatMap((b, i) => radkyMist[i].map((r): Obdelnik => (b.cleny.length > 1 ? [r[0] - 26, r[1], r[2] + 26, r[3]] : [r[0], r[1], r[2], r[3] + (umisteni[i].nahoru ? 0 : snizeni[i])]))),
+          ...trasy.flatMap((t) => [...obdelnikyOblouku(t.d), ...(t.popisek ? [obdelnikRoku(t.rok, t.popisek.x, t.popisek.y)] : [])]),
+        ]),
+  ],
+  toky: tokyRek(vyrez),
+  krajiny: data.krajiny.filter((x) => x.obdobi.includes(obdobi)),
+  ...(cteni ? { nejvys: { mesta: 3, reky: 2, krajiny: 0 }, pismo: pismoCteni * 0.8 } : {}),
+});
 const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get(t.kam)} ${t.rok}`).join('; ');
 ---
 <figure class:list={['minimapa', `obdobi-${obdobi}`, { 'minimapa--cteni': cteni }]} style={`--k:${k};--sirka:${vyrez.sirka}`}>
   <svg viewBox={`0 0 ${vyrez.sirka} ${vyrez.vyska}`} role="img" aria-label={cteni
     ? `Mapa míst příběhu: ${mistaKapitol.map((m) => m.nazev).join(', ')}`
     : `Mapa: ${vidimne.map((b) => (b.popis.length ? `${b.nazev} (${b.popis.join(', ')})` : b.nazev)).join('; ')}${trasy.length ? `. Cesty: ${popisTras}` : ''}`}>
-    {pevnina.startsWith('#') && <defs><path id={pevninaId} d={p.pevnina} /></defs>}
+    {!sdileny && (
+      <defs>
+        <path id={pevninaId} d={p.pevnina} />
+        {voda.reky.map((d, i) => d && <path id={`${pevninaId}-r${i + 1}`} d={d} />)}
+        {voda.jezera && <path id={`${pevninaId}-j`} d={voda.jezera} />}
+      </defs>
+    )}
     {/* Moře šrafované tužkou (pozadí SVG), tři vodní linky podél pobřeží, pevnina na lístkovém papíře. */}
     <use href={pevnina} class="linka linka--1" />
     <use href={pevnina} class="mezera mezera--1" />
@@ -70,6 +125,18 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
     <use href={pevnina} class="linka linka--3" />
     <use href={pevnina} class="mezera mezera--3" />
     <use href={pevnina} class="pevnina" />
+    {voda.reky.map((d, i) => d && <use href={odkazVody(`r${i + 1}`)} class={`reka reka--${i + 1}`} />)}
+    {voda.jezera && <use href={odkazVody('j')} class="jezero" />}
+    <g class="orientace" aria-hidden="true">
+      {orientace.krajiny.map((o) => <text class={`krajina krajina--${o.druh}`} x={o.xy[0]} y={o.xy[1]} text-anchor="middle">{o.nazev}</text>)}
+      {orientace.reky.map((o) => <text class="reka-nazev" transform={`translate(${o.xy[0]} ${o.xy[1]}) rotate(${o.uhel})`} text-anchor="middle">{o.nazev}</text>)}
+      {orientace.mesta.map((o) => (
+        <g class="mesto" transform={`translate(${o.xy[0]} ${o.xy[1]})`}>
+          <circle r="2.6" />
+          <text class="mesto__nazev" dy="0.34em" text-anchor={o.strana === 'vlevo' ? 'end' : 'start'}>{o.nazev}</text>
+        </g>
+      ))}
+    </g>
     {cteni ? (
       <>
         <g class="cteni-trasy" aria-hidden="true">
@@ -110,7 +177,7 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
       const anchor = vlevo ? 'end' : 'start';
       return (
         <g transform={`translate(${b.xy[0]} ${b.xy[1]})`}>
-          <g class:list={['popisek', { 'popisek--nahoru': umisteni[i].nahoru, 'popisek--shluk': b.cleny.length > 1 }]} style={umisteni[i].nahoru ? `--radku:${b.radky.length}` : undefined}>
+          <g class:list={['popisek', { 'popisek--nahoru': umisteni[i].nahoru, 'popisek--tesne': snizeni[i] > 0 && !umisteni[i].nahoru, 'popisek--shluk': b.cleny.length > 1 }]} style={umisteni[i].nahoru ? `--radku:${b.radky.length}` : snizeni[i] > 0 ? `--snizeni:${snizeni[i]}px` : undefined}>
             <text x={x} y="-2" class="nazev" text-anchor={anchor}>{b.cleny[0].nazev}</text>
             {b.cleny.length === 1 ? (
               <text y="-2" class="role" text-anchor={anchor}>
@@ -132,7 +199,7 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
       <rect class="ram__stupnice" {...ram(7)} />
       <rect class="ram__vnitrni" {...ram(9.5)} />
     </g>
-    <g transform={`translate(${18 * k + 6} ${vyrez.vyska - 18 * k - 10})`} class="meritko">
+    <g transform={`translate(${meritkoVpravo ? vyrez.sirka - 18 * k - 6 - p.meritko.px : 18 * k + 6} ${vyrez.vyska - 18 * k - 10})`} class="meritko">
       <path d={`M0 0h${p.meritko.px}`} />
       <text y="-6">{p.meritko.km} km</text>
     </g>
@@ -141,7 +208,7 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
 </figure>
 
 <style>
-  .minimapa { margin: 0; --fs-nazev: 15px; --fs-role: 13px; --fs-meritko: 12px; }
+  .minimapa { margin: 0; --fs-nazev: 15px; --fs-role: 13px; --fs-meritko: 12px; --fs-mesto: 12.5px; --fs-reka: 13px; --fs-krajina: 12.5px; --voda: color-mix(in srgb, color-mix(in srgb, var(--pero) 45%, var(--tuzka)) 52%, var(--listek)); --voda-text: color-mix(in srgb, var(--pero) 60%, var(--ink-2)); }
   /* Výstřižek staré mapy (jako Mapa a čas po K7a): moře šrafované tužkou na papíře listu. */
   svg {
     display: block;
@@ -161,6 +228,21 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
   .linka--3 { stroke-width: calc(5px * var(--k)); opacity: 0.32; }
   .mezera--3 { stroke-width: calc(3px * var(--k)); }
   .pevnina { fill: var(--listek); stroke: var(--ink-2); stroke-width: calc(1.2px * var(--k)); stroke-linejoin: round; }
+  /* Voda ve vnitrozemí: řeky tenkým perem do modra, tím slabší, čím menší řeka; jezera jako moře. */
+  .reka { fill: none; stroke: var(--voda); stroke-linejoin: round; stroke-linecap: round; }
+  .reka--1 { stroke-width: calc(3px * var(--k)); }
+  .reka--2 { stroke-width: calc(2px * var(--k)); }
+  .reka--3 { stroke-width: calc(1.2px * var(--k)); }
+  .jezero { fill: color-mix(in srgb, var(--voda) 40%, var(--list)); stroke: var(--voda); stroke-width: calc(1px * var(--k)); stroke-linejoin: round; }
+  /* Orientace: šedě a drobně, ať první vidíš místa života. */
+  .orientace text { font-family: var(--font-sans); paint-order: stroke; stroke: var(--listek); stroke-width: 3.5px; stroke-linejoin: round; }
+  .mesto circle { fill: var(--listek); stroke: var(--ink-2); stroke-width: 1.4; }
+  .mesto__nazev { font-size: var(--fs-mesto); fill: var(--ink-2); }
+  .mesto__nazev[text-anchor='start'] { translate: 7px 0; }
+  .mesto__nazev[text-anchor='end'] { translate: -7px 0; }
+  .orientace .reka-nazev { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-reka); fill: var(--voda-text); }
+  .orientace .krajina { font-size: var(--fs-krajina); letter-spacing: 0.16em; fill: var(--ink-3); }
+  .orientace .krajina--more { font-family: var(--font-serif); font-style: italic; letter-spacing: 0.06em; fill: var(--ink-2); stroke: var(--list); }
   .ram { fill: none; stroke: var(--ink-2); }
   .ram__vnejsi { stroke-width: calc(1.4px * var(--k)); }
   .ram__stupnice { stroke-width: calc(3px * var(--k)); stroke-dasharray: calc(26px * var(--k)) calc(26px * var(--k)); }
@@ -178,12 +260,15 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
   .trasa__sipka { fill: var(--p); }
   .rok-trasy { font-family: var(--font-sans); font-size: var(--fs-role); font-style: italic; fill: var(--p); paint-order: stroke; stroke: var(--listek); stroke-width: 4px; stroke-linejoin: round; }
   .meritko path { stroke: var(--ink-2); stroke-width: 2; }
-  .meritko text { font-family: var(--font-sans); font-size: var(--fs-meritko); fill: var(--ink-2); }
+  .meritko text { paint-order: stroke; stroke: var(--listek); stroke-width: 3px; stroke-linejoin: round; font-family: var(--font-sans); font-size: var(--fs-meritko); fill: var(--ink-2); }
   figcaption { margin-top: var(--s-2); }
   /* Mapa při čtení (K3): mapa je malá (asi 280 px), velikosti se proto počítají z poměru šířky výřezu a šířky,
      ve které se mapa ukazuje (--zobrazeno nastaví MapaPriCteni.astro): popisek vyjde asi na 14 px, bod na 5 px.
      Prošlé místo je malé razítko, čtené velké s názvem. */
-  .minimapa--cteni { --j: calc(var(--sirka) / var(--zobrazeno, 280)); }
+  .minimapa--cteni { --j: calc(var(--sirka) / var(--zobrazeno, 280)); --fs-mesto: calc(11.5px * var(--j)); --fs-reka: calc(12px * var(--j)); }
+  .minimapa--cteni .mesto circle { r: calc(2.2px * var(--j)); }
+  .minimapa--cteni .mesto__nazev[text-anchor='start'] { translate: calc(6px * var(--j)) 0; }
+  .minimapa--cteni .mesto__nazev[text-anchor='end'] { translate: calc(-6px * var(--j)) 0; }
   .cteni-misto__tvar { scale: calc(var(--j) * 0.55); transition: scale var(--d-listek) var(--k-papir); }
   /* Místa přibývají s příběhem: místo, kam čtení ještě nedošlo, na mapě není; nové se objeví, jakmile se kapitola čte. */
   .cteni-misto[data-stav='pozdeji'] { display: none; }
@@ -223,5 +308,7 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
   /* Na telefonu se SVG zmenší zhruba na 70 %, popisky proto zvětšíme. */
   @media (max-width: 700px) {
     .minimapa { --fs-nazev: 21px; --fs-role: 18px; --fs-meritko: 17px; }
+    .popisek--tesne { translate: 0 var(--snizeni); }
+    .minimapa:not(.minimapa--cteni) { --fs-mesto: 17px; --fs-reka: 17px; --fs-krajina: 16px; }
   }
 </style>

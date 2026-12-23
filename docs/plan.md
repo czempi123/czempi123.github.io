@@ -172,7 +172,7 @@ Základem bude časopisecký styl, který už má profil Marca Aurelia, dotažen
 
 Postup: nejdřív vizuální návrh čtyř klíčových obrazovek (Domů, Mapa a čas, Osobnost, krok cesty) na notebooku i telefonu, společná iterace a schválení. Teprve potom se návrh převede do design tokenů a komponent. Barvy období a konkrétní písmo jsou návrh k odsouhlasení, ne hotová volba.
 
-Od 16. 11. 2026 platí vzhled z větve `design-v2` (zápisník z papíru, pohyb, Klidný režim, pojmy na okraji): pravidla jsou v `docs/design.md`, plán větve v `docs/archiv/plany/design-v2.md`.
+Od 16. 11. 2026 platí vzhled z větve `design-v2` (zápisník z papíru, pohyb, Klidný režim, pojmy na okraji): pravidla jsou v `docs/design.md`, plán větve v `docs/archiv/plany/design-v2.md`. Od 23. 12. 2026 na něm stojí světy dob (větev `revize-atlasu`): každá doba má barvu, ornament a předmět, pravidla v `docs/svety.md`.
 
 ## Obsahový model a struktura repozitáře
 
