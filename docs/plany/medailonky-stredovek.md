@@ -11,8 +11,8 @@ Větev `medailonky-stredovek` (z `main`, d1bc638), worktree `.claude/worktrees/m
 | P6 | Ověřené podklady k šesti lidem, návrh hlasu, tenhle plán | Opus 5.5 · high se skillem `atlas-overeni` | hotovo 22. 12. 2026 |
 | D | Data a medailonky: lidé, místa, vztahy, zdroje, citáty | Sonnet 5.5 · medium se skillem `atlas-data` | hotovo 22. 12. 2026 |
 | H | Hlas Christine de Pizan na otázce 8, osa hlasů s osmi hlasy, počty v testech | Opus 5.5 · high se skillem `atlas-psani` | hotovo 23. 12. 2026 |
-| K | Prvek „Dvě kupy sena“ na Buridanově stránce (autor schválil 22. 12. 2026) | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | na řadě |
-| R + O | Revize očima filozofa, historika, studenta, učitele a uživatele; opravy; celé `npm test` | Opus 5.5 · high se skillem `atlas-revize` | po H a K |
+| K | Prvek „Dvě kupy sena“ na Buridanově stránce (autor schválil 22. 12. 2026) | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | hotovo 23. 12. 2026 |
+| R + O | Revize očima filozofa, historika, studenta, učitele a uživatele; opravy; celé `npm test` | Opus 5.5 · high se skillem `atlas-revize` | na řadě |
 | Uzavření | Schválení autorem, sloučení do hlavní větve, GitHub, archiv | Opus 5.5 · medium | nakonec, jen s výslovným souhlasem |
 
 **Proč v tomhle pořadí.** Hlas i osel potřebují osobu v datech. H a K se dotýkají jiných souborů, ale oba mění testy, proto jdou za sebou. Revize vidí všechno najednou.
@@ -105,27 +105,55 @@ Snímky: `Claude outputs/medailonky-d/`, v projektu `medailonky-stredovek/snimky
 
 Snímky: `Claude outputs/medailonky-h/`, v projektu `medailonky-stredovek/snimky-h/`.
 
-## Zadání kroku K
+## Po K (23. 12. 2026)
+
+**Hra Dvě kupy sena je na stránce Jana Buridana** mezi hlavičkou a Dobou a lidmi. Osel stojí mezi dvěma stejnými kupami a student vybere tlačítkem nebo klepnutím na kupu. Hlavní větev se od kroku H neposunula, slučovat nebylo co.
+
+| Tah | Co se stane |
+| --- | --- |
+| Levá nebo pravá | osel žere; text se ptá, proč zrovna tahle, když každý důvod platí i pro druhou |
+| Počkat → Nic, jsou stejné | setmí se a osel zůstane o hladu: nevybral, a přece o večeři rozhodl |
+| Počkat → Která je čerstvější | levé seno je loňské, pravé letošní s chrpami; student vybírá znovu, teď s důvodem |
+
+Po rozhodnutí se pod kresbou odkryje **Čí je ten osel?**: v Buridanových knihách není, připsali mu ho jiní; Buridan psal, že počkat má smysl, dokud rozum něco zjišťuje; al-Ghazálího dvě datle s odkazem na jeho stránku; nakonec otázka o dvou stejně dobrých školách a přihlášce do pátku.
+
+**Jak se kresba dostane na medailonek:** nepovinné pole `kresba` v `lide.yaml`. Vykreslí ho `osobnost/KresbaOsoby.astro`, povolené kresby drží `KRESBY_MEDAILONKU` (`src/lib/kresby.ts`). Další medailonek potřebuje jeden řádek v datech a svou komponentu. Buridan zůstal medailonkem.
+
+**Bez JavaScriptu** je vidět kresba, úvodní věta a celé rozuzlení, tlačítka zmizí. Nic se neukládá. Samo se nehýbe nic, osel jen odpovídá na tah a při omezeném pohybu stojí rovnou na místě.
+
+**Nad čím jsem váhal:**
+
+- **Dvě hry na jedné stránce.** Nahoře zůstalo Tipni si z dat (kolik životů dělí Buridana od Aristotela). Osel by ho mohl nahradit; nechal jsem obojí, protože se ptají na jiné věci.
+- **Konec s loňským senem.** Podklady ho nemají. Kdo zná lepší důvod, a přesto jde vlevo, dostane otázku, jestli stačí důvod znát. Je to náš obraz, ne tvrzení o Buridanovi.
+- **Averroova námitka** proti datlím v rozuzlení není. Podklady říkají jen, že nesouhlasil, a důvod by se musel ověřit.
+- **Rok 1597** (první doklad jména) na stránce není: studentovi stačí, že příběh připsali jiní.
+
+**Testy:** kontrola typů bez chyb, 2161 testů dat, 1216 z 1217 testů stránek v prohlížeči. Neprošel test, který v dílně počítá kresby (sedmnáct, teď osmnáct); po opravě prošel a celý běh jsem kvůli němu neopakoval. Nové testy: `tests/data/dve-kupy.test.ts` a `tests/e2e/dve-kupy.spec.ts`.
+
+Snímky: `Claude outputs/medailonky-k/`, v projektu `medailonky-stredovek/snimky-k/`. Provedené zadání: `docs/archiv/zadani/medailonky-stredovek.md`.
+
+## Zadání kroku R + O
 
 ```text
-Pokračuj ve větvi `medailonky-stredovek`: krok K, malá hra „Dvě kupy sena“ na stránce Jana Buridana.
-Model a úsilí: Opus 5.5 · high, skilly `atlas-komponenta` a `atlas-psani`.
+Pokračuj ve větvi `medailonky-stredovek`: krok R + O, revize šesti medailonků středověku a opravy.
+Model a úsilí: Opus 5.5 · high, skilly `atlas-revize` a `atlas-psani`.
 
 Kde: worktree `/Users/vojtechczempka/Atlas/.claude/worktrees/medailonky-stredovek`. Git, npm a testy přes Desktop Commander, soubory piš přes device_bash. `node_modules` už tam jsou. Jiné worktree neměň, `git worktree prune` nespouštěj.
 
-Čti jen: `CLAUDE.md`, `docs/styl.md`, `docs/svety.md` (pravidla vzhledu), v `docs/plany/medailonky-stredovek.md` tabulku kroků a oddíl Po H, v `docs/podklady/medailonky-stredovek.md` oddíl 5 (Jan Buridan a osel).
+Čti jen: `CLAUDE.md`, `docs/styl.md`, `docs/svety.md` (pravidla vzhledu), v `docs/plany/medailonky-stredovek.md` tabulku kroků, Co jsem v podkladech zjistil, Po D, Po H a Po K. Podklady `docs/podklady/medailonky-stredovek.md` čti po oddílech a jen tam, kde ověřuješ konkrétní tvrzení.
 
 Udělej:
 1. Zjisti, jestli se `main` posunul, a případně ho slouč do větve.
-2. Postav hru podle návrhu v podkladech, oddíl 5. Osel stojí mezi dvěma stejnými kupami. Student vybere levou, pravou, nebo počkat. Po „počkat“ se hra zeptá „Co ještě zjišťuješ?“: „nic, jsou stejné“ nechá osla hladového, „která je čerstvější“ jednu kupu odliší.
-3. Rozuzlení: osla Buridan nikdy nenapsal, příběh mu připsali jiní. Psal, že počkat má smysl, dokud rozum něco zjišťuje. Připoj al-Ghazálího dvě datle s odkazem na jeho stránku. Na konec otázku pro studenta: odklad je taky volba (výběr školy, dvě stejně dobré možnosti).
-4. Stránka medailonku vzniká z dat a na hru nemá místo. Najdi nejmenší řešení, které půjde použít i u jiného medailonku, a neudělej z Buridana profil.
-5. Z Avignonu citát nedávej: Buridan tam podává názor druhých. Legendy o Seině a papeži nepoužívej.
-6. Ovládání klávesnicí, omezený pohyb, stránka srozumitelná i bez JavaScriptu, 390 a 1440 px, světle i tmavě. Obrázky nestahuj, osla a seno nakresli v SVG ve stylu výstřižků.
-7. Dotčené testy při práci, celé `npm test` jednou na konci. Playwright s vlastním `PW_PORT`, port ověř přes `lsof`, dlouhý běh pod `caffeinate -i`.
-8. Doplň do plánu Po K a zadání kroku R + O (Opus 5.5 · high, `atlas-revize`).
+2. Projdi šest stránek (Eriugena, Roger Bacon, Duns Scotus, Mistr Eckhart, Buridan, Christine de Pizan), hlas Christine na otázce 8 a hru Dvě kupy sena očima filozofa, historika, studenta, učitele a uživatele. K tomu Lidský hlas podle `atlas-psani`.
+3. Zvlášť ověř: věty kdo a proč proti podkladům; že osel není připsaný Buridanovi; že Christine nežádá volební právo ani úřady; že na stránkách není podvržený citát Eckharta ani legendy (Baconovo vězení, pisátka, Seina); že malé hry z dat neprozrazují odpověď o kus výš a sousední stránky se neopakují.
+4. Rozhodni, jestli na Buridanově stránce mají být dvě hry (Tipni si a Dvě kupy sena), a jestli do rozuzlení patří Averroova námitka proti datlím (nejdřív ji ověř v Nesoudržnosti Nesoudržnosti, první rozprava).
+5. Vzhled: v tmavém režimu je v Současnících pruh vybraného člověka tmavě modrý na tmavém pozadí a hůř se čte. Oprav ho pro všechny doby a zkontroluj na jedné stránce z každé doby.
+6. Prohlídka na 390 a 1440 px, světle i tmavě, jen klávesnicí, hra i bez JavaScriptu a s omezeným pohybem.
+7. Drobnosti oprav rovnou. Zásadní nálezy seřaď podle dopadu s návrhem opravy. Revizi ulož do `docs/revize/medailonky-stredovek-<datum>.md`.
+8. Dotčené testy při práci, celé `npm test` jednou na konci. Playwright s vlastním `PW_PORT`, port ověř přes `lsof`, dlouhý běh pod `caffeinate -i`.
+9. Doplň do plánu Po R + O a zadání Uzavření (Opus 5.5 · medium): schválení autorem, sloučení do `main`, GitHub, archiv, návrh poučení do skillů.
 
-Hranice: commit česky do větve, nic neslučuj do main a neposílej na GitHub. Co má autor rozhodnout, polož jako kartičku s doporučením.
+Hranice: commit česky do větve, nic neslučuj do main a neposílej na GitHub. Obrázky nestahuj. Co má autor rozhodnout, polož jako kartičku s krátkým vysvětlením, 2 až 4 možnostmi s důsledkem a doporučením.
 
-Na konci: co je hotové, snímky, nad čím jsi váhal, a zadání dalšího kroku.
+Na konci: co je opravené, nálezy k rozhodnutí, snímky a zadání Uzavření.
 ```

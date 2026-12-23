@@ -21,6 +21,7 @@ import { nezlomitelne } from '../../lib/sazba.js';
 import { adresaStranekOsob, medailonky } from '../../lib/stranky-osob';
 import { bezKotvy } from '../../lib/adresa-osoby';
 import HraOsoby from './HraOsoby.astro';
+import KresbaOsoby from './KresbaOsoby.astro';
 import { kamDalMedailonku, type CilStranky } from '../../lib/medailonek';
 import { tradiceOsoby } from '../../lib/lide-tradice';
 import { adresyStranek } from '../../lib/stranky-typu';
@@ -139,6 +140,9 @@ const deska = !!(osoba.obrazek || osoba.atribut);
     {/* Malá hra z dat (herna-v1, K4) stojí nad Dobou a lidmi: mini osa a mapa pod ní by odpověď prozradily. */}
     <HraOsoby osoba={osoba.id} />
     </div>
+
+    {/* Kresba navíc, jen když ji má osoba v datech (pole `kresba`; Buridanův osel). */}
+    <KresbaOsoby osoba={osoba} />
 
     <DobaALide osoba={osoba} />
 

@@ -1,0 +1,15 @@
+---
+// Kresba na medailonku: jediná věc, kterou medailonek dostane navíc nad data. Který člověk ji má, říká pole `kresba`
+// v lide.yaml; bez něj se nic nevykreslí. Stojí mezi hlavičkou a Dobou a lidmi.
+// Další kresba: komponenta v bloky/, její jméno do KRESBY_MEDAILONKU (src/lib/kresby.ts) a sem do KRESBY.
+// Použití: <KresbaOsoby osoba={osoba} />   (StrankaMedailonku.astro)
+import type { TOsoba } from '../../lib/schema';
+import type { KRESBY_MEDAILONKU } from '../../lib/kresby';
+import DveKupySena from '../bloky/DveKupySena.astro';
+
+interface Props { osoba: TOsoba }
+const { osoba } = Astro.props;
+const KRESBY = { DveKupySena } satisfies Record<(typeof KRESBY_MEDAILONKU)[number], unknown>;
+const Kresba = osoba.kresba && KRESBY[osoba.kresba];
+---
+{Kresba && <Kresba obdobi={osoba.obdobi} />}

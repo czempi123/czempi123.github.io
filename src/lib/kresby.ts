@@ -2,6 +2,7 @@
 // Klíč je jméno komponenty bloku, jak se píše v MDX (<Lod id="…" />).
 export const NAZVY_KRESEB = {
   Britva: 'Břitva',
+  DveKupySena: 'Dvě kupy sena',
   DvePulky: 'Roztrhni kartu',
   Jeskyne: 'Dva pohledy do jeskyně',
   JeskyneVen: 'Cesta ven',
@@ -23,9 +24,13 @@ export const NAZVY_KRESEB = {
 
 export type Kresba = keyof typeof NAZVY_KRESEB;
 
+/** Kresby, které smí dostat medailonek polem `kresba` v lide.yaml (src/components/osobnost/KresbaOsoby.astro). */
+export const KRESBY_MEDAILONKU = ['DveKupySena'] as const satisfies readonly Kresba[];
+
 /** Nadtitulek nad kresbou (rám Kresba.svelte) i štítek zastavení u studenta na stránce hodiny. */
 export const NADTITULKY_KRESEB = {
   Britva: 'Zkus si to',
+  DveKupySena: 'Zkus si to',
   DvePulky: 'Zkus si to',
   Jeskyne: 'Podívej se',
   JeskyneVen: 'Podívej se',

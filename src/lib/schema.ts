@@ -3,6 +3,7 @@
 // Letopočty jsou celá čísla: záporná = př. n. l., kladná = n. l. Rok nula neexistuje.
 import { z } from 'astro/zod';
 import ikony from '../../docs/design/atributy-ikony.json';
+import { KRESBY_MEDAILONKU } from './kresby';
 
 const idVzor = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const Id = z.string().regex(idVzor, 'id: malá písmena bez diakritiky, číslice a pomlčky');
@@ -103,6 +104,8 @@ export const Osoba = z
     proc: z.string().min(10),
     atribut: Atribut.optional(),
     obrazek: Id.optional(),
+    /** kresba na medailonku mezi hlavičkou a Dobou a lidmi (jméno komponenty; profil ji píše do MDX) */
+    kresba: z.enum(KRESBY_MEDAILONKU).optional(),
     zdroje: z.array(Id).min(1, 'Každá osoba potřebuje aspoň jeden pramen'),
   })
   .strict();

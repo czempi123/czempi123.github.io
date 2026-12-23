@@ -1501,6 +1501,7 @@
     - { misto: pariz, role: pusobeni, od: 1325, do: 1360, priblizne: true, zdroj: sep-buridan }
   kdo: Pařížský učitel, který studoval z podpory pro chudé a dvakrát vedl univerzitu jako rektor.
   proc: Učil, že vůle smí s volbou počkat, dokud rozum neví, co je lepší; příběh o oslu mezi dvěma kupami sena mu připsali jiní.
+  kresba: DveKupySena
   zdroje: [sep-buridan]
 
 - id: christine-de-pizan
