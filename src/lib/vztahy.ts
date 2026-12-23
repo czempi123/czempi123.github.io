@@ -49,9 +49,9 @@ export function mohliSePrit(a: Zivot, b: Zivot): boolean {
   return Math.max(ia[0], ib[0]) <= konec && dospel(a, ia) && dospel(b, ib);
 }
 
-/** Spor na dálku: polemika s člověkem, se kterým se kritik osobně přít nemohl. */
-export function sporNaDalku(v: Pick<TVztah, 'typ'>, a: Zivot, b: Zivot): boolean {
-  return v.typ === 'polemika' && !mohliSePrit(a, b);
+/** Spor na dálku: polemika s člověkem, se kterým se kritik osobně přít nemohl, nebo setkání není doložené (`naDalku` v datech). */
+export function sporNaDalku(v: Pick<TVztah, 'typ'> & { naDalku?: boolean }, a: Zivot, b: Zivot): boolean {
+  return v.typ === 'polemika' && (!!v.naDalku || !mohliSePrit(a, b));
 }
 
 /** Kdo je ve vztahu kdo, kvůli rodu popisku: `ja` je osoba stránky, `druhy` člověk v řádku. Bez údaje mužský rod. */

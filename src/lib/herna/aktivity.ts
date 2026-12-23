@@ -131,7 +131,9 @@ function kandidatKdoRekl(o: OsobaAktivity, k: KontextAktivit, pouzite: ReadonlyS
     // Vybraný citát musí mít v zdroje.yaml větu oCem (revize R), jinak obsahAktivity zastaví sestavení. Nabídka se
     // podle oCem nefiltruje: citáty kandidátů jdou do `pouzite` i u stránek, které nakonec hrají jinou hru, a filtr by
     // přeskládal všechny medailonky v řadě.
-    const c = zamichej(citaty, `${o.id}:${mluvci}`).sort((x, y) => vaha(y.id) - vaha(x.id))[0];
+    // Citát zapsaný přímo u vztahu (vztahy.yaml › citat) má přednost: nese to, co ty dva spojuje.
+    const uVztahu = new Set(k.vztahy.filter((v) => (v.od === o.id && v.k === mluvci) || (v.od === mluvci && v.k === o.id)).map((v) => v.citat));
+    const c = citaty.find((x) => uVztahu.has(x.id)) ?? zamichej(citaty, `${o.id}:${mluvci}`).sort((x, y) => vaha(y.id) - vaha(x.id))[0];
     // Autor díla, ve kterém mluví jiný (Platón u Sókratovy věty z Obrany), mezi razítka nejde: větu opravdu napsal.
     // Filtruje se až po zamíchání, aby razítka medailonků zůstala stejná jako před pravidlem.
     const smi = (id: string) => id !== o.id && id !== mluvci && sProc(id) && !prozrazuje(prvniVeta(podleId.get(id)!.proc), c.cesky);

@@ -93,11 +93,14 @@ export function tvaryJmena(jmeno: string, jmeno2?: string): string[] {
   if (!jmeno2 || jmeno2 === jmeno) return [];
   // Koncovka 2. pádu → 3. a 7. pád: -a (Sókrata, Marca Aurelia), -y (Seneky), -e (Hipparchie),
   // -ího jako přídavné jméno (al-Fárábího → al-Fárábímu, al-Fárábím; celek 14, P7a).
-  const pady = (slovo: string): [string, string] => {
+  // -e u mužského jména na souhlásku (Duns → Dunse → Dunsovi, Dunsem).
+  const prvni = jmeno.split(' ');
+  const pady = (slovo: string, i: number): [string, string] => {
     if (slovo.endsWith('ího')) return [`${slovo.slice(0, -2)}mu`, `${slovo.slice(0, -2)}m`];
     const z = slovo.slice(0, -1);
     if (slovo.endsWith('a')) return [`${z}ovi`, `${z}em`];
     if (slovo.endsWith('y')) return [`${z}ovi`, `${z}ou`];
+    if (slovo.endsWith('e') && prvni[i] === z) return [`${z}ovi`, `${z}em`];
     if (slovo.endsWith('e')) return [`${z}i`, `${z}í`];
     return [slovo, slovo];
   };

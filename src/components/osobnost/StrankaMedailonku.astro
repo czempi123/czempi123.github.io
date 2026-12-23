@@ -1,6 +1,6 @@
 ---
 // Stránka medailonku /osobnost/<id>/ pro osobu s `medailonek: true` v lide.yaml. Celá se skládá z dat, ručně se nepíše nic:
-// hlavička (jméno, roky, místo, období, kdo a proč, cesty a otázky; deska jen s obrazem nebo atributem) → malá hra z dat →
+// hlavička (jméno, roky, místo, období, kdo a proč, cesty a otázky; deska jen s obrazem nebo atributem) → malá hra z dat nebo kresba →
 // Doba a lidé (vztahy, mini osa, mini mapa) → Kam dál (lidé se stránkou, Mapa a čas, Lidé a směry) → Prameny.
 // Je to profil v malém: stejné komponenty a tokeny jako StrankaProfilu.astro, jen bez kapitol, myšlenek a Zkus to žít.
 // Kritéria, kdy smí osoba medailonek dostat, hlídá tests/data/medailonky.test.ts (chybiMedailonku v src/lib/medailonek.ts).
@@ -21,6 +21,7 @@ import { nezlomitelne } from '../../lib/sazba.js';
 import { adresaStranekOsob, medailonky } from '../../lib/stranky-osob';
 import { bezKotvy } from '../../lib/adresa-osoby';
 import HraOsoby from './HraOsoby.astro';
+import KresbaOsoby from './KresbaOsoby.astro';
 import { kamDalMedailonku, type CilStranky } from '../../lib/medailonek';
 import { tradiceOsoby } from '../../lib/lide-tradice';
 import { adresyStranek } from '../../lib/stranky-typu';
@@ -136,8 +137,10 @@ const deska = !!(osoba.obrazek || osoba.atribut);
       </div>
     </header>
 
-    {/* Malá hra z dat (herna-v1, K4) stojí nad Dobou a lidmi: mini osa a mapa pod ní by odpověď prozradily. */}
-    <HraOsoby osoba={osoba.id} />
+    {/* Malá hra z dat (herna-v1, K4) stojí nad Dobou a lidmi: mini osa a mapa pod ní by odpověď prozradily.
+        Kdo má v datech pole `kresba` (Buridanův osel), hraje místo ní svou kresbu: dvě hry za sebou by se přetahovaly
+        (medailonky-stredovek, R). */}
+    {osoba.kresba ? <KresbaOsoby osoba={osoba} /> : <HraOsoby osoba={osoba.id} />}
     </div>
 
     <DobaALide osoba={osoba} />
@@ -198,5 +201,8 @@ const deska = !!(osoba.obrazek || osoba.atribut);
     .medailonek__uvod:has(> :nth-child(2)) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); column-gap: var(--s-7); align-items: start; }
     .medailonek__uvod:has(> :nth-child(2)) > :nth-child(2) { margin-top: calc(var(--s-7) + 30px); }
     .medailonek__uvod:has(> :nth-child(2)) > :nth-child(2) :global(.blok) { margin-top: 0; }
+    /* Kresba potřebuje širší sloupec než malá hra. */
+    .medailonek__uvod:has(> .kresba-osoby) { grid-template-columns: minmax(0, 1fr) minmax(0, 540px); }
+    .medailonek__uvod > .kresba-osoby :global(> *) { margin-top: 0; }
   }
 </style>

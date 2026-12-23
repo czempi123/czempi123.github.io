@@ -143,8 +143,10 @@ test('křesťanství: Lidé v atlasu z pole nabozenstvi, Augustin odkazem na por
   await page.goto('/nabozenstvi/krestanstvi/');
   const lide = page.locator('#lide');
   // Celek 12 (P7): k Augustinovi přibyli Boëthius a Hildegarda z Bingenu; celek 13 Anselm a Ockham (P7a) a Tomáš (P7b);
-  // celek 15 (P7a) Hus a (P7b) Abelárd a Héloïsa, oba na společný portrét s kotvou své karty.
-  await expect(lide.getByRole('link')).toHaveCount(9);
+  // celek 15 (P7a) Hus a (P7b) Abelárd a Héloïsa, oba na společný portrét s kotvou své karty;
+  // medailonky středověku (krok D) šest lidí: Eriugena, Roger Bacon, Duns Scotus, Eckhart, Buridan, Christine de Pizan.
+  await expect(lide.getByRole('link')).toHaveCount(15);
+  await expect(lide.getByRole('link', { name: /Christine de Pizan/ })).toHaveAttribute('href', '/osobnost/christine-de-pizan/');
   await expect(lide.getByRole('link', { name: /Petr Abelárd/ })).toHaveAttribute('href', '/osobnost/abelard-a-heloisa/#abelard');
   await expect(lide.getByRole('link', { name: /Héloïsa/ })).toHaveAttribute('href', '/osobnost/abelard-a-heloisa/#heloisa');
   await expect(lide.getByRole('link', { name: /Jan Hus/ })).toHaveAttribute('href', '/osobnost/hus/');

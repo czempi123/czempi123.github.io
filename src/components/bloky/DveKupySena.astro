@@ -1,0 +1,20 @@
+---
+// Dvě kupy sena: hračka na medailonku Jana Buridana (osel mezi dvěma stejnými kupami, volba a čekání). Nic se neukládá.
+// Bez JavaScriptu stojí pod kresbou rovnou rozuzlení a tlačítka, která by nic nedělala, zmizí.
+// Na medailonek ji dá pole `kresba: DveKupySena` v lide.yaml (osobnost/KresbaOsoby.astro).
+// Použití v MDX: <DveKupySena id="dve-kupy-sena" obdobi={3} />
+import Ostrov from '../ostrovy/DveKupySena.svelte';
+import { adresaStranekOsob } from '../../lib/stranky-osob';
+import { ROZUZLENI } from '../../lib/dve-kupy';
+
+interface Props {
+  /** kotva kresby */
+  id?: string;
+  /** barva období (1–8) */
+  obdobi?: number;
+}
+const { id = 'dve-kupy-sena', obdobi = 3 } = Astro.props;
+const odkaz = (await adresaStranekOsob())(ROZUZLENI.odkaz.osoba)!;
+---
+<Ostrov client:visible id={id} obdobi={obdobi} odkaz={odkaz} />
+<noscript><style is:inline>.dve-kupy .kresba__ovladani { display: none; } .dve-kupy .dve-kupy__konec[hidden] { display: block; }</style></noscript>

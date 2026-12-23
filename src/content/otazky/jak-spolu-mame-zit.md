@@ -62,6 +62,19 @@ hlasy:
       Lidi podle něj nerozděluje původ ani říše, ale to, co milují nejvíc:
     citat: bozi-obec-xiv-28
     zdroje: [augustin-bozi-obec, augustin-retractationes, sep-augustine]
+  # Medailonky středověku, H: Christine de Pizan (podklady medailonky-stredovek › Hlas Christine). Odpovídá Platónovi jinak
+  # než Prótagorás: ptá se, proč se někdo nevyzná. Volební právo ani úřady nežádá (I, 27: Rozum říká opak).
+  - osoba: christine-de-pizan
+    odpoved: "Jeden z vás ví, kolik co stojí. Učil to ale někdo i ty ostatní? Než je vyřadíš, protože se nevyznají, vysvětli jim to a pak se podívej, kdo se nevyzná doopravdy."
+    myslenka: >-
+      Christine si chtěla odpočinout u knížky a našla v ní posměch ženám. Totéž psali i učení muži.
+      Na ženy, které znala, to nesedělo, a přesto věřila víc knihám než sobě.
+
+
+      Popsala to roku 1405 v Knize o městě dam. Přijde tam za ní paní jménem Rozum a Christine se jí zeptá,
+      jestli mají muži pravdu, když tvrdí, že ženy chápou hůř. Rozum odpoví:
+    citat: christine-mesto-dam-i-27
+    zdroje: [christine-mesto-dam]
 kamDal:
   - { href: /smer/stoicismus/#spor, nadtitulek: Směr, text: Stoicismus }
   - { href: /smer/kynismus/, nadtitulek: Směr, text: Kynismus }

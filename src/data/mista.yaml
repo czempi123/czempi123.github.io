@@ -145,3 +145,12 @@
 - { id: cluny, nazev: Cluny, kde: "v Cluny", dnes: "Cluny, Francie", souradnice: [4.659, 46.434] }
 - { id: saint-marcel, nazev: Saint-Marcel, kde: "v Saint-Marcel", dnes: "Saint-Marcel u Chalon-sur-Saône, Francie", souradnice: [4.889, 46.776] }
 - { id: argenteuil, nazev: Argenteuil, kde: "v Argenteuil", dnes: "Argenteuil u Paříže, Francie", souradnice: [2.249, 48.948] }
+
+# Medailonky středověku, krok D (22. 12. 2026). Souřadnice z Wikidat (P625), ověřeno 22. 12. 2026: Laon Q167141, Duns Q425611,
+# Erfurt Q1729, Štrasburk Q6602, Béthune Q207145, Benátky Q641. Tambach a Poissy vynechány (kryly se s Erfurtem a s Paříží).
+- { id: laon, nazev: Laon, kde: "v Laonu", dnes: "Laon, Francie", souradnice: [3.621, 49.564] }
+- { id: duns, nazev: Duns, kde: "v Duns", dnes: "Duns, Skotsko", souradnice: [-2.343, 55.778] }
+- { id: erfurt, nazev: Erfurt, kde: "v Erfurtu", dnes: "Erfurt, Německo", souradnice: [11.029, 50.978] }
+- { id: strasburk, nazev: Štrasburk, kde: "ve Štrasburku", dnes: "Štrasburk, Francie", souradnice: [7.752, 48.573] }
+- { id: bethune, nazev: Béthune, kde: "v Béthune", dnes: "Béthune, Francie", souradnice: [2.639, 50.531] }
+- { id: benatky, nazev: Benátky, kde: "v Benátkách", dnes: "Benátky, Itálie", souradnice: [12.332, 45.44] }

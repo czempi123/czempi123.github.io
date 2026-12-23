@@ -71,3 +71,4 @@ Zdroje: **A** = `docs/revize/audit-2026-11-12.md`, **R** = `docs/revize/recenze-
 | judaismus | dlouhé čtení | 416 slov bez činu, jediná aktivita je mapka; aspoň jedno místo k zamyšlení na obrazovku. | R |
 | pokusy (2) | nejsou vidět | Gýgův prsten a Zrcadlo jsou nejlepší vstup na pět minut; mají být vidět z Domů (K6) a má jich přibývat. | R |
 | medailonky (34) | totéž na každém | Kdo, proč, Doba a lidé, Kdo žil dřív? na všech; střídat malou aktivitu podle člověka (`herna-v1`). | R |
+| Dva životy (celý atlas) | přesný rozdíl z přibližných let | „Dělí je asi 183 let“ vypadá jako doložený údaj; když je některý rok přibližný, zaokrouhlit na desítky („asi 180 let“). | medailonky-stredovek, R |

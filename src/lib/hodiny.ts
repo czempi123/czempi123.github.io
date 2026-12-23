@@ -95,7 +95,7 @@ export interface VstupKatalogu {
   /** týdny cvičení (src/content/tydny); starší vstup je nemá */
   tydny?: { id: string; data: { nazev: string; obdobi: number } }[];
   /** medailonky z dat: osoba a druhý člověk bloku Kdo žil dřív? (kdoZilNaMedailonku); starší vstup je nemá */
-  medailonky?: { osoba: string; kdoZil: string | null; hra?: { id: string; typ: string; otazka: string } }[];
+  medailonky?: { osoba: string; kdoZil: string | null; hra?: { id: string; typ: string; otazka: string }; kresba?: { id: string; jmeno: string } }[];
   /** hra z dat v profilu s <HraOsoby> v MDX (herna-v1, T), podle osoby; starší vstup ji nemá */
   hryProfilu?: Map<string, { id: string; typ: string; otazka: string }>;
   /**
@@ -267,7 +267,11 @@ export function katalogZastaveni(v: VstupKatalogu): Zastaveni[] {
       const idStranky = `o:${osoba.id}`;
       const spolecne = { kde: osoba.jmeno, stranka, obdobi: osoba.obdobi, osoba: osoba.id };
       vse.push({ id: idStranky, druh: 'profil', nazev: osoba.jmeno, kotva: null, adresa: stranka, rodic: null, poradi: 0, medailonek: true, ...spolecne });
-      if (s.m.hra) {
+      if (s.m.kresba) {
+        // Kresba místo malé hry (KresbaOsoby.astro, Dvě kupy sena u Buridana).
+        const cast = castZeZnacky({ jmeno: s.m.kresba.jmeno, atributy: { id: s.m.kresba.id } }, stranka)!;
+        vse.push({ ...cast, adresa: adresa(stranka, cast.kotva), rodic: idStranky, poradi: 1, ...spolecne });
+      } else if (s.m.hra) {
         // Malá hra z dat (herna-v1, K4): id, otázka a nadtitulek jako na stránce (HraOsoby.astro).
         const h = s.m.hra;
         vse.push({ id: `b:${h.id}`, druh: 'blok', nazev: cisty(h.otazka), kotva: h.id, typ: h.typ, ...sNadtitulkem(vychozi(h.typ)),

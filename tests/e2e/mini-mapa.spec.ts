@@ -2,7 +2,7 @@
 // na telefonu (větší písmo) ani na notebooku.
 import { test, expect } from '@playwright/test';
 
-const PROFILY = ['sokrates', 'platon', 'aristoteles', 'protagoras', 'epikuros', 'diogenes', 'epiktetos', 'marcus-aurelius', 'augustin', 'avicenna', 'al-ghazali', 'al-farabi', 'averroes', 'maimonides', 'hus', 'hildegarda', 'boethius', 'anselm', 'tomas-akvinsky', 'ockham', 'abelard-a-heloisa'];
+const PROFILY = ['sokrates', 'platon', 'aristoteles', 'protagoras', 'epikuros', 'diogenes', 'epiktetos', 'marcus-aurelius', 'augustin', 'avicenna', 'al-ghazali', 'al-farabi', 'averroes', 'maimonides', 'hus', 'hildegarda', 'boethius', 'anselm', 'tomas-akvinsky', 'ockham', 'abelard-a-heloisa', 'eriugena', 'roger-bacon', 'duns-scotus', 'eckhart', 'buridan', 'christine-de-pizan'];
 
 for (const sirka of [390, 1440]) {
   test(`mini mapa: popisky míst se nepřekrývají · ${sirka} px`, async ({ page }) => {
