@@ -46,6 +46,10 @@ describe('texty', () => {
   it('věty mají do 25 slov', () => {
     for (const v of vse.flatMap(vety)) expect(slova(v), v).toBeLessThanOrEqual(25);
   });
+  it('al-Ghazálího datle mají odpověď: Averroes', () => {
+    expect(ROZUZLENI.odstavce[1]).toContain('al-Ghazálí');
+    expect(ROZUZLENI.odstavce[2]).toMatch(/^Averroes mu odporoval\./);
+  });
   it('osla Buridanovi nepřipisují a legendy ani Avignon v nich nejsou', () => {
     expect(ROZUZLENI.odstavce[0]).toContain('V Buridanových knihách ale žádný osel není');
     expect(vse.join(' ')).not.toMatch(/Avignon|Sein|papež|královn/);

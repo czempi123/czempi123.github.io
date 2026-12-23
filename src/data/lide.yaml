@@ -1441,7 +1441,7 @@
     - { misto: oxford, role: pusobeni, od: 1280, do: 1292, priblizne: true, zdroj: sep-roger-bacon }
     - { misto: oxford, role: smrt, rok: 1292, priblizne: true, zdroj: sep-roger-bacon }
   kdo: Anglický františkán, který učil v Paříži a v Oxfordu a tajně psal papeži, i když to řád zakazoval.
-  proc: Tvrdil, že bez zkušenosti nejde nic dostatečně poznat, a na vlastní oči viděl, že diamant se rozbije i bez kozlí krve.
+  proc: "V knihách četl, že diamant rozbije jen kozlí krev, a na vlastní oči viděl, že to není pravda: bez zkušenosti podle něj nic dostatečně nepoznáme."
   atribut: { ikona: lens, nazev: čočka, proc: "Papeži poslal s knihou i skleněnou čočku.", zdroj: sep-roger-bacon }
   zdroje: [sep-roger-bacon, iep-roger-bacon, bacon-opus-maius]
 
@@ -1502,7 +1502,7 @@
   kdo: Pařížský učitel, který studoval z podpory pro chudé a dvakrát vedl univerzitu jako rektor.
   proc: Učil, že vůle smí s volbou počkat, dokud rozum neví, co je lepší; příběh o oslu mezi dvěma kupami sena mu připsali jiní.
   kresba: DveKupySena
-  zdroje: [sep-buridan]
+  zdroje: [sep-buridan, averroes-tahafut]
 
 - id: christine-de-pizan
   jmeno: Christine de Pizan
@@ -1518,8 +1518,10 @@
   otazky: [8]
   mista:
     - { misto: benatky, role: narozeni, rok: 1364, priblizne: true, zdroj: natgeo-christine }
-    - { misto: pariz, role: pusobeni, od: 1368, priblizne: true, zdroj: natgeo-christine }
+    # Do Paříže přišla ve čtyřech letech; psaním se živila, až když ovdověla (1389 nebo 1390).
+    - { misto: pariz, role: pobyt, od: 1368, do: 1389, priblizne: true, zdroj: natgeo-christine }
+    - { misto: pariz, role: pusobeni, od: 1390, priblizne: true, zdroj: natgeo-christine }
   kdo: Spisovatelka z Paříže, dcera králova lékaře, která v pětadvaceti ovdověla se třemi dětmi.
-  proc: V Knize o městě dam ukázala, že dívky se naučí totéž co chlapci, když je někdo pošle do školy.
+  proc: V Knize o městě dam hájila, že dívky se naučí totéž co chlapci, když je někdo pošle do školy.
   atribut: { ikona: pen, nazev: pero, proc: "Psaním uživila celou rodinu.", zdroj: natgeo-christine }
   zdroje: [natgeo-christine, arlima-christine, christine-mesto-dam]

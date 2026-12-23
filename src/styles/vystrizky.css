@@ -113,8 +113,8 @@
 :root[data-svet] :is(.katalog::before, .katalog__dirka) { display: none; }
 :root[data-svet] .katalog::before { content: none; }
 
-/* Hra vedle lístku leží na poli doby: štítek v její barvě by zmizel, proto je v inkoustu. */
-:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .medailonek__uvod .blok { --pp: var(--l-ink); --na-pp: var(--l-papir); }
+/* Hra (i kresba) vedle lístku leží na poli doby: štítek v její barvě by zmizel, proto je v inkoustu. */
+:root:is([data-svet='1'], [data-svet='2'], [data-svet='3'], [data-svet='tvuj']) .medailonek__uvod :is(.blok, .kresba) { --pp: var(--l-ink); --na-pp: var(--l-papir); }
 
 /* Stránka doby: předmět doby vpravo na poli. */
 :root[data-svet] .hlavicka-stranky .odtrzeny { display: none; }

@@ -118,6 +118,16 @@ test('bez JavaScriptu: kresba, úvodní věta a rozuzlení, žádná mrtvá tla�
   await kontext.close();
 });
 
+test('kresba stojí místo malé hry z dat, vedle karty, a jde vybrat do hodiny', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(STRANKA);
+  await expect(page.locator('.hra-osoby')).toHaveCount(0);
+  const karta = (await page.locator('.medailonek__hlavicka').boundingBox())!;
+  const hra = (await page.locator('.dve-kupy').boundingBox())!;
+  expect(hra.x).toBeGreaterThanOrEqual(karta.x + karta.width);
+  expect(await (await page.request.get('/hodina/katalog.json')).text()).toContain('/osobnost/buridan/#dve-kupy-sena');
+});
+
 test('medailonek bez pole kresba kresbu nemá', async ({ page }) => {
   await page.goto('/osobnost/ockham/');
   await expect(page.locator('figure.kresba')).toHaveCount(0);

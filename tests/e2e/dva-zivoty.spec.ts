@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 
-const lide = parse(readFileSync(join(import.meta.dirname, '../../src/data/lide.yaml'), 'utf8')) as { id: string; medailonek?: true }[];
+const lide = parse(readFileSync(join(import.meta.dirname, '../../src/data/lide.yaml'), 'utf8')) as { id: string; medailonek?: true; kresba?: string }[];
 const MEDAILONKY = lide.filter((o) => o.medailonek).map((o) => o.id);
 const bezNbsp = (s: string) => s.replace(/\u00a0/g, ' ');
 
@@ -131,7 +131,8 @@ for (const sirka of [390, 1440]) {
 
 // Od herna-v1 K4 je nad Dobou a lidmi malá hra z dat (Kdo žil dřív?, Kde to bylo?, Kdo to řekl?, Tipni si).
 test('malá hra je na každém medailonku nad Dobou a lidmi, profil ji nemá', async ({ page }) => {
-  for (const id of MEDAILONKY) {
+  // Kdo má v datech pole `kresba` (Buridan), hraje místo malé hry svou kresbu: tests/e2e/dve-kupy.spec.ts.
+  for (const id of MEDAILONKY.filter((x) => !lide.find((o) => o.id === x)!.kresba)) {
     await page.goto(`/osobnost/${id}/`);
     const blok = page.locator('.hra-osoby .blok').first();
     await expect(page.locator('.hra-osoby'), id).toHaveCount(1);

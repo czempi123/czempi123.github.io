@@ -1,8 +1,9 @@
 // Dvě kupy sena (medailonek Jana Buridana, medailonky-stredovek K): osel stojí mezi dvěma stejnými kupami. Student vybere
 // levou, pravou, nebo počká. Čekání se ptá, co ještě zjišťuje: „nic“ nechá osla o hladu, „která je čerstvější“ kupy
-// odliší a student vybírá znovu, teď s důvodem. Rozuzlení (Čí je ten osel?) přijde až po rozhodnutí.
+// odliší a student vybírá znovu, teď s důvodem. Rozuzlení (Vybrat, nebo počkat?) přijde až po rozhodnutí.
 // Co je pramen a co náš obraz: osel v Buridanových spisech není a volbu smí vůle odložit, dokud rozum věc zkoumá (SEP,
-// Buridan); dvě stejné datle jsou z první rozpravy Nesoudržnosti filozofů. Loňské seno a chrpy jsou náš obraz.
+// Buridan); dvě stejné datle jsou z první rozpravy Nesoudržnosti filozofů. Averroes odpovídá v první rozpravě
+// Nesoudržnosti Nesoudržnosti (S. Van den Bergh 1954). Loňské seno a chrpy jsou náš obraz.
 // Místo o cestě do Avignonu není citát: Buridan tam podává názor druhých.
 // Podklad: docs/podklady/medailonky-stredovek.md › 5. Čistá data a funkce bez DOM, ostrov ostrovy/DveKupySena.svelte.
 
@@ -73,10 +74,11 @@ export const ZJISTUJI: { id: Zjistuji; nazev: string }[] = [
 
 /** Rozuzlení po rozhodnutí; bez JavaScriptu stojí pod kresbou rovnou. */
 export const ROZUZLENI = {
-  titulek: 'Čí je ten osel?',
+  titulek: 'Vybrat, nebo počkat?',
   odstavce: [
-    'Říká se mu Buridanův. V Buridanových knihách ale žádný osel není, příběh mu připsali jiní. Sám psal, že s volbou má smysl počkat, dokud rozum ještě něco zjišťuje. Co zjišťuje osel mezi dvěma stejnými kupami?',
+    'Tomu oslovi se říká Buridanův. V Buridanových knihách ale žádný osel není, příběh mu připsali jiní. Sám psal, že s volbou má smysl počkat, dokud rozum ještě něco zjišťuje. Co zjišťuje osel mezi dvěma stejnými kupami?',
     'Přes dvě stě let před Buridanem vymyslel al-Ghazálí podobný příklad. Hladový člověk má před sebou dvě stejné datle a vzít si smí jen jednu. Podle al-Ghazálího po některé sáhne: vůle umí vybrat i mezi věcmi, které se v ničem neliší.',
+    'Averroes mu odporoval. Hladový člověk podle něj mezi datlemi vůbec nevybírá, protože ho nasytí kterákoli. Vybírá, jestli si vezme, nebo odejde s prázdnou, a na to důvod má.',
   ],
   odkaz: { osoba: 'al-ghazali', text: 'Kdo byl al-Ghazálí' },
   otazka: 'Představ si, že se ti dvě školy líbí úplně stejně a přihláška se podává do pátku. Co ještě potřebuješ zjistit? A kdo vybere, když pátek necháš být?',

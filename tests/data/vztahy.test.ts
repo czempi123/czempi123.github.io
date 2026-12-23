@@ -57,6 +57,13 @@ describe('spor na dálku', () => {
     expect(sporNaDalku({ typ: 'polemika' }, zil(-384, -322), zil(-427, -347))).toBe(false);
     expect(sporNaDalku({ typ: 'vliv-textem' }, zil(-384, -322), zil(-469, -399))).toBe(false);
   });
+  it('pole naDalku v datech: Ockham a Duns Scotus žili zároveň, ale setkání doložené není', () => {
+    expect(sporNaDalku({ typ: 'polemika', naDalku: true }, zil(1287, 1347), zil(1264, 1308))).toBe(true);
+    const nazvy = (id: string) => skupinyVztahu(vztahyOsoby(id)).map((x) => x.nazev);
+    expect(nazvy('duns-scotus')).toContain('Kdo se s ním přel později');
+    expect(nazvy('ockham')).toContain('S kým se přel na dálku');
+    for (const id of ['duns-scotus', 'ockham']) expect(nazvy(id)).not.toContain('Znali se a přeli se');
+  });
   it('má vlastní dvě skupiny podle toho, kdo se přel', () => {
     const dalku = (smer: 'od' | 'k', druhy: string) => ({ ...v('polemika', smer, druhy), naDalku: true });
     const s = skupinyVztahu([dalku('k', 'pozdejsi-kritik'), v('polemika', 'k', 'soucasnik'), dalku('od', 'davny-protivnik'), v('znali-se', 'od', 'pritel')]);

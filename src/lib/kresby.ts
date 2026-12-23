@@ -26,6 +26,8 @@ export type Kresba = keyof typeof NAZVY_KRESEB;
 
 /** Kresby, které smí dostat medailonek polem `kresba` v lide.yaml (src/components/osobnost/KresbaOsoby.astro). */
 export const KRESBY_MEDAILONKU = ['DveKupySena'] as const satisfies readonly Kresba[];
+/** Kotva kresby na medailonku: stránka i katalog hodin ji berou odsud. */
+export const ID_KRESBY_MEDAILONKU = { DveKupySena: 'dve-kupy-sena' } as const satisfies Record<(typeof KRESBY_MEDAILONKU)[number], string>;
 
 /** Nadtitulek nad kresbou (rám Kresba.svelte) i štítek zastavení u studenta na stránce hodiny. */
 export const NADTITULKY_KRESEB = {

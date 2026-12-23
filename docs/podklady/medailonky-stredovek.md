@@ -23,6 +23,12 @@ Každé tvrzení jsem četl v otevřeném textu 22. 12. 2026: hesla SEP a IEP ce
 - **Buridan:** Paříž do roku 1360, **Duns Scotus:** Kolín už od roku 1307, ze stejného důvodu jako Eckhart.
 - **Eriugena:** větu o autoritě má Wikisource, De divisione naturae.
 
+**Co změnila revize** (krok R + O, 23. 12. 2026):
+
+- **Christine:** Paříž je pobyt 1368–1389 a působení od 1390; do Paříže přišla ve čtyřech letech, „působila 1368“ nebyla pravda.
+- **Ockham a Duns Scotus:** setkání není doložené, vztah má `naDalku: true` („přel se s jeho učením“).
+- **Věta proč u Rogera Bacona a Christine** je upřesněná podle tabulek níž.
+
 ## 1. Jan Scotus Eriugena
 
 | Tvrzení | Typ | Zdroj | Jak podat |
@@ -199,7 +205,7 @@ Smrt na mapu nedávám: SEP místo neříká. Směr nedávám: mystika je jen š
 **Odkud je osel**
 
 1. V Buridanových spisech není nikde (SEP).
-2. Starší obdoby bez osla: Aristotelés, O nebi II, 13 (295b32), člověk stejně hladový i žíznivý stojí stejně daleko od jídla a pití. Al-Ghazálí, Nesoudržnost filozofů, 1. rozprava: dvě stejné datle, a vůle si přesto jednu vezme. Averroes s ním nesouhlasil.
+2. Starší obdoby bez osla: Aristotelés, O nebi II, 13 (295b32), člověk stejně hladový i žíznivý stojí stejně daleko od jídla a pití. Al-Ghazálí, Nesoudržnost filozofů, 1. rozprava: dvě stejné datle, a vůle si přesto jednu vezme. Averroes s ním nesouhlasil. Důvod (Nesoudržnost nesoudržnosti, 1. rozprava, překlad S. van den Bergh, https://www.muslimphilosophy.com/ir/tt/tt-ch1.htm, ověřeno 23. 12. 2026): ať si vezme kteroukoli, dosáhne svého cíle; vůle tu nevybírá mezi datlemi, ale mezi vzít a nechat. V rozuzlení hry je to převyprávěné, ne citované.
 3. Jméno „Buridanův osel“ má SEP (pozn. 57) doložené z roku 1597 (Logicae Assertiones, § 43). Potom Spinoza, Etika II, 49, poznámka.
 4. Nejspíš jde o posměšek na jeho učení o volbě (SEP). To je výklad, ne fakt: „příběh mu připsali jiní“.
 

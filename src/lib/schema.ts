@@ -104,7 +104,7 @@ export const Osoba = z
     proc: z.string().min(10),
     atribut: Atribut.optional(),
     obrazek: Id.optional(),
-    /** kresba na medailonku mezi hlavičkou a Dobou a lidmi (jméno komponenty; profil ji píše do MDX) */
+    /** kresba na medailonku místo malé hry z dat (jméno komponenty; profil ji píše do MDX) */
     kresba: z.enum(KRESBY_MEDAILONKU).optional(),
     zdroje: z.array(Id).min(1, 'Každá osoba potřebuje aspoň jeden pramen'),
   })
@@ -154,6 +154,8 @@ export const Vztah = z
     poznamka: z.string().optional(),
     /** citát, který ke vztahu patří (Boëthiova Útěcha u Christine): malá hra Kdo to řekl? ho vezme přednostně */
     citat: Id.optional(),
+    /** polemika jen přes texty, i když oba chvíli žili zároveň (Ockham a Duns Scotus): stránka netvrdí, že se znali */
+    naDalku: z.boolean().optional(),
     zdroj: Id,
   })
   .strict();

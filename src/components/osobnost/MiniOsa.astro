@@ -86,10 +86,11 @@ const popisZnacky = (r: number) => (r === 0 ? '' : smisena && r < 0 ? `${Math.ab
     top: 2px;
     height: 6px;
     border-radius: var(--r-papir);
-    /* Pruhy současníků tužkou; život osoby stránky proužek papíru období se stínem výstřižku. */
+    /* Pruhy současníků tužkou; život osoby stránky barvou písma doby jako Dva životy pod osou (--p má i noční odstín,
+       --pp je barva pole a v noci by na tmavém listu zanikla). */
     background: var(--tuzka);
   }
-  .osa__radek--ja .osa__pruh { top: 0; height: 10px; background: var(--pp); box-shadow: var(--lezi-tlak); }
+  .osa__radek--ja .osa__pruh { top: 0; height: 10px; background: var(--p); box-shadow: var(--lezi-tlak); }
   figcaption { margin-top: var(--s-3); }
   @media (min-width: 700px) { .osa { --jmena: 30%; } }
 </style>

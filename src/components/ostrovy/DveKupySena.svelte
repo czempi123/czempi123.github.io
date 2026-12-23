@@ -1,7 +1,7 @@
 <script lang="ts">
   // Dvě kupy sena: hračka na medailonku Jana Buridana. Osel stojí mezi dvěma stejnými kupami a student vybere levou,
-  // pravou, nebo počká. Po rozhodnutí se pod kresbou odkryje Čí je ten osel?: příběh, který Buridan nenapsal,
-  // al-Ghazálího dvě datle a otázka pro studenta. Vybrat jde tlačítkem i klepnutím na kupu.
+  // pravou, nebo počká. Po rozhodnutí se pod kresbou odkryje Vybrat, nebo počkat?: příběh, který Buridan nenapsal,
+  // al-Ghazálího dvě datle, Averroova odpověď a otázka pro studenta. Vybrat jde tlačítkem i klepnutím na kupu.
   // Samo se nehýbe nic: osel jen odpoví na tah (rozhlédne se, dojde ke kupě); při omezeném pohybu stojí rovnou na místě.
   // Bez JavaScriptu zůstane kresba, úvodní věta a rozuzlení (bloky/DveKupySena.astro). Nic se neukládá, nenabízí Kam dál.
   // Rám dává Kresba.svelte, stav a texty src/lib/dve-kupy.ts. Na medailonek ji dá pole `kresba` v lide.yaml.
@@ -200,7 +200,7 @@
   .kupa--uzrana .kupa__seno { transform: scale(.94, .8); }
   @media (hover: hover) { .kupa--jde:hover .kupa__tvar { stroke: var(--ink); } }
   .chrpy__stonek { fill: none; stroke: rgb(74 104 60); stroke-width: 1.8; stroke-linecap: round; }
-  .chrpy__kvet { fill: var(--pp); }
+  .chrpy__kvet { fill: #3B57C4; }
 
   .srst { fill: var(--k-stin); }
   .srst--zadni { fill: color-mix(in srgb, var(--k-stin) 72%, var(--inkoust-osla)); }
