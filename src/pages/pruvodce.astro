@@ -1,5 +1,6 @@
 ---
-// /pruvodce/: jak to v atlasu chodí, pro toho, kdo přišel poprvé. Pět zastavení na jednom příběhu (utéct, nebo zůstat?),
+// /pruvodce/: jak to v atlasu chodí, pro toho, kdo přišel poprvé. Nejdřív představení Agory, potom ukázka na jednom příběhu
+// (utéct, nebo zůstat?),
 // ostrov PruvodceAtlasem.svelte, texty a pravidla src/lib/pruvodce.ts. Vede sem „Jsem tu poprvé“ na Domů
 // (jen dokud je deník prázdný) a odkaz v patě každé stránky.
 import { getCollection } from 'astro:content';
@@ -10,7 +11,7 @@ import { zivotOsoby } from '../lib/cas-mapy';
 import { adresaStranekOsob } from '../lib/stranky-osob';
 import { nezlomitelne } from '../lib/sazba.js';
 import { VYSTRIZKY, VYSTRIZKY_OSOB } from '../lib/svety';
-import { JINI, ROKY } from '../lib/pruvodce';
+import { JINI, ROKY, TVARE_DOB } from '../lib/pruvodce';
 
 const adresa = await adresaStranekOsob();
 const PRVNI = 'kdy-mam-dobry-duvod-verit';
@@ -32,10 +33,11 @@ const jini = JINI.map((j) => {
 const naStrance = new Set(lide.filter((o) => o.vystrizek).map((o) => osoba(o.id).obrazek));
 const obrazky = data.zdroje.obrazky.filter((o) => naStrance.has(o.id));
 ---
-<Zakladni titulek="Jak to tu chodí" popis="Krátký průvodce Agorou pro toho, kdo je tu poprvé: otázka, lidé a doby, mapa a deník." svet={1} hledat={false}>
+<Zakladni titulek="Jak to tu chodí" popis="Co je Agora, co v ní najdeš a jak funguje: představení a krátká ukázka pro toho, kdo je tu poprvé." svet={0} hledat={false}>
   <Ostrov
     client:load
     sokrates={vystrizek('sokrates')!}
+    tvareDob={TVARE_DOB.map((t) => ({ jmeno: osoba(t.osoba).jmeno, svet: t.svet, vystrizek: vystrizek(t.osoba)! }))}
     {jini}
     {lide}
     obdobi={data.obdobi.map((o) => ({ id: o.id, okno: o.okno }))}

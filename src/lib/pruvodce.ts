@@ -1,5 +1,6 @@
-// Průvodce pro toho, kdo je v atlasu poprvé (/pruvodce/, ostrov PruvodceAtlasem.svelte): pět zastavení na jednom
-// příběhu, na každém si student něco vyzkouší a z každého zůstane jedno pravidlo atlasu. Texty a čisté funkce.
+// Průvodce pro toho, kdo je v atlasu poprvé (/pruvodce/, ostrov PruvodceAtlasem.svelte): nejdřív
+// představení Agory (co to je, co tu najdeš), potom ukázka na jednom příběhu: čtyři zastavení, na každém si student
+// něco vyzkouší a zůstane mu jedno pravidlo atlasu. Texty a čisté funkce.
 // Fakta: Sókratés podle utek-z-vezeni.yaml (Platón, Kritón 49a–e; Faidón 117a–118a), Aristotelés podle
 // aristoteles-odchod.yaml a citátu ailianos-iii-36, Epiktétos podle portrétu (kapitola Níkopolis), Hus podle
 // profilu (kapitola Glejt).
@@ -11,7 +12,25 @@ export const ID_ZAPISU = 'pruvodce/utect';
 export const ADRESA = '/pruvodce/';
 export const OTAZKA_ZAPISU = 'Odsoudili tě neprávem a přátelé ti připravili útěk z vězení. Utečeš?';
 
-export const ZASTAVENI = ['Otázka', 'Lidé a doby', 'Mapa a čas', 'Můj deník', 'Kudy dál'] as const;
+export const ZASTAVENI = ['Agora', 'Co tu najdeš', 'Otázka', 'Lidé a doby', 'Mapa a čas', 'Můj deník', 'Kudy dál'] as const;
+
+/** Zastavení, kterým začíná ukázka; před ním je představení. */
+export const UKAZKA = 2;
+
+export const PREDSTAVENI = [
+  'Tržišti v Athénách se říkalo agora. Sókratés na něm zastavoval lidi a ptal se jich, co je odvaha a co spravedlnost.',
+  'Tahle Agora je interaktivní atlas filozofie pro střední školy. Potkáš v ní lidi, kteří se ptali na totéž co ty: jak žít, čemu věřit, co je správné. Zatím vede od Thaléta k Janu Husovi a další doby přibývají.',
+];
+/** Tři lidé na polích svých dob vedle představení. */
+export const TVARE_DOB: { osoba: string; svet: 1 | 2 | 3 }[] = [{ osoba: 'sokrates', svet: 1 }, { osoba: 'epiktetos', svet: 2 }, { osoba: 'hildegarda', svet: 3 }];
+/** Co v Agoře je, jednou větou ke každé části. */
+export const CASTI: { nazev: string; text: string }[] = [
+  { nazev: 'Velké otázky', text: 'Jak mám žít? Je Bůh? Nejdřív odpovíš ty, potom filozofové. Často proti sobě.' },
+  { nazev: 'Cesty', text: 'Příběh asi na půl hodiny. Rozhoduješ se v něm a na konci víš, co si myslíš a proč.' },
+  { nazev: 'Lidé', text: 'Otrok, císař, řeholnice. Co zažili a na co kvůli tomu přišli.' },
+  { nazev: 'Mapa a čas', text: 'Posuneš rok a vidíš, kdo právě žije, kde a s kým se mohl potkat.' },
+  { nazev: 'Můj deník', text: 'Zůstává v něm, co odpovíš a napíšeš. Nikdo to neznámkuje.' },
+];
 
 export type Volba = 'uteku' | 'zustanu';
 export const VOLBY: Record<Volba, { text: string; odpoved: string }> = {
@@ -43,7 +62,7 @@ export const JINI: Jiny[] = [
   },
 ];
 
-/** Pravidlo, které si student z každého zastavení odnese (proužek papíru). */
+/** Pravidlo, které si student z každého zastavení ukázky odnese (proužek papíru). */
 export const PRAVIDLA = ['Nejdřív ty, potom filozof.', 'Každá doba má svou barvu.', 'Na mapě jsou jen ti, kdo právě žijí.', 'Co napíšeš, vidíš jen ty.'] as const;
 
 /** Rozsah posuvníku let (Thalés až Hus). */

@@ -1,7 +1,8 @@
 <script lang="ts">
-  // Průvodce atlasem (/pruvodce/): pět zastavení, na každém si student něco vyzkouší a zůstane mu jedno pravidlo.
-  // 1 Otázka (odpoví dřív než Sókratés), 2 Lidé a doby (přepíná tři lidi a s nimi barvu stránky), 3 Mapa a čas (posouvá
-  // rok a vidí, kdo žije), 4 Můj deník (jeho odpověď už v něm leží), 5 Kudy dál. Texty: src/lib/pruvodce.ts.
+  // Průvodce atlasem (/pruvodce/): nejdřív představení, potom ukázka, ve které si student všechno vyzkouší.
+  // 1 Agora (co to je a pro koho), 2 Co tu najdeš (pět částí). Ukázka: 3 Otázka (odpoví dřív než Sókratés), 4 Lidé a doby
+  // (přepíná tři lidi a s nimi barvu stránky), 5 Mapa a čas (posouvá rok a vidí, kdo žije), 6 Můj deník (jeho odpověď už
+  // v něm leží). 7 Kudy dál. Texty: src/lib/pruvodce.ts.
   // Použití: src/pages/pruvodce.astro. Ukládá odpověď do deníku (ID_ZAPISU) a příznak KLIC_PRUVODCE.
   import { onMount, tick } from 'svelte';
   import { stavBloku, ulozStavBloku, ulozZapis } from '../../lib/denik';
@@ -10,19 +11,20 @@
   import { naAstro, zAstro, obdobiProRok } from '../../lib/cas-mapy';
   import { POLE } from '../../lib/svety';
   import {
-    ADRESA, ID_ZAPISU, JMEN_NEJVYS, KLIC_PRUVODCE, OTAZKA_ZAPISU, PRAVIDLA, ROKY, ROK_NA_ZACATKU, VOLBY, ZASTAVENI,
+    ADRESA, CASTI, ID_ZAPISU, JMEN_NEJVYS, KLIC_PRUVODCE, OTAZKA_ZAPISU, PRAVIDLA, PREDSTAVENI, ROKY, ROK_NA_ZACATKU, UKAZKA, VOLBY, ZASTAVENI,
     jeVolba, textZapisu, zastaveniZKotvy, type Volba,
   } from '../../lib/pruvodce';
 
   interface Vystrizek { soubor: string; sirka: number; vyska: number }
   interface Props {
     sokrates: Vystrizek;
+    tvareDob: { jmeno: string; svet: 1 | 2 | 3; vystrizek: Vystrizek }[];
     jini: { osoba: string; jmeno: string; svet: 1 | 2 | 3; titul: string; kdy: string; text: string; citat?: string; href: string; vystrizek: Vystrizek }[];
     lide: { id: string; jmeno: string; od: number; do: number; href: string; vystrizek?: Vystrizek }[];
     obdobi: { id: number; okno: { od: number; do: number } }[];
     cesta: { href: string; nazev: string; minut?: number };
   }
-  let { sokrates, jini, lide, obdobi, cesta }: Props = $props();
+  let { sokrates, tvareDob, jini, lide, obdobi, cesta }: Props = $props();
 
   let krok = $state(0);
   let volba = $state<Volba | null>(null);
@@ -37,7 +39,7 @@
   const zijici = $derived(lide.filter((o) => rok >= o.od && rok <= o.do).sort((a, b) => Number(!!b.vystrizek) - Number(!!a.vystrizek)));
   const tvare = $derived(zijici.filter((o) => o.vystrizek).slice(0, 3));
   const dobaRoku = $derived(obdobiProRok(obdobi, rok));
-  const svet = $derived(krok === 0 ? '1' : krok === 1 ? String(jiny.svet) : krok === 2 ? String(dobaRoku) : krok === 3 ? 'tvuj' : '0');
+  const svet = $derived(krok === 2 ? '1' : krok === 3 ? String(jiny.svet) : krok === 4 ? String(dobaRoku) : krok === 5 ? 'tvuj' : '0');
 
   // Barva stránky podle zastavení: atribut data-svet na <html> jako na Domů, nová barva se rozlije z tečky zastavení.
   let hotovo = false;
@@ -106,11 +108,33 @@
   <p class="pravidlo"><span>{PRAVIDLA[i]}</span></p>
 {/snippet}
 
-<section class="pruvodce" class:pruvodce--list={krok === 4} aria-label="Průvodce atlasem" bind:this={koren}>
+<section class="pruvodce" class:pruvodce--list={svet === '0'} aria-label="Průvodce atlasem" bind:this={koren}>
   <div class="scena stranka">
     {#if krok === 0}
       <div class="text">
-        <p class="nad">Jak to tu chodí · dvě minuty</p>
+        <p class="nad">Jak to tu chodí · asi tři minuty</p>
+        <h1 bind:this={nadpis} tabindex="-1">Vítej v&nbsp;Agoře.</h1>
+        {#each PREDSTAVENI as t (t)}<p class="vypraveni">{nezlomitelne(t)}</p>{/each}
+        <div class="akce">{@render dal('Co tu najdeš')}{@render preskoc()}</div>
+      </div>
+      <ul class="doby" aria-label="Lidé ze tří dob">
+        {#each tvareDob as t (t.jmeno)}<li class="svet-{t.svet}">{@render obraz(t.vystrizek, 'z-doby')}<span>{t.jmeno}</span></li>{/each}
+      </ul>
+    {:else if krok === 1}
+      <div class="text">
+        <p class="nad">Pět částí Agory</p>
+        <h1 bind:this={nadpis} tabindex="-1">Co tu najdeš.</h1>
+      </div>
+      <dl class="casti">
+        {#each CASTI as c (c.nazev)}<div><dt>{c.nazev}</dt><dd>{nezlomitelne(c.text)}</dd></div>{/each}
+      </dl>
+      <div class="text text--dal">
+        <p class="vypraveni">{nezlomitelne('Nejlíp to poznáš na příkladu. Čeká tě jedna noc ve vězení a jedno rozhodnutí.')}</p>
+        <div class="akce">{@render dal('Ukázat na příkladu')}{@render preskoc()}</div>
+      </div>
+    {:else if krok === UKAZKA}
+      <div class="text">
+        <p class="nad">Ukázka: odpověz dřív než Sókratés</p>
         <h1 bind:this={nadpis} tabindex="-1">Utečeš?</h1>
         <p class="vypraveni">{nezlomitelne('Představ si athénské vězení roku 399 př. n. l. Soud tě poslal na smrt, i když podle tebe jsi nic špatného neudělal. Přátelé mají připravené peníze, loď a úkryt. Stačí dnes v noci vyjít ze dveří.')}</p>
         <div class="akce" role="group" aria-label="Tvoje odpověď">
@@ -128,7 +152,7 @@
         {#if volba}<div class="akce akce--dal">{@render dal('Co udělali jiní')}{@render preskoc()}</div>{/if}
       </div>
       {@render obraz(sokrates, 'postava')}
-    {:else if krok === 1}
+    {:else if krok === 3}
       <div class="text">
         <fieldset class="kdo">
           <legend class="nad">Před podobnou volbou stáli i jiní</legend>
@@ -146,7 +170,7 @@
         <div class="akce">{@render dal('Kdo žil kdy')}{@render preskoc()}</div>
       </div>
       {#key jiny.osoba}{@render obraz(jiny.vystrizek, `postava postava--${jiny.osoba}`)}{/key}
-    {:else if krok === 2}
+    {:else if krok === 4}
       <div class="text">
         <p class="nad">Posuň rok a sleduj, kdo přichází a kdo odchází</p>
         <h1 class="rok" bind:this={nadpis} tabindex="-1">{rokText(rok)}</h1>
@@ -168,7 +192,7 @@
       <div class="tvare" aria-hidden="true">
         {#each tvare as o (o.id)}{@render obraz(o.vystrizek!, 'tvar')}{/each}
       </div>
-    {:else if krok === 3}
+    {:else if krok === 5}
       <div class="text">
         <p class="nad">Zůstává v tomhle prohlížeči</p>
         <h1 bind:this={nadpis} tabindex="-1">Tvůj deník.</h1>
@@ -188,7 +212,7 @@
         {:else}
           <p class="otazka">{nezlomitelne(OTAZKA_ZAPISU)}</p>
           <p class="prazdno">Tady zatím nic není.</p>
-          <button class="tl" type="button" onclick={() => jdi(0)}>Odpovědět na první otázku</button>
+          <button class="tl" type="button" onclick={() => jdi(UKAZKA)}>Odpovědět na první otázku</button>
         {/if}
       </div>
     {:else}
@@ -301,10 +325,22 @@
   @media (hover: hover) { .smer:hover { translate: 0 -3px; } .smer:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; } }
   .ucitel a { display: inline-flex; align-items: center; min-height: var(--dotyk); color: var(--ink); font: 600 var(--fs-maly) / 1.3 var(--font-sans); text-underline-offset: 5px; }
 
+  /* Představení: tři doby vedle sebe, každá na svém poli a s jedním člověkem. */
+  .doby { position: absolute; inset: 0 0 0 auto; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); width: 44%; margin: 0; padding: 0; list-style: none; }
+  .doby li { position: relative; background: var(--zrno-pole) var(--pole); }
+  .doby .z-doby { position: absolute; bottom: 0; left: 50%; width: auto; max-width: none; height: min(52svh, 520px); translate: -50% 0; filter: drop-shadow(0 2px 1px rgb(0 0 0 / .22)) drop-shadow(0 12px 14px rgb(0 0 0 / .26)); }
+  .doby span { position: absolute; top: var(--s-5); left: 0; right: 0; padding-inline: 6px; color: var(--na); font: 600 var(--fs-ovladani) / 1.3 var(--font-sans); text-align: center; }
+
+  .casti { position: relative; z-index: 2; margin: 0; padding-block: var(--s-5); }
+  .casti div { padding-block: var(--s-3); border-top: 1.5px solid var(--ink); }
+  .casti div:last-child { border-bottom: 1.5px solid var(--ink); }
+  .casti dt { font-size: clamp(24px, 2.2vw, 32px); font-weight: 500; line-height: 1.15; }
+  .casti dd { margin: 4px 0 0; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.42; color: var(--ink-2); text-wrap: pretty; }
+
   /* Zastavení: pás s tečkami jako osa dob na Domů. */
   .zastaveni { position: relative; z-index: 3; padding-top: var(--s-2); background: var(--pas, var(--ink)); color: var(--napas, var(--papir)); }
   :global(:root:is([data-svet='0'], [data-svet='tvuj'])) .zastaveni .svet-ornament { display: none; }
-  ol { display: grid; grid-template-columns: repeat(5, 1fr); margin-block: 0; padding-block: 0 var(--s-2); list-style: none; }
+  ol { display: grid; grid-template-columns: repeat(7, 1fr); margin-block: 0; padding-block: 0 var(--s-2); list-style: none; }
   li { min-width: 0; }
   ol button { position: relative; display: block; width: 100%; min-height: 62px; padding: 30px 10px 0 0; border: 0; background: none; color: inherit; font: 500 15px / 1.2 var(--font-sans); text-align: left; cursor: pointer; }
   ol button::before { content: ""; position: absolute; left: 0; right: 0; top: 16px; border-top: 2px solid; }
@@ -325,10 +361,17 @@
 
   @media (min-width: 900px) {
     .text { max-width: 56%; }
-    .scena:has(.stranka-deniku, .smery) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-7); }
-    .scena:has(.stranka-deniku, .smery) .text { max-width: none; }
-    .scena:has(.stranka-deniku, .smery) h1 { font-size: clamp(56px, min(8vw, 20svh), 128px); }
+    .scena:has(.doby) .text { max-width: 52%; }
+    .scena:has(.doby) h1 { font-size: clamp(56px, min(7.4vw, 19svh), 124px); }
+    .scena:has(.stranka-deniku, .smery, .casti) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-7); }
+    .scena:has(.stranka-deniku, .smery, .casti) .text { max-width: none; }
+    .scena:has(.stranka-deniku, .smery, .casti) h1 { font-size: clamp(56px, min(8vw, 20svh), 128px); }
     .smery { grid-template-columns: 1fr 1fr; }
+    /* Nadpis a tlačítko vlevo nad sebou, seznam vedle; na telefonu seznam mezi nimi. */
+    .casti { grid-area: 1 / 2 / span 2; }
+    .scena:has(.casti) { row-gap: 0; }
+    .scena:has(.casti) .text { align-self: end; padding-bottom: 0; }
+    .scena:has(.casti) .text--dal { grid-area: 2 / 1; align-self: start; padding-top: 0; }
     .smer { min-height: 190px; }
     .ucitel { grid-column: 1 / -1; }
   }
@@ -348,8 +391,15 @@
     .zijici { min-height: 200px; }
     .zijici :is(a, .dalsi) { min-height: var(--dotyk); }
     .stranka-deniku { margin-top: 0; padding: var(--s-5) var(--s-4) var(--s-4) 48px; }
+    .scena:has(.doby) { grid-template-rows: 30svh 1fr; }
+    .scena:has(.doby) h1 { font-size: clamp(44px, 14vw, 100px); }
+    .doby { position: relative; order: -1; inset: auto; width: auto; height: 100%; margin-inline: calc(50% - 50vw); overflow: hidden; }
+    .doby .z-doby { height: 24svh; }
+    .doby span { top: var(--s-2); font-size: var(--fs-maly); }
+    .casti { padding-block: 0; }
+    .text--dal { padding-top: 0; }
     .smery { padding-top: 0; }
-    ol { grid-template-columns: repeat(5, auto); justify-content: space-between; }
+    ol { grid-template-columns: repeat(7, auto); justify-content: space-between; }
     ol button { min-width: var(--dotyk); min-height: 52px; padding-top: 26px; font-size: 13px; }
     ol button::before { display: none; }
     ol button:not([aria-current]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

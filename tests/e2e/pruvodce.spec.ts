@@ -1,4 +1,4 @@
-// Průvodce atlasem (/pruvodce/): nabídka na Domů jen pro nového, průchod pěti zastaveními, zápis do deníku, návrat
+// Průvodce atlasem (/pruvodce/): nabídka na Domů jen pro nového, představení a průchod ukázkou, zápis do deníku, návrat
 // na zastavení po Zpět, klávesnice, axe a přetečení na 390 a 1440 px ve světlém i tmavém režimu.
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
@@ -22,8 +22,17 @@ for (const [sirka, vyska] of [[390, 844], [1440, 900]] as const) {
       await page.emulateMedia({ colorScheme: rezim, reducedMotion: 'reduce' });
       await page.goto('/');
       await page.getByRole('link', { name: 'Jsem tu poprvé' }).click();
-      await expect(h1(page)).toHaveText('Utečeš?');
+      await expect(h1(page)).toHaveText('Vítej v Agoře.');
       await otevri(page);
+      await expect(html(page)).toHaveAttribute('data-svet', '0');
+      await kontrola(page, 'představení');
+      await page.locator('.akce').getByRole('button', { name: 'Co tu najdeš' }).click();
+      await expect(h1(page)).toHaveText('Co tu najdeš.');
+      await expect(page.locator('.casti dt')).toHaveText(['Velké otázky', 'Cesty', 'Lidé', 'Mapa a čas', 'Můj deník']);
+      await kontrola(page, 'co tu najdeš');
+      await page.getByRole('button', { name: 'Ukázat na příkladu' }).click();
+      await expect(h1(page)).toHaveText('Utečeš?');
+      await expect(html(page)).toHaveAttribute('data-svet', '1');
       // Sókratova odpověď a pravidlo přijdou až po volbě.
       await expect(page.getByText('Křivda se podle něj')).toHaveCount(0);
       await expect(page.getByText('Nejdřív ty, potom filozof.')).toHaveCount(0);
@@ -80,7 +89,7 @@ test('nabídka na Domů: kdo už má něco v deníku, ji nevidí; odkaz v patě 
 });
 
 test('po Zpět od filozofa je student na zastavení, ze kterého odešel, a jeho volba drží', async ({ page }) => {
-  await otevri(page);
+  await otevri(page, '#3');
   await page.getByRole('button', { name: 'Uteču.' }).click();
   await page.getByRole('button', { name: 'Co udělali jiní' }).click();
   await page.getByRole('link', { name: /Celý příběh/ }).click();
@@ -93,7 +102,7 @@ test('po Zpět od filozofa je student na zastavení, ze kterého odešel, a jeho
 
 test('klávesnice: od otázky přes lidi a rok; přeskočit vede rovnou na Kudy dál; deník bez odpovědi vrátí k otázce', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await otevri(page);
+  await otevri(page, '#3');
   await page.getByRole('button', { name: 'Uteču.' }).focus();
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');

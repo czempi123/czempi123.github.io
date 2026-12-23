@@ -11,9 +11,9 @@ Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `
 | Rozhodnutí | Důvod |
 | --- | --- |
 | Průvodce je stránka `/pruvodce/`, ne okno přes web ani bubliny u tlačítek | Kdo přijde z odkazu od učitele rovnou na cestu, nesmí narazit na okno. Na stránku se dá vrátit a poslat ji třídě |
-| Pět zastavení na jednom příběhu (utéct, nebo zůstat?) a na každém si student něco vyzkouší | Atlas se vysvětlí tím, jak funguje: nejdřív student, potom filozof |
+| Nejdřív představení (co je Agora, co tu najdeš), potom ukázka na jednom příběhu: čtyři zastavení a na každém si student něco vyzkouší | Autor po první verzi: začít představením projektu, ukázka až po něm. Ukázka pak předvede, jak atlas funguje: nejdřív student, potom filozof |
 | Domů nabízí „Jsem tu poprvé“ jen tomu, kdo průvodce neotevřel a nemá nic v deníku; v patě je „Jak to tu chodí“ pořád | Vracejícímu se studentovi nabídka překáží |
-| Odpověď z průvodce se opravdu zapíše do deníku (kapitola Napříč obdobími) | Čtvrté zastavení ukazuje skutečný deník, ne ukázku |
+| Odpověď z průvodce se opravdu zapíše do deníku (kapitola Napříč obdobími) | Zastavení Můj deník ukazuje skutečný deník, ne ukázku |
 
 ## 22. 12. 2026: Každá doba má svůj svět, část 4: středověk a úklid (revize-atlasu)
 
