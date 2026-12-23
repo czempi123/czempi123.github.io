@@ -132,3 +132,20 @@
 - { od: aristoteles, k: maimonides, typ: vliv-textem, poznamka: "spor o věčnost světa", zdroj: maimonides-pruvodce }
 - { od: avicenna, k: tomas-akvinsky, typ: vliv-textem, poznamka: "převzal od něj, že rozum nejdřív pozná jsoucí", zdroj: sep-ibn-sina-metafyzika }
 - { od: tomas-akvinsky, k: maimonides, typ: polemika, poznamka: "říkáme o Bohu jen to, čím není?", zdroj: tomas-summa-i-13 }
+
+# Medailonky středověku, krok D (22. 12. 2026): docs/podklady/medailonky-stredovek.md › Vztahy. Al-Ghazálí a Buridan vztah nemají
+# (dvě datle a dvě kupy sena spojuje jen podobnost); Christine a Theofrastos ne, autorství textu je nejisté.
+- { od: augustin, k: eriugena, typ: vliv-textem, poznamka: "opřel o něj knihu o předurčení", zdroj: sep-eriugena }
+- { od: boethius, k: eriugena, typ: vliv-textem, poznamka: "znal jeho teologické spisy", zdroj: sep-eriugena }
+- { od: aristoteles, k: roger-bacon, typ: vliv-textem, poznamka: "přednášel o něm v Paříži", zdroj: sep-roger-bacon }
+- { od: avicenna, k: roger-bacon, typ: vliv-textem, poznamka: "četl jeho výklad duhy", zdroj: sep-roger-bacon }
+- { od: seneca, k: roger-bacon, typ: vliv-textem, poznamka: "chtěl, aby papež četl jeho knihu o hněvu", zdroj: sep-roger-bacon }
+- { od: avicenna, k: duns-scotus, typ: vliv-textem, poznamka: "co je na koních společné?", zdroj: iep-duns-scotus }
+- { od: anselm, k: duns-scotus, typ: vliv-textem, poznamka: "co je lepší mít než nemít?", zdroj: sep-duns-scotus }
+# Ockham (nar. asi 1287) a Duns Scotus (zemř. 1308) žili chvíli zároveň, setkání ale doložené není: naDalku.
+- { od: ockham, k: duns-scotus, typ: polemika, naDalku: true, poznamka: "existuje něco společného mimo naše slova?", zdroj: iep-duns-scotus }
+- { od: tomas-akvinsky, k: eckhart, typ: vliv-textem, poznamka: "v mládí vyšel z jeho učení", zdroj: sep-eckhart }
+- { od: maimonides, k: eckhart, typ: vliv-textem, poznamka: "po Aristotelovi ho cituje nejčastěji", zdroj: sep-eckhart }
+- { od: aristoteles, k: buridan, typ: vliv-textem, poznamka: "vykládal jeho Etiku", zdroj: sep-buridan }
+- { od: ockham, k: buridan, typ: vliv-textem, poznamka: "znal jeho logiku, ale nejmenuje ho", zdroj: sep-buridan }
+- { od: boethius, k: christine-de-pizan, typ: vliv-textem, poznamka: "jeho Útěcha ji jednou v noci vytrhla ze smutku", citat: utecha-i-2-lek, zdroj: christine-cesta }

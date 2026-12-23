@@ -12,7 +12,7 @@ export type OsobaVazby = Pick<TOsoba, 'id' | 'jmeno' | 'narozen' | 'zemrel' | 'a
   zena?: boolean;
   tradice?: string;
 };
-export type VztahVazby = Pick<TVztah, 'od' | 'k' | 'typ'> & { tradovany?: boolean; poznamka?: string };
+export type VztahVazby = Pick<TVztah, 'od' | 'k' | 'typ'> & { tradovany?: boolean; naDalku?: boolean; poznamka?: string; citat?: string };
 
 export interface VazbaDvou {
   druh: 'vztah' | 'potkat' | 'soucasne';
@@ -77,7 +77,7 @@ export function vazbaDvou(prvni: OsobaVazby, druhy: OsobaVazby, vztahy: readonly
           text: naDalku ? 'spor na dálku' : `${tvar(od, 'přel', 'přela')} se s ${tvar(k, 'ním', 'ní')}`,
           kPrvnimu: !naDalku && od === druhy,
           veta: vypravi(naDalku
-            ? `${od.jmeno} se ${tvar(od, 'přel', 'přela')} s učením ${gen(k)}, i když spolu nežili.`
+            ? `${od.jmeno} se ${tvar(od, 'přel', 'přela')} s učením ${gen(k)}${zijiZaroven(od, k) ? '' : ', i když spolu nežili'}.`
             : `${prvni.jmeno} a ${druhy.jmeno} se ${mnozne(od, k, 'přeli', 'přely')}.`, tradovany),
         };
       }

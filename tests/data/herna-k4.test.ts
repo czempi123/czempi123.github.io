@@ -93,8 +93,8 @@ describe('malá aktivita na všech medailoncích', () => {
   const vyber = aktivityStranekOsob(k, profily);
   const poradi = poradiLidi(data.lide.filter((o) => maStranku(o.id)));
 
-  it('medailonků je 35 a každý má aktivitu; profil nemá vybranou (má svou v MDX)', () => {
-    expect(medailonky).toHaveLength(35); // + al-Ghazálí a al-Fárábí (celek 14, P7a)
+  it('medailonků je 41 a každý má aktivitu; profil nemá vybranou (má svou v MDX)', () => {
+    expect(medailonky).toHaveLength(41); // + šest lidí středověku (medailonky-stredovek, D)
     for (const id of medailonky) expect(vyber.get(id), id).toBeTruthy();
     for (const id of profily) if (vyber.has(id)) expect(vyber.get(id)).toBeNull();
   });
@@ -116,6 +116,10 @@ describe('malá aktivita na všech medailoncích', () => {
     const pocty = new Map<string, number>();
     for (const id of medailonky) pocty.set(vyber.get(id)!.druh, (pocty.get(vyber.get(id)!.druh) ?? 0) + 1);
     for (const d of ['kdo-zil', 'kde', 'kdo-rekl', 'tipni']) expect(pocty.get(d) ?? 0, d).toBeGreaterThanOrEqual(5);
+  });
+
+  it('citát zapsaný u vztahu má přednost: Christine de Pizan dostane větu z Útěchy, kterou četla (medailonky-stredovek, D)', () => {
+    expect(vyber.get('christine-de-pizan')).toMatchObject({ druh: 'kdo-rekl', mluvci: 'boethius', citat: 'utecha-i-2-lek' });
   });
 
   it('Kdo to řekl? se na dvou medailoncích nikdy neopakuje se stejným citátem', () => {

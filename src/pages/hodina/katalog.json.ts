@@ -8,6 +8,7 @@ import { osoby } from '../../lib/data';
 import { katalogZastaveni, VERZE_HODINY } from '../../lib/hodiny';
 import { kdoZilNaMedailonku, medailonky, hraMedailonku } from '../../lib/stranky-osob';
 import { KOMPONENTA_AKTIVITY, otazkaVKatalogu } from '../../lib/herna/aktivity';
+import { ID_KRESBY_MEDAILONKU } from '../../lib/kresby';
 import { jeHra, KOMPONENTA_HRY } from '../../lib/herna/komponenty';
 import { strankyAtlasu } from '../../lib/stranky-typu';
 import { castiStrankyObdobi } from '../../lib/obdobi-stranka';
@@ -33,6 +34,8 @@ export const GET: APIRoute = async () => {
   // (HraOsoby.astro); Kdo žil dřív? jako dřív s druhým člověkem podle pevného pravidla.
   const kdoZil = await kdoZilNaMedailonku();
   const medailonkyKatalogu = await Promise.all(medailonky.map(async (osoba) => {
+    const kresba = osoby.get(osoba)!.kresba;
+    if (kresba) return { osoba, kdoZil: null, kresba: { id: ID_KRESBY_MEDAILONKU[kresba], jmeno: kresba } };
     const hra = await hraMedailonku(osoba);
     if (!hra || hra.druh === 'kdo-zil') return { osoba, kdoZil: hra ? hra.b : kdoZil(osoba) };
     return { osoba, kdoZil: null, hra: { id: hra.id, typ: KOMPONENTA_AKTIVITY[hra.druh], otazka: otazkaVKatalogu(osoby.get(osoba)!, hra.druh, hra.blok.otazka) } };

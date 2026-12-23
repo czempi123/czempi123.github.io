@@ -120,6 +120,11 @@ export function kontrolaOdkazu(d: Data, k: Kontext = {}): string[] {
     if (!lide.has(v.k)) chyby.push(`${kde}: osoba „${v.k}“ není v lide.yaml`);
     if (v.od === v.k) chyby.push(`${kde}: vztah sám se sebou`);
     pramen(kde, v.zdroj);
+    if (v.citat) {
+      const c = d.zdroje.citaty.find((x) => x.id === v.citat);
+      if (!c) chyby.push(`${kde}: citát „${v.citat}“ není v zdroje.yaml`);
+      else if (c.osoba !== v.od && c.osoba !== v.k) chyby.push(`${kde}: citát „${v.citat}“ nepatří ani jednomu z nich`);
+    }
   }
   for (const u of d.udalosti) {
     const kde = `udalosti.yaml ${u.id}`;

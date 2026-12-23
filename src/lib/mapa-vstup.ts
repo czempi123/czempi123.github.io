@@ -58,7 +58,7 @@ export interface ObdobiV {
 export interface VstupMapy {
   lide: OsobaV[];
   mista: MistoV[];
-  vztahy: Pick<TVztah, 'od' | 'k' | 'typ' | 'tradovany' | 'poznamka'>[];
+  vztahy: Pick<TVztah, 'od' | 'k' | 'typ' | 'tradovany' | 'poznamka' | 'naDalku'>[];
   udalosti: UdalostV[];
   obdobi: ObdobiV[];
   /** rozsah posuvníku: od začátku prvního do konce posledního otevřeného období */

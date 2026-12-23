@@ -48,7 +48,7 @@ export function vstupMapy(adresa: (osoba: string) => string | undefined): VstupM
   return {
     lide,
     mista: data.mista.map((m) => ({ id: m.id, nazev: m.nazev, dnes: m.dnes, oblast: m.oblast })),
-    vztahy: data.vztahy.map((v) => ({ od: v.od, k: v.k, typ: v.typ, tradovany: v.tradovany, poznamka: v.poznamka && nezlomitelne(v.poznamka) })),
+    vztahy: data.vztahy.map((v) => ({ od: v.od, k: v.k, typ: v.typ, tradovany: v.tradovany, naDalku: v.naDalku, poznamka: v.poznamka && nezlomitelne(v.poznamka) })),
     udalosti: data.udalosti.map((u) => ({ id: u.id, nazev: u.nazev, od: u.od, do: u.do, druh: u.druh, osoby: u.osoby, misto: u.misto, obdobi: u.obdobi })),
     obdobi,
     rozsah,

@@ -28,5 +28,7 @@ Známé podvržené nebo zkreslené citáty: rozšířená podoba, co platí a c
 | Aristotelův „zlatý střed“ znamená od všeho trochu | Aristotelés mluví o „středu vzhledem k nám“, který není pro všechny stejný (Etika Nikomachova 1106a29–b7); některé věci střed nemají vůbec (1107a8–17) | „střed“, bez „zlatý“; Milón a začátečník |
 | „Kořeny vzdělání jsou hořké, ovoce sladké“ (Aristotelés) | Tradovaný výrok u Diogena Laertia V, 18; Afthonios ho ve 4. století n. l. připisuje Isokratovi | „Vypráví se, že říkal…“, nebo vynechat |
 | Aristotelés učil Alexandra etice | Plútarchos (asi 450 let poté) píše „zdá se“, že Alexandr přijal nauku o povaze a o obci (Alexandr 7); podle SEP se o výuce ví málo a trvala dva nebo tři roky | „Co přesně ho učil, nevíme.“ |
+| „Kdyby tvoje jediná modlitba v životě byla ‚děkuji‘, stačilo by to“ (Mistr Eckhart) | Wikiquote ji vede jako spornou; v téhle podobě až J. John a M. Stibbe, A Bucket of Surprises (2002) | Poučné rozhovory, kap. 4: nepřemýšlet tolik o tom, co dělat, ale o tom, jací jsme |
+| Buridanův osel jako Buridanův příklad | V jeho spisech není; jméno je doložené od roku 1597 (SEP, John Buridan, pozn. 57) | „Příběh mu připsali jiní“ |
 
 Seznam doplňuj, kdykoli při ověřování narazíš na další případ.

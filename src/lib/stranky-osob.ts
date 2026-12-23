@@ -86,9 +86,10 @@ export function aktivityOsob(): Promise<Map<string, Aktivita | null>> {
   return vyber;
 }
 
-/** Hra medailonku sestavená z dat (obsahAktivity), nebo null. */
+/** Hra medailonku sestavená z dat (obsahAktivity), nebo null. Kdo má pole `kresba`, hraje na stránce místo ní svou kresbu. */
 export async function hraMedailonku(id: string): Promise<ObsahAktivity | null> {
   const a = (await aktivityOsob()).get(id);
-  if (!a) return null;
-  return obsahAktivity(data.lide.find((o) => o.id === id)!, a, await kontextAktivit());
+  const o = data.lide.find((x) => x.id === id)!;
+  if (!a || o.kresba) return null;
+  return obsahAktivity(o, a, await kontextAktivit());
 }

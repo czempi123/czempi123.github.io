@@ -6,6 +6,20 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 23. 12. 2026: Revize medailonků středověku (medailonky-stredovek, R + O)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Kresba na medailonku nahrazuje malou hru z dat a stojí vedle karty (mění druhý řádek záznamu níž) | Tipni si se u Buridana ptalo na totéž jako u Rogera Bacona a osel, kvůli kterému stránka vznikla, byl až pod ním |
+| Vztah má nepovinné pole `naDalku` pro spor lidí, kteří žili zároveň, ale setkání doložené není | Stránka jinak tvrdila, že se Ockham s Dunsem Scotem přeli osobně |
+
+## 23. 12. 2026: Kresba na medailonku (medailonky-stredovek, K)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Medailonek smí mít jednu kresbu navíc: pole `kresba` v `lide.yaml`, vykreslí ji `KresbaOsoby.astro` mezi hlavičkou a Dobou a lidmi | Stránka zůstává celá z dat a další medailonek přidá kresbu jedním řádkem; z Buridana se kvůli oslovi nestal profil |
+| Malá hra z dat vedle hlavičky zůstala | Ptá se na jinou věc (kdy žil) a její výběr drží pestrost sousedních stránek |
+
 ## 22. 12. 2026: Každá doba má svůj svět, část 4: středověk a úklid (revize-atlasu)
 
 | Rozhodnutí | Důvod |
