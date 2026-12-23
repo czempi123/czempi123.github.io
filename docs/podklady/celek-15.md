@@ -1,6 +1,6 @@
 # Podklady: celek 15 „Smím neposlechnout, když mi to zakazuje svědomí?“
 
-Ověřeno 13. 12. 2026 (P6 větve `celek-15`). Celek: cesta 11, otázka 2 „Co je správné a co dlužím druhým?“, profil Jana Husa, společný portrét Petra Abelárda a Héloïsy, směr scholastika, Tvoje středověk. Plán: `docs/plany/celek-15.md`. Každý oddíl má v nadpisu stav.
+Ověřeno 13. 12. 2026 (P6 větve `celek-15`). Celek: cesta 11, otázka 2 „Co je správné a co dlužím druhým?“, profil Jana Husa, společný portrét Petra Abelárda a Héloïsy, směr scholastika, Tvoje středověk. Plán: `docs/archiv/plany/celek-15.md`. Každý oddíl má v nadpisu stav.
 
 List je rozdělený na tři části (každá pod 35 kB): **tady** osoby, jejich příběhy a citáty (oddíly a až e), rozpory a otevřené otázky; **v `docs/podklady/celek-15-data.md`** Porota, Páry, Pravý, nebo podvržený?, hlasy, vztahy, místa a návrh dat (oddíly f až i); **v `docs/podklady/celek-15-navrh.md`** případy, návrh cesty 11, profilu, portrétu a směru, obrázky, kurikulum, čtení očima čtyř čtenářů a co z plánu období platí (oddíly j až p).
 

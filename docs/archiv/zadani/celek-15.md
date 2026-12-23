@@ -1,6 +1,6 @@
 # Celek 15: provedená zadání
 
-Zadání kroků celku 15, které už proběhly, přesunutá z `docs/plany/celek-15.md`.
+Zadání kroků celku 15, které už proběhly, přesunutá z `docs/archiv/plany/celek-15.md`.
 
 ## Zadání Sloučení 2
 

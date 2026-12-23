@@ -19,7 +19,7 @@ Celek 15 staví cestu 11 (`docs/architektura.md`, Katalog cest): Jan Hus stojí 
 | K3 | Tvoje středověk `/denik/stredovek/` (`katalogObdobi([3])`, vstup z deníku a z poslední stránky období) s Co ti zůstalo? a kartičkami s rozestupem z pěti cest středověku; texty stránky | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | hotovo 22. 12. 2026 (oddíl Po K3) |
 | R | Revize celku očima filozofa, historika, studenta, učitele a uživatele; čtení očima katolíka, evangelíka i nevěřícího a studenta, jehož svědomí jde proti rodičům; kontrola kurikula a pravidel pestrosti, osa hlasů otázky 2 na 390 px, Tvoje středověk se všemi pěti cestami | Opus 5.5 · high se skillem `atlas-revize` | hotovo 22. 12. 2026 (oddíl Po R v `celek-15-po-krocich-2.md`) |
 | O | Opravy po revizi, poučení do referencí skillů, celé `npm test` | Opus 5.5 · high | hotovo 22. 12. 2026 (oddíl Po O) |
-| Uzavření | Schválení autorem, sloučení do hlavní větve, hlavní větev na GitHub, návrh skillů (navrhuje koordinátor), plán a zadání do archivu; v plánu období celky hotové, na řadě `medailonky-stredovek` | Opus 5.5 · medium | čeká |
+| Uzavření | Schválení autorem, sloučení do hlavní větve, hlavní větev na GitHub, návrh skillů (navrhuje koordinátor), plán a zadání do archivu; v plánu období celky hotové, na řadě `medailonky-stredovek` | Opus 5.5 · medium | hotovo 22. 12. 2026 (oddíl Po Uzavření) |
 
 Každý krok běží ve vlastním vlákně projektu; drobnosti k právě hotovému kroku zůstávají v jeho vlákně.
 
@@ -135,11 +135,11 @@ Prázdná odpověď znamená souhlas s doporučením. U bodu 6 ne.
 6. **Obrázky:** P6 navrhne obraz Husa a dvojice, každý se zdrojem a licencí. Doporučuji iluminace: Husovo upálení z Richentalovy kroniky kostnického koncilu (15. století) jen tam, kde nejde o první obrazovku, Hus z Jenského kodexu, Abelárd a Héloïsa z rukopisu Románu o růži (Chantilly, Musée Condé). **Stahuje se až s tvým výslovným souhlasem po P6; prázdná odpověď tady souhlas není.**
    Odpověď: Ano, staré iluminace; stáhnout po P6 se zdrojem a licencí (13. 12. 2026). Upálení ne na první obrazovku.
 
-Starší záznamy kroků (Po P6 až Po K3, Co rozhodnout po P6, po P7a a po P8) jsou v `docs/plany/celek-15-po-krocich.md`, Po R a Co rozhodnout po R v `docs/plany/celek-15-po-krocich-2.md`; provedená zadání (P6, K1, K2, Sloučení 1, P7a, P7b, P8, Sloučení 2, K3, R) v `docs/plany/celek-15-zadani.md`, O v `docs/plany/celek-15-zadani-2.md`.
+Starší záznamy kroků (Po P6 až Po K3, Co rozhodnout po P6, po P7a a po P8) jsou v `docs/archiv/plany/celek-15-po-krocich.md`, Po R a Co rozhodnout po R v `docs/archiv/plany/celek-15-po-krocich-2.md`; provedená zadání (P6, K1, K2, Sloučení 1, P7a, P7b, P8, Sloučení 2, K3, R) v `docs/archiv/zadani/celek-15.md`, O v `docs/archiv/zadani/celek-15-2.md`.
 
 ## Po O (22. 12. 2026)
 
-Všechny čtyři nálezy revize jsou opravené, oba schválené body podle znění v `docs/revize/celek-15-2026-12-22.md`. Autor další připomínky nenapsal.
+Všechny čtyři nálezy revize jsou opravené, oba schválené body podle znění v `docs/archiv/revize/celek-15-2026-12-22.md`. Autor další připomínky nenapsal.
 
 - **Porota:** čtvrté svědectví žaloby je list neznámého člena koncilu Husovi („Muž z koncilu, kterému Hus říká otče, v listu do vězení“) místo Zikmunda; svědectví je pořád osm. Zikmundova slova zůstala jen v podkladech a v listu pro učitele jako věc navíc.
 - **Krok 8:** odpověď „Podepíšu“ má zastánce (týž list, bez pole osoby, takže se v deníku mezi lidmi neukáže). Prohlášení se ptá „Na čem trváš a co by tě přimělo to odvolat?“, v deníku i v Tvoje středověk stojí dál jako „Tvoje prohlášení z cesty“. Cesta má 2 690 slov, 24,1 minuty, štítek 24 sedí.
@@ -152,17 +152,10 @@ Všechny čtyři nálezy revize jsou opravené, oba schválené body podle zněn
 
 **Nad čím jsem váhal.** Vysvětlení v kvízu je delší (nejvýš asi 470 znaků). Kratší by bylo jen s důvodem bez citátu, jenže u řady hlasů odpověď stojí právě v citátu a první odstavec k němu vede.
 
-## Zadání Uzavření
+## Po Uzavření (22. 12. 2026)
 
-Opus 5.5 · medium. Pusť jako nové vlákno v projektu Atlas filozofie (složka /Users/vojtechczempka/Atlas), až celek schválíš. Sloučení a push jdou jen s tvým výslovným souhlasem v bodě 1.
+Celek schválil autor kartičkou 22. 12. 2026. Větev je sloučená do hlavní větve (949c66e) bez konfliktů a hlavní větev je na GitHubu. Zadání Uzavření je v `docs/archiv/zadani/celek-15-2.md`.
 
-```text
-Uzavření větve celek-15 (celek 15 „Smím neposlechnout, když mi to zakazuje svědomí?“, poslední celek středověku). Slučuje se v hlavní kopii /Users/vojtechczempka/Atlas (má být na main); worktree celek-15 jen čti. Jiné worktree neměň, git worktree prune nespouštěj. Git, npm a testy přes Desktop Commander. Čti jen to, co krok potřebuje (CLAUDE.md › Co číst a jak šetřit). Archiv nečti.
+**Testy.** Sestavení prošlo, Vitest 2102 z 2102, Playwright na dvě poloviny 1178 z 1179. Padl jen `obsah.spec.ts:102` (přechod na odkaz Prameny klávesnicí) na časovém limitu pod zátěží; samotný prošel třikrát ze tří. Snímek `video-390-den` už na Macu prochází. `astro check` hlásil 6 chyb, všechny v nesledovaném náhledu `Claude outputs/revize-atlasu/nahled/dist` (sestavený JavaScript), ve zdrojích žádnou; pomohlo by přidat `Claude outputs` do `exclude` v `tsconfig.json`.
 
-0. V hlavní kopii git status a git branch --show-current (nesledované soubory a „Claude outputs/“ nech být; když tam pracuje jiné vlákno nebo kopie není na main, zastav se a napiš mi), ve worktree celek-15 git status bez necommitnutých změn. Přečti v docs/plany/celek-15.md tabulku kroků a Po O. Zjisti, co v main od Sloučení 2 přibylo (git log celek-15..main --oneline; čekám rozdělení testů na GitHubu, opravu snímku videa a referenční snímky pro Linux). Bez mého souhlasu v bodě 1 nic neslučuj a nic neposílej na GitHub; jen se mě zeptej kartičkou.
-1. Když jsem celek schválil: v hlavní kopii git merge --no-ff celek-15 s českou zprávou (konflikty ve výčtech bloků a dat: ponechat obojí), npm run build a celé npm test: astro check a sestavení nikdy zároveň, Playwright na dvě poloviny souběžně (--shard=1/2 a 2/2, --workers=2, každá svůj volný PW_PORT přes lsof a svůj --output, PW_BEZ_BUILDU=1), spuštěné odpojeně (nohup zsh skript &), průběžně hlas stav; po pádu znovu jen to, co spadlo. Občas kolísají minuta.spec.ts, herna-k4.spec.ts:230 a spor-reflexe.spec.ts:77, při opakování procházejí. Pak git push origin main a ověř přes curl api.github.com/repos/czempi123/czempi123.github.io/actions/runs, že kontroly i Pages doběhly (když na GitHubu padají jen snímky *-linux.png, obnov je workflow snimky-linux.yml), a že se načte https://czempi123.github.io/cesta/smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi/, /osobnost/hus/, /osobnost/abelard-a-heloisa/, /smer/scholastika/ a /denik/stredovek/.
-2. Změny ve skills/ z větve (git diff main~1..main --stat -- skills/) předej koordinátorovi k návrhu do účtu nástrojem propose_skills (vlákno ho nemá), každý skill zvlášť.
-3. Plán docs/plany/celek-15.md, celek-15-po-krocich.md a celek-15-po-krocich-2.md přesuň do docs/archiv/plany/, celek-15-zadani.md a celek-15-zadani-2.md i s tímhle zadáním do docs/archiv/zadani/ a záznam revize docs/revize/celek-15-2026-12-22.md do docs/archiv/revize/; podklady zůstanou. V docs/plan-vetve.md, docs/plan.md a docs/plany/stredovek.md zapiš celek 15 jako hotový a středověk jako období se všemi pěti cestami; na řadě je větev medailonky-stredovek a třetí část větve revize-atlasu (docs/plany/svety.md na jejím worktree), která na sloučení celku 15 čeká. Odkazy na přesunuté soubory oprav (grep). Commit v main, push jen v rámci souhlasu z bodu 1.
-4. V Projektu Claude odeber plán celku 15 a nahraj aktualizovaný docs/plan-vetve.md, docs/plan.md a docs/plany/stredovek.md.
-5. Pak se zastav a napiš mi krátce, co je sloučené a nasazené, a hotový prompt dalšího kroku s modelem a úsilím. Co jde první, medailonky, nebo nový vzhled, nabídni jako kartičku s doporučením.
-```
+**Skilly.** Větev změnila jen reference (`skills/*/references/`), žádný `SKILL.md`.
