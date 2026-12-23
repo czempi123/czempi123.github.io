@@ -296,6 +296,8 @@ Otázka „Jak spolu máme žít?“, případ „Kdo má rozhodnout?“ (výlet
 
 **Nejsilnější důvod:** když vybíráš podle toho, kdo se dnes vyzná, a učit se směli jen někteří, vybereš pokaždé tytéž. Rozdíl, který jsi sám udělal, pak vypadá jako přirozený.
 
+**Krok H (23. 12. 2026):** na stránce je upravené znění. Citát v I, 27 odpovídá na otázku Christine, jestli mají muži pravdu, že „entendement de femme est de petite apprehensive“ (rozum ženy málo chápe). Teprve potom se Rozum ptá, proč ženy vědí méně, a odpovídá, že zůstávají doma (přepis `cdam.xml`, University of Edinburgh). Původní návrh:
+
 ```yaml
   - osoba: christine-de-pizan
     odpoved: "Než někoho vyřadíš, protože se nevyzná, zeptej se, jestli ho to vůbec někdo učil. A když slyšíš, že o něčem nemá ponětí, zeptej se i jeho samotného."

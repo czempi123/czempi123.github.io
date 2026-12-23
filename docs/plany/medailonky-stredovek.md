@@ -10,8 +10,8 @@ Větev `medailonky-stredovek` (z `main`, d1bc638), worktree `.claude/worktrees/m
 | --- | --- | --- | --- |
 | P6 | Ověřené podklady k šesti lidem, návrh hlasu, tenhle plán | Opus 5.5 · high se skillem `atlas-overeni` | hotovo 22. 12. 2026 |
 | D | Data a medailonky: lidé, místa, vztahy, zdroje, citáty | Sonnet 5.5 · medium se skillem `atlas-data` | hotovo 22. 12. 2026 |
-| H | Hlas Christine de Pizan na otázce 8, osa hlasů s osmi hlasy, počty v testech | Opus 5.5 · high se skillem `atlas-psani` | na řadě |
-| K | Prvek „Dvě kupy sena“ na Buridanově stránce (autor schválil 22. 12. 2026) | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | po H |
+| H | Hlas Christine de Pizan na otázce 8, osa hlasů s osmi hlasy, počty v testech | Opus 5.5 · high se skillem `atlas-psani` | hotovo 23. 12. 2026 |
+| K | Prvek „Dvě kupy sena“ na Buridanově stránce (autor schválil 22. 12. 2026) | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | na řadě |
 | R + O | Revize očima filozofa, historika, studenta, učitele a uživatele; opravy; celé `npm test` | Opus 5.5 · high se skillem `atlas-revize` | po H a K |
 | Uzavření | Schválení autorem, sloučení do hlavní větve, GitHub, archiv | Opus 5.5 · medium | nakonec, jen s výslovným souhlasem |
 
@@ -84,27 +84,48 @@ Podklady k šesti lidem jsou ověřené v heslech SEP a IEP a v pramenech; pět 
 
 Snímky: `Claude outputs/medailonky-d/`, v projektu `medailonky-stredovek/snimky-d/` (šest stránek, 390 a 1280 px, světle i tmavě).
 
-## Zadání kroku H
+## Po H (23. 12. 2026)
+
+**Převzatá hlavní větev** (7e71071, nový vzhled „Každá doba má svůj svět“). Jediný konflikt byl v `mini-mapa.spec.ts`; test hlídá lidi z obou větví. `npm run obrazky` přidal tři menší velikosti obrázku Christine.
+
+**Hlas Christine de Pizan je na otázce 8**, takže tam mluví osm lidí. Platónovi odpovídá jinak než Prótagorás: neříká, že se vyzná každý, ale ptá se, jestli to ostatní někdo učil. O hlasování ani úřadech nemluví.
+
+**Co se proti podkladům změnilo:**
+
+- **Odpověď** je celá na případu výletu (kdo ví, kolik co stojí). Věta „zeptej se i jeho samotného“ vypadla, protože nesla druhou myšlenku.
+- **Uvození citátu** jsem opravil podle rukopisu (Harley MS 4431, kap. 27). Citát odpovídá na otázku Christine, jestli mají muži pravdu, že ženy chápou hůř. Že ženy vědí méně, protože zůstávají doma, říká Rozum až potom, o tom citát není.
+
+**Osa hlasů:** pět antických hlasů z jednoho století potřebuje pět řádků, stejně jako otázky 2, 5 a 7 (výjimka v `osa-hlasu.test.ts`). Popisky na 390 a 1440 px nekolidují. **Co ti zůstalo?** záznam navíc nepotřebuje: vysvětlení se složí z prvního odstavce a citátu.
+
+**Šest map** (autor 23. 12. 2026: „je to jak prázdná mapa“): všechny mají řeky a města doby, popisky se nepřekrývají ani u Eckharta. Žádné město se přidávat nemuselo. Obrázek Christine má v novém vzhledu dobrý výřez, vidět je královna, Christine i kniha.
+
+**Pro revizi R:** v tmavém režimu je v Současnících pruh vybraného člověka tmavě modrý na tmavém pozadí a hůř se čte. Patří k novému vzhledu, ne k tomuhle kroku.
+
+**Testy:** kontrola typů bez chyb, 2153 testů dat, 1207 z 1208 testů stránek v prohlížeči. Neprošel „omezený pohyb: karta skočí bez animace“ (`sloz-argument.spec.ts`): čeká na začátek krátké animace nejvýš 200 ms a na Macu zároveň běžely testy jiné větve. Kód bloku se tu nemění a samostatně prošel celý soubor třikrát po sobě.
+
+Snímky: `Claude outputs/medailonky-h/`, v projektu `medailonky-stredovek/snimky-h/`.
+
+## Zadání kroku K
 
 ```text
-Pokračuj ve větvi `medailonky-stredovek`: krok H, hlas Christine de Pizan na otázce 8 „Jak spolu máme žít?“.
-Model a úsilí: Opus 5.5 · high, skill `atlas-psani` (stavba hlasu podle `atlas-cesta`).
+Pokračuj ve větvi `medailonky-stredovek`: krok K, malá hra „Dvě kupy sena“ na stránce Jana Buridana.
+Model a úsilí: Opus 5.5 · high, skilly `atlas-komponenta` a `atlas-psani`.
 
 Kde: worktree `/Users/vojtechczempka/Atlas/.claude/worktrees/medailonky-stredovek`. Git, npm a testy přes Desktop Commander, soubory piš přes device_bash. `node_modules` už tam jsou. Jiné worktree neměň, `git worktree prune` nespouštěj.
 
-Čti jen: `CLAUDE.md`, `docs/styl.md`, v `docs/plany/medailonky-stredovek.md` tabulku kroků a oddíl Po D, v `docs/podklady/medailonky-stredovek.md` oddíly 6 (Christine de Pizan) a Hlas Christine de Pizan na otázce 8, a celou stránku `src/content/otazky/jak-spolu-mame-zit.md`.
+Čti jen: `CLAUDE.md`, `docs/styl.md`, `docs/svety.md` (pravidla vzhledu), v `docs/plany/medailonky-stredovek.md` tabulku kroků a oddíl Po H, v `docs/podklady/medailonky-stredovek.md` oddíl 5 (Jan Buridan a osel).
 
 Udělej:
-1. Hlavní větev se posunula nebo posune: 23. 12. 2026 se do ní slučoval nový vzhled z větve `revize-atlasu`. Ověř, že je sloučení hotové, a slouč ji nejdřív do `medailonky-stredovek`. Čekej konflikty v testech a na mapě. Nový vzhled má vlastní velikosti obrázků (`npm run obrazky`), přežeň přes ně `christine-kralovna-harley.jpg`, a mapu; projdi proto znovu všech šest stránek (výřez obrázku, popisky na mapě Eckharta).
-2. Přidej hlas podle návrhu v podkladech a uprav ho tak, aby odpovídal Platónovi jinak než Prótagorás: nikdo se zatím neptá, proč se někdo nevyzná. Citát `christine-mesto-dam-i-27` je v datech. K osobě přidej `otazky: [8]`.
-3. Nepřipisuj jí volební právo ani úřady: v téže kapitole Rozum říká opak.
-4. Zkontroluj osu hlasů s osmi hlasy (`scripts/osa-hlasu-rady.ts`, `tests/data/osa-hlasu.test.ts`), že popisky na 390 a 1440 px nekolidují, a co ti zůstalo (`src/lib/herna/zustalo-data.ts`), jestli hlas potřebuje záznam.
-5. Uprav počty v testech (`otazka.spec`, `stranky-osob.spec`, `hodina.spec`, případně `domu.spec`). Test `osa-hlasu.test.ts` mění i nový vzhled, vezmi obě změny.
-6. Vyfoť stránku otázky s odkrytými hlasy a stránku Christine na 390 a 1440 px, světle i tmavě.
-7. Pusť dotčené testy, celé `npm test` jednou na konci. Playwright s vlastním `PW_PORT`, port ověř přes `lsof`, dlouhý běh pod `caffeinate -i`.
-8. Doplň do plánu Po H a zadání dalšího kroku: K, Dvě kupy sena (autor ho schválil 22. 12. 2026; Opus 5.5 · high, `atlas-komponenta` a `atlas-psani`, návrh prvku je v podkladech, oddíl 5).
+1. Zjisti, jestli se `main` posunul, a případně ho slouč do větve.
+2. Postav hru podle návrhu v podkladech, oddíl 5. Osel stojí mezi dvěma stejnými kupami. Student vybere levou, pravou, nebo počkat. Po „počkat“ se hra zeptá „Co ještě zjišťuješ?“: „nic, jsou stejné“ nechá osla hladového, „která je čerstvější“ jednu kupu odliší.
+3. Rozuzlení: osla Buridan nikdy nenapsal, příběh mu připsali jiní. Psal, že počkat má smysl, dokud rozum něco zjišťuje. Připoj al-Ghazálího dvě datle s odkazem na jeho stránku. Na konec otázku pro studenta: odklad je taky volba (výběr školy, dvě stejně dobré možnosti).
+4. Stránka medailonku vzniká z dat a na hru nemá místo. Najdi nejmenší řešení, které půjde použít i u jiného medailonku, a neudělej z Buridana profil.
+5. Z Avignonu citát nedávej: Buridan tam podává názor druhých. Legendy o Seině a papeži nepoužívej.
+6. Ovládání klávesnicí, omezený pohyb, stránka srozumitelná i bez JavaScriptu, 390 a 1440 px, světle i tmavě. Obrázky nestahuj, osla a seno nakresli v SVG ve stylu výstřižků.
+7. Dotčené testy při práci, celé `npm test` jednou na konci. Playwright s vlastním `PW_PORT`, port ověř přes `lsof`, dlouhý běh pod `caffeinate -i`.
+8. Doplň do plánu Po K a zadání kroku R + O (Opus 5.5 · high, `atlas-revize`).
 
-Hranice: další obrázky nestahuj, schválený byl jen ten u Christine a ten už je na stránce. Commit česky do větve, nic neslučuj do main a neposílej na GitHub. Co má autor rozhodnout, polož jako kartičku s doporučením.
+Hranice: commit česky do větve, nic neslučuj do main a neposílej na GitHub. Co má autor rozhodnout, polož jako kartičku s doporučením.
 
 Na konci: co je hotové, snímky, nad čím jsi váhal, a zadání dalšího kroku.
 ```

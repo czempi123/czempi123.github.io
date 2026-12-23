@@ -129,9 +129,10 @@ describe('osa hlasů: řádky mincí', () => {
   });
   // Celek 15, P8: otázka 2 má pět antických hlasů v jednom století a k nim Héloïsu a Husa (osa do roku 1415). Celek 14,
   // P8: otázky 5 a 7 mají pět antických hlasů blízko u sebe a k nim Avicennu, al-Ghazálího a Averroa (osa za rok 1000).
+  // Medailonky středověku, H: otázka 8 má pět antických hlasů a k nim Christine de Pizan (osa do roku 1430).
   // Pět antických mincí se na telefonu nevejde vedle sebe, takže potřebují pět řádků. Ostatní otázky drží čtyři.
-  const NEJVYS_RAD: Record<string, number> = { 'co-je-spravne': 5, 'jak-poznam-pravdu': 5, 'kdo-vlastne-jsem': 5 };
-  it('kresby nejsou vyšší, než je třeba: nejvýš čtyři řádky (otázky 2, 5 a 7 pět)', () => {
+  const NEJVYS_RAD: Record<string, number> = { 'co-je-spravne': 5, 'jak-poznam-pravdu': 5, 'jak-spolu-mame-zit': 5, 'kdo-vlastne-jsem': 5 };
+  it('kresby nejsou vyšší, než je třeba: nejvýš čtyři řádky (otázky 2, 5, 7 a 8 pět)', () => {
     for (const o of OTAZKY) {
       const n = NEJVYS_RAD[o.slug] ?? 4;
       expect(rozlozeniOsy(o.hlasy, 'uzka').rad, o.slug).toBeLessThanOrEqual(n);
