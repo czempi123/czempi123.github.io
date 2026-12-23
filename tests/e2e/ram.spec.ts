@@ -10,7 +10,7 @@ test('logo: odkaz „Agora, domů“, písmena čtečka nečte, stránka nese sv
   await expect(logo).toHaveAttribute('href', '/');
   await expect(logo.locator('.logo__kolaz')).toHaveAttribute('aria-hidden', 'true');
   await expect(logo).toHaveClass(/obdobi-1/);
-  // Písmena leží na útržcích papíru; velké A na kusu v barvě doby, ostatní na smetanovém papíru (docs/plany/svety.md).
+  // Písmena leží na útržcích papíru; velké A na kusu v barvě doby, ostatní na smetanovém papíru (docs/svety.md).
   const barvy = () => page.evaluate(() => ({
     podklad: getComputedStyle(document.querySelector('.lz1')!).backgroundColor,
     svet: document.documentElement.dataset.svet,

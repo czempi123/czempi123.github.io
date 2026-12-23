@@ -1,4 +1,4 @@
-// Světy dob (src/styles/svety.css, docs/plany/svety.md): předmět, hlas a cesta každé doby na Domů.
+// Světy dob (src/styles/svety.css, docs/svety.md): předmět, hlas a cesta každé doby na Domů.
 // Další doba = nový záznam tady, barvy v svety.css a předmět v public/vystrizky/.
 
 /** Barva pole doby pro lištu prohlížeče (theme-color); stejná jako --pole v svety.css, hlídá tests/data/svety.test.ts. */

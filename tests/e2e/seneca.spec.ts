@@ -164,7 +164,7 @@ test('Seneca: text drží pravidla celku (smrt na rozkaz, kdo co vypráví, co p
 test('Seneca: deska s hermou, licence v Pramenech a Doba a lidé', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(SENECA);
-  // V hlavičce je hlava z hermy vystřižená z papíru (docs/plany/svety.md, část 2).
+  // V hlavičce je hlava z hermy vystřižená z papíru (docs/svety.md, část 2).
   await expect(page.locator('.osobnost__deska img')).toHaveAttribute('src', /vystrizky\/seneca\.webp$/);
   await expect(page.locator('.obraz-popisek')).toContainText('jediná antická podobizna s jeho jménem');
   // Celá herma stojí v poslední kapitole; popisek říká, co to je, odkud a z kdy.

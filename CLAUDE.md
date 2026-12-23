@@ -23,6 +23,7 @@ Než začneš pracovat, přečti si `docs/styl.md` (tón), rozcestník `docs/pou
 Každé čtení stojí tokeny. Čti jen to, co potřebuješ ke kroku, na kterém pracuješ:
 
 - **Vždy:** tento soubor, `docs/styl.md`, rozcestník `docs/pouceni.md` a v plánu větve tabulku stavu a poslední oddíl „Po …“. `docs/plan.md` a `docs/architektura.md` otevři, jen když na ně zadání odkáže, a jen jmenovaný oddíl nebo řádek. Část poučení (`docs/pouceni/obsah.md`, `bloky-a-data.md`, `technika.md`) otevři jen ke kroku bez skillu; krok se skillem čte reference skillu.
+- **Vzhled:** pravidla barvy dob, papíru a výstřižků drží `docs/svety.md`. Čti ho, když se mění vzhled, přibývá doba, osobnost s obrázkem nebo místo na mapě.
 - **Dlouhé soubory po oddílech.** Nejdřív si vypiš nadpisy (`grep -n '^## '`), pak čti jen oddíly, které zadání jmenuje: podkladový list, `docs/podklady/k-overeni.md`, `docs/design.md`, `docs/rozhodnuti.md` (jen záznamy běžícího celku).
 - **Archiv nečti.** `docs/archiv/` drží hotové plány větví, záznamy revizí, provedená zadání, starší rozhodnutí a prototyp v9. Otevři ho, jen když tě tam pošle zadání nebo autor. Co se z revizí má dodržovat, je v referencích skillů a v částech poučení; kde co, říká rozcestník `docs/pouceni.md`.
 - **Vzory střídmě.** Z hotových stránek stačí jedna jako vzor a z ní části, které potřebuješ.

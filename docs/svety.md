@@ -1,6 +1,6 @@
 # Světy dob
 
-Větev `revize-atlasu`. Autor 22. 12. 2026 schválil celý směr podle vzorníku (https://claude.ai/artifact/HbKJ3TNEtvK57YgCK9EZuN): každá doba má v atlase vlastní barvu, ornament a předmět a pod nimi je klidný list na čtení.
+Vzhled atlasu od 23. 12. 2026 (větev `revize-atlasu`). Autor 22. 12. 2026 schválil celý směr podle vzorníku (https://claude.ai/artifact/HbKJ3TNEtvK57YgCK9EZuN): každá doba má v atlase vlastní barvu, ornament a předmět a pod nimi je klidný list na čtení.
 
 ## Pravidla
 
@@ -69,20 +69,6 @@ Období 2 mělo v atlase purpur. Je zelené (verde antico) i na mapě, ose a u l
 - **Část 1 (22. 12. 2026):** základ světů, pravé barvy obrazů a menší verze pro telefon, Domů, Otázky. Autor schválil jako základ.
 - **Část 2 (22. 12. 2026):** papír a výstřižky, mozaika dob na Domů, hlavičky osobností, období, směrů, cest a kroků, Lidé a směry, Mapa a čas, bloky a kresby. Autorovi se líbí, chtěl větší a přehlednější mapu a dotáhnout sjednocení.
 - **Část 3 (22. 12. 2026):** velká mapa, inkoustový svět pro deník, sbírku, hodinu, dílnu a 404, pojmy a kapitoly deníku v barvách dob. Autorovi se líbí, chtěl hezčí štítky na mapě (hotové).
-- **Část 4 (22. 12. 2026, čeká na prohlédnutí):** sloučený celek 15, výstřižky Husa, Hildegardy, Abelárda a Héloïsy, přiblížení mapy k životu člověka, úklid starého papíru (pásky, tečky, sponky, vytržené okraje, `public/svety/`).
-
-## Zadání uzavření
-
-Model a úsilí: **Opus 5.5 · medium**. Pustit až s výslovným souhlasem autora se sloučením a zveřejněním.
-
-```
-Uzavři větev revize-atlasu (worktree ~/Atlas/.claude/worktrees/revize-atlasu) „Každá doba má svůj svět“.
-Souhlasím se sloučením do main, odesláním na GitHub a zveřejněním.
-1. Přečti docs/plany/svety.md. Pokud main přibyl, slouč ho do větve a pusť dotčené testy.
-2. Pošli větev snimky-linux-svety, počkej na referenční snímky pro Linux, prohlédni je a vezmi je do větve revize-atlasu.
-3. Pusť celou sadu testů, slouč do main, pošli na GitHub a ověř kontroly i zveřejněnou stránku na počítači a telefonu.
-4. Přesuň docs/plany/svety.md do docs, kde ho najde každý další celek, a odkaž na něj z docs/design.md a CLAUDE.md.
-   Připrav doplnění skillů atlas-komponenta a atlas-osobnost (svět doby, výstřižek, bez pásek) jako návrh pro autora.
-5. Ukliď worktree a větev. Commituj česky.
-Na konci dej odkaz na web, co jsi zvážil, a zadání dalšího kroku s modelem a úsilím.
-```
+- **Část 4 (22. 12. 2026):** sloučený celek 15, výstřižky Husa, Hildegardy, Abelárda a Héloïsy, přiblížení mapy k životu člověka, úklid starého papíru (pásky, tečky, sponky, vytržené okraje, `public/svety/`).
+- **Opravy po prohlídce (22. 12. 2026):** panel vrstev na mapě nic nezakrývá; mini mapy osobností mají řeky, města a krajiny doby (`src/lib/orientace-mista.ts`, podklady `docs/podklady/mapa-orientace.md`).
+- **Uzavření (23. 12. 2026):** autor schválil sloučení a zveřejnění. Provedené zadání: `docs/archiv/zadani/svety.md`.

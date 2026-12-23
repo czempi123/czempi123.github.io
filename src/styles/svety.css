@@ -1,4 +1,4 @@
-/* Světy dob (docs/plany/svety.md): stránka s atributem data-svet na <html> má barevné pole doby, její ornament a pod ním
+/* Světy dob (docs/svety.md): stránka s atributem data-svet na <html> má barevné pole doby, její ornament a pod ním
    klidný neutrální list na čtení, stejný ve všech dobách. Barva pole vždycky znamená dobu; data-svet="0" je stránka,
    která patří všem dobám (Otázky): pole je list a písmo inkoust. data-svet="tvuj" je pole v inkoustu: deník, sbírka a hodina.
    Atribut dává Zakladni.astro (`svet`), na Domů ho mění osa dob. Bez vlastní hodnoty dostane stránka svět svého období, jinak 0 (svetStranky v src/lib/svety.ts).

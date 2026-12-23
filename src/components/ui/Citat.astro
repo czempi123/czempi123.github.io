@@ -68,7 +68,7 @@ if (!c) throw new Error(`Citát „${id}“ není v zdroje.yaml`);
   }
   cite { font-style: italic; }
 
-  /* Citát na listu je ústřižek papíru v tónu období (docs/plany/svety.md, pravidlo 5: žádné sponky ani špendlíky).
+  /* Citát na listu je ústřižek papíru v tónu období (docs/svety.md, pravidlo 5: žádné sponky ani špendlíky).
      Třídu dává uchytCitaty (src/lib/listy.ts) podle pořadí citátu na stránce, takže se při načtení nemění. Platí jen
      pro citát přímo na čistém listu kapitoly nebo v úvodu a pro samostatný citát mezi kapitolami. */
   :global(:is(.cisty-list, .obsah > .ctenarsky, .oddil-stranky__obsah, .uvod > .ctenarsky)) > .citat--listek { background: color-mix(in srgb, var(--pp) 16%, var(--listek)); }

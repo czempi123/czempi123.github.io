@@ -51,7 +51,7 @@ Autor po části 1: směr Domů se mu líbí, doby chce jako jednu velkou mozaik
 
 ## 22. 12. 2026: Každá doba má svůj svět, část 1 (revize-atlasu)
 
-Autor schválil celý směr podle vzorníku. Pravidla a postup: `docs/plany/svety.md`.
+Autor schválil celý směr podle vzorníku. Pravidla a postup: `docs/svety.md`.
 
 | Rozhodnutí | Důvod |
 | --- | --- |

@@ -88,7 +88,7 @@ for (const s of STRANKY) {
         // Režim odpovídá nastavení systému (papír --papir ve dne a v nočním zápisníku).
         // Stránka s náladou (Augustin, K3) míchá papír jen v kapitolách; na začátku stránky je papír z tokenů.
         const pozadi = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-        // Všechny stránky mají pod polem doby týž neutrální list (docs/plany/svety.md).
+        // Všechny stránky mají pod polem doby týž neutrální list (docs/svety.md).
         const list = ['rgb(245, 243, 236)', 'rgb(27, 27, 29)'];
         expect(pozadi).toBe(list[rezim === 'light' ? 0 : 1]);
         // Žádné vodorovné posouvání stránky.

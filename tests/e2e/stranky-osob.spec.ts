@@ -10,14 +10,14 @@ test('hlavička profilu: jméno na listu, pointa na pruhu, razítko místa, desk
   await expect(h1).toHaveText(/^Sókratés\.\s*Muž, který se ptal\.$/);
   await expect(h1.locator('.titulek__list')).toHaveText('Sókratés.');
   await expect(h1.locator('.titulek-pruh__papir')).toHaveText('Muž, který se ptal.');
-  // Pruh je ustřižek papíru na poli období a pointu sází knižní písmo (docs/plany/svety.md, část 2).
+  // Pruh je ustřižek papíru na poli období a pointu sází knižní písmo (docs/svety.md, část 2).
   const pruh = await h1.locator('.titulek-pruh__papir').evaluate((e) => ({ bg: getComputedStyle(e).backgroundColor, font: getComputedStyle(e).fontFamily }));
   expect(pruh.bg).toBe('rgb(246, 239, 226)');
   expect(pruh.font).toContain('Newsreader');
   await expect(page.locator('.osobnost__hlavicka .razitko-mista')).toContainText('Athény');
   await expect(page.locator('.osobnost__hlavicka .razitko-mista').getByRole('link')).toHaveText(/období 1/);
   const deska = page.locator('#deska-osoby');
-  // Obraz má ve dne své barvy, v noci je jen lehce ztlumený (docs/plany/svety.md).
+  // Obraz má ve dne své barvy, v noci je jen lehce ztlumený (docs/svety.md).
   const filtr = () => deska.locator('.deska__plocha').evaluate((e) => getComputedStyle(e).filter);
   await page.emulateMedia({ colorScheme: 'light' });
   expect(await filtr()).toBe('none');
