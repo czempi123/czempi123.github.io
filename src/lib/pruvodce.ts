@@ -19,18 +19,22 @@ export const UKAZKA = 2;
 
 export const PREDSTAVENI = [
   'Tržišti v Athénách se říkalo agora. Sókratés na něm zastavoval lidi a ptal se jich, co je odvaha a co spravedlnost.',
-  'Tahle Agora je interaktivní atlas filozofie pro střední školy. Potkáš v ní lidi, kteří se ptali na totéž co ty: jak žít, čemu věřit, co je správné. Zatím vede od Thaléta k Janu Husovi a další doby přibývají.',
+  'Jak žít, čemu věřit, co je správné: takové věci řeší v životě skoro každý, možná i ty. Tahle Agora je interaktivní atlas filozofie pro střední školy. Potkáš v ní lidi, kteří nad nimi přemýšleli dávno před námi, od Thaléta po Jana Husa. Další doby přibývají.',
 ];
 /** Tři lidé na polích svých dob vedle představení. */
 export const TVARE_DOB: { osoba: string; svet: 1 | 2 | 3 }[] = [{ osoba: 'sokrates', svet: 1 }, { osoba: 'epiktetos', svet: 2 }, { osoba: 'hildegarda', svet: 3 }];
-/** Co v Agoře je, jednou větou ke každé části. */
-export const CASTI: { nazev: string; text: string }[] = [
-  { nazev: 'Velké otázky', text: 'Jak mám žít? Je Bůh? Nejdřív odpovíš ty, potom filozofové. Často proti sobě.' },
-  { nazev: 'Cesty', text: 'Příběh asi na půl hodiny. Rozhoduješ se v něm a na konci víš, co si myslíš a proč.' },
-  { nazev: 'Lidé', text: 'Otrok, císař, řeholnice. Co zažili a na co kvůli tomu přišli.' },
-  { nazev: 'Mapa a čas', text: 'Posuneš rok a vidíš, kdo právě žije, kde a s kým se mohl potkat.' },
-  { nazev: 'Můj deník', text: 'Zůstává v něm, co odpovíš a napíšeš. Nikdo to neznámkuje.' },
-];
+/** Co v Agoře je: dílek mozaiky s jednou větou, obrázek k němu kreslí ostrov podle `id`. */
+export const CASTI = [
+  { id: 'otazky', nazev: 'Velké otázky', text: 'Nejdřív zkusíš odpovědět ty, potom filozofové. Často proti sobě.', href: '/otazky/' },
+  { id: 'lide', nazev: 'Lidé', text: 'Co zažili, s kým se přeli a na co přišli.', href: '/lide/' },
+  { id: 'cesty', nazev: 'Cesty', text: 'Příběh asi na půl hodiny, ve kterém se rozhoduješ ty.', href: '/cesta/kdy-mam-dobry-duvod-verit/' },
+  { id: 'mapa', nazev: 'Mapa a čas', text: 'Posuneš rok a vidíš, kdo právě žije a kde.', href: '/mapa/' },
+  { id: 'denik', nazev: 'Můj deník', text: 'Co odpovíš, zůstane jen tobě. Nikdo to neznámkuje.', href: '/denik/' },
+] as const;
+/** Otázky na proužcích v dílku Velké otázky (id v src/content/otazky). */
+export const OTAZKY_NA_DILKU = ['je-buh', 'jak-spolu-mame-zit', 'proc-nas-neco-dojima'];
+/** Místa vyznačená v dílku Mapa a čas (id v mista.yaml). */
+export const MISTA_NA_DILKU = ['rim', 'athenes', 'kartago'];
 
 export type Volba = 'uteku' | 'zustanu';
 export const VOLBY: Record<Volba, { text: string; odpoved: string }> = {

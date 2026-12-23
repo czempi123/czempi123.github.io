@@ -6,12 +6,13 @@
 import { getCollection } from 'astro:content';
 import Zakladni from '../layouts/Zakladni.astro';
 import Ostrov from '../components/ostrovy/PruvodceAtlasem.svelte';
-import { data, osoba, citatyPodleId } from '../lib/data';
+import { data, osoba, citatyPodleId, mistaPodleId } from '../lib/data';
 import { zivotOsoby } from '../lib/cas-mapy';
 import { adresaStranekOsob } from '../lib/stranky-osob';
 import { nezlomitelne } from '../lib/sazba.js';
-import { VYSTRIZKY, VYSTRIZKY_OSOB } from '../lib/svety';
-import { JINI, ROKY, TVARE_DOB } from '../lib/pruvodce';
+import { podklad, type Vyrez } from '../lib/mapa';
+import { SVETY, VYSTRIZKY, VYSTRIZKY_OSOB } from '../lib/svety';
+import { JINI, MISTA_NA_DILKU, OTAZKY_NA_DILKU, ROKY, TVARE_DOB } from '../lib/pruvodce';
 
 const adresa = await adresaStranekOsob();
 const PRVNI = 'kdy-mam-dobry-duvod-verit';
@@ -29,15 +30,27 @@ const jini = JINI.map((j) => {
   if (j.citat && !c) throw new Error(`Průvodce: chybí citát „${j.citat}“`);
   return { ...j, text: nezlomitelne(j.text), kdy: nezlomitelne(j.kdy), jmeno: osoba(j.osoba).jmeno, href: adresa(j.osoba)!, vystrizek: vystrizek(j.osoba)!, citat: c && nezlomitelne(c.cesky) };
 });
+// Dílky mozaiky Co tu najdeš: skutečné otázky, lidé, předmět první cesty a kus mapy Středomoří.
+const otazky = await getCollection('otazky');
+const vyrez: Vyrez = { sirka: 620, vyska: 240, stred: [18.6, 39.2], meritko: 1500, rovnobezky: [33, 43] };
+const p = podklad(vyrez);
+const amfora = SVETY[0].predmet;
+const dilky = {
+  otazky: OTAZKY_NA_DILKU.map((id) => nezlomitelne(otazky.find((o) => o.id === id)!.data.otazka)),
+  lide: [VYSTRIZKY['averroes-liber-de-herbis'], VYSTRIZKY['abelard-heloisa-ruze']],
+  cesta: amfora,
+  mapa: { sirka: vyrez.sirka, vyska: vyrez.vyska, pevnina: p.pevnina, mista: MISTA_NA_DILKU.map((id) => { const m = mistaPodleId.get(id)!; return { nazev: m.nazev, xy: p.bod(m.souradnice) }; }) },
+};
 // Každý obrázek nese licenci na stránce, kde je.
-const naStrance = new Set(lide.filter((o) => o.vystrizek).map((o) => osoba(o.id).obrazek));
+const naStrance = new Set(lide.filter((o) => o.vystrizek).map((o) => osoba(o.id).obrazek).concat(amfora.obrazek));
 const obrazky = data.zdroje.obrazky.filter((o) => naStrance.has(o.id));
 ---
 <Zakladni titulek="Jak to tu chodí" popis="Co je Agora, co v ní najdeš a jak funguje: představení a krátká ukázka pro toho, kdo je tu poprvé." svet={0} hledat={false}>
   <Ostrov
     client:load
     sokrates={vystrizek('sokrates')!}
-    tvareDob={TVARE_DOB.map((t) => ({ jmeno: osoba(t.osoba).jmeno, svet: t.svet, vystrizek: vystrizek(t.osoba)! }))}
+    tvareDob={TVARE_DOB.map((t) => ({ jmeno: osoba(t.osoba).jmeno.split(' ')[0], svet: t.svet, vystrizek: vystrizek(t.osoba)! }))}
+    {dilky}
     {jini}
     {lide}
     obdobi={data.obdobi.map((o) => ({ id: o.id, okno: o.okno }))}

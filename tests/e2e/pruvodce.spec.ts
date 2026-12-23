@@ -28,7 +28,7 @@ for (const [sirka, vyska] of [[390, 844], [1440, 900]] as const) {
       await kontrola(page, 'představení');
       await page.locator('.akce').getByRole('button', { name: 'Co tu najdeš' }).click();
       await expect(h1(page)).toHaveText('Co tu najdeš.');
-      await expect(page.locator('.casti dt')).toHaveText(['Velké otázky', 'Cesty', 'Lidé', 'Mapa a čas', 'Můj deník']);
+      await expect(page.locator('.casti b')).toHaveText(['Velké otázky', 'Lidé', 'Cesty', 'Mapa a čas', 'Můj deník']);
       await kontrola(page, 'co tu najdeš');
       await page.getByRole('button', { name: 'Ukázat na příkladu' }).click();
       await expect(h1(page)).toHaveText('Utečeš?');
@@ -120,4 +120,14 @@ test('klávesnice: od otázky přes lidi a rok; přeskočit vede rovnou na Kudy 
   await page.getByRole('slider', { name: 'Rok' }).focus();
   await page.keyboard.press('ArrowRight');
   await expect(h1(page)).toHaveText(/^398/);
+});
+
+test('dílky Co tu najdeš vedou do svých částí a po Zpět je student zase u mozaiky', async ({ page }) => {
+  await otevri(page, '#2');
+  const dilky = page.locator('.casti a');
+  for (const adresa of await dilky.evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).href))) expect((await page.request.get(adresa)).status(), adresa).toBe(200);
+  await dilky.filter({ hasText: 'Lidé' }).click();
+  await expect(page).toHaveURL(/\/lide\/$/);
+  await page.goBack();
+  await expect(h1(page)).toHaveText('Co tu najdeš.');
 });

@@ -12,6 +12,8 @@ Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `
 | --- | --- |
 | Průvodce je stránka `/pruvodce/`, ne okno přes web ani bubliny u tlačítek | Kdo přijde z odkazu od učitele rovnou na cestu, nesmí narazit na okno. Na stránku se dá vrátit a poslat ji třídě |
 | Nejdřív představení (co je Agora, co tu najdeš), potom ukázka na jednom příběhu: čtyři zastavení a na každém si student něco vyzkouší | Autor po první verzi: začít představením projektu, ukázka až po něm. Ukázka pak předvede, jak atlas funguje: nejdřív student, potom filozof |
+| Co tu najdeš je mozaika pěti dílků, každý s kouskem toho, co v té části je, a každý na ni vede. Barvu doby nese jen dílek s věcí z té doby | Autor chtěl místo seznamu obraz; pravidlo 1 světů dob platí i tady |
+| Texty netvrdí, na co se čtenář ptá ani co si myslí („řeší skoro každý, možná i ty“) | Autor 23. 12. 2026: jsou to věci, které v životě řeší každý, a návštěvník možná taky |
 | Domů nabízí „Jsem tu poprvé“ jen tomu, kdo průvodce neotevřel a nemá nic v deníku; v patě je „Jak to tu chodí“ pořád | Vracejícímu se studentovi nabídka překáží |
 | Odpověď z průvodce se opravdu zapíše do deníku (kapitola Napříč obdobími) | Zastavení Můj deník ukazuje skutečný deník, ne ukázku |
 

@@ -1,6 +1,6 @@
 <script lang="ts">
   // Průvodce atlasem (/pruvodce/): nejdřív představení, potom ukázka, ve které si student všechno vyzkouší.
-  // 1 Agora (co to je a pro koho), 2 Co tu najdeš (pět částí). Ukázka: 3 Otázka (odpoví dřív než Sókratés), 4 Lidé a doby
+  // 1 Agora (co to je a pro koho), 2 Co tu najdeš (mozaika pěti částí, každá vede na svou stránku). Ukázka: 3 Otázka (odpoví dřív než Sókratés), 4 Lidé a doby
   // (přepíná tři lidi a s nimi barvu stránky), 5 Mapa a čas (posouvá rok a vidí, kdo žije), 6 Můj deník (jeho odpověď už
   // v něm leží). 7 Kudy dál. Texty: src/lib/pruvodce.ts.
   // Použití: src/pages/pruvodce.astro. Ukládá odpověď do deníku (ID_ZAPISU) a příznak KLIC_PRUVODCE.
@@ -19,12 +19,13 @@
   interface Props {
     sokrates: Vystrizek;
     tvareDob: { jmeno: string; svet: 1 | 2 | 3; vystrizek: Vystrizek }[];
+    dilky: { otazky: string[]; lide: Vystrizek[]; cesta: Vystrizek; mapa: { sirka: number; vyska: number; pevnina: string; mista: { nazev: string; xy: [number, number] }[] } };
     jini: { osoba: string; jmeno: string; svet: 1 | 2 | 3; titul: string; kdy: string; text: string; citat?: string; href: string; vystrizek: Vystrizek }[];
     lide: { id: string; jmeno: string; od: number; do: number; href: string; vystrizek?: Vystrizek }[];
     obdobi: { id: number; okno: { od: number; do: number } }[];
     cesta: { href: string; nazev: string; minut?: number };
   }
-  let { sokrates, tvareDob, jini, lide, obdobi, cesta }: Props = $props();
+  let { sokrates, tvareDob, dilky, jini, lide, obdobi, cesta }: Props = $props();
 
   let krok = $state(0);
   let volba = $state<Volba | null>(null);
@@ -125,11 +126,29 @@
         <p class="nad">Pět částí Agory</p>
         <h1 bind:this={nadpis} tabindex="-1">Co tu najdeš.</h1>
       </div>
-      <dl class="casti">
-        {#each CASTI as c (c.nazev)}<div><dt>{c.nazev}</dt><dd>{nezlomitelne(c.text)}</dd></div>{/each}
-      </dl>
+      <ul class="casti">
+        {#each CASTI as c (c.id)}
+          <li class="dilek dilek--{c.id}" class:svet-1={c.id === 'cesty'} class:svet-2={c.id === 'mapa'} class:svet-3={c.id === 'lide'} class:svet-tvuj={c.id === 'denik'}>
+            <a href={c.href}><b>{c.nazev}</b><span>{nezlomitelne(c.text)}</span></a>
+            <div class="vyjev" aria-hidden="true">
+              {#if c.id === 'otazky'}
+                {#each dilky.otazky as o (o)}<p class="prouzek">{o}</p>{/each}
+              {:else if c.id === 'lide'}
+                {#each dilky.lide as v (v.soubor)}{@render obraz(v, '')}{/each}
+              {:else if c.id === 'cesty'}
+                <svg viewBox="0 0 300 90" class="kroky"><path d="M8 74C60 74 60 22 112 22S168 62 216 62 262 30 292 16" />{#each [[8, 74], [60, 48], [112, 22], [166, 45], [216, 62]] as [x, y], i (x)}<circle cx={x} cy={y} r={i < 2 ? 8 : 6} class:hotovy={i < 2} />{/each}</svg>
+                {@render obraz(dilky.cesta, '')}
+              {:else if c.id === 'mapa'}
+                <svg viewBox="0 0 {dilky.mapa.sirka} {dilky.mapa.vyska}" preserveAspectRatio="xMidYMid slice"><path d={dilky.mapa.pevnina} />{#each dilky.mapa.mista as m (m.nazev)}<circle cx={m.xy[0]} cy={m.xy[1]} r="7" /><text x={m.xy[0] + 13} y={m.xy[1] + 6}>{m.nazev}</text>{/each}</svg>
+              {:else}
+                <p class="listek ruka-studenta">Možná jo.<br />Ale proč?</p>
+              {/if}
+            </div>
+          </li>
+        {/each}
+      </ul>
       <div class="text text--dal">
-        <p class="vypraveni">{nezlomitelne('Nejlíp to poznáš na příkladu. Čeká tě jedna noc ve vězení a jedno rozhodnutí.')}</p>
+        <p class="vypraveni">{nezlomitelne('Nejlíp je to vidět na příkladu. Čeká tě jedna noc ve vězení a jedno rozhodnutí.')}</p>
         <div class="akce">{@render dal('Ukázat na příkladu')}{@render preskoc()}</div>
       </div>
     {:else if krok === UKAZKA}
@@ -197,8 +216,8 @@
         <p class="nad">Zůstává v tomhle prohlížeči</p>
         <h1 bind:this={nadpis} tabindex="-1">Tvůj deník.</h1>
         <p class="vypraveni">{volba
-          ? nezlomitelne('Tvoje první odpověď už v něm leží. Přibudou k ní další a časem uvidíš, v čem sis změnil názor.')
-          : nezlomitelne('Ukládá se do něj, co v atlasu odpovíš a napíšeš. Časem uvidíš, v čem sis změnil názor.')}</p>
+          ? nezlomitelne('Tvoje první odpověď už v něm leží. Přibudou k ní další a časem se můžeš podívat, jestli pořád platí.')
+          : nezlomitelne('Ukládá se do něj, co v atlasu odpovíš a napíšeš. Časem se můžeš podívat, jestli to pořád platí.')}</p>
         {@render pravidlo(3)}
         <div class="akce">{@render dal('Kudy dál')}<a class="tl tl--obrys" href="/denik/">Otevřít deník</a></div>
       </div>
@@ -217,13 +236,13 @@
       </div>
     {:else}
       <div class="text">
-        <p class="nad">To je všechno, co potřebuješ vědět</p>
+        <p class="nad">Průvodce tady končí</p>
         <h1 bind:this={nadpis} tabindex="-1">Kudy dál?</h1>
         <p class="vypraveni">{nezlomitelne('Pořadí je na tobě. K průvodci se vrátíš odkazem Jak to tu chodí dole na každé stránce.')}</p>
       </div>
       <ul class="smery">
         <li><a class="smer smer--hlavni" href={cesta.href}><b>Vydat se na první cestu</b><span>{cesta.nazev}{#if cesta.minut}{' '}Asi {cesta.minut}&nbsp;minut.{/if}</span></a></li>
-        <li><a class="smer" href="/otazky/"><b>Vybrat si otázku</b><span>Deset velkých otázek. Začni tou, která tě pálí.</span></a></li>
+        <li><a class="smer" href="/otazky/"><b>Vybrat si otázku</b><span>Deset velkých otázek. Začni tou, která tě zaujme.</span></a></li>
         <li><a class="smer" href="/lide/"><b>Potkat filozofa</b><span>Jejich životy, přátelství a spory.</span></a></li>
         <li><a class="smer" href="/mapa/"><b>Rozložit mapu</b><span>Kdo žil kdy, kde a s kým.</span></a></li>
         <li class="ucitel"><a href="/hodina/nova/">Učím a chci připravit hodinu</a></li>
@@ -331,11 +350,36 @@
   .doby .z-doby { position: absolute; bottom: 0; left: 50%; width: auto; max-width: none; height: min(52svh, 520px); translate: -50% 0; filter: drop-shadow(0 2px 1px rgb(0 0 0 / .22)) drop-shadow(0 12px 14px rgb(0 0 0 / .26)); }
   .doby span { position: absolute; top: var(--s-5); left: 0; right: 0; padding-inline: 6px; color: var(--na); font: 600 var(--fs-ovladani) / 1.3 var(--font-sans); text-align: center; }
 
-  .casti { position: relative; z-index: 2; margin: 0; padding-block: var(--s-5); }
-  .casti div { padding-block: var(--s-3); border-top: 1.5px solid var(--ink); }
-  .casti div:last-child { border-bottom: 1.5px solid var(--ink); }
-  .casti dt { font-size: clamp(24px, 2.2vw, 32px); font-weight: 500; line-height: 1.15; }
-  .casti dd { margin: 4px 0 0; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.42; color: var(--ink-2); text-wrap: pretty; }
+  /* Co tu najdeš: mozaika kusů papíru, na každém kousek toho, co v té části je. Barvu doby nese jen dílek s věcí z té doby. */
+  .casti { position: relative; z-index: 2; display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .dilek { --pozadi: var(--zrno-pole) var(--pole); position: relative; isolation: isolate; min-width: 0; min-height: 210px; overflow: hidden; background: var(--pozadi); color: var(--na); clip-path: var(--strih-1); }
+  .dilek:nth-child(even) { clip-path: var(--strih-2); }
+  .dilek--otazky { --pozadi: var(--zrno) var(--list); --na: var(--ink); }
+  .dilek a { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 6px; height: 100%; padding: var(--s-4); color: inherit; text-decoration: none; }
+  .dilek b { font-size: clamp(28px, 2.5vw, 38px); font-weight: 500; letter-spacing: -.02em; line-height: 1; }
+  .dilek span { max-width: 19rem; font-size: 17px; line-height: 1.35; text-wrap: pretty; }
+  .dilek a:focus-visible { outline: 3px solid var(--na); outline-offset: -8px; }
+  .vyjev { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .vyjev :global(img) { position: absolute; bottom: 0; width: auto; max-width: none; filter: drop-shadow(0 2px 1px rgb(0 0 0 / .22)) drop-shadow(0 10px 12px rgb(0 0 0 / .26)); }
+  .vyjev p { margin: 0; }
+  .prouzek { position: absolute; padding: 6px 14px 8px; background: var(--ink); color: var(--papir); clip-path: var(--strih-2); font-size: clamp(22px, 2.2vw, 34px); font-weight: 500; line-height: 1.15; white-space: nowrap; }
+  .prouzek:nth-child(1) { right: 6%; bottom: 40%; rotate: calc(3deg * var(--natoceni)); }
+  .prouzek:nth-child(2) { left: 5%; bottom: 23%; rotate: calc(-2.5deg * var(--natoceni)); }
+  .prouzek:nth-child(3) { right: 5%; bottom: 6%; rotate: calc(1.5deg * var(--natoceni)); }
+  .dilek--lide .vyjev { display: flex; align-items: flex-end; justify-content: flex-end; padding-right: 3%; }
+  .dilek--lide .vyjev :global(img) { position: static; height: 66%; }
+  .dilek--lide .vyjev :global(img:first-child) { height: 56%; margin-right: -14px; }
+  .dilek--cesty .vyjev :global(img) { right: 3%; bottom: -14%; height: 70%; }
+  .kroky { position: absolute; left: var(--s-4); bottom: var(--s-4); width: 46%; overflow: visible; fill: var(--pole); stroke: var(--na); stroke-width: 3; }
+  .kroky path { fill: none; stroke-dasharray: 2 8; stroke-linecap: round; }
+  .kroky .hotovy { fill: var(--na); }
+  /* Mapa začíná až pod textem, aby se pobřeží a jména měst nepotkala s písmem. */
+  .dilek--mapa svg { position: absolute; inset: 92px 0 0; width: 100%; height: calc(100% - 92px); border-top: 1.5px solid color-mix(in srgb, var(--na) 55%, var(--pole)); }
+  .dilek--mapa path { fill: color-mix(in srgb, var(--na) 17%, var(--pole)); stroke: color-mix(in srgb, var(--na) 55%, var(--pole)); stroke-width: 1.2; }
+  .dilek--mapa circle { fill: var(--na); }
+  .dilek--mapa text { fill: var(--na); font: 600 19px var(--font-sans); }
+  .vyjev .listek { position: absolute; right: 7%; bottom: -4%; width: 72%; height: 56%; padding: 14px 12px 0 44px; background: var(--vystr) repeating-linear-gradient(transparent 0 33px, rgb(40 60 120 / .2) 33px 34px); color: #1F3F9A; clip-path: var(--strih-1); font-size: 27px; line-height: 34px; white-space: nowrap; rotate: calc(-4deg * var(--natoceni)); }
+  @media (hover: hover) { .dilek:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; } }
 
   /* Zastavení: pás s tečkami jako osa dob na Domů. */
   .zastaveni { position: relative; z-index: 3; padding-top: var(--s-2); background: var(--pas, var(--ink)); color: var(--napas, var(--papir)); }
@@ -363,17 +407,32 @@
     .text { max-width: 56%; }
     .scena:has(.doby) .text { max-width: 52%; }
     .scena:has(.doby) h1 { font-size: clamp(56px, min(7.4vw, 19svh), 124px); }
-    .scena:has(.stranka-deniku, .smery, .casti) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-7); }
-    .scena:has(.stranka-deniku, .smery, .casti) .text { max-width: none; }
-    .scena:has(.stranka-deniku, .smery, .casti) h1 { font-size: clamp(56px, min(8vw, 20svh), 128px); }
+    .scena:has(.stranka-deniku, .smery) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-7); }
+    .scena:has(.stranka-deniku, .smery) .text { max-width: none; }
+    .scena:has(.stranka-deniku, .smery) h1 { font-size: clamp(56px, min(8vw, 20svh), 128px); }
     .smery { grid-template-columns: 1fr 1fr; }
-    /* Nadpis a tlačítko vlevo nad sebou, seznam vedle; na telefonu seznam mezi nimi. */
-    .casti { grid-area: 1 / 2 / span 2; }
-    .scena:has(.casti) { row-gap: 0; }
-    .scena:has(.casti) .text { align-self: end; padding-bottom: 0; }
-    .scena:has(.casti) .text--dal { grid-area: 2 / 1; align-self: start; padding-top: 0; }
-    .smer { min-height: 190px; }
-    .ucitel { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1100px) {
+    /* Mozaika přes celou scénu: nadpis s tlačítkem je její první dílek. */
+    .scena:has(.casti) { grid-template: minmax(260px, 1fr) minmax(260px, 1fr) / repeat(12, minmax(0, 1fr)); gap: 8px; padding-block: var(--s-3) var(--s-4); }
+    .casti { display: contents; }
+    .dilek { min-height: 0; height: 100%; }
+    .dilek--cesty span { max-width: 14rem; }
+    .dilek--cesty .vyjev :global(img) { height: 84%; }
+    .dilek--otazky { grid-area: 1 / 6 / auto / span 4; }
+    .dilek--lide { grid-area: 1 / 10 / auto / span 3; }
+    .dilek--cesty { grid-area: 2 / 1 / auto / span 4; }
+    .dilek--mapa { grid-area: 2 / 5 / auto / span 5; }
+    .dilek--denik { grid-area: 2 / 10 / auto / span 3; }
+    .scena:has(.casti) .text { grid-area: 1 / 1 / auto / span 5; align-self: start; max-width: none; padding: var(--s-3) var(--s-4) 0 0; }
+    .scena:has(.casti) .text--dal { align-self: end; padding: 0 var(--s-4) var(--s-4) 0; }
+    .scena:has(.casti) h1 { font-size: clamp(48px, min(6.4vw, 15svh), 96px); }
+  }
+  @media (min-width: 600px) and (max-width: 1099px) {
+    .casti { grid-template-columns: 1fr 1fr; }
+    .dilek { min-height: 260px; }
+    .dilek--otazky { grid-column: 1 / -1; }
+    .scena:has(.casti) .text { max-width: none; }
   }
   /* Telefon: člověk nahoře vpravo za nadpisem, text dole; pás jen tečky s názvem zvoleného zastavení. */
   @media (max-width: 899px) {
@@ -391,12 +450,11 @@
     .zijici { min-height: 200px; }
     .zijici :is(a, .dalsi) { min-height: var(--dotyk); }
     .stranka-deniku { margin-top: 0; padding: var(--s-5) var(--s-4) var(--s-4) 48px; }
-    .scena:has(.doby) { grid-template-rows: 30svh 1fr; }
+    .scena:has(.doby) { grid-template-rows: 25svh 1fr; }
     .scena:has(.doby) h1 { font-size: clamp(44px, 14vw, 100px); }
     .doby { position: relative; order: -1; inset: auto; width: auto; height: 100%; margin-inline: calc(50% - 50vw); overflow: hidden; }
-    .doby .z-doby { height: 24svh; }
+    .doby .z-doby { height: 20svh; }
     .doby span { top: var(--s-2); font-size: var(--fs-maly); }
-    .casti { padding-block: 0; }
     .text--dal { padding-top: 0; }
     .smery { padding-top: 0; }
     ol { grid-template-columns: repeat(7, auto); justify-content: space-between; }
