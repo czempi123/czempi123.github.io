@@ -35,6 +35,9 @@
   let koren: HTMLElement;
   let nadpis = $state<HTMLElement>();
 
+  // Rozvržení scény podle zastavení (třída scena--…).
+  const ROZVRZENI = ['doby', 'casti', 'postava', 'postava', 'tvare', 'denik', 'smery'];
+  const PRIBEH = nezlomitelne('Představ si athénské vězení roku 399 př. n. l. Soud tě poslal na smrt, i když podle tebe jsi nic špatného neudělal. Přátelé mají připravené peníze, loď a úkryt. Stačí dnes v noci vyjít ze dveří.');
   const jiny = $derived(jini[kdo]);
   // Napřed lidé s výstřižkem: jejich tváře stojí vedle.
   const zijici = $derived(lide.filter((o) => rok >= o.od && rok <= o.do).sort((a, b) => Number(!!b.vystrizek) - Number(!!a.vystrizek)));
@@ -74,17 +77,15 @@
     krok = zastaveniZKotvy(location.hash);
   });
 
+  const cely = (j: Props['jini'][number]) => (j.citat ? `${j.text} „${j.citat}“` : j.text);
   function uloz() {
     if (!volba) return;
     ulozStavBloku(ID_ZAPISU, { volba, duvod });
     ulozZapis({ id: ID_ZAPISU, otazka: OTAZKA_ZAPISU, odpoved: textZapisu(volba, duvod), odkaz: ADRESA, druh: 'volba' });
   }
-  async function odpovez(v: Volba) {
+  function odpovez(v: Volba) {
     volba = v;
     uloz();
-    // Na telefonu by odpověď a další krok zůstaly pod spodní lištou.
-    await tick();
-    koren.querySelector('.akce--dal')?.scrollIntoView({ block: 'nearest' });
   }
   async function jdi(i: number) {
     krok = i;
@@ -105,12 +106,16 @@
 {#snippet preskoc()}
   <button class="preskoc" type="button" onclick={() => jdi(ZASTAVENI.length - 1)}>Přeskočit průvodce</button>
 {/snippet}
+<!-- Text, který se kliknutím mění, drží výšku nejdelší podoby: obrazovka pod ním neposkočí. -->
+{#snippet mira(texty: string[])}
+  {#each texty as t (t)}<p class="vypraveni mira" aria-hidden="true">{t}</p>{/each}
+{/snippet}
 {#snippet pravidlo(i: number)}
   <p class="pravidlo"><span>{PRAVIDLA[i]}</span></p>
 {/snippet}
 
 <section class="pruvodce" class:pruvodce--list={svet === '0'} aria-label="Průvodce atlasem" bind:this={koren}>
-  <div class="scena stranka">
+  <div class="scena stranka scena--{ROZVRZENI[krok]}">
     {#if krok === 0}
       <div class="text">
         <p class="nad">Jak to tu chodí · asi tři minuty</p>
@@ -155,20 +160,17 @@
       <div class="text">
         <p class="nad">Ukázka: odpověz dřív než Sókratés</p>
         <h1 bind:this={nadpis} tabindex="-1">Utečeš?</h1>
-        <p class="vypraveni">{nezlomitelne('Představ si athénské vězení roku 399 př. n. l. Soud tě poslal na smrt, i když podle tebe jsi nic špatného neudělal. Přátelé mají připravené peníze, loď a úkryt. Stačí dnes v noci vyjít ze dveří.')}</p>
+        <div class="stoh" aria-live="polite">
+          {@render mira([PRIBEH])}
+          <p class="vypraveni">{volba ? nezlomitelne(VOLBY[volba].odpoved) : PRIBEH}</p>
+        </div>
         <div class="akce" role="group" aria-label="Tvoje odpověď">
           {#each Object.entries(VOLBY) as [id, v] (id)}
             <button class="tl tl--volba" type="button" aria-pressed={volba === id} onclick={() => odpovez(id as Volba)}>{v.text}</button>
           {/each}
-          {#if !volba}{@render preskoc()}{/if}
         </div>
-        <div aria-live="polite">
-          {#if volba}
-            <p class="vypraveni odpoved">{nezlomitelne(VOLBY[volba].odpoved)}</p>
-            {@render pravidlo(0)}
-          {/if}
-        </div>
-        {#if volba}<div class="akce akce--dal">{@render dal('Co udělali jiní')}{@render preskoc()}</div>{/if}
+        {#if volba}{@render pravidlo(0)}{/if}
+        <div class="akce">{#if volba}{@render dal('Co udělali jiní')}{/if}{@render preskoc()}</div>
       </div>
       {@render obraz(sokrates, 'postava')}
     {:else if krok === 3}
@@ -182,11 +184,13 @@
         <div aria-live="polite">
           <h1 bind:this={nadpis} tabindex="-1">{jiny.titul}</h1>
           <p class="kdy">{jiny.jmeno} · {jiny.kdy}</p>
-          <p class="vypraveni">{jiny.text}{#if jiny.citat}{' '}„{jiny.citat}“{/if}</p>
+          <div class="stoh">
+            {@render mira(jini.map(cely))}
+            <p class="vypraveni">{cely(jiny)}</p>
+          </div>
         </div>
-        <a class="tl tl--obrys pribeh" href={jiny.href}>Celý příběh<span class="vizualne-skryte">: {jiny.jmeno}</span></a>
         {@render pravidlo(1)}
-        <div class="akce">{@render dal('Kdo žil kdy')}{@render preskoc()}</div>
+        <div class="akce">{@render dal('Kdo žil kdy')}<a class="tl tl--obrys" href={jiny.href}>Celý příběh<span class="vizualne-skryte">: {jiny.jmeno}</span></a>{@render preskoc()}</div>
       </div>
       {#key jiny.osoba}{@render obraz(jiny.vystrizek, `postava postava--${jiny.osoba}`)}{/key}
     {:else if krok === 4}
@@ -206,7 +210,7 @@
           {/if}
         </div>
         {@render pravidlo(2)}
-        <div class="akce">{@render dal('Kam se ukládá, co napíšu')}<a class="tl tl--obrys" href={`/mapa/?rok=${rok}`}>Otevřít mapu v tomhle roce</a>{@render preskoc()}</div>
+        <div class="akce">{@render dal('Kam se ukládá, co napíšu')}<a class="tl tl--obrys" href={`/mapa/?rok=${rok}`}>Otevřít mapu<span class="vizualne-skryte"> v tomhle roce</span></a>{@render preskoc()}</div>
       </div>
       <div class="tvare" aria-hidden="true">
         {#each tvare as o (o.id)}{@render obraz(o.vystrizek!, 'tvar')}{/each}
@@ -262,20 +266,25 @@
 <style>
   .pruvodce {
     position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-rows: 1fr auto;
-    min-height: max(560px, calc(100svh - var(--hlavicka))); background: var(--zrno-pole) var(--pole); color: var(--na);
+    min-height: max(460px, calc(100svh - var(--hlavicka)));
+    /* Mezera mezi řádky a velikost písma se řídí i výškou okna: každá obrazovka se na počítači od 600 px výšky vejde celá. */
+    --m: clamp(10px, 2.2svh, 24px); --pismo: clamp(17px, min(1.6vw, 2.8svh), 23px); background: var(--zrno-pole) var(--pole); color: var(--na);
   }
   .pruvodce--list { background-image: var(--zrno); }
+  /* Bez přechodu: pravidlo omezeného pohybu v global.css dává všemu přechod 0,01 ms a odsazení předchozí scény by na snímek zůstalo. */
+  .scena, .text, h1, .stoh, .akce { transition-property: none; }
   .scena { position: relative; display: grid; align-items: center; width: 100%; }
-  .text { position: relative; z-index: 2; min-width: 0; padding-block: var(--s-5); }
+  .text { position: relative; z-index: 2; min-width: 0; padding-block: var(--m); }
   .text p { margin: 0; }
   .nad, .kdy { font: 600 var(--fs-maly) / 1.4 var(--font-sans); color: var(--na2); }
-  h1 { width: max-content; max-width: 100%; margin: .14em 0 0 -.03em; font-size: clamp(56px, min(10.5vw, 22svh), 168px); line-height: .92; letter-spacing: -.035em; color: var(--na); outline: none; }
+  h1 { width: max-content; max-width: 100%; margin: .14em 0 0 -.03em; font-size: clamp(56px, min(10vw, 15svh), 160px); line-height: .92; letter-spacing: -.035em; color: var(--na); outline: none; }
   .kdo + div h1 { margin-top: .2em; }
-  h1.rok { font-size: clamp(46px, min(8vw, 17svh), 124px); font-variant-numeric: lining-nums tabular-nums; }
-  .text .vypraveni { max-width: 34rem; margin-top: var(--s-4); font-size: clamp(18px, 1.5vw, 22px); line-height: 1.42; text-wrap: pretty; }
-  .text .odpoved { font-weight: 550; }
-  .akce--dal { scroll-margin-block: var(--hlavicka) calc(var(--spodni-lista) + var(--s-4)); }
-  .akce { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-4); }
+  h1.rok { font-size: clamp(46px, min(8vw, 14svh), 124px); font-variant-numeric: lining-nums tabular-nums; }
+  .text .vypraveni { max-width: 36rem; margin-top: var(--m); font-size: var(--pismo); line-height: 1.4; text-wrap: pretty; }
+  .stoh { display: grid; align-items: start; }
+  .stoh > * { grid-area: 1 / 1; }
+  .mira { visibility: hidden; }
+  .akce { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); min-height: 52px; margin-top: var(--m); }
 
   .tl {
     display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 52px; padding: 0 24px; border: 0; border-radius: 0;
@@ -289,23 +298,24 @@
   .preskoc { min-height: var(--dotyk); padding: 0 var(--s-2); border: 0; background: none; color: var(--na); font: 500 var(--fs-maly) / 1.3 var(--font-sans); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
   .pruvodce :is(a, .tl, .preskoc):focus-visible { outline: 3px solid var(--na); outline-offset: 3px; }
 
-  /* Pravidlo atlasu: proužek papíru přilepený na poli, jeden na každém zastavení. */
-  .text .pravidlo { margin-top: var(--s-5); rotate: calc(-1.4deg * var(--natoceni)); transform-origin: 0 50%; }
+  /* Pravidlo atlasu: proužek papíru přilepený přes výstřižek, jeden na každém zastavení. Leží mimo tok textu. */
+  .text .pravidlo { position: absolute; z-index: 3; right: var(--s-6); bottom: var(--s-5); rotate: calc(-1.4deg * var(--natoceni)); filter: drop-shadow(0 6px 10px rgb(0 0 0 / .3)); }
+  .scena--denik .text .pravidlo { position: static; margin-top: var(--m); filter: none; }
   .pravidlo span { display: inline-block; padding: 9px 18px 11px; background: var(--vystr); color: var(--na-vystr); clip-path: var(--strih-2); font-size: clamp(20px, 2vw, 28px); font-weight: 500; line-height: 1.2; }
 
-  .postava { position: absolute; z-index: 1; right: var(--s-6); bottom: -4svh; width: auto; max-width: 44%; height: min(80svh, 820px); object-fit: contain; object-position: 100% 100%; pointer-events: none; filter: drop-shadow(0 2px 1px rgb(0 0 0 / .22)) drop-shadow(0 14px 16px rgb(0 0 0 / .26)); }
+  .postava { position: absolute; z-index: 1; right: var(--s-6); bottom: -4svh; width: auto; max-width: 44%; height: min(100%, 820px); object-fit: contain; object-position: 100% 100%; pointer-events: none; filter: drop-shadow(0 2px 1px rgb(0 0 0 / .22)) drop-shadow(0 14px 16px rgb(0 0 0 / .26)); }
 
-  .kdo { display: flex; flex-wrap: wrap; gap: var(--s-2); min-width: 0; margin: 0 0 var(--s-4); padding: 0; border: 0; }
-  .kdo legend { margin-bottom: var(--s-2); padding: 0; }
+  .kdo { display: flex; flex-wrap: wrap; gap: var(--s-2); min-width: 0; margin: 0 0 var(--m); padding: 0; border: 0; }
+  .kdo legend { margin-bottom: 6px; padding: 0; }
   .kdo label { position: relative; }
   .kdo input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .kdo span { display: flex; align-items: center; min-height: var(--dotyk); padding: 0 16px; box-shadow: inset 0 0 0 1.5px var(--na); font: 600 var(--fs-ovladani) / 1.2 var(--font-sans); }
   .kdo :checked + span { background: var(--kus); box-shadow: none; color: var(--nakus); }
   .kdo :focus-visible + span { outline: 3px solid var(--na); outline-offset: 3px; }
-  .text .kdy { margin-top: var(--s-3); }
-  .pribeh { min-height: var(--dotyk); margin-top: var(--s-4); padding: 0 16px; box-shadow: inset 0 0 0 1.5px var(--na); font-size: var(--fs-ovladani); }
+  .text .kdy { margin-top: calc(var(--m) * .7); }
+  .text .kdy + .stoh .vypraveni { margin-top: calc(var(--m) * .5); }
 
-  .posuvnik { display: block; max-width: 36rem; margin-top: var(--s-4); }
+  .posuvnik { display: block; max-width: 36rem; margin-top: calc(var(--m) * .6); }
   .posuvnik input { display: block; width: 100%; height: 44px; margin: 0; background: transparent; appearance: none; cursor: ew-resize; }
   .posuvnik input::-webkit-slider-runnable-track { height: 3px; background: var(--na); }
   .posuvnik input::-moz-range-track { height: 3px; background: var(--na); }
@@ -324,7 +334,7 @@
   .dalsi { display: flex; align-items: center; min-height: 36px; padding: 0 6px; font: 500 var(--fs-maly) / 1.2 var(--font-sans); color: var(--na2); }
 
   /* List deníku: neutrální papír na inkoustovém poli, odpověď studentovým perem. */
-  .stranka-deniku { position: relative; z-index: 2; min-width: 0; margin-block: var(--s-5); padding: var(--s-6) var(--s-6) var(--s-5) calc(var(--s-6) + 28px); background: var(--list) linear-gradient(90deg, transparent 33px, color-mix(in srgb, var(--cervena-tuzka) 45%, transparent) 33px 34.5px, transparent 34.5px); color: var(--ink); clip-path: var(--strih-1); rotate: calc(1.2deg * var(--natoceni)); }
+  .stranka-deniku { position: relative; z-index: 2; min-width: 0; margin-block: var(--m); padding: clamp(20px, 4svh, 48px) var(--s-6) var(--m) calc(var(--s-6) + 28px); background: var(--list) linear-gradient(90deg, transparent 33px, color-mix(in srgb, var(--cervena-tuzka) 45%, transparent) 33px 34.5px, transparent 34.5px); color: var(--ink); clip-path: var(--strih-1); rotate: calc(1.2deg * var(--natoceni)); }
   .stranka-deniku p { margin: 0; }
   .otazka { font-size: var(--fs-titulek); line-height: 1.25; }
   .stranka-deniku .zapis { margin-top: var(--s-3); color: var(--pero); font-size: clamp(30px, 3vw, 42px); line-height: 1.3; }
@@ -336,7 +346,7 @@
   .stranka-deniku .tl { background: var(--ink); color: var(--na-inkoustu); }
   .stranka-deniku .tl:focus-visible { outline-color: var(--ink); }
 
-  .smery { position: relative; z-index: 2; display: grid; gap: var(--s-3); margin: 0; padding: var(--s-5) 0; list-style: none; }
+  .smery { position: relative; z-index: 2; display: grid; gap: var(--s-3); margin: 0; padding: var(--m) 0; list-style: none; }
   .smer { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; padding: 18px 20px; background: var(--list); box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); text-decoration: none; transition: translate 250ms cubic-bezier(.22, 1, .36, 1); }
   .smer b { font-size: clamp(22px, 2vw, 28px); font-weight: 500; line-height: 1.12; }
   .smer span { font: 500 var(--fs-maly) / 1.4 var(--font-sans); }
@@ -362,7 +372,7 @@
   .vyjev { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
   .vyjev :global(img) { position: absolute; bottom: 0; width: auto; max-width: none; filter: drop-shadow(0 2px 1px rgb(0 0 0 / .22)) drop-shadow(0 10px 12px rgb(0 0 0 / .26)); }
   .vyjev p { margin: 0; }
-  .prouzek { position: absolute; padding: 6px 14px 8px; background: var(--ink); color: var(--papir); clip-path: var(--strih-2); font-size: clamp(22px, 2.2vw, 34px); font-weight: 500; line-height: 1.15; white-space: nowrap; }
+  .prouzek { position: absolute; padding: 6px 14px 8px; background: var(--ink); color: var(--papir); clip-path: var(--strih-2); font-size: clamp(22px, min(2.2vw, 3.8svh), 34px); font-weight: 500; line-height: 1.15; white-space: nowrap; }
   .prouzek:nth-child(1) { right: 6%; bottom: 40%; rotate: calc(3deg * var(--natoceni)); }
   .prouzek:nth-child(2) { left: 5%; bottom: 23%; rotate: calc(-2.5deg * var(--natoceni)); }
   .prouzek:nth-child(3) { right: 5%; bottom: 6%; rotate: calc(1.5deg * var(--natoceni)); }
@@ -374,7 +384,7 @@
   .kroky path { fill: none; stroke-dasharray: 2 8; stroke-linecap: round; }
   .kroky .hotovy { fill: var(--na); }
   /* Mapa začíná až pod textem, aby se pobřeží a jména měst nepotkala s písmem. */
-  .dilek--mapa svg { position: absolute; inset: 92px 0 0; width: 100%; height: calc(100% - 92px); border-top: 1.5px solid color-mix(in srgb, var(--na) 55%, var(--pole)); }
+  .dilek--mapa svg { position: absolute; inset: 84px 0 0; width: 100%; height: calc(100% - 84px); border-top: 1.5px solid color-mix(in srgb, var(--na) 55%, var(--pole)); }
   .dilek--mapa path { fill: color-mix(in srgb, var(--na) 17%, var(--pole)); stroke: color-mix(in srgb, var(--na) 55%, var(--pole)); stroke-width: 1.2; }
   .dilek--mapa circle { fill: var(--na); }
   .dilek--mapa text { fill: var(--na); font: 600 19px var(--font-sans); }
@@ -405,16 +415,19 @@
 
   @media (min-width: 900px) {
     .text { max-width: 56%; }
-    .scena:has(.doby) .text { max-width: 52%; }
-    .scena:has(.doby) h1 { font-size: clamp(56px, min(7.4vw, 19svh), 124px); }
-    .scena:has(.stranka-deniku, .smery) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-7); }
-    .scena:has(.stranka-deniku, .smery) .text { max-width: none; }
-    .scena:has(.stranka-deniku, .smery) h1 { font-size: clamp(56px, min(8vw, 20svh), 128px); }
+    .scena:is(.scena--postava, .scena--tvare) .text { position: static; }
+    .scena--doby .text { max-width: 52%; }
+    .scena--doby h1 { font-size: clamp(56px, min(7.4vw, 15svh), 124px); }
+    .scena:is(.scena--denik, .scena--smery) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-7); }
+    .scena:is(.scena--denik, .scena--smery) .text { max-width: none; }
+    .scena:is(.scena--denik, .scena--smery) h1 { font-size: clamp(56px, min(8vw, 15svh), 128px); }
     .smery { grid-template-columns: 1fr 1fr; }
+    .smer { min-height: clamp(120px, 21svh, 190px); }
+    .ucitel { grid-column: 1 / -1; }
   }
   @media (min-width: 1100px) {
     /* Mozaika přes celou scénu: nadpis s tlačítkem je její první dílek. */
-    .scena:has(.casti) { grid-template: minmax(260px, 1fr) minmax(260px, 1fr) / repeat(12, minmax(0, 1fr)); gap: 8px; padding-block: var(--s-3) var(--s-4); }
+    .scena--casti { grid-template: minmax(min-content, 1.12fr) minmax(170px, 1fr) / repeat(12, minmax(0, 1fr)); gap: 8px; padding-block: 8px var(--m); }
     .casti { display: contents; }
     .dilek { min-height: 0; height: 100%; }
     .dilek--cesty span { max-width: 14rem; }
@@ -424,36 +437,43 @@
     .dilek--cesty { grid-area: 2 / 1 / auto / span 4; }
     .dilek--mapa { grid-area: 2 / 5 / auto / span 5; }
     .dilek--denik { grid-area: 2 / 10 / auto / span 3; }
-    .scena:has(.casti) .text { grid-area: 1 / 1 / auto / span 5; align-self: start; max-width: none; padding: var(--s-3) var(--s-4) 0 0; }
-    .scena:has(.casti) .text--dal { align-self: end; padding: 0 var(--s-4) var(--s-4) 0; }
-    .scena:has(.casti) h1 { font-size: clamp(48px, min(6.4vw, 15svh), 96px); }
+    .scena--casti .text { grid-area: 1 / 1 / auto / span 5; align-self: start; max-width: none; padding: 4px var(--s-4) 0 0; }
+    .scena--casti .text--dal { align-self: end; padding: 0 var(--s-4) var(--m) 0; }
+    .scena--casti h1 { font-size: clamp(48px, min(6.4vw, 10.5svh), 96px); }
   }
   @media (min-width: 600px) and (max-width: 1099px) {
     .casti { grid-template-columns: 1fr 1fr; }
     .dilek { min-height: 260px; }
     .dilek--otazky { grid-column: 1 / -1; }
-    .scena:has(.casti) .text { max-width: none; }
+    .scena--casti .text { max-width: none; }
   }
   /* Telefon: člověk nahoře vpravo za nadpisem, text dole; pás jen tečky s názvem zvoleného zastavení. */
   @media (max-width: 899px) {
     .pruvodce { min-height: calc(100svh - var(--hlavicka) - var(--spodni-lista) - env(safe-area-inset-bottom, 0px)); }
     .scena { align-items: end; }
-    .text { padding-block: var(--s-4); }
-    .scena:has(.postava) .text { padding-top: 25svh; }
-    .scena:has(.postava) .text::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: linear-gradient(transparent, var(--pole) 32svh); }
-    .postava { top: var(--s-2); bottom: auto; right: var(--s-3); max-width: 74vw; height: 40svh; object-position: 100% 0; }
-    h1 { font-size: clamp(52px, 17vw, 110px); }
+    .text { padding-block: var(--s-3); }
+    /* Výstřižek se vejde do místa, které nad textem zbude; spodek zmizí v poli. */
+    .scena--postava .text { position: relative; padding-top: max(64px, calc(100svh - 650px)); }
+    .scena--postava .text::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: linear-gradient(transparent, var(--pole) max(110px, calc(100svh - 580px))); }
+    .text .pravidlo { right: auto; left: 0; top: 4px; bottom: auto; }
+    .scena--tvare .text { position: relative; }
+    .scena--tvare .text .pravidlo { top: -52px; }
+    .pravidlo span { padding: 6px 14px 8px; font-size: 19px; }
+    .postava { top: var(--s-2); bottom: auto; right: var(--s-3); max-width: 62vw; height: min(36svh, 320px); object-position: 100% 0; }
+    h1 { font-size: clamp(48px, min(17vw, 9.5svh), 110px); }
     h1.rok { font-size: clamp(42px, 12.5vw, 90px); }
-    .text .vypraveni { margin-top: var(--s-3); }
-    .tvare { position: relative; right: 0; order: -1; width: 100%; height: 24svh; margin-top: var(--s-3); justify-content: flex-start; }
-    .tvar, .tvar:only-child { max-width: 32%; max-height: 24svh; margin: 0 var(--s-2) 0 0; }
-    .zijici { min-height: 200px; }
+    .tvare { position: relative; right: 0; order: -1; width: 100%; height: clamp(84px, calc(100svh - 540px), 24svh); margin-top: var(--s-2); justify-content: flex-end; }
+    .tvar, .tvar:only-child { max-width: 32%; max-height: 100%; margin: 0 var(--s-2) 0 0; }
+    /* Jména v jednom řádku, který se posouvá do strany: seznam neroste a tlačítka drží místo. */
+    .zijici { min-height: 78px; }
+    .zijici ul { flex-wrap: nowrap; margin-inline: calc(50% - 50vw); padding: 2px calc(50vw - 50%); overflow-x: auto; scrollbar-width: none; }
+    .zijici li { flex: none; min-width: auto; }
     .zijici :is(a, .dalsi) { min-height: var(--dotyk); }
     .stranka-deniku { margin-top: 0; padding: var(--s-5) var(--s-4) var(--s-4) 48px; }
-    .scena:has(.doby) { grid-template-rows: 25svh 1fr; }
-    .scena:has(.doby) h1 { font-size: clamp(44px, 14vw, 100px); }
+    .scena--doby { grid-template-rows: clamp(96px, calc(100svh - 580px), 30svh) 1fr; }
+    .scena--doby h1 { font-size: clamp(44px, 13vw, 100px); }
     .doby { position: relative; order: -1; inset: auto; width: auto; height: 100%; margin-inline: calc(50% - 50vw); overflow: hidden; }
-    .doby .z-doby { height: 20svh; }
+    .doby .z-doby { height: calc(100% - 32px); }
     .doby span { top: var(--s-2); font-size: var(--fs-maly); }
     .text--dal { padding-top: 0; }
     .smery { padding-top: 0; }

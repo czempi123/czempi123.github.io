@@ -131,3 +131,27 @@ test('dílky Co tu najdeš vedou do svých částí a po Zpět je student zase u
   await page.goBack();
   await expect(h1(page)).toHaveText('Co tu najdeš.');
 });
+
+for (const [sirka, vyska] of [[1204, 630], [1280, 600], [1440, 780], [1920, 960]] as const) {
+  test(`okno ${sirka} × ${vyska}: každé zastavení se vejde celé a po kliknutí neposkočí`, async ({ page }) => {
+    await page.setViewportSize({ width: sirka, height: vyska });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await otevri(page);
+    const vejdeSe = async (kde: string) => expect.poll(() => page.locator('.zastaveni').evaluate((e) => Math.round(e.getBoundingClientRect().bottom + scrollY - innerHeight)), kde).toBeLessThanOrEqual(0);
+    const tlacitko = (n: string) => page.locator('.scena').getByRole('button', { name: n });
+    // Písmo, které se teprve načítá, posune řádky samo; měří se až s ním.
+    const nahore = () => h1(page).evaluate(async (e) => { await document.fonts.ready; return Math.round(e.getBoundingClientRect().top + scrollY); });
+    await vejdeSe('představení');
+    await tlacitko('Co tu najdeš').click(); await vejdeSe('co tu najdeš');
+    await tlacitko('Ukázat na příkladu').click(); await vejdeSe('otázka');
+    const pred = await nahore();
+    for (const v of ['Uteču.', 'Zůstanu.']) { await tlacitko(v).click(); await vejdeSe(v); expect(await nahore(), v).toBe(pred); }
+    await tlacitko('Co udělali jiní').click();
+    const lide = await nahore();
+    for (const j of ['Epiktétos', 'Jan Hus', 'Aristotelés']) { await page.getByRole('radio', { name: j }).check({ force: true }); await vejdeSe(j); expect(await nahore(), j).toBe(lide); }
+    await tlacitko('Kdo žil kdy').click();
+    for (const r of ['-400', '150', '1270']) { await page.getByRole('slider').fill(r); await vejdeSe(`rok ${r}`); }
+    await tlacitko('Kam se ukládá').click(); await vejdeSe('deník');
+    await tlacitko('Kudy dál').click(); await vejdeSe('kudy dál');
+  });
+}

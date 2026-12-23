@@ -18,8 +18,8 @@ export const ZASTAVENI = ['Agora', 'Co tu najdeš', 'Otázka', 'Lidé a doby', '
 export const UKAZKA = 2;
 
 export const PREDSTAVENI = [
-  'Tržišti v Athénách se říkalo agora. Sókratés na něm zastavoval lidi a ptal se jich, co je odvaha a co spravedlnost.',
-  'Jak žít, čemu věřit, co je správné: takové věci řeší v životě skoro každý, možná i ty. Tahle Agora je interaktivní atlas filozofie pro střední školy. Potkáš v ní lidi, kteří nad nimi přemýšleli dávno před námi, od Thaléta po Jana Husa. Další doby přibývají.',
+  'Co je odvaha? S takovou otázkou zastavoval Sókratés lidi na athénském tržišti, kterému se říkalo agora.',
+  'Jak žít, čemu věřit, co je správné: to dnes řeší skoro každý, možná i ty. Tahle Agora je interaktivní atlas filozofie pro střední školy. Uvidíš v ní, jak nad tím přemýšleli lidé od Thaléta po Jana Husa. Další doby přibývají.',
 ];
 /** Tři lidé na polích svých dob vedle představení. */
 export const TVARE_DOB: { osoba: string; svet: 1 | 2 | 3 }[] = [{ osoba: 'sokrates', svet: 1 }, { osoba: 'epiktetos', svet: 2 }, { osoba: 'hildegarda', svet: 3 }];
@@ -62,7 +62,7 @@ export const JINI: Jiny[] = [
   },
   {
     osoba: 'hus', svet: 3, titul: 'Neodvolal.', kdy: 'Kostnice, 1415',
-    text: 'Král mu slíbil bezpečnou cestu tam i zpátky, a přesto ho v Kostnici zavřeli. Stačilo odvolat. Hus odmítl prohlásit za bludy věty, které nikdy neučil. Koncil ho odsoudil jako kacíře a Hus zaplatil životem.',
+    text: 'Král mu slíbil bezpečnou cestu tam i zpátky, a přesto ho v Kostnici zavřeli. Kdyby před církevním koncilem přiznal, že učil bludy, mohl si zachránit život. Hus to odmítl: část vět, které mu připsali, podle něj nikdy neučil. Koncil ho odsoudil a ještě ten den ho upálili.',
   },
 ];
 
