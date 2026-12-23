@@ -9,6 +9,8 @@ import { data, osoba, citatyPodleId, obdobiPodleId } from '../../lib/data';
 import { adresaStranekOsob } from '../../lib/stranky-osob';
 import { nezlomitelne } from '../../lib/sazba.js';
 import { SVETY, POLE, prvniVety } from '../../lib/svety';
+import { TEXT_DENIKU_SKRIPT } from '../../lib/denik';
+import { KLIC_PRUVODCE } from '../../lib/pruvodce';
 
 interface Props {
   /** skript, který vracejícímu se studentovi přepíše hlavní tlačítko (pages/index.astro) */
@@ -36,6 +38,14 @@ const svety = SVETY.map((s) => {
   };
 });
 const prvni = svety[0];
+// Průvodce (/pruvodce/) se nabízí jen tomu, kdo ho ještě neotevřel a nemá nic v deníku; rozhodne se před vykreslením.
+const poprveSkript = `(function () {
+  try {
+    var d = JSON.parse(${TEXT_DENIKU_SKRIPT} || 'null') || {};
+    var neco = function (x) { return !!x && typeof x === 'object' && Object.keys(x).length > 0; };
+    if (localStorage.getItem('${KLIC_PRUVODCE}') || neco(d.zapisy) || neco(d.navstivene) || neco(d.aktivita) || neco(d.cesty)) document.querySelector('[data-poprve]').hidden = true;
+  } catch (e) {}
+})();`;
 ---
 <section class="uvod" aria-labelledby="domu-titul" data-uvod-svetu>
   <div class="scena">
@@ -55,9 +65,11 @@ const prvni = svety[0];
       </div>
       <div class="zacatek" data-zacatek="zacit">
         <Tlacitko href={prvni.href} ikona="dal" data-zacatek-tlacitko>Začít cestu</Tlacitko>
+        <a class="poprve" href="/pruvodce/" data-poprve>Jsem tu poprvé</a>
         <p class="zacatek__udaj" data-zacatek-udaj>{prvni.udaj}</p>
       </div>
       <script is:inline set:html={skript}></script>
+      <script is:inline set:html={poprveSkript}></script>
     </div>
   </div>
   <fieldset class="osa">
@@ -149,6 +161,11 @@ const prvni = svety[0];
   .zacatek :global(.tlacitko--hlavni) { min-height: 52px; padding-inline: 24px; border-radius: 0; background: var(--kus); box-shadow: none; color: var(--nakus); transition: translate 250ms cubic-bezier(.22, 1, .36, 1); }
   .zacatek :global(.tlacitko--hlavni)::before, .zacatek :global(.tlacitko--hlavni)::after { display: none; }
   @media (hover: hover) { .zacatek :global(.tlacitko--hlavni):hover { translate: 0 -3px; } }
+  /* Jsem tu poprvé: druhé tlačítko obrysem; kdo má něco v deníku, ho nevidí. */
+  .poprve { display: inline-flex; align-items: center; min-height: 52px; padding: 0 20px; box-shadow: inset 0 0 0 2px var(--na); color: var(--na); font: 600 var(--fs-ovladani-l) / 1.2 var(--font-sans); text-decoration: none; transition: translate 250ms cubic-bezier(.22, 1, .36, 1); }
+  /* Telefon: údaj pod oběma tlačítky; notebook: řádek se rozšíří, ať se první obrazovka vejde i na 720 px výšky. */
+  @media (max-width: 899px) { .poprve:not([hidden]) ~ .zacatek__udaj { flex-basis: 100%; } }
+  @media (hover: hover) { .poprve:hover { translate: 0 -3px; } }
   .uvod :is(a, .zacatek :global(a)):focus-visible { outline: 3px solid var(--na); outline-offset: 3px; }
   .predmet { position: absolute; z-index: 1; width: auto; max-width: none; pointer-events: none; user-select: none; }
   .predmet--1 { right: max(0px, calc(50vw - 690px)); top: 1svh; height: 108svh; }
@@ -185,6 +202,7 @@ const prvni = svety[0];
   @keyframes hlas-prijde { from { opacity: 0; translate: 0 14px; } }
 
   @media (min-width: 900px) { .hlasy, .zacatek { max-width: min(29rem, 48vw); } }
+  @media (min-width: 900px) { .zacatek:has(.poprve:not([hidden])) { max-width: min(36rem, 48vw); } }
   /* Telefon: předmět nahoře, otázka a hlas dole na poli, osa jen tečky s názvem zvolené doby; všechno na jednu obrazovku. */
   @media (max-width: 899px) {
     .uvod { min-height: calc(100svh - var(--hlavicka) - var(--spodni-lista) - env(safe-area-inset-bottom, 0px)); }

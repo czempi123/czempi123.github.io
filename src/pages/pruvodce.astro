@@ -1,0 +1,57 @@
+---
+// /pruvodce/: jak to v atlasu chodí, pro toho, kdo přišel poprvé. Pět zastavení na jednom příběhu (utéct, nebo zůstat?),
+// ostrov PruvodceAtlasem.svelte, texty a pravidla src/lib/pruvodce.ts. Vede sem „Jsem tu poprvé“ na Domů
+// (jen dokud je deník prázdný) a odkaz v patě každé stránky.
+import { getCollection } from 'astro:content';
+import Zakladni from '../layouts/Zakladni.astro';
+import Ostrov from '../components/ostrovy/PruvodceAtlasem.svelte';
+import { data, osoba, citatyPodleId } from '../lib/data';
+import { zivotOsoby } from '../lib/cas-mapy';
+import { adresaStranekOsob } from '../lib/stranky-osob';
+import { nezlomitelne } from '../lib/sazba.js';
+import { VYSTRIZKY, VYSTRIZKY_OSOB } from '../lib/svety';
+import { JINI, ROKY } from '../lib/pruvodce';
+
+const adresa = await adresaStranekOsob();
+const PRVNI = 'kdy-mam-dobry-duvod-verit';
+const cesta = (await getCollection('cesty')).find((c) => c.id === PRVNI)!.data;
+
+const vystrizek = (id: string) => VYSTRIZKY_OSOB[id] ?? (osoba(id).obrazek ? VYSTRIZKY[osoba(id).obrazek!] : undefined);
+const lide = data.lide.flatMap((o) => {
+  const z = zivotOsoby(o);
+  const href = adresa(o.id);
+  if (!z || !href || z.do < ROKY[0] || z.od > ROKY[1]) return [];
+  return [{ id: o.id, jmeno: o.jmeno, od: z.od, do: z.do, href, vystrizek: vystrizek(o.id) }];
+});
+const jini = JINI.map((j) => {
+  const c = j.citat ? citatyPodleId.get(j.citat) : undefined;
+  if (j.citat && !c) throw new Error(`Průvodce: chybí citát „${j.citat}“`);
+  return { ...j, text: nezlomitelne(j.text), kdy: nezlomitelne(j.kdy), jmeno: osoba(j.osoba).jmeno, href: adresa(j.osoba)!, vystrizek: vystrizek(j.osoba)!, citat: c && nezlomitelne(c.cesky) };
+});
+// Každý obrázek nese licenci na stránce, kde je.
+const naStrance = new Set(lide.filter((o) => o.vystrizek).map((o) => osoba(o.id).obrazek));
+const obrazky = data.zdroje.obrazky.filter((o) => naStrance.has(o.id));
+---
+<Zakladni titulek="Jak to tu chodí" popis="Krátký průvodce Agorou pro toho, kdo je tu poprvé: otázka, lidé a doby, mapa a deník." svet={1} hledat={false}>
+  <Ostrov
+    client:load
+    sokrates={vystrizek('sokrates')!}
+    {jini}
+    {lide}
+    obdobi={data.obdobi.map((o) => ({ id: o.id, okno: o.okno }))}
+    cesta={{ href: `/cesta/${PRVNI}/1/`, nazev: nezlomitelne(cesta.nazev), minut: cesta.minut }}
+  />
+  <details class="obrazky stranka t-popisek">
+    <summary>Odkud jsou obrázky</summary>
+    <ul>
+      {obrazky.map((o) => <li>{nezlomitelne(o.popisek.split(/\.\s(?=\p{Lu})/u)[0].replace(/(?<!\bl)\.$/, ''))} ({nezlomitelne(`${o.autor}${o.instituce ? `, ${o.instituce}` : ''}`)}), <a href={o.url}>{o.licence}</a></li>)}
+    </ul>
+  </details>
+</Zakladni>
+
+<style>
+  .obrazky { padding-top: var(--s-5); color: var(--ink-2); }
+  .obrazky summary { display: inline-flex; align-items: center; min-height: var(--dotyk); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+  .obrazky ul { margin: 0; padding: 0; list-style: none; }
+  .obrazky li { max-width: 90ch; margin-top: var(--s-2); }
+</style>

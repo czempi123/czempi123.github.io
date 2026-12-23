@@ -6,6 +6,15 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 23. 12. 2026: Průvodce pro toho, kdo je tu poprvé (pruvodce)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Průvodce je stránka `/pruvodce/`, ne okno přes web ani bubliny u tlačítek | Kdo přijde z odkazu od učitele rovnou na cestu, nesmí narazit na okno. Na stránku se dá vrátit a poslat ji třídě |
+| Pět zastavení na jednom příběhu (utéct, nebo zůstat?) a na každém si student něco vyzkouší | Atlas se vysvětlí tím, jak funguje: nejdřív student, potom filozof |
+| Domů nabízí „Jsem tu poprvé“ jen tomu, kdo průvodce neotevřel a nemá nic v deníku; v patě je „Jak to tu chodí“ pořád | Vracejícímu se studentovi nabídka překáží |
+| Odpověď z průvodce se opravdu zapíše do deníku (kapitola Napříč obdobími) | Čtvrté zastavení ukazuje skutečný deník, ne ukázku |
+
 ## 22. 12. 2026: Každá doba má svůj svět, část 4: středověk a úklid (revize-atlasu)
 
 | Rozhodnutí | Důvod |
