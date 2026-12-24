@@ -27,7 +27,7 @@ Osm lidí najednou by byla dlouhá větev. Práce jde po třetinách a každá s
 | P6b | Podklady: Zénón z Kitia, Chrýsippos, Cicero, Karneadova deska | Sonnet 5.5 · high; Karneadés Opus 5.5 · high (sporný pramen) | hotovo 24. 12. 2026 (`docs/podklady/antika-dluh-2.md`) |
 | K2 | Kresba Válec, formáty Příběh v obrazech a Obhaj opak | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | hotovo 24. 12. 2026 (zatím jen v dílně) |
 | P7b | Tři profily, stránka pokusu Karneadova deska, opravy hotových stránek | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-cesta` a `atlas-psani` | hotovo 24. 12. 2026 |
-| R2 | Revize druhé třetiny, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | hotovo 24. 12. 2026 (`docs/revize/antika-dluh-r2-2026-12-24.md`); čeká na souhlas autora se sloučením |
+| R2 | Revize druhé třetiny, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | hotovo 24. 12. 2026 (`docs/revize/antika-dluh-r2-2026-12-24.md`); schváleno a sloučeno do hlavní větve 24. 12. 2026 |
 | P6c | Podklady: Plótínos, Hypatia | Sonnet 5.5 · high; Hypatiina smrt Opus 5.5 · high | na řadě |
 | K3, P7c, R3 | Kresby, dva profily, revize celé větve | jako první třetina | čeká |
 | Uzavření | Architektura, plán středověku, archiv, poučení do skillů | Opus 5.5 · medium | čeká |
@@ -223,7 +223,7 @@ Hotové stránky: `/osobnost/zenon-z-kitia/`, `/osobnost/chrysippos/`, `/osobnos
 
 ## Po R2 (24. 12. 2026)
 
-Verdikt: připraveno ke schválení. Záznam `docs/revize/antika-dluh-r2-2026-12-24.md`.
+Verdikt: připraveno ke schválení; autor 24. 12. 2026 schválil zveřejnění. Záznam `docs/revize/antika-dluh-r2-2026-12-24.md`.
 
 **Co je k zapamatování**
 
