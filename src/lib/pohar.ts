@@ -45,11 +45,14 @@ export function popisPoharu(stav: StavPoharu): string {
     if (stav.davka === 1) return 'První doušky. Kus žízně je pryč, k čáře ale ještě hodně chybí.';
     return 'Žízeň slábne. K čáře chybí už jen kousek.';
   }
-  if (stav.tah === 'navic') return 'Doléváš dál, ale hladina se nehne. Žízeň je pryč a další voda už nemá co zahnat.';
+  if (stav.tah === 'navic') return 'Doléváš dál, ale hladina se nehne. Co je navíc, přeteče: žízeň je pryč a další voda už nemá co zahnat.';
   if (stav.tah === 'mata') return 'S mátou voda chutná jinak. Hladina zůstala u čáry: žízeň nemůže být pryč ještě víc.';
   if (stav.tah === 'cista') return 'Zase čistá voda. Hladina je pořád u čáry.';
   return 'Dost. Žízeň je pryč a nic nechybí. Zkus přidat ještě něco: další vodu, nebo jinou chuť.';
 }
+
+/** Kolikrát po sobě pohár přetekl: kaluž pod ním roste jen do téhle velikosti. */
+export const KALUZ_MAX = 5;
 
 /** Co je ve vodě (popisek v kresbě). */
 export const chut = (stav: StavPoharu): string => (stav.mata ? 'voda s mátou' : 'čistá voda');

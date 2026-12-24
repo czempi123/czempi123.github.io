@@ -1,9 +1,9 @@
 // Strhni masku (cesta 33, krok 4): kresba k Senekovu obrazu z Dopisů Luciliovi 24, 13. Děti se leknou lidí, které mají
 // rády, když si nasadí masku; i věcem je třeba strhnout masku a vrátit jim jejich tvář. Velká tragická maska zakrývá
-// tvář, sjede z ní stranou a zůstane ležet vedle, aby šly porovnat velikosti. Pohled „První maska“: pod ní je tvář
+// tvář, student ji strhne (tažením nebo tlačítkem) a zůstane ležet vedle, aby šly porovnat velikosti. Pohled „První maska“: pod ní je tvář
 // menší. Pohled „Druhá maska“: pod ní je tvář skoro stejně velká, takže kresba neslibuje, že všechno je menší, než se
-// zdá (slabé místo Dopisu 24, 2; Liberalis v Dopise 91). Zastavená kresba i omezený pohyb ukážou výsledek: masku vedle
-// tváře. V kresbě není nic mimo model: maska s tkanicemi, tvář a dva popisky.
+// zdá (slabé místo Dopisu 24, 2; Liberalis v Dopise 91). Dokud maska drží, text pod
+// kresbou se jen ptá. V kresbě není nic mimo model: maska s tkanicemi, tvář a dva popisky.
 // Podklad: docs/podklady/celek-10.md › h) Kresba s pohybem „Maska“ (krok 4); b5 (Dopisy 24, 13).
 // Čistá data a funkce bez DOM.
 
@@ -23,6 +23,10 @@ export const MASKA = { sirka: 120, vyska: 150 };
 /** Kde stojí tvář a kde maska leží po strhnutí (posun od tváře v jednotkách kresby, natočení ve stupních). */
 export const TVAR_STRED = { x: 102, y: 112 };
 export const MASKA_VEDLE = { dx: 146, dy: 8, natoceni: 9 };
+
+/** Od jakého posunu masky (v jednotkách kresby) už se nevrátí na tvář a dosedne vedle. */
+export const STRZENA_OD = 46;
+export const jeStrzena = (dx: number, dy: number): boolean => Math.hypot(dx, dy) >= STRZENA_OD;
 
 /** Popisky pod obojím. */
 export const POPISKY = {
@@ -48,6 +52,12 @@ export const MASKA_CESTY = {
   oboci: ['M -46 -31 Q -30 -36 -14 -45', 'M 46 -31 Q 30 -36 14 -45'],
   nos: 'M -1 -14 Q -7 8 2 13',
   usta: 'M -28 46 C -16 25 16 25 28 46 C 16 55 -16 55 -28 46 Z',
+  /** vlasy divadelní masky: prstence nad čelem */
+  kudrny: [[-49, -48], [-35, -62], [-18, -71], [0, -74], [18, -71], [35, -62], [49, -48]] as [number, number][],
+  /** vrásky kolem úst a stín na jedné straně tváře */
+  vrasky: ['M -14 18 Q -34 26 -38 44', 'M 14 18 Q 34 26 38 44'],
+  stin: 'M 0 -75 C 38 -75 60 -52 60 -16 C 60 24 38 58 0 75 C 26 46 40 14 38 -20 C 36 -50 22 -68 0 -75 Z',
+  ret: 'M -34 48 C -20 18 20 18 34 48 C 18 62 -18 62 -34 48 Z',
   tkanice: ['M -59 -22 L -71 -8 L -66 8', 'M 59 -22 L 71 -8 L 66 8'],
 };
 
@@ -84,6 +94,12 @@ export function rozmerTvare(pohled: PohledMasky): { sirka: number; vyska: number
   return { sirka: 2 * rx * (1 + PRESAH_USI), vyska: 2 * ry };
 }
 
+/** Text pod nasazenou maskou: neprozradí, co je pod ní. */
+export const POPIS_NASAZENE: Record<PohledMasky, string> = {
+  mensi: 'Velká maska s otevřenými ústy a prázdnýma očima zakrývá tvář. Jak velká je podle tebe tvář pod ní? Zatáhni masku stranou.',
+  stejna: 'Navlas stejná maska, ale na jiné tváři. Bude pod ní zase něco menšího? Zatáhni masku stranou.',
+};
+
 /** Texty pod kresbou: říkají slovy totéž co kresba. Věty do 25 slov, jen to, co je v podkladech. */
 export const POPISY_MASKY: Record<PohledMasky, string> = {
   mensi:
@@ -92,6 +108,6 @@ export const POPISY_MASKY: Record<PohledMasky, string> = {
     'Pod touhle maskou je tvář skoro stejně velká jako maska. Je vážná, ale bez úšklebku a prázdných očí. Strhnout masku tu věc nezmenšilo. Podle Seneky tě ale, až přijde, nezaskočí jako nová.',
 };
 
-export function popisMasky(pohled: PohledMasky): string {
-  return POPISY_MASKY[pohled];
+export function popisMasky(pohled: PohledMasky, strzena = true): string {
+  return strzena ? POPISY_MASKY[pohled] : POPIS_NASAZENE[pohled];
 }

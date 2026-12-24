@@ -1,6 +1,6 @@
 // Loď po prknech (cesta 2, krok 4): geometrie trupu, pořadí výměny, kam jdou stará prkna a texty pod kresbou.
 import { describe, expect, it } from 'vitest';
-import { BREH, HLADINA, HROMADA, PLATNO, POCET, POHLEDY_LODI, POPISKY_LODI, POPISY_LODI, PORADI_VYMENY, PRKNA, RAD, SIRKA_TRUPU, SLOUPCU, TRUP_A, TRUP_B, VYSKA_TRUPU, ZEM, jeVymenene, pocetVymenenych, popisLodi, posunPrkna, stavPosuvniku } from '../../src/lib/lod';
+import { BREH, HLADINA, HROMADA, PLATNO, POCET, POHLEDY_LODI, POPISKY_LODI, POPISY_LODI, PORADI_VYMENY, PRKNA, RAD, SIRKA_TRUPU, SLOUPCU, TRUP_A, TRUP_B, VYSKA_TRUPU, VYSKA_PRKNA, ZEM, nastavPocet, pocetVymenenych, popisHranice, popisLodi, posunPrkna, prehod, stavPosuvniku } from '../../src/lib/lod';
 
 describe('loď po prknech: trup a prkna', () => {
   it('má čtyřiadvacet prken ve třech řadách a každé má svůj tvar', () => {
@@ -21,13 +21,17 @@ describe('loď po prknech: trup a prkna', () => {
   });
 
   it('obě lodě i hromada se vejdou do plátna a neleží přes sebe', () => {
-    expect(TRUP_B.x + SIRKA_TRUPU).toBeLessThan(BREH);
-    expect(TRUP_A.x).toBeGreaterThan(BREH);
-    expect(TRUP_A.x + SIRKA_TRUPU).toBeLessThanOrEqual(PLATNO.sirka);
-    expect(TRUP_A.y + VYSKA_TRUPU).toBeLessThanOrEqual(HLADINA);
+    // Přístav nahoře, břeh dole; zdvižené konce sahají 36 jednotek nad trup a do 18 jednotek do stran.
+    expect(TRUP_A.y - 36).toBeGreaterThan(0);
+    expect(TRUP_A.y).toBeLessThan(HLADINA);
+    expect(TRUP_A.y + VYSKA_TRUPU).toBeLessThan(BREH);
+    expect(TRUP_B.y - 36).toBeGreaterThan(BREH);
     expect(TRUP_B.y + VYSKA_TRUPU).toBeLessThanOrEqual(ZEM);
-    expect(TRUP_A.y - 19).toBeGreaterThan(0);
-    expect(HROMADA.x + HROMADA.vedle * HROMADA.krok).toBeLessThan(BREH);
+    for (const t of [TRUP_A, TRUP_B]) {
+      expect(t.x - 18).toBeGreaterThan(0);
+      expect(t.x + SIRKA_TRUPU + 18).toBeLessThan(PLATNO.sirka);
+    }
+    expect(HROMADA.x + HROMADA.vedle * HROMADA.krok).toBeLessThan(PLATNO.sirka);
   });
 });
 
@@ -39,34 +43,43 @@ describe('loď po prknech: výměna', () => {
     expect(pocetVymenenych(7.4)).toBe(7);
   });
 
-  it('po n výměnách je venku právě n prken a žádné se nevrací', () => {
-    for (let n = 0; n <= POCET; n++) {
-      const venku = PRKNA.filter((p) => jeVymenene(p, n));
-      expect(venku).toHaveLength(n);
-      if (n > 0) for (const p of PRKNA.filter((x) => jeVymenene(x, n - 1))) expect(jeVymenene(p, n)).toBe(true);
-    }
+  it('klepnutí prkno vyndá a další ho vrátí; pořadí ostatních zůstane', () => {
+    expect(prehod([], 5)).toEqual([5]);
+    expect(prehod([5, 2], 9)).toEqual([5, 2, 9]);
+    expect(prehod([5, 2, 9], 2)).toEqual([5, 9]);
   });
 
-  it('nevyměněné prkno se nehne; vyměněné leží na hromadě na břehu, nebo na svém místě v druhé lodi', () => {
-    for (let n = 0; n <= POCET; n++) {
+  it('posuvník přidá prkna podle pořadí výměny, ta od studenta nechá a ubírá poslední', () => {
+    expect(nastavPocet([], 3)).toEqual(PORADI_VYMENY.slice(0, 3));
+    // Student vyndal 0 a 19 sám: posuvník je nevrátí a 19 nepřidá podruhé.
+    expect(nastavPocet([0, 19], 4)).toEqual([0, 19, 10, 3]);
+    expect(nastavPocet([0, 19, 10, 3], 1)).toEqual([0]);
+    for (let n = 0; n <= POCET; n++) expect(new Set(nastavPocet([7, 1], Math.max(n, 2))).size).toBe(Math.max(n, 2));
+    expect(nastavPocet([4], 99)).toHaveLength(POCET);
+  });
+
+  it('nevyndané prkno se nehne; vyndané leží na hromadě na břehu, nebo na svém místě v druhé lodi', () => {
+    for (const poradi of [PORADI_VYMENY, [...PORADI_VYMENY].reverse()]) for (let n = 0; n <= POCET; n++) {
+      const venku = poradi.slice(0, n);
       const mista = new Set<string>();
       for (const p of PRKNA) {
-        const h = posunPrkna(p, n, 'vymena');
-        const d = posunPrkna(p, n, 'druha');
-        if (!jeVymenene(p, n)) {
-          expect(h).toEqual({ dx: 0, dy: 0 });
-          expect(d).toEqual({ dx: 0, dy: 0 });
+        const h = posunPrkna(p, venku, 'vymena');
+        const d = posunPrkna(p, venku, 'druha');
+        if (!venku.includes(p.i)) {
+          expect(h).toEqual({ dx: 0, dy: 0, uhel: 0 });
+          expect(d).toEqual({ dx: 0, dy: 0, uhel: 0 });
           continue;
         }
-        // Druhá loď: stejné místo v trupu, jen o trup vedle.
-        expect(d).toEqual({ dx: TRUP_B.x - TRUP_A.x, dy: TRUP_B.y - TRUP_A.y });
-        // Hromada: na břehu, nad zemí, každé prkno jinde.
+        // Druhá loď: stejné místo v trupu, rovně, jen o kus níž na břehu.
+        expect(d).toEqual({ dx: TRUP_B.x - TRUP_A.x, dy: TRUP_B.y - TRUP_A.y, uhel: 0 });
+        // Hromada: na břehu, nad zemí, každé prkno jinde a jen trochu křivě.
         const x = TRUP_A.x + p.x + h.dx;
         const y = TRUP_A.y + p.y + h.dy;
         expect(x).toBeGreaterThanOrEqual(0);
-        expect(x + 24).toBeLessThan(BREH);
-        expect(y + 11).toBeLessThanOrEqual(ZEM);
-        expect(y - 19).toBeGreaterThan(0);
+        expect(x + 48).toBeLessThan(PLATNO.sirka);
+        expect(y).toBeGreaterThan(BREH);
+        expect(y + VYSKA_PRKNA).toBeLessThanOrEqual(ZEM);
+        expect(Math.abs(h.uhel)).toBeLessThanOrEqual(5);
         mista.add(`${x},${y}`);
       }
       expect(mista.size).toBe(n);
@@ -99,6 +112,10 @@ describe('loď po prknech: texty', () => {
     expect(POPISY_LODI.druha.vse).toContain('Plútarchos ji nezná');
     // Kresba se neptá, která loď je „pravá“, a nikomu neříká, která je Théseova.
     for (const t of [...vsechny, ...Object.values(POPISKY_LODI)]) expect(t).not.toMatch(/prav[áéý]|skutečn|Théseova je/i);
+  });
+
+  it('hranice, kterou si student označí, je jen číslo prkna: nic nehodnotí', () => {
+    expect(popisHranice(9)).toBe('Tvoje hranice: 9. prkno');
   });
 
   it('řádek pod posuvníkem sedí pro každé číslo bez skloňování', () => {

@@ -96,6 +96,16 @@ export const TRHLINA: [number, number][] = [
   [170, 48], [166, 60], [173, 72], [167, 86], [172, 98], [165, 112], [171, 124], [167, 138], [173, 150], [166, 164], [171, 178], [168, 190], [170, 200],
 ];
 
+/** O kolik jednotek je potřeba půlku odtáhnout, než se karta přetrhne, a jak moc se mezitím rozevře (stupně). */
+export const PRETRHNE_SE = 70;
+export const ROZEVRENI = 9;
+
+/** Kam až je karta natržená: 0 = celá, 1 = přetržená. Půlka se táhne ven (levá doleva, pravá doprava). */
+export function natrzeni(strana: 'leva' | 'prava', dx: number): number {
+  const ven = strana === 'leva' ? -dx : dx;
+  return Math.min(1, Math.max(0, ven / PRETRHNE_SE));
+}
+
 /** Obrys půlky karty (levá končí trhlinou vpravo, pravá jí začíná vlevo). */
 export function obrysPulky(strana: 'leva' | 'prava', trhlina: [number, number][] = TRHLINA): string {
   const dolu = trhlina.map(([x, y]) => `${x},${y}`).join(' L');

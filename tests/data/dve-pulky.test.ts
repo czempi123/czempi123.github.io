@@ -1,6 +1,6 @@
 // Kresba „Dvě půlky“ (cesta 5, krok 3): tři karty z koše Zčásti, levá půlka je moje dílo a nemění se.
 import { describe, expect, it } from 'vitest';
-import { KARTY, NAZEV_MOJI, OTAZKA_CELE, TRHLINA, karta, obrysPulky, okolnost, popisKarty } from '../../src/lib/dve-pulky';
+import { KARTY, NAZEV_MOJI, OTAZKA_CELE, PRETRHNE_SE, TRHLINA, karta, natrzeni, obrysPulky, okolnost, popisKarty } from '../../src/lib/dve-pulky';
 
 const vety = (text: string) => text.split(/(?<=[.?!])\s+/);
 
@@ -71,6 +71,14 @@ describe('dvě půlky: obrys', () => {
     expect(TRHLINA.at(-1)).toEqual([170, 200]);
     for (let i = 1; i < TRHLINA.length; i++) expect(TRHLINA[i][1]).toBeGreaterThan(TRHLINA[i - 1][1]);
     for (const [x] of TRHLINA) expect(Math.abs(x - 170)).toBeLessThanOrEqual(6);
+  });
+
+  it('karta se natrhává jen tahem ven a přetrhne se u hranice', () => {
+    expect(natrzeni('prava', PRETRHNE_SE / 2)).toBe(0.5);
+    expect(natrzeni('leva', -PRETRHNE_SE)).toBe(1);
+    expect(natrzeni('leva', 30)).toBe(0);
+    expect(natrzeni('prava', -30)).toBe(0);
+    expect(natrzeni('prava', 500)).toBe(1);
   });
 
   it('obě půlky sdílejí stejné body trhliny', () => {
