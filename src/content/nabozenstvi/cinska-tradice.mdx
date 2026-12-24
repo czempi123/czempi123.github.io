@@ -1,0 +1,153 @@
+---
+nazev: Čínská tradice
+poradi: 5
+obdobi: [1, 2]
+tradice: cinska
+# Podklad: docs/podklady/jinde-asie.md (okno do Asie, T2): scéna stáje (Hovory X, 17), Jedno slovo (XV, 24; III, 26 podle SEP),
+# Otec a ovce (XIII, 18; IV, 18; Euthyfrón 4b–e; Kniha o synovské úctě 15; Rodinné rozpravy 15), Starý mistr (SEP Laozi 1,
+# Čuang-c’ 14, Tao te ťing 11 a 29), Motýl a mísa (Čuang-c’ 2 a 18), Radost ryb (Čuang-c’ 17), Je to náboženství?
+# (Hovory XI, 12; Pew 2023). Oddíl Čtení očima věřícího a nevěřícího: ovce nesmí radit k mlčení, proto hned za Sporem
+# stojí případ, kdy otec ubližuje, a hlas zevnitř tradice, který poslušnost odmítá. Podobnost s Řeky není vliv.
+perex: Shoří stáj, zmizí ovce a dva přátelé se pohádají o ryby. Zjistíš, kam až sahá tvoje věrnost blízkým a odkud vlastně víš, co cítí ten druhý.
+mista:
+  - { misto: lu, role: vznik, zdroj: sep-confucius }
+  - { misto: lojang, role: centrum, zdroj: sep-laozi }
+  - { misto: sung, role: vznik, zdroj: iep-zhuangzi }
+zdroje: [sep-confucius, hovory-legge, kniha-o-synovske-ucte, kung-c-tia-ju, platon-euthyfron, sep-laozi, cuang-c-14, tao-te-ting, sep-zhuangzi, cuang-c-18, pew-cina-2023]
+---
+import { Pribeh, Spor, ZmenJednuVec, Dialog } from '../../components/bloky';
+import Oddil from '../../components/stranka/Oddil.astro';
+import MistaTradice from '../../components/stranka/MistaTradice.astro';
+import LideTradice from '../../components/stranka/LideTradice.astro';
+import Citat from '../../components/ui/Citat.astro';
+import RadekPomoci from '../../components/ui/RadekPomoci.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+
+<Pribeh id="hori-staj" obdobi={1} nadtitulek="Stát Lu, kolem roku 500 př. n. l." titulek="Hoří stáj a Mistr se ptá *na lidi*" popisek="Lu na východě Číny. Tady Konfucius sloužil jako úředník a učil.">
+
+Zatímco byl Konfucius u dvora, shořela mu stáj. Když se vrátil, řekl jedinou větu:
+
+<Citat id="hovory-10-17-staj" />
+
+Na koně se nezeptal. Žáci si to zapamatovali a ta drobnost se dostala do knihy, ve které jsou jeho nejznámější výroky.
+
+</Pribeh>
+
+<div class="uvod ctenarsky">
+
+Konfucius je latinská podoba jména. V Číně mu říkali Mistr Kchung. Vypráví se, že mu otec umřel, když byl malý, a že doma neměli peníze. Později prý chodil od vladaře k vladaři a radil jim, jak vládnout slušně. Žádný z nich o to nestál.
+
+Tak učil. Co říkal, sebrali do knihy Hovory až jeho následovníci. Co se podle něj musí člověk naučit, aby se po požáru zeptal nejdřív na lidi?
+
+</div>
+
+<Oddil kotva="ohled" nazev="Jedno slovo na celý život">
+
+Jeden žák chtěl po Konfuciovi něco, co se dá zapamatovat: jediné slovo, kterým by se mohl řídit celý život. Mistr mu dal slovo *šu*. Česky by se řeklo ohled. A hned dodal, co tím myslí:
+
+<Citat id="hovory-15-24-ohled" />
+
+Vezmi si včerejšek. Kde by ti ta věta něco zakázala?
+
+Zkus ji teď obrátit: dělej druhým, co chceš sám. Zní to skoro stejně. Jenže ty se po rozchodu potřebuješ vypovídat, a tvůj kamarád chce mít tři dny klid. Která z těch dvou vět by mu pomohla víc?
+
+Ohled má podle Konfucia i podobu, kterou je vidět. Proto tolik dbal na obřady, od pohřbu po to, jak přivítat hosta. Obřad bez úcty a pohřeb bez smutku ale nesnesl. Poznáš na člověku, že se omlouvá jen proto, že se to má?
+
+</Oddil>
+
+<Oddil kotva="ovce" nazev="Otec a ovce">
+
+Vévoda z kraje Še se Konfuciovi pochlubil, jak přímé má lidi. Když u nich jeden otec ukradl ovci, vlastní syn proti němu svědčil. Konfucius mu na to řekl:
+
+<Citat id="hovory-13-18-ovce" />
+
+Krádež tím Konfucius neschvaloval. Přímost mu ale nestačila, když v ní chybělo pouto k otci.
+
+Asi o osmdesát let později a tisíce kilometrů odtud potkal [Sókratés](/osobnost/sokrates/) před soudem v Athénách syna, který na to šel opačně. Euthyfrón žaloval vlastního otce. Ten nechal spoutaného nádeníka ležet v příkopu, dokud neumřel hladem a zimou.
+
+<Spor id="cina-otec-spor" />
+
+O ovci se to hádá snadno. Teď je ten otec tvůj.
+
+<ZmenJednuVec id="cina-ovce" />
+
+Hranici hledali i Konfuciovi následovníci. V Knize o synovské úctě se žák ptá, jestli je dobrý syn ten, kdo otce ve všem poslechne. Mistr se zhrozí, co to povídá, a odpoví:
+
+<Citat id="synovska-ucta-15" />
+
+A ještě jedno vyprávění. Žák Ceng-c’ omylem přesekl na poli kořeny melounů a otec ho holí zbil do bezvědomí. Když se probral, zpíval a hrál, aby otec slyšel, že se nic nestalo. Konfucius se rozzlobil a nechtěl ho pustit ke dveřím. Před takovou holí se utíká, vzkázal mu.
+
+Kdo krije ovci, chrání otce. Kdo mlčí o ranách, nechává v nebezpečí toho, koho otec bije. Jestli něco takového znáš zblízka, řekni to dospělému, kterému věříš. Věrnost rodině tím neporušíš.
+
+<RadekPomoci />
+
+</Oddil>
+
+<Oddil kotva="stary-mistr" nazev="Starý mistr a prázdno v nádobě">
+
+Vypráví se, že se Konfucius jednou vypravil za archivářem královského dvora a chtěl se poradit o obřadech. Archiváři se říkalo Lao-c’, Starý mistr. Jestli opravdu žil, se neví.
+
+Kdo s Konfuciem nesouhlasil, vyprávěl si to setkání po svém. Starý mistr mu v něm řekne, že s dobrotou dělá moc hluku. Je jako člověk, který tluče do velkého bubnu a hledá ztracené dítě. Labuť se přece taky nekoupe každý den, aby byla bílá. Konfucius se vrátí domů a tři dny nepromluví.
+
+Podle dalšího vyprávění viděl Starý mistr, jak říše upadá, a odešel na západ. Na hranici ho strážce poprosil, ať po sobě něco nechá. Napsal knihu o pěti tisících znaků a nikdo už ho neviděl. Říká se jí Tao te ťing, kniha o cestě. Co stojí za zapsání, když odcházíš navždy? Třeba tohle:
+
+<Citat id="tao-te-ting-11-nadoba" />
+
+Kniha pokračuje pokojem: postavíš stěny, ale bydlíš v prázdnu mezi nimi. A co odpoledne, na které nemáš vůbec nic? Je prázdné, nebo teprve k něčemu bude?
+
+Tao te ťing radí na nic netlačit. Kdo chce získat svět silou, ten ho podle ní zničí. Konfucius by namítl, že bez práce na sobě se dobrým nestaneš. Kdy ti něco vyšlo, až když jsi přestal tlačit? A kdy by se bez tlaku nestalo nic?
+
+</Oddil>
+
+<Oddil kotva="motyl" nazev="Motýl">
+
+Ve 4. století př. n. l., v době [Aristotela](/osobnost/aristoteles/), žil v Číně Čuang Čou. Říká se mu Čuang-c’, Mistr Čuang. V knize, která nese jeho jméno, se mu zdá, že je motýl. Poletuje, je mu dobře a o žádném Čouovi neví.
+
+Pak se probudí a je to zase on, celý Čou. Nebo ne?
+
+<Citat id="cuang-c-2-motyl" />
+
+Řekneš, že se přece probudil. Jenže ve snu se taky občas probudíš a sen jde dál. Podle čeho právě teď poznáš, že nespíš?
+
+Něco se ve světě pořád mění v něco jiného. V téže knize umře Čuang-c’ovi žena. Přítel Chuej-c’ ho přijde utěšit a najde ho, jak sedí na zemi, bubnuje na mísu a zpívá. To je moc, řekne mu. Žila s tebou, vychovala ti děti a zestárla.
+
+Čuang-c’ odpoví, že když umřela, bylo mu jako každému. Truchlil. Až potom si řekl, že její život přišel a odešel, jako jde za sebou jaro, léto, podzim a zima. Přítel ho slyšel zpívat. Slyšel by někdo i to, co bylo předtím?
+
+</Oddil>
+
+<Oddil kotva="radost-ryb" nazev="Radost ryb">
+
+S Chuej-c’em se Čuang-c’ často přel. Jednou se spolu procházeli po mostě nad řekou Chao. Postav se vedle nich.
+
+<Dialog id="cina-radost-ryb" />
+
+Vyhrál Čuang-c’, nebo se jen vykroutil?
+
+Kamarádka u oběda mlčí a hýbe jídlem po talíři. Nejsi ona. Odkud víš, že jí něco je? Kdyby se to vědět nedalo, neměl by Konfuciův ohled o co stát. A kdybys to věděl vždycky, nemusel by ses ptát.
+
+</Oddil>
+
+<Oddil kotva="je-to-nabozenstvi" nazev="Je to náboženství?">
+
+Žák se ptal, jak sloužit duchům. Konfucius mu odpověděl otázkou:
+
+<Citat id="hovory-11-12-duchove" />
+
+Na smrt se žák zeptal taky a dopadl stejně: neznáš ještě život, jak bys mohl znát smrt? Přesto stojí v Číně šestnáct set Konfuciových chrámů. A Lao-c’, o kterém nevíme, jestli žil, se v taoistických chrámech od 2. století uctívá jako bůh.
+
+K některému náboženství se v průzkumu z roku 2018 přihlásil v Číně jeden dospělý z deseti. V témže průzkumu řekly tři čtvrtiny lidí, že během roku navštívily hrob někoho z rodiny.
+
+Co z toho je víra, co zvyk a co prostě ohled? A kam bys zařadil svíčku, kterou u vás doma zapalujete na Dušičky?
+
+</Oddil>
+
+<LideTradice tradice={props.tradice} />
+
+<MistaTradice tradice={props.tradice} />
+
+<KamDal odkazy={[
+  { href: '/otazka/jak-spolu-mame-zit/', nadtitulek: 'Velká otázka 8', text: 'Jak spolu máme žít?' },
+  { href: '/otazka/kdo-vlastne-jsem/', nadtitulek: 'Velká otázka 5', text: 'Kdo vlastně jsem?' },
+  { href: '/nabozenstvi/buddhismus/', nadtitulek: 'Náboženství', text: 'Buddhismus: dva šípy a jeden vůz' },
+  { href: '/nabozenstvi/', nadtitulek: 'Náboženství světa', text: 'Co je náboženství?' },
+]} />

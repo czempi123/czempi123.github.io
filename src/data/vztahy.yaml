@@ -149,3 +149,8 @@
 - { od: aristoteles, k: buridan, typ: vliv-textem, poznamka: "vykládal jeho Etiku", zdroj: sep-buridan }
 - { od: ockham, k: buridan, typ: vliv-textem, poznamka: "znal jeho logiku, ale nejmenuje ho", zdroj: sep-buridan }
 - { od: boethius, k: christine-de-pizan, typ: vliv-textem, poznamka: "jeho Útěcha ji jednou v noci vytrhla ze smutku", citat: utecha-i-2-lek, zdroj: christine-cesta }
+
+# Okno do Asie, T2: docs/podklady/jinde-asie.md › Doplněno v kroku T2. Lao-c’ a Čuang-c’ vztah nemají: představa učitele
+# a žáka je pozdější (SEP Zhuangzi 2). Polemika stojí na místě Čuang-c’ 14 (buben a ztracené dítě) a 2 (konfuciáni a mohisté).
+- { od: lao-c, k: konfucius, typ: znali-se, tradovany: true, poznamka: "Konfucius se ho přišel zeptat na obřady", zdroj: sep-laozi }
+- { od: cuang-c, k: konfucius, typ: polemika, poznamka: "pomůže dobrotě, když se o ní pořád mluví?", citat: hovory-15-24-ohled, zdroj: cuang-c-14 }

@@ -75,6 +75,18 @@ hlasy:
       jestli mají muži pravdu, když tvrdí, že ženy chápou hůř. Rozum odpoví:
     citat: christine-mesto-dam-i-27
     zdroje: [christine-mesto-dam]
+  # Okno do Asie, T2: Konfucius (podklady jinde-asie › Doplněno v kroku T2). Případ má dva spory: kdo rozhodne a jak se
+  # přitom chovat k těm, kdo prohráli. O tom druhém mluví on.
+  - osoba: konfucius
+    odpoved: "Rozhodněte, jak chcete, ale každý ať má na paměti jedno: chtěl bys, aby takhle rozhodli o tobě? Kdo by nechtěl být přehlasován bez vysvětlení, ať ho druhým dá."
+    myslenka: >-
+      Konfucius sloužil jako úředník ve státě Lu a vypráví se, že pak nabízel rady dalším vladařům. Žádný o ně nestál.
+      Že by dobrou obec udělala jen správná pravidla, nevěřil. Záleží na tom, jak se k sobě lidé chovají u dveří a u stolu.
+
+
+      Žák se ho zeptal, co je lidskost, a dostal návod na běžný den:
+    citat: hovory-12-2-host
+    zdroje: [sep-confucius, hovory-legge]
 kamDal:
   - { href: /smer/stoicismus/#spor, nadtitulek: Směr, text: Stoicismus }
   - { href: /smer/kynismus/, nadtitulek: Směr, text: Kynismus }

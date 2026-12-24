@@ -1,0 +1,41 @@
+# Dialog · stránka Čínská tradice, oddíl Radost ryb: Čuang-c’ a Chuej-c’ na mostě nad řekou Chao (Čuang-c’ 17).
+# Podklad: docs/podklady/jinde-asie.md › Citáty 8 a Doplněno v kroku T2 (celý rozhovor čínsky, vlastní převod).
+# Všechny repliky obou přátel jsou z pramene. Na volby studenta proto neodpovídají vymyšlenou větou, ale popisem děje
+# (`predOdpovedi`), a rozhovor jde dál, jak v knize stojí. Úplný závěr je v třetím uzlu. Nic se neukládá.
+druh: dialog
+obdobi: 2
+zdroje: [cuang-c-17]
+scena: Voda pod mostem je čistá a hejno malých ryb se v ní otáčí ke slunci a zase pryč.
+otazka: Mají ryby radost?
+uzly:
+  - id: ryby
+    mluvci: Čuang-c’
+    replika: { text: "Jak si ty rybky volně plavou! To je radost ryb.", misto: "Čuang-c’ 17" }
+    volby:
+      - text: Nejsi ryba. Odkud to víš?
+        predOdpovedi: Chuej-c’ vedle tebe se zeptá přesně na totéž.
+      - text: Vypadají tak.
+        predOdpovedi: Chuej-c’ s tebou nesouhlasí. Čuang-c’ přece není ryba, tak odkud ví, že mají radost?
+      - text: Ryby radost nemají.
+        predOdpovedi: To Chuej-c’ netvrdí. Ptá se opatrněji. Čuang-c’ není ryba, tak odkud ví, že ji mají?
+    navrat: { text: "Nejsi já. Odkud víš, že to nevím?", misto: "Čuang-c’ 17" }
+  - id: pritel
+    mluvci: Chuej-c’
+    replika: { text: "Nejsem ty, a tak o tobě opravdu nevím.", misto: "Čuang-c’ 17" }
+    volby:
+      - text: Tím ses chytil do vlastní pasti.
+        predOdpovedi: Chuej-c’ zavrtí hlavou. Myslí si, že právě tím vyhrál.
+      - text: O kamarádech přece něco poznám.
+        predOdpovedi: Chuej-c’ mluví o Čuang-c’ovi a o rybách. O kamarádech zatím nepadlo slovo.
+      - text: Takže nikdo neví nic o nikom?
+        predOdpovedi: Tak daleko Chuej-c’ nejde. Chce dokončit svůj důkaz.
+    navrat: { text: "Ty ale zase nejsi ryba, a že nevíš, z čeho mají ryby radost, je tím hotová věc.", misto: "Čuang-c’ 17" }
+  - id: zacatek
+    mluvci: Čuang-c’
+    replika: { text: "Vraťme se na začátek. Zeptal ses mě, odkud vím, co je radost ryb.", misto: "Čuang-c’ 17" }
+    volby:
+      - text: Ano. A pořád čekám na odpověď.
+        predOdpovedi: Čuang-c’ se opře o zábradlí a podívá se dolů na vodu.
+      - text: Uhýbáš.
+        predOdpovedi: Čuang-c’ neuhne. Vezme přítele za slovo.
+    navrat: { text: "Když ses ptal, už jsi věděl, že to vím. Vím to odsud, z mostu nad řekou Chao.", misto: "Čuang-c’ 17" }

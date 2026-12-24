@@ -1,0 +1,55 @@
+# Změň jednu věc · stránka Čínská tradice, oddíl Otec a ovce, hned po Sporu Konfucius × Euthyfrón.
+# Podklad: docs/podklady/jinde-asie.md › Doplněno v kroku T2 (Hovory XIII, 18 a IV, 18; Euthyfrón 4b–e). Případ, možnosti
+# a podmínky jsou autorské. Podmínka „ublizuje“ je pojistka z plánu (Hranice): vazba v obou větvích řekne, že o násilí se
+# mluvit má, a nikde neradí vydržet. Je poslední, aby po ní hned přišel hlas zevnitř tradice a řádek pomoci.
+druh: zmena
+obdobi: 1
+nadtitulek: Myšlenkový pokus
+scena: >-
+  Představ si, že žijete na vsi. Večer najdeš ve chlévě cizí ovci a otec přizná, že ji vzal sousedovi.
+  Ráno soused obchází stavení a ptá se, jestli někdo něco neviděl.
+otazka: Co uděláš?
+moznosti:
+  - { id: reknu, text: "Řeknu sousedovi, kde ovce je." }
+  - { id: otci, text: "Sousedovi neřeknu nic, ale otce přemluvím, ať ji vrátí." }
+  - { id: mlcim, text: "Neřeknu nic. Je to můj otec." }
+podminky:
+  - id: cizi
+    prepinac: Zloděj je cizí
+    zmena: >-
+      Teď si představ, že ovci nevzal tvůj otec, ale člověk z druhého konce vsi. Znáš ho jen od vidění.
+    posun: >-
+      Čin se nezměnil, ovce chybí pořád stejně. Změnilo se jen to, kdo ji vzal.
+      Je to nespravedlivé, nebo mají blízcí na tvoji věrnost opravdu větší nárok?
+    stejne: >-
+      Otce soudíš stejně jako cizího. Euthyfrón by přikývl. Co bys odpověděl otci, kdyby řekl, že od tebe čekal víc?
+  - id: nevinny
+    prepinac: Obvinili někoho jiného
+    zmena: >-
+      Teď si představ, že za krádež má být potrestaný pasáček, který nic neudělal. Ty to víš a tvůj otec taky.
+    posun: >-
+      Dokud šlo o ovci, vypadalo to jinak. Teď by za tvoje mlčení zaplatil někdo třetí.
+      Kde přesně se tvoje věrnost otci zastavila?
+    stejne: >-
+      Pasáček na tvém rozhodnutí nic nezměnil. Jestli jsi mlčel už předtím, zkus si představit,
+      že tenhle rozhovor vedeš s ním. Co mu řekneš?
+  - id: ublizuje
+    prepinac: Otec někomu ubližuje
+    zmena: >-
+      Teď si představ, že žádná ovce nezmizela. Víš ale, že otec někoho doma bije.
+    posun: >-
+      Ovce se dá vrátit. Rány ne. O tomhle se mluvit má, a to s dospělým, který může pomoct,
+      i kdyby tě někdo prosil, ať mlčíš. Kdo to řekne, rodinu nezradil. Komu bys to řekl ty?
+    stejne: >-
+      Jestli jsi od začátku chtěl promluvit, tady je k tomu ten nejsilnější důvod. Jestli zůstáváš u mlčení,
+      zeptej se, koho chrání: toho, kdo bije, nebo toho, koho bije? O tomhle se mluvit má, s dospělým, kterému věříš.
+coUdelal:
+  osoba: konfucius
+  nadpis: Co by na to řekli
+  text: >-
+    Podle Konfucia syn otce kryje. Jinde v Hovorech ale dodává, že když rodiče dělají chybu,
+    má jim to dítě říct. Jemně, a znovu, když neposlechnou.
+
+
+    Euthyfróna by zajímal jen čin. Kdyby otce kryl jen proto, že je to otec, pokládal by se za spoluviníka.
+zdroje: [hovory-legge, platon-euthyfron]

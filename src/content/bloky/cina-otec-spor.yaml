@@ -1,0 +1,37 @@
+# Spor · stránka Čínská tradice, oddíl Otec a ovce: Konfucius × Euthyfrón „Máš svědčit proti vlastnímu otci?“
+# Podklad: docs/podklady/jinde-asie.md › Doplněno v kroku T2. Konfucius: Hovory XIII, 18 (ovce), IV, 18 (jemně namítat a neustat).
+# Že se spravedlnosti člověk učí doma, je náš výklad jeho nejsilnějšího důvodu (SEP Confucius 5: úcta doma vede k věrnosti venku).
+# Euthyfrón: Platón, Euthyfrón 4b–e. V datech není, proto jen označení. Nepotkali se; scéna to říká.
+# Každý mluví o jiném činu (krádež × smrt). Scéna to řekne nahlas, jinak by Spor straně s ovcí přál.
+druh: spor
+obdobi: 1
+nadtitulek: Spor
+scena: >-
+  Konfucius a Euthyfrón o sobě nevěděli. Každý měl před sebou jiný případ: jeden ukradenou ovci, druhý mrtvého člověka.
+  Otázka je ale stejná. Kdo z nich má pravdu, rozhodni sám.
+otazka: Má syn svědčit proti vlastnímu otci?
+strany:
+  - osoba: konfucius
+    postoj: Ne. Otce kryje.
+    argumenty:
+      - >-
+        Být přímý neznamená říct na každého všechno. I pouto mezi otcem a synem je pravda, kterou máš ctít.
+        Kdo ho zradí, aby vypadal poctivě, poctivý není.
+      - >-
+        Jak se chovat k druhým, se člověk učí nejdřív doma. Kdo nedokáže stát při vlastním otci,
+        při kom potom bude stát venku?
+      - >-
+        Krýt otce před úřadem neznamená mlčet před ním. Rodičům má syn říct, že dělají chybu. Jemně,
+        a když neposlouchají, nemá se toho vzdát.
+  - oznaceni: Euthyfrón
+    postoj: Ano. I proti otci.
+    argumenty:
+      - >-
+        Je směšné ptát se, jestli je mrtvý příbuzný, nebo cizí. Důležité je jediné: jestli ho ten druhý zabil právem.
+        Když ne, má se žalovat, i kdyby s tebou jedl u jednoho stolu.
+      - >-
+        Kdo o tom ví a dál s ním žije, jako by se nic nestalo, má na tom podíl. Žalobou očistí sebe i otce.
+      - >-
+        Rodina se na Euthyfróna zlobí a říká, že mrtvý byl jen nádeník a sám vrah. Kdo se ho tedy zastane,
+        když ne ten, kdo ví, co se stalo?
+zdroje: [hovory-legge, sep-confucius, platon-euthyfron]

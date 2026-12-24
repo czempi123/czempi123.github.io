@@ -625,6 +625,19 @@ prameny:
   - { id: sep-chan, druh: encyklopedie, nazev: "Chan Buddhism", autor: "Peter Hershock", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/buddhism-chan/", overeno: 2026-12-24, poznamka: "Buddhismus přišel do Číny ke konci dynastie Chan (206 př. n. l. – 220 n. l.) spolu s rostoucím obchodem napříč Eurasií." }
   - { id: pew-buddhiste-2025, druh: data, nazev: "How the Global Buddhist Population Changed From 2010 to 2020", dilo: "Pew Research Center, 9. 6. 2025", url: "https://www.pewresearch.org/religion/2025/06/09/buddhist-population-change/", overeno: 2026-12-24, poznamka: "324 milionů v roce 2020, něco přes 4 % lidí; nejvíc v Thajsku (68 milionů, 94 % obyvatel); v Indii asi 10 milionů, méně než 1 %." }
   - { id: hovory-10-17, druh: pramen, nazev: "Hovory X, 17", autor: "Konfucius a jeho žáci", dilo: "Lun-jü, čínsky zh.wikisource, angl. J. Legge (Gutenberg 3330; tam X, 12)", url: "https://www.gutenberg.org/ebooks/3330", overeno: 2026-12-24, poznamka: "Shořela stáj; Mistr se vrátil od dvora a zeptal se, jestli se stalo něco lidem. Na koně se nezeptal." }
+  # Okno do Asie, T2 (Čínská tradice): docs/podklady/jinde-asie.md › Doplněno v kroku T2. Čínské texty z zh.wikisource.org.
+  - { id: hovory-legge, druh: pramen, nazev: "Hovory IV, 18; XI, 12; XII, 2; XIII, 18; XV, 24", autor: "Konfucius a jeho žáci", dilo: "Lun-jü, čínsky zh.wikisource, angl. J. Legge (Gutenberg 3330; číslování se místy liší)", url: "https://www.gutenberg.org/ebooks/3330", overeno: 2026-12-24, poznamka: "Rodičům se má jemně namítnout a neustat (IV, 18); neumíš sloužit lidem, jak bys sloužil duchům, neznáš život, jak bys znal smrt (XI, 12); lidskost: jako bys vítal vzácného hosta, co sám nechceš, nedělej druhým (XII, 2); otec, který ukradl ovci (XIII, 18); jedno slovo na celý život, šu (XV, 24)." }
+  - { id: kniha-o-synovske-ucte, druh: pramen, nazev: "Kniha o synovské úctě 15", autor: neznámý, dilo: "Siao-ťing, čínsky (今文孝經, zh.wikisource)", url: "https://zh.wikisource.org/wiki/今文孝經", overeno: 2026-12-24, poznamka: "Ceng-c’ se ptá, jestli je úcta poslouchat otcovy příkazy. Mistr: Co to povídáš! Když jde o nespravedlnost, syn se otci postavit musí; jak by mohla být úcta v tom, že jen poslouchá?" }
+  - { id: kung-c-tia-ju, druh: pramen, nazev: "Rodinné rozpravy Konfuciovy 15", autor: neznámý, dilo: "Kchung-c’ ťia-jü, čínsky (孔子家語, kniha IV, zh.wikisource)", url: "https://zh.wikisource.org/wiki/孔子家語/卷四", overeno: 2026-12-24, poznamka: "Ceng-c’ přesekl kořeny melounů, otec ho zbil velkou holí do bezvědomí; hrál a zpíval, aby otec slyšel, že je v pořádku; Konfucius se rozzlobil, nechtěl ho pustit dovnitř a připomněl Šuna, který před velkou holí utíkal. Pozdní sbírka; totéž vyprávění zná SEP Confucius 5 z Chanova výkladu Písní (8)." }
+  - { id: sep-laozi, druh: encyklopedie, nazev: "Laozi", autor: "Alan Chan", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/laozi/", overeno: 2026-12-24, poznamka: "Podle čínských pramenů 6. století př. n. l., podle části badatelů zcela legendární; Lao-c’ nejspíš znamená Starý mistr; podle S’-ma Čchiena archivář na dvoře Čou, Konfucius se ho ptal na obřady; strážce průsmyku a kniha o pěti tisících znacích; o rodišti se badatelé přou; v náboženském taoismu bůh." }
+  - { id: tao-te-ting, druh: pramen, nazev: "Tao te ťing 11 a 29", autor: "připisováno Lao-c’ovi", dilo: "Tao te ťing, čínsky (Wang Piho znění, zh.wikisource), angl. J. Legge (Gutenberg 216)", url: "https://www.gutenberg.org/ebooks/216", overeno: 2026-12-24, poznamka: "Hliněná nádoba, dveře a okna: k užitku je to, co je prázdné (11). Kdo chce svět získat tím, že na něj bude tlačit, zničí ho (29)." }
+  - { id: sep-zhuangzi, druh: encyklopedie, nazev: "Zhuangzi", autor: "Chad Hansen", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/zhuangzi/", overeno: 2026-12-24, poznamka: "Druhá polovina 4. století př. n. l.; drobný úředník; velkou část knihy napsali jiní; terčem byli dogmatičtí konfuciáni; rozhovory Lao Tana s Konfuciem složili nejspíš jeho následovníci; žákem Lao-c’a nebyl." }
+  - { id: iep-zhuangzi, druh: encyklopedie, nazev: "Zhuangzi", dilo: Internet Encyclopedia of Philosophy, url: "https://iep.utm.edu/zhuangzi/", overeno: 2026-12-24, poznamka: "Tradičně 369–298 př. n. l.; podle S’-ma Čchiena z vesnice Meng ve státě Sung." }
+  - { id: cuang-c-2, druh: pramen, nazev: "Čuang-c’ 2", autor: "Čuang-c’", dilo: "Čuang-c’, čínsky (zh.wikisource), angl. H. A. Giles (Gutenberg 59709)", url: "https://www.gutenberg.org/ebooks/59709", overeno: 2026-12-24, poznamka: "Motýl; mezi Čouem a motýlem nějaký rozdíl být musí, říká se tomu proměna věcí. Konfuciáni a mohisté: co jeden potvrdí, druhý popře." }
+  - { id: cuang-c-14, druh: pramen, nazev: "Čuang-c’ 14", autor: "Čuang-c’ova škola", dilo: "Čuang-c’, čínsky (莊子/天運, zh.wikisource)", url: "https://zh.wikisource.org/wiki/莊子/天運", overeno: 2026-12-24, poznamka: "Lao Tan vytýká Konfuciovi řeči o lidskosti a povinnosti: jako by někdo s velkým bubnem hledal ztracené dítě; labuť se nekoupe každý den, a je bílá. Konfucius tři dny mlčel a pak řekl, že viděl draka. Setkání klade do jeho jednapadesáti let." }
+  - { id: cuang-c-17, druh: pramen, nazev: "Čuang-c’ 17", autor: "Čuang-c’ova škola", dilo: "Čuang-c’, čínsky (莊子/秋水, zh.wikisource), angl. H. A. Giles (Gutenberg 59709)", url: "https://www.gutenberg.org/ebooks/59709", overeno: 2026-12-24, poznamka: "Celý rozhovor o radosti ryb i se závěrem „vím to odsud, od řeky Chao“." }
+  - { id: cuang-c-18, druh: pramen, nazev: "Čuang-c’ 18", autor: "Čuang-c’ova škola", dilo: "Čuang-c’, čínsky (莊子/至樂, zh.wikisource)", url: "https://zh.wikisource.org/wiki/莊子/至樂", overeno: 2026-12-24, poznamka: "Smrt ženy: Chuej-c’ ho najde, jak bubnuje na mísu a zpívá; napřed to na něj dolehlo jako na každého, pak přirovnal její život ke střídání čtyř ročních dob a přestal plakat." }
+  - { id: pew-cina-2023, druh: data, nazev: "Measuring Religion in China", dilo: "Pew Research Center, 30. 8. 2023", url: "https://www.pewresearch.org/religion/2023/08/30/measuring-religion-in-china/", overeno: 2026-12-24, poznamka: "Průzkum CGSS 2018: k některému náboženství se hlásí 10 % dospělých, hrob člena rodiny během roku navštívily tři čtvrtiny; 1 600 Konfuciových chrámů podle státní statistiky (kapitola Confucianism)." }
 
 citaty:
   - id: obrana-38a
@@ -6623,6 +6636,100 @@ citaty:
       druh: vlastni
       podle: "anglický překlad S. Dhammiky („Now Beloved-of-the-Gods feels deep remorse for having conquered the Kalingas“); Milovaný bohy je králův titul"
     zdroj: asokuv-edikt-xiii
+  # Okno do Asie, T2: čínské texty, vlastní převody (docs/podklady/jinde-asie.md › Doplněno v kroku T2).
+  - id: hovory-10-17-staj
+    osoba: konfucius
+    autor: Konfucius
+    dilo: Hovory (Lun-jü)
+    misto: "X, 17"
+    cesky: "Stalo se něco lidem?"
+    original: "傷人乎？"
+    preklad:
+      druh: vlastni
+      podle: "čínský text; angl. J. Legge („Has any man been hurt?“)"
+    zdroj: hovory-10-17
+  - id: hovory-15-24-ohled
+    osoba: konfucius
+    autor: Konfucius
+    dilo: Hovory (Lun-jü)
+    misto: "XV, 24"
+    cesky: "Co sám nechceš, nedělej druhým."
+    oCem: "Žák chtěl jediné slovo, podle kterého se dá žít."
+    original: "己所不欲，勿施於人。"
+    preklad:
+      druh: vlastni
+      podle: "čínský text; angl. J. Legge"
+    zdroj: hovory-legge
+  - id: hovory-12-2-host
+    osoba: konfucius
+    autor: Konfucius
+    dilo: Hovory (Lun-jü)
+    misto: "XII, 2"
+    cesky: "Vyjdi z domu, jako bys šel přivítat vzácného hosta. Co sám nechceš, nedělej druhým. Pak na tebe nikdo nezanevře v obci ani doma."
+    oCem: "Rada pro žáka, který chtěl vědět, co je lidskost."
+    original: "出門如見大賓……己所不欲，勿施於人。在邦無怨，在家無怨。"
+    preklad:
+      druh: vlastni
+      podle: "čínský text; angl. J. Legge; zkráceno o větu, že lid se má do práce posílat, jako by šlo o velkou oběť"
+    zdroj: hovory-legge
+  - id: hovory-13-18-ovce
+    osoba: konfucius
+    autor: Konfucius
+    dilo: Hovory (Lun-jü)
+    misto: "XIII, 18"
+    cesky: "U nás jsou přímí lidé jiní. Otec kryje syna a syn kryje otce. I v tom je přímost."
+    oCem: "Vladař se mu pochlubil synem, který u soudu mluvil proti vlastnímu tátovi."
+    original: "吾黨之直者異於是，父爲子隱，子爲父隱，直在其中矣。"
+    preklad:
+      druh: vlastni
+      podle: "čínský text; angl. J. Legge"
+    zdroj: hovory-legge
+  - id: hovory-11-12-duchove
+    osoba: konfucius
+    autor: Konfucius
+    dilo: Hovory (Lun-jü)
+    misto: "XI, 12"
+    cesky: "Neumíš ještě sloužit lidem, jak bys mohl sloužit duchům?"
+    original: "未能事人，焉能事鬼？"
+    preklad:
+      druh: vlastni
+      podle: "čínský text; angl. J. Legge"
+    zdroj: hovory-legge
+  - id: synovska-ucta-15
+    tradice: cinska-tradice
+    autor: Kniha o synovské úctě
+    dilo: Siao-ťing
+    misto: "15"
+    cesky: "Když jde o nespravedlnost, syn se otci postavit musí."
+    original: "故當不義，則子不可以不爭於父"
+    preklad:
+      druh: vlastni
+      podle: "čínský text (今文孝經)"
+    zdroj: kniha-o-synovske-ucte
+  - id: tao-te-ting-11-nadoba
+    osoba: lao-c
+    autor: připisováno Lao-c’ovi
+    dilo: Tao te ťing
+    misto: "11"
+    cesky: "Z hlíny se hněte nádoba, ale k užitku je to prázdné v ní."
+    oCem: "Čím je hrnek hrnkem."
+    original: "埏埴以為器，當其無，有器之用。"
+    preklad:
+      druh: vlastni
+      podle: "čínský text; angl. J. Legge"
+    zdroj: tao-te-ting
+  - id: cuang-c-2-motyl
+    osoba: cuang-c
+    autor: Čuang-c’
+    dilo: Čuang-c’
+    misto: "2"
+    cesky: "Nevěděl, jestli se Čouovi zdálo, že je motýl, nebo jestli se motýlovi zdá, že je Čou."
+    oCem: "Probuzení, po kterém si člověk není jistý sám sebou."
+    original: "不知周之夢爲胡蝶與？胡蝶之夢爲周與？"
+    preklad:
+      druh: vlastni
+      podle: "čínský text; angl. H. A. Giles"
+    zdroj: cuang-c-2
 
 obrazky:
   # Medailonky středověku, krok D (22. 12. 2026): autor schválil právě tenhle jeden obrázek (Co rozhodnout, bod 2). Licence

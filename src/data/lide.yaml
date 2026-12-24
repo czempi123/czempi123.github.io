@@ -359,16 +359,46 @@
   zemrel: { rok: -479, priblizne: true }
   obdobi: 1
   hloubka: medailonek
+  medailonek: true
   tradice: cinska
+  nabozenstvi: [cinska-tradice]
   okno: hlavni
   otazky: [1, 8]
   mista:
     - { misto: zou, role: narozeni, zdroj: sep-confucius }
     - { misto: lu, role: pusobeni, zdroj: sep-confucius }
     - { misto: lu, role: smrt, rok: -479, priblizne: true, zdroj: sep-confucius }
-  kdo: Čínský učitel a úředník, jehož výroky zapsali žáci.
-  proc: Učil, že dobrý život a dobrá společnost stojí na výchově, úctě a lidskosti.
-  zdroje: [sep-confucius]
+  kdo: Čínský učitel a úředník ze státu Lu, jehož výroky sebrali do Hovorů až jeho následovníci.
+  proc: "Když po něm žák chtěl jedno slovo, kterým se dá řídit celý život, odpověděl: ohled na druhé."
+  atribut:
+    ikona: stable
+    nazev: stáj
+    proc: Když mu shořela stáj, zeptal se na lidi, a na koně ne.
+    zdroj: hovory-10-17
+  zdroje: [sep-confucius, hovory-legge, hovory-10-17]
+
+# Okno do Asie, T2: Lao-c’ jen s tradičním datem (SEP Laozi: podle čínských pramenů 6. století, starší současník Konfucia;
+# konec doby činnosti podle setkání, které Čuang-c’ 14 klade do Konfuciových 51 let). Rodiště sporné, proto jen dvůr Čou.
+- id: lao-c
+  jmeno: Lao-c’
+  jmeno2: Lao-c’a
+  aktivni: { od: -550, do: -500, priblizne: true }
+  obdobi: 1
+  hloubka: medailonek
+  medailonek: true
+  tradice: cinska
+  nabozenstvi: [cinska-tradice]
+  otazky: [1]
+  mista:
+    - { misto: lojang, role: pusobeni, zdroj: sep-laozi }
+  kdo: Starý mistr z čínských vyprávění, o kterém se neví, jestli opravdu žil.
+  proc: Připisuje se mu kniha Tao te ťing, která radí na nic netlačit a nechat věci jít jejich vlastní cestou.
+  atribut:
+    ikona: vessel
+    nazev: nádoba
+    proc: V knize, která nese jeho jméno, je nádoba užitečná tím, že je uvnitř prázdná.
+    zdroj: tao-te-ting
+  zdroje: [sep-laozi, tao-te-ting]
 
 # Okno do Asie, T1 (24. 12. 2026, autor na kartičce): docs/podklady/jinde-asie.md › a. Stránku medailonku zatím nemá:
 # chybí mu vztah, první přibude se Šankarou (T3). Do té doby vede karta okna na stránku Buddhismus.
@@ -804,6 +834,28 @@
     proc: "Vypráví se, že za bouře na lodi ukázal na prasátko, které klidně žralo: takový klid má mít moudrý."
     zdroj: dl-ix-68
   zdroje: [sep-pyrrho, dl-ix-68, dl-ix-61, dl-ix-67, dl-ix-62, sextos-ph-i, eusebios-pe-xiv-18]
+
+# Okno do Asie, T2: rodná vesnice Meng leží podle různých pramenů jinde (mapa-orientace.md), stát Sung je jistější (IEP).
+- id: cuang-c
+  jmeno: Čuang-c’
+  jmeno2: Čuang-c’a
+  aktivni: { od: -350, do: -300, priblizne: true }
+  obdobi: 2
+  hloubka: medailonek
+  medailonek: true
+  tradice: cinska
+  nabozenstvi: [cinska-tradice]
+  otazky: [5, 7]
+  mista:
+    - { misto: sung, role: narozeni, zdroj: iep-zhuangzi }
+  kdo: Čínský myslitel a vypravěč z doby Aristotelovy, drobný úředník ze státu Sung.
+  proc: Ptal se, odkud člověk ví, že zrovna nespí a že rozumí radosti někoho jiného, třeba ryby.
+  atribut:
+    ikona: butterfly
+    nazev: motýl
+    proc: V jeho knize se mu zdá, že je motýl, a po probuzení neví, kdo se zdá komu.
+    zdroj: cuang-c-2
+  zdroje: [sep-zhuangzi, iep-zhuangzi, cuang-c-2, cuang-c-17]
 
 - id: lucretius
   jmeno: Lucretius
