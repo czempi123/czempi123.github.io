@@ -11,10 +11,14 @@ import { dataZapisniku } from '../../components/denik/_zapisnik-data';
 import { parse } from 'yaml';
 import vypravyYaml from '../../data/vypravy.yaml?raw';
 import { Vypravy, chybyVyprav, odpovedVypravy, pokynVypravy, type VypravaV } from '../../lib/herna/vypravy';
-import { data, osoby, mistaPodleId } from '../../lib/data';
+import prehravaniYaml from '../../data/prehravani.yaml?raw';
+import { Pribehy, chybyPribehu, slozPribeh, type DataPribehu } from '../../lib/prehravani';
+import { zivot } from '../../lib/casy';
+import { data, osoby, mistaPodleId, citatyPodleId, pramenyPodleId } from '../../lib/data';
 import { nezlomitelne } from '../../lib/sazba.js';
 
-const vstup = vstupMapy(await adresaStranekOsob());
+const adresa = await adresaStranekOsob();
+const vstup = vstupMapy(adresa);
 // Logo dostane období výchozího roku mapy už při sestavení; po načtení ho ostrov drží podle roku.
 const obdobiMapy = obdobiProRok(vstup.obdobi, -360);
 // Koho student potkal (razítko u jména): adresy stránek osob a filozofové cest; deník čte až prohlížeč.
@@ -27,6 +31,12 @@ const vypravy: VypravaV[] = vypravyData.map((v) => {
   const o = osoby.get(v.osoba)!;
   return { id: v.id, obdobi: v.obdobi, osoba: v.osoba, rok: v.rok, otazka: nezlomitelne(v.otazka), pokyn: nezlomitelne(pokynVypravy(o)), odpoved: nezlomitelne(odpovedVypravy(v, o, mistaPodleId)) };
 });
+// Přehrát období: vyprávění po zastaveních z YAML, složené z dat (citáty, vztahy, kotvy); chyba zastaví sestavení.
+const dataPribehu: DataPribehu = { osoby, mista: mistaPodleId, vztahy: data.vztahy, udalosti: data.udalosti, citaty: citatyPodleId, prameny: pramenyPodleId, obdobi: data.obdobi };
+const pribehyData = Pribehy.parse(parse(prehravaniYaml));
+const chybyVypraveni = chybyPribehu(pribehyData, dataPribehu);
+if (chybyVypraveni.length) throw new Error(`Přehrát období (src/data/prehravani.yaml):\n- ${chybyVypraveni.join('\n- ')}`);
+const pribehy = pribehyData.map((p) => slozPribeh(p, dataPribehu, adresa, zivot, nezlomitelne));
 ---
 <Zakladni
   titulek="Mapa a čas"
@@ -37,5 +47,5 @@ const vypravy: VypravaV[] = vypravyData.map((v) => {
   aplikace
 >
   <h1 class="vizualne-skryte">Mapa a čas</h1>
-  <MapaACas client:load {vstup} potkaniMapa={potkani} {vypravy} />
+  <MapaACas client:load {vstup} potkaniMapa={potkani} {vypravy} {pribehy} />
 </Zakladni>

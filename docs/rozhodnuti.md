@@ -6,6 +6,16 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 24. 12. 2026: Přehrát období vypráví (prehrat-obdobi)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Přehrát období vede studenta po zastaveních s příběhem místo minuty zrychlených let | Autor 24. 12. 2026: má to období opravdu přehrát, ukázat, co se kdy dělo a kdo s čím přišel, a vysvětlit to |
+| Nadpis zastavení je otázka, se kterou člověk přišel | Student si spíš odnese otázku než jméno směru |
+| Vyprávění bere všechny hlavní postavy a k nim ty, bez kterých by nit chyběla (Parmenidés, Chrýsippos, Plótínos, Averroes, Hildegarda) | Samotné hlavní postavy by nevysvětlily, na koho kdo navázal |
+| Skoky po desetiletích zmizely; při omezeném pohybu student obrací scény | Deset let dělají šipky u roku a scéna řekne víc než prázdné desetiletí |
+| Na mapě je u hlavní postavy napřed velké jméno a plné pole, ostatní místa mají jen tón doby | Tučné jméno autorovi nestačilo; na telefonu jména nebyla vůbec |
+
 ## 24. 12. 2026: Achilles, ne Achilleus (antika-dluh, R1)
 
 | Rozhodnutí | Důvod |

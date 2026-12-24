@@ -68,6 +68,21 @@ export function pohledNaZivot(body: [number, number][], p: Rozmer, v: Volno, tel
 
 const protina = (a: Obdelnik, b: Obdelnik) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 
+/** Jak zblízka vyprávění období ukazuje jedno místo a kolik volné části smí zabrat dvojice míst. */
+const PRIBEH = { krat: 1.7, cil: 0.6 };
+/**
+ * Pohled na scénu vyprávění: jedno místo zblízka uprostřed volné části, dvě místa (odkud čára vede a kam) obě
+ * najednou, nejvýš stejně zblízka. Lísteček potřebuje kolem místa prostor, proto dvojice nesmí vyplnit celou plochu.
+ */
+export function pohledNaBody(body: [number, number][], p: Rozmer, v: Volno, telefon: boolean): Kamera {
+  const doma = vychoziPohled(p, v, telefon).s;
+  const [xs, ys] = [body.map((b) => b[0]), body.map((b) => b[1])];
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const vejde = Math.min((v.w * PRIBEH.cil) / Math.max(1, x1 - x0), (v.h * PRIBEH.cil) / Math.max(1, y1 - y0));
+  const s = Math.max(doma * MEZE_PRIBLIZENI.min, Math.min(doma * PRIBEH.krat, vejde));
+  return { s, x: (x0 + x1) / 2 - (v.x + v.w / 2) / s, y: (y0 + y1) / 2 - (v.y + v.h / 2) / s };
+}
+
 export interface StitekKraje { id: string; x: number; y: number; w: number; h: number }
 /**
  * Štítky lidí mimo výřez: každý na okraji volné části ve směru svého místa. Když tam stojí jiný štítek nebo ovládání,

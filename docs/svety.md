@@ -40,12 +40,23 @@ Mapa je plocha celé stránky pod pásem období a všechno ostatní leží nad 
 - **Panel Co na mapě ukázat** leží ve vrchní vrstvě prohlížeče (`popover`), vedle svého tlačítka: nic ho nezakryje a on nezakryje kartu.
 - **Trasa života** vybraného vede přes jeho zastávky, projitá část plně, zbytek tečkovaně.
 
+### Přehrát období
+
+Vyprávění po zastaveních, ne zrychlený posuvník. Mapa přeletí na místo, rok doběhne a papír na místě karty (na telefonu list zespodu, `mapa/PribehObdobi.svelte`) řekne rok, místo, kdo to je, s jakou otázkou přišel, jeho slova a na koho navázal. Od toho vede na mapě čára, prošlá místa zůstávají jako tečky.
+
+- **Obsah** je v `src/data/prehravani.yaml`: úvod, 11 až 13 zastavení a závěr. `src/lib/prehravani.ts` ho kontroluje proti datům (místo v daném roce, roky v okně a za sebou, citát patří té osobě, vztah je ve `vztahy.yaml`, nechybí žádná hlavní postava, text nejvýš 250 znaků); chyba zastaví sestavení.
+- **Mezitím ve světě** doplní sama data: kotvy z `udalosti.yaml` od minulého zastavení. Kotvu, kterou vypráví text, zapiš do `udalosti` zastavení.
+- **Čas:** let 1,8 s, pak 3,5 s a 58 ms na znak (`TEMPO`). Celé období trvá tři až pět minut. Testy zrychlí `window.atlasPrehravaniObdobi = { tempo: 0.004 }`.
+- **Vlastní cesta:** posunutá mapa vyprávění zastaví. Klepnutí na člověka, posuvník, řeka i hledání ho odloží a ucho nad osou nabídne Pokračovat. Jiné období ho ukončí.
+- **Omezený pohyb a Klidný režim:** nic se samo nehýbe, ucho říká Projít období a scény obrací student tlačítky Zpět a Dál.
+- **Nové období:** přidej do YAML další záznam, tlačítko se na mapě objeví samo.
+
 ## Hlavní postavy
 
 Pár lidí v každém období, které má student poznat nejdřív, drží příznak `hlavni: true` v `src/data/lide.yaml` (čtyři až sedm na období, hlídá `tests/data/hlavni-postavy.test.ts`). Hloubka stránky (portrét, profil, medailonek) je něco jiného: říká, jak dlouhý příběh člověk má, ne jak je důležitý.
 
 - **Lidé a směry a stránka období:** hlavní postavy na poli v barvě doby, velká karta s větou `proc` (`osobnost/HlavniPostavy.astro`). Pod nimi „Další lidé té doby“ na listu: kdo má vlastní příběh, na menší kartě, ostatní v řádcích.
-- **Mapa a čas:** na štítku místa se jmenují první a tučně, v řece životů mají tučné jméno a plný pruh, ostatní tenký. V panelu Co na mapě ukázat jde nechat jen je (platí pro tu návštěvu, vybraný člověk zůstane).
+- **Mapa a čas:** štítek jejich místa nese napřed velké jméno a pod ním město, má plné pole v barvě doby a silnější hranu, i na telefonu. Ostatní místa mají pole jen v tónu doby a napřed město (`listek--hlavni`, `jen-spendlik--hlavni`, `okraj--hlavni` v `Mapa.svelte`). Stojí-li na jednom místě víc hlavních postav, jdou od nejstarší. V řece životů mají tučné jméno a plný pruh, ostatní tenký. V panelu Co na mapě ukázat jde nechat jen je (platí pro tu návštěvu, vybraný člověk zůstane).
 - Nikdo se neskrývá a u ostatních nestojí nic, co by je shazovalo. Nové období: stačí příznak v datech.
 
 ## Tři hotové světy
