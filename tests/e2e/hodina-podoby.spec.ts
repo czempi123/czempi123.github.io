@@ -262,10 +262,10 @@ test('promítání: jen otázka a možnosti, otevřená otázka s Ukázat možno
   const r = await popis.boundingBox();
   expect(r!.width).toBeLessThanOrEqual(1);
   const platno = await cast(page, KRESBA, 'platno').boundingBox();
-  // Loď je široká kresba: ovládání pod ní a kresba přes celou šířku sloupce.
-  await expect(page.locator(`#${KRESBA}`)).toHaveAttribute('data-siroka', '');
-  expect(platno!.height).toBeGreaterThan(250);
-  expect(platno!.width).toBeGreaterThan(1000);
+  // Loď (herna-v2) je skoro čtvercová: na plátně bere celou výšku a ovládání stojí vedle ní.
+  await expect(page.locator(`#${KRESBA}`)).not.toHaveAttribute('data-siroka');
+  expect(platno!.height).toBeGreaterThan(400);
+  expect(platno!.width).toBeGreaterThan(500);
   expect(platno!.y + platno!.height).toBeLessThanOrEqual(720);
   await expect(tlMoznosti(page)).toBeHidden();
   await axe(page);
@@ -277,7 +277,7 @@ for (const [w, h] of [[1280, 720], [1920, 1080]] as const) {
       await page.setViewportSize({ width: w, height: h });
       await page.emulateMedia({ colorScheme: rezim });
       await promitat(page, SNIMKOVA);
-      const jmena = ['volba-moznosti', 'odkryj-otevrena', 'spor-moznosti', 'volba-otevrena', 'kresba-siroka', 'kresba'];
+      const jmena = ['volba-moznosti', 'odkryj-otevrena', 'spor-moznosti', 'volba-otevrena', 'kresba-lod', 'kresba'];
       for (let i = 0; i < 6; i++) {
         await naZastaveni(page, i + 1, 6);
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

@@ -6,6 +6,16 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 24. 12. 2026: Hlavní postavy každého období (klicove-osoby)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Každé hotové období má šest hlavních postav: 1) Thalés, Hérakleitos, Démokritos, Sókratés, Platón, Aristotelés; 2) Diogenés, Epikúros, Zénón z Kitia, Seneca, Epiktétos, Marcus Aurelius; 3) Augustin, Avicenna, Anselm, Tomáš Akvinský, Ockham, Hus | Autor 24. 12. 2026: atlas je široký a student má poznat, koho by opravdu znát měl. Výběr schválil na kartě |
+| Nikdo z atlasu nemizí, ostatní stojí v druhé řadě (Další lidé té doby) | Šířka atlasu není na škodu, chyběla přehlednost |
+| Hlavní postavu určuje vlastní příznak `hlavni` v `lide.yaml` (4 až 7 na období), ne délka stránky | Dlouhý profil má i člověk, u kterého student začínat nemusí, a naopak |
+| Mapa umí ukázat jen hlavní postavy; vypnuté je to po každém načtení | Kdo přijde na mapu, má vidět celou dobu a zúžit si ji sám |
+| Stránky otázek a hlavičky profilů hlavní postavy neoznačují | U otázky má každý hlas stejnou váhu |
+
 ## 23. 12. 2026: Průvodce pro toho, kdo je tu poprvé (pruvodce)
 
 | Rozhodnutí | Důvod |
@@ -613,3 +623,15 @@ Podklad: `docs/revize/audit-2026-11-12.md`, `docs/revize/recenze-obsahu-2026-11-
 | Tichá tečka u ikony Deník, když čeká Návrat (K6). Mění rozhodnutí z 2. 10. 2026, že Návrat nabízí jen deník a jinde nic | Odpověď 7 (výslovné ano); bez tečky Návrat uvidí jen ten, kdo deník otevře sám |
 | Pravidla pestrosti (14 bodů, `docs/plany/stredovek.md` › Po auditu) platí od celku 11; do skillů je zapíše až `uklid-v1`, `CLAUDE.md` se teď nemění | Jedno místo pro pravidla, žádné udržování na dvou místech |
 | Odpovědi po K3 v `design-v2.md`: souhlas se všemi doporučeními | Autor 12. 11. 2026 |
+
+## 24. 12. 2026: Kresby do ruky (`herna-v2`)
+
+Podklad: přání autora z 24. 12. 2026 (udělat některé interaktivní prvky v herně lepší) a průchod všemi prvky na `/dilna/bloky/`. Popis v `docs/design.md` › Kresba do ruky.
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Přestavělo se pět kreseb: Kdy je dost?, Strhni masku, Roztrhni kartu, Třetí čára a Loď po prknech | Hlavní děj v nich proběhl sám nebo po stisku tlačítka; přitom je to přesně to, co má student udělat rukou |
+| V Třetí čáře student nejdřív označí stejnou čáru a teprve pak mluví ostatní | V Aschově pokusu je podstatné, že člověk správnou odpověď vidí, než ho skupina znejistí |
+| V Lodi jde označit hranici „Tady už to není Théseova loď“; nic ji nehodnotí a neukládá se | Otázka nemá jednu správnou odpověď; hranice dá studentovi něco, co musí obhájit |
+| Loď v přístavu stojí nad břehem, ne vedle něj; při promítání má ovládání vedle sebe | Prkna jsou dvakrát větší a dá se do nich na telefonu trefit |
+| Texty kroků, zdroje a bloky, které ukládají, se neměnily | Mění se jen to, jak kresba drží v ruce |

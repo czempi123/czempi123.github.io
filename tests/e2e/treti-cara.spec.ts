@@ -1,10 +1,10 @@
 // Kresba „Třetí čára“ (cesta 7, krok 6): Aschův pokus. Karta se vzorem a karta se třemi čarami, osm židlí,
-// odpovědi skupiny přicházejí jedna po druhé a zastaví se u studenta na předposlední židli. Pohled Se spojencem
+// student si označí stejnou čáru, pak odpovědi skupiny přicházejí jedna po druhé a zastaví se u něj na předposlední židli. Pohled Se spojencem
 // změní jednu odpověď. Kresba neukazuje odpověď studenta, výsledek pokusu ani obličeje. Obě šířky v obou režimech
-// s axe a snímky, pohyb (běží, jde zastavit, při omezeném pohybu stojí), klávesnice. Logiku hlídá tests/data/treti-cara.test.ts.
+// s axe a snímky, průběh kola s pohybem i při omezeném pohybu, klávesnice. Logiku hlídá tests/data/treti-cara.test.ts.
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { CARY, PALEC, PLATNO, POPISY_CARY, TY, VZOR, odpovedi } from '../../src/lib/treti-cara';
+import { CARY, PALEC, PLATNO, POPISY_CARY, TY, VZOR, odpovedi, popisCary } from '../../src/lib/treti-cara';
 
 const KROK = '/cesta/ci-zivot-vlastne-ziju/6/';
 const ID = 'treti-cara';
@@ -50,15 +50,26 @@ for (const { sirka, vyska } of [{ sirka: 390, vyska: 844 }, { sirka: 1440, vyska
       const popis = kresba.locator('.kresba__popis');
       const pohledy = kresba.getByRole('radiogroup', { name: 'Třetí čára' });
 
-      // Dva pohledy, výchozí Bez spojence. Při omezeném pohybu svítí všechny bubliny a tlačítko pohybu chybí.
+      // Dva pohledy, výchozí Bez spojence. Řada mlčí a text neprozradí, která čára to je.
       await expect(pohledy.getByRole('radio')).toHaveCount(2);
       await expect(pohledy.getByRole('radio', { name: 'Bez spojence' })).toBeChecked();
       await expect(kresba.getByRole('button')).toHaveCount(0);
-      await expect(kresba).not.toHaveClass(/kresba--pohyb/);
       for (const v of await kresba.locator('.k-prepinac span').evaluateAll((s) => s.map((x) => x.getBoundingClientRect().height))) expect(v).toBeGreaterThanOrEqual(44);
+      await expect(popis).toHaveText(popisCary('sam', 'hleda'));
+      await expect(kresba.locator('.bublina')).toHaveCount(0);
+      // Jiná čára: linka ukáže, kam sahá vzor, a ostatní zatím nemluví.
+      const ktera = kresba.getByRole('radiogroup', { name: 'Která je stejně dlouhá jako ta vlevo?' });
+      await ktera.getByRole('radio', { name: '1' }).check({ force: true });
+      await expect(popis).toHaveText(popisCary('sam', 'jinou'));
+      await expect(kresba.getByRole('button')).toHaveCount(0);
+      await expect(kresba.locator('.uroven')).toHaveClass(/\bje\b/);
+      // Klepnutí na třetí čáru; při omezeném pohybu pak ostatní odpoví naráz.
+      await kresba.locator('.oblast').nth(2).click();
+      await expect(ktera.getByRole('radio', { name: '3' })).toBeChecked();
+      await expect(popis).toHaveText(popisCary('sam', 'vidi'));
+      await kresba.getByRole('button', { name: 'Ať mluví ostatní' }).click();
       await expect(popis).toHaveText(POPISY_CARY.sam);
       expect(await textyBublin(kresba)).toEqual(odpovedi('sam').filter((o) => o !== null));
-      for (const o of await kresba.locator('.bublina').evaluateAll((g) => g.map((e) => Number(getComputedStyle(e).opacity)))) expect(o).toBe(1);
       // Jednotka kresby vyjde na telefonu asi na pixel; délky čar drží poměr karty.
       const vyskyCar = await kresba.locator('rect.cara').evaluateAll((c) => c.map((e) => e.getBoundingClientRect().height));
       const k = vyskyCar[0] / VZOR.delka;
@@ -74,8 +85,11 @@ for (const { sirka, vyska } of [{ sirka: 390, vyska: 844 }, { sirka: 1440, vyska
       await popiskyVolne(kresba);
       await kresba.screenshot({ path: `test-results/snimky/treti-cara-sam-${sirka}-${r}.png` });
 
-      // Se spojencem: změní se jediná bublina, čtvrtá v řadě řekne trojku.
+      // Se spojencem: nové kolo, čáry zůstaly označené; čtvrtý v řadě řekne trojku.
       await pohledy.getByRole('radio', { name: 'Se spojencem' }).check({ force: true });
+      await expect(popis).toHaveText(popisCary('spojenec', 'vidi'));
+      await expect(kresba.locator('.bublina')).toHaveCount(0);
+      await kresba.getByRole('button', { name: 'Ať mluví ostatní' }).click();
       await expect(popis).toHaveText(POPISY_CARY.spojenec);
       expect(await textyBublin(kresba)).toEqual(odpovedi('spojenec').filter((o) => o !== null));
       await expect(kresba.locator('.bublina--ty text')).toHaveText('?');
@@ -90,39 +104,41 @@ for (const { sirka, vyska } of [{ sirka: 390, vyska: 844 }, { sirka: 1440, vyska
   }
 }
 
-test('třetí čára: bubliny přicházejí jedna po druhé a jdou zastavit; přepínač klávesnicí; kresba není blok', async ({ page }) => {
+test('třetí čára: ostatní odpovídají jeden po druhém až k tobě; celé jen klávesnicí; kresba není blok', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const kresba = await priprav(page);
   const popis = kresba.locator('.kresba__popis');
 
-  // Samy se hýbou jen bubliny; každá má svůj čas, takže nesvítí všechny naráz.
-  await expect(kresba).toHaveClass(/kresba--pohyb/);
-  const animovane = await kresba.locator('svg.kresba__platno *').evaluateAll((p) => p.filter((e) => getComputedStyle(e).animationName !== 'none').map((e) => e.getAttribute('class')));
-  expect(animovane).toHaveLength(7);
-  for (const c of animovane) expect(c).toContain('bublina');
-  expect(await kresba.locator('.bublina').first().evaluate((e) => getComputedStyle(e).animationDuration)).toBe('8s');
-  await expect.poll(async () => {
-    const o = await kresba.locator('.bublina').evaluateAll((g) => g.map((e) => Number(getComputedStyle(e).opacity)));
-    return o.some((x) => x > 0.9) && o.some((x) => x < 0.1);
-  }, { timeout: 6000 }).toBe(true);
-  const stav = () => kresba.locator('.bublina').first().evaluate((e) => getComputedStyle(e).animationPlayState);
-  expect(await stav()).toBe('running');
-  const pohyb = kresba.getByRole('button', { name: 'Zastavit pohyb' });
-  expect((await pohyb.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  await pohyb.click();
-  await expect(kresba.getByRole('button', { name: 'Pustit pohyb' })).toBeVisible();
-  expect(await stav()).toBe('paused');
-  const svit = () => kresba.locator('.bublina').evaluateAll((g) => new Promise<string>((ok) => requestAnimationFrame(() => ok(g.map((e) => getComputedStyle(e).opacity).join(',')))));
-  const prvni = await svit();
-  await page.waitForTimeout(400);
-  expect(await svit()).toBe(prvni);
+  // Nic neběží samo, dokud student nenechá ostatní mluvit.
+  await expect(kresba.getByRole('button')).toHaveCount(0);
+  await page.waitForTimeout(900);
+  await expect(kresba.locator('.bublina')).toHaveCount(0);
 
-  // Přepínač pohledů jde šipkami.
   await kresba.getByRole('radio', { name: 'Bez spojence' }).focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(kresba.getByRole('radio', { name: 'Se spojencem' })).toBeChecked();
-  await expect(popis).toHaveText(POPISY_CARY.spojenec);
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Space');
+  await expect(popis).toHaveText(popisCary('sam', 'jinou'));
+  await page.keyboard.press('ArrowLeft');
+  await expect(kresba.getByRole('radio', { name: '3', exact: true })).toBeChecked();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await expect(popis).toHaveText(popisCary('sam', 'mluvi'));
+  // Odpovědi přibývají postupně a fokus zůstane na tlačítku.
+  await expect(kresba.locator('.bublina')).toHaveCount(2);
+  await expect(kresba.locator('.bublina--ty')).toHaveCount(0);
+  await expect(kresba.locator('.bublina')).toHaveCount(7, { timeout: 8000 });
+  await expect(kresba.locator('.bublina--ty text')).toHaveText('?');
+  await expect(popis).toHaveText(POPISY_CARY.sam);
+  await expect(kresba.getByRole('button', { name: 'Pustit kolo znovu' })).toBeFocused();
+
+  // Přepnutí uprostřed kola umlčí řadu: nedomluví se do druhého pohledu.
+  await page.keyboard.press('Enter');
+  await expect(kresba.locator('.bublina')).toHaveCount(1);
+  await kresba.getByRole('radio', { name: 'Se spojencem' }).check({ force: true });
+  await page.waitForTimeout(1000);
+  await expect(kresba.locator('.bublina')).toHaveCount(0);
+  await expect(popis).toHaveText(popisCary('spojenec', 'vidi'));
 
   // Kresba není blok: nic neukládá a nenabízí Kam dál. Stojí nad Volbou, výsledky jsou až pod ní.
   await expect(kresba).not.toHaveClass(/\bblok\b/);
@@ -134,22 +150,4 @@ test('třetí čára: bubliny přicházejí jedna po druhé a jdou zastavit; př
     return !!(k.compareDocumentPosition(v) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(v.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING);
   })).toBe(true);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('atlas-denik') ?? '{"zapisy":[]}').zapisy.length)).toBe(0);
-});
-
-test('třetí čára zastavená hned po načtení ukáže totéž co při omezeném pohybu: všechny odpovědi a otazník nad tebou', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  const kresba = await priprav(page);
-  await kresba.getByRole('button', { name: 'Zastavit pohyb' }).click();
-  await expect(kresba.getByRole('button', { name: 'Pustit pohyb' })).toBeVisible();
-  // Nic nesvítí napůl a nic nečeká na pohyb (revize antiky, nález 5).
-  expect(await kresba.locator('.bublina').evaluateAll((g) => g.every((e) => getComputedStyle(e).animationName === 'none' && getComputedStyle(e).opacity === '1'))).toBe(true);
-  await expect(kresba.locator('.bublina')).toHaveCount(7);
-  await expect(kresba.locator('.bublina--ty text')).toHaveText('?');
-  // I v druhém pohledu, dokud pohyb nepustí.
-  await kresba.getByRole('radio', { name: 'Se spojencem' }).check({ force: true });
-  expect(await kresba.locator('.bublina').evaluateAll((g) => g.every((e) => getComputedStyle(e).opacity === '1'))).toBe(true);
-  // Pustit pohyb začne kolo znovu.
-  await kresba.getByRole('button', { name: 'Pustit pohyb' }).click();
-  expect(await kresba.locator('.bublina').first().evaluate((e) => getComputedStyle(e).animationName)).toContain('cara-b');
 });
