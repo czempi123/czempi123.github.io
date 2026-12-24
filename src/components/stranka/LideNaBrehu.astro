@@ -1,0 +1,37 @@
+---
+// Kresba k oknu Desátý u řeky (větev jinde-asie, T3): devět lidí na břehu rozvodněné řeky, vystřižených z papíru.
+// Student je počítá a sebe mezi nimi nenajde; kolik jich je, řekne i popis pro čtečku. Bez pohybu, bez ovládání.
+// Použití v MDX okna: <LideNaBrehu />
+// [x, y paty, výška, natočení, varianta barvy]; zadní řada první, aby ji přední zčásti překryla.
+const LIDE = [
+  [62, 128, 62, -2, 1], [122, 124, 70, 1, 0], [182, 127, 60, -1, 2], [242, 123, 72, 2, 1], [300, 128, 62, 1, 0],
+  [92, 168, 72, 1, 2], [152, 172, 66, -2, 0], [214, 169, 74, 1, 1], [272, 172, 64, -1, 2],
+] as const;
+const plast = (v: number) => `M-7 ${-v + 21}C-15 ${-v + 28} -19 -14 -20 0L20 0C19 -14 15 ${-v + 28} 7 ${-v + 21}Z`;
+---
+<svg class="breh" viewBox="0 0 360 190" role="img" aria-label="Kresba: na břehu řeky stojí devět lidí, pět vzadu a čtyři vpředu. Dívají se na tebe.">
+  <rect class="breh__zeme" x="0" y="0" width="360" height="190" />
+  <path class="breh__reka" d="M0 14C40 4 70 24 116 15S200 4 244 15s76 6 116-3V62c-42 9-70-4-118 3s-82-9-126 0S40 58 0 66Z" />
+  <path class="breh__vlny" d="M18 32c14-6 26 6 40 0M132 28c14-6 26 6 40 0M262 34c14-6 26 6 40 0M74 48c14-6 26 6 40 0M196 46c14-6 26 6 40 0M312 50c10-5 20 5 32 0" />
+  {LIDE.map(([x, y, v, r, b]) => (
+    <g class={`breh__clovek breh__clovek--${b}`} transform={`translate(${x} ${y}) rotate(${r})`}>
+      {b === 1 && <path class="breh__hul" d={`M23 4L18 ${-v + 10}`} />}
+      <path d={plast(v)} />
+      <circle class="breh__hlava" cx="0" cy={-v + 12} r="10.5" />
+      {b === 2 && <path class="breh__ranec" d={`M-9 ${-v + 25}L13 -16`} />}
+    </g>
+  ))}
+</svg>
+
+<style>
+  .breh { display: block; width: 100%; height: auto; margin: var(--s-5) 0; box-shadow: var(--lezi-zved); }
+  .breh__zeme { fill: var(--list); }
+  .breh__reka { fill: var(--pp-3); }
+  .breh__vlny { fill: none; stroke: var(--na-pp); stroke-width: 1.5; stroke-linecap: round; opacity: .7; }
+  .breh__clovek { stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; stroke-linecap: round; fill: var(--pp-1); }
+  .breh__clovek--1 { fill: var(--pp-4); }
+  .breh__clovek--2 { fill: var(--pp-2); }
+  .breh__clovek .breh__hlava { fill: var(--na-pp); }
+  .breh__hul, .breh__ranec { fill: none; stroke-width: 2.5; }
+  .breh__ranec { stroke: var(--na-pp); }
+</style>

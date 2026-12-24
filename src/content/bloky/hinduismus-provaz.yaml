@@ -1,0 +1,25 @@
+# Volba · Hinduismus, oddíl Provaz a had: kam zmizel had, než přijde Šankarův výklad. Podklad: Šankara k Brahmasútrám I, 4, 6
+# (podklady, Doplněno v kroku T3). Blok neprozradí, co z příkladu Šankara vyvodí.
+druh: volba
+obdobi: 3
+nadtitulek: Tipni si
+otazka: Kam se poděl had?
+bezDuvodu: true
+ukladat: false
+moznosti:
+  - text: Nikam. Nikdy tam nebyl.
+    tah: věřit provazu
+    zpetna: >-
+      Na zemi se opravdu nic nezměnilo, celou dobu tam ležel provaz.
+      Od čeho ti ale bušilo srdce?
+  - text: Byl jen v mojí hlavě a tam skončil.
+    tah: hledat hada v sobě
+    zpetna: >-
+      To vysvětlí, proč zmizel tak rychle. Z ničeho si ho ale hlava nevymyslela,
+      něco na té cestě leželo. Jak poznáš, co z toho, co vidíš, je provaz a co had?
+  - text: Dokud mě nikdo neopravil, had tam pro mě byl.
+    tah: věřit strachu
+    zpetna: >-
+      Utíkalo se před ním stejně rychle jako před živým. Kdyby na tebe nikdo nezavolal,
+      kolik takových hadů by za tebou zůstalo ležet na cestách?
+zdroje: [sankara-brahmasutry]

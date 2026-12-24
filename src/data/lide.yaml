@@ -400,8 +400,8 @@
     zdroj: tao-te-ting
   zdroje: [sep-laozi, tao-te-ting]
 
-# Okno do Asie, T1 (24. 12. 2026, autor na kartičce): docs/podklady/jinde-asie.md › a. Stránku medailonku zatím nemá:
-# chybí mu vztah, první přibude se Šankarou (T3). Do té doby vede karta okna na stránku Buddhismus.
+# Okno do Asie, T1 (24. 12. 2026, autor na kartičce): docs/podklady/jinde-asie.md › a. Medailonek má od T3,
+# kdy přibyl jeho první vztah (Šankarova polemika).
 - id: buddha
   jmeno: Buddha
   jmeno2: Buddhy
@@ -409,6 +409,7 @@
   zemrel: { rok: -405, priblizne: true, rozmezi: [-483, -368] }
   obdobi: 1
   hloubka: medailonek
+  medailonek: true
   okno: hlavni
   tradice: indicka
   nabozenstvi: [buddhismus]
@@ -1498,6 +1499,29 @@
 # a Erfurt je bez roků (řádek s rokem se překryl s Kolínem; provinciálem 1303–1311, dominikánem tam už dřív); směr nemá,
 # mystika je jen štítek. Buridan: osla nikdy nenapsal. Christine: Poissy vynecháno, na mini mapě se krylo s Paříží, a pobyt
 # v Paříži proto nemá konec; hlas na otázce 8 (otazky: [8]) přidá krok H.
+# Okno do Asie, T3: o Šankarově životě nejsou spolehlivé záznamy, rodiště Kaladi znají jen legendy o několik století mladší
+# (SEP Śaṅkara 1). Proto `priblizne` u místa a věta o legendách v `kdo`. Medailonek bez `okno: hlavni` (rozhodl autor).
+- id: sankara
+  jmeno: Šankara
+  jmeno2: Šankary
+  aktivni: { od: 700, do: 750, priblizne: true }
+  obdobi: 3
+  hloubka: medailonek
+  medailonek: true
+  tradice: indicka
+  nabozenstvi: [hinduismus]
+  otazky: [5, 6]
+  mista:
+    - { misto: kaladi, role: narozeni, priblizne: true, zdroj: sep-shankara }
+  kdo: Indický učitel, který vykládal upanišady a o jehož životě vyprávějí jen pozdější legendy.
+  proc: Učil, že nejhlubší já každého člověka je totéž co základ celého světa.
+  atribut:
+    ikona: rope
+    nazev: provaz
+    proc: Kdo se v šeru lekne provazu, protože ho má za hada, bojí se podle něj doopravdy.
+    zdroj: sankara-brahmasutry
+  zdroje: [sep-shankara, sankara-brahmasutry, sankara-taittirija]
+
 - id: eriugena
   jmeno: Jan Scotus Eriugena
   jmeno2: Jana Scota Eriugeny

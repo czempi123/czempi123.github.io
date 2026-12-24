@@ -238,3 +238,45 @@ Udělej:
 
 Hranice: atlas o pravdivosti náboženství nerozhoduje. Zrození a karma jsou „podle hinduistů“. Žádné „mnohobožství a posvátné krávy“. Podobnost s Řeky není vliv. Citáty jen z podkladů. Obrázky nestahuj, filmy ne. Commit česky do větve, do main nic neslučuj ani neposílej na GitHub. Rozhodnutí pokládej jako kartičky.
 ```
+
+## Po T3
+
+Hotovo 24. 12. 2026:
+
+- **Stránka** `/nabozenstvi/hinduismus/` (pořadí 6, období 3): Odkryj `hinduismus-sul` (pokus doma), Volba `hinduismus-provaz`. Oddíl plánu Já a svět se jmenuje Provaz a had, oddíl Kasty se jmenuje Kdo se smí učit.
+- **Medailonky** Šankara (období 3, bez `okno: hlavni`) a Buddha. Spojuje je polemika s citátem `sankara-pamet`. Okna i hlas na otázce 5 teď vedou na Buddhův medailonek. Nová ikona razítka: provaz. Nové místo Váránasí.
+- **Okno středověku** Desátý u řeky: kresba `LideNaBrehu.astro` (devět lidí) a Volba `okno-desaty`. Pole `jinde` ve frontmatteru období se tím přestalo ukazovat, zůstává jako záloha.
+- **Otázka 5** má desátý hlas (Šankara) hned před Avicennou; osa hlasů zůstala na šesti řadách.
+- **Propojení:** Buddhismus vede na Hinduismus z textu i z Kam dál (místo Stoicismu, na který vede Epiktétos v textu), Čínská tradice z Kam dál.
+
+Nad čím jsem váhal:
+
+- **Deset dětí, nebo poutníků.** Plán měl děti (SEP), vydání komentáře má poutníky. Zůstali poutníci.
+- **Spojnice v okně** není: pramen o cestě mezi Indií a Evropou v 8. století ověřený není.
+- **Kasty** jsou delší než jedna věta. Příběh Satjakámy nese otázku lépe než soud a čísla ukazují, že nejde jen o hinduisty.
+- **Mapka na stránce** má jediný bod (Váránasí), protože jiné místo tradice nemá v podkladech oporu.
+
+Ověření: vitest 2 282 prošlo, `astro check` bez chyb, `doba-odkazy-vypis.mjs` bez chyb. Celá sada v prohlížeči (1 362) našla sedm neprošlých testů: pět kvůli novému hlasu a novému oknu (počty v testech, jeden nedopsaný klik), `minuta:45` a `sloz-argument:329` neprošly jen při zátěži. Po opravě prošlo všech sedm. Když vedle běží jiný worktree, vitest hlásí „timed out in 5000ms“; pomůže `--testTimeout=60000`.
+
+## Zadání R
+
+Model a úsilí: Opus 5.6 · high, v Claude Code (nové vlákno projektu), skilly `atlas-revize`, `atlas-psani`.
+
+```text
+Pokračuj ve větvi jinde-asie: krok R (revize celé větve: tři stránky náboženství, tři okna, pět medailonků, hlasy a kresby).
+
+Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/jinde-asie. Git a npm přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj. Než začneš, převezmi main, jestli se posunul.
+
+Čti jen: CLAUDE.md, docs/styl.md, docs/pouceni.md, docs/plany/jinde-asie.md (Hranice, Po T1, Po T2, Po T3), docs/podklady/jinde-asie.md (Tvrzení, Citáty, Rozpory, Čtení očima věřícího a nevěřícího, Doplněno v krocích T1 až T3) a texty větve: src/content/nabozenstvi/{buddhismus,cinska-tradice,hinduismus}.mdx, src/content/okna/*.mdx, bloky, které používají, a záznamy Buddha, Konfucius, Lao-c’, Čuang-c’ a Šankara v lide.yaml.
+
+Udělej:
+1. Čti stránky očima buddhisty, hinduisty a Číňana dnes, nevěřícího, šestnáctiletého studenta, učitele a studenta, kterému někdo ubližuje nebo jím pohrdá kvůli původu. Pak očima historika a filozofa.
+2. Zkontroluj každé tvrzení a citát proti podkladům. Hlídej, kde z podobnosti s Řeky vznikl vliv a kde text o pravdivosti víry rozhodl za studenta.
+3. Porovnej tři stránky vedle sebe: začátky a konce oddílů, otázky na konci, první věty zpětných vazeb. Co se opakuje, přepiš. K tomu oddíl Ať text nezní jako stroj ze skillu atlas-psani.
+4. Projdi větev v prohlížeči na 390 a 1440 px ve světlém i tmavém režimu, jen klávesnicí a s omezeným pohybem. Zvlášť kresbu Rozeber vůz, mapky oken a kresbu Lidé na břehu.
+5. Drobnosti oprav rovnou. Zásadní nálezy seřaď podle dopadu s hotovým návrhem znění; co mění smysl, polož jako kartičku.
+6. Testy dotčené, před commitem jednou celé npm test po částech s vlastním PW_PORT.
+7. Do plánu dopiš Po R: co je opravené, co čeká na autora, a zadání sloučení do main (pořadí, konflikty, referenční snímky pro Linux).
+
+Hranice: atlas o pravdivosti náboženství nerozhoduje. Citáty jen z podkladů. Obrázky nestahuj, filmy ne. Commit česky do větve, do main nic neslučuj ani neposílej na GitHub. Rozhodnutí pokládej jako kartičky.
+```

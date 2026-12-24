@@ -203,6 +203,30 @@ Přečteno znovu v plném znění: MN 63, SN 36.6, AN 3.38/3.39, SN 56.11, SN 22
 - **Obřad bez úcty, pohřeb bez smutku:** Hovory III, 26 podle SEP Confucius.
 - **Čína dnes** (Pew 2023): k náboženství se hlásí jeden dospělý z deseti (CGSS 2018), tři čtvrtiny během roku navštívily rodinný hrob, Konfuciových chrámů je asi 1 600. Počet konfuciánů Pew neudává a text taky ne.
 
+## Doplněno v kroku T3 (24. 12. 2026)
+
+Všechno níž jsem 24. 12. 2026 četl přímo v uvedeném vydání (archive.org, Gutenberg, Wikisource, SEP, IEP, Pew). Adresy jsou v `zdroje.yaml`.
+
+| Co | Pramen a místo | Co v něm stojí a jak to atlas podá |
+| --- | --- | --- |
+| Sůl ve vodě | Čhándógja VI, 1 a VI, 13 (G. Jha, s. 348–350) | Švétakétu odešel ve dvanácti, vrátil se ve čtyřiadvaceti a byl na sebe pyšný. Večer sůl do vody, ráno „Bring the salt, my son“. Nenajde ji; ochutná shora, zprostředka, ode dna. „That thou art“. Syn prosí o další vysvětlení. |
+| Desátý | Šankara k Taittiríjópanišadě II, 1 (A. Mahadeva Sastri 1903, s. 206–207) | Šankara jen naráží na člověka, který počítá druhé a zapomene na sebe. Deset poutníků, řeku a pláč dopovídá poznámka vydání, SEP (odd. 4) mluví o deseti dětech. Atlas: „vypráví se o deseti poutnících“. |
+| Provaz a had | Šankara k Brahmasútrám I, 4, 6 (Thibaut) | Ve tmě má člověk provaz za hada, utíká a třese se, druhý mu řekne, ať se nebojí. Provaz se nezměnil. |
+| Spor s buddhisty | Šankara k Brahmasútrám II, 2, 25 | „What one man has experienced is not remembered by another man.“ Věcný důvod. Ostrá slova z II, 2, 32 („studna v písku“) atlas nepřebírá. |
+| Buddhistická odpověď | Milindovy otázky III, 5, 5 (J. Kelly) | Lampa zapálená od lampy: nic nepřešlo, a přece navazuje. |
+| Šankarovo místo | SEP Śaṅkara, odd. 1 | Spolehlivé záznamy nejsou, Kaladi znají legendy o staletí mladší. Lepší místo není, proto `kaladi` s `priblizne: true` a „podle legend“. Doba 700–750, uvádí se i 788–820. |
+| Otázka bez odpovědi | Rgvéd X, 129 (Griffith) | Bohové jsou mladší než svět; ten v nejvyšším nebi ví, „or perhaps he knows not“. |
+| Karma | Brhadáranjaka III, 2, 13 (Müller); IEP Upaniṣads | Dobrým činem se člověk stává dobrým, zlým zlým. |
+| Čin a plody | Bhagavadgíta II, 47 (Telang); IEP Hindu Philosophy | „Your business is with action alone.“ Krišna tím přemlouvá Ardžunu k válce s příbuznými; stránka to říká. |
+| Satjakáma | Čhándógja IV, 4 (Jha, s. 189–192) | Matka neví, z jakého je rodu. Učitel ho přijme, protože neuhnul od pravdy, a řekne, že takhle mluví jen bráhman. |
+| Zákaz studia pro šúdry | Šankara k Brahmasútrám I, 3, 34–38 | Šankara zákaz hájí a Satjakámu čte ve prospěch zákazu. |
+| Kasty dnes | Ústava Indie čl. 17 (1950); Pew 29. 6. 2021 | Nedotknutelnost zakázaná. Ke kastě se hlásí skoro všichni bez ohledu na víru; 64 % (ženy) a 62 % (muži) pokládá za velmi důležité bránit sňatkům mimo kastu. |
+| Počty a bohové | Pew 9. 6. 2025; Pew 29. 6. 2021 | Skoro 1,2 miliardy, 95 % v Indii. 61 % hinduistů: jeden Bůh s mnoha podobami, 7 %: bohů je mnoho. |
+| Jméno | IEP Hindu Philosophy | Není z indického jazyka, nejspíš z perského označení obyvatel kraje za Indem. |
+| Váránasí | Smithsonian Magazine | Kdo je tam zpopelněn, dojde podle hinduistů vysvobození. |
+
+Vlastní převody citátů: `chandogja-6-13-sul`, `chandogja-6-13-ty`, `rgved-10-129-kdo`, `gita-2-47-cin`, `sankara-pamet`. Všechny jdou přes angličtinu, sanskrt jsem nečetl.
+
 ## Rozpory a rozhodnutí
 
 - **Buddhova data.** Beru novější dataci podle SEP (smrt kolem 405) a v textu jen „v 5. století př. n. l.“. Architektura ho řadila k Parmenidovi, vychází ale vedle Sókrata. Věta na stránce období 1 („v téže době“) platí dál.

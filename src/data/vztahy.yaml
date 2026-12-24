@@ -156,3 +156,7 @@
 # a žáka je pozdější (SEP Zhuangzi 2). Polemika stojí na místě Čuang-c’ 14 (buben a ztracené dítě) a 2 (konfuciáni a mohisté).
 - { od: lao-c, k: konfucius, typ: znali-se, tradovany: true, poznamka: "Konfucius se ho přišel zeptat na obřady", zdroj: sep-laozi }
 - { od: cuang-c, k: konfucius, typ: polemika, poznamka: "pomůže dobrotě, když se o ní pořád mluví?", citat: hovory-15-24-ohled, zdroj: cuang-c-14 }
+
+# Okno do Asie, T3: Šankara se s Buddhou pře v komentáři k Brahmasútrám II, 2, 18–32. Věcný spor stojí na II, 2, 25 (paměť);
+# ostrá slova z II, 2, 32 atlas nepřebírá.
+- { od: sankara, k: buddha, typ: polemika, poznamka: "je v člověku něco, co trvá?", citat: sankara-pamet, zdroj: sankara-brahmasutry }

@@ -106,6 +106,7 @@ Mapka pojmenuje jen řeky, jejichž popisek nikomu nepřekáží. Ganga proto b�
 | --- | --- |
 | Lumbiní, Bódhgaja, Sárnáth, Pátaliputra (Patna), Kaladi, Luo-jang | poloha Wikidata P625, čísla v komentáři `src/data/mista.yaml` |
 | Ságala | Většina badatelů ji klade k Sijálkotu, archeologický důkaz chybí: A. Schmiedchen, The Description of Sāgala (present-day Sialkot), Ancient Pakistan XXVIII (2017), s. 61–68. EB, heslo Sialkot: „some authorities identify it“. Proto „nejspíš Sijálkot“ |
+| Váránasí | Wikidata Q79980 (83.013, 25.319); posvátné město na Ganze, Smithsonian Magazine. Užívá ho stránka Hinduismus (T3) |
 | Sung (stát) | jen oblast, bod u dnešního Šang-čchiou (Che-nan), kde měl stát hlavní město; čísla v komentáři `src/data/mista.yaml` |
 | **Meng (vynechán)** | Š’-ťi 63 říká jen „muž z Mengu“ a SEP polohu neuvádí. Wikipedie ho klade k Meng-čchengu (An-chuej), položka Wikidat Q404817 je jen dnešní Šang-čchiou (Che-nan). Na mapku nepatří |
 

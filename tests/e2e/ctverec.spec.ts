@@ -154,7 +154,7 @@ test('zdvoj čtverec: stojí v kapitole 02 za úhlopříčkami, pod blokem Odkry
   await expect(kresba).not.toHaveClass(/\bblok\b/);
 });
 
-test('dílna bloků: oddíl Kresby ukáže všech dvacet tři kreseb', async ({ page }) => {
+test('dílna bloků: oddíl Kresby ukáže všech dvacet čtyři kresby', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/dilna/bloky/');
   const oddil = page.locator('section[aria-labelledby="h-kresby"]');

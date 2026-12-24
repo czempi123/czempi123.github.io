@@ -1,0 +1,26 @@
+# Volba · okno Mezitím jinde na stránce období 3 (src/content/okna/stredovek.mdx): student počítá lidi na břehu
+# (kresba LideNaBrehu, je jich devět) a sám sebe na ní nemá. Zpětná vazba k tomu dovede otázkou, odpověď řekne až příběh.
+# Podklad: Šankara k Taittiríjópanišadě II, 1 (podklady, Doplněno v kroku T3).
+druh: volba
+obdobi: 3
+nadtitulek: Spočítej je
+otazka: Kolik lidí z party přešlo řeku?
+bezDuvodu: true
+ukladat: false
+moznosti:
+  - text: Devět.
+    tah: spočítat, koho vidím
+    zpetna: >-
+      Tolik jich na břehu stojí. Otázka ale nebyla, kolik jich vidíš.
+      Kdo z party na obrázku není, a přesto řeku přešel taky?
+  - text: Deset.
+    tah: spočítat i toho, kdo není vidět
+    zpetna: >-
+      Na obrázku jich najdeš jen devět, ať ho otočíš jakkoli.
+      Odkud víš o tom desátém a proč ho nenakreslili?
+  - text: Nevím, počítám znovu.
+    tah: zkontrolovat se
+    zpetna: >-
+      Počítej třeba třikrát, na břehu jich bude pokaždé devět. Přesnější počítání nepomůže.
+      Na koho se při něm nedíváš?
+zdroje: [sankara-taittirija]

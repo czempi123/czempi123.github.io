@@ -164,5 +164,6 @@
 - { id: pataliputra, nazev: Pátaliputra, kde: "v Pátaliputře", dnes: "Patna, Indie", souradnice: [85.144, 25.611] }
 - { id: sagala, nazev: Ságala, kde: "v Ságale", dnes: "nejspíš Sijálkot, Pákistán", souradnice: [74.533, 32.5] }
 - { id: kaladi, nazev: Kaladi, kde: "v Kaladi", dnes: "Kaladi, Kérala, Indie", souradnice: [76.439, 10.166] }
+- { id: varanasi, nazev: Váránasí, kde: "ve Váránasí", dnes: "Váránasí, Indie", souradnice: [83.013, 25.319] } # Wikidata Q79980
 - { id: sung, nazev: Sung, kde: "ve státě Sung", dnes: "okolí Šang-čchiou, Che-nan, Čína", souradnice: [115.65, 34.41], oblast: true } # hlavní město státu Sung; Wikipedia Song (state), Wikidata Q404817
 - { id: lojang, nazev: Luo-jang, kde: "v Luo-jangu", dnes: "Luo-jang, Čína", souradnice: [112.424, 34.659] }

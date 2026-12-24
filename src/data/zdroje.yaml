@@ -501,7 +501,7 @@ prameny:
   - { id: unibo-historie, druh: encyklopedie, nazev: "Nine centuries of history", dilo: "Università di Bologna (unibo.it)", url: "https://www.unibo.it/en/university/who-we-are/our-history/nine-centuries-of-history", overeno: 2026-12-02, poznamka: "Přes WebSearch. Rok 1088 univerzita sama uvádí jako konvenční rok založení studia (stanovila ho v 19. století komise historiků vedená Carduccim); přesné datum určit nejde, studium vzniklo z iniciativy studentů. Odtud od: 1088 u kotvy prvni-univerzity (celek 11, K2)." }
   - { id: britannica-black-death, druh: encyklopedie, nazev: "Black Death", dilo: Encyclopaedia Britannica, url: "https://www.britannica.com/event/Black-Death", overeno: 2026-11-29, poznamka: "Přes WebFetch. Pandemie v Evropě 1347–1351, poměrně víc obětí než kterákoli známá epidemie nebo válka do té doby." }
   - { id: sep-arabic-greek, druh: encyklopedie, nazev: "Greek Sources in Arabic and Islamic Philosophy", autor: "Cristina D'Ancona", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/arabic-islamic-greek/", overeno: 2026-11-29, poznamka: "Rev. 23. 3. 2026, přes WebFetch. Dvorní knihovna nebyla institučním střediskem překladů; Hunajn ibn Isháq (zemř. 873), nestoriánský křesťan a lékař, se synem Isháqem (zemř. 911); O vyjadřování: otec do syrštiny, syn do arabštiny; syrské překlady hlavně v Bagdádu." }
-  - { id: sep-shankara, druh: encyklopedie, nazev: "Śaṅkara", autor: "Neil Dalal", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/shankara/", overeno: 2026-11-29, poznamka: "4. 10. 2021, přes WebFetch. Působil v 8. století; átman je čisté vědomí, totožné s brahmanem; svět je skutečný jev, ale méně než skutečnost, ne druhá skutečnost." }
+  - { id: sep-shankara, druh: encyklopedie, nazev: "Śaṅkara", autor: "Neil Dalal", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/shankara/", overeno: 2026-11-29, poznamka: "4. 10. 2021, přes WebFetch. Působil v 8. století; átman je čisté vědomí, totožné s brahmanem; svět je skutečný jev, ale méně než skutečnost, ne druhá skutečnost. 24. 12. 2026 (T3): spolehlivé záznamy o životě nejsou, doba 700–750 i 788–820; narození v Kaladi znají jen legendy o několik století mladší; provaz a had; desátý (odd. 4)." }
   # Krajiny výřezu středověku (celek 11, P7; src/data/krajiny.yaml). Britannica nešla otevřít (403), proto hesla SEP.
   - { id: sep-ibn-rushd, druh: encyklopedie, nazev: "Ibn Rushd [Averroes]", autor: "Fouad Ben Ahmed", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/ibn-rushd/", overeno: 2026-12-02, poznamka: "Rev. 20. 8. 2025. Andaluský filozof, lékař a soudce (1126–1198), narozen v Córdobě v andaluské rodině; Almohadové v západním Maghrebu a Andalusii; vyhnanství v Luceně, smrt v Marrákeši. Pro popisek Al-Andalus." }
   - { id: sep-byzantine-philosophy, druh: encyklopedie, nazev: "Byzantine Philosophy", autor: "Katerina Ierodiakonou", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/byzantine-philosophy/", overeno: 2026-12-02, poznamka: "Filozofie v řečtině asi 730–1453, „raně byzantské“ období asi 330–730; Byzantská říše, císařské školy v Konstantinopoli. Pro popisek Byzantská říše." }
@@ -650,6 +650,22 @@ prameny:
   - { id: cuang-c-17, druh: pramen, nazev: "Čuang-c’ 17", autor: "Čuang-c’ova škola", dilo: "Čuang-c’, čínsky (莊子/秋水, zh.wikisource), angl. H. A. Giles (Gutenberg 59709)", url: "https://www.gutenberg.org/ebooks/59709", overeno: 2026-12-24, poznamka: "Celý rozhovor o radosti ryb i se závěrem „vím to odsud, od řeky Chao“." }
   - { id: cuang-c-18, druh: pramen, nazev: "Čuang-c’ 18", autor: "Čuang-c’ova škola", dilo: "Čuang-c’, čínsky (莊子/至樂, zh.wikisource)", url: "https://zh.wikisource.org/wiki/莊子/至樂", overeno: 2026-12-24, poznamka: "Smrt ženy: Chuej-c’ ho najde, jak bubnuje na mísu a zpívá; napřed to na něj dolehlo jako na každého, pak přirovnal její život ke střídání čtyř ročních dob a přestal plakat." }
   - { id: pew-cina-2023, druh: data, nazev: "Measuring Religion in China", dilo: "Pew Research Center, 30. 8. 2023", url: "https://www.pewresearch.org/religion/2023/08/30/measuring-religion-in-china/", overeno: 2026-12-24, poznamka: "Průzkum CGSS 2018: k některému náboženství se hlásí 10 % dospělých, hrob člena rodiny během roku navštívily tři čtvrtiny; 1 600 Konfuciových chrámů podle státní statistiky (kapitola Confucianism)." }
+  # Okno do Asie, T3 (Hinduismus, Šankara): docs/podklady/jinde-asie.md › Doplněno v kroku T3.
+  - { id: sankara-brahmasutry, druh: pramen, nazev: "Komentář k Brahmasútrám I, 3, 34–38; I, 4, 6; II, 2, 25", autor: "Šankara", dilo: "Brahmasútrabhášja, angl. G. Thibaut (Sacred Books of the East 34, 1890; Gutenberg 16295)", url: "https://www.gutenberg.org/ebooks/16295", overeno: 2026-12-24, poznamka: "Četl jsem uvedená místa: šúdrové nemají ke studiu véd nárok (I, 3, 34–38); provaz, který má člověk ve tmě za hada, uteče a třese se, dokud mu druhý neřekne, ať se nebojí (I, 4, 6); co zažil jeden, na to si jiný nevzpomene, proto člověk není řada okamžiků (II, 2, 25)." }
+  - { id: sankara-taittirija, druh: pramen, nazev: "Komentář k Taittiríjópanišadě II, 1", autor: "Šankara", dilo: "The Taittiriya Upanishad with the Commentaries, angl. A. Mahadeva Sastri (1903), s. 206–207", url: "https://archive.org/details/taittiriyaupanis00sankiala", overeno: 2026-12-24, poznamka: "Četl jsem: kdo počítá druhé, zapomene na sebe, i když právě on doplňuje počet. Příběh o deseti poutnících u řeky dopovídá poznámka vydání, Šankara na něj jen naráží." }
+  - { id: chandogja-6, druh: pramen, nazev: "Čhándógjópanišada VI, 1 a VI, 13", autor: neznámý, dilo: "The Chandogya Upanishad, angl. Ganganatha Jha (1942), s. 348–350", url: "https://archive.org/details/chandogya_upanishad", overeno: 2026-12-24, poznamka: "Četl jsem celý oddíl: Švétakétu odešel ve dvanácti, vrátil se ve čtyřiadvaceti a myslel si o sobě, že je učený; sůl ve vodě, ráno ji nenajde, chutná shora, zprostředka a ode dna; „to jsi ty“; prosí otce, ať mu to vysvětlí ještě jednou." }
+  - { id: chandogja-4-4, druh: pramen, nazev: "Čhándógjópanišada IV, 4", autor: neznámý, dilo: "The Chandogya Upanishad, angl. Ganganatha Jha (1942), s. 189–192", url: "https://archive.org/details/chandogya_upanishad", overeno: 2026-12-24, poznamka: "Četl jsem: Satjakáma neví, z jakého je rodu, matka v mládí sloužila u mnoha lidí; učitel ho přijme, protože neuhnul od pravdy, a řekne, že takhle by nemluvil nikdo než bráhman." }
+  - { id: brhadaranjaka-3-2, druh: pramen, nazev: "Brhadáranjakópanišada III, 2, 13", autor: neznámý, dilo: "The Upanishads II, angl. F. Max Müller (Sacred Books of the East 15, 1884)", url: "https://archive.org/details/upanishads02ml", overeno: 2026-12-24, poznamka: "Dobrým činem se člověk stává dobrým, zlým zlým." }
+  - { id: rgved-10-129, druh: pramen, nazev: "Rgvéd X, 129", autor: neznámý, dilo: "The Hymns of the Rigveda, angl. R. T. H. Griffith (Wikisource)", url: "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_10/Hymn_129", overeno: 2026-12-24, poznamka: "Četl jsem celý hymnus: nebyla smrt ani nesmrtelnost, den ani noc; bohové jsou mladší než stvoření; ten, kdo na svět hledí z nejvyššího nebe, to ví, a možná neví." }
+  - { id: bhagavadgita-2, druh: pramen, nazev: "Bhagavadgíta II, 47", autor: neznámý, dilo: "The Bhagavadgita, angl. K. T. Telang (Sacred Books of the East 8, 1882)", url: "https://archive.org/details/bhagavadgtwi00tela", overeno: 2026-12-24, poznamka: "„Your business is with action alone; not by any means with fruit.“ Říká Krišna, Ardžunův vozataj, před bitvou." }
+  - { id: iep-hinduismus, druh: encyklopedie, nazev: "Hindu Philosophy", autor: "Shyam Ranganathan", dilo: Internet Encyclopedia of Philosophy, url: "https://iep.utm.edu/hindu-ph/", overeno: 2026-12-24, poznamka: "Žádné učení nesdílejí všichni; slovo hinduismus nepochází z indického jazyka, nejspíš z perského označení pro lid za Indem; védy vznikaly mezi rokem 1500 a 600 př. n. l.; čtyři stavy; v Gítě se Ardžuna zdráhá jít do války proti vlastní rodině." }
+  - { id: iep-upanisady, druh: encyklopedie, nazev: "The Upaniṣads", autor: "Brian Black", dilo: Internet Encyclopedia of Philosophy, url: "https://iep.utm.edu/upanisad/", overeno: 2026-12-24, poznamka: "Nejstarší upanišady asi 700–500 př. n. l., před buddhismem; karma jako čin a jeho následky; samsára a mókša; zrození podle činů i do opovrhovaného stavu (Čhándógja V, 10, 7)." }
+  - { id: milindovy-otazky-3-5, druh: pramen, nazev: "Milindovy otázky III, 5, 5", autor: neznámý, dilo: "Milindapañha, angl. J. Kelly (accesstoinsight.org)", url: "https://www.accesstoinsight.org/tipitaka/kn/miln/miln.3x.kell.html", overeno: 2026-12-24, poznamka: "Lampa zapálená od druhé lampy: plamen se nepřestěhoval, a přece jeden navazuje na druhý." }
+  - { id: ustava-indie-17, druh: pramen, nazev: "Ústava Indie, článek 17", autor: "Ústavodárné shromáždění Indie", dilo: "Constitution of India (1950)", url: "https://www.constitutionofindia.net/articles/article-17-abolition-of-untouchability/", overeno: 2026-12-24, poznamka: "„Untouchability“ is abolished and its practice in any form is forbidden." }
+  - { id: pew-kasty-2021, druh: data, nazev: "Attitudes about caste", dilo: "Pew Research Center, Religion in India, 29. 6. 2021", url: "https://www.pewresearch.org/religion/2021/06/29/attitudes-about-caste/", overeno: 2026-12-24, poznamka: "Ke kastě se hlásí skoro všichni Indové bez ohledu na náboženství; 64 % pokládá za velmi důležité bránit ženám ve sňatku mimo kastu (u mužů 62 %)." }
+  - { id: pew-buh-indie-2021, druh: data, nazev: "Beliefs about God in India", dilo: "Pew Research Center, Religion in India, 29. 6. 2021", url: "https://www.pewresearch.org/religion/2021/06/29/beliefs-about-god-in-india/", overeno: 2026-12-24, poznamka: "61 % hinduistů: jeden Bůh s mnoha podobami; 7 %: bohů je mnoho; nejbližší je nejčastěji Šiva (44 %)." }
+  - { id: pew-hinduiste-2025, druh: data, nazev: "How the Global Hindu Population Changed From 2010 to 2020", dilo: "Pew Research Center, 9. 6. 2025", url: "https://www.pewresearch.org/religion/2025/06/09/hindu-population-change/", overeno: 2026-12-24, poznamka: "Skoro 1,2 miliardy v roce 2020, 95 % v Indii." }
+  - { id: smithsonian-varanasi, druh: data, nazev: "The Holy City of Varanasi", dilo: "Smithsonian Magazine", url: "https://www.smithsonianmag.com/travel/the-holy-city-of-varanasi-42862228/", overeno: 2026-12-24, poznamka: "Kdo je ve Váránasí zpopelněn, dojde podle hinduistů vysvobození z koloběhu zrození; Ganga je posvátná řeka." }
 
 citaty:
   - id: obrana-38a
@@ -6757,6 +6773,7 @@ citaty:
     dilo: Samjuttanikája
     misto: "22, 59"
     cesky: "Tělo není já. Kdyby tělo bylo já, dalo by se mu poručit: ať je moje tělo takové, ať takové není."
+    oCem: "Zkouška, podle které se pozná, co doopravdy jsem já."
     preklad:
       druh: vlastni
       podle: "anglický překlad Bhikkhu Sujata („form is not-self. For if form were self … you could compel form: May my form be like this! May it not be like that!“); zkráceno o zmínku, že tělo vede k trápení"
@@ -6875,6 +6892,58 @@ citaty:
       druh: vlastni
       podle: "čínský text; angl. H. A. Giles"
     zdroj: cuang-c-2
+  # Okno do Asie, T3: indické texty přes uvedené anglické překlady (docs/podklady/jinde-asie.md › Doplněno v kroku T3).
+  - id: chandogja-6-13-sul
+    tradice: hinduismus
+    autor: Otec v upanišadě
+    dilo: Čhándógjópanišada
+    misto: "VI, 13"
+    cesky: "Podej mi tu sůl, kterou jsi večer vsypal do vody."
+    preklad:
+      druh: vlastni
+      podle: "anglické překlady G. Jhy („Bring the salt, my son, which you put into the water at night“) a F. M. Müllera"
+    zdroj: chandogja-6
+  - id: chandogja-6-13-ty
+    tradice: hinduismus
+    autor: Otec v upanišadě
+    dilo: Čhándógjópanišada
+    misto: "VI, 13"
+    cesky: "To jsi ty, Švétakétu."
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad G. Jhy („That thou art, O Śvetaketu“)"
+    zdroj: chandogja-6
+  - id: rgved-10-129-kdo
+    tradice: hinduismus
+    autor: Básník Rgvédu
+    dilo: Rgvéd
+    misto: "X, 129"
+    cesky: "Kdo to opravdu ví? Kdo tu může říct, odkud se to všechno vzalo?"
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad R. T. H. Griffithe („Who verily knows and who can here declare it, whence it was born and whence comes this creation?“)"
+    zdroj: rgved-10-129
+  - id: gita-2-47-cin
+    tradice: hinduismus
+    autor: Krišna
+    dilo: Bhagavadgíta
+    misto: "II, 47"
+    cesky: "Tvoje věc je jen čin, nikdy ne jeho plody."
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad K. T. Telanga („Your business is with action alone; not by any means with fruit“)"
+    zdroj: bhagavadgita-2
+  - id: sankara-pamet
+    osoba: sankara
+    autor: Šankara
+    dilo: Komentář k Brahmasútrám
+    misto: "II, 2, 25"
+    cesky: "Co zažil jeden člověk, na to si jiný nevzpomene."
+    oCem: "Námitka proti tomu, že člověk je jen řada okamžiků."
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad G. Thibauta („what one man has experienced is not remembered by another man“)"
+    zdroj: sankara-brahmasutry
 
 obrazky:
   # Medailonky středověku, krok D (22. 12. 2026): autor schválil právě tenhle jeden obrázek (Co rozhodnout, bod 2). Licence

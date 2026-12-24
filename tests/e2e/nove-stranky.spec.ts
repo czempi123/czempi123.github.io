@@ -27,10 +27,12 @@ const STRANKY = [
   // Lidé v atlasu přibudou s P7a (pole `nabozenstvi` u Avicenny, Averroa, al-Ghazálího a al-Fárábího).
   { adresa: '/nabozenstvi/islam/', h1: 'Islám.', oddily: ['Korán: přednes', 'Odchod do Medíny', 'Pět pilířů', 'Kdo po prorokovi?', 'Víra a filozofie', 'Kde a kdy'] },
   // Jinde-asie, T1: buddhismus (scéna tří paláců, Roztřiď dva šípy, kresba Rozeber vůz).
-  // Lidé v atlasu přibudou, až Buddha dostane medailonek (T3).
-  { adresa: '/nabozenstvi/buddhismus/', h1: 'Buddhismus.', oddily: ['Dva šípy', 'Čtyři pravdy jako u lékaře', 'Kdo je Nágaséna?', 'Král, který litoval', 'Kudy se to šířilo', 'Kde a kdy'] },
+  // T3: Lidé v atlasu, Buddha má medailonek.
+  { adresa: '/nabozenstvi/buddhismus/', h1: 'Buddhismus.', oddily: ['Dva šípy', 'Čtyři pravdy jako u lékaře', 'Kdo je Nágaséna?', 'Král, který litoval', 'Kudy se to šířilo', 'Lidé v atlasu', 'Kde a kdy'] },
   // Jinde-asie, T2: čínská tradice (scéna stáje, Spor o ovci, Změň jednu věc, Dialog o rybách); lidé z pole `nabozenstvi`.
   { adresa: '/nabozenstvi/cinska-tradice/', h1: 'Čínská tradice.', oddily: ['Jedno slovo na celý život', 'Otec a ovce', 'Starý mistr a prázdno v nádobě', 'Motýl', 'Radost ryb', 'Je to náboženství?', 'Lidé v atlasu', 'Kde a kdy'] },
+  // Jinde-asie, T3: hinduismus (scéna soli, Odkryj, Volba o hadovi); Šankara z pole `nabozenstvi`.
+  { adresa: '/nabozenstvi/hinduismus/', h1: 'Hinduismus.', oddily: ['Sůl ve vodě', 'Otázka, na kterou nezná odpověď ani bůh', 'Karma je čin', 'Provaz a had', 'Kdo se smí učit', 'Hinduismus dnes', 'Lidé v atlasu', 'Kde a kdy'] },
   // Pojmy (design-v2, krok P): stránka pojmu se všemi oddíly a seznam pojmů bez Pramenů (prameny má každý pojem).
   { adresa: '/pojem/ctnost/', h1: 'Ctnost.', oddily: ['Odkud je slovo', 'U koho co', 'Ze života', 'Kde v atlasu stojí'] },
   { adresa: '/pojmy/', h1: 'Slova, která unesou víc.', oddily: [], bezPramenu: true },
@@ -135,7 +137,7 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   // Od celku 15 je poslední událostí Husova smrt 1415, už ne černá smrt 1347.
   await expect(page.locator('.osa-udalosti li').last()).toContainText('Husovo upálení v Kostnici');
   await expect(page.locator('.osa-udalosti')).toContainText('Černá smrt v Evropě');
-  await expect(page.locator('.jinde')).toContainText('Šankara');
+  await expect(page.locator('#mezitim-jinde')).toContainText('Šankara');
   await expect(page.getByRole('navigation', { name: 'Kam dál' })).toContainText('Období 4 · připravujeme');
   // S Augustinem v datech (celek 11, P7) má období lidi: Kam dál vede na Lidi a směry a do Mapy a času.
   // Od celku 14 (P8) otevírá středověk Mapu a čas v roce 1190 s Averroem v Córdobě. Rok 1190 leží jen v okně
@@ -311,6 +313,31 @@ test('čínská tradice: ovce neradí mlčet o násilí a rozhovor o rybách doj
   await expect(page.locator('#mezitim-jinde a[href="/nabozenstvi/cinska-tradice/"]')).toBeVisible();
   await expect(page.locator('#mezitim-jinde a[href="/osobnost/konfucius/"]')).not.toHaveCount(0);
   await expect(page.locator('#mezitim-jinde')).not.toContainText('připravujeme');
+});
+
+test('hinduismus a okno středověku: devět na břehu, karma neobviňuje a polemika vede k Buddhovi', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/obdobi/stredovek/');
+  const okno = page.locator('#mezitim-jinde');
+  await expect(okno.locator('.breh__clovek')).toHaveCount(9);
+  await expect(okno.getByRole('img', { name: /devět lidí/ })).toBeVisible();
+  const volba = page.locator('#okno-desaty');
+  await volba.scrollIntoViewIfNeeded();
+  await volba.getByText('Devět.', { exact: true }).click();
+  await volba.getByRole('button', { name: 'Tohle je můj tah' }).click();
+  await expect(volba).toContainText('kolik jich vidíš');
+  await expect(okno).toContainText('desátý jsi ty');
+  await expect(okno).not.toContainText('připravujeme');
+  await okno.locator('a[href="/nabozenstvi/hinduismus/#provaz"]').click();
+  await expect(page).toHaveURL(/hinduismus\/#provaz$/);
+  // Karma nesmí obvinit toho, komu někdo ubližuje; u původu stojí Linka bezpečí.
+  await expect(page.locator('main')).toContainText('je to jeho čin, ne tvůj');
+  await expect(page.locator('main')).toContainText('chyba není v tobě');
+  await expect(page.locator('main')).toContainText('Linka bezpečí');
+  await page.goto('/osobnost/sankara/');
+  await expect(page.locator('main a[href="/osobnost/buddha/"]')).not.toHaveCount(0);
+  await page.goto('/osobnost/buddha/');
+  await expect(page.locator('main a[href="/osobnost/sankara/"]')).not.toHaveCount(0);
 });
 
 test('Mapa a čas: karta Mezitím v Asii vede na okno období', async ({ page }) => {

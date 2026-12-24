@@ -129,7 +129,7 @@ test('sousední stránky v seznamu Lidé mají různé hry a každý medailonek 
     druhy.push({ adresa, profil, hra: html.match(/data-hra="([a-z-]+)"/)?.[1] ?? (profil ? 'kdo-zil' : null) });
   }
   const medailonky = [...new Map(druhy.filter((d) => !d.profil).map((d) => [d.adresa, d])).values()];
-  expect(medailonky).toHaveLength(38); // jinde-asie, T2: Konfucius, Lao-c’ a Čuang-c’; antika-dluh, P7a a P7b: šest medailonků se stalo profily
+  expect(medailonky).toHaveLength(40); // jinde-asie, T3: Šankara a Buddha; T2: Konfucius, Lao-c’ a Čuang-c’; antika-dluh, P7a a P7b: šest medailonků se stalo profily
   for (const m of medailonky) expect(m.hra, m.adresa).not.toBeNull();
   // Dva medailonky vedle sebe nikdy stejná hra (profil má svou v textu; Thalés vedle Hérakleita jinou možnost nemá).
   for (let i = 1; i < druhy.length; i++) {

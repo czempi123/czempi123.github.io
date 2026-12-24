@@ -703,3 +703,15 @@ Podklad: přání autora z 24. 12. 2026 (udělat některé interaktivní prvky v
 | Stránka pokusu smí mít hru herny pod hlasy (`hra`) | Kdo by to řekl? zkouší hlasy, které student právě četl |
 | U desky se ptáme „Smíš si desku vzít?“, ne „Co bys udělal?“ | Posuzuje se pravidlo, ne odvaha studenta; nic nechválí sebeobětování |
 | Ciceronovy popravy bez soudu mají vlastní kapitolu | Kdo učí slyšet obě strany, toho je poctivé změřit jeho vlastním pravidlem |
+
+## 24. 12. 2026: Hinduismus, Šankara a okno středověku (`jinde-asie`, T3)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Desátý u řeky jsou poutníci, ne děti | Tak příběh vypráví vydání, které jsme četli; Šankara sám na něj jen naráží, proto „vypráví se“ |
+| Kresba v okně má devět lidí a nikde neříká, že chybí student | Desátého má najít student sám; zpětná vazba se jen ptá |
+| U Šankary stojí Kaladi jako přibližné rodiště | Jiné místo doložené není a legendu text přiznává |
+| Spor s buddhisty nese důvod z paměti a hned po něm odpověď se svíčkou | Obě strany mají nejsilnější verzi a rozhoduje student |
+| U karmy stojí věta „je to jeho čin, ne tvůj“ | Karma se dá použít proti tomu, komu někdo ubližuje |
+| Ke Gítě stojí, že Krišna přemlouvá k válce | Bez toho by z citátu byla rada na dobrou náladu |
+| Kasty nesou příběh Satjakámy, Šankarův zákaz a dnešní čísla | Student vidí střet uvnitř tradice, ne soud zvenčí |

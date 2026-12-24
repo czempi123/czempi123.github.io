@@ -504,7 +504,7 @@ test('Návrat cesty 2 v deníku: lístek na koncert, bez čísel a bez slibu, ž
   await axe(page);
 });
 
-test('otázka 5: kdo tě zná líp, osm hlasů, které se poznají, a cesta 2', async ({ page }) => {
+test('otázka 5: kdo tě zná líp, deset hlasů, které se poznají, a cesta 2', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/otazka/kdo-vlastne-jsem/');
@@ -523,11 +523,11 @@ test('otázka 5: kdo tě zná líp, osm hlasů, které se poznají, a cesta 2', 
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   await expect(page.locator('#kdo-vlastne-jsem-hlasy-nadpis')).toHaveText('Kdo tě zná líp?');
-  await expect(page.locator('#kdo-vlastne-jsem-po .t-nadtitulek').first()).toHaveText('Tentýž případ, devět odpovědí');
+  await expect(page.locator('#kdo-vlastne-jsem-po .t-nadtitulek').first()).toHaveText('Tentýž případ, deset odpovědí');
   // Pořadí podle narození.
   // Od celku 14 i Avicenna (P8): jediný hlas otázky 5, který „já“ říká, protože je to jeho slovo (Kniha duše I, 1).
   // Od jinde-asie (T1) i Buddha: jméno vede na stránku Buddhismus, dokud nemá medailonek.
-  const JMENA = ['Hérakleitos', 'Buddha', 'Sókratés', 'Platón', 'Aristotelés', 'Epikúros', 'Epiktétos', 'Marcus Aurelius', 'Avicenna'];
+  const JMENA = ['Hérakleitos', 'Buddha', 'Sókratés', 'Platón', 'Aristotelés', 'Epikúros', 'Epiktétos', 'Marcus Aurelius', 'Šankara', 'Avicenna'];
   await expect(page.locator('.odpoved__jmeno')).toHaveText(JMENA);
   const odpovedi = page.locator('.odpoved');
   // Každý hlas se pozná: duše bez konce, nejdřív se poznej, ten, kdo mluví, přítel a to, co myslí,
@@ -541,7 +541,8 @@ test('otázka 5: kdo tě zná líp, osm hlasů, které se poznají, a cesta 2', 
   await expect(odpovedi.nth(5)).toContainText('tělo a duše drží pohromadě; jsi obojí');
   await expect(odpovedi.nth(6)).toContainText('Uvaž, kolik jmen neseš');
   await expect(odpovedi.nth(7)).toContainText('Co o tobě říkají druzí, od sebe odděl');
-  await expect(odpovedi.nth(8)).toContainText('Zavři oči a zkus nic necítit');
+  await expect(odpovedi.nth(8)).toContainText('kdo si to všechno pamatuje');
+  await expect(odpovedi.nth(9)).toContainText('Zavři oči a zkus nic necítit');
   for (let i = 0; i < JMENA.length; i++) {
     const vet = (await odpovedi.nth(i).locator('.odpoved__text').innerText()).split(/(?<=[.?!])\s+/).length;
     expect(vet, JMENA[i]).toBeLessThanOrEqual(2);
@@ -555,10 +556,10 @@ test('otázka 5: kdo tě zná líp, osm hlasů, které se poznají, a cesta 2', 
   await expect(page.locator('#hlas-marcus-aurelius .citat')).toContainText('První dvě jsou tvoje jen potud, že se o ně máš starat.');
   await expect(page.locator('.hlas__jmeno')).toHaveText(JMENA);
   await expect(page.locator('.hlas__jmeno a')).toHaveText(JMENA);
-  await expect(page.locator('.hlas .citat')).toHaveCount(9);
+  await expect(page.locator('.hlas .citat')).toHaveCount(10);
   await expect(page.locator('#hlas-herakleitos .citat')).toContainText('Hranice duše nenajdeš, i kdybys prošel každou cestu');
   await expect(page.locator('#hlas-buddha .citat')).toContainText('dalo by se mu poručit');
-  await expect(page.locator('#hlas-buddha .hlas__jmeno a')).toHaveAttribute('href', '/nabozenstvi/buddhismus/');
+  await expect(page.locator('#hlas-buddha .hlas__jmeno a')).toHaveAttribute('href', '/osobnost/buddha/');
   await expect(page.locator('#hlas-sokrates .citat')).toContainText('Ještě nedokážu, jak žádá delfský nápis, poznat sám sebe.');
   await expect(page.locator('#hlas-platon .citat')).toContainText('já jsem tenhle Sókratés, který s vámi teď rozmlouvá');
   // Hlas Platóna stojí na scéně Sókratova posledního dne: jedna věta, bez pohřbu.

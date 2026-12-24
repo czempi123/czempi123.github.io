@@ -91,8 +91,8 @@ describe('malá aktivita na všech medailoncích', () => {
   const vyber = aktivityStranekOsob(k, profily);
   const poradi = poradiLidi(data.lide.filter((o) => maStranku(o.id)));
 
-  it('medailonků je 38 a každý má aktivitu; profil nemá vybranou (má svou v MDX)', () => {
-    expect(medailonky).toHaveLength(38); // jinde-asie, T2: Konfucius, Lao-c’ a Čuang-c’; antika-dluh, P7a a P7b: šest medailonků se stalo profily
+  it('medailonků je 40 a každý má aktivitu; profil nemá vybranou (má svou v MDX)', () => {
+    expect(medailonky).toHaveLength(40); // jinde-asie, T3: Šankara a Buddha; T2: Konfucius, Lao-c’ a Čuang-c’; antika-dluh, P7a a P7b: šest medailonků se stalo profily
     for (const id of medailonky) expect(vyber.get(id), id).toBeTruthy();
     for (const id of profily) if (vyber.has(id)) expect(vyber.get(id)).toBeNull();
   });

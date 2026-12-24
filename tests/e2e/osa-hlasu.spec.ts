@@ -47,16 +47,16 @@ test('bez volby, volba, změna, obnovení, Začít znovu a Nikdo z nich (390 px)
   // Na telefonu úzká kresba, mince bez jmen; osm mincí jako odkazy na hlasy.
   await expect(kresba(page, NEJVIC)).toHaveCount(1);
   await expect(kresba(page, NEJVIC)).toHaveClass(/osa__kresba--uzka/);
-  await expect(kresba(page, NEJVIC).locator('a.m')).toHaveCount(9);
+  await expect(kresba(page, NEJVIC).locator('a.m')).toHaveCount(10);
   await expect(kresba(page, NEJVIC).locator('a.m').first()).toHaveAttribute('href', '#hlas-herakleitos');
   await expect(kresba(page, NEJVIC).locator('a.m').first()).toHaveAttribute('aria-label', /^Hérakleitos, asi\s540–480/);
   await expect(kresba(page, NEJVIC).locator('.m__jmeno')).toHaveCount(0);
   await expect(kresba(page, NEJVIC)).toContainText('dnes');
   await expect(kresba(page, NEJVIC)).toContainText(/asi\s990\slet/);
 
-  // Bez volby: výzva, devět tlačítek (osm hlasů a Nikdo z nich), nic stisknuté, žádná značka ani věty.
+  // Bez volby: výzva, jedenáct tlačítek (deset hlasů a Nikdo z nich), nic stisknuté, žádná značka ani věty.
   await expect(o.getByText('Kdo z nich je ti nejblíž?')).toBeVisible();
-  await expect(o.getByRole('group', { name: 'Kdo z nich je ti nejblíž?' }).getByRole('button')).toHaveCount(10);
+  await expect(o.getByRole('group', { name: 'Kdo z nich je ti nejblíž?' }).getByRole('button')).toHaveCount(11);
   await expect(o.locator('button[aria-pressed="true"]')).toHaveCount(0);
   await expect(o.locator('.ty')).toHaveCount(0);
   await expect(vety(page, NEJVIC)).toHaveText('');
@@ -237,8 +237,8 @@ test('bez JavaScriptu: statická osa s odkazy, bez výzvy', async ({ browser }) 
   const page = await ctx.newPage();
   await page.goto(`/otazka/${NEJVIC}/`);
   await expect(kresba(page, NEJVIC)).toHaveClass(/osa__kresba--siroka/);
-  await expect(kresba(page, NEJVIC).locator('a.m')).toHaveCount(9);
-  await expect(kresba(page, NEJVIC).locator('.m__jmeno')).toHaveText(['Hérakleitos', 'Buddha', 'Sókratés', 'Platón', 'Aristotelés', 'Epikúros', 'Epiktétos', 'Marcus Aurelius', 'Avicenna']);
+  await expect(kresba(page, NEJVIC).locator('a.m')).toHaveCount(10);
+  await expect(kresba(page, NEJVIC).locator('.m__jmeno')).toHaveText(['Hérakleitos', 'Buddha', 'Sókratés', 'Platón', 'Aristotelés', 'Epikúros', 'Epiktétos', 'Marcus Aurelius', 'Šankara', 'Avicenna']);
   await expect(osa(page, NEJVIC).getByText('Kdo z nich je ti nejblíž?')).toHaveCount(0);
   await expect(osa(page, NEJVIC).locator('button')).toHaveCount(0);
   await expect(page.locator('.hlas__stitek:visible')).toHaveCount(0);
@@ -270,7 +270,7 @@ test('na plátně (promítání): osa a otázka, bez tlačítek, značky a vět'
   await expect(osa(page, NEJVIC).locator('.ty:visible')).toHaveCount(1);
   await page.evaluate(() => document.documentElement.classList.add('promitani', 'promitani-pripraveno'));
   await expect(osa(page, NEJVIC).getByText('Kdo z nich je ti nejblíž?')).toBeVisible();
-  await expect(kresba(page, NEJVIC).locator('a.m')).toHaveCount(9);
+  await expect(kresba(page, NEJVIC).locator('a.m')).toHaveCount(10);
   await expect(osa(page, NEJVIC).getByRole('button')).toHaveCount(0);
   await expect(osa(page, NEJVIC).locator('.ty:visible')).toHaveCount(0);
   await expect(osa(page, NEJVIC).locator('.volba__vety')).toBeHidden();
