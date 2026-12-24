@@ -4,7 +4,7 @@
 
 Předmět: profily Zénóna z Kitia, Chrýsippa a Cicerona, pokus Karneadova deska, kresba Válec a formáty Příběh v obrazech a Obhaj opak.
 
-**Verdikt: připraveno ke schválení.** Čtyři důležité nálezy jsou opravené, dva drobné zůstávají zapsané níž. Výsledek testů: kontrola typů bez chyb, 2 232 jednotkových testů a 1 321 testů v prohlížeči prošlo (24. 12. 2026, před převzetím hlavní větve).
+**Verdikt: připraveno ke schválení.** Čtyři důležité nálezy jsou opravené, dva drobné zůstávají zapsané níž. Výsledek testů: kontrola typů bez chyb, 2 232 jednotkových testů a 1 321 testů v prohlížeči prošlo (24. 12. 2026, před převzetím hlavní větve). Po převzetí přehrávání období prošlo znovu 2 235 jednotkových a 406 dotčených testů v prohlížeči; v jeho datech je opravená věta, že u knihkupce četl Zénón.
 
 ## Co bylo ověřeno
 
