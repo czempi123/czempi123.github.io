@@ -355,7 +355,7 @@ prameny:
   - { id: dl-vi-1, druh: pramen, nazev: "Životy filozofů VI, 1–2 a 13 (Antisthenés)", autor: Diogenés Laertios, dilo: "Vitae philosophorum, angl. R. D. Hicks (Perseus)", url: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0258%3Abook%3D6%3Achapter%3D1", overeno: 2026-10-17, poznamka: "Čteno anglicky. Antisthenés, syn Antisthena, byl Athéňan, ale prý ne čisté attické krve, matka byla Thrákyně (1). Nejdřív žák Gorgia, potom se přiblížil Sókratovi; bydlel v Pireu a denně chodil pět mil do Athén, aby Sókrata slyšel; od něj se naučil otužilosti (2). Rozmlouval v gymnasiu Kynosarges, podle něhož někteří odvozují jméno kyniků (13)." }
   - { id: plutarchos-alkibiades, druh: pramen, nazev: "Alkibiadés 1, 17 a 19–23", autor: Plútarchos, dilo: "Vitae parallelae, angl. B. Perrin (LacusCurtius)", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Alcibiades*.html", overeno: 2026-10-17, poznamka: "Čteno anglicky. Otec Kleinias padl u Koroneie, Alkibiada vychovávali Periklés a Ariphrón (1). Alkibiadés přesvědčil Athéňany, aby místo drobných výprav vyslali na Sicílii velké loďstvo (17). Po obvinění z rouhání vůči eleusinským bohyním byl povolán domů k soudu, ušel z Thurií do Peloponnésu a nabídl Sparťanům své služby (19–23)." }
   - { id: dl-ii-97, druh: pramen, nazev: "Životy filozofů II, 97–103 (Theodóros)", autor: Diogenés Laertios, dilo: "Vitae philosophorum, řecky a angl. R. D. Hicks (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml", overeno: 2026-10-15, poznamka: "Theodóros, zvaný Bezbožník, kyrénaik; přátelství odmítal, za vlast měl svět; usuzoval otázkami typu „kdo užívá věci k tomu, k čemu je, nekřivdí“ (98–100). Byl na dvoře Ptolemaia I. a jako jeho vyslanec u Lýsimacha (102). Kynikovi Métrokleovi, který myl zeleninu, řekl: kdybys uměl jednat s lidmi, nepotřeboval bys tuhle zeleninu (102)." }
-  - { id: dl-vii-2, druh: pramen, nazev: "Životy filozofů VII, 2–4 (Zénón a Kratés)", autor: Diogenés Laertios, dilo: "Vitae philosophorum, řecky a angl. R. D. Hicks (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml", overeno: 2026-10-15, poznamka: "Zénón po ztroskotání u knihkupce čte Xenofóntovy Vzpomínky, kolem jde Kratés: „jdi za ním“ (2–3). Byl k filozofii vlohy, ale příliš stydlivý na kynickou nestoudnost; Kratés mu dal nést hrnec čočkové polévky přes Kerameikos, a když se Zénón styděl a zakrýval ho, rozbil ho holí: „Proč utíkáš, Féničánku? Nic hrozného se ti nestalo“ (3). Ústava „na psím ocase“, spis Vzpomínky na Kratéta; nakonec od Kratéta odešel (4)." }
+  - { id: dl-vii-2, druh: pramen, nazev: "Životy filozofů VII, 2–4 (Zénón a Kratés)", autor: Diogenés Laertios, dilo: "Vitae philosophorum, řecky a angl. R. D. Hicks (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml", overeno: 2026-10-15, poznamka: "Knihkupec čte Xenofóntovy Vzpomínky a Zénón po ztroskotání poslouchá (ἀναγινώσκοντος δ᾽ ἐκείνου), kolem jde Kratés: „jdi za ním“ (2–3). Byl k filozofii vlohy, ale příliš stydlivý na kynickou nestoudnost; Kratés mu dal nést hrnec čočkové polévky přes Kerameikos, a když se Zénón styděl a zakrýval ho, rozbil ho holí: „Proč utíkáš, Féničánku? Nic hrozného se ti nestalo“ (3). Ústava „na psím ocase“, spis Vzpomínky na Kratéta; nakonec od Kratéta odešel (4)." }
   - { id: dl-vii-4, druh: pramen, nazev: "Životy filozofů VII, 4–5 (Zénón a sloupoví)", autor: Diogenés Laertios, dilo: "Vitae philosophorum, řecky a angl. R. D. Hicks (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml", overeno: 2026-12-24, poznamka: "U dalších učitelů prý dvacet let; „teď jsem dobře doplul, když jsem ztroskotal“; tři verze téže plavby (4–5). Učil při chůzi v malovaném sloupoví, podle něj jméno stoikové (5)." }
   - { id: homer-odyssea-xix, druh: pramen, nazev: "Odyssea XIX, 172–173", autor: Homér, dilo: "Odyssea, řecky (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-grc2.xml", overeno: 2026-10-15, poznamka: "„Je jedna země, Kréta, uprostřed vínově tmavého moře, krásná a úrodná, obtékaná vodou.“ Předloha Kratétovy básně o mošně: Kréta → Péra, moře (πόντος) → dým (τῦφος), obtékaná (περίρρυτος) → celá špinavá (περίρρυπος)." }
   - { id: strabon-xiv-5-9, druh: pramen, nazev: "Geógrafie XIV, 5, 9", autor: Strabón, dilo: "Geographica, řecky (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-grc2.xml", overeno: 2026-10-15, poznamka: "Verše, které se šíří jako Sardanapallův náhrobek: „Mám to, co jsem snědl, čím jsem zpupně hýřil a co sladkého jsem zažil s láskou; to ostatní, mnoho a bohatého, zůstalo tam.“ Předloha Kratétova „mám, co jsem se naučil“ (DL VI, 86)." }
@@ -612,6 +612,16 @@ prameny:
   - { id: sextos-ph-i, druh: pramen, nazev: "Základy pyrrhónismu I, 8–33", autor: "Sextos Empeirikos", dilo: "Pyrrhoniae hypotyposes, angl. R. G. Bury", url: "https://archive.org/details/outlinesofpyrrho00sext", overeno: 2026-12-24, poznamka: "Důvod proti stejně silnému důvodu (8–12); Apellés a houba (28–29) a zima a žízeň bez přidaného soudu (29–30) čteny znovu řecky (H. Mutschmann, First1KGreek tlg0544.tlg001) i anglicky." }
   - { id: eusebios-pe-xiv-18, druh: pramen, nazev: "Příprava na evangelium XIV, 18", autor: "Eusebios z Kaisareie", dilo: "Praeparatio evangelica, angl. E. H. Gifford", url: "https://www.tertullian.org/fathers/eusebius_pe_14_book14.htm", overeno: 2026-12-24, poznamka: "Aristoklés o Tímónovi a Pyrrhónovi: tři otázky toho, kdo chce být šťastný; napřed mlčení, potom klid." }
   - { id: sep-paradox-zeno, druh: encyklopedie, nazev: "Zeno's Paradoxes", autor: "Nick Huggett", dilo: "Stanford Encyclopedia of Philosophy", url: "https://plato.stanford.edu/entries/paradox-zeno/", overeno: 2026-12-24, poznamka: "Achilles, šíp, konečný součet nekonečné řady (Cauchy); o výkladu se dál vede spor." }
+  # Dluh antiky, druhá třetina: Zénón z Kitia, Chrýsippos, Cicero, Karneadova deska (docs/podklady/antika-dluh-2.md)
+  - { id: dl-vii-23, druh: pramen, nazev: "Životy filozofů VII, 5–6, 10–12 a 23–26 (Zénónovy výroky a pocta)", autor: "Diogenés Laertios", dilo: "Vitae philosophorum, řecky a angl. R. D. Hicks (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml", overeno: 2026-12-24, poznamka: "Mladíkovi, který mlel nesmysly: dvě uši, jedna ústa (23); Kratés ho táhl za plášť od Stilpóna: filozofa chytej za uši, silou budeš mít jen tělo (24); dobré vzniká po troškách, podle některých Sókratés (26). Zlatý věnec a hrob na náklady města (6, 10–12); na nápisu chtěl mít, že je z Kitia (12)." }
+  - { id: dl-vii-179, druh: pramen, nazev: "Životy filozofů VII, 179–182 (Chrýsippos)", autor: "Diogenés Laertios", dilo: "Vitae philosophorum, řecky a angl. R. D. Hicks (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml", overeno: 2026-12-24, poznamka: "Než začal s filozofií, trénoval běh na dlouhou trať; Kleanthovi říkal, že mu stačí poučky, důkazy si najde sám, a když se s ním pohádal, litoval (179); přes 705 spisů, prý pět set řádků denně (180–181); kdybych se řídil většinou (182)." }
+  - { id: sextos-ph-i-69, druh: pramen, nazev: "Základy pyrrhónismu I, 69 (Chrýsippův pes)", autor: "Sextos Empeirikos", dilo: "Pyrrhoniae hypotyposes, řecky H. Mutschmann (First1KGreek)", url: "https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/tlg0544/tlg001/tlg0544.tlg001.1st1K-grc1.xml", overeno: 2026-12-24, poznamka: "Pes na trojcestí očichá dvě cesty a po třetí se rozběhne bez čichání; podle Chrýsippa tím usuzuje." }
+  - { id: cicero-lucullus, druh: pramen, nazev: "Lucullus 7–9 a 145", autor: "Cicero", dilo: "Academica priora, lat. (PerseusDL)", url: "https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0474/phi046/phi0474.phi046.perseus-lat2.xml", overeno: 2026-12-24, poznamka: "Mluvit a naslouchat na obě strany, aby vyšlo najevo něco pravdivého nebo tomu nejbližšího (7); jiní jsou přivázaní dřív, než mohli posoudit, co je nejlepší (8). Zénón ukazoval poznání rukou: otevřená dlaň dojem, pokrčené prsty souhlas, pěst pochopení, pěst sevřená druhou rukou vědění (145)." }
+  - { id: cicero-de-officiis-iii, druh: pramen, nazev: "O povinnostech III, 21, 42, 50–57 a 89–90", autor: "Cicero", dilo: "De officiis, lat. a angl. W. Miller (PerseusDL)", url: "https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0474/phi055/phi0474.phi055.perseus-lat2.xml", overeno: 2026-12-24, poznamka: "Přilepšit si cizí škodou je proti přírodě (21); Chrýsippos o závodě: běž, co můžeš, ale nepodrážej (42); obchodník s obilím na hladovém Rhodu, spor Diogena z Babylónu a jeho žáka Antipatra, Cicero dává za pravdu žákovi (50–57); Hekatón z Rhodu o desce (89–90)." }
+  - { id: cicero-tusculanae-ii, druh: pramen, nazev: "Tuskulské hovory II, 5 a 9", autor: "Cicero", dilo: "Tusculanae disputationes, lat. M. Pohlenz (PerseusDL)", url: "https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0474/phi049/phi0474.phi049.perseus-lat2.xml", overeno: 2026-12-24, poznamka: "Vyvracet bez umíněnosti a nechat se vyvrátit bez hněvu (5); zvyk Akademie mluvit o každé věci pro obě strany; Cicero často slýchal Filóna (9)." }
+  - { id: cicero-ad-atticum-xii, druh: pramen, nazev: "Listy Attikovi XII, 14, 3", autor: "Cicero", dilo: "Epistulae ad Atticum (The Latin Library)", url: "https://www.thelatinlibrary.com/cicero/att12.shtml", overeno: 2026-12-24, poznamka: "Po smrti dcery četl všechno, co kdo napsal o zmírnění zármutku, a napsal útěchu sám sobě; bolest každou útěchu přemůže; píše celé dny, ne že by to pomáhalo, ale na chvíli ho to pustí." }
+  - { id: plutarchos-cicero, druh: pramen, nazev: "Životopisy, Cicero 3–4, 22 a 47–49", autor: "Plútarchos", dilo: "Vitae parallelae, řecky a angl. B. Perrin (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0007/tlg055/tlg0007.tlg055.perseus-grc2.xml", overeno: 2026-12-24, poznamka: "Učitel Filón (3); Athény a Rhodos, mlčení učitele po řecké řeči (4); poprava spiklenců (22); smrt (47–48); Augustus a vnuk s Ciceronovou knihou (49)." }
+  - { id: lactantius-inst-v, druh: pramen, nazev: "Božské instituce V, 14, 16 a 17", autor: "Lactantius", dilo: "Divinae institutiones, lat. S. Brandt (CSEL 19)", url: "https://archive.org/details/CorpusScriptorumEcclesiasticorumLatinorum19", overeno: 2026-12-24, poznamka: "Karneadés v Římě mluvil jeden den pro spravedlnost, druhý proti ní (14, 3–5); trosečník a deska (16, 9–11, s. 451); Karneadés prý spravedlivého za hlupáka nepovažoval (17, 9); Lactantiova odpověď: neubližuje, protože ubližovat je zlo (17, 29)." }
 
 citaty:
   - id: obrana-38a
@@ -6568,6 +6578,139 @@ citaty:
       druh: vlastni
       podle: "řecký text a anglický překlad R. D. Hickse; Tímónův spis O smyslech"
     zdroj: dl-ix-62
+  # Dluh antiky, druhá třetina (docs/podklady/antika-dluh-2.md)
+  - id: dl-vii-4-zenon
+    osoba: zenon-z-kitia
+    autor: Diogenés Laertios
+    dilo: Životy filozofů
+    misto: "VII, 4"
+    cesky: "Teprve když jsem ztroskotal, doplul jsem dobře."
+    original: "νῦν εὐπλόηκα, ὅτε νεναυάγηκα"
+    preklad:
+      druh: vlastni
+      podle: "řecký text; doslova „teď jsem dobře doplul, když jsem ztroskotal“"
+    zdroj: dl-vii-4
+  - id: dl-vii-24-zenon
+    osoba: zenon-z-kitia
+    autor: Diogenés Laertios
+    dilo: Životy filozofů
+    misto: "VII, 24"
+    cesky: "Filozofa je nejlepší chytit za uši. Přesvědč mě a odtáhni mě za ně."
+    original: "λαβὴ φιλοσόφων ἐστὶν ἐπιδέξιος ἡ διὰ τῶν ὤτων· πείσας οὖν ἕλκε τούτων"
+    preklad:
+      druh: vlastni
+      podle: "řecký text a anglický překlad R. D. Hickse"
+    zdroj: dl-vii-23
+  - id: dl-vii-23-zenon
+    osoba: zenon-z-kitia
+    autor: Diogenés Laertios
+    dilo: Životy filozofů
+    misto: "VII, 23"
+    cesky: "Máme dvě uši, ale jen jedna ústa, abychom víc poslouchali a míň mluvili."
+    original: "δύο ὦτα ἔχομεν, στόμα δὲ ἕν, ἵνα πλείονα μὲν ἀκούωμεν, ἥττονα δὲ λέγωμεν"
+    preklad:
+      druh: vlastni
+      podle: "řecký text a anglický překlad R. D. Hickse"
+    zdroj: dl-vii-23
+  - id: dl-vii-26-zenon
+    osoba: zenon-z-kitia
+    autor: Diogenés Laertios
+    dilo: Životy filozofů
+    misto: "VII, 26"
+    cesky: "Dobré vzniká po troškách, ale maličkost to není."
+    original: "τὸ εὖ γίνεσθαι μὲν παρὰ μικρόν, οὐ μὴν μικρὸν εἶναι"
+    preklad:
+      druh: vlastni
+      podle: "řecký text; v originále nepřímá řeč, podle některých to řekl Sókratés"
+    zdroj: dl-vii-23
+  - id: off-iii-42-chrysippos
+    osoba: chrysippos
+    autor: Cicero
+    dilo: O povinnostech
+    misto: "III, 42"
+    cesky: "Kdo běží závod, má se snažit ze všech sil, aby vyhrál. Podrazit soupeře nebo ho odstrčit ale nesmí."
+    original: "Qui stadium, inquit, currit, eniti et contendere debet, quam maxime possit, ut vincat, supplantare eum, quicum certet, aut manu depellere nullo modo debet"
+    preklad:
+      druh: vlastni
+      podle: "latinský text a anglický překlad W. Millera; Cicero cituje Chrýsippa"
+    zdroj: cicero-de-officiis-iii
+  - id: dl-vii-182-chrysippos
+    osoba: chrysippos
+    autor: Diogenés Laertios
+    dilo: Životy filozofů
+    misto: "VII, 182"
+    cesky: "Kdybych se řídil většinou, filozofem bych se nestal."
+    original: "εἰ τοῖς πολλοῖς προσεῖχον, οὐκ ἂν ἐφιλοσόφησα"
+    preklad:
+      druh: vlastni
+      podle: "řecký text a anglický překlad R. D. Hickse"
+    zdroj: dl-vii-179
+  - id: sextos-ph-i-69-pes
+    osoba: chrysippos
+    autor: Sextos Empeirikos
+    dilo: Základy pyrrhónismu
+    misto: "I, 69"
+    cesky: "Zvíře běželo tudy, nebo tudy, nebo tudy. Tudy ne a tudy taky ne. Tedy tudy."
+    original: "τῇδε ἢ τῇδε ἢ τῇδε διῆλθε τὸ θηρίον· οὔτε δὲ τῇδε οὔτε τῇδε· τῇδε ἄρα"
+    preklad:
+      druh: vlastni
+      podle: "řecký text; tak podle Chrýsippa usuzuje pes"
+    zdroj: sextos-ph-i-69
+  - id: tusc-ii-5-vyvratit
+    osoba: cicero
+    autor: Cicero
+    dilo: Tuskulské hovory
+    misto: "II, 5"
+    cesky: "Jsme připravení vyvracet bez umíněnosti a nechat se vyvrátit bez hněvu."
+    original: "et refellere sine pertinacia et refelli sine iracundia parati sumus"
+    preklad:
+      druh: vlastni
+      podle: "latinský text"
+    zdroj: cicero-tusculanae-ii
+  - id: rep-iii-8-obe-strany
+    bezOsoby: true
+    autor: Cicero
+    dilo: O státě
+    misto: "III, 8"
+    cesky: "Míváš ve zvyku mluvit pro obě strany, protože si myslíš, že se tak nejsnáz najde pravda."
+    original: "consuetudo tua contrarias in partis disserendi, quod ita facillume verum inveniri putes"
+    preklad:
+      druh: vlastni
+      podle: "latinský text; v Ciceronově dialogu to říká Laelius Philovi, proto citát nemá osobu"
+    zdroj: cicero-de-re-publica-iii
+  - id: off-iii-21-skoda
+    osoba: cicero
+    autor: Cicero
+    dilo: O povinnostech
+    misto: "III, 21"
+    cesky: "Vzít někomu něco a přilepšit si jeho škodou je proti přírodě víc než smrt, chudoba nebo bolest."
+    original: "Detrahere igitur alteri aliquid et hominem hominis incommodo suum commodum augere magis est contra naturam quam mors, quam paupertas, quam dolor"
+    preklad:
+      druh: vlastni
+      podle: "latinský text a anglický překlad W. Millera; zkráceno o konec výčtu"
+    zdroj: cicero-de-officiis-iii
+  - id: att-xii-14-bolest
+    osoba: cicero
+    autor: Cicero
+    dilo: Listy Attikovi
+    misto: "XII, 14, 3"
+    cesky: "Každou útěchu přemůže bolest."
+    original: "omnem consolationem vincit dolor"
+    preklad:
+      druh: vlastni
+      podle: "latinský text"
+    zdroj: cicero-ad-atticum-xii
+  - id: lactantius-v-16-10
+    osoba: karneades
+    autor: Lactantius
+    dilo: Božské instituce
+    misto: "V, 16, 10"
+    cesky: "Co tedy udělá spravedlivý, když ztroskotá a někdo slabší se zmocní desky?"
+    original: "quid ergo iustus faciet, si forte naufragium fecerit et aliquis inbecillior uiribus tabulam ceperit"
+    preklad:
+      druh: vlastni
+      podle: "latinský text (S. Brandt, CSEL 19, s. 451); Lactantius to podává jako Karneadovu otázku"
+    zdroj: lactantius-inst-v
 
 obrazky:
   # Medailonky středověku, krok D (22. 12. 2026): autor schválil právě tenhle jeden obrázek (Co rozhodnout, bod 2). Licence
