@@ -9,6 +9,7 @@ import { adresaStranekOsob } from '../../lib/stranky-osob';
 import { strankyAtlasu } from '../../lib/stranky-typu';
 import { adresaObdobi } from '../../lib/stranky';
 import { adresaTydne } from '../../lib/tydny';
+import { ADRESA } from '../../lib/pruvodce';
 import type { UdajeRazitka } from '../ostrovy/bloky-typy';
 import type { MapaPotkanych, MapaStranek, ObdobiZapisniku } from '../../lib/zapisnik';
 
@@ -54,6 +55,8 @@ export async function dataZapisniku(dalsi: Iterable<string> = []): Promise<{
   for (const u of await getCollection('uvody')) if (ADRESY_UVODU[u.id]) mapa[ADRESY_UVODU[u.id]] = { nazev: u.data.nazev, obdobi: u.data.obdobi };
   for (const t of await getCollection('tydny')) mapa[adresaTydne(t.id)] = { nazev: t.data.nazev, obdobi: t.data.obdobi };
   for (const q of await getCollection('otazky')) mapa[`/otazka/${q.id}/`] = { nazev: q.data.otazka };
+
+  mapa[ADRESA] = { nazev: 'Jak to tu chodí' };
 
   return {
     razitka,
