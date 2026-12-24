@@ -28,7 +28,7 @@ Osm lidí najednou by byla dlouhá větev. Práce jde po třetinách a každá s
 | K2 | Kresba Válec, formáty Příběh v obrazech a Obhaj opak | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | hotovo 24. 12. 2026 (zatím jen v dílně) |
 | P7b | Tři profily, stránka pokusu Karneadova deska, opravy hotových stránek | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-cesta` a `atlas-psani` | hotovo 24. 12. 2026 |
 | R2 | Revize druhé třetiny, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | hotovo 24. 12. 2026 (`docs/revize/antika-dluh-r2-2026-12-24.md`); schváleno a sloučeno do hlavní větve 24. 12. 2026 |
-| P6c | Podklady: Plótínos, Hypatia | Sonnet 5.5 · high; Hypatiina smrt Opus 5.5 · high | na řadě |
+| P6c | Podklady: Plótínos, Hypatia | Sonnet 5.5 · high; Hypatiina smrt Opus 5.5 · high | hotovo 24. 12. 2026 (`docs/podklady/antika-dluh-3.md`) |
 | K3, P7c, R3 | Kresby, dva profily, revize celé větve | jako první třetina | čeká |
 | Uzavření | Architektura, plán středověku, archiv, poučení do skillů | Opus 5.5 · medium | čeká |
 
@@ -232,25 +232,44 @@ Verdikt: připraveno ke schválení; autor 24. 12. 2026 schválil zveřejnění.
 - Oddíl Kdo je na tvé straně na stránce bloku ohlašuje zastánce čtečce. Bere první větu odstavce, proto má být krátká a dávat smysl sama.
 - Chrýsippova hlava (Met, CC0) by šla dát i na profil; viz záznam revize.
 
-## Zadání dalšího kroku: P6c
+## Po P6c (24. 12. 2026)
+
+Podklady: `docs/podklady/antika-dluh-3.md`.
+
+**Nad čím jsem váhal**
+
+- **Co se ze sochy odsekává.** Ne „co na sobě nechce“, jak měl plán. Plótínos myslí závist, zbabělost a nespravedlnost. Tělo, povaha a smutek zůstávají a kresba to říká.
+- **Jestli napsat, že Hypatii zabili křesťané.** Ano, „dav křesťanů“, a hned vedle, že křesťan byl i místodržící, její žák i ten, kdo vraždu odsoudil.
+- **Astroláb.** Měření výšky popisuje až Filoponos, sto let po Hypatii. Kresba nesmí říct, že takhle měřila ona.
+- **Porfyriovy myšlenky na smrt** podklady doporučují vynechat, i když jde o silný příběh.
+
+**Co je k zapamatování**
+
+- Řádek Plótína nově: „Na sobě se dá pracovat jako na soše: ubírat, co se na tebe jen nalepilo.“ Řádek Hypatie platí.
+- „Socha už v kameni je“ Plótínos neříká (V, 8, 1 tvrdí opak).
+- Z Hypatie se nedochovala ani věta. Citáty na její stránce jsou o ní.
+- Guthrieho překlad Porfyria má v kapitole 3 chybu: do Říma přišel ve čtyřiceti, ne v padesáti.
+- P7c opraví větu `proc` u Hypatie a nadpis její scény v Přehrát období.
+
+## Zadání dalšího kroku: K3
 
 ```text
-Pokračuj ve větvi antika-dluh: krok P6c, podklady pro třetí třetinu (Plótínos a Hypatia).
-Model a úsilí: Sonnet 5.5 · high se skillem atlas-overeni; Hypatiina smrt Opus 5.5 · high (sporné prameny, citlivé).
+Pokračuj ve větvi antika-dluh: krok K3, kresby Socha (Plótínos) a Astroláb (Hypatia).
+Model a úsilí: Opus 5.5 · high se skilly atlas-komponenta a atlas-psani.
 
-Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git, npm i zápis souborů přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív převezmi do větve main, pokud se posunul.
+Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git, npm i zápis souborů přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív ověř, že v něm už nepracuje jiné vlákno, a převezmi do větve main, pokud se posunul.
 
-Čti jen: CLAUDE.md, docs/styl.md, docs/plany/antika-dluh.md (tabulky a Po R2), jako vzor docs/podklady/antika-dluh-2.md, v src/data/lide.yaml a vztahy.yaml záznamy plotinos a hypatia a v src/content/osobnosti/augustin.mdx místa, kde se o Plótínovi mluví.
+Nejdřív zapiš P6c, pokud ve větvi ještě není: postup je v souboru projektu antika-dluh/zapis-p6c.md (podklady, k-overeni, plán). Samostatný commit.
+
+Čti jen: CLAUDE.md, docs/styl.md, docs/design.md, docs/plany/antika-dluh.md (tabulky, Po K1, Po K2, Po P6c), docs/podklady/antika-dluh-3.md (hlavně oddíl c) a jako vzor ostrovy Valec.svelte a Vahy.svelte s jejich texty v src/lib/.
 
 Udělej:
-1. Plótínos: Porfyrios, Život Plótína (podobizna, kterou prý nechtěl, sirotci v domě, plán města filozofů), a Enneady I, 6, 9 (socha). Otevři řecky nebo v dostupném překladu a zapiš, co jsi četl a co ne.
-2. Ověř jeho řádek „na sobě se dá pracovat jako na soše“. Zjisti, co přesně se má ubírat, a navrhni větu, kterou stránka musí říct studentovi, který se nemá rád.
-3. Hypatia: Sókratés Scholastikos VII, 15, Synésiovy dopisy a jeho spis o astrolábu, Damaskios. Rozliš, co je doložené, co tradované a co přidala pozdější doba.
-4. Hypatiina smrt: co prameny opravdu říkají o příčinách a o Kyrillovi. Jedna až dvě věty bez podrobností; nesmí z toho vyjít „křesťané proti vědě“.
-5. Ověř její řádek „učit se dá i společně s těmi, kdo věří něčemu jinému“ (kdo byli její žáci). Žádný spis ani výrok jí nepřipisuj jako jistý, pokud to pramen neunese.
-6. Co smí tvrdit kresby Socha a Astroláb: co je v prameni, co je naše, jak astroláb funguje a co přesně na něm student odečte.
-7. Citáty s originálem, vlastním převodem a místem; návrh dat, vztahů a míst. Co se překrývá s Augustinem, Boëthiem a velkými otázkami, vypiš.
-8. Zapiš docs/podklady/antika-dluh-3.md, nejistoty do docs/podklady/k-overeni.md, stav a plné zadání K3 (kresby Socha a Astroláb) do plánu.
+1. Socha: student u hotových cedulek rozhoduje, jestli jsou nános, a odsekává je. Některé dláto neodsekne a kresba řekne proč. Kresba řekne, že pod nánosem je podle Plótína zlato, a nechá zaznít námitku, kdo určí, co je nános. Žádný vlastní text, žádná cedulka o vzhledu nebo těle, žádná dokonalá tvář na konci.
+2. Astroláb: student nechá přístroj viset, natáčí pravítko, až hvězdu uvidí oběma dírkami, a odečte výšku ve stupních (0 obzor, 90 nad hlavou). O chvíli později zaměří znovu a pozná, jestli hvězda stoupá. Hvězda Arktúros nebo Vega, ne Polárka. Text řekne, že takhle měření popsal učenec z Alexandrie asi sto let po Hypatii; neříká, že takhle měřila ona.
+3. Obojí tahem i klávesnicí (pravítko šipkami po stupni), se čtečkou, bez JavaScriptu s čitelnou náhradou, s omezeným pohybem, na 390 a 1440 px ve světlém i tmavém režimu.
+4. Texty a počty do src/lib/, jednotkové testy, společný průchod v tests/e2e/ po vzoru kresby-antika-2.spec.ts. Vlož do dílny /dilna/bloky/, zatím ne na stránky.
+5. Spusť jednotkové testy a dotčené testy v prohlížeči. Celá sada čeká na R3.
+6. Do plánu zapiš Po K3 a plné zadání P7c (dva profily, opravy z oddílu Opravy hotových míst). Snímky dej do souborů projektu antika-dluh/k3-snimky/.
 
-Hranice: commit česky do větve. Nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. Nové osoby nepřidávej (Synésios, Porfyrios a Damaskios se v textu popíšou tím, kým jsou). Rozhodnutí pokládej jako kartičky.
+Hranice: commit česky do větve. Bez výslovného souhlasu nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. Nové osoby nepřidávej. Rozhodnutí pokládej jako kartičky. V Playwrightu piš filtr antika-dluh.spec, ne antika-dluh.
 ```
