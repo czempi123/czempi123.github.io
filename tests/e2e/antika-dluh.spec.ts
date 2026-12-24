@@ -1,5 +1,5 @@
 // Dluh antiky, P7a: pokus Achilles a želva a profily Zénóna z Eleje, Démokrita a Pyrrhóna. P7b: profily Zénóna z Kitia,
-// Chrýsippa a Cicerona a pokus Karneadova deska. Průchod studenta jen klávesnicí,
+// Chrýsippa a Cicerona a pokus Karneadova deska. P7c: profily Plótína a Hypatie. Průchod studenta jen klávesnicí,
 // citát jako odpověď až po vlastním pokusu a hranice Pyrrhónova klidu. Kresby samy hlídá kresby-antika.spec.ts,
 // přístupnost, přesah a snímky celých stránek prohlidka.spec.ts.
 import { test, expect, type Locator, type Page } from '@playwright/test';
@@ -147,6 +147,69 @@ for (const sirka of [390, 1440]) {
         return !!(h.compareDocumentPosition(k) & Node.DOCUMENT_POSITION_FOLLOWING);
       });
       expect(poradi).toBe(true);
+    });
+
+    test('Plótínos: socha, úryvek o narovnání, slunce až po odpovědi a účty dětí', async ({ page }) => {
+      await page.goto('/osobnost/plotinos/');
+      const socha = await blok(page, 'socha');
+      await stiskni(socha.getByRole('button', { name: 'Odseknout', exact: true }));
+      await expect(socha.locator('.kresba__popis')).toContainText('pod ní svítí zlato');
+      // Text před sochou neprozradí, kde se dláto zastaví, a text za ní její věty neopakuje.
+      const mimoSochu = await page.locator('#prace-na-sobe').evaluate((e) => {
+        const kopie = e.cloneNode(true) as HTMLElement;
+        kopie.querySelector('[id="socha"]')!.remove();
+        // Náhradní text kresby pro prohlížeč bez JavaScriptu student se skriptem nevidí.
+        kopie.querySelectorAll('noscript, script, style').forEach((n) => n.remove());
+        return kopie.textContent!;
+      });
+      expect(mimoSochu).not.toMatch(/zlat|není nános|dláto se zastaví/);
+
+      const uryvek = await blok(page, 'plotinos-uryvek-socha');
+      await stiskni(uryvek.locator('.veta').nth(3));
+      await stiskni(uryvek.getByRole('button', { name: 'Tohle je moje věta' }));
+      await stiskni(uryvek.getByRole('button', { name: 'Pokračovat' }));
+      await expect(uryvek).toContainText('narovnat křivé znamená, že ta věc zůstane');
+
+      const slunce = await blok(page, 'plotinos-bez-ubytku');
+      await expect(slunce).not.toContainText('Plótínos ukázal na slunce');
+      await slunce.getByRole('textbox').first().fill('Písničku.');
+      await stiskni(slunce.getByRole('button', { name: 'Porovnat s Plótínem' }));
+      await expect(slunce).toContainText('Plótínos ukázal na slunce');
+      expect(await za(page, 'plotinos-bez-ubytku', 'zpívá kolem sbormistra')).toBe(true);
+      await expect(page.locator('#slunce a[href="/osobnost/augustin/#milan"]')).toBeAttached();
+
+      const ucty = await blok(page, 'plotinos-ucty');
+      await expect(ucty).not.toContainText('ať mají majetek v pořádku');
+      await stiskni(ucty.getByRole('radio').first(), 'Space');
+      await stiskni(ucty.getByRole('button').first());
+      await expect(ucty).toContainText('ať mají majetek v pořádku');
+    });
+
+    test('Hypatia: odkud k ní jezdili, volba před Synésiem, astroláb a protihlas hned za vraždou', async ({ page }) => {
+      await page.goto('/osobnost/hypatia/');
+      await expect(page.locator('main')).toContainText('Její vlastní slova se nedochovala');
+      const kde = await blok(page, 'hypatia-odkud-jezdili');
+      await expect(kde).not.toContainText('Kyrén');
+      await stiskni(kde.locator('.slepa'));
+      await expect(kde).toContainText('Synésios přijel z Kyrény');
+      await expect(kde).not.toContainText('Hypatia v');
+
+      const volba = await blok(page, 'hypatia-spoluzacka');
+      await stiskni(volba.getByRole('radio').nth(1), 'Space');
+      await stiskni(volba.getByRole('button').first());
+      await expect(volba).toContainText('Klára ví, na čem je');
+      expect(await za(page, 'hypatia-spoluzacka', 'Matko, sestro, učitelko.')).toBe(true);
+
+      await expect(page.locator('#hvezda')).toContainText('Synésios s její pomocí navrhl astroláb');
+      const astrolab = await blok(page, 'astrolab');
+      await stiskni(astrolab.getByRole('button').first());
+      await expect(astrolab.locator('.kresba__popis')).toContainText('Kotouč visí');
+
+      const smrt = page.locator('#co-se-rozneslo');
+      await expect(smrt).toContainText('V březnu 415 ji cestou domů přepadl a zabil dav křesťanů.');
+      await expect(smrt.locator('.citat')).toContainText('Lidem, kdo smýšlejí po Kristu, jsou vraždy a boje úplně cizí.');
+      // Do textu nesmí (docs/podklady/antika-dluh-3.md › Její smrt).
+      await expect(page.locator('main')).not.toContainText(/Kyrill|vlekl|svlékl|knihovn|protože byla (žena|vědkyně)/);
     });
   });
 }

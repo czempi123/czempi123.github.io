@@ -982,3 +982,5 @@ Podklady: `docs/podklady/antika-dluh-3.md`.
 | Filostorgios a Malalas o vraždě | Jen přes poznámky (Suda On Line, Church History) | Ve studentském textu nejmenovat |
 | Báseň v Řecké antologii IX, 400 | Autor nejistý, o které Hypatii mluví, neověřeno | Nepoužít |
 | Výrok „Braň si své právo myslet…“ u Hubbarda (1908) | Hubbardova kniha neotevřena, jen přes Wikipedii | Před blokem Pravý, nebo podvržený otevřít knihu |
+| Theónův nadpis k 3. knize výkladu Almagestu | Jen anglicky u Acerbiho | Na stránce Hypatie bez slova „zkontrolovala“, jen že text po něm přečetla (P7c). Řecké znění otevřít při R3, půjde-li to |
+| Synésios, Listy 105 a 154 | Řecky jen výňatek z listu 154, jinak anglicky (Fitzgerald) | Na stránce jen převyprávěné (P7c) |

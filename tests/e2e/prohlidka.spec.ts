@@ -18,6 +18,8 @@ const STRANKY: { cesta: string; nazev: string; nadpis: RegExp; preskocit?: strin
   { cesta: '/osobnost/zenon-z-kitia/', nazev: 'zenon-z-kitia', nadpis: /Zénón z Kitia/ },
   { cesta: '/osobnost/chrysippos/', nazev: 'chrysippos', nadpis: /Chrýsippos/ },
   { cesta: '/osobnost/cicero/', nazev: 'cicero', nadpis: /Cicero/ },
+  { cesta: '/osobnost/plotinos/', nazev: 'plotinos', nadpis: /Plótínos/ },
+  { cesta: '/osobnost/hypatia/', nazev: 'hypatia', nadpis: /Hypatia/ },
   { cesta: '/pokus/karneadova-deska/', nazev: 'pokus-karneadova-deska', nadpis: /Karneadova deska/ },
   { cesta: '/pokus/achilles-a-zelva/', nazev: 'pokus-achilles', nadpis: /Achilles a\s+želva/ },
   { cesta: '/osobnost/protagoras/', nazev: 'protagoras', nadpis: /Prótagorás/ },

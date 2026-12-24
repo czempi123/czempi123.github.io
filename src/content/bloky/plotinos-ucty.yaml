@@ -1,0 +1,28 @@
+# Volba · profil Plótína, kapitola Dům plný dětí (antika-dluh, P7c). Porfyrios, Život Plótína 9: umírající mu svěřovali
+# děti i majetek, dům měl plný chlapců a dívek a účty jejich správců sám kontroloval. Situace s přítelem je naše.
+druh: volba
+obdobi: 2
+scena: >-
+  Představ si, že celý život učíš druhé, aby nelpěli na věcech. Přítel ti před smrtí svěří svou dceru a s ní truhlu
+  peněz, které jednou budou její.
+otazka: Co s těmi penězi uděláš?
+moznosti:
+  - text: Najdu správce, který penězům rozumí, a nechám to na něm.
+    tah: předat to tomu, kdo to umí
+    zpetna: "Správce to nejspíš povede líp než ty a tobě zbude víc času na dívku. Jak ale poznáš, že nekrade, když se do účtů nepodíváš?"
+  - text: Budu účty hlídat sám, i když mě to nebaví.
+    tah: hlídat to sám
+    zpetna: "Dívka o nic nepřijde a ty strávíš večery nad čísly. Co odpovíš žákovi, který se zeptá, proč se zrovna ty staráš o peníze?"
+    jeho: true
+  - text: Naučím ji, že na penězích nezáleží.
+    tah: předat jí, čemu věřím
+    zpetna: "Dáváš jí to nejcennější, co máš. Rozhoduješ přitom o jejích penězích, ne o svých. Smíš to, dokud si sama vybrat nemůže?"
+coUdelal:
+  osoba: plotinos
+  stejne: >-
+    Plótínos to dělal taky. Účty, které správci dětem vedli, procházel sám a hlídal, aby seděly. Dokud se z dětí
+    nestanou filozofové, říkal, ať mají majetek v pořádku.
+  jinak: >-
+    Plótínos si k účtům sedl sám. Procházel, co správci dětem zapsali, a hlídal, aby to sedělo. Dokud se z dětí
+    nestanou filozofové, říkal, ať mají majetek v pořádku.
+zdroje: [porfyrios-plotinos]

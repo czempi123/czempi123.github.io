@@ -1,0 +1,165 @@
+---
+osoba: plotinos
+nadtitulek: Filozof bez portrétu · Plótínův profil
+titulek: Plótínos
+pointa: Muž, který se nechtěl nechat namalovat.
+citat: porfyrios-plotinos-1
+kapitoly:
+  - cislo: "01"
+    kotva: prace-na-sobe
+    nazev: Dláto
+    stav: hotovo
+  - cislo: "02"
+    kotva: slunce
+    nazev: Slunce
+    stav: hotovo
+  - cislo: "03"
+    kotva: dum-plny-deti
+    nazev: Dům plný dětí
+    stav: hotovo
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { KdoZilDriv, Odkryj, Socha, Uryvek, Volba } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+Jeden z přátel prosil Plótína, aby se nechal namalovat. Plótínos odmítl a zeptal se ho:
+
+</div>
+
+<div class="ctenarsky"><Citat id="porfyrios-plotinos-1" velky /></div>
+
+<div class="uvod ctenarsky">
+
+Přítel to nevzdal. Přivedl na přednášky nejlepšího malíře té doby. Ten seděl mezi posluchači, díval se a doma maloval zpaměti. Portrét nakonec vznikl. Plótínos se o něm nedozvěděl.
+
+Podle něj by na něm stejně chybělo to hlavní. Co na tobě malíř neuvidí, ani kdyby se díval celý rok? A dá se s tím něco dělat?
+
+</div>
+
+<Kapitola cislo="01" kotva="prace-na-sobe" nazev="Dláto">
+  <Fragment slot="titulek">„Takový prostě <em>jsem.“</em></Fragment>
+
+„Já jsem prostě žárlivá.“ „Já hned vybuchnu, s tím nic nenaděláš.“ Taková věta má jednu výhodu: kdo ji řekne dost pevně, po tom už nikdo nic nechce.
+
+Plótínos by ti ji tak snadno neodkýval. Na duši se podle něj ledacos nalepí a nosíme to tak dlouho, až si to začneme plést se sebou.
+
+<Socha id="socha" />
+
+Sochař z kamene jen ubírá. Stačí to i člověku? V pojednání o kráse na to Plótínos odpověděl takhle:
+
+<Uryvek id="plotinos-uryvek-socha" />
+
+*Co z toho, o čem říkáš „takový prostě jsem“, se na tebe jen nalepilo?*
+</Kapitola>
+
+<Kapitola cislo="02" kotva="slunce" nazev="Slunce">
+  <Fragment slot="titulek">Co se rozdáváním <em>nezmenší?</em></Fragment>
+
+Rozlomíš čokoládu a zbyde ti půlka. Půjčíš mikinu a je ti zima. Skoro všechno, co dáš, ti pak chybí.
+
+Plótínos hledal něco, z čeho vzešel celý svět a co se přitom ani trochu nezmenšilo.
+
+<Odkryj
+  id="plotinos-bez-ubytku"
+  otazka="Co můžeš dát druhému tak, že ti to zůstane celé?"
+  tlacitko="Porovnat s Plótínem"
+  filozof="plotinos"
+  modelove={[
+    { text: 'Vtip nebo písničku.', komentar: 'Kamarád to má a ty taky, zítra se můžete smát oba. Proč to s čokoládou nejde?' },
+    { text: 'Oheň. Od jedné svíčky zapálím druhou.', komentar: 'Plamene neubylo, vosku ale ubývá dál. Najdeš něco, co nedojde nikdy?' },
+    { text: 'Pozornost, když někoho poslouchám.', komentar: 'Tady je to těžší. Hodina, kterou jsi dal, je pryč. Zůstalo ti z ní něco, co bys bez toho druhého neměl?' },
+  ]}
+  sebekontrola={[
+    'Moje věc zůstane celá mně i tomu druhému.',
+    'Vím, jestli vydrží napořád, nebo jednou dojde.',
+  ]}
+>
+
+Plótínos ukázal na slunce. Svítí kolem sebe, a přitom zůstává, čím je. Podobně jde z ohně teplo, ze sněhu chlad a z vonných věcí vůně ke každému, kdo je blízko.
+
+Takhle si představoval počátek všeho a říkal mu *Jedno*. Nic nevyrábí a nic neplánuje. Je dokonalé, a proto z něj všechno ostatní vychází: nejdřív mysl, z ní duše a nakonec i svět, ve kterém čteš tuhle větu.
+
+Skutečné slunce, jak dnes víme, svou hmotu pomalu ztrácí. Jedno by podle Plótína neztratilo nic.
+
+</Odkryj>
+
+Jestli ten zdroj nikam neodchází, proč si ho většinou nevšimneme? Plótínos si vypomohl sborem:
+
+<Citat id="enn-vi-9-8-sbor" />
+
+Sbormistr stojí pořád na místě. To zpěvák kouká do publika. Plótínos tím myslel nás a Jedno. Otočit se zpátky ale potřebuje i ten, komu Jedno nic neříká: přečteš tři stránky a zjistíš, že jsi celou dobu myslel na zprávu v telefonu.
+
+Když o víc než sto let později četl Augustin [knihy platoniků](/osobnost/augustin/#milan), byla mezi nimi nejspíš i Plótínova pojednání.
+
+*K čemu se vracíš, když nevíš, co se sebou?*
+</Kapitola>
+
+<Kapitola cislo="03" kotva="dum-plny-deti" nazev="Dům plný dětí">
+  <Fragment slot="titulek">Kdo se dívá dovnitř, <em>vidí i ven?</em></Fragment>
+
+Člověk, který radí obrátit se k sobě, by mohl mít v domě klid. Plótínos ho neměl. Lidé, kteří umírali, mu svěřovali své děti i s majetkem, a tak s ním v Římě bydlela spousta chlapců a dívek.
+
+<Volba id="plotinos-ucty" />
+
+Celé dny učil a psal o věcech, které nejsou vidět, a mezitím procházel cizí sloupce čísel. Jeho žák napsal, že uměl být zároveň sám se sebou i s druhými.
+
+*Kdo z tvého okolí by poznal, že se staráš jen o sebe?*
+</Kapitola>
+
+<div class="ctenarsky"><KdoZilDriv a="plotinos" b="marcus-aurelius" druh="poradi" /></div>
+
+<DobaALide osoba={props.osoba}>
+
+Odkud pochází, nikomu neřekl. V osmadvaceti chodil v Alexandrii od učitele k učiteli a vracel se sklíčený, až ho přítel zavedl k jednomu, který mu sedl. Zůstal u něj jedenáct let. Potom se přidal k vojsku, které táhlo proti Persii, aby poznal filozofii Peršanů a Indů. Císař padl a Plótínos sotva vyvázl. V Římě pak učil do konce života a přijít mohl každý, i ženy. Zemřel na statku jednoho z přátel.
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Poznání">
+    <Fragment slot="titulek">Kdo čte naplno, <em>neví, že čte.</em></Fragment>
+
+Hraješ zápas a najednou je konec. Kde jsi celou tu dobu byl? Plótínos si toho všiml u knihy:
+
+<Citat id="enn-i-4-10-cteni" />
+
+S odvahou je to podle něj stejné: kdo se zrovna někoho zastává, nemyslí na to, jak je statečný. Jakmile se u toho začneš sledovat, zeslábne to.
+
+*Kdo se ale nezastaví nikdy, nevšimne si ani, že dělá hloupost. U čeho je dobré se sledovat?*
+
+<MojeStanovisko client:visible id="plotinos-pohlceni" otazka="U čeho jsi naposledy úplně zapomněl na sebe? Co by se změnilo, kdyby tě u toho někdo natáčel?" odkaz="/osobnost/plotinos/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Umění">
+    <Fragment slot="titulek">Fotka je <em>obraz obrazu.</em></Fragment>
+
+Vrať se k malíři ze začátku. Už tělo je podle Plótína jen obraz a to důležité z tebe na něm vidět není. Portrét je tedy obraz obrazu, o krok dál od tebe. Filtr přidá další.
+
+Plótínos šel ještě dál. Jeho žák píše, že se jako by styděl za to, že má tělo. To už z jeho otázky neplyne: když tě fotka nevystihne, není to vina tvého těla.
+
+*Fotka kamaráda, který se odstěhoval, umí přesto potěšit. Co z něj v ní je?*
+
+<MojeStanovisko client:visible id="plotinos-obraz" otazka="Co důležitého by se o tobě z tvých fotek nikdo nedozvěděl?" odkaz="/osobnost/plotinos/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="plotinos-takovy-jsem" nazev="Takový prostě jsem" odkaz="/osobnost/plotinos/#zkus-to-zit">
+
+Týden si chytej věty, které začínají „já jsem prostě…“. Ke každé si večer připiš, co jsi díky ní nemusel udělat. Na konci jednu vyber a jeden den zkus žít, jako by neplatila. Věty o svém těle, o smutku a o tom, že jsi v něčem jiný než ostatní, nech být. Potom zkus totéž s větou, kterou říkáš o kamarádovi: „on je prostě takový“. Která z nich se odlepila snáz?
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/otazka/co-je-skutecne/', nadtitulek: 'Velká otázka 6', text: 'Co je skutečné?' },
+  { href: '/osobnost/platon/', nadtitulek: 'Portrét', text: 'Platón: od něj Plótínos vyšel' },
+  { href: '/osobnost/augustin/', nadtitulek: 'Portrét', text: 'Augustin: čtenář, kterému knihy platoniků nestačily' },
+  { href: '/osobnost/hypatia/', nadtitulek: 'Osobnost', text: 'Hypatia: učitelka, za kterou jezdili odevšad' },
+]} />

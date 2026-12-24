@@ -695,3 +695,12 @@ Podklad: přání autora z 24. 12. 2026 (udělat některé interaktivní prvky v
 | Socha na konci nemá tvář | Hotová tvář by slíbila dokonalé já; podle Plótína se tesat nepřestává |
 | Astroláb: Arktúros 38 a za půl hodiny 44 stupňů | Odpovídá obloze nad Alexandrií kolem roku 500 (výpočet je v testu); Polárka tehdy sever neukazovala |
 | Astroláb popisuje měření podle učence „asi sto let po Hypatii“ | U Hypatie ani v Synésiově spisu měření výšky doložené není |
+
+## 24. 12. 2026: Stránky třetí třetiny antiky (`antika-dluh`, P7c)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Citáty o Hypatii mají `bezOsoby: true` | Její slova se nedochovala; autoři v datech nejsou a jejich věty se jí nesmí připsat |
+| Kde to bylo? smí ukázat místo, kde osoba nebyla, s vlastní větou (`veta`) a pramenem | Otázka „odkud k ní jezdili“ říká o učitelce víc než její jediné město |
+| Smrt Hypatie: „dav křesťanů“, hned za tím odsudek křesťana, bez podrobností a bez bloku | Přesné, a přitom to nevyzní jako spor víry s vědou |
+| Citát o soše stojí jako Úryvek s otázkou, ne jako citát | Student sám najde, co kresba neukazuje: narovnat a rozjasnit |

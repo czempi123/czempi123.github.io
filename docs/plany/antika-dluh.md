@@ -30,8 +30,8 @@ Osm lidí najednou by byla dlouhá větev. Práce jde po třetinách a každá s
 | R2 | Revize druhé třetiny, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | hotovo 24. 12. 2026 (`docs/revize/antika-dluh-r2-2026-12-24.md`); schváleno a sloučeno do hlavní větve 24. 12. 2026 |
 | P6c | Podklady: Plótínos, Hypatia | Sonnet 5.5 · high; Hypatiina smrt Opus 5.5 · high | hotovo 24. 12. 2026 (`docs/podklady/antika-dluh-3.md`) |
 | K3 | Kresby Socha a Astroláb | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | hotovo 24. 12. 2026 (zatím jen v dílně) |
-| P7c | Profily Plótína a Hypatie, opravy hotových míst | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-data` a `atlas-psani` | na řadě |
-| R3 | Revize třetí třetiny, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | čeká |
+| P7c | Profily Plótína a Hypatie, opravy hotových míst | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-data` a `atlas-psani` | hotovo 24. 12. 2026 |
+| R3 | Revize třetí třetiny, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | na řadě |
 | Uzavření | Architektura, plán středověku, archiv, poučení do skillů | Opus 5.5 · medium | čeká |
 
 **Proč v tomhle pořadí**
@@ -281,25 +281,46 @@ Dvě kresby stojí v dílně `/dilna/bloky/`. Texty a počty jsou v `src/lib/`, 
 - Až budou kresby na stránkách, zkontroluj katalog hodin a řádky v `docs/design.md` (Patří do profilu → Stojí v profilu).
 - Port pro Playwright si před během ověř (`lsof -nP -iTCP:<port>`): na 4377 mezitím vlákno `jinde-asie` pustilo náhled a testy šly tiše proti cizímu webu.
 
-## Zadání dalšího kroku: P7c
+## Po P7c (24. 12. 2026)
+
+Hotové stránky: `/osobnost/plotinos/` a `/osobnost/hypatia/`. Osm profilů a dva pokusy z tabulky dluhu tím stojí. Průchod klávesnicí hlídá `tests/e2e/antika-dluh.spec.ts`.
+
+**Nad čím jsem váhal**
+
+- **Citáty u Hypatie nemají v datech osobu Hypatia,** ale `bezOsoby: true`: řekli je Sókratés Scholastikos a Synésios. Jinak by hry a sbírka připsaly jejich slova jí.
+- **Kde to bylo? umí místo, kde osoba sama nebyla** (pole `veta`). Hypatia má v datech jediné město, proto se blok ptá, odkud přijel Synésios. Synésios do dat nepřibyl.
+- **Listy 81 a vztah k moci** stojí ve velké myšlence, ne v kapitole o společném učení: kapitola by měla tři dopisy za sebou.
+- **Vražda nemá blok.** Dvě věty z podkladů, citát křesťana a otázka, co s pomluvou. Úkol na tom místě by byl nevhodný.
+- **Druhá myšlenka Hypatie** (Chybu najde ten druhý) je náš závěr z nadpisu, ve kterém otec uvedl, že text po něm přečetla. Text jí ji nepřipisuje.
+- **Plótínův stud za tělo** text zmíní a hned řekne, že z jeho otázky neplyne.
+
+**Co je k zapamatování**
+
+- Citáty z Plótína jsem znovu porovnal s řeckým textem (First1KGreek), sedí. Z V, 1, 6 přibyl oheň, sníh a vonné věci.
+- `enn-i-6-9-socha` a `enn-i-6-5-zlato` jsou v datech, ale na stránce nestojí: celé místo o soše nese Úryvek s otázkou a zlato kresba.
+- Že slunce ztrácí hmotu, je dnešní fyzika, ne podklad z P6c.
+- Podvržené výroky Hypatie do `pripsani` nepřibyly: podklady chtějí nejdřív otevřít Hubbardovu knihu (1908).
+- Prošly jednotkové testy (2253) a dotčené testy v prohlížeči (194). Celá sada čeká na R3.
+
+## Zadání dalšího kroku: R3
 
 ```text
-Pokračuj ve větvi antika-dluh: krok P7c, profily Plótína a Hypatie a opravy hotových míst.
-Model a úsilí: Opus 5.5 · high se skilly atlas-osobnost, atlas-data a atlas-psani.
+Pokračuj ve větvi antika-dluh: krok R3, revize třetí třetiny (profily Plótína a Hypatie, kresby Socha a Astroláb, blok Kde to bylo? s vlastní větou).
+Model a úsilí: Opus 5.5 · high, skill atlas-revize (texty atlas-psani, prameny atlas-overeni).
 
-Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git, npm i zápis souborů přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív ověř, že v něm nepracuje jiné vlákno, a převezmi do větve main, pokud se posunul.
+Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git, npm i zápis souborů přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív ověř, že v něm nepracuje jiné vlákno, a převezmi do větve main, pokud se posunul (vedle běží jinde-asie a vzorove-hodiny).
 
-Čti jen: CLAUDE.md, docs/styl.md, docs/plany/antika-dluh.md (tabulky, Po P6c, Po K3), docs/podklady/antika-dluh-3.md, jako vzor src/content/osobnosti/chrysippos.mdx, v src/data záznamy plotinos a hypatia a v src/content/osobnosti/augustin.mdx místo o knihách platoniků.
+Čti jen: CLAUDE.md, docs/styl.md, docs/plany/antika-dluh.md (Po P6c, Po K3, Po P7c), docs/podklady/antika-dluh-3.md, src/content/osobnosti/plotinos.mdx a hypatia.mdx a jejich bloky v src/content/bloky/ (plotinos-*, hypatia-*).
 
 Udělej:
-1. Data podle oddílu Návrh dat: nové prameny a citáty s originálem, zpřesněná poznámka u vztahu Plótínos a Hypatia. Příznak medailonek u obou smaž, až vznikne MDX.
-2. Profil Plótína: úvodní scéna s malířem, který kreslil zpaměti (Porfyrios 1). Kapitola o práci na sobě s kresbou <Socha id="socha" /> a Úryvkem s otázkou (enn-i-6-9-socha), kapitola o Jednom a světle ze slunce, protiváha s domem plným dětí (Porfyrios 9). Na Augustina naváže jednou větou a odkazem.
-3. Profil Hypatie: úvodní scéna učitelka, za kterou se jezdilo. Kapitola o učení s těmi, kdo věří něčemu jinému (Synésiovy listy 16, 81 a 154), kresba <Astrolab id="astrolab" /> uvedená tím, že s její pomocí Synésios astroláb navrhl, a blok Kde to bylo? postavený na otázce, odkud k ní jezdili. Stránka řekne, že její vlastní slova se nedochovala.
-4. Hypatiina smrt přesně podle doporučeného znění v podkladech, dvě věty a hned protihlas křesťana. Nic z oddílu Do textu nesmí.
-5. Opravy z oddílu Opravy hotových míst: proc u Hypatie v lide.yaml, nadpis její scény v prehravani.yaml („Komu věří celé město?“), poznámka o Guthrieho chybě v zdroje.yaml. Znění, která hlídají testy, uprav v tomtéž commitu.
-6. Zkus to žít u obou: Plótínos „takový prostě jsem“, Hypatia třída nebo rodina, kde se neshodnete.
-7. Průchod klávesnicí v tests/e2e/antika-dluh.spec.ts, stránky do STRANKY v prohlidka.spec.ts, počty medailonků a profilů v testech, katalog hodin, docs/design.md. Spusť jednotkové testy a dotčené testy v prohlížeči; celá sada čeká na R3.
-8. Snímky obou stránek (390 a 1440 px, světlý i tmavý režim) do souborů projektu antika-dluh/p7c-snimky/. Do plánu zapiš Po P7c a plné zadání R3.
+1. Projdi obě stránky očima filozofa, historika, studenta, učitele a uživatele, na 390 a 1440 px, ve světlém i tmavém režimu.
+2. Otevři znovu, co P7c vzal jen z podkladů: Sókratés Scholastikos VII, 15 (řecky), Synésios, Listy 16, 81, 105, 137 a 154, Porfyrios 8 a 9 a Theónův nadpis u Acerbiho. Co nesedí, oprav nebo vynech.
+3. Zkontroluj citlivá místa: Socha a „takový prostě jsem“ očima studenta, který se nemá rád; Plótínův stud za tělo; Hypatiina smrt přesně podle podkladů a nic z oddílu Do textu nesmí; Synésiovy děti jen jednou větou; výzva Vedle sebe pro toho, komu někdo ubližuje.
+4. Zkontroluj, že se stránky neopakují mezi sebou, s kresbami, s Přehrát období, s Augustinem a s otázkami 6 a 8.
+5. Vyzkoušej Kde to bylo? u Hypatie myší, klávesnicí, po obnovení stránky a se čtečkou.
+6. Drobnosti oprav rovnou. Zásadní nálezy seřaď podle dopadu s návrhem a polož je jako kartičky.
+7. Po opravách spusť celé npm test, po částech a na pozadí s výstupem do souboru, na vlastním PW_PORT (port napřed ověř přes lsof).
+8. Zapiš revizi do docs/revize/, stav do plánu a plné zadání Uzavření (architektura, plán středověku, archiv, poučení do skillů). Potom polož kartičku, jestli třetí třetinu sloučit do main a zveřejnit.
 
-Hranice: commit česky do větve. Bez výslovného souhlasu nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu, zaručená podoba Plótína ani Hypatie není. Nové osoby nepřidávej (Synésios, Porfyrios a Ammónios se popíšou tím, kým jsou). Porfyriovy myšlenky na smrt a Plótínovo odříkání v jídle a spánku vynech. Rozhodnutí pokládej jako kartičky. V Playwrightu piš filtr antika-dluh.spec, ne antika-dluh.
+Hranice: commit česky do větve. Bez výslovného souhlasu nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. Nové osoby nepřidávej. V Playwrightu piš filtr antika-dluh.spec, ne antika-dluh.
 ```
