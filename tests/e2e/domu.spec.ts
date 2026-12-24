@@ -152,6 +152,8 @@ test('Domů: osa dob se ovládá klávesnicí a změní barvu, předmět, hlas i
   await page.keyboard.press('Tab');
   await expect(page.locator('[data-zacatek-tlacitko]')).toBeFocused();
   await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Jsem tu poprvé' })).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.getByRole('radio', { name: 'Počátky a klasické Řecko' })).toBeFocused();
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('radio', { name: 'Helenismus a Řím' })).toBeChecked();
