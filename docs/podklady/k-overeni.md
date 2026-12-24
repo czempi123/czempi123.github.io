@@ -964,7 +964,7 @@ Podklady: `docs/podklady/antika-dluh-2.md`.
 
 | Co | Stav | Co dál |
 | --- | --- | --- |
-| Lactantius, Božské instituce V, 16, 10 (deska) | Latina čtena ve strojovém textu na Wikisource, má chyby | P7b porovná citát s vydáním CSEL 19 |
-| Odkud je název „Karneadova deska“ | Nezjištěno | Podat jako dnešní název, Karneadovi ho nepřipisovat |
+| Lactantius, Božské instituce V, 16, 10 (deska) | Latina čtena ve strojovém textu na Wikisource, má chyby | **Vyřízeno 24. 12. 2026 (P7b):** sedí s CSEL 19, s. 451. |
+| Odkud je název „Karneadova deska“ | Nezjištěno | Podat jako dnešní název, Karneadovi ho nepřipisovat. Tak je na stránce pokusu (P7b); původ dál otevřený. |
 | Kolik z Karneada je v řeči proti spravedlnosti | Drecoll (2004), Powell (2013), Ferrary (1977) a Glucker (2001) jen přes SEP | Řeči v Římě jen s „vypráví se“ |
 | Usnesení Athéňanů o Zénónovi (DL VII, 10–12) | Čteno anglicky, pravost neověřena | „Athéňané mu odhlasovali zlatý věnec“ podle Diogena |

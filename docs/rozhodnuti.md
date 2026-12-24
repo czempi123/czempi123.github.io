@@ -665,3 +665,13 @@ Podklad: přání autora z 24. 12. 2026 (udělat některé interaktivní prvky v
 | Otázka v Příběhu v obrazech dál nepustí bez odpovědi | Co udělal Zénón, by jinak odpověď prozradilo |
 | V Obhaj opak vidí student sílu a slabinu důvodů až po výběru a nic se nehodnotí | Má vybírat sám; „nejsilnější“ důvod nemá jedno správné řešení |
 | Rozhovor u Válce je výtka po zápase, ne ubližování | Válec je odpověď tomu, kdo se vymlouvá, ne rada tomu, komu někdo ublížil |
+
+## 24. 12. 2026: Stránky druhé třetiny antiky (`antika-dluh`, P7b)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Kdo je na tvé straně smí stát hned pod svým blokem a čeká na odpověď | Student nejdřív volí sám; jméno zastánce by odpověď napovědělo |
+| Změň jednu věc smí mít čtyři změny místo tří | Karneadova deska je potřebuje: svědek, vlastnictví, dva naráz a viník jsou čtyři různé důvody |
+| Stránka pokusu smí mít hru herny pod hlasy (`hra`) | Kdo by to řekl? zkouší hlasy, které student právě četl |
+| U desky se ptáme „Smíš si desku vzít?“, ne „Co bys udělal?“ | Posuzuje se pravidlo, ne odvaha studenta; nic nechválí sebeobětování |
+| Ciceronovy popravy bez soudu mají vlastní kapitolu | Kdo učí slyšet obě strany, toho je poctivé změřit jeho vlastním pravidlem |

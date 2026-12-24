@@ -45,3 +45,26 @@ Udělej:
 
 Hranice: commit česky do větve. Bez výslovného souhlasu nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. Nové osoby nepřidávej.
 ```
+
+## P7b (provedeno 24. 12. 2026)
+
+```text
+Pokračuj ve větvi antika-dluh: krok P7b, profily Zénóna z Kitia, Chrýsippa a Cicerona, stránka pokusu Karneadova deska a opravy hotových stránek.
+Model a úsilí: Opus 5.5 · high, skilly atlas-osobnost, atlas-cesta a atlas-psani (data atlas-data).
+
+Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git a npm přes Desktop Commander, soubory piš přes device_bash. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív převezmi do větve main, pokud se posunul.
+
+Čti jen: CLAUDE.md, docs/styl.md, docs/plany/antika-dluh.md (Po P6b, Po K2), docs/podklady/antika-dluh-2.md. Vzory: src/content/osobnosti/pyrrhon.mdx pro profil, src/content/pokusy/achilles-a-zelva.mdx pro pokus. Celek je velký: po každé stránce commit.
+
+Udělej:
+1. Data: prameny a citáty z podkladů do zdroje.yaml. Nejdřív ověř, že tam nejsou pod jiným id; dl-vii-4 a cicero-de-re-publica-iii přidal K2. Větu Lactantia porovnej s vydáním CSEL 19; co ověřit nejde, vynech. Vztah chrysippos → cicero (vliv-textem) přidej, jen když ho unese pramen.
+2. Profil Zénóna z Kitia: PribehVObrazech zenon-ztroskotani, za uši a ne za plášť, poznání jako dlaň a pěst, Seřaď na ose. Citát o ztroskotání dej za obrazy, ne před ně. Hrnec polévky jen odkazem. Věk ani smrt neuváděj. Stránka řekne, že přišel o náklad, ne o blízkého člověka.
+3. Profil Chrýsippa: Valec, závod (vyhrávat ano, podrážet ne; O povinnostech III, 42) jako hlavní citát, Kdo je na tvé straně. Citát o válci nese otázka 4, sem jen odkaz. Krychli mu nepřipisuj, smrt vynech. Stránka musí říct, že komu někdo ublíží, ten za to nemůže.
+4. Profil Cicerona: ObhajOpak cicero-telefony, obě strany podle Lucullu a Tuskulských hovorů, Doplň citát. Smrt jednou větou.
+5. Pokus Karneadova deska: Změň jednu věc se čtyřmi změnami z podkladů (někdo se dívá, deska je tvoje, doplavali jste oba naráz, drží ji ten, kdo loď potopil), potom hlasy (Karneadés podle Lactantia, Hekatón u Cicerona, Lactantiova odpověď) a Kdo by to řekl?. Příběh s deskou připisuje Karneadovi až Lactantius a název je pozdější. Hekatónovo „ustoupí ten, na jehož životě záleží míň“ nesmí být volba ani rada, nanejvýš jeho názor s námitkou: kdo to má určit? Utonutí bez líčení, na konci žádný verdikt. Most k poslednímu místu, které chtějí dva, je náš a lehčí než deska; přiznej to.
+6. Opravy hotových stránek: ve src/content/smery/stoicismus.mdx a v profilu Kratéta a Hipparchie četl knihkupec a Zénón poslouchal; na stránce stoicismu vynech „asi třicet“. Oprav i poznámku u pramene dl-vii-2.
+7. U všech tří smaž příznak medailonek a oprav počty v testech. Hlavní postava zůstává u Zénóna. Zkontroluj katalog hodin a docs/design.md.
+8. Obě šířky, oba režimy, klávesnice, testy dotčených částí, snímky přilož. Zapiš stav a zadání R2 do plánu.
+
+Hranice: commit česky do větve, nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. Nové osoby nepřidávej (Hekatón, Philus, Laelius a Lactantius se popíšou tím, kým jsou). V Playwrightu piš filtr antika-dluh.spec, ne antika-dluh. Rozhodnutí pokládej jako kartičky.
+```
