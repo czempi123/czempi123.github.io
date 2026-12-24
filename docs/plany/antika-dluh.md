@@ -23,8 +23,8 @@ Osm lidí najednou by byla dlouhá větev. Práce jde po třetinách a každá s
 | P6a | Tenhle plán; podklady: Zénón z Eleje, Démokritos, Pyrrhón, Achilles a želva | podklady Sonnet 5.5 · high se skillem `atlas-overeni` | hotovo 24. 12. 2026 |
 | K1 | Kresby: Závod s želvou, Zastav šíp, Stejná písmena, Váhy | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | hotovo 24. 12. 2026 (zatím jen v dílně) |
 | P7a | Tři profily, stránka pokusu Achilles a želva, hlas Pyrrhóna na otázce 7 | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-cesta` a `atlas-psani` | hotovo 24. 12. 2026 |
-| R1 | Revize první třetiny, opravy, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | na řadě |
-| P6b | Podklady: Zénón z Kitia, Chrýsippos, Cicero, Karneadova deska | Sonnet 5.5 · high; Karneadés Opus 5.5 · high (sporný pramen) | čeká; může běžet souběžně s K1 |
+| R1 | Revize první třetiny, opravy, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | hotovo 24. 12. 2026 (`docs/revize/antika-dluh-r1-2026-12-24.md`), čeká na rozhodnutí o sloučení |
+| P6b | Podklady: Zénón z Kitia, Chrýsippos, Cicero, Karneadova deska | Sonnet 5.5 · high; Karneadés Opus 5.5 · high (sporný pramen) | na řadě |
 | K2, P7b, R2 | Kresby, tři profily, stránka pokusu, revize | jako první třetina | čeká |
 | P6c | Podklady: Plótínos, Hypatia | Sonnet 5.5 · high; Hypatiina smrt Opus 5.5 · high | čeká |
 | K3, P7c, R3 | Kresby, dva profily, revize celé větve | jako první třetina | čeká |
@@ -147,24 +147,33 @@ Hotové stránky: `/osobnost/zenon-z-eleje/`, `/osobnost/demokritos/`, `/osobnos
 - Z testů v prohlížeči běžely jen dotčené (281). Celá sada čeká na R1; na Macu trvá asi dvě hodiny.
 - V `npx playwright test` nepiš filtr `antika-dluh`: odpovídá cestě worktree a pustí celou sadu. Piš `antika-dluh.spec`.
 
-## Zadání dalšího kroku: R1
+## Po R1 (24. 12. 2026)
+
+Verdikt: připraveno ke schválení. Záznam `docs/revize/antika-dluh-r1-2026-12-24.md`.
+
+**Co je k zapamatování**
+
+- Atlas píše **Achilles** (2. pád Achilla), ne Achilleus: přání autora. Pokus má adresu `/pokus/achilles-a-zelva/`.
+- Co k příběhu vztahujeme my, nesmí text připsat prameni. Prasátko v bouři a zdvojené trápení u Sexta spolu v prameni nestojí.
+- `scripts/kontrola-fokus.mjs` hlásí na 390 px u některých profilů překryv obsahu se spodní lištou (i u Parmenida); na snímku není.
+
+## Zadání dalšího kroku: P6b
 
 ```text
-Pokračuj ve větvi antika-dluh: krok R1, revize první třetiny (profily Zénóna z Eleje, Démokrita a Pyrrhóna, pokus Achilles a želva, hlas Pyrrhóna na otázce 7 a čtyři kresby).
-Model a úsilí: Opus 5.5 · high, skill atlas-revize (texty atlas-psani, prameny atlas-overeni).
+Pokračuj ve větvi antika-dluh: krok P6b, podklady druhé třetiny (Zénón z Kitia, Chrýsippos, Cicero a myšlenkový pokus Karneadova deska).
+Model a úsilí: Sonnet 5.5 · high, Karneadova deska Opus 5.5 · high (sporný pramen); skill atlas-overeni.
 
-Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git a npm přes Desktop Commander, soubory piš přes device_bash. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív převezmi do větve main, pokud se posunul.
+Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git a npm přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív převezmi do větve main, pokud se posunul.
 
-Čti jen: CLAUDE.md, docs/styl.md, docs/plany/antika-dluh.md (hlavně Po P7a), docs/podklady/antika-dluh.md, čtyři nové stránky v src/content/ a jejich bloky.
+Čti jen: CLAUDE.md, docs/styl.md, docs/plany/antika-dluh.md (tabulky a Po R1), z docs/podklady/antika-dluh.md stavbu jako vzor, záznamy tří lidí v src/data/lide.yaml a jejich vztahy, stránku směru stoicismus a profil Kratéta a Hipparchie (scéna s hrncem polévky).
 
 Udělej:
-1. Projdi stránky očima filozofa, historika, studenta, učitele a uživatele, na 390 a 1440 px, ve světlém i tmavém režimu.
-2. Otevři znovu dvě místa, která stojí jen na podkladech: Sextos, Základy pyrrhónismu I, 28–30, a Diogenés Laertios IX, 36. Co nesedí, oprav nebo vynech.
-3. Zkontroluj, že student, kterému někdo ubližuje, nenajde u Pyrrhóna radu mlčet a u Zénóna radu si toho nevšímat.
-4. Zkontroluj, že se stránky neopakují mezi sebou ani s Parmenidem, Epikúrem a otázkami 6 a 7.
-5. Drobnosti oprav rovnou. Zásadní nálezy seřaď podle dopadu s návrhem a polož je jako kartičky.
-6. Po opravách spusť celé npm test, po částech a na pozadí s výstupem do souboru.
-7. Zapiš revizi do docs/revize/, stav do plánu a plné zadání P6b. Potom polož kartičku, jestli první třetinu sloučit do main a zveřejnit.
+1. Ke každému člověku: příběhy s typem (doložený, tradovaný, sporný) a místem v prameni, tvrzení s doporučenou formulací, dva až čtyři citáty s originálem a vlastním překladem, myšlenky a co si student odnese do života.
+2. Ověř místa, která plán jen předpokládá: Diogenés Laertios VII (Zénón z Kitia, Chrýsippos), Cicero, O osudu 41–43 (válec), O povinnostech III, 89–90 (deska), O státě III, Lactantius, Božské instituce V, 16. Co je Karneadovo, co Hekatónovo a co pozdější, napiš výslovně.
+3. Ověř řádky tabulky Co si student odnese do života pro tyhle čtyři stránky. Co prameny neunesou, navrhni jinak.
+4. Hlídej opakování: stoicismus už nese směr, cesty 5, 33 a 34, Stoický týden a portréty Epiktéta, Marca Aurelia a Seneky.
+5. Citlivá místa: smrt Zénóna, Chrýsippa a Cicerona. Žádná rada smířit se s křivdou; „záleží na tobě, jak se pokutálíš“ nesmí znít jako vina toho, komu někdo ubližuje.
+6. Zapiš podklady do docs/podklady/antika-dluh-2.md, neověřené do docs/podklady/k-overeni.md, stav a rozhodnutí do plánu. Na konec napiš plné zadání kroku K2 (kresba Válec, formáty Příběh v obrazech a Obhaj opak).
 
 Hranice: commit česky do větve. Bez výslovného souhlasu nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. Nové osoby nepřidávej.
 ```

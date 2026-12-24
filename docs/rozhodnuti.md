@@ -6,6 +6,12 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 24. 12. 2026: Achilles, ne Achilleus (antika-dluh, R1)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Atlas píše Achilles, 2. pád Achilla, i v adrese pokusu a v podkladech | Přání autora; běžnější podoba jména |
+
 ## 24. 12. 2026: Profily Zénóna z Eleje, Démokrita a Pyrrhóna (antika-dluh, P7a)
 
 | Rozhodnutí | Důvod |
