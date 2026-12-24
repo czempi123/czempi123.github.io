@@ -628,3 +628,15 @@ Podklad: `docs/revize/audit-2026-11-12.md`, `docs/revize/recenze-obsahu-2026-11-
 | Tichá tečka u ikony Deník, když čeká Návrat (K6). Mění rozhodnutí z 2. 10. 2026, že Návrat nabízí jen deník a jinde nic | Odpověď 7 (výslovné ano); bez tečky Návrat uvidí jen ten, kdo deník otevře sám |
 | Pravidla pestrosti (14 bodů, `docs/plany/stredovek.md` › Po auditu) platí od celku 11; do skillů je zapíše až `uklid-v1`, `CLAUDE.md` se teď nemění | Jedno místo pro pravidla, žádné udržování na dvou místech |
 | Odpovědi po K3 v `design-v2.md`: souhlas se všemi doporučeními | Autor 12. 11. 2026 |
+
+## 24. 12. 2026: Kresby do ruky (`herna-v2`)
+
+Podklad: přání autora z 24. 12. 2026 (udělat některé interaktivní prvky v herně lepší) a průchod všemi prvky na `/dilna/bloky/`. Popis v `docs/design.md` › Kresba do ruky.
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Přestavělo se pět kreseb: Kdy je dost?, Strhni masku, Roztrhni kartu, Třetí čára a Loď po prknech | Hlavní děj v nich proběhl sám nebo po stisku tlačítka; přitom je to přesně to, co má student udělat rukou |
+| V Třetí čáře student nejdřív označí stejnou čáru a teprve pak mluví ostatní | V Aschově pokusu je podstatné, že člověk správnou odpověď vidí, než ho skupina znejistí |
+| V Lodi jde označit hranici „Tady už to není Théseova loď“; nic ji nehodnotí a neukládá se | Otázka nemá jednu správnou odpověď; hranice dá studentovi něco, co musí obhájit |
+| Loď v přístavu stojí nad břehem, ne vedle něj; při promítání má ovládání vedle sebe | Prkna jsou dvakrát větší a dá se do nich na telefonu trefit |
+| Texty kroků, zdroje a bloky, které ukládají, se neměnily | Mění se jen to, jak kresba drží v ruce |

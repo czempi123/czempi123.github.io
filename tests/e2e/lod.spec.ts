@@ -1,10 +1,10 @@
-// Kresba „Loď po prknech“ (cesta 2, krok 4): posuvník vyměňuje prkna lodi v přístavu, stará jdou na břeh;
+// Kresba „Loď po prknech“ (cesta 2, krok 4): klepnutí nebo posuvník vyměňuje prkna lodi v přístavu, stará jdou na břeh;
 // pohled Druhá loď z nich skládá loď na břehu. Text pod kresbou říká, co vypráví Plútarchos, co je náš krok
 // a co přidal Hobbes, a nikde neříká, která loď je „pravá“. Obě šířky ve světlém i tmavém režimu s axe,
 // stavy se snímky, klávesnice a pohyb (vlny jdou zastavit, při omezeném pohybu stojí). Logiku hlídá tests/data/lod.test.ts.
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { BREH, PLATNO, POCET, POPISKY_LODI, POPISY_LODI, SIRKA_TRUPU, TRUP_A, TRUP_B, stavPosuvniku } from '../../src/lib/lod';
+import { BREH, PLATNO, POCET, POPISKY_LODI, POPISY_LODI, TRUP_A, TRUP_B, popisHranice, stavPosuvniku } from '../../src/lib/lod';
 
 const KROK = '/cesta/jsem-porad-tentyz-kdyz-se-menim/4/';
 const ID = 'lod-po-prknech';
@@ -81,8 +81,8 @@ for (const { sirka, vyska } of [{ sirka: 390, vyska: 844 }, { sirka: 1440, vyska
       await expect(kresba.locator('.stare')).toHaveCount(POCET);
       await expect(kresba.locator('.stare.venku')).toHaveCount(0);
       await expect(kresba.locator('.nove.je')).toHaveCount(0);
-      for (const p of await okraje(kresba, '.stare__tvar')) expect(p.leva).toBeGreaterThan(BREH);
-      expect(await viditelnePopisky(kresba)).toEqual([POPISKY_LODI.hromada, POPISKY_LODI.pristav]);
+      for (const p of await okraje(kresba, '.stare__tvar')) expect(p.dolni).toBeLessThan(BREH);
+      expect(await viditelnePopisky(kresba)).toEqual([POPISKY_LODI.pristav, POPISKY_LODI.hromada]);
       await popiskyVolne(kresba);
       await kresba.screenshot({ path: `test-results/snimky/lod-0-${sirka}-${r}.png` });
 
@@ -93,8 +93,8 @@ for (const { sirka, vyska } of [{ sirka: 390, vyska: 844 }, { sirka: 1440, vyska
       await expect(kresba.locator('.k-posuvnik output')).toHaveText('Vyměněná prkna: 9 z 24 · původní: 15 z 24');
       await expect(kresba.locator('.stare.venku')).toHaveCount(9);
       await expect(kresba.locator('.nove.je')).toHaveCount(9);
-      await expect.poll(async () => (await okraje(kresba, '.stare.venku .stare__tvar')).every((p) => p.prava < BREH)).toBe(true);
-      for (const p of await okraje(kresba, '.stare:not(.venku) .stare__tvar')) expect(p.leva).toBeGreaterThan(BREH);
+      await expect.poll(async () => (await okraje(kresba, '.stare.venku .stare__tvar')).every((p) => p.horni > BREH - 8 && p.dolni < PLATNO.vyska)).toBe(true);
+      for (const p of await okraje(kresba, '.stare:not(.venku) .stare__tvar')) expect(p.dolni).toBeLessThan(BREH);
       expect(await pruhlednost(kresba, '.druha')).toBe(0);
       await popiskyVolne(kresba);
       await kresba.screenshot({ path: `test-results/snimky/lod-9-${sirka}-${r}.png` });
@@ -103,12 +103,13 @@ for (const { sirka, vyska } of [{ sirka: 390, vyska: 844 }, { sirka: 1440, vyska
       await pohledy.getByRole('radio', { name: 'Druhá loď' }).check({ force: true });
       await expect(popis).toHaveText(POPISY_LODI.druha.cast);
       await expect.poll(() => pruhlednost(kresba, '.druha')).toBe(1);
-      await expect.poll(async () => (await okraje(kresba, '.stare.venku .stare__tvar')).every((p) => p.leva >= TRUP_B.x - 10 && p.prava <= TRUP_B.x + SIRKA_TRUPU + 8)).toBe(true);
-      // Prkno je ve druhé lodi stejně vysoko jako jeho místo v lodi v přístavu.
+      await expect.poll(async () => (await okraje(kresba, '.stare.venku .stare__tvar')).every((p) => p.horni >= TRUP_B.y - 1)).toBe(true);
+      // Prkno je ve druhé lodi na témž místě trupu jako jeho mezera v lodi v přístavu.
       const vTrupu = await okraje(kresba, '.nove.je');
       const naBrehu = await okraje(kresba, '.stare.venku .stare__tvar');
-      expect(naBrehu.map((p) => Math.round(p.horni)).sort()).toEqual(vTrupu.map((p) => Math.round(p.horni)).sort());
-      expect(await viditelnePopisky(kresba)).toEqual([POPISKY_LODI.druha, POPISKY_LODI.pristav]);
+      const misto = (p: { leva: number; horni: number }, trup: { x: number; y: number }) => `${Math.round(p.leva - trup.x)},${Math.round(p.horni - trup.y)}`;
+      expect(naBrehu.map((p) => misto(p, TRUP_B)).sort()).toEqual(vTrupu.map((p) => misto(p, TRUP_A)).sort());
+      expect(await viditelnePopisky(kresba)).toEqual([POPISKY_LODI.pristav, POPISKY_LODI.druha]);
       await popiskyVolne(kresba);
       await kresba.screenshot({ path: `test-results/snimky/lod-druha-9-${sirka}-${r}.png` });
 
@@ -116,17 +117,16 @@ for (const { sirka, vyska } of [{ sirka: 390, vyska: 844 }, { sirka: 1440, vyska
       await posuvnik.fill(String(POCET));
       await expect(popis).toHaveText(POPISY_LODI.druha.vse);
       await expect(kresba.locator('.nove.je')).toHaveCount(POCET);
-      await expect.poll(async () => (await okraje(kresba, '.stare__tvar')).every((p) => p.prava < BREH)).toBe(true);
-      for (const p of await okraje(kresba, '.nove.je')) expect(p.leva).toBeGreaterThan(BREH);
+      await expect.poll(async () => (await okraje(kresba, '.stare__tvar')).every((p) => p.horni > BREH)).toBe(true);
+      for (const p of await okraje(kresba, '.nove.je')) expect(p.dolni).toBeLessThan(BREH);
       await popiskyVolne(kresba);
       await kresba.screenshot({ path: `test-results/snimky/lod-druha-24-${sirka}-${r}.png` });
       await pohledy.getByRole('radio', { name: 'Výměna prken' }).check({ force: true });
       await expect(popis).toHaveText(POPISY_LODI.vymena.vse);
-      await expect.poll(async () => (await okraje(kresba, '.stare__tvar')).every((p) => p.prava < BREH && p.horni > 0)).toBe(true);
+      await expect.poll(async () => (await okraje(kresba, '.stare__tvar')).every((p) => p.horni > BREH - 8 && p.leva > 0 && p.prava < PLATNO.sirka)).toBe(true);
       await popiskyVolne(kresba);
       await kresba.screenshot({ path: `test-results/snimky/lod-24-${sirka}-${r}.png` });
       await expect(kresba).not.toContainText(/prav[áéý] loď|skutečn|Théseova je/i);
-      expect(TRUP_A.x).toBeGreaterThan(BREH);
 
       const axe = await new AxeBuilder({ page }).include(`#${ID}`).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
       expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
@@ -172,7 +172,7 @@ test('loď po prknech: vlny běží a jdou zastavit; přepínač a posuvník jen
   await expect(popis).toHaveText(POPISY_LODI.druha.cast);
   await expect(kresba.locator('.stare.venku')).toHaveCount(3);
   // Přechod doběhne: vyndaná prkna skončí na břehu ve druhé lodi.
-  await expect.poll(async () => (await okraje(kresba, '.stare.venku .stare__tvar')).every((p) => p.prava <= TRUP_B.x + SIRKA_TRUPU + 8), { timeout: 4000 }).toBe(true);
+  await expect.poll(async () => (await okraje(kresba, '.stare.venku .stare__tvar')).every((p) => p.horni >= TRUP_B.y - 1), { timeout: 4000 }).toBe(true);
   await page.keyboard.press('End');
   await expect(posuvnik).toHaveValue(String(POCET));
   await expect(popis).toHaveText(POPISY_LODI.druha.vse);
@@ -198,4 +198,35 @@ test('loď po prknech: vlny běží a jdou zastavit; přepínač a posuvník jen
   await expect(page.locator('#cesta2-ktera-je-theseova')).toContainText('Která z nich je Théseova?');
   await expect(page.locator('.krok__obsah')).not.toContainText(/prav[áéý] loď|která je pravá/i);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('atlas-denik') ?? '{"zapisy":[]}').zapisy.length)).toBe(0);
+});
+
+test('loď po prknech rukou: klepnutí prkno vyndá, další ho vrátí; posuvník doplní zbytek a hranice zůstane', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const kresba = await priprav(page);
+  await kresba.locator('.kresba__platno').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const posuvnik = kresba.getByRole('slider');
+  const stare = kresba.locator('.stare__tvar');
+  await expect(kresba.getByRole('button')).toHaveCount(0);
+  await stare.nth(12).click();
+  await stare.nth(3).click();
+  await expect(posuvnik).toHaveValue('2');
+  await expect(kresba.locator('.stare.venku')).toHaveCount(2);
+  await expect(kresba.locator('.nove.je')).toHaveCount(2);
+  // Klepnutí na prkno na břehu ho vrátí do lodi.
+  await stare.nth(3).click();
+  await expect(posuvnik).toHaveValue('1');
+  await expect.poll(async () => (await okraje(kresba, '.stare__tvar'))[3].dolni).toBeLessThan(BREH);
+
+  // Hranice: kde to podle studenta přestala být Théseova loď. Posune se, jen když chce.
+  await posuvnik.fill('9');
+  await kresba.getByRole('button', { name: 'Tady už to není Théseova loď' }).click();
+  await expect(kresba.locator('.hranice__stav')).toHaveText(popisHranice(9));
+  await posuvnik.fill('20');
+  await expect(kresba.locator('.hranice__stav')).toHaveText(popisHranice(9));
+  await kresba.getByRole('button', { name: 'Posunout hranici sem' }).click();
+  await expect(kresba.locator('.hranice__stav')).toHaveText(popisHranice(20));
+  // První vyndané prkno posuvník studentovi nechal venku.
+  await posuvnik.fill('1');
+  await expect(kresba.locator('.stare').nth(12)).toHaveClass(/venku/);
 });

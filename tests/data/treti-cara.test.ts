@@ -1,8 +1,8 @@
 // Třetí čára (cesta 7, krok 6): geometrie karet podle Aschova prvního kola, pořadí odpovědí a texty pod kresbou.
 import { describe, expect, it } from 'vitest';
 import {
-  BUBLINA, CARY, KARTA_TRI, KARTA_VZOR, KOLO_1, MISTA, PALEC, PLATNO, POCET_MIST, POHLEDY_CARY, POPISY_CARY, POSTAVA,
-  SPODEK_CAR, SPOJENEC, SPRAVNA, TY, VETSINA, VZOR, odpovedi, popisCary, poradiBubliny, tvarBubliny,
+  BUBLINA, CARY, KARTA_TRI, KARTA_VZOR, KOLO_1, MISTA, PALEC, PLATNO, POCET_MIST, POHLEDY_CARY, POPISY_CARY, POPISY_FAZE, POPIS_SPOJENCE, POSTAVA,
+  SPODEK_CAR, SPOJENEC, SPRAVNA, TY, VETSINA, VZOR, fazeCary, odpovedi, popisCary, tvarBubliny,
 } from '../../src/lib/treti-cara';
 
 describe('karty na tabuli', () => {
@@ -50,13 +50,23 @@ describe('řada židlí', () => {
     // Kresba nikde neukazuje, co řekne student.
     expect(se[TY]).toBe('?');
   });
-  it('bubliny se rozsvěcují po řadě až ke studentovi', () => {
-    expect(MISTA.map((_, i) => poradiBubliny(i))).toEqual([0, 1, 2, 3, 4, 5, 6, null]);
-  });
   it('bublina leží nad hlavou a nepřekrývá ji', () => {
     expect(BUBLINA.y + BUBLINA.vyska + 6).toBeLessThan(POSTAVA.hlavaY - POSTAVA.hlavaR);
     expect(tvarBubliny(100)).toMatch(/^M\d/);
     expect(tvarBubliny(100)).toMatch(/Z$/);
+  });
+});
+
+describe('průběh kola', () => {
+  it('nejdřív vlastní oči, pak ostatní, nakonec student', () => {
+    expect(fazeCary(null, 0, false)).toBe('hleda');
+    expect(fazeCary(1, 0, false)).toBe('jinou');
+    expect(fazeCary(SPRAVNA, 0, false)).toBe('vidi');
+    expect(fazeCary(SPRAVNA, 2, true)).toBe('mluvi');
+    expect(fazeCary(SPRAVNA, TY, false)).toBe('narade');
+  });
+  it('text před vlastní volbou neprozradí, která čára to je', () => {
+    for (const p of ['sam', 'spojenec'] as const) for (const f of ['hleda', 'jinou'] as const) expect(popisCary(p, f)).not.toMatch(/třetí|trojk/i);
   });
 });
 
@@ -67,7 +77,7 @@ describe('texty pod kresbou', () => {
     expect(popisCary('spojenec')).toBe(POPISY_CARY.spojenec);
   });
   it('věty do 25 slov, bez čísel výsledku, bez smíchu a bez nálepek', () => {
-    for (const t of Object.values(POPISY_CARY)) {
+    for (const t of [...Object.values(POPISY_CARY), ...Object.values(POPISY_FAZE), POPIS_SPOJENCE]) {
       for (const v of t.split(/(?<=[.?!])\s+/)) expect(v.split(/\s+/).length).toBeLessThanOrEqual(25);
       expect(t).not.toMatch(/procent|%|\d/);
       expect(t).not.toMatch(/smě|ovce|ovc|slab/i);

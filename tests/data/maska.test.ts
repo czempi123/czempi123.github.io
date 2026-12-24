@@ -2,7 +2,7 @@
 // Pod první maskou je tvář menší, pod druhou skoro stejně velká; obě se pod maskou schovají celé. Maska po strhnutí
 // leží vedle tváře, nepřekrývá ji a nevyjede z plátna. Texty pod kresbou mají věty do 25 slov.
 import { describe, expect, it } from 'vitest';
-import { MASKA, MASKA_VEDLE, PLATNO, POHLEDY_MASKY, POPISKY, TVARE, TVAR_STRED, popisMasky, rozmerTvare, tvar } from '../../src/lib/maska';
+import { MASKA, MASKA_VEDLE, PLATNO, POHLEDY_MASKY, POPISKY, TVARE, TVAR_STRED, popisMasky, jeStrzena, rozmerTvare, tvar } from '../../src/lib/maska';
 
 describe('maska', () => {
   it('má dva pohledy: první a druhou masku', () => {
@@ -35,6 +35,21 @@ describe('maska', () => {
     expect(TVAR_STRED.y - MASKA.vyska / 2).toBeGreaterThan(0);
     expect(POPISKY.y).toBeLessThan(PLATNO.vyska);
     expect(POPISKY.y).toBeGreaterThan(TVAR_STRED.y + MASKA_VEDLE.dy + MASKA.vyska / 2);
+  });
+
+  it('kdo zatáhne málo, tomu se maska vrátí; dosednutá vedle je strhnutá', () => {
+    expect(jeStrzena(10, -8)).toBe(false);
+    expect(jeStrzena(-50, 0)).toBe(true);
+    expect(jeStrzena(MASKA_VEDLE.dx, MASKA_VEDLE.dy)).toBe(true);
+  });
+
+  it('text pod nasazenou maskou se ptá a neprozradí, jak velká tvář je pod ní', () => {
+    for (const p of POHLEDY_MASKY) {
+      const text = popisMasky(p.id, false);
+      expect(text).toContain('?');
+      expect(text).not.toMatch(/tvář (menší|skoro)/);
+      for (const veta of text.split(/(?<=[.?!])\s+/)) expect(veta.split(/\s+/).length).toBeLessThanOrEqual(25);
+    }
   });
 
   it('tvář má dvě oči, dvě uši a vlasy nad obrysem', () => {
