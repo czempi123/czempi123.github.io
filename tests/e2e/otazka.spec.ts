@@ -41,26 +41,26 @@ test('otázka: první názor klávesnicí, hlasy v pořadí, návrat na konci a 
   await expect(page.locator('#jak-poznam-pravdu-hlasy-nadpis')).toBeFocused();
   await expect(page.locator('#jak-poznam-pravdu-hlasy-nadpis')).toHaveText('Komu věřit?');
   // Nejdřív odpovědi všech na tentýž případ, pak rozvinutí na časové ose.
-  await expect(page.locator('.odpoved__jmeno')).toHaveText(['Parmenidés', 'Prótagorás', 'Sókratés', 'Aristotelés', 'Epikúros', 'al-Ghazálí', 'Averroes']);
-  await expect(page.locator('.oddil__nad').first()).toHaveText('Tentýž případ, sedm odpovědí');
+  await expect(page.locator('.odpoved__jmeno')).toHaveText(['Parmenidés', 'Prótagorás', 'Sókratés', 'Aristotelés', 'Pyrrhón', 'Epikúros', 'al-Ghazálí', 'Averroes']);
+  await expect(page.locator('.oddil__nad').first()).toHaveText('Tentýž případ, osm odpovědí');
   await expect(page.locator('.odpoved').first()).toContainText('Ani babičce, ani učitelce.');
   // Epikúros přibyl s profilem: rozhodují smysly, ne rozum ani zvyk.
-  await expect(page.locator('.odpoved').nth(4)).toContainText('O pravdě rozhodují smysly');
+  await expect(page.locator('.odpoved').nth(5)).toContainText('O pravdě rozhodují smysly');
   // Od celku 14 al-Ghazálí (zvyk nestačí) a Averroes (pravda pravdě neodporuje).
-  await expect(page.locator('.odpoved').nth(5)).toContainText('a to nestačí');
+  await expect(page.locator('.odpoved').nth(6)).toContainText('a to nestačí');
   await expect(page.locator('.odpoved').last()).toContainText('to nejspíš myslí jinak, než to zní');
   await page.keyboard.press('Tab');
   await expect(page.locator('.odpoved__odkaz').first()).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#hlas-parmenides$/);
   await expect(page.locator('#hlas-parmenides')).toBeInViewport();
-  await expect(page.locator('.hlas__jmeno')).toHaveText(['Parmenidés', 'Prótagorás', 'Sókratés', 'Aristotelés', 'Epikúros', 'al-Ghazálí', 'Averroes']);
+  await expect(page.locator('.hlas__jmeno')).toHaveText(['Parmenidés', 'Prótagorás', 'Sókratés', 'Aristotelés', 'Pyrrhón', 'Epikúros', 'al-Ghazálí', 'Averroes']);
   await expect(page.locator('#hlas-protagoras')).toContainText('jako lékař');
   await expect(page.locator('#hlas-epikuros')).toContainText('Rozum podle něj žádný vjem vyvrátit nemůže, protože sám na vjemech závisí.');
   // Odkaz na profil jen tam, kde profil je.
-  await expect(page.locator('.hlas__jmeno a')).toHaveText(['Parmenidés', 'Prótagorás', 'Sókratés', 'Aristotelés', 'Epikúros', 'al-Ghazálí', 'Averroes']);
+  await expect(page.locator('.hlas__jmeno a')).toHaveText(['Parmenidés', 'Prótagorás', 'Sókratés', 'Aristotelés', 'Pyrrhón', 'Epikúros', 'al-Ghazálí', 'Averroes']);
   // Epikúrova věta je výklad bez citátu.
-  await expect(page.locator('.hlas .citat')).toHaveCount(6);
+  await expect(page.locator('.hlas .citat')).toHaveCount(7);
   await expect(page.locator('#hlas-epikuros .citat')).toHaveCount(0);
   await expect(page.locator('.cesta-karta')).toHaveCount(2);
   await expect(page.locator('.cesta-karta').first()).toHaveAttribute('href', '/cesta/kdy-mam-dobry-duvod-verit/');
@@ -110,7 +110,7 @@ test('otázka: bez JavaScriptu jsou hlasy vidět hned', async ({ browser }) => {
   const page = await kontext.newPage();
   await page.goto(ADRESA);
   await expect(page.locator(PO)).toBeVisible();
-  await expect(page.locator('.hlas')).toHaveCount(7);
+  await expect(page.locator('.hlas')).toHaveCount(8);
   await kontext.close();
 });
 

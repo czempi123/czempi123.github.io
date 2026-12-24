@@ -129,7 +129,7 @@ Poznámky s datem 17. 10. 2026 a tím, co z nich beru, přibyly u `sep-xenophane
 - **Místa:** beze změny, Elea (narození).
 - **Směr:** eleaté.
 - **Vztahy:** beze změny (Parmenidés → Zénón z Eleje, `ucitel`, `tradovany`; SEP: obvykle se říká, že hájil svého mentora, ale platónský doklad to nakonec nepodporuje).
-- **Kdo / proč:** kdo beze změny. Proč bylo „Proslavil se paradoxy o pohybu, třeba o Achilleovi, který nedohoní želvu.“ a stejnou věc říká atribut (želva); teď „Svými paradoxy ukazoval, že obyčejná představa pohybu i mnoha věcí vede k rozporům.“ (SEP, úvod: paradoxy o pohybu a argumenty proti mnohosti ukazují rozpory v běžných předpokladech).
+- **Kdo / proč:** kdo beze změny. Proč bylo „Proslavil se paradoxy o pohybu, třeba o Achillovi, který nedohoní želvu.“ a stejnou věc říká atribut (želva); teď „Svými paradoxy ukazoval, že obyčejná představa pohybu i mnoha věcí vede k rozporům.“ (SEP, úvod: paradoxy o pohybu a argumenty proti mnohosti ukazují rozpory v běžných předpokladech).
 - **Atribut:** beze změny.
 - **Profil:** osoba má hloubku `profil`, ale MDX profil zatím nemá; až vznikne, příznak `medailonek` se smaže.
 - **Otevřené:** nic.

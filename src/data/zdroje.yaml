@@ -595,6 +595,22 @@ prameny:
   - { id: natgeo-christine, druh: monografie, nazev: "Christine de Pizan (National Geographic History 3/2020)", dilo: National Geographic, url: "https://www.nationalgeographic.com/history/history-magazine/article/single-working-mom-europe-first-professional-woman-writer", overeno: 2026-12-22, poznamka: "Narozena v Benátkách asi 1364, od čtyř let v Paříži, otec lékař a astrolog Karla V.; v 25 vdova se třemi dětmi a matkou, uživila rodinu psaním; po 1415 Poissy; 1429 báseň o Janě z Arku." }
   - { id: arlima-christine, druh: encyklopedie, nazev: "Christine de Pizan", dilo: "ARLIMA, Archives de littérature du Moyen Âge", url: "https://www.arlima.net/ad/christine_de_pizan.html", overeno: 2026-12-22, poznamka: "Životní data (asi 1365 až asi 1430) a datum Knihy o městě dam (1405)." }
 
+  # Dluh antiky, první třetina: Zénón z Eleje, Démokritos, Pyrrhón, Achilles a želva (docs/podklady/antika-dluh.md)
+  - { id: dl-ix-25, druh: pramen, nazev: "Životy filozofů IX, 25–29", autor: "Diogenés Laertios", dilo: "Vitae philosophorum, řecky a angl. R. D. Hicks (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml", overeno: 2026-12-24, poznamka: "Zénón z Eleje: žák Parmenidův (25), spiknutí proti tyranovi ve více verzích (26–28), odpověď na nadávky a na výtku (29)." }
+  - { id: dl-vi-39, druh: pramen, nazev: "Životy filozofů VI, 39", autor: "Diogenés Laertios", dilo: "Vitae philosophorum, řecky a angl. R. D. Hicks (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml", overeno: 2026-12-24, poznamka: "Diogenés vstal a chodil před člověkem, který tvrdil, že pohyb není (πρὸς τὸν εἰπόντα ὅτι κίνησις οὐκ ἔστιν, ἀναστὰς περιεπάτει). Zénón v textu jmenován není." }
+  - { id: dl-ix-62, druh: pramen, nazev: "Životy filozofů IX, 61–69, 72, 74–76 a 102–108", autor: "Diogenés Laertios", dilo: "Vitae philosophorum, řecky a angl. R. D. Hicks (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml", overeno: 2026-12-24, poznamka: "Pyrrhón: nic není spíš takové než onaké (61); vozy, srázy a psi, námitka, že jednal obezřetně, život skoro devadesát let (62); Anaxarchos v bažině (63); sestra, trh a úklid, pes (66); prasátko (68); důvod proti důvodu u pokračovatelů (74–76); nic nenapsal (102); med (105); řídí se tím, jak se věci jeví (106–108)." }
+  - { id: platon-parmenides-128, druh: pramen, nazev: "Parmenidés 127a–128e", autor: "Platón", dilo: "Parmenides, řecky J. Burnet, angl. H. N. Fowler (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml", overeno: 2026-12-24, poznamka: "Parmenidés a Zénón na Velkých Panathénajích, Zénón předčítá, Sókratés chce znovu první důkaz (127a–e); obrana proti těm, kdo se Parmenidovi smějí (128c–d); spis z mládí a z touhy přít se, ukradený (128d–e). Podle SEP Platónova fikce." }
+  - { id: aristoteles-fyzika-vi, druh: pramen, nazev: "Fyzika VI, 2 a 9", autor: "Aristotelés", dilo: "Physica, řecky W. D. Ross (First1KGreek)", url: "https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/tlg0086/tlg031/tlg0086.tlg031.1st1K-grc1.xml", overeno: 2026-12-24, poznamka: "Dráha i čas jsou nekonečné dělením (VI, 2, 233a21–31); čtyři důkazy o pohybu, Achilles a šíp (VI, 9). Řádky 239b5–7, 239b14–18 a 233a21–31 podle SEP „Zeno of Elea“ (24. 12. 2026); stránky a sloupce porovnány s řeckým textem na Wikizdrojích, který má číslování sloupců." }
+  - { id: aristoteles-fyzika-viii-8, druh: pramen, nazev: "Fyzika VIII, 8", autor: "Aristotelés", dilo: "Physica, řecky W. D. Ross (First1KGreek)", url: "https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/tlg0086/tlg031/tlg0086.tlg031.1st1K-grc1.xml", overeno: 2026-12-24, poznamka: "První odpověď stačí tazateli, ne věci samé (263a); nekonečno polovin je v dráze jen v možnosti (263b). Sloupce podle řeckého textu na Wikizdrojích." }
+  - { id: aristoteles-vznik-a-zanik-i-2, druh: pramen, nazev: "O vzniku a zániku I, 2", autor: "Aristotelés", dilo: "De generatione et corruptione, řecky (First1KGreek)", url: "https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg0086", overeno: 2026-12-24, poznamka: "Tragédie i komedie vznikají z týchž písmen (o Démokritovi a Leukippovi). Číslo řádku neověřeno, proto bez něj." }
+  - { id: aristoteles-metafyzika-i-4, druh: pramen, nazev: "Metafyzika I, 4", autor: "Aristotelés", dilo: "Metaphysica, řecky W. D. Ross, angl. H. Tredennick (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0086/tlg025/tlg0086.tlg025.perseus-grc2.xml", overeno: 2026-12-24, poznamka: "Atomy se liší tvarem, pořadím a polohou, příklad s písmeny A a N, AN a NA (985b)." }
+  - { id: sextos-m-vii-135, druh: pramen, nazev: "Proti učencům VII, 135–139", autor: "Sextos Empeirikos", dilo: "Adversus mathematicos, řecky H. Mutschmann (First1KGreek)", url: "https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/tlg0544/tlg002/tlg0544.tlg002.1st1K-grc1.xml", overeno: 2026-12-24, poznamka: "Démokritos, zlomek DK 68 B9 v delším znění." }
+  - { id: diels-vorsokratiker, druh: pramen, nazev: "Die Fragmente der Vorsokratiker (1906)", autor: "Hermann Diels", dilo: "řecky a německy (Internet Archive)", url: "https://archive.org/details/diefragmentederv01diel", overeno: 2026-12-24, poznamka: "Démokritos B125 (Galénos), B191 (Stobaios III, 1, 210; u Dielse „Stob. III 1“ a číslo 210) a A135 (Theofrastos, O smyslech 65). Strojově čtený text; u B191 čteno celé znění i s Dielsovým překladem 24. 12. 2026." }
+  - { id: plutarchos-perikles-4, druh: pramen, nazev: "Periklés 4", autor: "Plútarchos", dilo: "Vitae parallelae, řecky a angl. B. Perrin (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0007/tlg012/tlg0007.tlg012.perseus-grc2.xml", overeno: 2026-12-24, poznamka: "Periklés prý poslouchal i Zénóna z Eleje." }
+  - { id: sextos-ph-i, druh: pramen, nazev: "Základy pyrrhónismu I, 8–33", autor: "Sextos Empeirikos", dilo: "Pyrrhoniae hypotyposes, angl. R. G. Bury", url: "https://archive.org/details/outlinesofpyrrho00sext", overeno: 2026-12-24, poznamka: "Důvod proti stejně silnému důvodu (8–12); Apellés a houba (28–29) a zima a žízeň bez přidaného soudu (29–30) čteny znovu řecky (H. Mutschmann, First1KGreek tlg0544.tlg001) i anglicky." }
+  - { id: eusebios-pe-xiv-18, druh: pramen, nazev: "Příprava na evangelium XIV, 18", autor: "Eusebios z Kaisareie", dilo: "Praeparatio evangelica, angl. E. H. Gifford", url: "https://www.tertullian.org/fathers/eusebius_pe_14_book14.htm", overeno: 2026-12-24, poznamka: "Aristoklés o Tímónovi a Pyrrhónovi: tři otázky toho, kdo chce být šťastný; napřed mlčení, potom klid." }
+  - { id: sep-paradox-zeno, druh: encyklopedie, nazev: "Zeno's Paradoxes", autor: "Nick Huggett", dilo: "Stanford Encyclopedia of Philosophy", url: "https://plato.stanford.edu/entries/paradox-zeno/", overeno: 2026-12-24, poznamka: "Achilles, šíp, konečný součet nekonečné řady (Cauchy); o výkladu se dál vede spor." }
+
 citaty:
   - id: obrana-38a
     osoba: sokrates
@@ -1838,6 +1854,7 @@ citaty:
     dilo: Meteorologika
     misto: III, 4
     cesky: "Je tedy zřejmé, že duha je odraz pohledu ke slunci. Proto také vždycky vzniká naproti němu."
+    oCem: "Kam se podle Aristotela po dešti otočit, když chceš vidět duhu."
     original: "Ὅτι μὲν οὖν ἀνάκλασις ἡ ἶρις τῆς ὄψεως πρὸς τὸν ἥλιόν ἐστι, φανερόν· διὸ καὶ ἐξ ἐναντίας ἀεὶ γίνεται"
     preklad:
       druh: vlastni
@@ -6394,6 +6411,162 @@ citaty:
       druh: vlastni
       podle: "starofrancouzský text (Harley MS 4431, přepis University of Edinburgh), zkráceno o závěr „a porozuměly by všem jemnostem umění a věd“"
     zdroj: christine-mesto-dam
+  # Dluh antiky, první třetina (docs/podklady/antika-dluh.md)
+  - id: fyzika-vi-9-achilles
+    bezOsoby: true
+    autor: Aristotelés
+    dilo: Fyzika
+    misto: "VI, 9, 239b14–18"
+    cesky: "Nejpomalejšího běžce nikdy nedohoní ani ten nejrychlejší. Pronásledovatel totiž musí nejdřív doběhnout tam, odkud ten před ním vyběhl, a pomalejší tak má vždycky nějaký náskok."
+    original: "τὸ βραδύτατον οὐδέποτε καταληφθήσεται θέον ὑπὸ τοῦ ταχίστου· ἔμπροσθεν γὰρ ἀναγκαῖον ἐλθεῖν τὸ διῶκον ὅθεν ὥρμησεν τὸ φεῦγον, ὥστε ἀεί τι προέχειν ἀναγκαῖον τὸ βραδύτερον"
+    preklad:
+      druh: vlastni
+      podle: "řecký text; Aristotelés tu shrnuje cizí důkaz, proto citát nemá osobu"
+    zdroj: aristoteles-fyzika-vi
+  - id: fyzika-vi-9-dohoni
+    osoba: aristoteles
+    autor: Aristotelés
+    dilo: Fyzika
+    misto: "VI, 9, 239b"
+    cesky: "Že toho, kdo je vpředu, nikdo nedohoní, není pravda. Dokud je vpředu, dohnaný není. A přece ho dohoní, když se smí proběhnout konečná dráha."
+    original: "τὸ δ᾽ ἀξιοῦν ὅτι τὸ προέχον οὐ καταλαμβάνεται, ψεῦδος· ὅτε γὰρ προέχει, οὐ καταλαμβάνεται· ἀλλ᾽ ὅμως καταλαμβάνεται, εἴπερ δώσει διεξιέναι τὴν πεπερασμένην"
+    preklad:
+      druh: vlastni
+      podle: "řecký text"
+    zdroj: aristoteles-fyzika-vi
+  - id: fyzika-vi-2-cas
+    osoba: aristoteles
+    autor: Aristotelés
+    dilo: Fyzika
+    misto: "VI, 2, 233a21–31"
+    cesky: "Dotknout se nekonečně mnoha věcí v konečném čase nejde, když je nekonečný jejich počet. Když je něco nekonečné dělením, jde to. Vždyť i sám čas je nekonečný takhle."
+    original: "τῶν μὲν οὖν κατὰ τὸ ποσὸν ἀπείρων οὐκ ἐνδέχεται ἅψασθαι ἐν πεπερασμένῳ χρόνῳ, τῶν δὲ κατὰ διαίρεσιν ἐνδέχεται· καὶ γὰρ αὐτὸς ὁ χρόνος οὕτως ἄπειρος"
+    preklad:
+      druh: vlastni
+      podle: "řecký text; „jejich počet“ překládá κατὰ τὸ ποσόν"
+    zdroj: aristoteles-fyzika-vi
+  - id: fyzika-viii-8-moznost
+    osoba: aristoteles
+    autor: Aristotelés
+    dilo: Fyzika
+    misto: "VIII, 8, 263b"
+    cesky: "Projít nekonečně mnoho úseků, které opravdu jsou, nejde. Projít ty, které jsou jen v možnosti, jde."
+    original: "ἐντελεχείᾳ μὲν γὰρ ὄντα οὐκ ἐνδέχεται, δυνάμει δὲ ἐνδέχεται"
+    preklad:
+      druh: vlastni
+      podle: "řecký text; „projít nekonečně mnoho“ doplněno z předchozí věty (εἰ ἐνδέχεται ἄπειρα διεξελθεῖν)"
+    zdroj: aristoteles-fyzika-viii-8
+  - id: dl-ix-72-zenon
+    osoba: zenon-z-eleje
+    autor: Diogenés Laertios
+    dilo: Životy filozofů
+    misto: "IX, 72"
+    cesky: "Co se pohybuje, nepohybuje se ani na místě, kde je, ani na místě, kde není."
+    original: "τὸ κινούμενον οὔτʼ ἐν ᾧ ἐστι τόπῳ κινεῖται οὔτʼ ἐν ᾧ μὴ ἔστι"
+    preklad:
+      druh: vlastni
+      podle: "řecký text a anglický překlad R. D. Hickse; zlomek DK 29 B4"
+    zdroj: dl-ix-34
+  - id: parmenides-128d
+    osoba: zenon-z-eleje
+    autor: Platón
+    dilo: Parmenidés
+    misto: "128d–e"
+    cesky: "Napsal jsem to zamlada z touhy přít se. A když to bylo napsané, někdo mi to ukradl."
+    original: "διὰ τοιαύτην δὴ φιλονικίαν ὑπὸ νέου ὄντος ἐμοῦ ἐγράφη, καί τις αὐτὸ ἔκλεψε γραφέν"
+    preklad:
+      druh: vlastni
+      podle: "řecký text a anglický překlad H. N. Fowlera; v dialogu mluví Zénón"
+    zdroj: platon-parmenides-128
+  - id: dl-ix-29-zenon
+    osoba: zenon-z-eleje
+    autor: Diogenés Laertios
+    dilo: Životy filozofů
+    misto: "IX, 29"
+    cesky: "Kdybych předstíral, že nadávky neslyším, nevšimnu si ani chvály."
+    original: "ἐὰν μὴ λοιδορούμενος προσποιῶμαι, οὐδʼ ἐπαινούμενος αἰσθήσομαι"
+    preklad:
+      druh: vlastni
+      podle: "řecký text a anglický překlad R. D. Hickse"
+    zdroj: dl-ix-25
+  - id: demokritos-b9
+    osoba: demokritos
+    autor: Démokritos
+    dilo: zlomek B9
+    misto: "u Sexta Empeirika, Proti učencům VII, 135"
+    cesky: "Podle zvyku sladké, podle zvyku hořké, podle zvyku teplé, podle zvyku studené, podle zvyku barva. Ve skutečnosti atomy a prázdno."
+    original: "νόμῳ γλυκὺ καὶ νόμῳ πικρόν, νόμῳ θερμόν, νόμῳ ψυχρόν, νόμῳ χροιή· ἐτεῇ δὲ ἄτομα καὶ κενόν"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (Diels–Kranz 68 B9)"
+    zdroj: sextos-m-vii-135
+  - id: demokritos-b125
+    osoba: demokritos
+    autor: Démokritos
+    dilo: zlomek B125
+    misto: "u Galéna, O lékařské zkušenosti"
+    cesky: "Ubohý rozume, od nás sis vzal důkazy, a teď nás chceš porazit? Naše porážka je tvůj pád."
+    original: "τάλαινα φρήν, παρ᾽ ἡμέων λαβοῦσα τὰς πίστεις ἡμέας καταβάλλεις; πτῶμά τοι τὸ κατάβλημα"
+    preklad:
+      druh: vlastni
+      podle: "řecký text a německý překlad H. Dielse (68 B125); k rozumu mluví smysly"
+    zdroj: diels-vorsokratiker
+  - id: demokritos-b191
+    osoba: demokritos
+    autor: Démokritos
+    dilo: zlomek B191
+    misto: "u Stobaia III, 1, 210"
+    cesky: "Mysli na to, co je možné, a vystač s tím, co máš. Na ty, kterým lidé závidí a které obdivují, vzpomínej málo a nezůstávej u nich myšlenkami."
+    original: "ἐπὶ τοῖς δυνατοῖς οὖν δεῖ ἔχειν τὴν γνώμην καὶ τοῖς παρεοῦσιν ἀρκέεσθαι τῶν μὲν ζηλουμένων καὶ θαυμαζομένων ὀλίγην μνήμην ἔχοντα καὶ τῇ διανοίᾳ μὴ προσεδρεύοντα"
+    preklad:
+      druh: vlastni
+      podle: "řecký text a německý překlad H. Dielse (68 B191)"
+    zdroj: diels-vorsokratiker
+  - id: dl-ix-36-atheny
+    osoba: demokritos
+    autor: Diogenés Laertios
+    dilo: Životy filozofů
+    misto: "IX, 36"
+    cesky: "Přišel jsem do Athén a nikdo mě nepoznal."
+    original: "ἦλθον γὰρ εἰς Ἀθήνας καὶ οὔτις με ἔγνωκεν"
+    preklad:
+      druh: vlastni
+      podle: "řecký text a anglický překlad R. D. Hickse; zlomek DK 68 B116"
+    zdroj: dl-ix-34
+  - id: dl-ix-66-pyrrhon
+    osoba: pyrrhon
+    autor: Diogenés Laertios
+    dilo: Životy filozofů
+    misto: "IX, 66"
+    cesky: "Je těžké svléknout ze sebe člověka docela."
+    original: "χαλεπὸν εἴη ὁλοσχερῶς ἐκδῦναι τὸν ἄνθρωπον"
+    preklad:
+      druh: vlastni
+      podle: "řecký text a anglický překlad R. D. Hickse; v originále nepřímá řeč"
+    zdroj: dl-ix-62
+  - id: dl-ix-61-pyrrhon
+    osoba: pyrrhon
+    autor: Diogenés Laertios
+    dilo: Životy filozofů
+    misto: "IX, 61"
+    cesky: "Nic není spíš takové než onaké."
+    original: "οὐ γὰρ μᾶλλον τόδε ἢ τόδε εἶναι ἕκαστον"
+    preklad:
+      druh: vlastni
+      podle: "řecký text a anglický překlad R. D. Hickse; v originále nepřímá řeč"
+    zdroj: dl-ix-62
+  - id: dl-ix-105-timon
+    bezOsoby: true
+    autor: Tímón u Diogena Laertia
+    dilo: Životy filozofů
+    misto: "IX, 105"
+    cesky: "Že med je sladký, netvrdím. Že se takový zdá, přiznávám."
+    original: "τὸ μέλι ὅτι ἐστὶ γλυκὺ οὐ τίθημι, τὸ δʼ ὅτι φαίνεται ὁμολογῶ"
+    preklad:
+      druh: vlastni
+      podle: "řecký text a anglický překlad R. D. Hickse; Tímónův spis O smyslech"
+    zdroj: dl-ix-62
+
 obrazky:
   # Medailonky středověku, krok D (22. 12. 2026): autor schválil právě tenhle jeden obrázek (Co rozhodnout, bod 2). Licence
   # a popis ověřené na stránce souboru na Commons 22. 12. 2026 (Public domain, PD-old-100; soubor dodala British Library).

@@ -110,7 +110,7 @@ Po revizi autora vynechány i vedlejší postavy a popisy, které příběh nene
 | --- | --- | --- |
 | Fotka šatů (#TheDress) | Licenci fotky jsem neověřoval; atlas ji proto neukazuje a případ stojí jen na popisu. | Hotovo 4. 10. 2026: krok 6 má vlastní kresbu `<Saty />`, bez fotky. |
 | Kresba šatů (krok 6) | Barvy šatů (`#8f9bd0`, `#74633f`) jsou odhad podle podkladů („pixely fotky jsou modré a hnědé“), ne měření fotky. Místnost, postava, obraz, kočka, váza a lampa jsou naše volba; obě světla jsou dopočítaná ze šatů, ne změřená. První verze (šaty na ramínku před barevnou stěnou) dojem nevyvolala. Jak silně působí druhá, se studenty ověřené není; text pod ní proto mluví o fotce, ne o tom, co student vidí. | Při revizi celku 4 (P10) vyzkoušet na telefonu i notebooku; kdyby dojem nevznikal, upravit světla v `src/lib/saty.ts`. |
-| Platón, Pyrrhón a Epikúros na stránce otázky 7 | Věty jsou ověřené (`celek-1-pravda.md`, Velká otázka 7), ale podle rozhodnutí z 1. 10. přibudou až s vlastním profilem. | Doplnit do `hlasy` v `src/content/otazky/jak-poznam-pravdu.mdx`, až profil vznikne. Citát `menon-98a` pro Platóna už je v datech. |
+| Platón, Pyrrhón a Epikúros na stránce otázky 7 | Věty jsou ověřené (`celek-1-pravda.md`, Velká otázka 7), ale podle rozhodnutí z 1. 10. přibudou až s vlastním profilem. | Doplnit do `hlasy` v `src/content/otazky/jak-poznam-pravdu.mdx`, až profil vznikne. Citát `menon-98a` pro Platóna už je v datech. **Vyřízeno 24. 12. 2026 pro Epikúra a Pyrrhóna** (hlas Pyrrhóna v `antika-dluh`, P7a); Platón zbývá. |
 
 Vědomě vynecháno: Sókratův posměšek o praseti a paviánovi jako měřítku (Theaitétos 161c; podklad ho vede jen jako barvu, ne argument), jméno Prótagorova přítele z Theaitéta (nese jen rámec), prodej šatů a telefonáty výrobci, jména majitelky a výrobce šatů, Kdo žil dřív? Prótagorás × Sókratés (je v Prótagorově profilu).
 
@@ -294,8 +294,8 @@ Při revizi znovu přečteno a sedí: Cassius Dio 72, 27–28 a 34–36; Histori
 | Dión | Roky výpravy (357) a vraždy (354) jen z D. Nails. | Ve studentském textu bez roků. |
 | Kdy Aristotelés napsal kritiku idejí | Neověřeno (za Platónova života, nebo po něm). | Neříkat, že to psal za Platónova života; „později napsal“ také ne. Stačí „napsal“. **5. 10. 2026:** datování se ověřit nepodařilo a rozhodnutí platí. V textu je vidět jen to, že v Metafyzice I, 9 píše „dokazujeme“ (990b9) a ve XIII, 4 neosobně „dokazuje se“ (1079a4–5); to lze říct, vyvozovat z toho pořadí nelze. |
 | Kategorie 5 | V PerseusDL nejsou; anglicky Edghill (MIT), řecká věta z řecké Wikisource; Bekkerovy řádky (2a11–14, 2b5–6) jsem ve vydání neviděl. | Při portrétu Aristotela ověřit v tištěném nebo jiném otevřeném vydání. **Vyřízeno 5. 10. 2026 v míře, jakou text potřebuje:** řecké znění ověřeno ve vydání I. Bekkera z roku 1837 (First1KGreek, `tlg0086/tlg006`), které řádky nemá; čísla 2a11 a 2b6 potvrzuje SEP „Aristotle's Categories“. Stránku berlínského vydání z roku 1831 jsem neviděl. |
-| Démokritos B125 (smysly odpovídají rozumu) | SEP zlomek jen zmiňuje; Galénův text jsem neotevřel. | Do dat nedán. Ověřit při profilu Démokrita; hodil by se na stránku otázky 6. |
-| Démokritos B9 | Řecky jsem viděl jen kratší znění u Diogena Laertia IX, 72 („chladné“, „teplé“); delší (sladké, hořké, barva) cituje SEP ze Sexta Empeirika. | Citát `dl-ix-72-demokritos` je Diogenovo znění. |
+| Démokritos B125 (smysly odpovídají rozumu) | SEP zlomek jen zmiňuje; Galénův text jsem neotevřel. | Do dat nedán. Ověřit při profilu Démokrita; hodil by se na stránku otázky 6. **Vyřízeno 24. 12. 2026:** řecké znění čteno u Dielse, citát je v `docs/podklady/antika-dluh.md` › c. |
+| Démokritos B9 | Řecky jsem viděl jen kratší znění u Diogena Laertia IX, 72 („chladné“, „teplé“); delší (sladké, hořké, barva) cituje SEP ze Sexta Empeirika. | Citát `dl-ix-72-demokritos` je Diogenovo znění. **Vyřízeno 24. 12. 2026:** delší znění čteno řecky u Sexta (Proti učencům VII, 135), `docs/podklady/antika-dluh.md` › c. |
 | Platón Démokrita nejmenuje | Tvrdí to Diogenés Laertios IX, 40; v díle jsem to neověřoval. | Nejvýš „Diogenés Laertios si všiml, že…“. |
 | Isokratés a Platón | V Antidosis 261–271 a v Heleně 1–5 Isokratés nikoho nejmenuje; že míří na Akademii, je výklad, který jsem neověřoval. | V textu jako současník s jiným názorem, bez vztahu v datech. V cestě 3 nebude (rozhodnutí autora 4. 10. 2026: stačí Aristotelés); citáty čekají na jeho profil. |
 | Pokus C. Baila (PNAS 2018) | PNAS, PubMed Central i PubMed nástroj odmítly. | Nepoužívat, dokud se článek neotevře. |
@@ -595,7 +595,7 @@ Otevřené zůstalo nebo přibylo:
 | Stáří buněk | Čtyři studie čteny celé. Souhrnná práce Sendera a Mila (2021) a délka života červených krvinek v plném textu nezískány. | Žádné číslo, které není v podkladech; „sedm let“ jen jako pověra, kterou cesta vyvrací. |
 | Doporučení pro školy | Přílohy MŠMT č. 3 a č. 8 čteny v kopiích na webu jedné školy; aktuální adresu na webu ministerstva jsem nenašel. Australské zásady řeči o demenci: sedm stran z osmnácti. Příručka SAMHSA nezískána. Kontakt na poradnu pro LGBT+ mladé jsem neověřoval. | List pro učitele (P8/P9): odkázat na aktuální znění; kontakty ověřit ručně v prohlížeči jako u celku 6. |
 | Obrázky | Nic nestaženo. Brána a herma z Velie jsou na Wikimedia Commons neověřené; nález hermy znám jen z literatury. | Autor souhlasí se stažením Hérakleita z Art Institute of Chicago (P7) a číše z Met (P8); Parmenidés bez obrazu, dokud autor bránu neověří. |
-| Zénón a Achilleus se želvou | Celek je nezakládá. Věta atributu u Zénóna je neověřená; Diogenés (IX, 23) píše, že argument podle Favorina užil už Parmenidés; Plútarchos má variantu s Adrástovým koněm (čteno jen anglicky). | Ověřit, až se bude stránka zakládat. |
+| Zénón a Achilles se želvou | Celek je nezakládá. Věta atributu u Zénóna je neověřená; Diogenés (IX, 23) píše, že argument podle Favorina užil už Parmenidés; Plútarchos má variantu s Adrástovým koněm (čteno jen anglicky). | Ověřit, až se bude stránka zakládat. **Ověřeno 24. 12. 2026:** Aristotelés želvu nejmenuje, `docs/podklady/antika-dluh.md` › a, b. |
 | Parmenidés v Athénách | Jediný pramen je Platónův dialog; SEP setkání se Sókratem považuje za smyšlenou scénu, ze které se odvozuje jen chronologie. | Místo Athény u Parmenida do dat ne; v textu „Platón líčí“. |
 | Zlomek B52 (dítě, které si hraje) | V datech jako rezerva ke scéně s kostkami (čteno u Hippolyta IX, 9). Význam slova αἰών a výklad zlomku jsou sporné; že historka o kostkách vznikla z něj a z věty o městě pro nedospělé, je domněnka. | Profil smí věty postavit vedle sebe, netvrdit souvislost. |
 | Zlomek B121, jiné znění | Diogenés (IX, 2) má sloveso „zemřít“; že jiní autoři uvádějí ostřejší, vím jen z literatury. | Profil cituje Diogena. |
@@ -946,3 +946,14 @@ Podklady: `docs/podklady/thales.md`.
 | --- | --- | --- |
 | Řecké znění O duši 405a19–21 | V repozitářích Persea není, čten jen anglický překlad J. A. Smithe | Citát `o-dusi-405a` je bez `original`; po otevření řeckého textu doplnit |
 | Plinius, Přírodopis XXXVI, 82 (pyramidy a Thalés) | Místo nečteno | Nepoužito |
+
+## Dluh antiky, P6a (24. 12. 2026)
+
+Podklady: `docs/podklady/antika-dluh.md`.
+
+| Co | Stav | Co dál |
+| --- | --- | --- |
+| Démokritos B191 (závist) | Řecký text z blogu Laudator Temporis Acti, přesné místo u Stobaia nezapsáno | **Vyřízeno 24. 12. 2026 (P7a):** Stobaios III, 1, 210, celé znění čteno u Dielse (1906) |
+| Simplikios, Komentář k Fyzice 1012.22, 1014.5, 1108.18–28 | Jen přes SEP | Želvu a Diogenovu chůzi podat bez Simplikiova jména |
+| Číše s hrdinou a želvou (Řím, Villa Giulia, inv. 3591) | Jen popis v SEP | Nejvýš s „možná“; obrázek nestahovat |
+| Čísla řádků Fyziky 239b30–33, 263a4–b9 a O vzniku a zániku 315b14–15 | Text čten řecky bez Bekkerova číslování | **Zčásti vyřízeno (P7a):** SEP potvrzuje 239b5–7, 239b14–18, 233a21–31 a začátek 263a4. Ostatní místa jsou v datech bez čísel řádků |

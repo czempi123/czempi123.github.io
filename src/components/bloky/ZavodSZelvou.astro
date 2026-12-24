@@ -1,0 +1,16 @@
+---
+// Závod s želvou: student posílá Achilla doběh po doběhu tam, kde byla želva, a náskok nikdy nezmizí; potom pustí čas a
+// Achilles ji předběhne (pokus Achilles a želva).
+// Nic se neukládá a kresba nenabízí Kam dál.
+// Použití v MDX: <ZavodSZelvou id="zavod-s-zelvou" />
+import Ostrov from '../ostrovy/ZavodSZelvou.svelte';
+
+interface Props {
+  /** kotva kresby */
+  id?: string;
+  /** barva období (1–8) */
+  obdobi?: number;
+}
+const { id = 'zavod-s-zelvou', obdobi = 1 } = Astro.props;
+---
+<Ostrov client:visible id={id} obdobi={obdobi} />

@@ -242,7 +242,7 @@ test('Parmenidés: text drží pravidla celku (mluví bohyně, dvojí čtení, �
   await expect(page.locator('#zkus-to-zit')).not.toContainText(/nic mi není|Nic se nestalo|spolužá|kamarád/i);
   const kamDal = page.getByRole('navigation', { name: 'Kam dál' });
   await expect(kamDal.locator('.polozka--ceka')).toHaveCount(0);
-  await expect(kamDal.getByRole('link')).toHaveText([/Cesta\s*Jsem pořád tentýž, když se měním\?/, /Profil\s*Hérakleitos/, /Velká otázka 6\s*Co je skutečné\?/, /Velká otázka 7\s*Jak poznám, co je pravda\?/]);
+  await expect(kamDal.getByRole('link')).toHaveText([/Cesta\s*Jsem pořád tentýž, když se měním\?/, /Profil\s*Hérakleitos/, /Profil\s*Zénón z Eleje/, /Velká otázka 6\s*Co je skutečné\?/, /Velká otázka 7\s*Jak poznám, co je pravda\?/]);
   await expect(kamDal.getByRole('link').first()).toHaveAttribute('href', '/cesta/jsem-porad-tentyz-kdyz-se-menim/');
   await expect(page.locator('#zmena-pod-lupou').getByRole('link', { name: 'Co je skutečné?' })).toHaveAttribute('href', '/otazka/co-je-skutecne/');
 });

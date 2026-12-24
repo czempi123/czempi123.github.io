@@ -107,7 +107,7 @@ Antika není hotový vzor celá: proti Kostře osobností, Náboženství světa
 | --- | --- | --- |
 | Stránky 11 lidí s hloubkou profil | Thalés, Pýthagorás, Démokritos, Zénón z Eleje, Zénón z Kitia, Chrýsippos, Pyrrhón, Lucretius, Cicero, Hypatia, Plótínos | devět z nich má jen medailonek z dat, Pýthagorás a Lucretius žádnou stránku |
 | Stránky tradic | buddhismus a čínská tradice (okna Mezitím jinde období 1 a 2, F3) | jen judaismus |
-| Myšlenkové pokusy období 1 a 2 | Achilleus a želva, Karneadova deska | jen Gýgův prsten a Zrcadlo času |
+| Myšlenkové pokusy období 1 a 2 | Achilles a želva, Karneadova deska | jen Gýgův prsten a Zrcadlo času |
 
 ### Co našla souhrnná revize (25. 10. 2026) a co z toho plyne pro plán
 

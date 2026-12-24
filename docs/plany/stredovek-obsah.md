@@ -12,7 +12,7 @@ Proti Kostře osobností, Náboženství světa, Myšlenkovým pokusům a fázi 
 | --- | --- |
 | Stránky devíti profilů, které dnes mají jen medailonek: Thalés, Démokritos, Zénón z Eleje, Zénón z Kitia, Chrýsippos, Pyrrhón, Cicero, Hypatia, Plótínos | větev `antika-dluh` mezi celky 12 a 13 |
 | Pýthagorás a Lucretius bez stránky | dál bez stránky, dokud pramen nedá vztah a místo (17. 10. 2026) |
-| Pokusy Achilleus a želva (nese ho profil Zénóna z Eleje) a Karneadova deska | větev `antika-dluh` |
+| Pokusy Achilles a želva (nese ho profil Zénóna z Eleje) a Karneadova deska | větev `antika-dluh` |
 | Buddhismus a čínská tradice | větev `jinde-asie` s hinduismem a Šankarou, s vloženou mapkou okna |
 
 ### 2. Lidé a hloubky

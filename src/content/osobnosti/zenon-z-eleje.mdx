@@ -1,0 +1,123 @@
+---
+osoba: zenon-z-eleje
+nadtitulek: Myslitel z Eleje · Zénónův profil
+titulek: Zénón z Eleje
+pointa: Muž, který zastavil šíp.
+citat: dl-ix-72-zenon
+kapitoly:
+  - cislo: "01"
+    kotva: kniha
+    nazev: Kniha
+    stav: hotovo
+  - cislo: "02"
+    kotva: sip
+    nazev: Šíp
+    stav: hotovo
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { KdoZilDriv, Volba, ZastavSip } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+Na velkou slavnost do Athén přijeli dva hosté z Eleje. Starší byl Parmenidés, mladší Zénón a ten s sebou měl svou knihu. Platón vypráví, že z ní sám předčítal a že ho přišel poslouchat i velmi mladý Sókratés. Sotva Zénón skončil, chtěl Sókratés slyšet první důkaz znovu.
+
+Nebylo divu. Zénónovy důkazy začínají něčím, s čím souhlasí každý, a končí něčím, čemu nevěří nikdo:
+
+</div>
+
+<div class="ctenarsky"><Citat id="dl-ix-72-zenon" velky /></div>
+
+<div class="uvod ctenarsky">
+
+Stačí zvednout ruku a vidíš, že to není pravda. Jenže která část té věty je špatně? Kdo to u Zénóna zkusí najít, bude se umět bránit i jinde: všude tam, kde ho někdo zatlačí do kouta hezky poskládaným argumentem.
+
+</div>
+
+<Kapitola cislo="01" kotva="kniha" nazev="Kniha">
+  <Fragment slot="titulek">Jak odpovíš na důkaz, <em>který nesedí?</em></Fragment>
+
+Parmenidés učil, že všechno je jedno a nic se nemění. Lidé se tomu smáli. Z takového učení přece plynou samé nesmysly!
+
+Zénón stál na Parmenidově straně a měl na vybranou. Mohl se hádat, mohl mlčet, nebo mohl zkusit něco chytřejšího. Než se dozvíš co, vyzkoušej si podobnou chvíli sám.
+
+<Volba id="zenon-dukaz-ktery-nesedi" />
+
+Z téhle odpovědi vznikla celá kniha. Jak se dostala mezi lidi? U Platóna o tom Zénón mluví skoro omluvně:
+
+<Citat id="parmenides-128d" />
+
+Ani se prý nestihl rozhodnout, jestli ji vůbec chce ukázat světu. Starší Zénón se tak musel zodpovídat za to, co sepsal mladší, aby vyhrál spor.
+
+*Co tvého už koluje mezi lidmi, i když bys to dnes napsal jinak?*
+</Kapitola>
+
+<Kapitola cislo="02" kotva="sip" nazev="Šíp">
+  <Fragment slot="titulek">Hýbe se šíp <em>právě teď?</em></Fragment>
+
+Lučištník napne tětivu a pustí. Šíp letí k terči tak rychle, že ho oko sotva sleduje. Zénón se zeptal na něco, co by nikoho jiného nenapadlo: kde je šíp právě teď? A hýbe se tam?
+
+<ZastavSip id="zastav-sip" />
+
+Podobně je na tom video v telefonu. Zastav ho kdekoli a uvidíš obrázek, na kterém se nic nehýbe. Míč visí ve vzduchu a brankář visí vedle něj. Pustíš ho a padne gól.
+
+Zénón by se ptal, kde se ten pohyb vzal, když na žádném obrázku není. Aristotelés by odpověděl, že let se z obrázků neskládá. Obrázky vznikly teprve tím, že jsi ho zastavil.
+
+*Dá se z jediné fotky poznat, jestli auto jede, nebo parkuje? A je to na té fotce vidět, nebo si to domýšlíš?*
+
+Aristotelés popsal Zénónovy důkazy o pohybu čtyři. V tom nejslavnějším závodí nejrychlejší hrdina s želvou a prohrává. Závod si můžeš odklepat sám: [Achilles a želva](/pokus/achilles-a-zelva/).
+</Kapitola>
+
+<div class="ctenarsky"><KdoZilDriv a="zenon-z-eleje" b="herakleitos" druh="poradi" /></div>
+
+<DobaALide osoba={props.osoba}>
+
+Elea ležela na pobřeží jižní Itálie. Zénóna prý chodil poslouchat i Periklés, nejmocnější muž Athén. A vypráví se, že se doma spikl proti tyranovi, a když ho chytili, své spojence neprozradil.
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Argumentace">
+    <Fragment slot="titulek">Nestačí nesouhlasit, <em>najdi krok.</em></Fragment>
+
+Že šíp stojí, si nemyslí skoro nikdo, a přesto se o tom lidé přou dva a půl tisíce let. Kdo řekne jen „to je hloupost“, Zénónovi neodpověděl. Musí ukázat na jednu větu a říct: tuhle neberu, protože.
+
+*A co když ti všechny věty připadají v pořádku a závěr je pořád nesmysl? Čemu uvěříš spíš?*
+
+<MojeStanovisko client:visible id="zenon-ktery-krok" otazka="Vzpomeň si na argument, na který jsi neuměl odpovědět. Kterou větu v něm bys dnes nevzal?" odkaz="/osobnost/zenon-z-eleje/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Etika">
+    <Fragment slot="titulek">Kdo neslyší urážku, <em>neslyší ani chválu.</em></Fragment>
+
+Někdo Zénónovi nadával a on se rozzlobil. Copak se filozof nechá takhle rozhodit? Když mu to vyčetli, odpověděl prý:
+
+<Citat id="dl-ix-29-zenon" />
+
+„Nevšímej si toho“ radí skoro každý. Zénón připomíná, co ta rada stojí. Kdo si nacvičí, že ho cizí slova nezajímají, tomu přestanou znít i ta hezká.
+
+*Dá se vypnout jen půlka toho, co slyšíš?*
+
+<MojeStanovisko client:visible id="zenon-urazka-chvala" otazka="Kdy má smysl dát najevo, že tě něco zabolelo? A komu bys to řekl?" odkaz="/osobnost/zenon-z-eleje/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="zenon-tuhle-vetu-neberu" nazev="Tuhle větu neberu" odkaz="/osobnost/zenon-z-eleje/#zkus-to-zit">
+
+Týden si všímej argumentů, které na tebe něco zkoušejí: reklama, video, kamarád, co tě přemlouvá na třetí díl v jednu v noci. U každého si zapiš jedinou větu, kterou nebereš. Potom to zkus i na sobě, až si příště budeš zdůvodňovat něco, co se ti hodí. Kde se slabá věta hledala hůř?
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/pokus/achilles-a-zelva/', nadtitulek: 'Myšlenkový pokus', text: 'Achilles a želva' },
+  { href: '/osobnost/parmenides/', nadtitulek: 'Profil', text: 'Parmenidés: učitel, kterému se smáli' },
+  { href: '/otazka/co-je-skutecne/', nadtitulek: 'Velká otázka 6', text: 'Co je skutečné?' },
+  { href: '/osobnost/demokritos/', nadtitulek: 'Profil', text: 'Démokritos: krájet donekonečna nejde' },
+]} />

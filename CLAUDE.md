@@ -35,7 +35,7 @@ Každé čtení stojí tokeny. Čti jen to, co potřebuješ ke kroku, na kterém
 ## České konvence
 
 - Tykáme studentovi. Věty do 25 slov, odstavce do 4 vět.
-- Řecká jména s délkami podle české tradice: Sókratés, Platón, Aristotelés, Epikúros, Diogenés, Hérakleitos, Parmenidés, Démokritos, Epiktétos. Závazná podoba každého jména je v datech osob (`src/data/lide.yaml`).
+- Řecká jména s délkami podle české tradice: Sókratés, Platón, Aristotelés, Epikúros, Diogenés, Hérakleitos, Parmenidés, Démokritos, Epiktétos. Závazná podoba každého jména je v datech osob (`src/data/lide.yaml`). Hrdina z Tróje je Achilles, ne Achilleus.
 - Letopočty: „399 př. n. l.“, „121 n. l.“, rozpětí „469–399 př. n. l.“ (pomlčka, nezlomitelné mezery). Rok nula neexistuje.
 - Uvozovky „takto“, citát s údajem autor, dílo, místo (Marcus Aurelius, Hovory k sobě VI, 30).
 
