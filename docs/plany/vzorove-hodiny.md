@@ -57,7 +57,7 @@ Náboženství mají jen dvě hodiny středověku. Až bude `jinde-asie` v hlavn
 
 ## Další krok
 
-Po schválení podoby druhá čtveřice: Proč se ptát?, Mění se všechno, nebo nic?, Je to, co vidím, celá skutečnost?, Proč dělám, co nechci? Doporučený model Opus, úsilí střední, v Claude Code.
+První čtveřici a její podobu autor schválil 24. 12. 2026, je na webu. Následuje druhá čtveřice: Proč se ptát?, Mění se všechno, nebo nic?, Je to, co vidím, celá skutečnost?, Proč dělám, co nechci? Doporučený model Opus, úsilí střední, v Claude Code.
 
 ```
 Pracuj ve worktree .claude/worktrees/vzorove-hodiny (větev vzorove-hodiny), nejdřív do ní převezmi main.
