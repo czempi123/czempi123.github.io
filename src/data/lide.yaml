@@ -360,6 +360,7 @@
   obdobi: 1
   hloubka: medailonek
   tradice: cinska
+  okno: hlavni
   otazky: [1, 8]
   mista:
     - { misto: zou, role: narozeni, zdroj: sep-confucius }
@@ -368,6 +369,31 @@
   kdo: Čínský učitel a úředník, jehož výroky zapsali žáci.
   proc: Učil, že dobrý život a dobrá společnost stojí na výchově, úctě a lidskosti.
   zdroje: [sep-confucius]
+
+# Okno do Asie, T1 (24. 12. 2026, autor na kartičce): docs/podklady/jinde-asie.md › a. Stránku medailonku zatím nemá:
+# chybí mu vztah, první přibude se Šankarou (T3). Do té doby vede karta okna na stránku Buddhismus.
+- id: buddha
+  jmeno: Buddha
+  jmeno2: Buddhy
+  narozen: { rok: -485, priblizne: true, rozmezi: [-563, -448] }
+  zemrel: { rok: -405, priblizne: true, rozmezi: [-483, -368] }
+  obdobi: 1
+  hloubka: medailonek
+  okno: hlavni
+  tradice: indicka
+  nabozenstvi: [buddhismus]
+  otazky: [5, 3]
+  mista:
+    - { misto: lumbini, role: narozeni, zdroj: iep-buddha }
+    - { misto: sarnath, role: pusobeni, zdroj: sn-56-11 }
+  kdo: Učitel ze severní Indie, kterému žáci říkali Probuzený.
+  proc: Učil, že trápení má příčinu, a když ji poznáme, dá se s ním něco dělat.
+  atribut:
+    ikona: arrows
+    nazev: dva šípy
+    proc: Bolest přirovnal k prvnímu šípu a naříkání nad ní k druhému.
+    zdroj: sn-36-6
+  zdroje: [sep-buddha, iep-buddha, sn-56-11, sn-22-59, sn-36-6]
 
 - id: xenofon
   jmeno: Xenofón

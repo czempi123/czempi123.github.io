@@ -143,6 +143,8 @@ export const Nabozenstvi = z
     obdobi: z.array(Obdobi).min(1),
     /** tradice osob v lide.yaml, kterým stránka patří: jejich medailonky na ni vedou z Kam dál */
     tradice: Tradice.optional(),
+    /** prameny textu, které nenese citát, blok ani místo (jinde-asie, T1) */
+    zdroje: z.array(Id).optional(),
     perex: Text,
     mista: z
       .array(

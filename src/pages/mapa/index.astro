@@ -8,6 +8,7 @@ import { vstupMapy } from '../../lib/mapa-vstup-build';
 import { adresaStranekOsob } from '../../lib/stranky-osob';
 import { obdobiProRok } from '../../lib/cas-mapy';
 import { dataZapisniku } from '../../components/denik/_zapisnik-data';
+import { getCollection } from 'astro:content';
 import { parse } from 'yaml';
 import vypravyYaml from '../../data/vypravy.yaml?raw';
 import { Vypravy, chybyVyprav, odpovedVypravy, pokynVypravy, type VypravaV } from '../../lib/herna/vypravy';
@@ -18,7 +19,7 @@ import { data, osoby, mistaPodleId, citatyPodleId, pramenyPodleId } from '../../
 import { nezlomitelne } from '../../lib/sazba.js';
 
 const adresa = await adresaStranekOsob();
-const vstup = vstupMapy(adresa);
+const vstup = vstupMapy(adresa, (await getCollection('okna')).map((o) => o.id));
 // Logo dostane období výchozího roku mapy už při sestavení; po načtení ho ostrov drží podle roku.
 const obdobiMapy = obdobiProRok(vstup.obdobi, -360);
 // Koho student potkal (razítko u jména): adresy stránek osob a filozofové cest; deník čte až prohlížeč.

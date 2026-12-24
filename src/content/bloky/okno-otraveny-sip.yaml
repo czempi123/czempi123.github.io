@@ -1,0 +1,30 @@
+# Volba · okno Mezitím jinde na stránce období 1 (src/content/okna/pocatky-a-klasicke-recko.mdx).
+# Podle Madždžhimanikáje 63 (docs/podklady/jinde-asie.md, příběh 1). Co se s raněným stalo, řekne text pod blokem.
+druh: volba
+obdobi: 1
+nadtitulek: Tvůj tah
+otazka: Na kterou otázku potřebuje raněný odpověď hned?
+bezDuvodu: true
+ukladat: false
+moznosti:
+  - text: Kdo mě střelil?
+    tah: hledat viníka
+    zpetna: >-
+      Kdyby hrozil další šíp, byla by to první otázka ze všech. V příběhu už ale nikdo nestřílí a jed působí.
+      Co se stane, když bude nejdřív hledat střelce?
+  - text: Z jakého peří je ten šíp?
+    tah: zkoumat šíp
+    zpetna: >-
+      Na tohle se muž v příběhu opravdu ptá. Možná by se tak poznalo, odkud šíp přiletěl.
+      Dá se to ale zjišťovat i potom, až bude šíp venku?
+  - text: Kdo ho umí vytáhnout?
+    tah: hledat pomoc
+    zpetna: >-
+      Tahle otázka jako jediná vede k lékaři, a ten už čeká vedle. Muž v příběhu ji nepoloží, má plnou hlavu jiných.
+      Která tvoje otázka by mohla počkat, než se vyřeší něco naléhavějšího?
+  - text: Proč se to stalo zrovna mně?
+    tah: ptát se po smyslu
+    zpetna: >-
+      Koho něco zlého potká, ptá se na to skoro vždycky, a hloupá otázka to není.
+      Pomůže mu odpověď teď, nebo až když přežije?
+zdroje: [mn-63]

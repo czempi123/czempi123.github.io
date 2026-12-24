@@ -40,7 +40,7 @@ Vlastní stránku „Asie“ okno nemá. Byla by to zastávka navíc mezi otázk
 | Lao-c’ | navíc | Užitečné bývá i to, co tam není. |
 | Šankara | navíc | Při počítání, kdo chybí, nezapomeň na sebe. |
 
-Je to návrh; rozhodne autor. Příznak `hlavni` se pro ně použít nedá: test povoluje nejvýš sedm hlavních postav na období (Řecko jich má šest) a hlavní nesmí být jen medailonek. Krok K1 proto přidá samostatný příznak `okno: hlavni`. V okně i na stránkách tradic pak dostanou velkou kartu, ostatní menší pod nadpisem Další lidé. Šestice Řeků se nezmění.
+Autor to 24. 12. 2026 potvrdil. Příznak `hlavni` se pro ně použít nedá: test povoluje nejvýš sedm hlavních postav na období (Řecko jich má šest) a hlavní nesmí být jen medailonek. Krok K1 proto přidá samostatný příznak `okno: hlavni`. V okně i na stránkách tradic pak dostanou velkou kartu, ostatní menší pod nadpisem Další lidé. Šestice Řeků se nezmění.
 
 ## Tři stránky
 
@@ -62,8 +62,8 @@ Každá třetina se dá schválit a sloučit sama.
 | --- | --- | --- | --- |
 | P6N | Tenhle plán a podklady | Opus 5.5 · high se skilly `atlas-obdobi` a `atlas-overeni` | hotovo 24. 12. 2026 |
 | K1 | Vložená mapka, oddíl Mezitím jinde, příznak `okno`, kresba Rozeber vůz (zatím v dílně) | Opus 5.5 · high se skillem `atlas-komponenta` | hotovo 24. 12. 2026 |
-| T1 | Buddhismus, okno období 1 a 2, data, hlas na otázce 5, revize | Opus 5.5 · high se skilly `atlas-psani`, `atlas-data`, `atlas-cesta` | **na řadě** |
-| T2 | Čínská tradice, medailonky Konfucia a schválených, revize | jako T1 | čeká |
+| T1 | Buddhismus, okno období 1 a 2, data, hlas na otázce 5, revize | Opus 5.5 · high se skilly `atlas-psani`, `atlas-data`, `atlas-cesta` | hotovo 24. 12. 2026 |
+| T2 | Čínská tradice, medailonky Konfucia, Čuang-c’a a Lao-c’, revize | Opus 5.6 · high, v Claude Code | **na řadě** |
 | T3 | Hinduismus, Šankara, okno období 3, revize | jako T1 | čeká |
 | R | Revize celé větve očima věřícího i nevěřícího, celé `npm test` | Opus 5.5 · high se skillem `atlas-revize` | čeká |
 | Uzavření | Architektura, plány, archiv, poučení do skillů; sloučení jen po souhlasu | Opus 5.5 · medium | čeká |
@@ -102,10 +102,10 @@ Autor dostal obě otázky na kartičkách 24. 12. 2026. Krok K1 na nich nestojí
 
 1. **Nové osoby v datech: Buddha, Čuang-c’, Lao-c’?** Doporučuji Buddhu a Čuang-c’a. Lao-c’ zůstane příběhem a knihou na stránce čínské tradice, protože se neví jistě, jestli žil.
 
-   Odpověď:
+   Odpověď: Všechny tři, i Lao-c’ (24. 12. 2026). Lao-c’ jen s tradičním datem a text řekne, že není jisté, že žil.
 2. **Koho z okna mají studenti opravdu znát?** Doporučuji Buddhu a Konfucia.
 
-   Odpověď:
+   Odpověď: Buddhu a Konfucia (24. 12. 2026).
 
 ## Po K1
 
@@ -145,4 +145,47 @@ Udělej:
 9. Do plánu dopiš Po T1 a zadání T2 (Čínská tradice, medailonky Konfucia a schválených lidí).
 
 Hranice: atlas o pravdivosti náboženství nerozhoduje. Dva šípy a stoikové jsou podobná myšlenka, ne vliv. Pyrrhón nebyl buddhista. Kandahárský nápis nepoužívej. Citáty jen z podkladů. Obrázky nestahuj, filmy ne. Commit česky do větve, nic neslučuj ani neposílej na GitHub. Rozhodnutí pokládej jako kartičky.
+```
+
+## Po T1
+
+Hotovo 24. 12. 2026:
+
+- **Data:** `buddha` v období 1 (`okno: hlavni`, bez medailonku), `konfucius` má `okno: hlavni`. Medailonek Buddha dostane, až bude mít vztah: Šankarovu polemiku přidá T3.
+- **Stránka** `/nabozenstvi/buddhismus/` (pořadí 4, období 1 a 2) s Roztřiď `buddhismus-dva-sipy` a kresbou `rozeber-vuz`. Schéma náboženství má nové volitelné pole `zdroje` pro prameny, které nenese citát, blok ani místo.
+- **Okna** období 1 (Otrávený šíp) a 2 (Král a vůz). Volby v oknech se neukládají do deníku.
+- **Kdo nemá vlastní stránku,** vede v okně a u hlasu velké otázky na stránku své tradice (`adresaNeboTradice` v `src/lib/stranky-osob.ts`). Konfucius v T2 dostane medailonek sám od sebe, stačí `medailonek: true`.
+- **Otázka 5** má devátý hlas (Buddha), cesta 2 vede v posledním kroku na kresbu vozu.
+- **Mapa a čas:** nadpis karty je společný (Mezitím v Asii, když žijí Konfucius i Buddha) a odkaz Co se tam dělo vede na okno období. Středověk ho dostane sám, až vznikne jeho okno.
+
+Nad čím jsem váhal:
+
+- Přirovnání k lékaři je až od pozdějších buddhistů. Nadpis zůstal, text to říká.
+- Lítost krále Ašóky má na stránce i druhou stranu (hrozba lesním lidem). Bez ní by z něj byl svatý.
+- Pyrrhón a Indie jen „vypráví se“. Podobnost myšlenek okno netvrdí.
+- Volba v okně 1 neříká, co by odpověděl Buddha. Vazba se ptá jen na raněného.
+
+## Zadání T2
+
+Model a úsilí: Opus 5.6 · high, v Claude Code (nové vlákno projektu), skilly `atlas-overeni`, `atlas-psani`, `atlas-data`, `atlas-osobnost`, `atlas-cesta`.
+
+```text
+Pokračuj ve větvi jinde-asie: krok T2 (stránka Čínská tradice, medailonky Konfucia, Čuang-c’a a Lao-c’, data).
+
+Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/jinde-asie. Git a npm přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj. Než začneš, převezmi main, jestli se posunul.
+
+Čti jen: CLAUDE.md, docs/styl.md, docs/pouceni.md, docs/plany/jinde-asie.md (Tři stránky, Hranice, Co rozhodnout před texty, Po T1), docs/podklady/jinde-asie.md (Nejsilnější příběhy 4 až 8 a 12, oddíl b), Citáty 4 až 9, Podvržené, Návrh dat, Rozpory, Čtení očima věřícího a nevěřícího), src/content/nabozenstvi/buddhismus.mdx jako vzor stavby a jeden hotový medailonek.
+
+Udělej:
+1. Podklady: ověř tradiční datum a místo Lao-c’ (návrh dat pro něj v podkladech není) a vztah Čuang-c’ a Konfucius na konkrétním místě knihy. Meng v místech chybí schválně, prameny se neshodnou.
+2. Data: Čuang-c’ a Lao-c’ do lide.yaml bez příznaku okno (velkou kartu mají jen Buddha a Konfucius). Lao-c’ jen s tradičním datem. Mezi Lao-c’ a Čuang-c’ nedávej vztah učitel a žák.
+3. Stránka Čínská tradice (/nabozenstvi/cinska-tradice/, pořadí 5): scéna a oddíly podle plánu, hra Dialog o radosti ryb s úplným závěrem, Spor Konfucius × Euthyfrón o otci a ovci se Změň jednu věc.
+4. Medailonky Konfucia, Čuang-c’a a Lao-c’. U Lao-c’ text řekne, že není jisté, že žil. U bubnování na mísu zazní obojí: nejdřív truchlil, potom zpíval.
+5. Hlasy: Konfucius na otázce 8 (Jak spolu máme žít?), když pro něj podklady mají případ; Čuang-c’ jen tam, kde má co říct.
+6. Okno období 1: odkaz Čínská tradice dostane adresu (teď je „připravujeme“) a zkontroluj karty lidí.
+7. Revize očima Číňana dnes, nevěřícího, šestnáctiletého studenta a studenta, kterému doma někdo ubližuje (ovce nesmí říct „o rodině se mlčí“), a oddíl Ať text nezní jako stroj ze skillu atlas-psani.
+8. Testy dotčené, snímky 390 a 1440 px ve světlém i tmavém režimu. Před commitem jednou celé npm test po částech.
+9. Do plánu dopiš Po T2 a zadání T3 (Hinduismus, medailonek Šankary a s ním medailonek Buddhy, okno středověku).
+
+Hranice: atlas o pravdivosti náboženství nerozhoduje. Podobnost s Řeky není vliv. Citáty jen z podkladů. Obrázky nestahuj, filmy ne. Commit česky do větve, do main nic neslučuj ani neposílej na GitHub. Rozhodnutí pokládej jako kartičky.
 ```

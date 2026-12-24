@@ -53,6 +53,8 @@ export interface ObdobiV {
   popis: string;
   /** období už má v atlasu lidi, dá se na něj přepnout */
   otevrene: boolean;
+  /** adresa okna Mezitím jinde na stránce období, pokud ho má (větev jinde-asie) */
+  oknoAsie?: string;
   /** ornament malého pásu pro úzký a široký segment */
   ornament: { uzky: string; siroky: string };
 }

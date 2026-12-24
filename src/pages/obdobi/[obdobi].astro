@@ -18,6 +18,7 @@ import HraStranky from '../../components/bloky/HraStranky.astro';
 import Prameny from '../../components/osobnost/Prameny.astro';
 import OknoJinde from '../../components/stranka/OknoJinde.astro';
 import { obdobiPodleId, osoba } from '../../lib/data';
+import { adresaNeboTradice } from '../../lib/stranky-osob';
 import { obdobiProRok } from '../../lib/cas-mapy';
 import { zivot, rok as fmtRok, rozpeti } from '../../lib/casy';
 import { adresyStranek, strankyAtlasu } from '../../lib/stranky-typu';
@@ -39,6 +40,7 @@ const { zaznam } = Astro.props;
 const { o, fm, adresa, udalosti, otazkyDoby, cesty, smery, lideObdobi, sProfilem, hlavni, mistaMapy, okno: oknoJinde, oddily } = await castiStrankyObdobi(zaznam);
 const { Content } = await render(zaznam);
 const Scena = oknoJinde ? (await render(oknoJinde)).Content : undefined;
+const adresaOkna = await adresaNeboTradice();
 const odkazy = await adresyStranek();
 const dalsiProfily = sProfilem.filter((l) => !l.hlavni);
 const dalsichLidi = lideObdobi.length - sProfilem.length;
@@ -99,7 +101,7 @@ const okno = rozpeti(o.okno.od, o.okno.do, o.id === 8);
     )}
 
     {oknoJinde && Scena && (
-      <OknoJinde okno={oknoJinde.data} lide={oknoJinde.data.lide.map((id) => osoba(id))} adresa={adresa}>
+      <OknoJinde okno={oknoJinde.data} lide={oknoJinde.data.lide.map((id) => osoba(id))} adresa={adresaOkna}>
         <UchytCitaty><Scena /></UchytCitaty>
       </OknoJinde>
     )}

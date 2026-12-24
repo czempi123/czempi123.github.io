@@ -613,6 +613,18 @@ prameny:
 
   # Okno do Asie (větev jinde-asie). Rozbor: docs/podklady/jinde-asie.md.
   - { id: milindovy-otazky, druh: pramen, nazev: "Milindovy otázky II, 1, 1", autor: neznámý, dilo: "Milindapañha, angl. T. W. Rhys Davids (Sacred Books of the East 35, 1890), s. 40–45", url: "https://archive.org/details/sbe35questionsofkingmilindapart1_202002", overeno: 2026-12-24, poznamka: "Četl jsem text skenu: král Milinda se ptá, kdo je Nágaséna (vlasy, kosti, vědomí, všechno dohromady?); mnich se ptá, čím král přijel, a jestli je vůz oj, náprava, kola nebo korba; král sám dojde k tomu, že „vůz“ je běžně užívané označení, když jsou části pohromadě. Milindu badatelé většinou ztotožňují s řeckým králem Menandrem I." }
+  - { id: sep-buddha, druh: encyklopedie, nazev: "Buddha", autor: "Mark Siderits", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/buddha/", overeno: 2026-12-24, poznamka: "Četl jsem text hesla (rev. 6. 3. 2023): Gautama se podle tradice dožil 80 let; dřív se kladl asi 560–480, dnes mnozí kladou smrt kolem roku 405 př. n. l.; bohatý a mocný rod Šákjů na pomezí dnešní Indie a Nepálu; buddha znamená probuzený; čtyři pravdy, ne-já." }
+  - { id: iep-buddha, druh: encyklopedie, nazev: "Buddha", autor: "Abraham Velez", dilo: Internet Encyclopedia of Philosophy, url: "https://iep.utm.edu/buddha/", overeno: 2026-12-24, poznamka: "Četl jsem text hesla: narozen v Lumbiní; hladověním si zničil zdraví a našel střední cestu; probuzení pod stromem bódhi; učení se předávalo ústně nejméně tři století; návrhy dat smrti 420 až 350 př. n. l." }
+  - { id: mn-63, druh: pramen, nazev: "Rozprava s Málunkjáputtou (Madždžhimanikája 63)", dilo: "Pálijský kánon, angl. Thanissaro Bhikkhu (1998)", url: "https://www.accesstoinsight.org/tipitaka/mn/mn.063.than.html", overeno: 2026-12-24, poznamka: "Četl jsem celý text: mnich pohrozí odchodem; otrávený šíp, přátelé přivedou lékaře; otázky na rod, jméno, výšku střelce, peří ze supa nebo páva; ať je svět věčný, nebo ne, zůstává stáří, smrt a zármutek." }
+  - { id: sn-36-6, druh: pramen, nazev: "Rozprava o šípu (Samjuttanikája 36, 6)", dilo: "Pálijský kánon, angl. Thanissaro Bhikkhu (1997) a Bhikkhu Sujato", url: "https://suttacentral.net/sn36.6", overeno: 2026-12-24, poznamka: "Četl jsem oba překlady: koho zasáhne bolest a začne naříkat a bít se v prsa, cítí dvě bolesti, tělesnou a duševní, jako zasažený dvěma šípy; poučený žák cítí jen jednu." }
+  - { id: an-3-39, druh: pramen, nazev: "Rozprava o přepychu (Anguttaranikája 3, 39)", dilo: "Pálijský kánon, angl. Thanissaro Bhikkhu (1997; tam 3, 38)", url: "https://www.accesstoinsight.org/tipitaka/an/an03/an03.038.than.html", overeno: 2026-12-24, poznamka: "Četl jsem celý text: lotosová jezírka, bílý slunečník ve dne v noci, tři paláce podle ročních dob, čtyři měsíce dešťů s hudebnicemi; kdo se odvrací od starého, zapomíná, že sám zestárne; opojení mládím vyprchalo." }
+  - { id: sn-56-11, druh: pramen, nazev: "První rozprava (Samjuttanikája 56, 11)", dilo: "Pálijský kánon, angl. Thanissaro Bhikkhu (1993) a Bhikkhu Sujato", url: "https://suttacentral.net/sn56.11", overeno: 2026-12-24, poznamka: "Četl jsem celý text: pět mnichů v háji u Váránasí; dvě krajnosti a střední cesta; čtyři pravdy; osmidílná stezka; „toto je poslední zrození“." }
+  - { id: sn-22-59, druh: pramen, nazev: "Rozprava o ne-já (Samjuttanikája 22, 59)", dilo: "Pálijský kánon, angl. Bhikkhu Sujato", url: "https://suttacentral.net/sn22.59", overeno: 2026-12-24, poznamka: "Četl jsem text: táž pětice u Váránasí; kdyby tělo (cítění, vnímání, vůle, vědomí) bylo já, dalo by se mu poručit, ať je takové, nebo jiné." }
+  - { id: visuddhimagga-xvi, druh: pramen, nazev: "Cesta očištění XVI, 87", autor: "Buddhaghósa", dilo: "Visuddhimagga, angl. Bhikkhu Ñāṇamoli", url: "https://www.accesstoinsight.org/lib/authors/nanamoli/PathofPurification2011.pdf", overeno: 2026-12-24, poznamka: "Četl jsem s. 528: utrpení je jako nemoc, jeho vznik jako příčina nemoci, zánik jako vyléčení a cesta jako lék. Přirovnání je od pozdějšího vykladače, ne z první rozpravy." }
+  - { id: asokuv-edikt-xiii, druh: pramen, nazev: "XIII. skalní edikt krále Ašóky", autor: "Ašóka", dilo: "The Edicts of King Asoka, angl. Ven. S. Dhammika (1993)", url: "https://www.accesstoinsight.org/lib/authors/dhammika/wheel386.html", overeno: 2026-12-24, poznamka: "Četl jsem celý edikt a úvod: Kalinga osm let po korunovaci (262 př. n. l.), 150 000 odvlečených, 100 000 zabitých; lítost; hrozba lesním lidem; pět řeckých králů: Antiochos, Ptolemaios, Antigonos, Magas, Alexandros; prosba k synům a pravnukům. Zemřel 232." }
+  - { id: sep-chan, druh: encyklopedie, nazev: "Chan Buddhism", autor: "Peter Hershock", dilo: Stanford Encyclopedia of Philosophy, url: "https://plato.stanford.edu/entries/buddhism-chan/", overeno: 2026-12-24, poznamka: "Buddhismus přišel do Číny ke konci dynastie Chan (206 př. n. l. – 220 n. l.) spolu s rostoucím obchodem napříč Eurasií." }
+  - { id: pew-buddhiste-2025, druh: data, nazev: "How the Global Buddhist Population Changed From 2010 to 2020", dilo: "Pew Research Center, 9. 6. 2025", url: "https://www.pewresearch.org/religion/2025/06/09/buddhist-population-change/", overeno: 2026-12-24, poznamka: "324 milionů v roce 2020, něco přes 4 % lidí; nejvíc v Thajsku (68 milionů, 94 % obyvatel); v Indii asi 10 milionů, méně než 1 %." }
+  - { id: hovory-10-17, druh: pramen, nazev: "Hovory X, 17", autor: "Konfucius a jeho žáci", dilo: "Lun-jü, čínsky zh.wikisource, angl. J. Legge (Gutenberg 3330; tam X, 12)", url: "https://www.gutenberg.org/ebooks/3330", overeno: 2026-12-24, poznamka: "Shořela stáj; Mistr se vrátil od dvora a zeptal se, jestli se stalo něco lidem. Na koně se nezeptal." }
 
 citaty:
   - id: obrana-38a
@@ -6569,6 +6581,48 @@ citaty:
       druh: vlastni
       podle: "řecký text a anglický překlad R. D. Hickse; Tímónův spis O smyslech"
     zdroj: dl-ix-62
+
+  # Okno do Asie (větev jinde-asie, T1). Rozbor a převody: docs/podklady/jinde-asie.md › Citáty.
+  - id: sn-36-6-sipy
+    osoba: buddha
+    autor: Buddha
+    dilo: Samjuttanikája
+    misto: "36, 6"
+    cesky: "Je to, jako když člověka zasáhne šíp a hned po něm druhý. Cítí bolest obou."
+    preklad:
+      druh: vlastni
+      podle: "anglické překlady Thanissara („Just as if they were to shoot a man with an arrow and, right afterward, were to shoot him with another one, so that he would feel the pains of two arrows“) a Sujata"
+    zdroj: sn-36-6
+  - id: sn-22-59-telo
+    osoba: buddha
+    autor: Buddha
+    dilo: Samjuttanikája
+    misto: "22, 59"
+    cesky: "Tělo není já. Kdyby tělo bylo já, dalo by se mu poručit: ať je moje tělo takové, ať takové není."
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad Bhikkhu Sujata („form is not-self. For if form were self … you could compel form: May my form be like this! May it not be like that!“); zkráceno o zmínku, že tělo vede k trápení"
+    zdroj: sn-22-59
+  - id: mn-63-sip
+    tradice: buddhismus
+    autor: Raněný v Buddhově podobenství
+    dilo: Madždžhimanikája
+    misto: "63"
+    cesky: "Nenechám si ten šíp vytáhnout, dokud se nedozvím jméno a rod toho, kdo mě zranil."
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad Thanissara („I won't have this arrow removed until I know the given name & clan name of the man who wounded me“)"
+    zdroj: mn-63
+  - id: asoka-litost
+    bezOsoby: true
+    autor: Ašóka
+    dilo: XIII. skalní edikt
+    misto: "(nápis v Indii, po roce 262 př. n. l.)"
+    cesky: "Teď Milovaného bohy hluboce mrzí, že Kalingu dobyl."
+    preklad:
+      druh: vlastni
+      podle: "anglický překlad S. Dhammiky („Now Beloved-of-the-Gods feels deep remorse for having conquered the Kalingas“); Milovaný bohy je králův titul"
+    zdroj: asokuv-edikt-xiii
 
 obrazky:
   # Medailonky středověku, krok D (22. 12. 2026): autor schválil právě tenhle jeden obrázek (Co rozhodnout, bod 2). Licence

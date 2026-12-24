@@ -16,6 +16,20 @@ export async function adresaStranekOsob(): Promise<(osoba: string) => string | u
 }
 
 /**
+ * Adresa člověka v okně Mezitím jinde a u hlasu velké otázky (větev jinde-asie): vlastní stránka, a dokud ji nemá, stránka jeho náboženství
+ * (Buddha → /nabozenstvi/buddhismus/). Jinde v atlasu zůstává člověk bez stránky bez odkazu.
+ */
+export async function adresaNeboTradice(): Promise<(osoba: string) => string | undefined> {
+  const adresa = await adresaStranekOsob();
+  const tradice = new Set((await getCollection('nabozenstvi')).map((t) => t.id));
+  return (id) => {
+    const viry = data.lide.find((o) => o.id === id)?.nabozenstvi ?? [];
+    const vira = viry.find((n) => tradice.has(n));
+    return adresa(id) ?? (vira ? `/nabozenstvi/${vira}/` : undefined);
+  };
+}
+
+/**
  * Druhý člověk bloku Kdo žil dřív? na medailonku: osoba s profilem nebo portrétem bez vztahu s osobou stránky,
  * jejíž život se s ní nepřekrývá, nejbližší podle poloviny života, každá nejvýš na třech medailoncích
  * (druziKdoZilDriv, přidělení v pořadí lide.yaml). Stránka medailonku i katalog hodin berou dvojici odsud.

@@ -1,0 +1,53 @@
+# Roztřiď · stránka Buddhismus (/nabozenstvi/buddhismus/), oddíl Dva šípy.
+# Podklad: docs/podklady/jinde-asie.md, příběh 2 (SN 36, 6): první šíp je bolest, druhý to, co k ní člověk přidá.
+# Karta „ponižuje“ hlídá studenta, kterému někdo ubližuje: šípy tu střílí někdo jiný, vazba posílá k dospělému a nikde
+# neradí vydržet. Smrt blízkého na kartách schválně není.
+druh: roztrid
+obdobi: 1
+nadtitulek: Dva šípy
+otazka: Je to první, nebo druhý šíp?
+kose:
+  - id: prvni
+    nazev: První šíp
+    popis: Co se stalo a bolí to.
+  - id: druhy
+    nazev: Druhý šíp
+    popis: Co k tomu přidávám já.
+karty:
+  - id: petka
+    text: Z písemky mám pětku.
+    kdyz:
+      prvni: Známka stojí na papíře, ať si o ní myslíš cokoli. Mrzí tě ale ta pětka, nebo to, co z ní vyvozuješ?
+      druhy: Pětku ti dal někdo jiný a je na papíře. Co sis k ní za těch pár minut stihl říct ty?
+  - id: nemam
+    text: Na školu prostě nemám.
+    kdyz:
+      prvni: Tahle věta bolí snad víc než známka. V písemce ale nestojí. Kdo ji napsal?
+      druhy: Jedna písemka tohle neví. Jak by zněla věta, která řekne jen to, co se opravdu stalo?
+  - id: neodepsala
+    text: Kamarádka mi dva dny neodepsala.
+    kdyz:
+      prvni: Dva dny ticha se stalo a mrzet to smí. Víš už taky, proč mlčí?
+      druhy: Ticho sis nevymyslel, telefon opravdu mlčí. Co z toho, co tě trápí, v telefonu není?
+  - id: schvalne
+    text: Určitě mi neodepisuje schválně.
+    kdyz:
+      prvni: Kdyby to bylo schválně, bolelo by to právem. Zatím to ale nevíš. Jak by se to dalo zjistit?
+      druhy: Domněnka umí bolet dřív, než se potvrdí. A co když se potvrdí? Přesune se karta do prvního koše?
+  - id: hadka
+    text: V noci si tu hádku přehrávám pořád dokola.
+    kdyz:
+      prvni: Hádka proběhla jednou. V noci už v pokoji nikdo další není. Kolikrát tě od té doby zasáhla?
+      druhy: Hádka skončila odpoledne a střílí se dál. Jenže přestat na povel jde těžko. Co ti pomáhá, aby to utichlo?
+  - id: ponizuje
+    text: Někdo mě ve třídě pořád ponižuje.
+    kdyz:
+      prvni: Tady střílí někdo jiný, a ne jednou. Ten šíp není tvoje chyba a nemáš ho snášet potichu. Komu z dospělých, kterým věříš, to řekneš?
+      druhy: Tohle k bolesti nepřidáváš ty. Střílí někdo jiný a zastavit se má on. Komu z dospělých, kterým věříš, to řekneš?
+srovnani:
+  nadpis: Kde je hranice
+  text: |-
+    Buddha neříká, že první šíp nebolí. Moudrého podle něj zasáhne taky, jen na něj nenaváže druhý.
+
+    U některých karet se hranice hledá těžko. Že kamarádka neodepsala, víš. Proč neodepsala, si domýšlíš, a možná máš pravdu. A když po tobě někdo střílí znovu a znovu, první věc je dostat se z dostřelu. Druhý šíp počká.
+zdroje: [sn-36-6]

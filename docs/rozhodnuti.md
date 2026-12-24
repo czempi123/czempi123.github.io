@@ -16,6 +16,14 @@ Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `
 | Skoky po desetiletích zmizely; při omezeném pohybu student obrací scény | Deset let dělají šipky u roku a scéna řekne víc než prázdné desetiletí |
 | Na mapě je u hlavní postavy napřed velké jméno a plné pole, ostatní místa mají jen tón doby | Tučné jméno autorovi nestačilo; na telefonu jména nebyla vůbec |
 
+## 24. 12. 2026: Koho z Asie atlas přidá a koho mají studenti znát (jinde-asie, T1)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Do dat smí Buddha, Čuang-c’ i Lao-c’; Lao-c’ jen s tradičním datem a text řekne, že není jisté, že žil | Volba autora na kartičce |
+| Velkou kartu v oknech (`okno: hlavni`) mají jen Buddha a Konfucius, ostatní jsou Další lidé | Volba autora na kartičce; studenti mají poznat, koho opravdu znát |
+| Kdo nemá vlastní stránku, vede v okně a u hlasu velké otázky na stránku svého náboženství | Buddha dostane medailonek až se vztahem k Šankarovi (T3), do té doby by karta nikam nevedla |
+
 ## 24. 12. 2026: Achilles, ne Achilleus (antika-dluh, R1)
 
 | Rozhodnutí | Důvod |

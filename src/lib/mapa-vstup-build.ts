@@ -4,10 +4,11 @@ import { nezlomitelne } from './sazba.js';
 import { rozpeti, zivot } from './casy';
 import { ornamenty } from './ornamenty.js';
 import { zijeVRoce } from './cas-mapy';
+import { ODDILY_OBDOBI } from './stranky';
 import type { VstupMapy } from './mapa-vstup';
 
-/** `adresa`: adresa stránky osoby (adresaOsoby v src/lib/adresa-osoby.ts); Hipparchia tak vede na společný profil. */
-export function vstupMapy(adresa: (osoba: string) => string | undefined): VstupMapy {
+/** `okna`: slugy období, která mají okno Mezitím jinde (src/content/okna). `adresa`: adresa stránky osoby (adresaOsoby v src/lib/adresa-osoby.ts); Hipparchia tak vede na společný profil. */
+export function vstupMapy(adresa: (osoba: string) => string | undefined, okna: readonly string[] = []): VstupMapy {
   const lide = data.lide.map((o) => ({
     id: o.id,
     jmeno: o.jmeno,
@@ -36,6 +37,7 @@ export function vstupMapy(adresa: (osoba: string) => string | undefined): VstupM
     oknoText: rozpeti(o.okno.od, o.okno.do, o.id === 8),
     popis: o.mapa.popis,
     otevrene: obdobiSLidmi.has(o.id),
+    oknoAsie: okna.includes(o.slug) ? `/obdobi/${o.slug}/#${ODDILY_OBDOBI.find((x) => x.klic === 'jinde')!.kotva}` : undefined,
     ornament: { uzky: ornamenty.mini(o.id - 1, 60), siroky: ornamenty.mini(o.id - 1, 180) },
   }));
   const otevrena = obdobi.filter((o) => o.otevrene);

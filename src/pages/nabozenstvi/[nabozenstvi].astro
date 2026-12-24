@@ -18,7 +18,7 @@ const { zaznam } = Astro.props;
 const fm = zaznam.data;
 const id = zaznam.id;
 const { Content } = await render(zaznam);
-const prameny = await pramenyZTextu(zaznam.body, { prameny: fm.mista.map((m) => m.zdroj) });
+const prameny = await pramenyZTextu(zaznam.body, { prameny: [...fm.mista.map((m) => m.zdroj), ...(fm.zdroje ?? [])] });
 const stranka = `/nabozenstvi/${id}/`;
 ---
 <Zakladni obdobi={fm.obdobi[0]}

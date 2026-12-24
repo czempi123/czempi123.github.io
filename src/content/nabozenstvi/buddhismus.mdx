@@ -1,0 +1,125 @@
+---
+nazev: Buddhismus
+poradi: 4
+obdobi: [1, 2]
+# Podklad: docs/podklady/jinde-asie.md (okno do Asie, T1): scéna tří paláců (AN 3, 39), Dva šípy (SN 36, 6), Čtyři pravdy
+# (SN 56, 11; lékař až Visuddhimagga XVI, 87, proto „pozdější buddhisté“), Kdo je Nágaséna? (Milindovy otázky II, 1, 1;
+# SN 22, 59), Král, který litoval (Ašókův XIII. skalní edikt), Kudy se to šířilo (SEP Chan, Pew 2025). Oddíl Čtení očima
+# věřícího a nevěřícího: zrození jen „podle buddhistů“, text nekončí u utrpení. Stoikové jsou podobná myšlenka, ne vliv.
+# Pole `tradice` záměrně chybí: `indicka` by sem přivedla i Šankaru. Proč buddhismus z Indie skoro zmizel, ověřené není.
+perex: Bolest a to, co k ní přidáš sám, jsou podle Buddhy dvě různé věci. Zkusíš si je od sebe oddělit, rozebereš jeden královský vůz a zjistíš, proč se po něm někdo ptá, kdo vlastně jsi.
+mista:
+  - { misto: lumbini, role: vznik, zdroj: iep-buddha }
+  - { misto: sarnath, role: vznik, zdroj: sn-56-11 }
+  - { misto: pataliputra, role: centrum, zdroj: asokuv-edikt-xiii }
+zdroje: [sep-buddha, an-3-39, visuddhimagga-xvi, epiktetos-rukojet, milindovy-otazky, sep-chan, pew-buddhiste-2025]
+---
+import { Pribeh, Roztrid, RozeberVuz } from '../../components/bloky';
+import Oddil from '../../components/stranka/Oddil.astro';
+import MistaTradice from '../../components/stranka/MistaTradice.astro';
+import LideTradice from '../../components/stranka/LideTradice.astro';
+import Citat from '../../components/ui/Citat.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+
+<Pribeh id="tri-palace" obdobi={1} nadtitulek="Severní Indie, 5. století př. n. l." titulek="Muž, který měl *tři paláce*" popisek="Lumbiní v dnešním Nepálu. Tady se podle tradice Buddha narodil.">
+
+Vypráví se o synovi z mocného rodu, který měl tři paláce, na každou roční dobu jeden. Otec mu dal vykopat jezírka: v jednom kvetly lotosy červené, v druhém bílé, ve třetím modré. Ve dne v noci nad ním drželi bílý slunečník, aby na něj nepadl prach ani rosa. Když přišly deště, čtyři měsíce nevyšel ven a poslouchal hudebnice.
+
+Pak si všiml jedné věci. Lidé se od starého člověka odvracejí s odporem a zapomínají přitom, že sami zestárnou. Já přece zestárnu taky, řekl si. Onemocním a umřu. V tu chvíli z něj vyprchalo opojení mládím.
+
+</Pribeh>
+
+<div class="uvod ctenarsky">
+
+Odešel z domu a hledal, co se s tím dá dělat. Hladověl tak dlouho, až si zničil zdraví. Přepych nepomohl a hlad taky ne.
+
+Potom prý pod jedním stromem pochopil, odkud se trápení bere. Jmenoval se Gautama. Žáci mu začali říkat Buddha, a to není jméno, ale titul: Probuzený. Co viděl, když se probudil?
+
+</div>
+
+<Oddil kotva="dva-sipy" nazev="Dva šípy">
+
+Představ si, že se v pondělí dozvíš o oslavě, na kterou tě nikdo nepozval. To bolí. Večer ležíš v posteli a napadá tě, že tě vlastně nikdo nemá rád, že to tak bylo vždycky a že to tak už zůstane. To bolí taky. Je to ale pořád tatáž bolest?
+
+V jedné z nejstarších buddhistických sbírek se Buddha ptá mnichů, čím se liší moudrý člověk od ostatních, když bolest cítí oba. O tom, kdo v bolesti začne naříkat a bít se v prsa, říká:
+
+<Citat id="sn-36-6-sipy" />
+
+První šíp zasáhne tělo, druhý mysl. Moudrého podle Buddhy zasáhne jen ten první.
+
+<Roztrid id="buddhismus-dva-sipy" />
+
+Asi o pět set let později učil v Římské říši bývalý otrok [Epiktétos](/osobnost/epiktetos/), že lidi neznepokojují věci, ale jejich soudy o věcech. Buddha i Epiktétos hledají místo, kde se dá s trápením něco dělat, a oba ho našli v tom, co k události přidáváme my. Epiktétos radí ten soud prověřit. Buddha se ptá ještě dál: kdo to vlastně soudí?
+
+</Oddil>
+
+<Oddil kotva="ctyri-pravdy" nazev="Čtyři pravdy jako u lékaře">
+
+S první řečí šel Buddha podle tradice za pěti muži, se kterými předtím hladověl. Našel je v háji, kterému se dnes říká Sárnáth. Pověděl jim čtyři věci a pozdější buddhisté je přirovnali k tomu, jak postupuje lékař.
+
+Nejdřív nemoc. Člověk stárne, přichází o to, co má rád, a nedostává, co chce. Buddha tím neříká, že každá chvíle bolí. Říká, že nic, čeho se držíš, nevydrží.
+
+Potom příčina: touha, která chce pořád další a chce, aby to zůstalo. Třetí věc je dobrá zpráva. Ta nemoc se dá vyléčit, a když taková touha zmizí, skončí i trápení. Buddhisté tomu konci říkají nirvána.
+
+Lék je cesta o osmi částech. Patří k ní, jak mluvíš, co děláš, čím se živíš i jak cvičíš pozornost. Vede prostředkem mezi přepychem a hladověním, protože obojí už Buddha vyzkoušel.
+
+Podle buddhistů přitom nejde o jediný život. Kdo se nevyléčí, rodí se znovu a s ním i trápení; kdo dojde na konec cesty, z koloběhu vystoupí. Které z těch čtyř věcí platí i pro toho, kdo v další zrození nevěří?
+
+</Oddil>
+
+<Oddil kotva="nagasena" nazev="Kdo je Nágaséna?">
+
+Kolem roku 150 př. n. l. vládl na severozápadě Indie řecký král, kterému Indové říkali Milinda. V knize Milindovy otázky přijede za mnichem Nágasénou a chce vědět, kdo to je.
+
+Jsou Nágaséna tvoje vlasy? Kosti? Tvoje vědomí? Všechno dohromady? Mnich pokaždé řekne ne. Král z toho usoudí, že žádný Nágaséna není a že mu mnich lže.
+
+Nágaséna se zeptá, jestli král přišel pěšky. Ne, přijel vozem. A co je ten vůz?
+
+<RozeberVuz id="rozeber-vuz" obdobi={1} />
+
+Král u každé části řekl ne, stejně jako předtím mnich u sebe. Pět set Řeků z králova doprovodu mnichovi zatleskalo. Teď se z toho, králi, dostaň, volali. Král se zamyslel a uznal, že „vůz“ je jméno, na kterém se lidé pro ty části dohodli.
+
+Buddha sám to zkoušel jinak. Co jsem opravdu já, tomu bych přece mohl poručit. Jak dopadne tělo?
+
+<Citat id="sn-22-59-telo" />
+
+Stejně se ptá na city, na vnímání i na vědomí. Zkus si poručit, ať tě přestane mrzet, co tě mrzí. Komu tedy ten druhý šíp vlastně patří?
+
+Námitka je nasnadě. Když ve mně není nic, co trvá, kdo splní, co jsem včera slíbil? A kdo ponese vinu za to, co jsem udělal loni? U vozu králi společné jméno stačilo. Stačí i u člověka?
+
+</Oddil>
+
+<Oddil kotva="asoka" nazev="Král, který litoval">
+
+Kolem roku 260 př. n. l. dobyl indický král Ašóka zemi jménem Kalinga. Sto tisíc lidí padlo, sto padesát tisíc jich odvlekl. Ta čísla známe od něj. Dal je vytesat do skály a k nim větu, jakou od vítěze čeká málokdo. Milovaný bohy je v ní on sám, byl to jeho titul:
+
+<Citat id="asoka-litost" />
+
+Trápí ho prý i ti, kterým se nic nestalo, ale viděli trpět své přátele. Hlásí se k Buddhovu učení a prosí syny a pravnuky, ať už nic nedobývají.
+
+V témže nápise stojí ještě jedna věc. Lesním lidem ze své říše vzkazuje, že přes všechnu lítost má pořád moc je potrestat. A o tom, že by Kalingu vrátil, nápis mlčí. Je to opravdová lítost? Co by musel udělat, aby jeho lítosti uvěřili lidé z Kalingy?
+
+</Oddil>
+
+<Oddil kotva="sireni" nazev="Kudy se to šířilo">
+
+Buddha nenapsal nic, stejně jako [Sókratés](/osobnost/sokrates/). Žáci si jeho řeči předávali zpaměti nejméně tři sta let, než je zapsali.
+
+Ašóka posílal se svým učením posly daleko za hranice říše. V nápise vyjmenoval pět řeckých králů, ke kterým se prý dostalo. Do Číny přišel buddhismus s obchodem v prvních stoletích našeho letopočtu.
+
+Dnes se k němu hlásí asi čtyři lidé ze sta. Nejvíc jich žije v Thajsku. V Indii, kde Buddha chodil od města k městu, je to méně než jeden člověk ze sta.
+
+Slyšíš ho možná i tam, kde o něm nikdo nemluví: v aplikaci, která tě učí sledovat vlastní dech. Zůstane z léku něco, když se z cesty o osmi částech vezme jen jedna?
+
+</Oddil>
+
+<LideTradice tradice={props.tradice} />
+
+<MistaTradice tradice={props.tradice} />
+
+<KamDal odkazy={[
+  { href: '/otazka/kdo-vlastne-jsem/', nadtitulek: 'Velká otázka 5', text: 'Kdo vlastně jsem?' },
+  { href: '/cesta/jsem-porad-tentyz-kdyz-se-menim/', nadtitulek: 'Cesta', text: 'Jsem pořád tentýž, když se měním?' },
+  { href: '/smer/stoicismus/', nadtitulek: 'Směr', text: 'Stoicismus' },
+  { href: '/nabozenstvi/', nadtitulek: 'Náboženství světa', text: 'Co je náboženství?' },
+]} />

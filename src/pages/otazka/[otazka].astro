@@ -15,7 +15,7 @@ import KamDal from '../../components/osobnost/KamDal.astro';
 import HraStranky from '../../components/bloky/HraStranky.astro';
 import { osoba as najdiOsobu, osoby, citatyPodleId, pramenyPodleId } from '../../lib/data';
 import { maStranku, seradHlasy, chybyHlasu, chybyJenHlasy, chybyMoznosti, klicOtazky } from '../../lib/otazky';
-import { adresaStranekOsob } from '../../lib/stranky-osob';
+import { adresaStranekOsob, adresaNeboTradice } from '../../lib/stranky-osob';
 import { KLIC_DENIKU, KLIC_PROMITANI } from '../../lib/denik';
 
 export async function getStaticPaths() {
@@ -27,6 +27,7 @@ const { zaznam } = Astro.props;
 const slug = zaznam.id;
 const o = zaznam.data;
 const adresaProfilu = await adresaStranekOsob();
+const adresaHlasu = await adresaNeboTradice();
 // Stránka jen s hlasy (jenHlasy) i stránka s možnostmi úvodního případu se kontrolují při sestavení (src/lib/otazky.ts).
 const chyby = [
   ...chybyHlasu(slug, o.hlasy, osoby, citatyPodleId, pramenyPodleId),
@@ -94,7 +95,7 @@ const klic = klicOtazky(slug);
       <section class="ctenarsky oddil" aria-labelledby={`${slug}-proc-nadpis`}>
         <h2 class="t-h2 oddil__nadpis" id={`${slug}-proc-nadpis`}>Proč to tak <em>viděli</em></h2>
         <OsaHlasu slug={slug} hlasy={hlasy} />
-        <HlasyOsa hlasy={hlasy} adresa={adresaProfilu} />
+        <HlasyOsa hlasy={hlasy} adresa={adresaHlasu} />
       </section>
 
       {o.hra && <HraStranky id={o.hra} />}

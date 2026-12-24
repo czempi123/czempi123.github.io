@@ -106,6 +106,8 @@ Všechny převody jsou vlastní. U čínských textů podle originálu, u indick
 | 8 | „Nejsi ryba. Odkud víš, že mají ryby radost?“ — „Nejsi já. Odkud víš, že to nevím?“ | Čuang-c’ 17 | Chuej-c’ a Čuang-c’ | úplné znění včetně závěru je v prameni; závěr nevynechat |
 | 9 | „Z hlíny se hněte nádoba, ale k užitku je to prázdné v ní.“ | Tao te ťing 11 | kniha | 埏埴以為器，當其無，有器之用。 |
 | 10 | „Podej mi tu sůl, kterou jsi večer vsypal do vody.“ | Čhándógja VI, 13 | otec | závěr „to jsi ty“ (tat tvam asi) |
+| 12 | „Tělo není já. Kdyby tělo bylo já, dalo by se mu poručit: ať je moje tělo takové, ať takové není.“ | Samjuttanikája 22, 59 | Buddha v podání sbírky | T1; podle Sujata, zkráceno o větu, že tělo vede k trápení. Řečeno pěti mnichům u Váránasí. V atlase `sn-22-59-telo` |
+| 13 | „Teď Milovaného bohy hluboce mrzí, že Kalingu dobyl.“ | XIII. skalní edikt | Ašóka | T1; podle Dhammiky. Milovaný bohy je králův titul, uvozovka to řekne. V atlase `asoka-litost` |
 | 11 | „Kdo to opravdu ví? Kdo tu může říct, odkud se to všechno vzalo?“ | Rgvéd X, 129 | básník | bohové jsou „mladší než tenhle svět“; poslední verš: „ví to, a možná ani on ne“. K otázce 9 |
 
 ## Podvržené a zkreslené
@@ -176,6 +178,17 @@ Všechny převody jsou vlastní. U čínských textů podle originálu, u indick
 
 Zou a Lu už v `mista.yaml` jsou. Konfucius dostane medailonek, jakmile bude mít první vztah: k Čuang-c’ovi, nebo tradovaně k Lao-c’ovi (`znali-se`, `tradovany: true`, SEP Laozi 1).
 
+## Doplněno v kroku T1 (24. 12. 2026)
+
+Přečteno znovu v plném znění: MN 63, SN 36.6, AN 3.38/3.39, SN 56.11, SN 22.59, Milindovy otázky II, 1, 1 a XIII. skalní edikt.
+
+- **Lékař a čtyři pravdy.** První rozprava (SN 56, 11) lékaře nezná. Přirovnání má Buddhaghósa, Visuddhimagga XVI, 87 (Ñāṇamoli 2011, s. 528): utrpení je jako nemoc, jeho vznik jako příčina, zánik jako vyléčení, cesta jako lék. Text proto říká „pozdější buddhisté“.
+- **Tři paláce** (AN 3, 39): lotosová jezírka červená, bílá a modrá, bílý slunečník ve dne v noci, čtyři měsíce dešťů s hudebnicemi. O odchodu z domu tahle rozprava nemluví, ten je ze SEP a IEP.
+- **Peří na šípu** (MN 63): sup, volavka, jestřáb, páv, čáp. V textu jen sup a páv.
+- **Potlesk** (Milindovy otázky II, 1, 1): pět set Řeků zatleská mnichovi a vyzve krále, ať se z toho dostane, jestli umí. Teprve potom král najde odpověď.
+- **Ašóka** v ediktu lituje, a přitom lesním lidem připomíná, že má moc je potrestat. Že by Kalingu vrátil, v nápise není.
+- **Rozšíření** (Pew 2025): 324 milionů v roce 2020, něco přes čtyři ze sta; Thajsko 68 milionů, Indie pod jedno procento. Proč buddhismus z Indie skoro zmizel, ověřené není a text to neříká.
+
 ## Rozpory a rozhodnutí
 
 - **Buddhova data.** Beru novější dataci podle SEP (smrt kolem 405) a v textu jen „v 5. století př. n. l.“. Architektura ho řadila k Parmenidovi, vychází ale vedle Sókrata. Věta na stránce období 1 („v téže době“) platí dál.
@@ -197,6 +210,6 @@ Zou a Lu už v `mista.yaml` jsou. Konfucius dostane medailonek, jakmile bude mí
 
 ## Otevřené otázky
 
-1. Koho přidat do dat (Buddha, Čuang-c’, Lao-c’)?
-2. Koho z okna mají studenti opravdu znát?
+1. Rozhodnuto 24. 12. 2026: Buddha, Čuang-c’ i Lao-c’. U Lao-c’ zbývá ověřit tradiční datum a místo (T2).
+2. Rozhodnuto 24. 12. 2026: Buddhu a Konfucia.
 3. Před texty dohledat: české překlady, Britannicu ve vestavěném prohlížeči (šíření buddhismu, Ašóka), Šankarův komentář k Taittiríjópanišadě. Poloha Ságaly a Mengu je vyřešená (K1).

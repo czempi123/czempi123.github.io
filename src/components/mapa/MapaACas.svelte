@@ -173,6 +173,13 @@
   let naMape = $derived(podklad ? zijici.filter((o) => o.tradice === 'zapadni' || naPodkladu(podklad!, o)) : zijici.filter((o) => o.tradice === 'zapadni'));
   let mezitim = $derived(zijici.filter((o) => ukazat(o) && o.tradice !== 'zapadni' && !naMape.includes(o)));
   const KDE_JINDE: Record<string, string> = { cinska: 'v Číně', indicka: 'v Indii', islamska: 'v islámském světě', africka: 'v Africe' };
+  // Lidé z víc zemí Asie v jedné kartě (Konfucius a Buddha) mají společný nadpis.
+  let kdeJinde = $derived.by(() => {
+    const kde = new Set(mezitim.map((o) => o.tradice as string));
+    if (kde.size === 1) return KDE_JINDE[mezitim[0].tradice] ?? 'jinde';
+    return [...kde].every((t) => t === 'cinska' || t === 'indicka') ? 'v Asii' : 'jinde';
+  });
+  let oknoAsie = $derived(mezitim.some((o) => o.tradice === 'cinska' || o.tradice === 'indicka') ? vstup.obdobi.find((o) => o.id === obdobi)?.oknoAsie : undefined);
 
   // ── Podklad mapy ───────────────────────────────────────────────────────────
   const podklady = new Map<string, Promise<PodkladObdobi>>();
@@ -648,7 +655,7 @@
     />
     {#if mezitim.length && !(telefon && (karta || reka || vypravi))}
       <aside class="mezitim" data-prekazka style:right="{zakryto.vpravo + (telefon ? 10 : 18)}px" style:bottom="{zakryto.dole + (telefon ? 54 : 62)}px" aria-label="Mezitím jinde">
-        <p class="mezitim__nadpis">Mezitím {KDE_JINDE[mezitim[0].tradice] ?? 'jinde'}</p>
+        <p class="mezitim__nadpis">Mezitím {kdeJinde}</p>
         <ul>
           {#each mezitim as o (o.id)}
             <li class="obdobi-{o.obdobi}">
@@ -659,6 +666,7 @@
             </li>
           {/each}
         </ul>
+        {#if oknoAsie}<a class="mezitim__okno" href={oknoAsie}>Co se tam dělo</a>{/if}
       </aside>
     {/if}
   </div>
@@ -890,6 +898,8 @@
   .mezitim button { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 2px 0; border: 0; background: none; color: var(--ink); text-align: left; font-size: var(--fs-drobny); line-height: 1.25; cursor: pointer; }
   .mezitim button[aria-pressed='true'] strong { text-decoration: underline; text-decoration-color: var(--p); text-decoration-thickness: 2px; }
   .mezitim small { display: block; font-size: var(--fs-popisek); color: var(--ink-3); }
+  .mezitim__okno { display: flex; align-items: center; min-height: 36px; color: var(--ink); font-size: var(--fs-drobny); font-weight: 600; text-decoration: underline; text-decoration-color: var(--tuzka); text-underline-offset: 0.15em; }
+  .mezitim__okno:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   @media (hover: hover) { .mezitim button:hover strong { text-decoration: underline; } }
 
   /* Výprava: lístek v papíru doby vlevo nahoře na mapě; sbalená je jen otázka. */

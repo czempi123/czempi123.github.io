@@ -67,3 +67,11 @@ Schváleno autorem 18. 12. 2026. K3 (22. 12. 2026) dokreslil ikony `pulpit`, `bo
 - **Abelárd: proč ne svitek.** Svitek má Isokratés; dvě knihy proti sobě nesou Abelárdovu metodu a ve společném portrétu se nepletou s Héloïsiným dopisem.
 - **Héloïsa: dopis, ne pero.** Ikona pera už v atlasu je, ale mohla by patřit komukoli, kdo psal; dopis říká, v jaké formě promluvila. Ve společném portrétu jsou kapitoly dopisy, takže atribut sedí s formou stránky.
 
+
+## Okno do Asie (jinde-asie, T1, 24. 12. 2026)
+
+| Osoba | Atribut | Proč | Pramen | Ikona |
+| --- | --- | --- | --- | --- |
+| Buddha | dva šípy | Bolest přirovnal k prvnímu šípu a naříkání nad ní k druhému. | Samjuttanikája 36, 6 (`sn-36-6`) | `arrows` (nová) |
+
+- **Buddha: proč ne kolo ani lotos.** Kolo nese v atlasu Boëthius (Štěstěna) a lotos by patřil celé tradici. Dva šípy říkají přímo jeho myšlenku. Autor to vidí ve zprávě kroku T1 a může změnit.

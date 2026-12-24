@@ -5,8 +5,8 @@ import { test, expect, type Page, type Locator } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const STRANKY = [
-  { adresa: '/obdobi/pocatky-a-klasicke-recko/', h1: 'Počátky a klasické Řecko.', oddily: ['Co se dělo', 'Otázky doby', 'Lidé a směry', 'Cesty', 'Na mapě'] },
-  { adresa: '/obdobi/helenismus-a-rim/', h1: 'Helenismus a Řím.', oddily: ['Co se dělo', 'Otázky doby', 'Lidé a směry', 'Cesty', 'Na mapě'] },
+  { adresa: '/obdobi/pocatky-a-klasicke-recko/', h1: 'Počátky a klasické Řecko.', oddily: ['Co se dělo', 'Mezitím jinde', 'Otázky doby', 'Lidé a směry', 'Cesty', 'Na mapě'] },
+  { adresa: '/obdobi/helenismus-a-rim/', h1: 'Helenismus a Řím.', oddily: ['Co se dělo', 'Mezitím jinde', 'Otázky doby', 'Lidé a směry', 'Cesty', 'Na mapě'] },
   // Celek 11, K2: Středověk zatím bez lidí a cest (Augustin přibude v P7, cesta 10 v P8); oddíly doplní P8.
   { adresa: '/obdobi/stredovek/', h1: 'Středověk.', oddily: ['Co se dělo', 'Otázky doby'] },
   { adresa: '/smer/stoicismus/', h1: 'Stoicismus.', oddily: ['Ztroskotání a knihkupectví', 'Tři myšlenky', 'Kdo u koho se učil', 'S kým se přeli'] },
@@ -26,6 +26,9 @@ const STRANKY = [
   // Celek 14, P6N: islám ze šablony tradice (scéna v jeskyni Hirá, Volba, pět oddílů, mapka Mekka a Medína);
   // Lidé v atlasu přibudou s P7a (pole `nabozenstvi` u Avicenny, Averroa, al-Ghazálího a al-Fárábího).
   { adresa: '/nabozenstvi/islam/', h1: 'Islám.', oddily: ['Korán: přednes', 'Odchod do Medíny', 'Pět pilířů', 'Kdo po prorokovi?', 'Víra a filozofie', 'Kde a kdy'] },
+  // Jinde-asie, T1: buddhismus (scéna tří paláců, Roztřiď dva šípy, kresba Rozeber vůz).
+  // Lidé v atlasu přibudou, až Buddha dostane medailonek (T3).
+  { adresa: '/nabozenstvi/buddhismus/', h1: 'Buddhismus.', oddily: ['Dva šípy', 'Čtyři pravdy jako u lékaře', 'Kdo je Nágaséna?', 'Král, který litoval', 'Kudy se to šířilo', 'Kde a kdy'] },
   // Pojmy (design-v2, krok P): stránka pojmu se všemi oddíly a seznam pojmů bez Pramenů (prameny má každý pojem).
   { adresa: '/pojem/ctnost/', h1: 'Ctnost.', oddily: ['Odkud je slovo', 'U koho co', 'Ze života', 'Kde v atlasu stojí'] },
   { adresa: '/pojmy/', h1: 'Slova, která unesou víc.', oddily: [], bezPramenu: true },
@@ -98,7 +101,12 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   await expect(page.locator('.osa-udalosti li')).toHaveCount(12);
   await expect(page.locator('.osa-udalosti li').first()).toContainText('Zatmění Slunce nad bitvou u řeky Halys');
   await expect(page.locator('.osa-udalosti')).toContainText('Sókratův proces');
-  await expect(page.locator('.jinde')).toContainText('Mezitím jinde');
+  // Okno do Asie (jinde-asie, T1) nahradilo postranní kartu; Buddha zatím nemá medailonek, karta vede na jeho tradici.
+  await expect(page.locator('.jinde')).toHaveCount(0);
+  const okno1 = page.locator('#mezitim-jinde');
+  await expect(okno1).toContainText('Otrávený šíp');
+  await expect(okno1.locator('a[href="/nabozenstvi/buddhismus/"]')).not.toHaveCount(0);
+  await expect(okno1).toContainText('Konfucius');
   await expect(page.locator('#otazky-doby').getByRole('link', { name: /Cesta\s*Kdy mám dobrý důvod věřit\?/ })).toHaveAttribute('href', '/cesta/kdy-mam-dobry-duvod-verit/');
   await expect(page.locator('#lide-a-smery').getByRole('link', { name: 'Stoicismus' })).toHaveCount(0); // stoicismus patří do období 2
   await expect(page.locator('#lide-a-smery').getByRole('link', { name: /Kynismus/ })).toHaveAttribute('href', '/smer/kynismus/');
@@ -107,9 +115,10 @@ test('stránka období: osa kotev z dat, otázky doby s cestami, mapa s odkazem 
   await expect(page.getByRole('link', { name: /Otevřít Mapu a čas v roce 399/ })).toHaveAttribute('href', '/mapa/?rok=-399&osoba=sokrates');
   // Kam dál: období 2 má stránku.
   await expect(page.getByRole('navigation', { name: 'Kam dál' }).getByRole('link').first()).toHaveAttribute('href', '/obdobi/helenismus-a-rim/');
-  // Období 2 nemá Mezitím jinde; Kam dál vede na stránku středověku sám, bez čárkování (celek 11, K2).
+  // Období 2 má okno s vozem krále Milindy; Kam dál vede na stránku středověku sám, bez čárkování (celek 11, K2).
   await page.goto('/obdobi/helenismus-a-rim/');
-  await expect(page.locator('.jinde')).toHaveCount(0);
+  await expect(page.locator('#mezitim-jinde')).toContainText('Milinda');
+  await expect(page.locator('#mezitim-jinde').getByRole('link', { name: /Rozeber králův vůz/ })).toHaveAttribute('href', '/nabozenstvi/buddhismus/#nagasena');
   const kamDal2 = page.getByRole('navigation', { name: 'Kam dál' });
   await expect(kamDal2.getByRole('link', { name: /Středověk/ })).toHaveAttribute('href', '/obdobi/stredovek/');
   await expect(kamDal2).not.toContainText('připravujeme');
@@ -261,4 +270,28 @@ test('mapka tradice nese jen jména a popisky blízkých míst se nepřekrývaj�
     }
   }
   await expect(page.locator('.mista-tradice__seznam li')).toContainText(['Jeruzalém · centrum do 70 n. l.', 'Babylón', 'Alexandrie', 'Javne · centrum od 70 n. l.']);
+});
+
+test('buddhismus: šipka cizí ruky posílá k dospělému a vůz jde rozebrat', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/nabozenstvi/buddhismus/');
+  await expect(page.locator('#buddhismus-dva-sipy')).toContainText('Je to první, nebo druhý šíp?');
+  await expect(page.locator('#rozeber-vuz')).toBeVisible();
+  // Prameny nesou i to, co není v citátu ani v bloku: lékař z Visuddhimaggy, Milindovy otázky.
+  for (const t of ['Cesta očištění', 'Milindovy otázky', 'XIII. skalní edikt']) await expect(page.locator('#prameny')).toContainText(t);
+  // Žádný soud o pravdivosti náboženství a žádný kandahárský nápis.
+  await expect(page.locator('main')).not.toContainText(/Kandahár|pravé náboženství|vyvrátil/i);
+});
+
+test('Mapa a čas: karta Mezitím v Asii vede na okno období', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/mapa/?rok=-482');
+  await expect(page.locator('.mezitim')).toContainText('Mezitím v Asii');
+  await expect(page.locator('.mezitim')).toContainText('Buddha');
+  await page.goto('/mapa/?rok=-420');
+  await expect(page.locator('.mezitim')).toContainText('Mezitím v Indii');
+  await page.locator('.mezitim').getByRole('link', { name: 'Co se tam dělo' }).click();
+  await expect(page).toHaveURL(/\/obdobi\/pocatky-a-klasicke-recko\/#mezitim-jinde$/);
+  await expect(page.locator('#mezitim-jinde')).toBeInViewport();
 });

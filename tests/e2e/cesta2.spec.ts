@@ -223,7 +223,7 @@ test('cesta 2: průchod s odpověďmi na telefonu, Spor, závěr Na začátku ×
   // Kdo je na tvé straně: nahoře odpověď studenta (C, obě, spíš Plútarchos), ostatní pod sbaleným odkazem.
   expect(await poradiStran(page, 'cesta2-je-to-ona')).toEqual(['p', 'stitek', 'tvoje:C', 'jine:A,B,D', 'p']);
   expect(await poradiStran(page, 'cesta2-ktera-je-theseova')).toEqual(['p', 'stitek', 'tvoje:C', 'jine:A,B,D']);
-  expect(await poradiStran(page, 'cesta2-seneca-plutarchos')).toEqual(['p', 'stitek', 'tvoje:plutarchos', 'jine:seneca,uprostred', 'p', 'p']);
+  expect(await poradiStran(page, 'cesta2-seneca-plutarchos')).toEqual(['p', 'stitek', 'tvoje:plutarchos', 'jine:seneca,uprostred', 'p', 'p', 'p']);
   await expect(obsah8.locator('.citat')).toHaveCount(1);
   await expect(obsah8.locator('.citat')).toContainText('Nikdo nezůstává a nikdo není jeden; stáváme se mnohými.');
   await expect(obsah8).toContainText('Hérakleitovi odporoval Aristotelés a řeč bohyně vzal do zkoušky Platón');
@@ -319,10 +319,11 @@ test('cesta 2 bez odkrytí bloků: lišta vede až na konec, text drží souvisl
 // Kdo je na tvé straně (větev interaktivita-v1, K1): krok 8 přečte z deníku odpovědi bloků cesty a v každém oddílu
 // ukáže nejdřív zastánce studentovy odpovědi; ostatní jsou pod sbaleným „Kdo hájil jiné odpovědi“.
 const KROK8 = `${CESTA2}8/`;
+  // Tři odstavce na konci: Locke a Hume, Nágasénův vůz (jinde-asie, T1) a odkaz na otázku 5.
 const CELY = {
   'cesta2-je-to-ona': ['p', 'strana:A', 'strana:B', 'strana:C', 'strana:D', 'p'],
   'cesta2-ktera-je-theseova': ['p', 'strana:A', 'strana:B', 'strana:C', 'strana:D'],
-  'cesta2-seneca-plutarchos': ['p', 'strana:plutarchos', 'strana:seneca', 'strana:uprostred', 'p', 'p'],
+  'cesta2-seneca-plutarchos': ['p', 'strana:plutarchos', 'strana:seneca', 'strana:uprostred', 'p', 'p', 'p'],
 };
 async function jakoDnes(page: Page, bloky = Object.keys(CELY) as (keyof typeof CELY)[]) {
   for (const b of bloky) expect(await poradiStran(page, b), b).toEqual(CELY[b]);
@@ -422,7 +423,7 @@ for (const sirka of [390, 1440]) for (const rezim of ['light', 'dark'] as const)
     await pripravit(page);
     expect(await poradiStran(page, 'cesta2-je-to-ona')).toEqual(['p', 'stitek', 'tvoje:B', 'jine:A,C,D', 'p']);
     expect(await poradiStran(page, 'cesta2-ktera-je-theseova')).toEqual(['p', 'stitek', 'tvoje:D', 'jine:A,B,C']);
-    expect(await poradiStran(page, 'cesta2-seneca-plutarchos')).toEqual(['p', 'stitek', 'tvoje:seneca', 'jine:plutarchos,uprostred', 'p', 'p']);
+    expect(await poradiStran(page, 'cesta2-seneca-plutarchos')).toEqual(['p', 'stitek', 'tvoje:seneca', 'jine:plutarchos,uprostred', 'p', 'p', 'p']);
     const lod = page.locator('[data-strany="cesta2-je-to-ona"]');
     await expect(lod.locator('.strany__stitek')).toHaveText('Na tvé straně');
     await expect(lod.locator('.strana--tvoje')).toBeVisible();
@@ -458,7 +459,7 @@ test('krok 8: Spor uprostřed má Diotimu, jen některé bloky prošlé přeskl�
   await sDenikem(page, { 'cesta2-seneca-plutarchos': { prvni: 0, konecna: 2, duvod: '' } });
   await page.goto(KROK8);
   await pripravit(page);
-  expect(await poradiStran(page, 'cesta2-seneca-plutarchos')).toEqual(['p', 'stitek', 'tvoje:uprostred', 'jine:plutarchos,seneca', 'p', 'p']);
+  expect(await poradiStran(page, 'cesta2-seneca-plutarchos')).toEqual(['p', 'stitek', 'tvoje:uprostred', 'jine:plutarchos,seneca', 'p', 'p', 'p']);
   await expect(page.locator('.strana--tvoje')).toContainText('Jestli jsi ve sporu zůstal uprostřed, máš na své straně Diotimu');
   await jakoDnes(page, ['cesta2-je-to-ona', 'cesta2-ktera-je-theseova']);
   // Oddíl bez bloku (Řeka a bohyně) se nemění a odkazy v kroku vedou dál.
@@ -522,23 +523,25 @@ test('otázka 5: kdo tě zná líp, osm hlasů, které se poznají, a cesta 2', 
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   await expect(page.locator('#kdo-vlastne-jsem-hlasy-nadpis')).toHaveText('Kdo tě zná líp?');
-  await expect(page.locator('#kdo-vlastne-jsem-po .t-nadtitulek').first()).toHaveText('Tentýž případ, osm odpovědí');
+  await expect(page.locator('#kdo-vlastne-jsem-po .t-nadtitulek').first()).toHaveText('Tentýž případ, devět odpovědí');
   // Pořadí podle narození.
   // Od celku 14 i Avicenna (P8): jediný hlas otázky 5, který „já“ říká, protože je to jeho slovo (Kniha duše I, 1).
-  const JMENA = ['Hérakleitos', 'Sókratés', 'Platón', 'Aristotelés', 'Epikúros', 'Epiktétos', 'Marcus Aurelius', 'Avicenna'];
+  // Od jinde-asie (T1) i Buddha: jméno vede na stránku Buddhismus, dokud nemá medailonek.
+  const JMENA = ['Hérakleitos', 'Buddha', 'Sókratés', 'Platón', 'Aristotelés', 'Epikúros', 'Epiktétos', 'Marcus Aurelius', 'Avicenna'];
   await expect(page.locator('.odpoved__jmeno')).toHaveText(JMENA);
   const odpovedi = page.locator('.odpoved');
   // Každý hlas se pozná: duše bez konce, nejdřív se poznej, ten, kdo mluví, přítel a to, co myslí,
   // tělo a duše dohromady, jména, která neseš, a cizí mínění, které není tvoje.
   await expect(odpovedi.nth(0)).toContainText('na konec duše nedojdeš');
-  await expect(odpovedi.nth(1)).toContainText('Nejdřív zjisti, jestli se znáš sám.');
-  await expect(odpovedi.nth(2)).toContainText('Ty jsi ten, kdo s nimi mluví a přemýšlí.');
-  await expect(odpovedi.nth(3)).toContainText('Dobrý přítel je pro tebe jako druhý ty');
-  await expect(odpovedi.nth(3)).toContainText('jsi nejvíc to, co v tobě přemýšlí');
-  await expect(odpovedi.nth(4)).toContainText('tělo a duše drží pohromadě; jsi obojí');
-  await expect(odpovedi.nth(5)).toContainText('Uvaž, kolik jmen neseš');
-  await expect(odpovedi.nth(6)).toContainText('Co o tobě říkají druzí, od sebe odděl');
-  await expect(odpovedi.nth(7)).toContainText('Zavři oči a zkus nic necítit');
+  await expect(odpovedi.nth(1)).toContainText('mezi nimi nehledej');
+  await expect(odpovedi.nth(2)).toContainText('Nejdřív zjisti, jestli se znáš sám.');
+  await expect(odpovedi.nth(3)).toContainText('Ty jsi ten, kdo s nimi mluví a přemýšlí.');
+  await expect(odpovedi.nth(4)).toContainText('Dobrý přítel je pro tebe jako druhý ty');
+  await expect(odpovedi.nth(4)).toContainText('jsi nejvíc to, co v tobě přemýšlí');
+  await expect(odpovedi.nth(5)).toContainText('tělo a duše drží pohromadě; jsi obojí');
+  await expect(odpovedi.nth(6)).toContainText('Uvaž, kolik jmen neseš');
+  await expect(odpovedi.nth(7)).toContainText('Co o tobě říkají druzí, od sebe odděl');
+  await expect(odpovedi.nth(8)).toContainText('Zavři oči a zkus nic necítit');
   for (let i = 0; i < JMENA.length; i++) {
     const vet = (await odpovedi.nth(i).locator('.odpoved__text').innerText()).split(/(?<=[.?!])\s+/).length;
     expect(vet, JMENA[i]).toBeLessThanOrEqual(2);
@@ -552,8 +555,10 @@ test('otázka 5: kdo tě zná líp, osm hlasů, které se poznají, a cesta 2', 
   await expect(page.locator('#hlas-marcus-aurelius .citat')).toContainText('První dvě jsou tvoje jen potud, že se o ně máš starat.');
   await expect(page.locator('.hlas__jmeno')).toHaveText(JMENA);
   await expect(page.locator('.hlas__jmeno a')).toHaveText(JMENA);
-  await expect(page.locator('.hlas .citat')).toHaveCount(8);
+  await expect(page.locator('.hlas .citat')).toHaveCount(9);
   await expect(page.locator('#hlas-herakleitos .citat')).toContainText('Hranice duše nenajdeš, i kdybys prošel každou cestu');
+  await expect(page.locator('#hlas-buddha .citat')).toContainText('dalo by se mu poručit');
+  await expect(page.locator('#hlas-buddha .hlas__jmeno a')).toHaveAttribute('href', '/nabozenstvi/buddhismus/');
   await expect(page.locator('#hlas-sokrates .citat')).toContainText('Ještě nedokážu, jak žádá delfský nápis, poznat sám sebe.');
   await expect(page.locator('#hlas-platon .citat')).toContainText('já jsem tenhle Sókratés, který s vámi teď rozmlouvá');
   // Hlas Platóna stojí na scéně Sókratova posledního dne: jedna věta, bez pohřbu.

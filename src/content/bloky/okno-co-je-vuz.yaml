@@ -1,0 +1,29 @@
+# Volba · okno Mezitím jinde na stránce období 2 (src/content/okna/helenismus-a-rim.mdx): tip, než student vůz rozebere
+# na stránce Buddhismus. Odpověď krále blok neprozradí. Podklad: Milindovy otázky II, 1, 1 (podklady, příběh 3).
+druh: volba
+obdobi: 2
+nadtitulek: Tipni si
+otazka: Co je ten vůz?
+bezDuvodu: true
+ukladat: false
+moznosti:
+  - text: Kola. Bez nich nikam nejede.
+    tah: najít hlavní část
+    zpetna: >-
+      Hledáš část, na které to celé stojí. Sundej kola a opři je o zeď. Stojí u zdi vůz?
+  - text: Všechny části dohromady.
+    tah: sečíst části
+    zpetna: >-
+      Nic jiného v něm opravdu není. Představ si ale tytéž části na hromadě v kůlně.
+      Přijede na nich král?
+  - text: Něco navíc, co v jednotlivých částech není.
+    tah: hledat celek
+    zpetna: >-
+      Kolo samo nejede a náprava taky ne, celý vůz ano. Kde to něco navíc je?
+      Šlo by ho z vozu vyndat a ukázat?
+  - text: Jen jméno, kterým těm částem říkáme.
+    tah: podezírat slovo
+    zpetna: >-
+      Slovo se dá vymyslet, vyměnit i zapomenout. Král ale nepřijel na slově.
+      Kdyby vůz nikdo nepojmenoval, stál by před branou?
+zdroje: [milindovy-otazky]
