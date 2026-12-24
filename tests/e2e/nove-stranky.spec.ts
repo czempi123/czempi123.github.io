@@ -29,6 +29,8 @@ const STRANKY = [
   // Jinde-asie, T1: buddhismus (scéna tří paláců, Roztřiď dva šípy, kresba Rozeber vůz).
   // Lidé v atlasu přibudou, až Buddha dostane medailonek (T3).
   { adresa: '/nabozenstvi/buddhismus/', h1: 'Buddhismus.', oddily: ['Dva šípy', 'Čtyři pravdy jako u lékaře', 'Kdo je Nágaséna?', 'Král, který litoval', 'Kudy se to šířilo', 'Kde a kdy'] },
+  // Jinde-asie, T2: čínská tradice (scéna stáje, Spor o ovci, Změň jednu věc, Dialog o rybách); lidé z pole `nabozenstvi`.
+  { adresa: '/nabozenstvi/cinska-tradice/', h1: 'Čínská tradice.', oddily: ['Jedno slovo na celý život', 'Otec a ovce', 'Starý mistr a prázdno v nádobě', 'Motýl', 'Radost ryb', 'Je to náboženství?', 'Lidé v atlasu', 'Kde a kdy'] },
   // Pojmy (design-v2, krok P): stránka pojmu se všemi oddíly a seznam pojmů bez Pramenů (prameny má každý pojem).
   { adresa: '/pojem/ctnost/', h1: 'Ctnost.', oddily: ['Odkud je slovo', 'U koho co', 'Ze života', 'Kde v atlasu stojí'] },
   { adresa: '/pojmy/', h1: 'Slova, která unesou víc.', oddily: [], bezPramenu: true },
@@ -281,6 +283,34 @@ test('buddhismus: šipka cizí ruky posílá k dospělému a vůz jde rozebrat',
   for (const t of ['Cesta očištění', 'Milindovy otázky', 'XIII. skalní edikt']) await expect(page.locator('#prameny')).toContainText(t);
   // Žádný soud o pravdivosti náboženství a žádný kandahárský nápis.
   await expect(page.locator('main')).not.toContainText(/Kandahár|pravé náboženství|vyvrátil/i);
+});
+
+test('čínská tradice: ovce neradí mlčet o násilí a rozhovor o rybách dojde až k závěru', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/nabozenstvi/cinska-tradice/');
+  await expect(page.locator('#cina-otec-spor')).toContainText('Euthyfrón');
+  const ovce = page.locator('#cina-ovce');
+  await ovce.scrollIntoViewIfNeeded();
+  await ovce.getByText('Nechám si to pro sebe.').click();
+  await ovce.getByRole('button', { name: 'Rozhodnuto' }).click();
+  await expect(ovce).toContainText('Otec někomu ubližuje');
+  // Hned pod aktivitou stojí hlas zevnitř tradice, dospělý a Linka bezpečí.
+  await expect(page.locator('#ovce, [data-oddil="Otec a ovce"]').first()).toContainText('řekni to dospělému, kterému věříš');
+  await expect(page.locator('main')).toContainText('Linka bezpečí');
+  // Rozhovor o rybách: tři tahy a úplný závěr z pramene.
+  const ryby = page.locator('#cina-radost-ryb');
+  await ryby.scrollIntoViewIfNeeded();
+  for (const tah of ['Nejsi ryba. Odkud to víš?', 'O kamarádech přece něco poznám.', 'Uhýbáš.']) await ryby.getByRole('button', { name: tah }).click();
+  await expect(ryby).toContainText('Vím to odsud, z mostu nad řekou Chao.');
+  // U Lao-c’a stránka i medailonek řeknou, že není jisté, jestli žil; u mísy zazní napřed smutek.
+  await expect(page.locator('main')).toContainText('Jestli opravdu žil, se neví.');
+  await expect(page.locator('main')).toContainText('Truchlil.');
+  await page.goto('/osobnost/lao-c/');
+  await expect(page.locator('.jadro__kdo')).toContainText('o kterém se neví, jestli opravdu žil');
+  await page.goto('/obdobi/pocatky-a-klasicke-recko/');
+  await expect(page.locator('#mezitim-jinde a[href="/nabozenstvi/cinska-tradice/"]')).toBeVisible();
+  await expect(page.locator('#mezitim-jinde a[href="/osobnost/konfucius/"]')).not.toHaveCount(0);
+  await expect(page.locator('#mezitim-jinde')).not.toContainText('připravujeme');
 });
 
 test('Mapa a čas: karta Mezitím v Asii vede na okno období', async ({ page }) => {

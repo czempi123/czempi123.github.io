@@ -32,7 +32,7 @@ const OBRAZOVKY: Obrazovka[] = [
   { nazev: 'video-390-den', adresa: '/dilna/bloky/', sirka: 390, rezim: 'light', prvek: '#augustin-hrusky', zarovnat: true },
   // Hra herny (herna-v1, O): Seřaď na ose s napovědami na šňůře, svisle na telefonu a v čtenářském sloupci.
   { nazev: 'hra-serad-390-den', adresa: '/obdobi/pocatky-a-klasicke-recko/', sirka: 390, rezim: 'light', prvek: '#obdobi1-serad' },
-  { nazev: 'hra-serad-1440-noc', adresa: '/obdobi/pocatky-a-klasicke-recko/', sirka: 1440, rezim: 'dark', prvek: '#obdobi1-serad' },
+  { nazev: 'hra-serad-1440-noc', adresa: '/obdobi/pocatky-a-klasicke-recko/', sirka: 1440, rezim: 'dark', prvek: '#obdobi1-serad', zarovnat: true },
 ];
 
 async function pripravit(page: Page, o: Obrazovka) {

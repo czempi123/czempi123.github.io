@@ -36,6 +36,11 @@ describe('nezlomitelne', () => {
     expect(nezlomitelne('roku 121 n. l. zemřel')).toBe(`roku 121${N}n.${N}l. zemřel`);
     expect(nezlomitelne('Athény, 423 př. n. l.')).toBe(`Athény, 423${N}př.${N}n.${N}l.`);
   });
+  it('drží pohromadě století a čínské jméno s -c’', () => {
+    expect(nezlomitelne('Ve 4. století žil Čuang-c’.')).toBe(`Ve 4.${N}století žil Čuang-\u2060c’.`);
+    expect(nezlomitelne('Lao-c’ovi')).toBe('Lao-\u2060c’ovi');
+    expect(nezlomitelne('Lao-\u2060c’ovi')).toBe('Lao-\u2060c’ovi');
+  });
   it('texty bloků ji dostanou přes radek a odstavce', () => {
     expect(radek('Do kterého koše *která* patří a proč?')).toBe(`Do kterého koše <em>která</em> patří a${N}proč?`);
     expect(odstavce('Kdo vydrží, dokáže, že nic z\ntoho nepotřebuje.')).toEqual([`Kdo vydrží, dokáže, že nic z${N}toho nepotřebuje.`]);

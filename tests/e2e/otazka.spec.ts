@@ -552,12 +552,12 @@ test('cesta 8 a otázka 3 jsou dosažitelné z profilů Seneky a Epikúra, z př
 
 // Větev antika-doplnky, T1: otázky 2 a 8 dostaly hlasy bez cesty. Otázka 8 otevírá otázkou místo „Představ si…“
 // (revize antiky, nález 10) a obě vedou v Kam dál tam, kde se o nich v atlasu mluví.
-test('otázky 2 a 8: po osmi hlasech (Augustin a Christine de Pizan na otázce 8; Héloïsa a Hus na otázce 2, celek 15), úvod bez myslitelů a Kam dál', async ({ page }) => {
+test('otázky 2 a 8: osm a devět hlasů (Augustin, Christine de Pizan a Konfucius na otázce 8; Héloïsa a Hus na otázce 2, celek 15), úvod bez myslitelů a Kam dál', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const o of [
     { slug: 'co-je-spravne', h1: 'Co je správné a co dlužím druhým?', zacatek: 'Představ si, že se tvůj kamarád', pripad: 'Vrátíš mu ho?', prvni: 'Prótagorás', kamDal: '/pokus/gyguv-prsten/', hlasu: 8, cest: 1 },
-    { slug: 'jak-spolu-mame-zit', h1: 'Jak spolu máme žít?', zacatek: 'Kdo má rozhodovat, když se třída nemůže shodnout?', pripad: 'Kdo má rozhodnout?', prvni: 'Prótagorás', kamDal: '/smer/stoicismus/#spor', hlasu: 8, cest: 0 },
+    { slug: 'jak-spolu-mame-zit', h1: 'Jak spolu máme žít?', zacatek: 'Kdo má rozhodovat, když se třída nemůže shodnout?', pripad: 'Kdo má rozhodnout?', prvni: 'Konfucius', kamDal: '/smer/stoicismus/#spor', hlasu: 9, cest: 0 },
   ]) {
     await page.goto(`/otazka/${o.slug}/`);
     await hydratovano(page, 'PrvniNazor');

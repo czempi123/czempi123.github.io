@@ -6,6 +6,7 @@
 /** @import { MdastPluginDefinition } from 'satteri' */
 
 const NBSP = ' ';
+const SPOJ = '\u2060';
 const PISMENA = 'ksvzouaiKSVZOUAI';
 // Před písmenem začátek textu, mezera nebo otevírací závorka či uvozovka; za ním mezera a další slovo.
 const UVNITR = new RegExp(`(^|[\\s(„‚«])([${PISMENA}]) (?=\\S)`, 'g');
@@ -23,6 +24,10 @@ export function nezlomitelne(text) {
     .replace(UVNITR, `$1$2${NBSP}`)
     // Letopočet se nedělí: „423 př. n. l.“, „121 n. l.“ (CLAUDE.md › České konvence; revize design-v2 R).
     .replace(/(\d) (?=př\.|n\.[ \u00a0]l\.)/g, `$1${NBSP}`)
+    // Století drží s číslem („4. století“).
+    .replace(/(\d\.) (?=stolet)/g, `$1${NBSP}`)
+    // Čínské jméno s -c’ se za spojovníkem nedělí (Lao-c’, Čuang-c’ovi): neviditelný spojovač slov U+2060.
+    .replace(/-(?=c’)/g, `-${SPOJ}`)
     .replace(/př\. n\./g, `př.${NBSP}n.`)
     .replace(/n\. l\./g, `n.${NBSP}l.`);
 }

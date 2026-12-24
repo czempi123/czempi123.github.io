@@ -6,24 +6,26 @@
 // <Oddil kotva="spor" nazev="Spor"><Fragment slot="titulek">S kým se *přeli*</Fragment>Text…</Oddil>
 // S titulkem stojí název nad ním jako nadtitulek v barvě období. `siroky` pustí obsah do pásu 960 px (bloky, karty).
 // Úzký oddíl leží celý na čistém listu (redesign-v4, R7): souvislý text se čte na listu, ne na stole.
+import { nezlomitelne } from '../../lib/sazba.js';
 interface Props { kotva: string; nazev: string; siroky?: boolean }
 const { kotva, nazev, siroky = false } = Astro.props;
+const nadpis = nezlomitelne(nazev);
 const maTitulek = Astro.slots.has('titulek');
 ---
 <section class:list={['oddil-stranky', { 'oddil-stranky--siroky': siroky }]} id={kotva} aria-labelledby={`${kotva}-nadpis`} data-oddil={nazev}>
   {siroky ? (
     <>
       <div class="ctenarsky oddil-stranky__hlava">
-        {maTitulek && <p class="t-nadtitulek oddil-stranky__nad">{nazev}</p>}
-        <h2 class="t-h2 oddil-stranky__nadpis" id={`${kotva}-nadpis`} tabindex="-1">{maTitulek ? <slot name="titulek" /> : nazev}</h2>
+        {maTitulek && <p class="t-nadtitulek oddil-stranky__nad">{nadpis}</p>}
+        <h2 class="t-h2 oddil-stranky__nadpis" id={`${kotva}-nadpis`} tabindex="-1">{maTitulek ? <slot name="titulek" /> : nadpis}</h2>
       </div>
       <div class="oddil-stranky__obsah"><slot /></div>
     </>
   ) : (
     <div class="ctenarsky cisty-list oddil-stranky__list">
       <div class="oddil-stranky__hlava">
-        {maTitulek && <p class="t-nadtitulek oddil-stranky__nad">{nazev}</p>}
-        <h2 class="t-h2 oddil-stranky__nadpis" id={`${kotva}-nadpis`} tabindex="-1">{maTitulek ? <slot name="titulek" /> : nazev}</h2>
+        {maTitulek && <p class="t-nadtitulek oddil-stranky__nad">{nadpis}</p>}
+        <h2 class="t-h2 oddil-stranky__nadpis" id={`${kotva}-nadpis`} tabindex="-1">{maTitulek ? <slot name="titulek" /> : nadpis}</h2>
       </div>
       <div class="oddil-stranky__obsah"><slot /></div>
     </div>

@@ -63,8 +63,8 @@ Každá třetina se dá schválit a sloučit sama.
 | P6N | Tenhle plán a podklady | Opus 5.5 · high se skilly `atlas-obdobi` a `atlas-overeni` | hotovo 24. 12. 2026 |
 | K1 | Vložená mapka, oddíl Mezitím jinde, příznak `okno`, kresba Rozeber vůz (zatím v dílně) | Opus 5.5 · high se skillem `atlas-komponenta` | hotovo 24. 12. 2026 |
 | T1 | Buddhismus, okno období 1 a 2, data, hlas na otázce 5, revize | Opus 5.5 · high se skilly `atlas-psani`, `atlas-data`, `atlas-cesta` | hotovo 24. 12. 2026 |
-| T2 | Čínská tradice, medailonky Konfucia, Čuang-c’a a Lao-c’, revize | Opus 5.6 · high, v Claude Code | **na řadě** |
-| T3 | Hinduismus, Šankara, okno období 3, revize | jako T1 | čeká |
+| T2 | Čínská tradice, medailonky Konfucia, Čuang-c’a a Lao-c’, revize | Opus 5.6 · high, v Claude Code | hotovo 24. 12. 2026 |
+| T3 | Hinduismus, medailonky Šankary a Buddhy, okno období 3, revize | Opus 5.6 · high, v Claude Code | **na řadě** |
 | R | Revize celé větve očima věřícího i nevěřícího, celé `npm test` | Opus 5.5 · high se skillem `atlas-revize` | čeká |
 | Uzavření | Architektura, plány, archiv, poučení do skillů; sloučení jen po souhlasu | Opus 5.5 · medium | čeká |
 
@@ -190,4 +190,51 @@ Udělej:
 9. Do plánu dopiš Po T2 a zadání T3 (Hinduismus, medailonek Šankary a s ním medailonek Buddhy, okno středověku).
 
 Hranice: atlas o pravdivosti náboženství nerozhoduje. Podobnost s Řeky není vliv. Citáty jen z podkladů. Obrázky nestahuj, filmy ne. Commit česky do větve, do main nic neslučuj ani neposílej na GitHub. Rozhodnutí pokládej jako kartičky.
+```
+
+## Po T2
+
+Hotovo 24. 12. 2026:
+
+- **Stránka** `/nabozenstvi/cinska-tradice/` (pořadí 5, období 1 a 2): Spor `cina-otec-spor`, Změň jednu věc `cina-ovce`, Dialog `cina-radost-ryb`. Všechny repliky obou přátel na mostě jsou citáty, autorské jsou jen volby studenta a věty mezi nimi.
+- **Medailonky** Konfucius, Lao-c’ a Čuang-c’. Nové ikony razítek: stáj, nádoba, motýl. Nové místo Sung (oblast).
+- **Otázka 8** má devátý hlas (Konfucius) a stojí první, protože se hlasy řadí podle času.
+- **Okno období 1** vede na hotovou stránku, „připravujeme“ zmizelo.
+- **Sazba:** `nezlomitelne()` drží pohromadě století („4. století“) a jména s -c’ (neviditelný znak U+2060). Nadpis v `Oddil` jde taky přes ni. Test, který hledá jméno s -c’ v textu odstavce, s tím znakem musí počítat.
+
+Nad čím jsem váhal:
+
+- **Ovce a domácí násilí.** Po Sporu přijde případ, kdy otec doma bije, hned za ním Kniha o synovské úctě, Ceng-c’, dospělý a Linka bezpečí. Možnosti v pokusu jsou obecné („Řeknu sousedovi, co vím“), aby dávaly smysl i tam. Že malou hůl má syn vydržet, stránka vynechává.
+- **Čuang-c’ nemá hlas** na otázce 7, i když by se hodil: případ je o žvýkačce a osa už má šest řad.
+- **Lao-c’** má na ose dobu 550–500 př. n. l. jen podle tradice. Medailonek i stránka říkají, že se neví, jestli žil.
+- **Sung místo Mengu,** protože se prameny na poloze Mengu neshodnou.
+- **Šestnáct set chrámů a deset ze sta věřících** stojí vedle sebe schválně. Otázku, jestli je to náboženství, nechává stránka studentovi.
+
+Hra na medailoncích se vybírá podle pořadí lidí, takže každý nový medailonek ji může posunout u jiných. Kontrola: `npx tsx scripts/herna-k4-vypis.ts`; testy v `herna-k4.spec.ts` teď stojí na Aristippovi, Kleanthovi a Musoniovi.
+
+Ověření: vitest 2 248 prošlo, `astro check` bez chyb. Celá sada v prohlížeči (1 315) prošla až na čtyři testy: tři z `jeskyne.spec.ts` nestihly limit při zátěži a samy prošly, čtvrtý byl snímek `hra-serad-1440-noc` vyšší o pixel. Ten teď začíná na celém pixelu (`zarovnat`), takže ho posun stránky nerozhodí a výškou zase sedí i se snímkem pro Linux.
+
+## Zadání T3
+
+Model a úsilí: Opus 5.6 · high, v Claude Code (nové vlákno projektu), skilly `atlas-overeni`, `atlas-psani`, `atlas-data`, `atlas-osobnost`, `atlas-cesta`.
+
+```text
+Pokračuj ve větvi jinde-asie: krok T3 (stránka Hinduismus, medailonky Šankary a Buddhy, okno středověku).
+
+Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/jinde-asie. Git a npm přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj. Než začneš, převezmi main, jestli se posunul.
+
+Čti jen: CLAUDE.md, docs/styl.md, docs/pouceni.md, docs/plany/jinde-asie.md (Co okno ukáže, Tři stránky, Hranice, Po T1, Po T2), docs/podklady/jinde-asie.md (Nejsilnější příběhy o hinduismu a Šankarovi, oddíl c), Citáty, Podvržené, Návrh dat, Rozpory, Čtení očima věřícího a nevěřícího), src/content/nabozenstvi/cinska-tradice.mdx a src/content/okna/helenismus-a-rim.mdx jako vzor stavby.
+
+Udělej:
+1. Podklady: ověř Šankarův komentář k Taittiríjópanišadě (kdo chybí při počítání), sůl ve vodě a provaz a hada přímo v prameni. Rozhodni místo Šankary: rodiště Kaladi zná jen pozdní legenda. Buď `kaladi` s `priblizne: true`, nebo jiné doložené místo.
+2. Data: Šankara do medailonku (bez `okno: hlavni`), vztah Šankara a Buddha typu polemika s pramenem (komentář k Brahmasútrám II, 2, 32). Tím dostane medailonek i Buddha; zkontroluj, že okna a hlas na otázce 5 pak vedou na jeho medailonek.
+3. Stránka Hinduismus (/nabozenstvi/hinduismus/, pořadí 6, období 3): scéna Sůl ve vodě a oddíly podle plánu. Aktivita Odkryj je pokus se solí po krocích, který jde udělat doma. Kasty jednou poctivou větou a otázkou.
+4. Okno středověku src/content/okna/<období 3>.mdx: scéna Deset dětí u řeky (Desátý), kde student počítá sám a taky vynechá jedno. Mapa a čas ho dostane sama. Na stránce středověku už o Šankarovi něco stojí, neopakuj to.
+5. Hlas: Šankara na otázce 5 (Kdo vlastně jsem?), jen když má co říct vedle Buddhy a osa hlasů to unese.
+6. Propojení: Kam dál na stránkách Buddhismus a Čínská tradice, odkazy „připravujeme“ v oknech.
+7. Revize očima hinduisty dnes, buddhisty (Šankarova ostrá slova o Buddhovi nepřebírej, jen věcný spor), nevěřícího, šestnáctiletého studenta a studenta, který zažil pohrdání kvůli původu. K tomu oddíl Ať text nezní jako stroj ze skillu atlas-psani.
+8. Po medailoncích pusť npx tsx scripts/herna-k4-vypis.ts, hry u jiných lidí se mohly posunout. Testy dotčené, snímky 390 a 1440 px ve světlém i tmavém režimu. Před commitem jednou celé npm test po částech, s vlastním PW_PORT.
+9. Do plánu dopiš Po T3 a zadání R (revize celé větve očima věřícího i nevěřícího, Opus 5.6 · high se skillem atlas-revize).
+
+Hranice: atlas o pravdivosti náboženství nerozhoduje. Zrození a karma jsou „podle hinduistů“. Žádné „mnohobožství a posvátné krávy“. Podobnost s Řeky není vliv. Citáty jen z podkladů. Obrázky nestahuj, filmy ne. Commit česky do větve, do main nic neslučuj ani neposílej na GitHub. Rozhodnutí pokládej jako kartičky.
 ```

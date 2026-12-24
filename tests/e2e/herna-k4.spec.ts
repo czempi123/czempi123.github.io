@@ -55,33 +55,33 @@ for (const { sirka, vyska } of SIRKY) {
       const chyby: string[] = [];
       page.on('pageerror', (e) => chyby.push(e.message));
 
-      // Kdo to řekl? u Theofrasta: věta učitele, pod razítky čím se kdo zabýval, rub řekne, kdo na koho navázal.
-      await page.goto('/osobnost/theofrastos/');
+      // Kdo to řekl? u Aristippa: věta učitele, pod razítky čím se kdo zabýval, rub řekne, kdo na koho navázal.
+      await page.goto('/osobnost/aristippos/');
       await expect(page.locator('.hra-osoby')).toHaveAttribute('data-hra', 'kdo-rekl');
       const kdo = await hra(page, 'KdoToRekl');
-      await expect(kdo).toContainText('Tu větu řekl nebo napsal někdo z lidí kolem Theofrasta.');
+      await expect(kdo).toContainText('Tu větu řekl nebo napsal někdo z lidí kolem Aristippa.');
       await expect(kdo.locator('.serie__postup')).toHaveCount(0);
       await expect(kdo.locator('.razitko-odpoved')).toHaveCount(3);
       await axe(page, '.hra-osoby');
       await snimek(page, kdo, `herna-k4-kdorekl-klid-${pr}`);
-      const spatne = kdo.locator('.razitko-odpoved', { hasNotText: 'Aristotelés' }).first();
+      const spatne = kdo.locator('.razitko-odpoved', { hasNotText: /^\s*Sókratés/ }).first();
       await spatne.focus();
       await page.keyboard.press('Enter');
       await expect(kdo.getByRole('region', { name: 'Zkus to jinak' })).toContainText('Porovnej větu s tím');
-      await kdo.locator('.razitko-odpoved', { hasText: 'Aristotelés' }).focus();
+      await kdo.locator('.razitko-odpoved', { hasText: /^\s*Sókratés/ }).focus();
       await page.keyboard.press('Enter');
       const rub = kdo.getByRole('group', { name: 'Rub karty' });
-      await expect(rub).toContainText('Theofrastos se učil u Aristotela.');
+      await expect(rub).toContainText('Aristippos se učil u Sókrata.');
       // Nahoře na rubu, o čem věta je (oCem ze zdroje.yaml, revize R), vztah drobně pod tím.
-      await expect(rub.locator('.kartka__pointa')).toContainText('Co s divákem dělá tragédie.');
-      await expect(rub.locator('.kartka__vztah')).toHaveText('Theofrastos se učil u Aristotela.');
-      await expect(rub).toContainText('Aristotelés');
+      await expect(rub.locator('.kartka__pointa')).toContainText('Sókratés tu srovnává slasti s věcmi v dálce');
+      await expect(rub.locator('.kartka__vztah')).toHaveText('Aristippos se učil u Sókrata.');
+      await expect(rub).toContainText('Sókratés');
       await expect(kdo.getByRole('region', { name: 'Otočené karty' })).toHaveCount(0);
       await bezPresahu(page);
       await axe(page, '.hra-osoby');
       await snimek(page, kdo, `herna-k4-kdorekl-rub-${pr}`);
       await page.reload();
-      await expect((await hra(page, 'KdoToRekl')).getByRole('group', { name: 'Rub karty' })).toContainText('Theofrastos se učil u Aristotela.');
+      await expect((await hra(page, 'KdoToRekl')).getByRole('group', { name: 'Rub karty' })).toContainText('Aristippos se učil u Sókrata.');
 
       // Tipni si u Kleantha: koho četl a kolik lidských životů je mezi nimi.
       await page.goto('/osobnost/kleanthes/');
@@ -129,7 +129,7 @@ test('sousední stránky v seznamu Lidé mají různé hry a každý medailonek 
     druhy.push({ adresa, profil, hra: html.match(/data-hra="([a-z-]+)"/)?.[1] ?? (profil ? 'kdo-zil' : null) });
   }
   const medailonky = [...new Map(druhy.filter((d) => !d.profil).map((d) => [d.adresa, d])).values()];
-  expect(medailonky).toHaveLength(38); // antika-dluh, P7a: tři medailonky se staly profily
+  expect(medailonky).toHaveLength(41); // jinde-asie, T2: Konfucius, Lao-c’ a Čuang-c’; antika-dluh, P7a: tři medailonky se staly profily
   for (const m of medailonky) expect(m.hra, m.adresa).not.toBeNull();
   // Dva medailonky vedle sebe nikdy stejná hra (profil má svou v textu; Thalés vedle Hérakleita jinou možnost nemá).
   for (let i = 1; i < druhy.length; i++) {
@@ -148,10 +148,10 @@ test('hra na medailonku bez localStorage funguje do zavření stránky', async (
   page.on('pageerror', (e) => chyby.push(e.message));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/osobnost/theofrastos/');
+  await page.goto('/osobnost/aristippos/');
   const kdo = await hra(page, 'KdoToRekl');
-  await kdo.locator('.razitko-odpoved', { hasText: 'Aristotelés' }).click();
-  await expect(kdo.getByRole('group', { name: 'Rub karty' })).toContainText('Theofrastos se učil u Aristotela.');
+  await kdo.locator('.razitko-odpoved', { hasText: /^\s*Sókratés/ }).click();
+  await expect(kdo.getByRole('group', { name: 'Rub karty' })).toContainText('Aristippos se učil u Sókrata.');
   await page.goto('/mapa/?rok=-424&osoba=sokrates');
   await mapa(page);
   await expect(page.locator('#karta-jmeno')).toHaveText('Sókratés');
@@ -259,13 +259,13 @@ test('dotyk přes CDP: Přehrát období, Další výprava a hra medailonku str�
   const y2 = await klepniPrstem(page, cdp, dalsi);
   await expect(page.locator('.vyprava').getByRole('heading')).toContainText('Pýthagorás');
   expect(y2).toBeGreaterThanOrEqual(0);
-  await page.goto('/osobnost/theofrastos/');
+  await page.goto('/osobnost/aristippos/');
   const kdo = await hra(page, 'KdoToRekl');
-  const razitko = kdo.locator('.razitko-odpoved', { hasText: 'Aristotelés' });
+  const razitko = kdo.locator('.razitko-odpoved', { hasText: /^\s*Sókratés/ });
   await razitko.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const y3 = await page.evaluate(() => scrollY);
   expect(await klepniPrstem(page, cdp, razitko)).toBe(y3);
-  await expect(kdo.getByRole('group', { name: 'Rub karty' })).toContainText('Theofrastos se učil u Aristotela.');
+  await expect(kdo.getByRole('group', { name: 'Rub karty' })).toContainText('Aristippos se učil u Sókrata.');
   // Cíle 44 px v pásu a ve výpravě.
   await page.goto('/mapa/?rok=-500');
   await mapa(page);

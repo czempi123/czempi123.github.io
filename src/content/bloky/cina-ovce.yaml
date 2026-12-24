@@ -10,9 +10,9 @@ scena: >-
   Ráno soused obchází stavení a ptá se, jestli někdo něco neviděl.
 otazka: Co uděláš?
 moznosti:
-  - { id: reknu, text: "Řeknu sousedovi, kde ovce je." }
-  - { id: otci, text: "Sousedovi neřeknu nic, ale otce přemluvím, ať ji vrátí." }
-  - { id: mlcim, text: "Neřeknu nic. Je to můj otec." }
+  - { id: reknu, text: "Řeknu sousedovi, co vím." }
+  - { id: otci, text: "Sousedovi neřeknu nic, ale domluvím tomu, kdo to udělal." }
+  - { id: mlcim, text: "Nechám si to pro sebe." }
 podminky:
   - id: cizi
     prepinac: Zloděj je cizí
@@ -36,13 +36,15 @@ podminky:
   - id: ublizuje
     prepinac: Otec někomu ubližuje
     zmena: >-
-      Teď si představ, že žádná ovce nezmizela. Víš ale, že otec někoho doma bije.
+      Teď si představ, že žádná ovce nezmizela. Víš ale, že otec někoho doma bije,
+      a soused se ptá, jestli je u vás všechno v pořádku.
     posun: >-
       Ovce se dá vrátit. Rány ne. O tomhle se mluvit má, a to s dospělým, který může pomoct,
-      i kdyby tě někdo prosil, ať mlčíš. Kdo to řekne, rodinu nezradil. Komu bys to řekl ty?
+      i kdyby tě někdo prosil, ať mlčíš. Domlouvat tomu, kdo bije, není práce pro tebe.
+      Kdo to řekne, rodinu nezradil. Komu bys to řekl ty?
     stejne: >-
-      Jestli jsi od začátku chtěl promluvit, tady je k tomu ten nejsilnější důvod. Jestli zůstáváš u mlčení,
-      zeptej se, koho chrání: toho, kdo bije, nebo toho, koho bije? O tomhle se mluvit má, s dospělým, kterému věříš.
+      O ranách se mluvit má, a to s dospělým, který může pomoct. Domlouvat tomu, kdo bije, není práce pro tebe.
+      Jestli zůstáváš u mlčení, zeptej se, koho chrání: toho, kdo bije, nebo toho, koho bije?
 coUdelal:
   osoba: konfucius
   nadpis: Co by na to řekli

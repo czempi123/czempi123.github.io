@@ -189,6 +189,20 @@ Přečteno znovu v plném znění: MN 63, SN 36.6, AN 3.38/3.39, SN 56.11, SN 22
 - **Ašóka** v ediktu lituje, a přitom lesním lidem připomíná, že má moc je potrestat. Že by Kalingu vrátil, v nápise není.
 - **Rozšíření** (Pew 2025): 324 milionů v roce 2020, něco přes čtyři ze sta; Thajsko 68 milionů, Indie pod jedno procento. Proč buddhismus z Indie skoro zmizel, ověřené není a text to neříká.
 
+## Doplněno v kroku T2 (24. 12. 2026)
+
+Čínské texty (Hovory, Čuang-c’, Tao te ťing, Kniha o synovské úctě, Rodinné rozpravy, Š’-ťi 63) čtené ve zh.wikisource vedle Leggova anglického převodu. Citáty v `zdroje.yaml` jsou vlastní překlady z čínštiny.
+
+- **Lao-c’, doba a místo.** Čínské prameny ho kladou do 6. století př. n. l., pro část badatelů je celý legendární (SEP Laozi). Podle Š’-ťi 63 pocházel z Ku ve státě Čchu a byl archivářem u dvora Čou. O rodišti se prameny přou, proto má v datech jen Luo-jang. Kniha Čuang-c’ (14) datuje setkání s Konfuciem do jeho 51. roku. Data: činnost asi 550–500 př. n. l., setkání `znali-se` jako tradované.
+- **Strážce průsmyku** a kniha o pěti tisících znaků: Š’-ťi 63, proto „podle dalšího vyprávění“.
+- **Lao-c’ jako bůh** od 2. století n. l.: SEP Laozi.
+- **Čuang-c’ × Konfucius.** Konkrétní místo je Čuang-c’ 14: buben a ztracené dítě, labuť, tři dny mlčení. Kapitola 2 jmenuje konfuciány a mohisty. Rozhovory Lao Tana s Konfuciem jsou nejspíš od následovníků a Čuang-c’ Lao-c’ho nepoznal (SEP Zhuangzi). Vztah je `polemika` s pramenem `cuang-c-14`, mezi Čuang-c’em a Lao-c’em vztah není.
+- **Čuang-c’, místo.** IEP: Meng ve státě Sung. V datech je jen oblast Sung (`sung`), bod u dnešního Šang-čchiou, kde měl stát hlavní město.
+- **Mísa** (Čuang-c’ 18): nejdřív truchlil jako každý, potom zpíval. Motýl (2): kniha končí větou, že rozdíl mezi Čouem a motýlem být musí a že se tomu říká proměna věcí.
+- **Ovce.** Hovory XIII, 18; protiváha IV, 18 (rodičům jemně říct chybu). Euthyfrón 4b–e: nádeník spoutaný v příkopu. Hranici zevnitř tradice nesou Kniha o synovské úctě 15 a Rodinné rozpravy 15 (Ceng-c’ zbitý do bezvědomí). **Vynecháno schválně:** táž rozprava říká, že malou hůl má syn vydržet. Student, kterého doma bijí, to nesmí číst jako radu.
+- **Obřad bez úcty, pohřeb bez smutku:** Hovory III, 26 podle SEP Confucius.
+- **Čína dnes** (Pew 2023): k náboženství se hlásí jeden dospělý z deseti (CGSS 2018), tři čtvrtiny během roku navštívily rodinný hrob, Konfuciových chrámů je asi 1 600. Počet konfuciánů Pew neudává a text taky ne.
+
 ## Rozpory a rozhodnutí
 
 - **Buddhova data.** Beru novější dataci podle SEP (smrt kolem 405) a v textu jen „v 5. století př. n. l.“. Architektura ho řadila k Parmenidovi, vychází ale vedle Sókrata. Věta na stránce období 1 („v téže době“) platí dál.
@@ -210,6 +224,6 @@ Přečteno znovu v plném znění: MN 63, SN 36.6, AN 3.38/3.39, SN 56.11, SN 22
 
 ## Otevřené otázky
 
-1. Rozhodnuto 24. 12. 2026: Buddha, Čuang-c’ i Lao-c’. U Lao-c’ zbývá ověřit tradiční datum a místo (T2).
+1. Rozhodnuto 24. 12. 2026: Buddha, Čuang-c’ i Lao-c’. Datum a místo Lao-c’ jsou ověřené (T2).
 2. Rozhodnuto 24. 12. 2026: Buddhu a Konfucia.
 3. Před texty dohledat: české překlady, Britannicu ve vestavěném prohlížeči (šíření buddhismu, Ašóka), Šankarův komentář k Taittiríjópanišadě. Poloha Ságaly a Mengu je vyřešená (K1).

@@ -73,5 +73,8 @@ Schváleno autorem 18. 12. 2026. K3 (22. 12. 2026) dokreslil ikony `pulpit`, `bo
 | Osoba | Atribut | Proč | Pramen | Ikona |
 | --- | --- | --- | --- | --- |
 | Buddha | dva šípy | Bolest přirovnal k prvnímu šípu a naříkání nad ní k druhému. | Samjuttanikája 36, 6 (`sn-36-6`) | `arrows` (nová) |
+| Konfucius | stáj | Po požáru stáje se zeptal na lidi, na koně ne. | Hovory X, 17 (`hovory-legge`) | `stable` (nová) |
+| Lao-c’ | nádoba | Užitečné je na ní to prázdné. | Tao te ťing 11 (`tao-te-ting`) | `vessel` (nová) |
+| Čuang-c’ | motýl | Nevěděl, jestli se Čouovi zdá o motýlovi, nebo motýlovi o Čouovi. | Čuang-c’ 2 (`cuang-c-2`) | `butterfly` (nová) |
 
 - **Buddha: proč ne kolo ani lotos.** Kolo nese v atlasu Boëthius (Štěstěna) a lotos by patřil celé tradici. Dva šípy říkají přímo jeho myšlenku. Autor to vidí ve zprávě kroku T1 a může změnit.
