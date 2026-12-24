@@ -34,6 +34,36 @@ export const ObdobiStranka = z
   .strict();
 
 /**
+ * Okno Mezitím jinde (větev jinde-asie): soubor src/content/okna/<slug období>.mdx. Text MDX je scéna a jedna věc
+ * k vyzkoušení; mapku, místa, lidi a odkazy skládá OknoJinde.astro. Dokud soubor není, platí pole `jinde` období.
+ */
+export const OknoJinde = z
+  .object({
+    obdobi: Obdobi,
+    /** nadpis scény („Otrávený šíp“) */
+    nadpis: Text,
+    /** místo, ze kterého se student dívá: Athény nebo Řím */
+    kotva: z.enum(['athenes', 'rim']).default('athenes'),
+    /** místa, o kterých scéna mluví; `co` je krátce, co se tam dělo */
+    mista: z.array(z.object({ misto: Id, co: Text.max(90) }).strict()).min(1).max(4),
+    /** jedna spojnice, jen když ji má pramen; konce jsou místa mapky nebo kotva */
+    spojnice: z.object({ od: Id, kam: Id, popis: Text }).strict().optional(),
+    /** lidé scény, kteří mají v atlasu data; kdo má `okno: hlavni`, dostane velkou kartu */
+    lide: z.array(Id).max(4).default([]),
+    /** kam okno vede; odkaz bez `href` se ukáže jako připravovaný */
+    odkazy: z.array(OdkazKamDal).min(1).max(3),
+    /** prameny scény navíc k těm, které mají citáty a bloky */
+    zdroje: z.array(Id).default([]),
+  })
+  .strict()
+  .refine((o) => new Set(o.mista.map((m) => m.misto)).size === o.mista.length, { message: 'Místo okna se opakuje.' })
+  .refine((o) => o.mista.every((m) => m.misto !== o.kotva), { message: 'Kotva nepatří mezi místa scény.' })
+  .refine(
+    (o) => !o.spojnice || (o.spojnice.od !== o.spojnice.kam && [o.spojnice.od, o.spojnice.kam].every((id) => id === o.kotva || o.mista.some((m) => m.misto === id))),
+    { message: 'Spojnice vede mezi dvěma různými místy mapky.' },
+  );
+
+/**
  * Směr: soubor src/content/smery/<id>.md(x). Směr s perexem má vlastní stránku /smer/<id>/ a jeho text MDX
  * nese založení, myšlenky, rodokmen, spor, Zkus to žít a Kam dál; směr bez perexu zůstává štítkem v Lidech a směrech.
  */
@@ -131,6 +161,7 @@ export const Nabozenstvi = z
   .strict();
 
 export type TObdobiStranka = z.infer<typeof ObdobiStranka>;
+export type TOknoJinde = z.infer<typeof OknoJinde>;
 export type TSmer = z.infer<typeof Smer>;
 export type TPokus = z.infer<typeof Pokus>;
 export type TNabozenstvi = z.infer<typeof Nabozenstvi>;

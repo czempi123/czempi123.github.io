@@ -7,7 +7,7 @@ import { z } from 'astro/zod';
 import { Blok } from './lib/bloky-schema';
 import { Tyden } from './lib/tydny-schema';
 import { DoHodiny } from './lib/do-hodiny';
-import { ObdobiStranka, Smer, Pokus, Uvod, Nabozenstvi, OdkazKamDal } from './lib/stranky-schema';
+import { ObdobiStranka, OknoJinde, Smer, Pokus, Uvod, Nabozenstvi, OdkazKamDal } from './lib/stranky-schema';
 import { Pojem } from './lib/pojmy';
 import { Osobnost } from './lib/osobnost-schema';
 
@@ -23,6 +23,9 @@ const smery = defineCollection({ loader: vsechny('smery'), schema: Smer });
 
 /** Stránky období /obdobi/<slug>/: soubor se jmenuje jako slug v src/data/obdobi.yaml. */
 const obdobiTexty = defineCollection({ loader: vsechny('obdobi'), schema: ObdobiStranka });
+
+/** Okna Mezitím jinde na stránkách období: soubor se jmenuje jako slug období (src/lib/stranky-schema.ts › OknoJinde). */
+const okna = defineCollection({ loader: vsechny('okna'), schema: OknoJinde });
 
 const otazky = defineCollection({
   loader: vsechny('otazky'),
@@ -166,4 +169,4 @@ const doHodiny = defineCollection({
   schema: DoHodiny,
 });
 
-export const collections = { osobnosti, smery, obdobi: obdobiTexty, otazky, cesty, pokusy, uvody, pojmy, pribehy, nabozenstvi, bloky, kroky, tydny, doHodiny };
+export const collections = { osobnosti, smery, obdobi: obdobiTexty, okna, otazky, cesty, pokusy, uvody, pojmy, pribehy, nabozenstvi, bloky, kroky, tydny, doHodiny };

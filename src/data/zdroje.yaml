@@ -611,6 +611,9 @@ prameny:
   - { id: eusebios-pe-xiv-18, druh: pramen, nazev: "Příprava na evangelium XIV, 18", autor: "Eusebios z Kaisareie", dilo: "Praeparatio evangelica, angl. E. H. Gifford", url: "https://www.tertullian.org/fathers/eusebius_pe_14_book14.htm", overeno: 2026-12-24, poznamka: "Aristoklés o Tímónovi a Pyrrhónovi: tři otázky toho, kdo chce být šťastný; napřed mlčení, potom klid." }
   - { id: sep-paradox-zeno, druh: encyklopedie, nazev: "Zeno's Paradoxes", autor: "Nick Huggett", dilo: "Stanford Encyclopedia of Philosophy", url: "https://plato.stanford.edu/entries/paradox-zeno/", overeno: 2026-12-24, poznamka: "Achilles, šíp, konečný součet nekonečné řady (Cauchy); o výkladu se dál vede spor." }
 
+  # Okno do Asie (větev jinde-asie). Rozbor: docs/podklady/jinde-asie.md.
+  - { id: milindovy-otazky, druh: pramen, nazev: "Milindovy otázky II, 1, 1", autor: neznámý, dilo: "Milindapañha, angl. T. W. Rhys Davids (Sacred Books of the East 35, 1890), s. 40–45", url: "https://archive.org/details/sbe35questionsofkingmilindapart1_202002", overeno: 2026-12-24, poznamka: "Četl jsem text skenu: král Milinda se ptá, kdo je Nágaséna (vlasy, kosti, vědomí, všechno dohromady?); mnich se ptá, čím král přijel, a jestli je vůz oj, náprava, kola nebo korba; král sám dojde k tomu, že „vůz“ je běžně užívané označení, když jsou části pohromadě. Milindu badatelé většinou ztotožňují s řeckým králem Menandrem I." }
+
 citaty:
   - id: obrana-38a
     osoba: sokrates

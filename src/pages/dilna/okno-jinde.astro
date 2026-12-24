@@ -1,0 +1,62 @@
+---
+// Dílna: okno Mezitím jinde (větev jinde-asie, K1) ve všech třech barvách dob, než ho kroky T1 a T3 naplní texty.
+// Scény jsou zkrácené z podkladů (docs/podklady/jinde-asie.md). Příznak `okno: hlavni` tu má Konfucius jen na ukázku,
+// v lide.yaml ho zatím nemá nikdo.
+import Dilna from '../../layouts/Dilna.astro';
+import OknoJinde from '../../components/stranka/OknoJinde.astro';
+import { RozeberVuz, Volba } from '../../components/bloky';
+import { osoba } from '../../lib/data';
+import { adresaStranekOsob } from '../../lib/stranky-osob';
+import { OknoJinde as Schema } from '../../lib/stranky-schema';
+
+const adresa = await adresaStranekOsob();
+const okna = [
+  Schema.parse({
+    obdobi: 1,
+    nadpis: 'Otrávený šíp',
+    mista: [
+      { misto: 'sarnath', co: 'tady podle tradice Buddha poprvé učil' },
+      { misto: 'lu', co: 'tady učil Konfucius' },
+    ],
+    odkazy: [{ nadtitulek: 'Náboženství', text: 'Buddhismus' }, { nadtitulek: 'Náboženství', text: 'Čínská tradice' }],
+  }),
+  Schema.parse({
+    obdobi: 2,
+    nadpis: 'Král a vůz',
+    mista: [
+      { misto: 'sagala', co: 'město krále Milindy' },
+      { misto: 'pataliputra', co: 'odsud vládl Ašóka' },
+    ],
+    spojnice: { od: 'pataliputra', kam: 'athenes', popis: 'Ašóka dal vytesat do skály, že jeho poslové došli až k řeckým králům.' },
+    odkazy: [{ nadtitulek: 'Náboženství', text: 'Buddhismus' }],
+  }),
+  Schema.parse({
+    obdobi: 3,
+    nadpis: 'Desátý',
+    kotva: 'rim',
+    mista: [
+      { misto: 'kaladi', co: 'tady se podle tradice narodil Šankara' },
+      { misto: 'bodhgaja', co: 'místo Buddhova probuzení' },
+      { misto: 'lojang', co: 'čínské hlavní město' },
+    ],
+    spojnice: { od: 'bodhgaja', kam: 'lojang', popis: 'Buddhismus přišel z Indie do Číny s kupci v prvních stoletích našeho letopočtu.' },
+    odkazy: [{ nadtitulek: 'Náboženství', text: 'Hinduismus' }],
+  }),
+];
+const konfucius = osoba('konfucius');
+---
+<Dilna frontmatter={{ titulek: 'Okno Mezitím jinde', perex: 'Co ve stejné době řešili lidé v Asii. Mapka má pro všechna období stejný výřez a barvu doby, ze které se student dívá.' }}>
+  <OknoJinde okno={okna[0]} kotva="okno-1" lide={[{ ...konfucius, okno: 'hlavni' }, osoba('pyrrhon')]} adresa={adresa}>
+    <p>Mnich pohrozil Buddhovi, že odejde, když se nedozví, jestli je svět věčný a co je po smrti. Buddha mu odpověděl příběhem o muži, kterého zasáhl otrávený šíp. Muž si ho nenechal vytáhnout, dokud nebude vědět, kdo střílel, jak byl vysoký a z jakého peří byl šíp.</p>
+    <Volba id="dilna-okno-sip" />
+  </OknoJinde>
+
+  <OknoJinde okno={okna[1]} kotva="okno-2" lide={[osoba('pyrrhon')]} adresa={adresa}>
+    <p>Řecký král, kterému Indové říkali Milinda, se ptal mnicha Nágasény, kdo to vlastně je. Mnich se zeptal na oplátku: čím jsi přijel? Vozem. A co je ten vůz?</p>
+    <RozeberVuz id="rozeber-vuz-okno" obdobi={2} />
+  </OknoJinde>
+
+  <OknoJinde okno={okna[2]} kotva="okno-3" adresa={adresa}>
+    <p>Deset dětí přebrodí řeku a na druhém břehu se spočítá. Každému jich vyjde devět, a tak pláčou pro utopeného. Kolemjdoucí ukáže na toho, kdo zrovna počítal: „Desátý jsi ty.“</p>
+  </OknoJinde>
+</Dilna>

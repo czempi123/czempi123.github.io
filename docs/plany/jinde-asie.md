@@ -24,7 +24,7 @@ Vlastní stránku „Asie“ okno nemá. Byla by to zastávka navíc mezi otázk
 
 ## Jak vypadá vložená mapka
 
-- **Jeden výřez pro všechna období:** od Athén po Luo-jang, 20–125° v. d. a 5–50° s. š. Student hned vidí, jak daleko od Řecka to je. Na telefonu tentýž výřez na výšku kratší, místa v seznamu pod ním.
+- **Jeden výřez pro všechna období:** od Říma a Athén po Luo-jang, asi 10–125° v. d. a 5–50° s. š. (K1 ho rozšířil na západ kvůli Římu). Student hned vidí, jak daleko od Řecka to je. Na telefonu tentýž výřez na výšku kratší, místa v seznamu pod ním.
 - **Papír vložený do stránky období**, s okrajem a stínem jako výstřižek. Pole a tečky v barvě doby, ze které se student dívá; Asie nedostane vlastní barvu (pravidlo 1 v `docs/svety.md`: barva znamená dobu).
 - **Místa jen ta, o kterých scéna mluví**, nejvýš čtyři a k nim Athény nebo Řím jako kotva. Velké řeky (Indus, Ganga, Žlutá řeka, Jang-c’) a dvě tři krajiny.
 - **Jedna spojnice** tam, kde ji pramen má: Ašókův nápis a řečtí králové (období 2), buddhismus z Indie do Číny (období 3). V období 1 žádná, protože o sobě nevěděli.
@@ -61,8 +61,8 @@ Každá třetina se dá schválit a sloučit sama.
 | Krok | Co | Model | Stav |
 | --- | --- | --- | --- |
 | P6N | Tenhle plán a podklady | Opus 5.5 · high se skilly `atlas-obdobi` a `atlas-overeni` | hotovo 24. 12. 2026 |
-| K1 | Vložená mapka, oddíl Mezitím jinde, příznak `okno`, kresba Rozeber vůz (zatím v dílně) | Opus 5.5 · high se skillem `atlas-komponenta` | na řadě |
-| T1 | Buddhismus, okno období 1 a 2, data, hlas na otázce 5, revize | Opus 5.5 · high se skilly `atlas-psani`, `atlas-data`, `atlas-cesta` | čeká |
+| K1 | Vložená mapka, oddíl Mezitím jinde, příznak `okno`, kresba Rozeber vůz (zatím v dílně) | Opus 5.5 · high se skillem `atlas-komponenta` | hotovo 24. 12. 2026 |
+| T1 | Buddhismus, okno období 1 a 2, data, hlas na otázce 5, revize | Opus 5.5 · high se skilly `atlas-psani`, `atlas-data`, `atlas-cesta` | **na řadě** |
 | T2 | Čínská tradice, medailonky Konfucia a schválených, revize | jako T1 | čeká |
 | T3 | Hinduismus, Šankara, okno období 3, revize | jako T1 | čeká |
 | R | Revize celé větve očima věřícího i nevěřícího, celé `npm test` | Opus 5.5 · high se skillem `atlas-revize` | čeká |
@@ -107,25 +107,42 @@ Autor dostal obě otázky na kartičkách 24. 12. 2026. Krok K1 na nich nestojí
 
    Odpověď:
 
-## Zadání K1
+## Po K1
 
-Model a úsilí: Opus 5.5 · high, skilly `atlas-komponenta` a `atlas-psani`.
+Hotové je všechno, na čem budou stát texty. **Na stránkách období se zatím nic nezměnilo:** okno se ukáže, až vznikne jeho soubor. Ukázka všech tří oken a kresby je v dílně `/dilna/okno-jinde/`, kresba sama i na `/dilna/bloky/`.
+
+- **Okno** je soubor `src/content/okna/<období>.mdx`, vzor `_vzor.mdx`. Jména: `pocatky-a-klasicke-recko`, `helenismus-a-rim`, `stredovek`. Pole hlídá `OknoJinde` v `src/lib/stranky-schema.ts`.
+- **Odkaz bez hotové stránky** píš bez `href`: ukáže se jako „připravujeme“. Až stránka náboženství vznikne, `href` doplň.
+- **Mapka** má místa z `mista.yaml`: Lumbiní, Bódhgaja, Sárnáth, Pátaliputra, Ságala, Kaladi, Luo-jang; Zou a Lu tam už byly. Meng chybí schválně.
+- **Příznak `okno: hlavni`** je ve schématu a nemá ho nikdo. Čeká na odpověď 2.
+- **Rozeber vůz** (`<RozeberVuz />`) stojí zatím jen v dílně. Až ho dostane stránka, přidej ho i do náhledů (`scripts/nahledy-kreseb.mjs`), když ho bude potřebovat herna.
+- **Bloky uvnitř okna** nejsou zastavení v přípravě hodiny. Kdyby to učitel chtěl, je to samostatný úkol.
+- **Texty v dílně jsou ukázkové.** Do okna je nepřebírej bez kontroly podle podkladů.
+- **Testy, které se s texty změní:** `tests/e2e/nove-stranky.spec.ts` čeká staré dvě věty (`.jinde`) na období 1 a 3 a žádné na období 2. `tests/e2e/okno-jinde.spec.ts` se přizpůsobí sám.
+
+**Nad čím jsem váhal.** Jestli má kresba rozhovor krále s mnichem ukázat hned: nemá, student by jen opsal odpověď. Jestli dát do pohledu Ty jen Nágasénu: nedal, bez Šankary by atlas vypadal, že buddhistům dává za pravdu.
+
+## Zadání T1
+
+Model a úsilí: Opus 5.5 · high, skilly `atlas-psani`, `atlas-data`, `atlas-cesta`.
 
 ```text
-Pokračuj ve větvi jinde-asie: krok K1 (vložená mapka, oddíl Mezitím jinde, kresba Rozeber vůz).
+Pokračuj ve větvi jinde-asie: krok T1 (stránka Buddhismus, okno období 1 a 2, data, hlas na otázce 5).
 
-Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/jinde-asie. Git a npm přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj. Než začneš, převezmi main, jestli se posunul.
+Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/jinde-asie. Git a npm přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj. Než začneš, převezmi main, jestli se posunul, a podívej se do plánu, jestli autor odpověděl na otázky 1 a 2.
 
-Čti jen: CLAUDE.md, docs/styl.md, docs/pouceni.md, docs/plany/jinde-asie.md, docs/svety.md (Pravidla a Hlavní postavy), v docs/podklady/jinde-asie.md Nejsilnější příběhy 1 až 3 a 10, oddíl d) a Návrh dat (místa).
+Čti jen: CLAUDE.md, docs/styl.md, docs/pouceni.md, docs/plany/jinde-asie.md (celý, hlavně Tři stránky, Hranice a Po K1), docs/podklady/jinde-asie.md (Nejsilnější příběhy, oddíly a) a d), Citáty, Podvržené, Návrh dat, Čtení očima věřícího a nevěřícího), src/content/okna/_vzor.mdx a jednu hotovou stránku náboženství jako vzor stavby.
 
 Udělej:
-1. Ověř do docs/podklady/mapa-orientace.md řeky, města a krajiny pro výřez Athény–Luo-jang (Indus, Ganga, Žlutá řeka, Jang-c’).
-2. Přidej místa z podkladů do mista.yaml. Ságalu a Meng jen s ověřenou polohou.
-3. Postav vloženou mapku nad MiniMapa.astro (pevný výřez, statické SVG, nejvýš čtyři místa a kotva, nepovinná spojnice) a oddíl Mezitím jinde na stránce období: mapka, scéna, jedna věc k vyzkoušení, odkaz. Dosavadní textové pole `jinde` musí dál fungovat, dokud okno nemá text.
-4. Přidej příznak okno: hlavni do schématu osoby, s testem, a kartu ve dvou velikostech. Nikomu ho zatím nedávej: čeká na odpověď 2 v plánu.
-5. Postav kresbu Rozeber vůz podle plánu a dej ji do dílny.
-6. Testy dotčené, snímky 390 a 1440 px ve světlém i tmavém režimu, ovládání klávesnicí a omezený pohyb. Před commitem jednou celé npm test po částech.
-7. Do plánu dopiš Po K1 a zadání T1.
+1. Data podle odpovědí autora. Buddha (a jeho místa, vztahy, prameny) jen když ho schválil; příznak okno: hlavni jen těm, které vybral. Bez odpovědi zůstane Buddha příběhem na stránce, do lide.yaml ho nedávej a v oknech ho neuváděj v poli lide.
+2. Stránka Buddhismus (/nabozenstvi/buddhismus/, období 1): scéna prince se třemi paláci, oddíly Dva šípy, Čtyři pravdy jako u lékaře, Kdo je Nágaséna?, Král, který litoval, Kudy se to šířilo. Aktivity: kresba <RozeberVuz /> a Roztřiď „první, nebo druhý šíp?“. Student si odnese: bolest a to, co k ní přidám, jsou dvě věci.
+3. Okno období 1 (src/content/okna/pocatky-a-klasicke-recko.mdx): otrávený šíp, Volba, na kterou otázku raněný opravdu potřebuje odpověď; odkaz na Buddhismus, Konfucius bez spojnice.
+4. Okno období 2 (src/content/okna/helenismus-a-rim.mdx): král Milinda se ptá mnicha, Ašókův edikt a řečtí králové se spojnicí, Pyrrhón v Indii jednou větou. Student tipne, co je vůz, a na stránce Buddhismus ho rozebere.
+5. Hlas Buddhy na otázce 5 (Kdo vlastně jsem?), jen když je v datech. Odkaz z cesty 2 (Théseova loď) na Rozeber vůz.
+6. Mapa a čas: karta u Asie dostane odkaz na okno.
+7. Revize očima buddhisty, nevěřícího a šestnáctiletého studenta (podklady, Čtení očima věřícího a nevěřícího) a oddíl Ať text nezní jako stroj ze skillu atlas-psani.
+8. Testy dotčené (nove-stranky.spec.ts čeká starý text jinde na období 1 a 3 a žádný na období 2), snímky 390 a 1440 px ve světlém i tmavém režimu. Před commitem jednou celé npm test po částech.
+9. Do plánu dopiš Po T1 a zadání T2 (Čínská tradice, medailonky Konfucia a schválených lidí).
 
-Hranice: nové osoby do dat až po odpovědi autora na otázku 1. Obrázky nestahuj. Commit česky do větve, nic neslučuj ani neposílej na GitHub. Rozhodnutí pokládej jako kartičky.
+Hranice: atlas o pravdivosti náboženství nerozhoduje. Dva šípy a stoikové jsou podobná myšlenka, ne vliv. Pyrrhón nebyl buddhista. Kandahárský nápis nepoužívej. Citáty jen z podkladů. Obrázky nestahuj, filmy ne. Commit česky do větve, nic neslučuj ani neposílej na GitHub. Rozhodnutí pokládej jako kartičky.
 ```

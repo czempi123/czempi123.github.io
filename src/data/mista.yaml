@@ -154,3 +154,14 @@
 - { id: strasburk, nazev: Štrasburk, kde: "ve Štrasburku", dnes: "Štrasburk, Francie", souradnice: [7.752, 48.573] }
 - { id: bethune, nazev: Béthune, kde: "v Béthune", dnes: "Béthune, Francie", souradnice: [2.639, 50.531] }
 - { id: benatky, nazev: Benátky, kde: "v Benátkách", dnes: "Benátky, Itálie", souradnice: [12.332, 45.44] }
+
+# Okno do Asie, krok K1 (24. 12. 2026). Souřadnice z Wikidat (P625): Lumbiní Q9213, Bódhgaja Q176767, Sárnáth Q324394, Patna
+# Q389755, Sijálkot Q643883, Kaladi Q3595324, Luo-jang Q187136. Ságala: většina badatelů ji klade k Sijálkotu
+# (docs/podklady/mapa-orientace.md › Okno do Asie). Meng (Čuang-c’) vynechán: prameny se na poloze neshodnou.
+- { id: lumbini, nazev: Lumbiní, kde: "v Lumbiní", dnes: "Lumbiní, Nepál", souradnice: [83.276, 27.481] }
+- { id: bodhgaja, nazev: Bódhgaja, kde: "v Bódhgaje", dnes: "Bódhgaja, Indie", souradnice: [84.993, 24.695] }
+- { id: sarnath, nazev: Sárnáth, kde: "v Sárnáthu", dnes: "Sárnáth u Váránasí, Indie", souradnice: [83.021, 25.381] }
+- { id: pataliputra, nazev: Pátaliputra, kde: "v Pátaliputře", dnes: "Patna, Indie", souradnice: [85.144, 25.611] }
+- { id: sagala, nazev: Ságala, kde: "v Ságale", dnes: "nejspíš Sijálkot, Pákistán", souradnice: [74.533, 32.5] }
+- { id: kaladi, nazev: Kaladi, kde: "v Kaladi", dnes: "Kaladi, Kérala, Indie", souradnice: [76.439, 10.166] }
+- { id: lojang, nazev: Luo-jang, kde: "v Luo-jangu", dnes: "Luo-jang, Čína", souradnice: [112.424, 34.659] }

@@ -28,6 +28,9 @@ R={
 'Halys':(2,['Kızılırmak','Kiz?lirmak','Kizilirmak']),'Sangarios':(3,['Sakarya']),'Maiandros':(3,['Büyük Menderes','Byk Menderes']),'Hermos':(3,['Gediz']),
 'Jordán':(2,['Jordan']),'Sebú':(3,['Oued Sebou']),'Dněstr':(2,['Dniester']),'Prut':(3,['Prut']),
 'Zeravšan':(2,['Zeravshan','Zarafshon','Zeravshon']),'Murgab':(2,['Murghab','Murgap','Morghab']),'Harírúd':(2,['Harirud','Tejen']),'Karche':(3,['Karkheh']),'Sefídrúd':(3,['Sefid','Qezel Owzan'])}
+# Velké řeky Asie pro okno Mezitím jinde (docs/podklady/mapa-orientace.md › Okno do Asie). Zvlášť, protože jména úseků
+# (Huang, Chang Jiang) platí jen tam a stačí jim hrubší obrys: kreslí se na výřezu od Athén po Luo-jang.
+ASIE={'Indus':['Shiquan','Indus'],'Ganga':['Ganges'],'Žlutá řeka':['Huang'],'Jang-c’':['Tuotuo','Tongtian','Jinsha','Chang Jiang','Yangtze']}
 alias={a:(c,s) for c,(s,l) in R.items() for a in l}
 def lines(g):
   c=g['coordinates'] if g else []
@@ -75,6 +78,29 @@ def chain(ls):
       if z: break
   return ls
 reky=[{'nazev':c,'stupen':R[c][0],'cary':chain(out[c])} for c in R if c in out]
+aliasA={a:c for c,l in ASIE.items() for a in l}
+vAsii=lambda l: 65<l[0][0]<125
+useky=[(x['properties'],[l for l in lines(x['geometry']) if vAsii(l)]) for x in json.load(open(D+'ne_10m_rivers_lake_centerlines.geojson'))['features']]
+numA={p['rivernum']:aliasA[p['name']] for p,ls in useky if ls and p.get('rivernum') and p['name'] in aliasA}
+asie={}
+for p,ls in useky:
+  c=aliasA.get(p['name']) or (numA.get(p.get('rivernum')) if not p['name'] else None)
+  for l in ls:
+    if c and math.dist(l[0],l[-1])>0.1: asie.setdefault(c,[]).append(dp([[round(a[0],3),round(a[1],3)] for a in l],0.02))
+# Úseky velkých asijských řek na sebe v datech navazují jen přibližně a některé jdou proti proudu: spojí se do jednoho toku.
+def spoj(ls):
+  ls=[l[:] for l in ls]; z=True
+  while z:
+    z=False
+    for i in range(len(ls)):
+      for j in range(len(ls)):
+        if i==j: continue
+        for a,b in ((ls[i],ls[j]),(ls[i],ls[j][::-1]),(ls[i][::-1],ls[j])):
+          if math.dist(a[-1],b[0])<0.05: ls[i]=a+b[1:]; del ls[j]; z=True; break
+        if z: break
+      if z: break
+  return ls
+reky+=[{'nazev':c,'stupen':1,'cary':spoj(asie[c])} for c in ASIE]
 J={'Bodamské jezero':['Bodensee'],'Ženevské jezero':['Lake Geneva','Lac Léman'],'Balaton':['Lake Balaton'],'Lago di Garda':['Lago di Garda','Lake Garda'],'Mrtvé moře':['Dead Sea'],'Galilejské jezero':['Sea of Galilee'],'Vanské jezero':['Lake Van'],'Urmijské jezero':['Lake Urmia'],'Tuz':['Lake Tuz'],'Sevan':['Lake Sevan'],'Trasimeno':['Trasimeno'],'Lago di Como':['Lago di Como'],'Bolsenské jezero':['Lago di Bolsena'],'Neuchâtelské jezero':['Neuchâtel'],'Chiemsee':['CHIEMSEE'],'Curyšské jezero':['Zürichsee'],'Lucernské jezero':['Vierwaldstättersee']}
 ja={a:c for c,l in J.items() for a in l}; jez={}
 for f in ['ne_10m_lakes','ne_10m_lakes_europe']:

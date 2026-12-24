@@ -159,9 +159,9 @@ describe('rodokmen směru z vztahy.yaml', () => {
 
 describe('oddíly stránky období', () => {
   it('prázdný oddíl se neukáže a pořadí je pevné', () => {
-    const vse = oddilyObdobi({ osa: 1, otazky: 1, lide: 1, cesty: 1, mapa: 1 });
+    const vse = oddilyObdobi({ osa: 1, jinde: 1, otazky: 1, lide: 1, cesty: 1, mapa: 1 });
     expect(vse.map((x) => x.klic)).toEqual(ODDILY_OBDOBI.map((x) => x.klic));
-    expect(oddilyObdobi({ osa: 0, otazky: 2, lide: 0, cesty: 1, mapa: 0 }).map((x) => x.klic)).toEqual(['otazky', 'cesty']);
+    expect(oddilyObdobi({ osa: 0, jinde: 0, otazky: 2, lide: 0, cesty: 1, mapa: 0 }).map((x) => x.klic)).toEqual(['otazky', 'cesty']);
   });
 });
 

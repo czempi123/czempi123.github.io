@@ -23,6 +23,10 @@ export interface VstupOrientace {
   toky: readonly TokReky[];
   /** krajiny a moře období z krajiny.yaml */
   krajiny: readonly { nazev: string; druh: 'more' | 'krajina'; souradnice: readonly number[] }[];
+  /** jen krajiny ze vstupu, bez orientačních (vložená mapka Mezitím jinde) */
+  jenKrajiny?: boolean;
+  /** jen tyhle řeky dostanou jméno; ostatní toky popisky krajin dál obcházejí */
+  jmenaRek?: readonly string[];
   /** nejvyšší počty popisků */
   nejvys?: { mesta: number; reky: number; krajiny: number };
   /** zvětšení písma proti mini mapě v Době a lidech (Mapa při čtení je malá) */
@@ -122,7 +126,7 @@ export function orientaceMapy(vstup: VstupOrientace): Orientace {
 
   const reky: PopisekReky[] = [];
   const delka = (t: TokReky) => t.useky.reduce((a, u) => a + u.slice(1).reduce((d, b, i) => d + Math.hypot(b[0] - u[i][0], b[1] - u[i][1]), 0), 0);
-  for (const t of [...vstup.toky].sort((a, b) => a.stupen - b.stupen || delka(b) - delka(a))) {
+  for (const t of vstup.toky.filter((x) => !vstup.jmenaRek || vstup.jmenaRek.includes(x.nazev)).sort((a, b) => a.stupen - b.stupen || delka(b) - delka(a))) {
     if (reky.length >= nejvys.reky) break;
     const nalez = podelToku(t, (sirkaTextu(t.nazev, 9.2, 4.4) + 6) * pismo, 16 * pismo, volno);
     if (!nalez) continue;
@@ -142,7 +146,7 @@ export function orientaceMapy(vstup: VstupOrientace): Orientace {
   const odStredu = (ll: readonly number[]) => { const b = naMape(ll); return Math.hypot(b[0] - stredMapy[0], b[1] - stredMapy[1]); };
   const vsechny = [
     ...vstup.krajiny.map((k) => ({ nazev: k.nazev, druh: k.druh, xy: k.souradnice })),
-    ...KRAJINY_NAVIC.filter(vCase).sort((a, b) => odStredu(a.xy) - odStredu(b.xy)).map((k) => ({ nazev: k.nazev, druh: 'krajina' as const, xy: k.xy as readonly number[] })),
+    ...(vstup.jenKrajiny ? [] : KRAJINY_NAVIC).filter(vCase).sort((a, b) => odStredu(a.xy) - odStredu(b.xy)).map((k) => ({ nazev: k.nazev, druh: 'krajina' as const, xy: k.xy as readonly number[] })),
   ];
   for (const k of vsechny) {
     if (krajiny.length >= nejvys.krajiny) break;

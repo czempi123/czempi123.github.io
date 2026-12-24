@@ -656,3 +656,13 @@ Podklad: přání autora z 24. 12. 2026 (udělat některé interaktivní prvky v
 | V Lodi jde označit hranici „Tady už to není Théseova loď“; nic ji nehodnotí a neukládá se | Otázka nemá jednu správnou odpověď; hranice dá studentovi něco, co musí obhájit |
 | Loď v přístavu stojí nad břehem, ne vedle něj; při promítání má ovládání vedle sebe | Prkna jsou dvakrát větší a dá se do nich na telefonu trefit |
 | Texty kroků, zdroje a bloky, které ukládají, se neměnily | Mění se jen to, jak kresba drží v ruce |
+
+## 24. 12. 2026: Okno do Asie, krok K1 (`jinde-asie`)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Okno je vlastní kolekce MDX (`src/content/okna/`), jeden soubor na období. Pole `jinde` platí, dokud soubor nevznikne | Scéna potřebuje bloky a kresby, do pole v YAML se nevejdou; stránky se můžou měnit po jedné |
+| Výřez mapky sahá na západ až k Římu (asi 10–125° v. d.), plán počítal s 20–125° | Řím je kotva období 3 a do užšího výřezu by se nevešel |
+| Hlavní lidé okna mají vlastní příznak `okno: hlavni`. Zatím ho nemá nikdo | `hlavni` má strop sedmi na období a nesmí být jen medailonek; koho označit, rozhodne autor |
+| Meng (Čuang-c’) v datech míst není, Ságala je „nejspíš Sijálkot“ | Prameny se na Mengu neshodnou; u Ságaly jde o většinový názor bez důkazu |
+| Rozeber vůz ukáže rozhovor z pramene až po poslední odpovědi a u pohledu Ty dá slovo i Šankarovi | Student se má rozhodnout sám a atlas neurčuje, která tradice má pravdu |

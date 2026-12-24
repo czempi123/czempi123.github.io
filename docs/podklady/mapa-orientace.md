@@ -89,6 +89,30 @@ Ostatní meze (například Pella od 399 př. n. l., Rhodos od 408 př. n. l., Ta
 | Chorásán | EB: jméno sásánovské, zůstalo i po arabském dobytí |
 | Egypt, Persie | běžná jména; samostatně nedohledáno |
 
+## Okno do Asie
+
+Ověřeno 24. 12. 2026 pro vloženou mapku oddílu Mezitím jinde (`src/lib/okno-asie.ts`). Výřez vede od Říma a Athén po Luo-jang, asi 10–125° v. d.
+
+| Řeka | Tok na mapce (Natural Earth 1 : 10 m, `ne_10m_rivers_lake_centerlines`) | Jméno |
+| --- | --- | --- |
+| Indus | Shiquan a Indus | Wikidata Q7348; EB, heslo Indus |
+| Ganga | Ganges | Wikidata Q5089; EB, heslo Ganges |
+| Žlutá řeka | Huang | Wikidata Q7355 |
+| Jang-c’ | Tuotuo, Tongtian, Jinsha, Chang Jiang a Yangtze | Wikidata Q5413 (Jang-c’-ťiang); EB, heslo Yangtsze-kiang. Posledních pár set kilometrů k moři (od 119,6° v. d.) v datech chybí |
+
+Mapka pojmenuje jen řeky, jejichž popisek nikomu nepřekáží. Ganga proto bývá beze jména: u ní stojí Sárnáth, Bódhgaja a Pátaliputra.
+
+| Místo | Doklad |
+| --- | --- |
+| Lumbiní, Bódhgaja, Sárnáth, Pátaliputra (Patna), Kaladi, Luo-jang | poloha Wikidata P625, čísla v komentáři `src/data/mista.yaml` |
+| Ságala | Většina badatelů ji klade k Sijálkotu, archeologický důkaz chybí: A. Schmiedchen, The Description of Sāgala (present-day Sialkot), Ancient Pakistan XXVIII (2017), s. 61–68. EB, heslo Sialkot: „some authorities identify it“. Proto „nejspíš Sijálkot“ |
+| **Meng (vynechán)** | Š’-ťi 63 říká jen „muž z Mengu“ a SEP polohu neuvádí. Wikipedie ho klade k Meng-čchengu (An-chuej), položka Wikidat Q404817 je jen dnešní Šang-čchiou (Che-nan). Na mapku nepatří |
+
+| Krajina | Doklad |
+| --- | --- |
+| Baktrie | EB: mezi Hindúkušem a Oxem, hlavní město Baktra (Balch). Jen v okně období 2 místo Persie |
+| Indie, Čína, Persie | běžná jména; samostatně nedohledáno |
+
 ## Kde se co ukáže
 
 Na mapu se dostane jen část seznamu: 22. 12. 2026 to bylo 66 měst a 27 krajin a moří (část krajin pochází ze `src/data/krajiny.yaml`, viz `mapa-a-cas.md`).

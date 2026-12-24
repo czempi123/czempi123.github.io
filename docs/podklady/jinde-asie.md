@@ -182,7 +182,8 @@ Zou a Lu už v `mista.yaml` jsou. Konfucius dostane medailonek, jakmile bude mí
 - **Lao-c’.** SEP uvádí obojí: legenda i skutečný starší současník Konfucia. Proto o něm rozhodne autor.
 - **Šankarovo rodiště** zná jen pozdní legenda. Schéma místa příznak `tradovany` nemá; krok D rozhodne, jestli místo vynechat (pak nemá medailonek), nebo dát `kaladi` s `priblizne: true`.
 - **Buddha: osoba, nebo zakladatel?** Architektura říká obojí: Kostra ho má mezi medailonky, pod ní stojí, že zakladatelé patří na stránky náboženství. Otázka pro autora.
-- **Ságala = Sijálkot** jsem v odborném prameni neověřil. Do mapky jen po ověření.
+- **Ságala = Sijálkot** ověřeno v kroku K1: většinový názor, důkaz chybí, proto „nejspíš“ (`mapa-orientace.md` › Okno do Asie).
+- **Meng** v datech není: prameny se na poloze neshodnou. Čuang-c’ tedy místo narození nedostane, dokud se nenajde lepší doklad.
 - **Čuang-c’ a Konfucius.** SEP píše, že terčem Čuang-c’a byli konfuciánští učenci; Konfucius sám v knize vystupuje jako postava, někdy i jako mluvčí autora. Typ `polemika` je proto na hraně a krok D ho ověří na konkrétním místě knihy.
 - **Šankarova slova o Buddhovi** jsou ostrá („nenávist ke všem bytostem“). Na stránku patří jen věcná část sporu.
 
@@ -198,4 +199,4 @@ Zou a Lu už v `mista.yaml` jsou. Konfucius dostane medailonek, jakmile bude mí
 
 1. Koho přidat do dat (Buddha, Čuang-c’, Lao-c’)?
 2. Koho z okna mají studenti opravdu znát?
-3. Před texty dohledat: české překlady, Britannicu ve vestavěném prohlížeči (šíření buddhismu, Ašóka), Šankarův komentář k Taittiríjópanišadě, polohu Ságaly a Mengu.
+3. Před texty dohledat: české překlady, Britannicu ve vestavěném prohlížeči (šíření buddhismu, Ašóka), Šankarův komentář k Taittiríjópanišadě. Poloha Ságaly a Mengu je vyřešená (K1).

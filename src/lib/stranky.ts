@@ -55,6 +55,7 @@ export function strankyObdobi(
  */
 export const ODDILY_OBDOBI = [
   { klic: 'osa', kotva: 'co-se-delo', nazev: 'Co se dělo' },
+  { klic: 'jinde', kotva: 'mezitim-jinde', nazev: 'Mezitím jinde' },
   { klic: 'otazky', kotva: 'otazky-doby', nazev: 'Otázky doby' },
   { klic: 'lide', kotva: 'lide-a-smery', nazev: 'Lidé a směry' },
   { klic: 'cesty', kotva: 'cesty-obdobi', nazev: 'Cesty' },

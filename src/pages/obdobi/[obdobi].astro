@@ -1,6 +1,6 @@
 ---
 // Stránka období /obdobi/<slug>/ (větev antika-doplnky, K1): hlavička v barvě období → úvodní scéna (text MDX
-// v src/content/obdobi/<slug>.mdx) → Co se dělo (kotvy z udalosti.yaml) a Mezitím jinde → Otázky doby →
+// v src/content/obdobi/<slug>.mdx) → Co se dělo (kotvy z udalosti.yaml) → Mezitím jinde (okno src/content/okna; dokud není, dvě věty z pole `jinde`) → Otázky doby →
 // Lidé a směry → Cesty → Na mapě (výřez s odkazem do Mapy a času) → Kam dál → Prameny.
 // Kromě scény, perexu, odstavců k otázkám a Mezitím jinde se všechno skládá z dat; prázdný oddíl se neukáže.
 import UchytCitaty from '../../components/ui/UchytCitaty.astro';
@@ -16,7 +16,8 @@ import MiniMapa from '../../components/osobnost/MiniMapa.astro';
 import KamDal from '../../components/osobnost/KamDal.astro';
 import HraStranky from '../../components/bloky/HraStranky.astro';
 import Prameny from '../../components/osobnost/Prameny.astro';
-import { obdobiPodleId } from '../../lib/data';
+import OknoJinde from '../../components/stranka/OknoJinde.astro';
+import { obdobiPodleId, osoba } from '../../lib/data';
 import { obdobiProRok } from '../../lib/cas-mapy';
 import { zivot, rok as fmtRok, rozpeti } from '../../lib/casy';
 import { adresyStranek, strankyAtlasu } from '../../lib/stranky-typu';
@@ -35,8 +36,9 @@ export async function getStaticPaths() {
 }
 interface Props { zaznam: CollectionEntry<'obdobi'> }
 const { zaznam } = Astro.props;
+const { o, fm, adresa, udalosti, otazkyDoby, cesty, smery, lideObdobi, sProfilem, hlavni, mistaMapy, okno: oknoJinde, oddily } = await castiStrankyObdobi(zaznam);
 const { Content } = await render(zaznam);
-const { o, fm, adresa, udalosti, otazkyDoby, cesty, smery, lideObdobi, sProfilem, hlavni, mistaMapy, oddily } = await castiStrankyObdobi(zaznam);
+const Scena = oknoJinde ? (await render(oknoJinde)).Content : undefined;
 const odkazy = await adresyStranek();
 const dalsiProfily = sProfilem.filter((l) => !l.hlavni);
 const dalsichLidi = lideObdobi.length - sProfilem.length;
@@ -62,7 +64,7 @@ const kamDal = [
 ];
 // Hra pod Lidmi a směry (herna-v1, T) přidá do Pramenů prameny svého bloku.
 const zdrojeHry = fm.hra ? ((await getEntry('bloky', fm.hra))?.data.zdroje ?? []) : [];
-const prameny = await pramenyZTextu(zaznam.body, { prameny: [...udalosti.map((u) => u.zdroj), ...zdrojeHry] });
+const prameny = await pramenyZTextu([zaznam.body, oknoJinde?.body].filter(Boolean).join('\n'), { prameny: [...udalosti.map((u) => u.zdroj), ...(oknoJinde?.data.zdroje ?? []), ...zdrojeHry] });
 // Předmět doby v hlavičce je taky obrázek s licencí (src/lib/svety.ts).
 const predmetDoby = SVETY.find((s) => s.obdobi === o.id)?.predmet.obrazek;
 const stranka = `/obdobi/${zaznam.id}/`;
@@ -87,13 +89,19 @@ const okno = rozpeti(o.okno.od, o.okno.do, o.id === 8);
       <section class="ctenarsky oddil" id={od('osa').kotva} aria-labelledby={`${od('osa').kotva}-nadpis`} data-oddil={od('osa').nazev}>
         <h2 class="t-h2 oddil__nadpis" id={`${od('osa').kotva}-nadpis`} tabindex="-1">{od('osa').nazev}</h2>
         <OsaUdalosti udalosti={udalosti} adresa={adresa} />
-        {fm.jinde && (
+        {!oknoJinde && fm.jinde && (
           <aside class="jinde listek-paska" aria-labelledby="jinde-nadpis">
             <p class="t-nadtitulek jinde__nad" id="jinde-nadpis">Mezitím jinde</p>
             {odstavce(fm.jinde).map((p) => <p set:html={p} />)}
           </aside>
         )}
       </section>
+    )}
+
+    {oknoJinde && Scena && (
+      <OknoJinde okno={oknoJinde.data} lide={oknoJinde.data.lide.map((id) => osoba(id))} adresa={adresa}>
+        <UchytCitaty><Scena /></UchytCitaty>
+      </OknoJinde>
     )}
 
     {ma('otazky') && (

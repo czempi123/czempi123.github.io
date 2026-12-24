@@ -12,6 +12,7 @@ import { tokyRek, vodstvoVyrezu } from '../../lib/vodstvo';
 import { obdelnikyOblouku, orientaceMapy } from '../../lib/orientace';
 import { prekryv, radkyPopisku, type Obdelnik } from '../../lib/mapa';
 import { obdelnikRoku } from '../../lib/trasy-mapy';
+import { REKY_OKNA, krajinyOkna } from '../../lib/okno-asie';
 
 // Společný profil (`dalsi`): místa všech osob stránky; u role stojí, čí je („narození Hipparchie“).
 // Stránka období a tradice (od K1 větve antika-doplnky) předá místo osoby hotová místa (`mista`) a období.
@@ -19,12 +20,15 @@ import { obdelnikRoku } from '../../lib/trasy-mapy';
 // v Době a lidech (sdílený soubor), místo míst života se ukážou jen místa kapitol a oblouky mezi kapitolami za sebou.
 // Stav (právě čtené místo, trasy) nastaví skript Mapy při čtení přes data-stav; název stojí jen u čteného místa.
 // `mistaNavic`: definice míst, která v mista.yaml ještě nejsou (jen dílna s ukázkovými daty).
-interface Props { osoba?: TOsoba; dalsi?: TOsoba[]; vyrez?: Vyrez; mista?: MistoMiniMapy[]; obdobi?: number; cteni?: KrokCteni[]; mistaNavic?: TMisto[] }
+// `okno`: vložená mapka Mezitím jinde (OknoJinde.astro): pevný výřez (`vyrez`), jména jen čtyř velkých řek Asie a dvou
+// tří krajin, žádná orientační města a nejvýš jedna spojnice mezi místy (src/lib/okno-asie.ts).
+interface OknoMapky { telefon: boolean; spojnice?: { od: string; kam: string } }
+interface Props { osoba?: TOsoba; dalsi?: TOsoba[]; vyrez?: Vyrez; mista?: MistoMiniMapy[]; obdobi?: number; cteni?: KrokCteni[]; mistaNavic?: TMisto[]; okno?: OknoMapky }
 const osobyMapy = Astro.props.osoba ? [Astro.props.osoba, ...(Astro.props.dalsi ?? [])] : [];
 // Místa sloučená podle id, s rolemi a roky (src/lib/podklad-sdileny.ts).
 const mista = mistaMiniMapy(osobyMapy, Astro.props.mistaNavic);
 for (const [i, m] of (Astro.props.mista ?? []).entries()) mista.set(`hotove-${i}`, m);
-const { vyrez = vyrezMiniMapy([...mista.values()]) } = Astro.props;
+const { vyrez = vyrezMiniMapy([...mista.values()]), okno } = Astro.props;
 const cteniMapy = Boolean(Astro.props.cteni);
 const obdobi = Astro.props.osoba?.obdobi ?? Astro.props.obdobi ?? 1;
 const p = podklad(vyrez);
@@ -70,6 +74,9 @@ const trasy = osobaTras ? trasyMiniMapy({
   vyska: vyrez.vyska,
   meritko: rohMeritka,
 }) : [];
+// Spojnice okna: oblouk se šipkou bez roku; co znamená, říká věta pod mapkou.
+const xyPodleNazvu = new Map(body.map((b) => [b.nazev, b.xy]));
+const spojnice = okno?.spojnice ? obloukyCteni([{ ...okno.spojnice, krok: 0 }], xyPodleNazvu) : [];
 const nazevMista = new Map(body.map((b) => [b.id, b.nazev]));
 // Mapa při čtení: místa kapitol (každé jednou) a oblouky mezi kapitolami za sebou; popisek strany jako u mini mapy.
 const cteni = Astro.props.cteni;
@@ -97,16 +104,18 @@ const orientace = orientaceMapy({
       : [
           // Společný popisek shluku má další jména stejně velká jako první, odhad je bere jako menší role: rezerva po stranách.
           ...popisky.flatMap((b, i) => radkyMist[i].map((r): Obdelnik => (b.cleny.length > 1 ? [r[0] - 26, r[1], r[2] + 26, r[3]] : [r[0], r[1], r[2], r[3] + (umisteni[i].nahoru ? 0 : snizeni[i])]))),
+          ...spojnice.flatMap((t) => obdelnikyOblouku(t.d)),
           ...trasy.flatMap((t) => [...obdelnikyOblouku(t.d), ...(t.popisek ? [obdelnikRoku(t.rok, t.popisek.x, t.popisek.y)] : [])]),
         ]),
   ],
   toky: tokyRek(vyrez),
-  krajiny: data.krajiny.filter((x) => x.obdobi.includes(obdobi)),
+  krajiny: okno ? krajinyOkna(obdobi) : data.krajiny.filter((x) => x.obdobi.includes(obdobi)),
+  ...(okno ? { jenKrajiny: true, jmenaRek: REKY_OKNA, nejvys: { mesta: 0, reky: 4, krajiny: okno.telefon ? 2 : 3 }, pismo: okno.telefon ? 0.72 : 1 } : {}),
   ...(cteni ? { nejvys: { mesta: 3, reky: 2, krajiny: 0 }, pismo: pismoCteni * 0.8 } : {}),
 });
 const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get(t.kam)} ${t.rok}`).join('; ');
 ---
-<figure class:list={['minimapa', `obdobi-${obdobi}`, { 'minimapa--cteni': cteni }]} style={`--k:${k};--sirka:${vyrez.sirka}`}>
+<figure class:list={['minimapa', `obdobi-${obdobi}`, { 'minimapa--cteni': cteni, 'minimapa--okno': okno, 'minimapa--okno-telefon': okno?.telefon }]} style={`--k:${k};--sirka:${vyrez.sirka}`}>
   <svg viewBox={`0 0 ${vyrez.sirka} ${vyrez.vyska}`} role="img" aria-label={cteni
     ? `Mapa míst příběhu: ${mistaKapitol.map((m) => m.nazev).join(', ')}`
     : `Mapa: ${vidimne.map((b) => (b.popis.length ? `${b.nazev} (${b.popis.join(', ')})` : b.nazev)).join('; ')}${trasy.length ? `. Cesty: ${popisTras}` : ''}`}>
@@ -165,6 +174,9 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
         {trasy.map((t) => t.popisek && <text class="rok-trasy" x={t.popisek.x} y={t.popisek.y} text-anchor="middle">{t.rok}</text>)}
       </g>
     )}
+    {spojnice.map((t) => (
+      <g class="trasy" aria-hidden="true"><path class="trasa" d={t.d} /><path class="trasa__sipka" d={t.sipka} /></g>
+    ))}
     {vidimne.map((b) => (
       <g transform={`translate(${b.xy[0]} ${b.xy[1]})`} class="bod" aria-hidden="true">
         {/* Místo jako razítko v inkoustu období (dva kruhy a střed), ne mince. */}
@@ -204,7 +216,7 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
       <text y="-6">{p.meritko.km} km</text>
     </g>
   </svg>
-  {!cteni && <figcaption class="t-popisek">Podklad: Natural Earth.</figcaption>}
+  {!cteni && !okno && <figcaption class="t-popisek">Podklad: Natural Earth.</figcaption>}
 </figure>
 
 <style>
@@ -305,6 +317,14 @@ const popisTras = trasy.map((t) => `${nazevMista.get(t.od)} → ${nazevMista.get
     .cteni-trasa[data-tah] :is(.cteni-trasa__cara, .cteni-trasa__sipka) { animation: none; }
     .cteni-misto[data-stav='ted'] .cteni-misto__tvar { animation: none; }
   }
+  /* Vložená mapka Mezitím jinde má dva výřezy (počítač, telefon), písmo proto drží svou velikost a nezvětšuje se. */
+  .minimapa.minimapa--okno { --fs-nazev: 17px; --fs-role: 14px; --fs-meritko: 13px; --fs-reka: 15px; --fs-krajina: 14px; --fs-mesto: 13px; }
+  .minimapa.minimapa--okno.minimapa--okno-telefon { --fs-nazev: 14.5px; --fs-meritko: 11.5px; --fs-reka: 11.5px; --fs-krajina: 11.5px; }
+  /* Celý světadíl na jedné mapce: pobřeží a vodní linky tenčí, ať ostrovy nejsou jeden černý shluk. */
+  .minimapa--okno :is(.pevnina, .linka, .mezera, .reka) { --k: 1; }
+  .minimapa--okno-telefon :is(.pevnina, .linka, .mezera, .reka) { --k: .5; }
+  .minimapa--okno-telefon .bod__kruh { r: 5px; stroke-width: 1.6; }
+  .minimapa--okno-telefon .bod__kruh--vnitrni { r: 2.4px; stroke-width: .8; }
   /* Na telefonu se SVG zmenší zhruba na 70 %, popisky proto zvětšíme. */
   @media (max-width: 700px) {
     .minimapa { --fs-nazev: 21px; --fs-role: 18px; --fs-meritko: 17px; }

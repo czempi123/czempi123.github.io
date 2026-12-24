@@ -1,7 +1,7 @@
 // Co stojí na stránce období (/obdobi/<slug>/): části skládané z dat a z frontmatteru. Stránka
 // (src/pages/obdobi/[obdobi].astro) i katalog hodin (src/pages/hodina/katalog.json.ts) berou obsah odsud,
 // takže zastavení v přípravě hodiny jsou vždy tytéž oddíly, které stránka ukáže.
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { data, obdobiPodleId, mistaPodleId } from './data';
 import { interval } from './casy';
 import { adresaOtazky } from './otazky';
@@ -43,12 +43,16 @@ export async function castiStrankyObdobi(zaznam: CollectionEntry<'obdobi'>) {
     const radky = jmena.length > 2 ? [jmena.slice(0, 2).join(', '), `a další ${jmena.length - 2}`] : [jmena.join(', ')];
     return { nazev: m.nazev, souradnice: m.souradnice as [number, number], radky };
   });
+  // Okno Mezitím jinde (větev jinde-asie): má-li období svůj soubor, je z něj vlastní oddíl místo dvou vět v poli `jinde`.
+  const okno = await getEntry('okna', zaznam.id);
+  if (okno && okno.data.obdobi !== o.id) throw new Error(`Okno „${okno.id}“ má období ${okno.data.obdobi}, stránka je období ${o.id}.`);
   const oddily = oddilyObdobi({
     osa: udalosti.length,
+    jinde: okno ? 1 : 0,
     otazky: otazkyDoby.length,
     lide: sProfilem.length + smery.length,
     cesty: cesty.length,
     mapa: mistaMapy.length,
   });
-  return { o, fm, adresa, udalosti, otazkyDoby, cesty, smery, lideObdobi, sProfilem, hlavni, mistaMapy, oddily };
+  return { o, fm, adresa, udalosti, otazkyDoby, cesty, smery, lideObdobi, sProfilem, hlavni, mistaMapy, okno, oddily };
 }

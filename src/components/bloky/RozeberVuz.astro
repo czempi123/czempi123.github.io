@@ -1,0 +1,15 @@
+---
+// Rozeber vůz: student odebírá z vozu kusy a po každém řekne, jestli je to pořád vůz; pak totéž zkusí se sebou
+// (Milindovy otázky II, 1, 1). Nic se neukládá a kresba nenabízí Kam dál.
+// Použití v MDX: <RozeberVuz id="rozeber-vuz" />
+import Ostrov from '../ostrovy/RozeberVuz.svelte';
+
+interface Props {
+  /** kotva kresby */
+  id?: string;
+  /** barva období (1–8) */
+  obdobi?: number;
+}
+const { id = 'rozeber-vuz', obdobi = 1 } = Astro.props;
+---
+<Ostrov client:visible id={id} obdobi={obdobi} />

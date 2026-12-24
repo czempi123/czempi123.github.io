@@ -5,6 +5,7 @@
 import type { TOsoba } from './schema';
 import { data, mistaPodleId } from './data';
 import { vyrezMiniMapy, type MistoMiniMapy, type Vyrez } from './mapa';
+import { VYREZY_OKNA } from './okno-asie';
 import { rok as fmtRok } from './casy';
 import { ROLE_UDALOSTI } from './cas-mapy';
 
@@ -44,10 +45,10 @@ export function klicVyrezu(v: Vyrez): string {
 }
 
 let sdilene: Map<string, Vyrez> | null = null;
-/** Výřezy mini map všech lidí, každý jednou. */
+/** Výřezy mini map všech lidí a vložené mapky Mezitím jinde, každý jednou. */
 export function sdileneVyrezy(): Map<string, Vyrez> {
   if (sdilene) return sdilene;
-  sdilene = new Map();
+  sdilene = new Map(Object.values(VYREZY_OKNA).map((v) => [klicVyrezu(v), v]));
   for (const o of data.lide) {
     if (!o.mista.length) continue;
     const v = vyrezMiniMapy([...mistaMiniMapy([o]).values()]);

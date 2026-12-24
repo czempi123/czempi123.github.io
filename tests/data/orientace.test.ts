@@ -58,7 +58,7 @@ describe('vodstvo', () => {
   it('každá řeka má české jméno jednou a souřadnice ve stupních', () => {
     expect(new Set(vodstvo.reky.map((r) => r.nazev)).size).toBe(vodstvo.reky.length);
     for (const r of vodstvo.reky) for (const c of r.cary) for (const [x, y] of c) {
-      expect(Math.abs(x)).toBeLessThanOrEqual(90);
+      expect(Math.abs(x)).toBeLessThanOrEqual(125);
       expect(y).toBeGreaterThan(10);
       expect(y).toBeLessThan(66);
     }

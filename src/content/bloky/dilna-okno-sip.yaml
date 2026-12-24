@@ -1,0 +1,29 @@
+# Volba · ukázka do dílny /dilna/okno-jinde/ (větev jinde-asie, K1): jedna věc k vyzkoušení v okně období 1.
+# Podle Madždžhimanikáje 63 (docs/podklady/jinde-asie.md, příběh 1). Konečný text napíše krok T1.
+druh: volba
+obdobi: 1
+otazka: Na kterou otázku potřebuje raněný odpověď hned?
+bezDuvodu: true
+ukladat: false
+moznosti:
+  - text: Kdo mě střelil?
+    tah: hledat viníka
+    zpetna: >-
+      Jméno střelce by raněný potřeboval, kdyby ho chtěl potrestat nebo se bránit dalšímu šípu. Jed ale působí teď.
+      Co se stane, když bude nejdřív hledat jeho?
+  - text: Z jakého peří je ten šíp?
+    tah: zkoumat šíp
+    zpetna: >-
+      Přesně na tohle se muž v podobenství ptá, a umře dřív, než se to dozví. Dovedeš si představit chvíli, kdy by
+      na peří záleželo?
+  - text: Kdo ho umí vytáhnout?
+    tah: hledat pomoc
+    zpetna: >-
+      Tahle otázka vede rovnou k lékaři. V podobenství ji muž nepoloží, protože má plnou hlavu jiných. Které otázky
+      v tvém životě jsou jako tahle?
+  - text: Proč se to stalo zrovna mně?
+    tah: ptát se po smyslu
+    zpetna: >-
+      Kdo je raněný, zeptá se na to skoro vždycky. Buddha by neřekl, že je to hloupá otázka, jen že může počkat.
+      Souhlasíš, že počká?
+zdroje: []

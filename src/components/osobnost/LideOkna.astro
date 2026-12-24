@@ -1,0 +1,83 @@
+---
+// Lidé okna Mezitím jinde ve dvou velikostech: kdo má v lide.yaml `okno: hlavni`, dostane velkou kartu s razítkem
+// a větou, proč na něm záleží; ostatní stojí pod ní drobněji jako Další lidé. Použije ho okno i stránka tradice.
+// Bez příznaku jsou všichni malí a nadpis Další lidé se neukáže.
+// <LideOkna lide={lide} obdobi={1} adresa={adresa} />
+import type { TOsoba } from '../../lib/schema';
+import RazitkoCloveka from '../ui/RazitkoCloveka.astro';
+import { zivot } from '../../lib/casy';
+import { nezlomitelne } from '../../lib/sazba.js';
+
+interface Props { lide: TOsoba[]; obdobi: number; adresa: (id: string) => string | undefined }
+const { lide, obdobi, adresa } = Astro.props;
+const hlavni = lide.filter((l) => l.okno === 'hlavni');
+const dalsi = lide.filter((l) => l.okno !== 'hlavni');
+---
+{lide.length > 0 && (
+  <div class={`lide-okna obdobi-${obdobi}`}>
+    {hlavni.length > 0 && (
+      <ul class="lide-okna__hlavni" aria-label="Koho odsud znát">
+        {hlavni.map((l) => {
+          const href = adresa(l.id);
+          const Tag = href ? 'a' : 'div';
+          return (
+            <li>
+              <Tag class:list={['velka', { 'lezi-odkaz': href }]} href={href}>
+                <RazitkoCloveka osoba={l} velikost={96} />
+                <span class="velka__text">
+                  <span class="velka__jmeno">{nezlomitelne(l.jmeno)}</span>
+                  <span class="t-popisek roky">{zivot(l)}</span>
+                  <span class="proc">{nezlomitelne(l.proc)}</span>
+                </span>
+              </Tag>
+            </li>
+          );
+        })}
+      </ul>
+    )}
+    {hlavni.length > 0 && dalsi.length > 0 && <p class="lide-okna__nadpis">Další lidé</p>}
+    {dalsi.length > 0 && (
+      <ul class="lide-okna__dalsi" aria-label={hlavni.length > 0 ? 'Další lidé' : 'Lidé z okna'}>
+        {dalsi.map((l) => {
+          const href = adresa(l.id);
+          const Tag = href ? 'a' : 'div';
+          return (
+            <li>
+              <Tag class="mala" href={href}>
+                <RazitkoCloveka osoba={l} velikost={48} />
+                <span class="mala__text">
+                  <span class="mala__jmeno">{nezlomitelne(l.jmeno)}</span>
+                  <span class="t-popisek roky">{zivot(l)}</span>
+                  <span class="proc">{nezlomitelne(l.kdo)}</span>
+                </span>
+              </Tag>
+            </li>
+          );
+        })}
+      </ul>
+    )}
+  </div>
+)}
+
+<style>
+  .lide-okna { margin-top: var(--s-6); }
+  ul { display: grid; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+  .velka { display: flex; align-items: flex-start; gap: var(--s-4); height: 100%; padding: 20px; color: var(--ink); text-decoration: none; }
+  a.velka { --nat: 0deg; }
+  /* Karta bez stránky nikam nevede: leží na papíře, ale nezvedá se. */
+  div.velka { background: var(--list); box-shadow: var(--lezi); }
+  .velka__text, .mala__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .velka__jmeno { font-size: var(--fs-h3); font-weight: 500; line-height: 1.1; }
+  .mala { display: flex; align-items: flex-start; gap: var(--s-4); color: var(--ink); text-decoration: none; }
+  .mala__text { padding-top: 4px; }
+  .mala__jmeno { font-size: var(--fs-listek); font-weight: 500; line-height: 1.25; }
+  .velka .proc { margin-top: var(--s-2); }
+  .roky { color: var(--ink-2); }
+  .proc { font-size: var(--fs-maly); line-height: 1.45; color: var(--ink-2); }
+  .lide-okna__nadpis { margin: var(--s-6) 0 var(--s-4); font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 600; color: var(--ink-2); }
+  a:is(.velka, .mala):focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  a.velka:hover .velka__jmeno, a.mala:hover .mala__jmeno { text-decoration: underline; text-decoration-color: var(--tuzka); text-decoration-thickness: 1.5px; text-underline-offset: 0.15em; }
+  @media (min-width: 700px) {
+    .lide-okna__hlavni:has(li:nth-child(2)), .lide-okna__dalsi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

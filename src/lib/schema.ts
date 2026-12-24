@@ -88,6 +88,12 @@ export const Osoba = z
      */
     hlavni: z.literal(true).optional(),
     /**
+     * Koho z okna Mezitím jinde má student opravdu znát: v okně a na stránce tradice dostane velkou kartu, ostatní
+     * menší (src/components/osobnost/LideOkna.astro). Není to `hlavni`: ta patří období, má strop sedm lidí a nesmí být
+     * medailonek. Výběr schvaluje autor (docs/plany/jinde-asie.md); hlídá ho tests/data/okno-jinde.test.ts.
+     */
+    okno: z.literal('hlavni').optional(),
+    /**
      * Data jsou úplná a ověřená a osoba dostane stránku medailonku /osobnost/<id>/, generovanou jen z dat
      * (src/components/osobnost/StrankaMedailonku.astro). Kritéria hlídá tests/data/medailonky.test.ts;
      * až osoba dostane profil v MDX, příznak se smaže. Postup vyplňování: skill atlas-data.

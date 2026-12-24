@@ -1,0 +1,98 @@
+---
+// Mezitím jinde: okno z období, ve kterém student právě je, do Asie (větev jinde-asie, docs/plany/jinde-asie.md).
+// Nahoře pole v barvě doby a na něm vložená mapka z papíru (pevný výřez od Říma po Luo-jang) s místy scény;
+// pod ním scéna s jednou věcí k vyzkoušení (slot), lidé ve dvou velikostech a odkazy dál.
+// Barvu drží období, ze kterého se student dívá; Asie vlastní nemá (docs/svety.md, pravidlo 1).
+// Mapka je v kódu dvakrát (počítač, telefon) nad týmž výřezem; obrys pobřeží je sdílený soubor /podklad/<klíč>.svg.
+// Data okna: src/content/okna/<slug období>.mdx, schéma OknoJinde v src/lib/stranky-schema.ts.
+// Použití: <OknoJinde okno={okno.data} lide={…} adresa={adresa}><Scena /></OknoJinde>
+import type { TOknoJinde } from '../../lib/stranky-schema';
+import type { TOsoba } from '../../lib/schema';
+import type { MistoMiniMapy } from '../../lib/mapa';
+import { mistaPodleId } from '../../lib/data';
+import { VYREZY_OKNA } from '../../lib/okno-asie';
+import { ODDILY_OBDOBI } from '../../lib/stranky';
+import { nezlomitelne } from '../../lib/sazba.js';
+import MiniMapa from '../osobnost/MiniMapa.astro';
+import LideOkna from '../osobnost/LideOkna.astro';
+
+interface Props {
+  okno: TOknoJinde;
+  lide?: TOsoba[];
+  adresa: (id: string) => string | undefined;
+  /** kotva oddílu; dílna má oken víc na jedné stránce */
+  kotva?: string;
+}
+const ODDIL = ODDILY_OBDOBI.find((x) => x.klic === 'jinde')!;
+const { okno, lide = [], adresa, kotva = ODDIL.kotva } = Astro.props;
+const misto = (id: string) => {
+  const m = mistaPodleId.get(id);
+  if (!m) throw new Error(`Okno „${okno.nadpis}“: místo „${id}“ není v mista.yaml.`);
+  return m;
+};
+const odkud = misto(okno.kotva);
+const mista = okno.mista.map((m) => ({ ...misto(m.misto), co: m.co }));
+const body: MistoMiniMapy[] = [odkud, ...mista].map((m) => ({ nazev: m.nazev, souradnice: m.souradnice as [number, number], radky: [] }));
+const spojnice = okno.spojnice ? { od: misto(okno.spojnice.od).nazev, kam: misto(okno.spojnice.kam).nazev } : undefined;
+---
+<section class={`oddil oddil--siroky okno obdobi-${okno.obdobi} svet-${okno.obdobi}`} id={kotva} aria-labelledby={`${kotva}-nadpis`} data-oddil={ODDIL.nazev}>
+  <h2 class="t-h2 okno__oddil" id={`${kotva}-nadpis`} tabindex="-1">{ODDIL.nazev}</h2>
+  <div class="okno__pole">
+    <div class="okno__mapka">
+      <div class="okno__pocitac"><MiniMapa mista={body} obdobi={okno.obdobi} vyrez={VYREZY_OKNA.notebook} okno={{ telefon: false, spojnice }} /></div>
+      <div class="okno__telefon"><MiniMapa mista={body} obdobi={okno.obdobi} vyrez={VYREZY_OKNA.telefon} okno={{ telefon: true, spojnice }} /></div>
+    </div>
+    <ul class="okno__mista t-ovladani" aria-label="Místa na mapce">
+      <li><strong>{odkud.nazev}</strong> odsud se díváš</li>
+      {mista.map((m) => <li><strong>{m.nazev}</strong> {nezlomitelne(m.co)}</li>)}
+    </ul>
+    {okno.spojnice && <p class="okno__spojnice t-ovladani">Čára na mapce: {nezlomitelne(okno.spojnice.popis)}</p>}
+  </div>
+  <div class="ctenarsky okno__scena">
+    <h3 class="t-h3 okno__nadpis">{nezlomitelne(okno.nadpis)}</h3>
+    <slot />
+    <LideOkna lide={lide} obdobi={okno.obdobi} adresa={adresa} />
+    <ul class="okno__odkazy" aria-label="Kam odsud">
+      {okno.odkazy.map((o) => (
+        <li>
+          {o.href
+            ? <a class="okno__odkaz lezi-odkaz" href={o.href}><span class="t-nadtitulek">{o.nadtitulek}</span><span class="okno__cil">{o.text}</span></a>
+            : <div class="okno__odkaz zakazane"><span class="t-nadtitulek">{o.nadtitulek} · připravujeme</span><span class="okno__cil">{o.text}</span></div>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .okno { max-width: 960px; margin: var(--s-9) auto 0; }
+  .okno__oddil { margin: 0 0 var(--s-5); }
+  .okno__oddil:focus { outline: none; }
+  .okno__oddil:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  /* Pole v barvě doby jako u Hlavních postav; na něm leží mapka vystřižená z papíru. */
+  .okno__pole { position: relative; isolation: isolate; margin-inline: calc(-1 * var(--s-3)); padding: var(--s-4) var(--s-3) var(--s-5); color: var(--na, var(--na-pp)); }
+  .okno__pole::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--zrno-pole) var(--pole, var(--pp)); clip-path: var(--strih-1); }
+  .okno__mapka { rotate: calc(-0.4deg * var(--natoceni)); padding: 6px; background: var(--list); box-shadow: var(--lezi-zved); color: var(--ink); }
+  .okno__pocitac { display: none; }
+  .okno__mista { display: grid; gap: var(--s-1) var(--s-6); margin: var(--s-4) 0 0; padding: 0 var(--s-2); list-style: none; }
+  .okno__mista strong { margin-right: 4px; font-weight: 700; }
+  .okno__spojnice { margin: var(--s-3) 0 0; padding: 0 var(--s-2); }
+  .okno__scena { margin: var(--s-6) auto 0; }
+  .okno__nadpis { margin: 0 0 var(--s-4); }
+  .okno__odkazy { display: grid; gap: var(--s-4); margin: var(--s-6) 0 0; padding: 0; list-style: none; }
+  .okno__odkazy li { display: flex; }
+  .okno__odkaz { display: flex; flex: 1; flex-direction: column; gap: var(--s-1); padding: var(--s-4) var(--s-5); color: var(--ink); text-decoration: none; }
+  a.okno__odkaz:hover .okno__cil { text-decoration: underline; text-decoration-color: var(--tuzka); text-decoration-thickness: 1.5px; text-underline-offset: 0.14em; }
+  a.okno__odkaz:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .okno__odkaz .t-nadtitulek { color: var(--ink-3); }
+  .okno__odkaz.zakazane .t-nadtitulek { color: inherit; }
+  .okno__cil { font-size: var(--fs-titulek); line-height: 1.2; }
+  @media (min-width: 700px) {
+    .okno__pole { margin-inline: calc(-1 * var(--s-5)); padding: var(--s-5) var(--s-5) var(--s-6); }
+    .okno__mapka { padding: 8px; }
+    .okno__pocitac { display: block; }
+    .okno__telefon { display: none; }
+    .okno__mista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .okno__odkazy { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
