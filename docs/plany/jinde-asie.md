@@ -165,6 +165,8 @@ Nad čím jsem váhal:
 - Pyrrhón a Indie jen „vypráví se“. Podobnost myšlenek okno netvrdí.
 - Volba v okně 1 neříká, co by odpověděl Buddha. Vazba se ptá jen na raněného.
 
+Ověření: vitest 2 232 prošlo. Celá sada v prohlížeči (1 307) prošla až na tři testy; po opravě prošly i ty. Snímek `hra-serad-1440-noc` je o jeden pixel vyšší, protože okno posunulo hru na stránce níž. Přegenerovaný je jen pro Mac; při sloučení může na GitHubu chtít totéž snímek pro Linux.
+
 ## Zadání T2
 
 Model a úsilí: Opus 5.6 · high, v Claude Code (nové vlákno projektu), skilly `atlas-overeni`, `atlas-psani`, `atlas-data`, `atlas-osobnost`, `atlas-cesta`.
