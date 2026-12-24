@@ -375,3 +375,58 @@ test('kdy je dost: dolévání klávesnicí, proud jen při dolití; kresba stoj
   expect(await obsah.evaluate((o) => !!(o.querySelector('#kolik-je-dost-pohar')!.compareDocumentPosition(o.querySelector('#cesta6-bunda')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   await expect(kresba).not.toHaveClass(/\bblok\b/);
 });
+
+/** Tažení myší od středu prvku. */
+async function tahni(page: Page, prvek: Locator, dx: number) {
+  const b = (await prvek.boundingBox())!;
+  const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + dx, y, { steps: 8 });
+  await page.mouse.up();
+}
+
+test('dvě půlky tažením: malý tah kartu jen natrhne a složí se, větší ji roztrhne', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const kresba = await priprav(page, PULKY);
+  await kresba.locator('.kresba__platno').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  const prava = kresba.locator('.pulka-prava');
+  await tahni(page, prava.locator('.list'), 40);
+  await expect(kresba.getByRole('button')).toHaveText(['Roztrhnout kartu']);
+  await expect.poll(() => prava.evaluate((e) => getComputedStyle(e).transform)).toBe('none');
+  // Dovnitř se papír netrhá.
+  await tahni(page, prava.locator('.list'), -160);
+  await expect(kresba.getByRole('button')).toHaveText(['Roztrhnout kartu']);
+  await tahni(page, prava.locator('.list'), 260);
+  await expect(kresba.getByRole('radiogroup', { name: 'Co se stane na druhé půlce' })).toBeVisible();
+  await expect(kresba.locator('.kresba__popis')).toHaveText('Kamarád odepíše, že je to dobré. To je jeho půlka. Tvoje byla ta zpráva.');
+  // Druhá karta je celá a trhá se i za levou půlku.
+  await kresba.getByRole('radio', { name: 'Známka' }).check({ force: true });
+  await tahni(page, kresba.locator('.pulka-leva .list'), -260);
+  await expect(kresba.getByRole('radio', { name: 'Sednou' })).toBeChecked();
+});
+
+test('kdy je dost: džbán lije klepnutím i držením; co je navíc, přeteče a hladina stojí', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const kresba = await priprav(page, POHAR);
+  await kresba.locator('.kresba__platno').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  // Místo, kde džbán stojí: nakloněný se při lití posune, plocha k chycení ne.
+  const b = (await kresba.locator('.dzban .chyt').boundingBox())!;
+  const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
+  const popis = kresba.locator('.kresba__popis');
+  await page.mouse.click(x, y);
+  await expect(popis).toHaveText(/^První doušky\./);
+  await expect(kresba.locator('.kaluz')).not.toHaveClass(/\bje\b/);
+  // Držení lije dál, puštění přestane a klepnutí na konci držení už nic nepřidá.
+  await page.mouse.down();
+  await expect(popis).toContainText('přeteče', { timeout: 5000 });
+  await page.mouse.up();
+  await expect(kresba.locator('.kaluz')).toHaveClass(/\bje\b/);
+  await expect.poll(() => posunY(kresba.locator('.voda'))).toBe(82);
+  await kresba.getByRole('button', { name: 'Od začátku' }).click();
+  await page.waitForTimeout(900);
+  await expect(popis).toHaveText(/^Máš žízeň/);
+  await expect(kresba.locator('.kaluz')).not.toHaveClass(/\bje\b/);
+});

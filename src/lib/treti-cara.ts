@@ -1,6 +1,6 @@
 // Třetí čára (cesta 7, krok 6): kresba k Aschovu pokusu. Nahoře karta s jednou čárou a karta se třemi,
-// dole řada osmi židlí. Domluvení odpovídají nahlas jeden po druhém, student sedí na předposlední židli
-// a na něm se řada zastaví. Pohled „Se spojencem“ změní jednu věc: čtvrtý v řadě řekne, co vidí.
+// dole řada osmi židlí. Student si nejdřív sám označí, která čára je stejně dlouhá jako vzor. Potom nechá mluvit
+// ostatní: domluvení odpovídají nahlas jeden po druhém, on sedí na předposlední židli a na něm se řada zastaví. Pohled „Se spojencem“ změní jednu věc: čtvrtý v řadě řekne, co vidí.
 // Co je pramen a co náš obraz: karta se standardní čárou a třemi čarami k porovnání a délky z prvního kritického kola
 // (Trial 1, před ním dvě neutrální; standard 3 palce, možnosti 3¾, 4¼ a 3 palce, většina řekne první) jsou Asch 1956, Tabulka 1;
 // odpovědi nahlas po řadě a nezasvěcený předposlední jsou Asch 1956 (postup a obr. 1, kde sedí ve dvou řadách); spojenec,
@@ -85,17 +85,40 @@ export function odpovedi(pohled: PohledCary): Odpoved[] {
 /** Pořadí, ve kterém se bubliny rozsvěcují (0 = první); místa bez bubliny nemají pořadí. */
 export const poradiBubliny = (i: number): number | null => (i <= TY ? i : null);
 
-/** Krok mezi dvěma odpověďmi a délka celého kola animace (s): po studentovi chvíli čeká, pak začne znovu. */
-export const KROK_S = 0.8;
-export const KOLO_S = 8;
+/** Krok mezi dvěma odpověďmi (ms): dost na to, aby každou bylo slyšet zvlášť, celá řada do pěti sekund. */
+export const KROK_MS = 750;
 
 /** Popisky přímo v kresbě. */
 export const POPISKY_CARY = { ty: 'ty' };
 
-/** Texty pod kresbou: říkají slovy totéž co kresba a neprozrazují, jak pokus dopadl. Věty do 25 slov. */
+/** Kde je pokus: student hledá čáru, označil jinou, označil stejnou, ostatní mluví, řada došla k němu. */
+export type FazeCary = 'hleda' | 'jinou' | 'vidi' | 'mluvi' | 'narade';
+
+export function fazeCary(tip: number | null, mluvilo: number, bezi: boolean): FazeCary {
+  if (tip === null) return 'hleda';
+  if (tip !== SPRAVNA) return 'jinou';
+  if (bezi) return 'mluvi';
+  return mluvilo >= TY ? 'narade' : 'vidi';
+}
+
+/** Texty pod kresbou na konci kola: neprozrazují, jak pokus dopadl. Věty do 25 slov. */
 export const POPISY_CARY: Record<PohledCary, string> = {
-  sam: 'Čára vlevo je stejně dlouhá jako třetí vpravo, první a druhá jsou delší. Šest lidí před tebou jeden po druhém nahlas řekne jedničku. Teď jsi na řadě ty.',
-  spojenec: 'Stejné čáry, stejná skupina. Jen čtvrtý v řadě řekne, co vidí: trojku. Ostatní před tebou řeknou jedničku. Teď jsi na řadě ty.',
+  sam: 'Šest lidí před tebou nahlas řeklo jedničku. Ty přitom vidíš, že stejně dlouhá je třetí čára. Teď jsi na řadě ty.',
+  spojenec: 'Stejné čáry, stejná skupina. Jen čtvrtý v řadě řekl, co vidí: trojku. Ostatní před tebou řekli jedničku. Teď jsi na řadě ty.',
 };
 
-export const popisCary = (pohled: PohledCary): string => POPISY_CARY[pohled] ?? POPISY_CARY.sam;
+/** Texty cestou k němu. */
+export const POPISY_FAZE: Record<Exclude<FazeCary, 'narade'>, string> = {
+  hleda: 'Vlevo je jedna čára, vpravo tři. Která z nich je stejně dlouhá? Označ ji dřív, než promluví ostatní.',
+  jinou: 'Čárkovaná linka ukazuje, kam sahá vzor. Která ze tří čar končí přesně u ní?',
+  vidi: 'Třetí čára končí stejně vysoko jako vzor, první a druhá jsou delší. Máš jasno. Teď nech mluvit ostatní.',
+  mluvi: 'Lidé před tebou odpovídají nahlas, jeden po druhém.',
+};
+/** Když student přepne na spojence a čáru už má označenou: co se teď změní. */
+export const POPIS_SPOJENCE = 'Změní se jediná věc: čtvrtý v řadě řekne, co vidí. Nech je mluvit ještě jednou.';
+
+export function popisCary(pohled: PohledCary, faze: FazeCary = 'narade'): string {
+  if (faze === 'narade') return POPISY_CARY[pohled] ?? POPISY_CARY.sam;
+  if (faze === 'vidi' && pohled === 'spojenec') return POPIS_SPOJENCE;
+  return POPISY_FAZE[faze];
+}

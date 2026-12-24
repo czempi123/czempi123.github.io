@@ -1,7 +1,7 @@
 // Cesta 33 „Co když přijde to nejhorší?“ a kresba „Strhni masku“ (krok 4). Přehled má osm kroků a filozofy Seneku
-// a Epiktéta; kroky se otevřou a poslední má Závěr cesty. Kresba: při omezeném pohybu leží maska vedle tváře (výsledek),
-// tlačítko pohybu chybí a text pod kresbou říká totéž co ona; přepínač masek jde klávesnicí. S pohybem maska sjíždí
-// z tváře, jde zastavit a zastavená ukáže výsledek i hned po načtení. Obě šířky ve světlém i tmavém režimu s axe.
+// a Epiktéta; kroky se otevřou a poslední má Závěr cesty. Kresba: masku strhne student,
+// tažením nebo tlačítkem; málo odtažená se vrátí na tvář, strhnutá leží vedle a jde nasadit zpátky. Text pod nasazenou
+// maskou nic neprozradí. Přepínač masek i tlačítko jdou klávesnicí. Obě šířky ve světlém i tmavém režimu s axe.
 // Logiku hlídá tests/data/maska.test.ts.
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
@@ -44,12 +44,11 @@ async function popiskyVolne(kresba: Locator) {
 
 /** Maska leží vedle tváře: obdélníky se nepřekrývají a maska je vpravo. */
 async function maskaVedle(kresba: Locator) {
-  const r = await kresba.evaluate((k) => {
+  await expect.poll(() => kresba.evaluate((k) => {
     const m = k.querySelector('.maska')!.getBoundingClientRect();
     const t = k.querySelector('.tvar')!.getBoundingClientRect();
     return { prekryv: m.left < t.right && t.left < m.right && m.top < t.bottom && t.top < m.bottom, vpravo: m.left > t.left };
-  });
-  expect(r).toEqual({ prekryv: false, vpravo: true });
+  })).toEqual({ prekryv: false, vpravo: true });
 }
 
 test('přehled cesty 33: osm kroků, Seneca a Epiktétos, kroky se otevřou a poslední má závěr', async ({ page }) => {
@@ -72,18 +71,25 @@ for (const { sirka, vyska } of [{ sirka: 390, vyska: 844 }, { sirka: 1440, vyska
       const kresba = await priprav(page);
       const popis = kresba.locator('.kresba__popis');
 
-      // Bez pohybu: maska leží vedle tváře, popisky svítí a tlačítko pohybu chybí.
-      await expect(kresba.getByRole('button', { name: 'Zastavit pohyb' })).toHaveCount(0);
+      // Maska drží na tváři a text se ptá; po stisku leží vedle a popisky svítí. Samo se nic nehýbe.
+      await expect(kresba.getByRole('button')).toHaveText(['Strhnout masku']);
+      await expect(popis).toHaveText(popisMasky('mensi', false));
+      expect(await kresba.locator('.stitky').evaluate((e) => getComputedStyle(e).opacity)).toBe('0');
+      await kresba.getByRole('button', { name: 'Strhnout masku' }).click();
       await expect(popis).toHaveText(popisMasky('mensi'));
+      await expect.poll(() => kresba.locator('.stitky').evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
       await maskaVedle(kresba);
-      expect(await kresba.locator('.stitky').evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
       await popiskyVolne(kresba);
 
-      // Přepínač masek jde klávesnicí: šipka přepne na druhou masku a text pod kresbou se změní.
+      // Přepínač masek jde klávesnicí: šipka přepne na druhou masku, ta zase drží na tváři.
       await kresba.getByRole('radio', { name: 'První maska' }).focus();
       await page.keyboard.press('ArrowRight');
       await expect(kresba.getByRole('radio', { name: 'Druhá maska' })).toBeChecked();
+      await expect(popis).toHaveText(popisMasky('stejna', false));
+      await kresba.getByRole('button', { name: 'Strhnout masku' }).focus();
+      await page.keyboard.press('Enter');
       await expect(popis).toHaveText(popisMasky('stejna'));
+      await expect(kresba.getByRole('button', { name: 'Nasadit masku zpátky' })).toBeFocused();
       await maskaVedle(kresba);
       await popiskyVolne(kresba);
 
@@ -94,23 +100,30 @@ for (const { sirka, vyska } of [{ sirka: 390, vyska: 844 }, { sirka: 1440, vyska
   }
 }
 
-test('strhni masku: pohyb běží a jde zastavit; zastavená ukáže masku vedle tváře', async ({ page }) => {
+test('strhni masku tažením: málo odtažená se vrátí, víc odtažená dosedne vedle a jde nasadit zpátky', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const kresba = await priprav(page);
-  const jmeno = () => kresba.locator('.maska').evaluate((e) => getComputedStyle(e).animationName);
-  await expect(kresba.getByRole('button', { name: 'Zastavit pohyb' })).toBeVisible();
-  expect(await jmeno()).toContain('maska-strhni');
-  expect(await kresba.locator('.maska').evaluate((e) => getComputedStyle(e).animationPlayState)).toBe('running');
-
-  // Zastaveno hned po načtení, kdy maska ještě drží na tváři: kresba ukáže výsledek, ne zamrzlý okamžik.
-  await kresba.getByRole('button', { name: 'Zastavit pohyb' }).click();
-  await expect(kresba.getByRole('button', { name: 'Pustit pohyb' })).toBeVisible();
-  expect(await jmeno()).toBe('none');
+  await kresba.locator('.kresba__platno').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  const popis = kresba.locator('.kresba__popis');
+  const posun = () => kresba.locator('.maska').evaluate((e) => new DOMMatrixReadOnly(getComputedStyle(e).transform).m41);
+  const tahni = async (dx: number) => {
+    const b = (await kresba.locator('.maska .k-pp').boundingBox())!;
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 4);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width / 2 + dx, b.y + b.height / 4, { steps: 6 });
+    await page.mouse.up();
+  };
+  await tahni(20);
+  await expect.poll(posun).toBe(0);
+  await expect(popis).toHaveText(popisMasky('mensi', false));
+  await tahni(90);
+  await expect(popis).toHaveText(popisMasky('mensi'));
+  await expect.poll(posun).toBe(146);
   await maskaVedle(kresba);
-
-  // Pustit pohyb začne znovu od nasazené masky.
-  await kresba.getByRole('button', { name: 'Pustit pohyb' }).click();
-  expect(await jmeno()).toContain('maska-strhni');
+  await kresba.getByRole('button', { name: 'Nasadit masku zpátky' }).click();
+  await expect.poll(posun).toBe(0);
+  await expect(popis).toHaveText(popisMasky('mensi', false));
 });
 
 // Kdo je na tvé straně (větev interaktivita-v1, T1): krok 8 přečte z deníku Volby z kroků 1 a 3, konečnou polohu
