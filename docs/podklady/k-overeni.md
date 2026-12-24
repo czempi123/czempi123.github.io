@@ -110,7 +110,7 @@ Po revizi autora vynechány i vedlejší postavy a popisy, které příběh nene
 | --- | --- | --- |
 | Fotka šatů (#TheDress) | Licenci fotky jsem neověřoval; atlas ji proto neukazuje a případ stojí jen na popisu. | Hotovo 4. 10. 2026: krok 6 má vlastní kresbu `<Saty />`, bez fotky. |
 | Kresba šatů (krok 6) | Barvy šatů (`#8f9bd0`, `#74633f`) jsou odhad podle podkladů („pixely fotky jsou modré a hnědé“), ne měření fotky. Místnost, postava, obraz, kočka, váza a lampa jsou naše volba; obě světla jsou dopočítaná ze šatů, ne změřená. První verze (šaty na ramínku před barevnou stěnou) dojem nevyvolala. Jak silně působí druhá, se studenty ověřené není; text pod ní proto mluví o fotce, ne o tom, co student vidí. | Při revizi celku 4 (P10) vyzkoušet na telefonu i notebooku; kdyby dojem nevznikal, upravit světla v `src/lib/saty.ts`. |
-| Platón, Pyrrhón a Epikúros na stránce otázky 7 | Věty jsou ověřené (`celek-1-pravda.md`, Velká otázka 7), ale podle rozhodnutí z 1. 10. přibudou až s vlastním profilem. | Doplnit do `hlasy` v `src/content/otazky/jak-poznam-pravdu.mdx`, až profil vznikne. Citát `menon-98a` pro Platóna už je v datech. |
+| Platón, Pyrrhón a Epikúros na stránce otázky 7 | Věty jsou ověřené (`celek-1-pravda.md`, Velká otázka 7), ale podle rozhodnutí z 1. 10. přibudou až s vlastním profilem. | Doplnit do `hlasy` v `src/content/otazky/jak-poznam-pravdu.mdx`, až profil vznikne. Citát `menon-98a` pro Platóna už je v datech. **Vyřízeno 24. 12. 2026 pro Epikúra a Pyrrhóna** (hlas Pyrrhóna v `antika-dluh`, P7a); Platón zbývá. |
 
 Vědomě vynecháno: Sókratův posměšek o praseti a paviánovi jako měřítku (Theaitétos 161c; podklad ho vede jen jako barvu, ne argument), jméno Prótagorova přítele z Theaitéta (nese jen rámec), prodej šatů a telefonáty výrobci, jména majitelky a výrobce šatů, Kdo žil dřív? Prótagorás × Sókratés (je v Prótagorově profilu).
 
@@ -953,7 +953,7 @@ Podklady: `docs/podklady/antika-dluh.md`.
 
 | Co | Stav | Co dál |
 | --- | --- | --- |
-| Démokritos B191 (závist) | Řecký text z blogu Laudator Temporis Acti, přesné místo u Stobaia nezapsáno | Před zápisem do `zdroje.yaml` otevřít Stobaia nebo 2. díl Dielse |
+| Démokritos B191 (závist) | Řecký text z blogu Laudator Temporis Acti, přesné místo u Stobaia nezapsáno | **Vyřízeno 24. 12. 2026 (P7a):** Stobaios III, 1, 210, celé znění čteno u Dielse (1906) |
 | Simplikios, Komentář k Fyzice 1012.22, 1014.5, 1108.18–28 | Jen přes SEP | Želvu a Diogenovu chůzi podat bez Simplikiova jména |
 | Číše s hrdinou a želvou (Řím, Villa Giulia, inv. 3591) | Jen popis v SEP | Nejvýš s „možná“; obrázek nestahovat |
-| Čísla řádků Fyziky 239b30–33, 263a4–b9 a O vzniku a zániku 315b14–15 | Text čten řecky bez Bekkerova číslování | Porovnat s číslovaným vydáním |
+| Čísla řádků Fyziky 239b30–33, 263a4–b9 a O vzniku a zániku 315b14–15 | Text čten řecky bez Bekkerova číslování | **Zčásti vyřízeno (P7a):** SEP potvrzuje 239b5–7, 239b14–18, 233a21–31 a začátek 263a4. Ostatní místa jsou v datech bez čísel řádků |

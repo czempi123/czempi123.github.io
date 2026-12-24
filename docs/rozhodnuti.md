@@ -6,6 +6,14 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 24. 12. 2026: Profily Zénóna z Eleje, Démokrita a Pyrrhóna (antika-dluh, P7a)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Pyrrhónův profil po Vahách sám řekne, že u křivdy mlčení pomáhá silnějšímu, a výzva Den bez verdiktu má pro ni výjimku | Student, kterému někdo ubližuje, nesmí na stránce najít radu mlčet |
+| Srázy vypráví profil jen jako řeči odpůrců a hned s odpovědí jiného skeptika | Nejspíš jde o pomluvu; bez odpovědi by Pyrrhón vyšel jako blázen |
+| Most od Achillea k odkládanému úkolu říká „Zénón o ní nemluvil, je naše“ | Myšlenka je užitečná, ale Zénónovi nepatří |
+
 ## 24. 12. 2026: Kresby k antickým profilům (antika-dluh, K1)
 
 | Rozhodnutí | Důvod |

@@ -22,8 +22,8 @@ Osm lidí najednou by byla dlouhá větev. Práce jde po třetinách a každá s
 | --- | --- | --- | --- |
 | P6a | Tenhle plán; podklady: Zénón z Eleje, Démokritos, Pyrrhón, Achilleus a želva | podklady Sonnet 5.5 · high se skillem `atlas-overeni` | hotovo 24. 12. 2026 |
 | K1 | Kresby: Závod s želvou, Zastav šíp, Stejná písmena, Váhy | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | hotovo 24. 12. 2026 (zatím jen v dílně) |
-| P7a | Tři profily, stránka pokusu Achilleus a želva, hlas Pyrrhóna na otázce 7 | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-cesta` a `atlas-psani` | na řadě |
-| R1 | Revize první třetiny, opravy, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | čeká |
+| P7a | Tři profily, stránka pokusu Achilleus a želva, hlas Pyrrhóna na otázce 7 | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-cesta` a `atlas-psani` | hotovo 24. 12. 2026 |
+| R1 | Revize první třetiny, opravy, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | na řadě |
 | P6b | Podklady: Zénón z Kitia, Chrýsippos, Cicero, Karneadova deska | Sonnet 5.5 · high; Karneadés Opus 5.5 · high (sporný pramen) | čeká; může běžet souběžně s K1 |
 | K2, P7b, R2 | Kresby, tři profily, stránka pokusu, revize | jako první třetina | čeká |
 | P6c | Podklady: Plótínos, Hypatia | Sonnet 5.5 · high; Hypatiina smrt Opus 5.5 · high | čeká |
@@ -126,24 +126,45 @@ Větev `pruvodce` se slučuje souběžně a `main` se posune. Před K1 a před k
 - Kresby neopakují citáty. Zlomky B125 a B191, prasátko a pes jsou volné pro text.
 - Až budou kresby na stránkách, zkontroluj katalog hodin a `docs/design.md`.
 
-## Zadání dalšího kroku: P7a
+## Po P7a (24. 12. 2026)
+
+Hotové stránky: `/osobnost/zenon-z-eleje/`, `/osobnost/demokritos/`, `/osobnost/pyrrhon/`, `/pokus/achilleus-a-zelva/` a Pyrrhónův hlas na `/otazka/jak-poznam-pravdu/`. Průchod klávesnicí hlídá `tests/e2e/antika-dluh.spec.ts`.
+
+**Nad čím jsem váhal**
+
+- **Volba u Zénóna.** Příklad se zapomínáním před písemkou je náš. Platónův příběh je teď až odpověď na otázku, co by student udělal sám.
+- **Druhá myšlenka Zénóna.** Vybral jsem urážku a chválu (DL IX, 29), protože se týká každého. Tyran má jednu větu v Době a lidech.
+- **Dialog smyslů s rozumem.** Rozum je postava, ne Démokritos, a jeho repliky jsou naše. Pointu nese až zlomek B125 za blokem.
+- **Konec zlomku B191.** Radí dívat se na ty, kdo jsou na tom hůř. Text to říká a ptá se, jestli je v pořádku utěšovat se cizím neštěstím.
+- **Třetí kapitola Pyrrhóna končí bažinou.** Ukazuje, kde klid přestává být ctnost, a pochvalu od učitele nechává posoudit studentovi.
+
+**Co je k zapamatování**
+
+- Dvě místa v datech stojí jen na podkladech z P6a, protože jsem jejich text znovu neotevřel: Sextos, Základy I (malíř Apellés, zdvojené trápení) a DL IX, 36 (Démokritos v Athénách).
+- Blok Dialog katalog hodin nenabízí nikde, ani u cesty 12. Učitel tak dialog smyslů s rozumem do hodiny samostatně nepřidá, jen celou kapitolu.
+- Rámeček příběhu u pokusu nemá obrázek, ukazuje Zénónovo razítko s želvou.
+- `main` se během P7a posunul na bba7f5f (pět předělaných kreseb). Drobné konflikty čekej v `src/lib/kresby.ts` a `docs/plan-vetve.md`; v testech tahu posouvej k plátnu s `behavior: 'instant'`.
+- Z testů v prohlížeči běžely jen dotčené (281). Celá sada čeká na R1; na Macu trvá asi dvě hodiny.
+- V `npx playwright test` nepiš filtr `antika-dluh`: odpovídá cestě worktree a pustí celou sadu. Piš `antika-dluh.spec`.
+
+## Zadání dalšího kroku: R1
 
 ```text
-Pokračuj ve větvi antika-dluh: krok P7a, profily Zénóna z Eleje, Démokrita a Pyrrhóna, stránka pokusu Achilleus a želva a hlas Pyrrhóna na otázce 7.
-Model a úsilí: Opus 5.5 · high, skilly atlas-osobnost, atlas-cesta a atlas-psani (data atlas-data).
+Pokračuj ve větvi antika-dluh: krok R1, revize první třetiny (profily Zénóna z Eleje, Démokrita a Pyrrhóna, pokus Achilleus a želva, hlas Pyrrhóna na otázce 7 a čtyři kresby).
+Model a úsilí: Opus 5.5 · high, skill atlas-revize (texty atlas-psani, prameny atlas-overeni).
 
 Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git a npm přes Desktop Commander, soubory piš přes device_bash. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív převezmi do větve main, pokud se posunul.
 
-Čti jen: CLAUDE.md, docs/styl.md, docs/plany/antika-dluh.md (hlavně Po K1), docs/podklady/antika-dluh.md. Vzory: src/content/osobnosti/thales.mdx pro profil, jeden soubor ze src/content/pokusy/ pro pokus. Celek je velký: po každé stránce commit.
+Čti jen: CLAUDE.md, docs/styl.md, docs/plany/antika-dluh.md (hlavně Po P7a), docs/podklady/antika-dluh.md, čtyři nové stránky v src/content/ a jejich bloky.
 
 Udělej:
-1. Data: prameny a citáty z podkladů do zdroje.yaml (nejdřív ověř, že tam nejsou pod jiným id). Bekkerova čísla u Fyziky a přesné místo B191 u Stobaia ověř, než je zapíšeš; co ověřit nejde, vynech.
-2. Pokus Achilleus a želva: ZavodSZelvou, hned za ním Najdi slabé místo, potom odpovědi (Diogenova chůze, Aristotelés dvakrát, matematika) a nejsilnější obrana Zénóna. Most k odkládanému úkolu podej jako náš, ne Zénónův.
-3. Profil Zénóna z Eleje: ukradená kniha, ZastavSip, Volba co odpovíš na důkaz, který nesedí; odkaz na pokus. Tyran nejvýš jednou větou, bez mučení.
-4. Profil Démokrita: StejnaPismena, Dialog smyslů s rozumem kolem B125, závist podle B191 (jen s ověřeným místem).
-5. Profil Pyrrhóna: prasátko (Změň jednu věc), pes, Vahy. Srázy jen s Ainésidémovou odpovědí, bez jeho jména v datech. Stránka musí říct, že u křivdy mlčení pomáhá silnějšímu.
-6. Hlas Pyrrhóna na otázku 7. U všech tří smaž příznak medailonek a oprav počty v testech.
-7. Obě šířky, oba režimy, klávesnice, testy dotčených částí, snímky přilož. Zapiš stav a zadání R1 do plánu.
+1. Projdi stránky očima filozofa, historika, studenta, učitele a uživatele, na 390 a 1440 px, ve světlém i tmavém režimu.
+2. Otevři znovu dvě místa, která stojí jen na podkladech: Sextos, Základy pyrrhónismu I, 28–30, a Diogenés Laertios IX, 36. Co nesedí, oprav nebo vynech.
+3. Zkontroluj, že student, kterému někdo ubližuje, nenajde u Pyrrhóna radu mlčet a u Zénóna radu si toho nevšímat.
+4. Zkontroluj, že se stránky neopakují mezi sebou ani s Parmenidem, Epikúrem a otázkami 6 a 7.
+5. Drobnosti oprav rovnou. Zásadní nálezy seřaď podle dopadu s návrhem a polož je jako kartičky.
+6. Po opravách spusť celé npm test, po částech a na pozadí s výstupem do souboru.
+7. Zapiš revizi do docs/revize/, stav do plánu a plné zadání P6b. Potom polož kartičku, jestli první třetinu sloučit do main a zveřejnit.
 
-Hranice: commit česky do větve, nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. Nové osoby nepřidávej. Rozhodnutí pokládej jako kartičky.
+Hranice: commit česky do větve. Bez výslovného souhlasu nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. Nové osoby nepřidávej.
 ```
