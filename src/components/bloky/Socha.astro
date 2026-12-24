@@ -1,0 +1,18 @@
+---
+// Socha: co je na soše nános a co do ní patří, dláto a námitka na konec (profil Plótína).
+// Nic se neukládá a kresba nenabízí Kam dál. Bez JavaScriptu zmizí ovládání a pod obrázkem stojí totéž slovy.
+// Použití v MDX: <Socha id="socha" />
+import Ostrov from '../ostrovy/Socha.svelte';
+import { BEZ_SKRIPTU } from '../../lib/socha';
+import { nezlomitelne } from '../../lib/sazba.js';
+
+interface Props {
+  /** kotva kresby */
+  id?: string;
+  /** barva období (1–8) */
+  obdobi?: number;
+}
+const { id = 'socha', obdobi = 2 } = Astro.props;
+---
+<Ostrov client:visible id={id} obdobi={obdobi} />
+<noscript><style is:inline>.socha .kresba__ovladani, .socha .kresba__popis { display: none; }</style>{BEZ_SKRIPTU.map((t) => <p>{nezlomitelne(t)}</p>)}</noscript>

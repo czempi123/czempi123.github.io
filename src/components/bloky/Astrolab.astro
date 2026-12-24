@@ -1,0 +1,18 @@
+---
+// Astroláb: změřit výšku hvězdy, o půl hodiny později znovu a poznat, jestli stoupá (profil Hypatie).
+// Nic se neukládá a kresba nenabízí Kam dál. Bez JavaScriptu zmizí ovládání a pod obrázkem stojí totéž slovy.
+// Použití v MDX: <Astrolab id="astrolab" />
+import Ostrov from '../ostrovy/Astrolab.svelte';
+import { BEZ_SKRIPTU } from '../../lib/astrolab';
+import { nezlomitelne } from '../../lib/sazba.js';
+
+interface Props {
+  /** kotva kresby */
+  id?: string;
+  /** barva období (1–8) */
+  obdobi?: number;
+}
+const { id = 'astrolab', obdobi = 2 } = Astro.props;
+---
+<Ostrov client:visible id={id} obdobi={obdobi} />
+<noscript><style is:inline>.astrolab .kresba__ovladani, .astrolab .kresba__popis { display: none; }</style>{BEZ_SKRIPTU.map((t) => <p>{nezlomitelne(t)}</p>)}</noscript>

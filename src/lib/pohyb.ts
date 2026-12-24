@@ -44,6 +44,28 @@ export function prelet(
   );
 }
 
+/**
+ * Průběh 0…1 po snímcích pro kresbu, kterou hýbe JavaScript (dláto, pravítko). Při omezeném pohybu skočí rovnou na konec.
+ * Vrací funkci, která průběh zastaví; ostrov ji volá i z úklidu onMount.
+ */
+export function prubeh(ms: number, krok: (k: number) => void, konec?: () => void): () => void {
+  if (omezenyPohyb() || ms <= 0) {
+    krok(1);
+    konec?.();
+    return () => {};
+  }
+  let snimek = 0;
+  const start = performance.now();
+  const dal = (ted: number) => {
+    const k = Math.min(1, Math.max(0, (ted - start) / ms));
+    krok(k);
+    if (k < 1) snimek = requestAnimationFrame(dal);
+    else konec?.();
+  };
+  snimek = requestAnimationFrame(dal);
+  return () => cancelAnimationFrame(snimek);
+}
+
 export function odkryti(node: Element, { y = 10, duration = 260 }: { y?: number; duration?: number } = {}) {
   return fly(node, { y, duration: omezenyPohyb() ? 0 : duration, opacity: 0 });
 }

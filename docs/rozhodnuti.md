@@ -685,3 +685,13 @@ Podklad: přání autora z 24. 12. 2026 (udělat některé interaktivní prvky v
 | Stránka pokusu smí mít hru herny pod hlasy (`hra`) | Kdo by to řekl? zkouší hlasy, které student právě četl |
 | U desky se ptáme „Smíš si desku vzít?“, ne „Co bys udělal?“ | Posuzuje se pravidlo, ne odvaha studenta; nic nechválí sebeobětování |
 | Ciceronovy popravy bez soudu mají vlastní kapitolu | Kdo učí slyšet obě strany, toho je poctivé změřit jeho vlastním pravidlem |
+
+## 24. 12. 2026: Kresby třetí třetiny antiky (`antika-dluh`, K3)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Socha: dláto se u tří ze šesti vět zastaví a řekne „Tohle není nános“ | Plótínos odsekává závist a zbabělost, ne povahu ani smutek; student, který se nemá rád, nesmí odejít s tím, že má ubírat ze sebe |
+| Kdo nechá nános být, dostane důvod a dláto může použít později | Nic se nehodnotí a kresba nesmí nutit k jedné odpovědi |
+| Socha na konci nemá tvář | Hotová tvář by slíbila dokonalé já; podle Plótína se tesat nepřestává |
+| Astroláb: Arktúros 38 a za půl hodiny 44 stupňů | Odpovídá obloze nad Alexandrií kolem roku 500 (výpočet je v testu); Polárka tehdy sever neukazovala |
+| Astroláb popisuje měření podle učence „asi sto let po Hypatii“ | U Hypatie ani v Synésiově spisu měření výšky doložené není |
