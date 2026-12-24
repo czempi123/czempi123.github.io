@@ -1,0 +1,15 @@
+---
+// Váhy: důvody na dvou miskách, jedna situace, která se vyrovná, a jedna, kde se někomu ubližuje (profil Pyrrhóna).
+// Nic se neukládá a kresba nenabízí Kam dál.
+// Použití v MDX: <Vahy id="vahy" />
+import Ostrov from '../ostrovy/Vahy.svelte';
+
+interface Props {
+  /** kotva kresby */
+  id?: string;
+  /** barva období (1–8) */
+  obdobi?: number;
+}
+const { id = 'vahy', obdobi = 2 } = Astro.props;
+---
+<Ostrov client:visible id={id} obdobi={obdobi} />

@@ -150,7 +150,7 @@ Cesta je 14–35 minut vedeného průchodu (v antice průměrně 27): příběh,
 
 ### Myšlenkové pokusy (samostatné stránky)
 
-- **Období 1–2:** Gygův prsten neviditelnosti, Achilleus a želva, Karneadova deska (dva trosečníci, jedno prkno), Lucretiův argument zrcadla času.
+- **Období 1–2:** Gygův prsten neviditelnosti, Achilles a želva, Karneadova deska (dva trosečníci, jedno prkno), Lucretiův argument zrcadla času.
 - **Období 3–4:** Avicennův létající člověk, Buridanův osel, Pascalova sázka, Leibnizův mlýn.
 - **Období 5–6:** Molyneuxův problém, Hume a slunce, které zítra vyjde, Millův spokojený hlupák a nespokojený Sókratés, Benthamův panoptikon.
 - **Období 7–8:** Wittgensteinův brouk v krabičce, Duchampova Fontána (je tohle umění?), stroj na zážitky, tonoucí dítě, Mary v černobílém pokoji, jaké je být netopýrem, simulace.

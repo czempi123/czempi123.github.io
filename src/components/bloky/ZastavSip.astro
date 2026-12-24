@@ -1,0 +1,15 @@
+---
+// Zastav šíp: student vystřelí šíp, třikrát ho zastaví a hledá okamžik, ve kterém se hýbe (profil Zénóna z Eleje).
+// Nic se neukládá a kresba nenabízí Kam dál.
+// Použití v MDX: <ZastavSip id="zastav-sip" />
+import Ostrov from '../ostrovy/ZastavSip.svelte';
+
+interface Props {
+  /** kotva kresby */
+  id?: string;
+  /** barva období (1–8) */
+  obdobi?: number;
+}
+const { id = 'zastav-sip', obdobi = 1 } = Astro.props;
+---
+<Ostrov client:visible id={id} obdobi={obdobi} />

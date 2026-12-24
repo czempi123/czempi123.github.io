@@ -1,0 +1,153 @@
+---
+osoba: pyrrhon
+nadtitulek: Skeptik z Élidy · Pyrrhónův profil
+titulek: Pyrrhón
+pointa: Muž, který nespěchal s názorem.
+citat: dl-ix-66-pyrrhon
+kapitoly:
+  - cislo: "01"
+    kotva: boure
+    nazev: Bouře
+    stav: hotovo
+  - cislo: "02"
+    kotva: sraz
+    nazev: Sráz
+    stav: hotovo
+  - cislo: "03"
+    kotva: vahy-duvodu
+    nazev: Váhy
+    stav: hotovo
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { KdoZilDriv, ZmenJednuVec, Odkryj, Vahy } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+Na Pyrrhóna vyjel pes a on se lekl. Každému jinému by to prošlo. Pyrrhón byl ale známý tím, že ho nic nerozhází, a tak mu to někdo hned vyčetl. Pyrrhón se prý nevymlouval:
+
+</div>
+
+<div class="ctenarsky"><Citat id="dl-ix-66-pyrrhon" velky /></div>
+
+<div class="uvod ctenarsky">
+
+Proč by někdo vůbec chtěl člověka svlékat? Pyrrhón hledal klid a všiml si, co ho lidem bere: spěch, s jakým o všem rozhodnou, jaké to doopravdy je. Dá se žít bez hotového názoru? A kdy je takový klid moudrost a kdy jen pohodlí?
+
+</div>
+
+<Kapitola cislo="01" kotva="boure" nazev="Bouře">
+  <Fragment slot="titulek">Chceš být klidný <em>jako prasátko?</em></Fragment>
+
+Nejslavnější příběh o Pyrrhónovi se odehrává na lodi a hlavní roli v něm nemá on.
+
+<ZmenJednuVec id="pyrrhon-prasatko" />
+
+*Kdy tě naposledy trápilo hlavně to, co sis k věci domyslel? A kdy měl tvůj strach pravdu?*
+</Kapitola>
+
+<Kapitola cislo="02" kotva="sraz" nazev="Sráz">
+  <Fragment slot="titulek">Jak chodit po světě, <em>když nic nevíš jistě?</em></Fragment>
+
+O Pyrrhónovi se vyprávělo, že se ničemu nevyhýbal. Nevěděl přece jistě, jestli je sráz nebezpečný. Od srázů, vozů a psů ho prý museli odtahovat přátelé.
+
+Pozdější skeptik to popřel. Pyrrhón podle něj zdržoval soud ve filozofii, ale v běžném životě si dával pozor jako každý. Dožil se skoro devadesáti let, a to se u srázů bez opatrnosti nepovede.
+
+<Odkryj
+  id="pyrrhon-most"
+  otazka="Stojíš před starou lávkou a nevíš jistě, jestli tě unese. Podle čeho se rozhodneš?"
+  tlacitko="Porovnat se skeptiky"
+  filozof="pyrrhon"
+  modelove={[
+    { text: 'Podívám se, jak vypadají prkna, a opatrně zkusím první.', komentar: 'Řídíš se tím, jak se ti lávka jeví, a jistotu nepotřebuješ. Kolik takových rozhodnutí jsi dnes už udělal?' },
+    { text: 'Chodí po ní všichni z vesnice, tak asi drží.', komentar: 'Opíráš se o zvyk. Na lávku to často stačí. Kde jinde by ti „dělají to všichni“ stačit nemělo?' },
+    { text: 'Bez jistoty nejdu nikam.', komentar: 'Tady máš jasné pravidlo. Zkus s ním ale vyjít ráno z domu: jak víš, že vydrží schody?' },
+  ]}
+  sebekontrola={[
+    'Napsal jsem, čím se řídím, ne jen jestli půjdu.',
+    'Poznám, co vím, a co se mi jen zdá.',
+  ]}
+>
+
+Skeptikové odpovídali, že k životu jistotu nepotřebují. Stačí jim, jak se věci jeví a co je zvykem. Pyrrhónův žák Tímón to řekl na jídle:
+
+<Citat id="dl-ix-105-timon" />
+
+Med si tedy vezme jako každý a pochutná si. Jen se s tebou nebude hádat, jaký je med doopravdy.
+
+U lávky je to stejné. Prkno vypadá shnile, a tak na něj nešlápneš. Musel bys k tomu vědět, jaké je prkno samo o sobě?
+
+</Odkryj>
+
+*Ve kterém sporu by ti stačilo říct „mně to tak připadá“ místo „je to tak“?*
+</Kapitola>
+
+<Kapitola cislo="03" kotva="vahy-duvodu" nazev="Váhy">
+  <Fragment slot="titulek">Musíš mít názor <em>hned?</em></Fragment>
+
+Pyrrhón nenapsal nic. Tímón zapsal, na co se má podle něj ptát ten, kdo chce být šťastný: jaké věci jsou, jak se k nim postavit a co z toho budeme mít. O každé věci si přitom máme říkat, že není spíš taková než jiná. Napřed přijde mlčení, pak klid.
+
+Pyrrhónovi pokračovatelé z toho udělali metodu. Ke každému důvodu hledali jiný, který váží stejně. Zkus si to na dvou situacích.
+
+<Vahy id="vahy" />
+
+Když se neví, kdo vynesl cizí zprávu, je „zatím nevím“ poctivé. Emě možná ušetří pár ošklivých dní.
+
+Když ale někdo Davidovi každý den schová batoh, je to jinak. Děje se křivda, a tam mlčení nestojí uprostřed. Pomáhá tomu, kdo je silnější. Nemusíš znát celý příběh, aby ses Davida zeptal, jak mu je, nebo to řekl dospělému, kterému věříš.
+
+Tuhle hranici má i vyprávění o Pyrrhónovi. Jeho učitel jednou zapadl do bažiny. Pyrrhón prošel kolem a nepomohl mu. Lidé mu to vyčítali, učitel ho prý pochválil: takhle vypadá někdo, koho nic nerozhodí.
+
+*Zasloužil si tu pochvalu?*
+</Kapitola>
+
+<div class="ctenarsky"><KdoZilDriv a="pyrrhon" b="epikuros" druh="poradi" /></div>
+
+<DobaALide osoba={props.osoba}>
+
+Narodil se v Élidě na Peloponésu. S učitelem prý došel až k indickým mudrcům. Doma pak žil se sestrou, porodní bábou, nosil na trh slepice a selata, uklízel, a co tomu kdo říká, mu bylo jedno.
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Poznání">
+    <Fragment slot="titulek">„Zatím nevím“ <em>je taky odpověď.</em></Fragment>
+
+Dva spolužáci se rozejdou a za pět minut mají všichni jasno, čí je to vina. Kdo řekne „nevím“, vypadá, že nedává pozor. Skeptik by řekl, že je to naopak: on jediný se podíval na obě misky.
+
+*Neschovává se za „nevím“ někdy prostě lenost? Jak bys ty dvě věci rozeznal?*
+
+<MojeStanovisko client:visible id="pyrrhon-zatim-nevim" otazka="O čem máš pevný názor, i když jsi druhou stranu nikdy pořádně neslyšel?" odkaz="/osobnost/pyrrhon/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Etika">
+    <Fragment slot="titulek">Klid přijde, <em>když ho přestaneš honit.</em></Fragment>
+
+Pozdější skeptikové vyprávěli o malíři Apellovi. Chtěl namalovat pěnu u koňské tlamy a pořád mu nešla. Nakonec to vzdal a mrštil po obraze houbou, do které si utíral štětce. Houba udělala pěnu přesně tak, jak ji chtěl.
+
+Stejně prý přišel klid k nim. Chtěli ho získat tím, že každou věc rozhodnou. Nešlo to, přestali rozhodovat a klid se dostavil sám.
+
+*Apellés ovšem maloval roky, než hodil tou houbou. Přišla by pěna i někomu, kdo by začal házením?*
+
+<MojeStanovisko client:visible id="pyrrhon-houba" otazka="Co se ti povedlo, až když jsi na to přestal tlačit? A co by se bez tlaku nepovedlo nikdy?" odkaz="/osobnost/pyrrhon/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="pyrrhon-bez-verdiktu" nazev="Den bez verdiktu" odkaz="/osobnost/pyrrhon/#zkus-to-zit">
+
+Vyber si jeden den v týdnu. Kdykoli budeš chtít říct, jaký kdo je, řekni jen, co jsi viděl: ne „je namyšlená“, ale „neodpověděla mi“. Zkus to pak i na sobě a místo „jsem k ničemu“ napiš, co se stalo. Jedna výjimka platí celý týden: když někdo ubližuje někomu jinému nebo tobě, nečekej, až budeš mít jistotu, a řekni to někomu, komu věříš. Co se změnilo, když verdikt chyběl?
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/otazka/jak-poznam-pravdu/', nadtitulek: 'Velká otázka 7', text: 'Jak poznám, co je pravda?' },
+  { href: '/cesta/kdy-mam-dobry-duvod-verit/', nadtitulek: 'Cesta', text: 'Kdy mám dobrý důvod věřit?' },
+  { href: '/osobnost/epikuros/', nadtitulek: 'Profil', text: 'Epikúros: jiná cesta ke klidu' },
+  { href: '/osobnost/demokritos/', nadtitulek: 'Profil', text: 'Démokritos: filozof, kterého Pyrrhón četl nejraději' },
+]} />

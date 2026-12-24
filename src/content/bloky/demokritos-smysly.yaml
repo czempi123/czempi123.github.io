@@ -1,0 +1,23 @@
+# Dialog smyslů s rozumem · profil Démokrita, kapitola Smysly. Podklad: docs/podklady/antika-dluh.md › c), zlomek B125
+# (Galénos): Démokritos sám nechal smysly mluvit s rozumem. Student je smysly, Rozum je postava, ne Démokritos;
+# jeho repliky jsou naše. Pointu nese až citát demokritos-b125 v textu za blokem, proto ji blok neprozradí.
+# Med tu není, patří Pyrrhónovi (tamtéž › e).
+druh: dialog
+obdobi: 1
+nadtitulek: Zkus odpovědět
+scena: "Jsi oči, uši a jazyk. Rozum právě oznámil, že barvy a chutě nejsou doopravdy. Jsou to jen zvyky."
+otazka: Co rozumu odpovíš?
+zdroje: [diels-vorsokratiker, sextos-m-vii-135]
+uzly:
+  - id: soud
+    mluvci: Rozum
+    replika: "Vám se věci jen nějak zdají. Já vím, jaké jsou: atomy a prázdno. Máte k tomu co říct?"
+    volby:
+      - text: "Ale my tu červenou vidíme!"
+        odpoved: "Vidíte ji vy. V zrnkách, ze kterých je jablko, žádná červená není. Po setmění ho máte najednou za šedé, a přitom se na něm nezměnilo nic."
+      - text: "A jak ses o atomech dozvěděl?"
+        odpoved: "Přemýšlel jsem. Všiml jsem si, že prádlo schne, i když z něj nikdo nevidí odlétat vodu, a že se schody časem prošlapou. Musí tedy odcházet něco, co je příliš malé."
+        proc: Všiml sis, čím si toho rozum všiml?
+      - text: "Máš pravdu, my už mlčíme."
+        odpoved: "Výborně. Jen mi teď nikdo neřekne, jestli venku prší."
+    navrat: "Rozhodnuto. Od téhle chvíle věřím jen sobě."

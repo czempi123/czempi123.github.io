@@ -1,0 +1,126 @@
+---
+osoba: demokritos
+nadtitulek: Myslitel z Abdér · Démokritův profil
+titulek: Démokritos
+pointa: Atomy, prázdno a nic víc.
+citat: demokritos-b9
+kapitoly:
+  - cislo: "01"
+    kotva: pismena
+    nazev: Písmena
+    stav: hotovo
+  - cislo: "02"
+    kotva: smysly
+    nazev: Smysly
+    stav: hotovo
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import Pojem from '../../components/ui/Pojem.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { KdoZilDriv, StejnaPismena, Dialog } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+Vypráví se, že se Démokritos zavřel do domku na zahradě a pracoval. Otec mezitím hned vedle uvázal vola. Syn o něm dlouho vůbec nevěděl.
+
+Do čeho se dá takhle zabrat? Démokritos chtěl vědět, jaký je svět, když od něj odečteš, jak ti připadá. Vyšlo mu tohle:
+
+</div>
+
+<div class="ctenarsky"><Citat id="demokritos-b9" velky /></div>
+
+<div class="uvod ctenarsky">
+
+Chuť čokolády, modrá obloha, teplá voda ve sprše: nic z toho podle něj ve věcech samých není. Dá se pak ještě věřit vlastním očím? Odpověď, kterou na to Démokritos napsal, bys od člověka s atomy v hlavě nečekal.
+
+</div>
+
+<Kapitola cislo="01" kotva="pismena" nazev="Písmena">
+  <Fragment slot="titulek">Jak ze stejných kousků udělat <em>kočku i kámen?</em></Fragment>
+
+Krájej jablko na půlky, pak na čtvrtky, na osminky a dál. Démokritos a jeho starší druh, o kterém se ví jen málo, tvrdili, že jednou narazíš na kousek, který už rozkrojit nejde. Řecké slovo <Pojem id="atom">atom</Pojem> znamená nedělitelný.
+
+Atomy podle nich nevznikají ani nezanikají. Nemají barvu, chuť ani vůni. Odkud se tedy bere, že je jedno na světě kočka a druhé kámen?
+
+<StejnaPismena id="stejna-pismena" />
+
+Stejně vysvětloval i chuť. Sladkou podle něj dělají kulaté tvary, které nejsou moc malé. Kyselou tvary malé, tenké a hranaté. Až příště kousneš do citronu, můžeš si ty hrany představit.
+
+*Kdyby ses zmenšil a procházel se mezi atomy citronu, našel bys tam někde kyselost?*
+</Kapitola>
+
+<Kapitola cislo="02" kotva="smysly" nazev="Smysly">
+  <Fragment slot="titulek">Kdo má pravdu, <em>oči, nebo rozum?</em></Fragment>
+
+Barvy a chutě jsou zvyk, doopravdy jsou jen atomy. Zní to, jako by rozum vyhrál a smysly mohly jít domů. Jenže Démokritos napsal i kousek rozhovoru, ve kterém se smysly brání.
+
+Než si ho přečteš, zkus je zastoupit.
+
+<Dialog id="demokritos-smysly" />
+
+Démokritovy smysly takhle rychle neodešly. Rozumu, který je právě odsoudil, řekly:
+
+<Citat id="demokritos-b125" />
+
+O atomech se rozum dozvěděl od nich. Když je prohlásí za lháře, z čeho pak ví, že jsou nějaké atomy?
+
+S fyzikou je to dodnes podobné. Řekne ti, že stůl, o který se opíráš, je skoro samé prázdno. Opravuje tím tvoje ruce. Zjistila to ale díky lidem, kteří se dívali na přístroje a četli z nich čísla.
+
+*„Je to jen v tvojí hlavě,“ řekne ti někdo o bolesti nebo o strachu. Co by mu odpověděly Démokritovy smysly?*
+</Kapitola>
+
+<div class="ctenarsky"><KdoZilDriv a="demokritos" b="sokrates" druh="poradi" /></div>
+
+<DobaALide osoba={props.osoba}>
+
+Pocházel z Abdér na severu Egejského moře. Ze tří bratrů si prý vzal nejmenší díl dědictví, protože byl v penězích, a procestoval ho. Vypráví se, že přišel i do Athén. Věděl tam o Sókratovi, Sókratés o něm ne:
+
+<Citat id="dl-ix-36-atheny" />
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Metafyzika">
+    <Fragment slot="titulek">Nic nezmizí, <em>jen se to rozejde.</em></Fragment>
+
+Z ničeho podle Démokrita nic nevznikne a nic se v nic nepromění. Postav hrad z kostek a pak ho rozeber. V krabici nechybí ani jedna kostka. Hrad už tam ale není.
+
+*Bylo na tom hradu něco navíc, nebo to byly od začátku jen kostky ve správném pořadí?*
+
+<MojeStanovisko client:visible id="demokritos-kostky" otazka="Je člověk něco víc než to, z čeho se skládá? Co by to bylo?" odkaz="/osobnost/demokritos/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Etika">
+    <Fragment slot="titulek">U koho necháváš <em>myšlenky?</em></Fragment>
+
+Dobrý život je pro Démokrita klidná a vyrovnaná mysl. Co ji ruší? Třeba závist. A ta podle něj neroste z toho, co mají druzí, ale z toho, jak dlouho u nich v hlavě zůstáváš:
+
+<Citat id="demokritos-b191" />
+
+V Abdérách se dalo závidět sousedům. Ty máš v kapse stovky životů a z každého vidíš jen to nejlepší za celý týden.
+
+Zlomek pak pokračuje: dívej se na ty, kdo jsou na tom hůř, a tvoje vlastní věci ti budou připadat větší. *Je v pořádku utěšovat se cizím neštěstím?*
+
+<MojeStanovisko client:visible id="demokritos-u-koho" otazka="Na čí život myslíš častěji, než bys chtěl? Co ti to dává a co ti to bere?" odkaz="/osobnost/demokritos/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="demokritos-carky" nazev="Čárky u jmen" odkaz="/osobnost/demokritos/#zkus-to-zit">
+
+Tři dny si piš čárku ke každému, na čí profil ses šel podívat. Čtvrtý den si u jmen poznamenej, po kom ti bylo líp a po kom hůř. Jedno jméno pak do konce týdne vynech. Zkus to i mimo telefon: komu věnuješ nejvíc myšlenek na chodbě nebo v týmu? Chybělo ti to vynechané jméno?
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/otazka/co-je-skutecne/', nadtitulek: 'Velká otázka 6', text: 'Co je skutečné?' },
+  { href: '/osobnost/epikuros/', nadtitulek: 'Profil', text: 'Epikúros: co udělat s atomy, když se bojíš' },
+  { href: '/osobnost/pyrrhon/', nadtitulek: 'Profil', text: 'Pyrrhón: čtenář, který přestal soudit' },
+  { href: '/osobnost/zenon-z-eleje/', nadtitulek: 'Profil', text: 'Zénón z Eleje: co když dělit jde pořád?' },
+]} />
