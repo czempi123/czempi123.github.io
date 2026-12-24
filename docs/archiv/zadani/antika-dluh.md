@@ -68,3 +68,26 @@ Udělej:
 
 Hranice: commit česky do větve, nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. Nové osoby nepřidávej (Hekatón, Philus, Laelius a Lactantius se popíšou tím, kým jsou). V Playwrightu piš filtr antika-dluh.spec, ne antika-dluh. Rozhodnutí pokládej jako kartičky.
 ```
+
+## R2 (provedeno 24. 12. 2026)
+
+```text
+Pokračuj ve větvi antika-dluh: krok R2, revize druhé třetiny (profily Zénóna z Kitia, Chrýsippa a Cicerona, pokus Karneadova deska, kresba Válec a formáty Příběh v obrazech a Obhaj opak).
+Model a úsilí: Opus 5.5 · high, skill atlas-revize (texty atlas-psani, prameny atlas-overeni).
+
+Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git, npm i zápis souborů přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív převezmi do větve main, pokud se posunul (vedle běží jinde-asie).
+
+Čti jen: CLAUDE.md, docs/styl.md, docs/plany/antika-dluh.md (hlavně Po P7b), docs/podklady/antika-dluh-2.md, čtyři nové stránky v src/content/ a jejich bloky.
+
+Udělej:
+1. Projdi stránky očima filozofa, historika, studenta, učitele a uživatele, na 390 a 1440 px, ve světlém i tmavém režimu.
+2. Otevři znovu, co P7b vzal jen z podkladů: Cicero, O státě III, 8 (Laelius a Philus), Diogenés Laertios VII, 179–181 (Kleanthés, pět set řádků) a Plútarchos, Cicero 4 (mlčení na Rhodu). Co nesedí, oprav nebo vynech.
+3. Zkontroluj citlivá místa: Válec a závod u Chrýsippa (kdo je zraněný, za to nemůže), Zénónova ztráta (náklad, ne člověk), Tullia bez rady, jak truchlit, a deska bez chvály sebeobětování, bez líčení utonutí a bez verdiktu.
+4. Zkontroluj, že se stránky neopakují mezi sebou, se směrem stoicismus, s otázkami 2, 4 a 8 a s profilem Kratéta a Hipparchie.
+5. Vyzkoušej Kdo je na tvé straně pod blokem u Chrýsippa: před odpovědí, po ní, po změně odpovědi, po obnovení stránky, bez JavaScriptu a se čtečkou.
+6. Drobnosti oprav rovnou. Zásadní nálezy seřaď podle dopadu s návrhem a polož je jako kartičky.
+7. Po opravách spusť celé npm test, po částech a na pozadí s výstupem do souboru.
+8. Zapiš revizi do docs/revize/, stav do plánu a plné zadání P6c. Potom polož kartičku, jestli druhou třetinu sloučit do main a zveřejnit.
+
+Hranice: commit česky do větve. Bez výslovného souhlasu nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. Nové osoby nepřidávej. V Playwrightu piš filtr antika-dluh.spec, ne antika-dluh.
+```
