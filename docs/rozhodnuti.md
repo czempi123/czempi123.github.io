@@ -11,8 +11,8 @@ Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `
 | Rozhodnutí | Důvod |
 | --- | --- |
 | Pyrrhónův profil po Vahách sám řekne, že u křivdy mlčení pomáhá silnějšímu, a výzva Den bez verdiktu má pro ni výjimku | Student, kterému někdo ubližuje, nesmí na stránce najít radu mlčet |
-| Srázy vypráví profil jen jako řeči odpůrců a hned s odpovědí jiného skeptika | Nejspíš jde o pomluvu; bez odpovědi by Pyrrhón vyšel jako blázen |
-| Most od Achillea k odkládanému úkolu říká „Zénón o ní nemluvil, je naše“ | Myšlenka je užitečná, ale Zénónovi nepatří |
+| Srázy vypráví profil jen jako vyprávění a hned s odpovědí pozdějšího skeptika | Nejspíš jde o pomluvu; bez odpovědi by Pyrrhón vyšel jako blázen |
+| Most od Achilla k odkládanému úkolu říká „Zénón o ní nemluvil“ | Myšlenka je užitečná, ale Zénónovi nepatří |
 
 ## 24. 12. 2026: Kresby k antickým profilům (antika-dluh, K1)
 

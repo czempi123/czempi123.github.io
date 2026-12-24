@@ -122,7 +122,7 @@ test.describe('jen klávesnicí', () => {
     await expect(tl(z, 'Pustit znovu')).toBeFocused();
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('ArrowLeft');
-    await expect(z.getByRole('slider')).toHaveAttribute('aria-valuetext', /^11,9\ss, Achilleus na 119\. metru/);
+    await expect(z.getByRole('slider')).toHaveAttribute('aria-valuetext', /^11,9\ss, Achilles na 119\. metru/);
 
     const s = await priprav(page, 'zastav-sip');
     await tl(s, 'Ukázat okamžik').focus();

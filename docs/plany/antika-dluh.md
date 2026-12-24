@@ -10,7 +10,7 @@ Osm lidí z antiky má podle architektury dostat profil a zatím má jen medailo
 | --- | --- |
 | Thalés | **hotový** od 22. 12. 2026 (větev `thales`), proto osm profilů, ne devět |
 | Zénón z Eleje, Démokritos, Zénón z Kitia, Chrýsippos, Pyrrhón, Cicero, Hypatia, Plótínos | v `lide.yaml` mají `hloubka: profil`, ale jen `medailonek: true`; soubor v `src/content/osobnosti/` chybí |
-| Achilleus a želva, Karneadova deska | v `src/content/pokusy/` nejsou (stojí tam Gýgův prsten, Zrcadlo času a Létající člověk) |
+| Achilles a želva, Karneadova deska | v `src/content/pokusy/` nejsou (stojí tam Gýgův prsten, Zrcadlo času a Létající člověk) |
 | Pýthagorás a Lucretius | bez stránky zůstávají záměrně (rozhodnutí 17. 10. 2026), dokud pramen nedá vztah a místo |
 | Buddhismus, čínská tradice | patří do větve `jinde-asie` |
 
@@ -20,9 +20,9 @@ Osm lidí najednou by byla dlouhá větev. Práce jde po třetinách a každá s
 
 | Krok | Co | Model | Stav |
 | --- | --- | --- | --- |
-| P6a | Tenhle plán; podklady: Zénón z Eleje, Démokritos, Pyrrhón, Achilleus a želva | podklady Sonnet 5.5 · high se skillem `atlas-overeni` | hotovo 24. 12. 2026 |
+| P6a | Tenhle plán; podklady: Zénón z Eleje, Démokritos, Pyrrhón, Achilles a želva | podklady Sonnet 5.5 · high se skillem `atlas-overeni` | hotovo 24. 12. 2026 |
 | K1 | Kresby: Závod s želvou, Zastav šíp, Stejná písmena, Váhy | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | hotovo 24. 12. 2026 (zatím jen v dílně) |
-| P7a | Tři profily, stránka pokusu Achilleus a želva, hlas Pyrrhóna na otázce 7 | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-cesta` a `atlas-psani` | hotovo 24. 12. 2026 |
+| P7a | Tři profily, stránka pokusu Achilles a želva, hlas Pyrrhóna na otázce 7 | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-cesta` a `atlas-psani` | hotovo 24. 12. 2026 |
 | R1 | Revize první třetiny, opravy, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | na řadě |
 | P6b | Podklady: Zénón z Kitia, Chrýsippos, Cicero, Karneadova deska | Sonnet 5.5 · high; Karneadés Opus 5.5 · high (sporný pramen) | čeká; může běžet souběžně s K1 |
 | K2, P7b, R2 | Kresby, tři profily, stránka pokusu, revize | jako první třetina | čeká |
@@ -42,7 +42,7 @@ Osm lidí najednou by byla dlouhá větev. Práce jde po třetinách a každá s
 | Člověk nebo pokus | Myšlenka | Kdy se mu hodí |
 | --- | --- | --- |
 | Zénón z Eleje | Cítit, že argument nesedí, nestačí. Najdi krok, který odmítáš. | někdo tě přitlačí hezky sestaveným argumentem |
-| Achilleus a želva | Kdo počítá kousky, nedoběhne. | „nejdřív si musím…“ a úkol pořád nezačal |
+| Achilles a želva | Kdo počítá kousky, nedoběhne. | „nejdřív si musím…“ a úkol pořád nezačal |
 | Démokritos | U koho necháváš myšlenky, tomu závidíš. | hodina na cizích profilech |
 | Pyrrhón | „Zatím nevím“ je poctivá odpověď. Když se ale děje křivda, mlčení pomáhá silnějšímu. | snímek obrazovky ve skupině a všichni už vědí, kdo za to může |
 | Zénón z Kitia | Co ztratíš, nemusí být konec cesty. | nevyšla škola, tým nebo vztah |
@@ -60,7 +60,7 @@ Každý profil má jiný prvek než sousední. Žádný neopakuje hotovou kresbu
 
 | Stránka | Hlavní prvek | Co student dělá | Vedlejší blok |
 | --- | --- | --- | --- |
-| Achilleus a želva (pokus) | kresba **Závod s želvou** | klepe doběh po doběhu a náskok nikdy nezmizí; pak pustí čas a želva prohraje | Najdi slabé místo |
+| Achilles a želva (pokus) | kresba **Závod s želvou** | klepe doběh po doběhu a náskok nikdy nezmizí; pak pustí čas a želva prohraje | Najdi slabé místo |
 | Zénón z Eleje | kresba **Zastav šíp** | zastavuje letící šíp a hledá okamžik, ve kterém se hýbe | Volba: co odpovíš na důkaz, který nesedí |
 | Démokritos | kresba **Stejná písmena** | přeskládá tatáž písmena v jiná slova (kost, skot, stok), jako se podle něj skládají věci z atomů | Dialog smyslů s rozumem kolem zlomku B125 |
 | Pyrrhón | kresba **Váhy** | pokládá důvody na dvě misky, dokud se nevyrovnají; potom zkusí případ, kde se vyrovnat nemají | Změň jednu věc: prasátko v bouři |
@@ -128,7 +128,7 @@ Větev `pruvodce` se slučuje souběžně a `main` se posune. Před K1 a před k
 
 ## Po P7a (24. 12. 2026)
 
-Hotové stránky: `/osobnost/zenon-z-eleje/`, `/osobnost/demokritos/`, `/osobnost/pyrrhon/`, `/pokus/achilleus-a-zelva/` a Pyrrhónův hlas na `/otazka/jak-poznam-pravdu/`. Průchod klávesnicí hlídá `tests/e2e/antika-dluh.spec.ts`.
+Hotové stránky: `/osobnost/zenon-z-eleje/`, `/osobnost/demokritos/`, `/osobnost/pyrrhon/`, `/pokus/achilles-a-zelva/` a Pyrrhónův hlas na `/otazka/jak-poznam-pravdu/`. Průchod klávesnicí hlídá `tests/e2e/antika-dluh.spec.ts`.
 
 **Nad čím jsem váhal**
 
@@ -150,7 +150,7 @@ Hotové stránky: `/osobnost/zenon-z-eleje/`, `/osobnost/demokritos/`, `/osobnos
 ## Zadání dalšího kroku: R1
 
 ```text
-Pokračuj ve větvi antika-dluh: krok R1, revize první třetiny (profily Zénóna z Eleje, Démokrita a Pyrrhóna, pokus Achilleus a želva, hlas Pyrrhóna na otázce 7 a čtyři kresby).
+Pokračuj ve větvi antika-dluh: krok R1, revize první třetiny (profily Zénóna z Eleje, Démokrita a Pyrrhóna, pokus Achilles a želva, hlas Pyrrhóna na otázce 7 a čtyři kresby).
 Model a úsilí: Opus 5.5 · high, skill atlas-revize (texty atlas-psani, prameny atlas-overeni).
 
 Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git a npm přes Desktop Commander, soubory piš přes device_bash. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív převezmi do větve main, pokud se posunul.

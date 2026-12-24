@@ -12,7 +12,7 @@ Každý návrh je jedna věc z příběhu, kterou lze nakreslit jednou čarou a 
 | Parmenidés | brána | Ve své básni vypráví, jak projel branou Noci a Dne k bohyni, která ho poučila, co skutečně je. | DK 28 B1, 11 (SEP Parmenides) | gate |
 | Démokritos | zrnka | Všechno se skládá z drobných nedělitelných částic a prázdna mezi nimi. | SEP Democritus | atoms |
 | Prótagorás | měřítko | Člověk je měřítkem všech věcí. | DK 80 B1 (IEP Protagoras) | ruler |
-| Zénón z Eleje | želva | Tvrdil, že rychlý Achilleus nikdy nedohoní pomalou želvu. | Aristotelés, Fyzika VI, 9 (SEP Zeno of Elea) | tortoise |
+| Zénón z Eleje | želva | Tvrdil, že rychlý Achilles nikdy nedohoní pomalou želvu. | Aristotelés, Fyzika VI, 9 (SEP Zeno of Elea) | tortoise |
 | Zénón z Kitia | sloupoví | Učil v malovaném sloupoví, Stoa Poikilé; podle něj mají stoikové jméno. | Britannica, SEP Stoicism | stoa |
 | Chrýsippos | válec | Svobodu vysvětloval na válci: někdo ho postrčí, ale jak se kutálí, záleží na jeho tvaru. | Cicero, O osudu 42–43 | cylinder |
 | Pyrrhón | prasátko | Vypráví se, že za bouře na lodi ukázal na prasátko, které klidně žralo: takový klid má mít moudrý. | Diogenés Laertios IX, 68 | pig |

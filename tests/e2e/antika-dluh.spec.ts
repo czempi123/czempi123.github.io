@@ -1,4 +1,4 @@
-// Dluh antiky, P7a: pokus Achilleus a želva a profily Zénóna z Eleje, Démokrita a Pyrrhóna. Průchod studenta jen klávesnicí,
+// Dluh antiky, P7a: pokus Achilles a želva a profily Zénóna z Eleje, Démokrita a Pyrrhóna. Průchod studenta jen klávesnicí,
 // citát jako odpověď až po vlastním pokusu a hranice Pyrrhónova klidu. Kresby samy hlídá kresby-antika.spec.ts,
 // přístupnost, přesah a snímky celých stránek prohlidka.spec.ts.
 import { test, expect, type Locator, type Page } from '@playwright/test';
@@ -18,14 +18,14 @@ for (const sirka of [390, 1440]) {
   test.describe(`${sirka} px`, () => {
     test.use({ viewport: { width: sirka, height: 900 }, contextOptions: { reducedMotion: 'reduce' } });
 
-    test('Achilleus a želva: závod, hned za ním slabé místo a dvě Aristotelovy odpovědi', async ({ page }) => {
-      await page.goto('/pokus/achilleus-a-zelva/');
+    test('Achilles a želva: závod, hned za ním slabé místo a dvě Aristotelovy odpovědi', async ({ page }) => {
+      await page.goto('/pokus/achilles-a-zelva/');
       const zavod = await blok(page, 'zavod-s-zelvou');
       for (let i = 0; i < 3; i++) await stiskni(zavod.getByRole('button', { name: 'Doběhnout k želvě' }));
       await stiskni(zavod.getByRole('button', { name: 'Pustit čas' }));
       await expect(zavod.locator('.kresba__popis')).toContainText('Který krok důkazu tedy neplatí?');
 
-      const slabe = await blok(page, 'pokus-achilleus-slabe');
+      const slabe = await blok(page, 'pokus-achilles-slabe');
       await expect(slabe).not.toContainText('Když je něco nekonečné dělením');
       await stiskni(slabe.locator('button.veta-arg').nth(1));
       await stiskni(slabe.getByRole('button', { name: 'Zapsat do deníku' }));
@@ -41,7 +41,7 @@ for (const sirka of [390, 1440]) {
       await stiskni(volba.getByRole('radio').first(), 'Space');
       await stiskni(volba.getByRole('button').first());
       await expect(volba).toContainText('ještě větší nesmysly');
-      await expect(page.locator('#sip a[href="/pokus/achilleus-a-zelva/"]')).toBeVisible();
+      await expect(page.locator('#sip a[href="/pokus/achilles-a-zelva/"]')).toBeVisible();
     });
 
     test('Démokritos: student mluví za smysly dřív, než si přečte jejich větu', async ({ page }) => {

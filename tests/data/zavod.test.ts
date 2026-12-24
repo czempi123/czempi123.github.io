@@ -1,7 +1,7 @@
 // Závod s želvou (src/lib/zavod.ts): tabulka doběhů z podkladů, spuštěný čas, kamera, která po každém doběhu ukáže totéž.
 import { describe, expect, it } from 'vitest';
 import {
-  CELA_DRAHA, DOBEHU, KONEC_CASU, NASKOK, PLATNO, SETKANI, UVODNI, achilleus, casDobehu, casTextem, delka, mezi, naPlatne,
+  CELA_DRAHA, DOBEHU, KONEC_CASU, NASKOK, PLATNO, SETKANI, UVODNI, achilles, casDobehu, casTextem, delka, mezi, naPlatne,
   naskokPo, popisCasu, popisDobehu, trvaniDobehu, vyrezDobehu, zelva, znacky,
 } from '../../src/lib/zavod';
 
@@ -15,10 +15,10 @@ describe('doběhy', () => {
     expect([1, 2, 3, 4, 5, 6].map((n) => delka(naskokPo(n)))).toEqual(['9\u00a0m', '90\u00a0cm', '9\u00a0cm', '9\u00a0mm', '0,9\u00a0mm', '0,09\u00a0mm']);
     expect([0, 1, 2, 3].map(casTextem)).toEqual(['0\u00a0s', '9\u00a0s', '9,9\u00a0s', '9,99\u00a0s']);
   });
-  it('Achilleus vždy doběhne tam, kde želva byla na začátku doběhu, a náskok nikdy nezmizí', () => {
+  it('Achilles vždy doběhne tam, kde želva byla na začátku doběhu, a náskok nikdy nezmizí', () => {
     for (const n of dobehy) {
-      expect(achilleus(casDobehu(n))).toBeCloseTo(zelva(casDobehu(n - 1)), 9);
-      expect(zelva(casDobehu(n)) - achilleus(casDobehu(n))).toBeCloseTo(naskokPo(n), 9);
+      expect(achilles(casDobehu(n))).toBeCloseTo(zelva(casDobehu(n - 1)), 9);
+      expect(zelva(casDobehu(n)) - achilles(casDobehu(n))).toBeCloseTo(naskokPo(n), 9);
       expect(casDobehu(n)).toBeCloseTo(casDobehu(n - 1) + trvaniDobehu(n), 9);
       expect(casDobehu(n)).toBeLessThan(SETKANI.cas);
     }
@@ -26,10 +26,10 @@ describe('doběhy', () => {
 });
 
 describe('spuštěný čas', () => {
-  it('v desáté sekundě jsou oba na stém metru, ve dvanácté vede Achilleus o 18 metrů', () => {
+  it('v desáté sekundě jsou oba na stém metru, ve dvanácté vede Achilles o 18 metrů', () => {
     expect(zelva(0)).toBe(NASKOK);
-    expect([achilleus(10), zelva(10)]).toEqual([100, 100]);
-    expect(achilleus(KONEC_CASU) - zelva(KONEC_CASU)).toBe(18);
+    expect([achilles(10), zelva(10)]).toEqual([100, 100]);
+    expect(achilles(KONEC_CASU) - zelva(KONEC_CASU)).toBe(18);
     expect(popisCasu(KONEC_CASU)).toContain('o 18 metrů');
     expect(popisCasu(10)).toContain('vedle sebe');
     expect(popisCasu(9.9)).not.toContain('vedle sebe');
@@ -38,7 +38,7 @@ describe('spuštěný čas', () => {
 
 describe('kamera', () => {
   it('po každém doběhu stojí oba na stejném místě plátna', () => {
-    const kde = (n: number) => [achilleus(casDobehu(n)), zelva(casDobehu(n))].map((m) => naPlatne(vyrezDobehu(n), m));
+    const kde = (n: number) => [achilles(casDobehu(n)), zelva(casDobehu(n))].map((m) => naPlatne(vyrezDobehu(n), m));
     for (const n of dobehy) kde(n).forEach((x, i) => expect(x).toBeCloseTo(kde(0)[i], 3));
   });
   it('přiblížení začíná a končí přesně ve výřezech', () => {

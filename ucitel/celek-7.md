@@ -137,7 +137,7 @@ Když student namítne, že stránka otázky 6 říká něco jiného než profil
 - **Druhá chronologie.** Diogenés Laertios (IX, 23) klade jeho vrchol sil do let 504–500; narodil by se tedy kolem roku 540 a byl by Hérakleitův přesný vrstevník. Atlas drží rok 515 (v datech „asi“) a druhou chronologii nechává tady. Rozdíl čtvrt století je důležitý hlavně pro otázku, kdo mohl číst koho (další oddíl).
 - **Zákony pro Eleu:** tradované, ale ze dvou nezávislých pramenů (Diogenés IX, 23 ze Speusippa; Plútarchos, Proti Kólótovi 1126a–b). **Ameiniás:** tradované (Diogenés IX, 21 ze Sótióna). **Xenofanés jako učitel:** „říká se“ už u Aristotela (Metafyzika 986b22); Diogenés píše, že ho poslouchal, ale nenásledoval.
 - **Setkání se Sókratem** je Platónova scéna. Profil ho připomíná jednou větou („Platón líčí…“) a v datech je vztah tradovaný; rozhovor o idejích vypráví portrét Platóna.
-- **Zénón z Eleje** je „mladší druh“. Platónovu zmínku, že se o něm říkalo, že byl Parmenidův miláček, profil vynechává: je to klep uvnitř vymyšlené scény. Achilleus se želvou do celku nepatří; paradoxy pohybu jsou o nekonečném dělení, ne o totožnosti.
+- **Zénón z Eleje** je „mladší druh“. Platónovu zmínku, že se o něm říkalo, že byl Parmenidův miláček, profil vynechává: je to klep uvnitř vymyšlené scény. Achilles se želvou do celku nepatří; paradoxy pohybu jsou o nekonečném dělení, ne o totožnosti.
 - **Obraz:** profil je bez obrazu a deska nese minci atributu. Jak Parmenidés vypadal, nevíme.
 
 ## Proč atlas netvrdí, že jeden reagoval na druhého

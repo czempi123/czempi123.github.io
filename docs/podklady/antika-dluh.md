@@ -1,6 +1,6 @@
 # Podklady: antika-dluh, první třetina (P6a)
 
-Ověřeno 24. 12. 2026. Lidé: Zénón z Eleje, Démokritos, Pyrrhón. Pokus: Achilleus a želva. Plán: `docs/plany/antika-dluh.md`. Zbylých pět lidí a Karneadova deska přijdou v krocích P6b a P6c.
+Ověřeno 24. 12. 2026. Lidé: Zénón z Eleje, Démokritos, Pyrrhón. Pokus: Achilles a želva. Plán: `docs/plany/antika-dluh.md`. Zbylých pět lidí a Karneadova deska přijdou v krocích P6b a P6c.
 
 ## Co jsem četl sám a co ne
 
@@ -15,7 +15,7 @@ Ověřeno 24. 12. 2026. Lidé: Zénón z Eleje, Démokritos, Pyrrhón. Pokus: Ac
 ## Co je nejsilnější a co se změnilo
 
 1. **Zénónova kniha vznikla z touhy přít se a někdo ji ukradl.** Tak to u Platóna říká sám Zénón. Scéna čtení v Athénách otevře profil.
-2. **U Aristotela želva není.** Říká jen „nejpomalejší“ a „nejrychlejší“, Achilleus je název důkazu. Želvu jmenují až pozdější autoři (Plútarchos, Simplikios).
+2. **U Aristotela želva není.** Říká jen „nejpomalejší“ a „nejrychlejší“, Achilles je název důkazu. Želvu jmenují až pozdější autoři (Plútarchos, Simplikios).
 3. **Zlomek B125 je ověřený.** Smysly v něm odpovídají rozumu a je to nejlepší Démokritova věta. Bod v `k-overeni.md` z celku 4 je tím vyřízený, stejně jako delší znění B9 s barvou.
 4. **Démokritos psal o závisti.** Zlomek B191 radí, na koho nemyslet pořád dokola. Mluví rovnou k člověku, který srovnává svůj život s cizím na displeji.
 5. **Pyrrhónovy srázy jsou nejspíš pomluva.** SEP je počítá k vymyšleným polemickým historkám a už ve starověku proti nim stál Ainésidémos. Příběh proto potřebuje obě verze.
@@ -36,19 +36,19 @@ Ověřeno 24. 12. 2026. Lidé: Zénón z Eleje, Démokritos, Pyrrhón. Pokus: Ac
 | # | Tvrzení | Typ | Zdroj | Formulace |
 | --- | --- | --- | --- | --- |
 | 1 | Narozen asi 490 př. n. l. v Eleji | přibližný fakt, dopočet z Platóna | SEP; Parmenidés 127b | „kolem roku 490 př. n. l.“ |
-| 2 | Aristotelés počítá čtyři Zénónovy důkazy o pohybu, druhý se jmenuje Achilleus | doložený fakt | Fyzika VI, 9, 239b9–18 | Přímo |
+| 2 | Aristotelés počítá čtyři Zénónovy důkazy o pohybu, druhý se jmenuje Achilles | doložený fakt | Fyzika VI, 9, 239b9–18 | Přímo |
 | 3 | Letící šíp: v každém okamžiku je na jednom místě, které přesně vyplňuje, takže v něm stojí | výklad, Aristotelovo krátké podání | Fyzika VI, 9, 239b5–9 a 30–33 | „V jediném okamžiku se šíp nikam neposune.“ |
 | 4 | Aristotelova odpověď: čas se neskládá z okamžiků | výklad | tamtéž | Přímo |
 | 5 | Zrno prosa: hromada při pádu zaduní, má tedy znít i jedno zrno | Aristotelés důkaz jen zmiňuje; rozhovor s Prótagorem je pozdní smyšlenka | Fyzika VII, 5, 250a19–21; SEP (Simplikios 1108.18–28) | Bez Prótagora |
 | 6 | Periklés prý Zénóna poslouchal | tradované | Plútarchos, Periklés 4 | „Prý ho chodil poslouchat i Periklés.“ |
 | 7 | Aristotelés ho podle Diogena označil za objevitele dialektiky | tradované | Diogenés Laertios IX, 25 | „prý“; slovo dialektika vysvětlit, nebo vynechat |
-| 8 | Číše z poloviny 5. století př. n. l. ukazuje hrdinu běžícího před velkou želvou; SEP v ní vidí nejspíš první známou odpověď na Achillea | výklad odborníka | SEP; Řím, Villa Giulia, inv. 3591 | Jen s „možná“; obrázek nestahovat |
+| 8 | Číše z poloviny 5. století př. n. l. ukazuje hrdinu běžícího před velkou želvou; SEP v ní vidí nejspíš první známou odpověď na Achilla | výklad odborníka | SEP; Řím, Villa Giulia, inv. 3591 | Jen s „možná“; obrázek nestahovat |
 
 ### Citáty
 
 | Id | Znění | Místo | Originál |
 | --- | --- | --- | --- |
-| `fyzika-vi-9-achilleus` | „Nejpomalejšího běžce nikdy nedohoní ani ten nejrychlejší. Pronásledovatel totiž musí nejdřív doběhnout tam, odkud ten před ním vyběhl, a pomalejší tak má vždycky nějaký náskok.“ | Aristotelés, Fyzika VI, 9, 239b14–18 | τὸ βραδύτατον οὐδέποτε καταληφθήσεται θέον ὑπὸ τοῦ ταχίστου· ἔμπροσθεν γὰρ ἀναγκαῖον ἐλθεῖν τὸ διῶκον ὅθεν ὥρμησεν τὸ φεῦγον, ὥστε ἀεί τι προέχειν ἀναγκαῖον τὸ βραδύτερον |
+| `fyzika-vi-9-achilles` | „Nejpomalejšího běžce nikdy nedohoní ani ten nejrychlejší. Pronásledovatel totiž musí nejdřív doběhnout tam, odkud ten před ním vyběhl, a pomalejší tak má vždycky nějaký náskok.“ | Aristotelés, Fyzika VI, 9, 239b14–18 | τὸ βραδύτατον οὐδέποτε καταληφθήσεται θέον ὑπὸ τοῦ ταχίστου· ἔμπροσθεν γὰρ ἀναγκαῖον ἐλθεῖν τὸ διῶκον ὅθεν ὥρμησεν τὸ φεῦγον, ὥστε ἀεί τι προέχειν ἀναγκαῖον τὸ βραδύτερον |
 | `dl-ix-72-zenon` | „Co se pohybuje, nepohybuje se ani na místě, kde je, ani na místě, kde není.“ | Diogenés Laertios IX, 72 (DK 29 B4) | τὸ κινούμενον οὔτʼ ἐν ᾧ ἐστι τόπῳ κινεῖται οὔτʼ ἐν ᾧ μὴ ἔστι |
 | `parmenides-128d` | „Napsal jsem to zamlada z touhy přít se, a sotva to bylo napsané, někdo mi to ukradl.“ | Platón, Parmenidés 128d–e; mluví Platónův Zénón | διὰ τοιαύτην δὴ φιλονικίαν ὑπὸ νέου ὄντος ἐμοῦ ἐγράφη, καί τις αὐτὸ ἔκλεψε γραφέν |
 
@@ -59,18 +59,18 @@ Všechny převody jsou vlastní. První citát je Aristotelovo shrnutí, ne Zén
 - **Nesouhlasit nestačí, najdi krok.** Závěr je zjevně špatně, a přitom každý krok vypadá v pořádku. Hodí se, když tě někdo přitlačí hezky sestaveným argumentem a ty jen cítíš, že nesedí.
 - **Vyvrať tvrzení tím, že ho domyslíš.** Zénón nepředvádí vlastní názor, ale ukazuje, kam vede cizí. Hranice: domýšlet se musí to, co druhý opravdu řekl.
 
-## b) Pokus Achilleus a želva
+## b) Pokus Achilles a želva
 
-**Zadání pro kresbu (čísla jsou naše).** Achilleus běží 10 metrů za sekundu, želva leze 1 metr za sekundu a má náskok 90 metrů. Skutečná želva je mnohem pomalejší; v kresbě stačí „nadaná želva“.
+**Zadání pro kresbu (čísla jsou naše).** Achilles běží 10 metrů za sekundu, želva leze 1 metr za sekundu a má náskok 90 metrů. Skutečná želva je mnohem pomalejší; v kresbě stačí „nadaná želva“.
 
-| Doběh | Achilleus uběhl | Trvalo to | Náskok želvy potom |
+| Doběh | Achilles uběhl | Trvalo to | Náskok želvy potom |
 | --- | --- | --- | --- |
 | 1 | 90 m | 9 s | 9 m |
 | 2 | 9 m | 0,9 s | 0,9 m |
 | 3 | 0,9 m | 0,09 s | 9 cm |
 | 4 | 9 cm | 0,009 s | 9 mm |
 
-Součet dob 9 + 0,9 + 0,09 + … je přesně 10 sekund. V desáté sekundě jsou oba na stém metru od Achilleova startu. Student nejdřív klepe doběh po doběhu a náskok nikdy nezmizí. Potom pustí čas a Achilleus želvu předběhne.
+Součet dob 9 + 0,9 + 0,09 + … je přesně 10 sekund. V desáté sekundě jsou oba na stém metru od Achillova startu. Student nejdřív klepe doběh po doběhu a náskok nikdy nezmizí. Potom pustí čas a Achilles želvu předběhne.
 
 **Kdo na to co řekl**
 
@@ -85,9 +85,9 @@ Součet dob 9 + 0,9 + 0,09 + … je přesně 10 sekund. V desáté sekundě jsou
 
 **Nejsilnější obrana Zénóna:** Matematika spočítá, kdy se potkají. Neříká, jak někdo dokončí řadu, která nemá poslední krok.
 
-**Co si student odnese:** Úkol se dá rozdělit na tolik kousků, že nikdy nezačneš („nejdřív si musím…“). Achilleus kousky nepočítá, běží. Tenhle most je náš, ne Zénónův, a stránka ho tak musí podat.
+**Co si student odnese:** Úkol se dá rozdělit na tolik kousků, že nikdy nezačneš („nejdřív si musím…“). Achilles kousky nepočítá, běží. Tenhle most je náš, ne Zénónův, a stránka ho tak musí podat.
 
-**Věta atributu u Zénóna** („Tvrdil, že rychlý Achilleus nikdy nedohoní pomalou želvu“) může zůstat, protože shrnuje důkaz pod jeho dnešním jménem. Diogenés Laertios (IX, 29) dodává, že podle Favorina patřil důkaz už Parmenidovi.
+**Věta atributu u Zénóna** („Tvrdil, že rychlý Achilles nikdy nedohoní pomalou želvu“) může zůstat, protože shrnuje důkaz pod jeho dnešním jménem. Diogenés Laertios (IX, 29) dodává, že podle Favorina patřil důkaz už Parmenidovi.
 
 ## c) Démokritos
 

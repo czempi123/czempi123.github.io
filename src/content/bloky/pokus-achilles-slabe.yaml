@@ -1,15 +1,15 @@
-# Najdi slabé místo · stránka pokusu Achilleus a želva, hned za kresbou Závod s želvou (jejím koncem je otázka
+# Najdi slabé místo · stránka pokusu Achilles a želva, hned za kresbou Závod s želvou (jejím koncem je otázka
 # „Který krok důkazu tedy neplatí?“). Podklad: docs/podklady/antika-dluh.md › b). Premisy jsou převod Aristotelova
 # shrnutí (Fyzika VI, 9, 239b14–18); druhou Zénón nahlas neříká, Aristotelés mu ji přičítá (VI, 2, 233a21–23).
 # Obě premisy škrtá Aristotelés, protože odpověděl dvakrát: VI, 2 (čas se dělí stejně) a VIII, 8 (jen v možnosti).
 # S důkazem stojí Zénón sám větou, kterou mu připisuje Diogenés Laertios (IX, 72).
 druh: slabe
 obdobi: 1
-scena: "Achilleus želvu předběhl, a důkaz tvrdil, že nemůže. Stojí na dvou větách:"
+scena: "Achilles želvu předběhl, a důkaz tvrdil, že nemůže. Stojí na dvou větách:"
 otazka: Kterou z nich bys škrtl ty?
 karty:
   - id: dobehy
-    text: "Než Achilleus želvu dohoní, musí nekonečněkrát doběhnout tam, kde právě byla."
+    text: "Než Achilles želvu dohoní, musí nekonečněkrát doběhnout tam, kde právě byla."
     misto: 1
     skrtl:
       - osoba: aristoteles
@@ -23,7 +23,7 @@ karty:
         citat: fyzika-vi-2-cas
         proc: "Čím menší kousek dráhy, tím menší kousek času na něj stačí:"
   - id: zaver
-    text: "Achilleus želvu nikdy nedohoní."
+    text: "Achilles želvu nikdy nedohoní."
     misto: zaver
 drzi:
   hlasy:

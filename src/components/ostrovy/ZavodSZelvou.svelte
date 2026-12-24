@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Závod s želvou: kresba k pokusu Achilleus a želva. Student posílá Achillea tam, kde želva stojí teď; ona mezitím
+  // Závod s želvou: kresba k pokusu Achilles a želva. Student posílá Achilla tam, kde želva stojí teď; ona mezitím
   // popoleze. Po každém doběhu se kamera desetkrát přiblíží kolem místa, kde by se potkali, takže obrázek vypadá pořád
   // stejně a náskok nikdy nezmizí. Od třetího doběhu jde pustit čas: dvanáct skutečných vteřin, v desáté jsou vedle sebe.
   // Čas jde zastavit a posunout posuvníkem; při omezeném pohybu skočí doběh i čas rovnou na konec.
@@ -10,7 +10,7 @@
   import { NADTITULKY_KRESEB, NAZVY_KRESEB, natrzenyPruh } from '../../lib/kresby';
   import { delkaTokenu, omezenyPohyb } from '../../lib/pohyb';
   import {
-    CAS_OD, CELA_DRAHA, DOBEHU, KONEC_CASU, PLATNO, achilleus, casDobehu, casTextem, delka, mezi, naPlatne, naskokPo,
+    CAS_OD, CELA_DRAHA, DOBEHU, KONEC_CASU, PLATNO, achilles, casDobehu, casTextem, delka, mezi, naPlatne, naskokPo,
     popisCasu, popisDobehu, sekundy, vyrezDobehu, zelva, znacky, type Vyrez,
   } from '../../lib/zavod';
 
@@ -24,7 +24,7 @@
   const NAZEV = NAZVY_KRESEB.ZavodSZelvou;
   const DOBEH_MS = 900;
   let pohled = $state('zavod');
-  /** kolik doběhů má Achilleus za sebou */
+  /** kolik doběhů má Achilles za sebou */
   let n = $state(0);
   let faze = $state<'dobehy' | 'cas'>('dobehy');
   let t = $state(0);
@@ -34,11 +34,11 @@
   let ovladac = $state<HTMLDivElement>();
 
   let popis = $derived(faze === 'dobehy' ? popisDobehu(n) : popisCasu(t));
-  let a = $derived(naPlatne(vyrez, achilleus(t)));
+  let a = $derived(naPlatne(vyrez, achilles(t)));
   let z = $derived(naPlatne(vyrez, zelva(t)));
-  /** místa, na která Achilleus dobíhal; na celé dráze se tísní před stým metrem */
+  /** místa, na která Achilles dobíhal; na celé dráze se tísní před stým metrem */
   let praporky = $derived(Array.from({ length: n }, (_, i) => ({ i: i + 1, x: naPlatne(vyrez, zelva(casDobehu(i))) })).filter((p) => p.x > -10));
-  let naskok = $derived(zelva(t) - achilleus(t));
+  let naskok = $derived(zelva(t) - achilles(t));
 
   let snimek = 0;
   onMount(() => () => cancelAnimationFrame(snimek));
@@ -149,7 +149,7 @@
         <text class="k-popisek naskok" x={f(Math.max(74, Math.min(sirka - 74, (a + z) / 2)))} y="27" text-anchor="middle">náskok {delka(faze === 'dobehy' && !bezi ? naskokPo(n) : naskok)}</text>
       {/if}
 
-      <!-- Želva leze blíž k nám, Achilleus běží za ní: když jsou vedle sebe, vidíme oba. -->
+      <!-- Želva leze blíž k nám, Achilles běží za ní: když jsou vedle sebe, vidíme oba. -->
       <g class="bezec" class:bezec--bezi={bezi} transform="translate({f(a)} {zem})">
         <g class="k-vystrih">
           <path class="noha noha--zadni" d="M-20,-28 L-31,-16 L-43,-19" />
@@ -180,7 +180,7 @@
             <div><dt>Náskok želvy</dt><dd class="zavod__naskok">{delka(naskokPo(n))}</dd></div>
           {:else}
             <div><dt>Čas od startu</dt><dd>{sekundy(t)}</dd></div>
-            <div><dt>Achilleus</dt><dd class="zavod__naskok">{Math.round(achilleus(t))} m</dd></div>
+            <div><dt>Achilles</dt><dd class="zavod__naskok">{Math.round(achilles(t))} m</dd></div>
             <div><dt>Želva</dt><dd>{Math.round(zelva(t))} m</dd></div>
           {/if}
         </dl>
@@ -188,7 +188,7 @@
           <div class="k-posuvnik">
             <label for="{id}-cas">Posuň čas</label>
             <input id="{id}-cas" type="range" min="0" max={KONEC_CASU} step="0.1" value={t} oninput={(e) => posun(Number(e.currentTarget.value))}
-              aria-valuetext="{sekundy(t)}, Achilleus na {Math.round(achilleus(t))}. metru, želva na {Math.round(zelva(t))}. metru" />
+              aria-valuetext="{sekundy(t)}, Achilles na {Math.round(achilles(t))}. metru, želva na {Math.round(zelva(t))}. metru" />
           </div>
         {/if}
         <div class="blok__akce">
