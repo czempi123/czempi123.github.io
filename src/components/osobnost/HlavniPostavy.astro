@@ -1,0 +1,72 @@
+---
+// Hlavní postavy období (příznak hlavni v lide.yaml): koho poznat nejdřív. Kus pole v barvě doby a na něm velké
+// karty; ostatní lidé období stojí pod ním na listu, drobněji. Stejný kus nesou Lidé a směry i stránka období.
+// <HlavniPostavy obdobi={1} lide={hlavni} adresa={adresa} cesty={(id) => […]} />
+import type { TOsoba } from '../../lib/schema';
+import RazitkoCloveka from '../ui/RazitkoCloveka.astro';
+import { VYSTRIZKY, VYSTRIZKY_OSOB } from '../../lib/svety';
+import { zivot } from '../../lib/casy';
+import { nezlomitelne } from '../../lib/sazba.js';
+
+interface Props {
+  obdobi: number;
+  /** hlavní postavy v pořadí podle narození */
+  lide: TOsoba[];
+  adresa: (id: string) => string | undefined;
+  /** názvy cest, které postavu potkají */
+  cesty?: (id: string) => string[];
+  /** kotvy #id karet (jen Lidé a směry, kam vedou odkazy z mapy) */
+  kotvy?: boolean;
+}
+const { obdobi, lide, adresa, cesty = () => [], kotvy = false } = Astro.props;
+const nadpis = `hlavni-postavy-${obdobi}`;
+---
+<div class={`hlavni obdobi-${obdobi} svet-${obdobi}`} role="group" aria-labelledby={nadpis}>
+  <h3 class="hlavni__nadpis" id={nadpis}>Hlavní postavy</h3>
+  <p class="hlavni__uvod">Když máš čas jen na pár lidí, začni u nich.</p>
+  <ul class="hlavni__karty">
+    {lide.map((l) => {
+      const stranka = adresa(l.id);
+      const Tag = stranka ? 'a' : 'div';
+      const v = l.obrazek ? VYSTRIZKY[l.obrazek] : VYSTRIZKY_OSOB[l.id];
+      return (
+        <li id={kotvy ? l.id : undefined}>
+          <Tag class:list={['karta', { 'karta--odkaz lezi-odkaz': stranka }]} href={stranka}>
+            {v
+              ? <img class="karta__vystrizek" src={`/${v.soubor}`} alt="" width={v.sirka} height={v.vyska} loading="lazy" />
+              : <RazitkoCloveka osoba={l} velikost={96} />}
+            <span class="karta__text">
+              <span class="karta__jmeno">{nezlomitelne(l.jmeno)}</span>
+              <span class="t-popisek karta__roky">{zivot(l)}</span>
+              <span class="karta__proc">{nezlomitelne(l.proc)}</span>
+              {cesty(l.id).map((c) => <span class="karta__cesta">Cesta: {c}</span>)}
+            </span>
+          </Tag>
+        </li>
+      );
+    })}
+  </ul>
+</div>
+
+<style>
+  /* Sloupce podle šířky pole, ne okna: stránka období je užší než Lidé a směry. */
+  .hlavni { container-type: inline-size; position: relative; isolation: isolate; margin-inline: calc(-1 * var(--s-3)); padding: var(--s-5) var(--s-4) var(--s-6); color: var(--na, var(--na-pp)); }
+  .hlavni::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--zrno-pole) var(--pole, var(--pp)); clip-path: var(--strih-1); }
+  .hlavni__nadpis { margin: 0; font-size: var(--fs-h3); line-height: 1.15; color: inherit; }
+  .hlavni__uvod { margin: var(--s-1) 0 0; font-size: var(--fs-listek); color: var(--na2, var(--na-pp)); }
+  .hlavni__karty { display: grid; gap: var(--s-7) var(--s-5); margin: var(--s-7) 0 0; padding: 0; list-style: none; }
+  .karta { display: flex; align-items: flex-start; gap: var(--s-4); height: 100%; padding: 18px 20px; color: var(--ink); text-decoration: none; }
+  .karta--odkaz { --nat: 0deg; }
+  .karta--odkaz:focus-visible { outline: 2px solid var(--na, var(--na-pp)); outline-offset: 4px; }
+  .karta__vystrizek { flex: none; width: 112px; height: 156px; margin: -40px 0 0 -8px; object-fit: contain; object-position: 50% 0; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .25)) drop-shadow(0 6px 7px rgb(0 0 0 / .22)); }
+  .karta__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .karta__jmeno { font-size: var(--fs-h3); font-weight: 500; line-height: 1.1; }
+  .karta__roky { color: var(--ink-2); }
+  .karta__proc { margin-top: var(--s-2); font-size: var(--fs-maly); line-height: 1.45; color: var(--ink-2); }
+  .karta__cesta { margin-top: var(--s-2); font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 600; line-height: 1.35; color: var(--p); }
+  @media (min-width: 700px) {
+    .hlavni { margin-inline: calc(-1 * var(--s-5)); padding: var(--s-6) var(--s-5) var(--s-7); }
+  }
+  @container (min-width: 600px) { .hlavni__karty { grid-template-columns: repeat(2, 1fr); } }
+  @container (min-width: 1020px) { .hlavni__karty { grid-template-columns: repeat(3, 1fr); } }
+</style>

@@ -84,6 +84,8 @@ Každé období má 3–5 portrétů (celý příběh v kapitolách jako dnes Ma
 
 Celkem 27 portrétů, 62 profilů a asi 100 medailonků. Nefilozofové s přesahem do filozofie mají místo tam, kde nesou příběh nebo myšlenku: Frankl a William James profil (nesou cesty 25 a 35), Darwin, Freud, Luther, Durkheim, Weber, Gándhí a Beck medailonek. Stockdale medailonek nedostane: jeho příběh nese jen text cesty 33 (rozhodnutí autora z 23. 10. 2026). Zakladatelé náboženství patří na stránky náboženství, ne mezi filozofy. U žijících filozofů (Singer, Nagel, Taylor, Nussbaumová) atlas představuje dílo, ne soukromý život.
 
+**Hlavní postavy** (příznak `hlavni` v `lide.yaml`, od prosince 2026) jsou čtyři až sedm lidí na období, které má student znát, i kdyby jinak nikoho nepotkal. Řecko: Thalés, Hérakleitos, Démokritos, Sókratés, Platón, Aristotelés. Helenismus a Řím: Diogenés, Epikúros, Zénón z Kitia, Seneca, Epiktétos, Marcus Aurelius. Středověk: Augustin, Avicenna, Anselm, Tomáš Akvinský, Ockham, Hus. Renesance (vybral autor 24. 12. 2026, do dat přijdou se svými celky): Machiavelli, Montaigne, Francis Bacon, Descartes, Komenský, Spinoza. Další období je vybere ve svém plánu; výběr schvaluje autor.
+
 ## Katalog cest
 
 Cesta je 14–35 minut vedeného průchodu (v antice průměrně 27): příběh, vlastní pokus, setkání s filozofem, silná námitka, nový případ a pozdější návrat. Každá má jednu hlavní velkou otázku (sloupec Q). Cesty 1, 5 a 6 existují v prototypu a přepíšou se podle nového stylu; cesty 33–35 přibyly po schválení, cesta 36 s plánem středověku (29. 11. 2026).

@@ -44,10 +44,13 @@
     /** vybere člověka v daném roce (z tichého místa) */
     onvyberroku: (id: string, rok: number) => void;
     onstin: (zapnout: boolean) => void;
+    /** na mapě a v řece jen hlavní postavy */
+    jenHlavni: boolean;
+    onjenhlavni: (zapnout: boolean) => void;
   }
   let {
     podklad, lide, vsichni, udalosti, stinLide, mista, rok, vybrany, zastavky = [], stin, potkani, telefon, zprava, omezitPohyb,
-    zakryto, ovladani, onvyber, onvyberroku, onstin,
+    zakryto, ovladani, onvyber, onvyberroku, onstin, jenHlavni, onjenhlavni,
   }: Props = $props();
 
   type Vyrez = { x: number; y: number; w: number; h: number };
@@ -312,7 +315,9 @@
   const vbText = (r: Vyrez) => `${r.x.toFixed(1)} ${r.y.toFixed(1)} ${r.w.toFixed(1)} ${r.h.toFixed(1)}`;
 
   // ── Lidé na mapě: jeden lísteček na místo ─────────────────────────────────
-  const priorita = (o: OsobaV) => ({ portret: 0, profil: 1, medailonek: 2 })[o.hloubka];
+  /** Kdo se na štítku jmenuje první a čí místo dostane štítek dřív: hlavní postavy, pak podle hloubky. */
+  const priorita = (o: OsobaV) => (o.hlavni ? -1 : { portret: 0, profil: 1, medailonek: 2 }[o.hloubka]);
+  const maHlavni = (z: { lide: OsobaV[] }) => Number(z.lide.some((o) => o.hlavni));
   /** Místo s lidmi: bod v podkladu a poloha na ploše, když mapa stojí. */
   type Misto = { misto: string; bod: [number, number]; x: number; y: number; lide: OsobaV[]; uvnitr: boolean };
 
@@ -365,7 +370,7 @@
     if (!mereni) return { w: sirkaListku(nazev, z.lide.length, telefon), h: telefon ? 44 : 36 };
     const v = plny && velky(z);
     const hlava = sirkaTextu(nazev, `500 ${v ? 21 : 17}px Newsreader, serif`, 8.5);
-    const jmena = plny ? sirkaTextu(jmenaMista(z.lide), "400 13px 'Instrument Sans', sans-serif", 7) : 0;
+    const jmena = plny ? sirkaTextu(jmenaMista(z.lide), `${maHlavni(z) ? 600 : 400} 13px 'Instrument Sans', sans-serif`, 7) : 0;
     // Barevné pole 32 px (velké město 40 px) a odsazení textu.
     return { w: Math.ceil(Math.max(hlava, jmena)) + (v ? 40 : 32) + 23, h: plny ? (v ? 56 : 48) : telefon ? 44 : 34 };
   }
@@ -413,7 +418,7 @@
     const out = new Map<string, Polozeni>();
     if (!sirka || !vyska) return out;
     const sVybranym = (z: Misto) => Number(z.lide.some((o) => o.id === vybrany));
-    const serazene = [...uvnitr].sort((a, b) => sVybranym(b) - sVybranym(a) || b.lide.length - a.lide.length || priorita(a.lide[0]) - priorita(b.lide[0]));
+    const serazene = [...uvnitr].sort((a, b) => sVybranym(b) - sVybranym(a) || maHlavni(b) - maHlavni(a) || b.lide.length - a.lide.length || priorita(a.lide[0]) - priorita(b.lide[0]));
     const male = new Set<string>(telefon ? serazene.map((z) => z.misto) : []);
     for (let kolo = 0; kolo < 6; kolo++) {
       const rozmery = new Map(serazene.map((z) => [z.misto, rozmer(z, !male.has(z.misto))]));
@@ -751,7 +756,7 @@
                 </span>
                 <span class="listek__text">
                   <span class="listek__nazev">{nazev}</span>
-                  {#if u.plny && !otevren}<span class="listek__kdo">{jmenaMista(z.lide)}</span>{/if}
+                  {#if u.plny && !otevren}<span class="listek__kdo" class:listek__kdo--hlavni={maHlavni(z)}>{jmenaMista(z.lide)}</span>{/if}
                 </span>
               </button>
               {#if otevren}
@@ -763,6 +768,7 @@
                         <button
                           type="button"
                           class="listek__clovek"
+                          class:listek__clovek--hlavni={o.hlavni}
                           aria-pressed={o.id === vybrany}
                           aria-label="{o.jmeno}{vekKratce(o) ? `, ${vekKratce(o)}` : ''}{potkal ? ', razítko ve sbírce' : ''}"
                           onclick={() => vyberZListku(o.id)}
@@ -847,10 +853,14 @@
     <button type="button" class="nastroj" aria-label="Přiblížit mapu" onclick={() => zmenPriblizeni(1.6)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg></button>
     <button type="button" class="nastroj" aria-label="Oddálit mapu" onclick={() => zmenPriblizeni(1 / 1.6)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" /></svg></button>
     <button type="button" class="nastroj" aria-label="Ukázat celé období" onclick={celaMapa}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5" /></svg></button>
-    <button type="button" class="nastroj nastroj--vrstvy" bind:this={tlVrstvy} aria-label="Co na mapě ukázat" aria-expanded={vrstvy} aria-controls="mapa-vrstvy" class:nastroj--zapnuty={stin} onclick={() => (vrstvy = !vrstvy)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 18 7.5 10 12 2 7.5ZM3 11.5 10 15.5 17 11.5" /></svg></button>
+    <button type="button" class="nastroj nastroj--vrstvy" bind:this={tlVrstvy} aria-label="Co na mapě ukázat" aria-expanded={vrstvy} aria-controls="mapa-vrstvy" class:nastroj--zapnuty={stin || jenHlavni} onclick={() => (vrstvy = !vrstvy)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 18 7.5 10 12 2 7.5ZM3 11.5 10 15.5 17 11.5" /></svg></button>
   </div>
   {#if vrstvy}
     <div class="vrstvy" id="mapa-vrstvy" popover="manual" {@attach panelVrstev}>
+      <label class="prepinac-stinu">
+        <input type="checkbox" checked={jenHlavni} onchange={(e) => onjenhlavni((e.currentTarget as HTMLInputElement).checked)} />
+        <span>Ukázat jen hlavní postavy</span>
+      </label>
       <label class="prepinac-stinu">
         <input type="checkbox" checked={stin} aria-describedby="stin-vysvetleni" onchange={(e) => onstin((e.currentTarget as HTMLInputElement).checked)} />
         <span>Ukázat i ty, na které někdo navazuje</span>
@@ -1008,6 +1018,7 @@
   /* Odsazení nahoře: ořez jinak vezme čárku nad velkým písmenem (Élis, Íos). */
   .listek__nazev { margin-top: -.25em; padding-top: .25em; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-serif); font-weight: 500; font-size: 17px; line-height: 1.15; white-space: nowrap; }
   .listek--velky .listek__nazev { font-size: 21px; }
+  .listek__kdo--hlavni { font-weight: 600; }
   .listek__kdo { overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 1.25; white-space: nowrap; color: var(--ink-2); }
   .listek__hlava:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   /* Rozvinutý: celá hlava je pole doby, pod ní seznam na papíře. */
@@ -1039,6 +1050,7 @@
     white-space: nowrap;
     cursor: pointer;
   }
+  .listek__clovek--hlavni > span { font-weight: 600; }
   .listek__clovek small { margin-left: auto; padding-left: 14px; font-size: 13px; color: var(--ink-3); }
   @media (hover: hover) { .listek__clovek:hover > span { text-decoration: underline; text-decoration-color: var(--p); text-decoration-thickness: 2px; text-underline-offset: 3px; } }
   .listek__clovek[aria-pressed='true'] > span { font-weight: 700; text-decoration: underline; text-decoration-color: var(--p); text-decoration-thickness: 2px; text-underline-offset: 3px; }

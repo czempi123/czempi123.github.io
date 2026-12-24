@@ -152,7 +152,10 @@
     document.getElementById('vyprava-otazka')?.focus();
   }
   let zijici = $derived(vstup.lide.filter((o) => zijeVRoce(o, rok)));
-  let stinLide = $derived(stin ? stinOdkazu(vstup.lide, vstup.vztahy, rok) : []);
+  // Jen hlavní postavy (panel Co na mapě ukázat): mapa a řeka; vybraný člověk zůstává vždycky. Platí pro tuto návštěvu.
+  let jenHlavni = $state(false);
+  const ukazat = (o: OsobaV) => !jenHlavni || !!o.hlavni || o.id === osobaId;
+  let stinLide = $derived((stin ? stinOdkazu(vstup.lide, vstup.vztahy, rok) : []).filter(ukazat));
 
   // Na mapě jsou lidé, jejichž místo leží na podkladu období; kdo žije daleko mimo (Čína), je v kartě Mezitím jinde.
   const naPodkladu = (p: PodkladObdobi, o: OsobaV) => {
@@ -161,7 +164,7 @@
     return !!xy && xy[0] > -p.sirka * 0.4 && xy[0] < p.sirka * 1.4 && xy[1] > -p.vyska * 0.6 && xy[1] < p.vyska * 1.6;
   };
   let naMape = $derived(podklad ? zijici.filter((o) => o.tradice === 'zapadni' || naPodkladu(podklad!, o)) : zijici.filter((o) => o.tradice === 'zapadni'));
-  let mezitim = $derived(zijici.filter((o) => o.tradice !== 'zapadni' && !naMape.includes(o)));
+  let mezitim = $derived(zijici.filter((o) => ukazat(o) && o.tradice !== 'zapadni' && !naMape.includes(o)));
   const KDE_JINDE: Record<string, string> = { cinska: 'v Číně', indicka: 'v Indii', islamska: 'v islámském světě', africka: 'v Africe' };
 
   // ── Podklad mapy ───────────────────────────────────────────────────────────
@@ -571,7 +574,9 @@
     <Mapa
       bind:this={mapa}
       {podklad}
-      lide={naMape}
+      lide={naMape.filter(ukazat)}
+      {jenHlavni}
+      onjenhlavni={(z) => (jenHlavni = z)}
       vsichni={vstup.lide}
       udalosti={vstup.udalosti}
       {stinLide}
@@ -696,7 +701,7 @@
 
   {#if reka}
     <div class="mac__reka" id="panel-reka" role={telefon ? 'tabpanel' : undefined} aria-labelledby={telefon ? 'tab-reka' : undefined}>
-      <Reka lide={vstup.lide} vztahy={vstup.vztahy} {mista} {rok} {okno} vybrany={osobaId} {telefon} obdobi={vstup.obdobi} onvyber={(id) => vyber(id, 'reka')} />
+      <Reka lide={vstup.lide.filter(ukazat)} vztahy={vstup.vztahy} {mista} {rok} {okno} vybrany={osobaId} {telefon} obdobi={vstup.obdobi} onvyber={(id) => vyber(id, 'reka')} />
     </div>
   {/if}
 

@@ -40,6 +40,14 @@ Mapa je plocha celé stránky pod pásem období a všechno ostatní leží nad 
 - **Panel Co na mapě ukázat** leží ve vrchní vrstvě prohlížeče (`popover`), vedle svého tlačítka: nic ho nezakryje a on nezakryje kartu.
 - **Trasa života** vybraného vede přes jeho zastávky, projitá část plně, zbytek tečkovaně.
 
+## Hlavní postavy
+
+Pár lidí v každém období, které má student poznat nejdřív, drží příznak `hlavni: true` v `src/data/lide.yaml` (čtyři až sedm na období, hlídá `tests/data/hlavni-postavy.test.ts`). Hloubka stránky (portrét, profil, medailonek) je něco jiného: říká, jak dlouhý příběh člověk má, ne jak je důležitý.
+
+- **Lidé a směry a stránka období:** hlavní postavy na poli v barvě doby, velká karta s větou `proc` (`osobnost/HlavniPostavy.astro`). Pod nimi „Další lidé té doby“ na listu: kdo má vlastní příběh, na menší kartě, ostatní v řádcích.
+- **Mapa a čas:** na štítku místa se jmenují první a tučně, v řece životů mají tučné jméno a plný pruh, ostatní tenký. V panelu Co na mapě ukázat jde nechat jen je (platí pro tu návštěvu, vybraný člověk zůstane).
+- Nikdo se neskrývá a u ostatních nestojí nic, co by je shazovalo. Nové období: stačí příznak v datech.
+
 ## Tři hotové světy
 
 | Doba | Pole | Písmo | Ornament | Předmět |
