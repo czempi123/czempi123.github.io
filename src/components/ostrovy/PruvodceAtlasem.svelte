@@ -249,7 +249,7 @@
         <li><a class="smer" href="/otazky/"><b>Vybrat si otázku</b><span>Deset velkých otázek. Začni tou, která tě zaujme.</span></a></li>
         <li><a class="smer" href="/lide/"><b>Potkat filozofa</b><span>Jejich životy, přátelství a spory.</span></a></li>
         <li><a class="smer" href="/mapa/"><b>Rozložit mapu</b><span>Kdo žil kdy, kde a s kým.</span></a></li>
-        <li class="ucitel"><a href="/hodina/nova/">Učím a chci připravit hodinu</a></li>
+        <li class="ucitel"><a href="/hodina/vzory/">Učím a hledám hotovou hodinu</a></li>
       </ul>
     {/if}
   </div>

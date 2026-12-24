@@ -685,3 +685,13 @@ Podklad: přání autora z 24. 12. 2026 (udělat některé interaktivní prvky v
 | Stránka pokusu smí mít hru herny pod hlasy (`hra`) | Kdo by to řekl? zkouší hlasy, které student právě četl |
 | U desky se ptáme „Smíš si desku vzít?“, ne „Co bys udělal?“ | Posuzuje se pravidlo, ne odvaha studenta; nic nechválí sebeobětování |
 | Ciceronovy popravy bez soudu mají vlastní kapitolu | Kdo učí slyšet obě strany, toho je poctivé změřit jeho vlastním pravidlem |
+
+## 24. 12. 2026: Vzorové hodiny (`vzorove-hodiny`)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Plány hodin pro učitele jsou na webu (`/hodina/vzory/`), odděleně od stránek pro studenty | Autor chce, aby je mohl kterýkoli učitel převzít; `ucitel/` zůstává podkladem v repozitáři |
+| Na plátně je co nejméně textu, k výkladu jen krátké body | Autor 24. 12. 2026: textu nebude moc a v hodině bude i výklad |
+| Prvky pro třídu ukládají počty jen do karty prohlížeče, ne do deníku | Je to výsledek třídy, ne odpověď studenta |
+| Nic se neboduje a neurčuje se vítěz hlasování | Hodnotí se důvody, ne názory |
+| Odkaz v patičce a v průvodci vede na vzorové hodiny, odtud na skládání vlastní | Učitel, který přijde poprvé, spíš hledá hotovou hodinu |

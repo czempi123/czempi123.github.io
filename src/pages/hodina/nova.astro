@@ -13,6 +13,7 @@ const obdobi = data.obdobi.map((o) => ({ id: o.id, nazev: o.nazev }));
     <header class="pole-hlava hlava">
       <h1 class="t-h1">Připravit hodinu</h1>
       <p class="t-perex ctenarsky">Vyber z atlasu kroky cest, bloky, kapitoly a hlasy, seřaď je a připiš si poznámky. Studentům pošli odkaz; poznámky zůstanou jen u tebe.</p>
+      <p class="vzory"><a class="cin" href="/hodina/vzory/">Vzít si hotovou vzorovou hodinu</a></p>
     </header>
     <Skladatel client:load obdobi={obdobi} />
   </div>
@@ -20,6 +21,8 @@ const obdobi = data.obdobi.map((o) => ({ id: o.id, nazev: o.nazev }));
 
 <style>
   .hlava { margin-bottom: var(--s-6); }
+  .vzory { margin: var(--s-4) 0 0; }
+  .hlava .vzory .cin { box-shadow: inset 0 0 0 1.5px var(--na); color: var(--na); }
   .hlava .ctenarsky { margin-inline: 0; }
   @media print { .hlava { display: none; } }
   h1 { margin-bottom: var(--s-4); }

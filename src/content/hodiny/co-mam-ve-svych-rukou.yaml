@@ -1,0 +1,146 @@
+# Vzorová hodina 3 (větev vzorove-hodiny). Epiktétos podle cesty 5 a jeho profilu; karty na prsty jsou pro hodinu.
+cislo: 3
+nazev: Co mám ve svých rukou?
+perex: >-
+  Třída na prstech ukazuje, jak moc má v rukou známku, pověst nebo vlastní odpověď. Pak věci opravdu roztrhne
+  na dvě půlky a zeptá se, jestli Epiktétos nepřehlédl něco důležitého.
+obdobi: 2
+stitek: 4. ročník, antika
+zarazeni: 4. ročník, Antická filozofie (stoicismus). Jde i do 1. ročníku k psychologii a zvládání zátěže.
+vychazi: { odkaz: "/cesta/co-mam-ve-svych-rukou/", text: "Cesta Co mám ve svých rukou?" }
+cil: Rozdělíš vlastní starost na půlku, která je na tobě, a na tu, která není, a vybereš jeden krok.
+odnesou:
+  - Skoro každá starost má dvě půlky a dají se od sebe oddělit.
+  - Co není v mých rukou, není moje vina.
+  - Klid není lhostejnost a říct si o pomoc patří do té půlky, která je moje.
+rvp: [2, 3, 5]
+kompetence: [k učení, k řešení problémů, sociální a personální]
+priprava:
+  - Připrav do každé lavice dva papíry velikosti dlaně. Budou se trhat.
+  - Rozmysli si vlastní nevinnou starost, na které půlky ukážeš.
+kroky:
+  - nazev: Kolik prstů?
+    minut: 8
+    forma: trida
+    zastaveni: [{ id: "b:rukou-prsty" }]
+    ucitel: >-
+      U každé karty počítej do tří a všichni naráz ukážou nula až pět prstů. Spočítej hlasy a zapiš je.
+      Potom dej slovo někomu z každého kraje.
+    rekni: Na konci budeš mít jednu svoji starost rozdělenou na dvě půlky a u jedné z nich první krok.
+    cekej: >-
+      U známky bývá rozptyl největší. Neřeš, kdo má pravdu. Zeptej se, na kterou část známky kdo myslel.
+  - nazev: Otrok, který byl svobodný
+    minut: 8
+    forma: vyklad
+    zastaveni: [{ id: "b:rukou-vyklad" }]
+    ucitel: Vyprávěj podle bodů. U druhého nech třídu vyjmenovat, co všechno mohl pán Epiktétovi vzít a co ne.
+    cekej: >-
+      Někdo řekne, že je to nelidské. Má pravdu a řekni to nahlas. Epiktétos neříká, že mu pán smí ublížit.
+  - nazev: Dvě půlky
+    minut: 12
+    forma: dvojice
+    zastaveni: [{ id: "b:cesta5-dve-pulky", podoba: otevrena }, { id: "b:dve-pulky-karta", podoba: kresba }]
+    ucitel: >-
+      Dvojice si vybere jednu z karet z úvodu a napíše ji na papír. Papír roztrhne: na jednu půlku píše, co je na nás,
+      na druhou, co není. To samé pak každý sám zkusí se svou starostí.
+
+
+      Kresbu promítni až nakonec. Ukazuje, že druhá půlka se může změnit a první přitom zůstane v ruce.
+    rekni: Svoji starost nikomu ukazovat nemusíš. Papír je tvůj.
+  - nazev: Aristotelés nesouhlasí
+    minut: 8
+    forma: trida
+    zastaveni: [{ id: "b:cesta5-aristoteles-spor", podoba: otevrena }]
+    ucitel: >-
+      Řekni oba názory větou. Epiktétos: záleží jen na tom, co s věcmi udělám. Aristotelés: bez přátel, zdraví
+      a prostředků se šťastně žije těžko.
+
+
+      Jedna strana třídy patří Epiktétovi, druhá Aristotelovi. Kdo mluví, řekne důvod. Kdo uslyší lepší, přejde.
+  - nazev: Známka podruhé
+    minut: 4
+    forma: trida
+    zastaveni: [{ id: "b:rukou-prsty-podruhe" }]
+    ucitel: >-
+      Zopakujte první kartu a porovnejte ji s prvním kolem. Zajímavější než průměr je, jestli se třída sešla,
+      nebo rozešla.
+  - nazev: Jeden krok
+    minut: 5
+    forma: sam
+    zastaveni: [{ id: "b:rukou-listek" }]
+    ucitel: >-
+      Každý napíše jeden krok ze své půlky, který zvládne do večera. Tenhle lístek si nechá, nevybírej ho.
+prvky:
+  - druh: vyklad
+    id: rukou-vyklad
+    nazev: Epiktétos
+    otazka: Co ti nemůže nikdo vzít?
+    body:
+      - text: Otrok v Římě, a kulhal.
+        ucitel: Vypráví se, že mu pán kroutil nohou. Epiktétos klidně řekl, že mu ji zlomí. A pak praskla.
+      - text: Co mu pán mohl vzít?
+        ucitel: Tělo, majetek, pověst, postavení. Odpovědi piš do dvou sloupců, druhý bude skoro prázdný.
+      - text: V mé moci je, co si myslím a udělám.
+        ucitel: Později dostal svobodu a učil. Moje je, jak si věci vykládám, co chci a co udělám. Ostatní může vzít někdo jiný.
+      - text: Není to rada sedět s rukama v klíně.
+        ucitel: Co je v naší moci, máme zařídit co nejlíp. Kdo se učí, stará se o svou půlku známky naplno.
+  - druh: prsty
+    id: rukou-prsty
+    nazev: Kolik prstů?
+    otazka: Jak moc to máš ve svých rukou?
+    nula: Vůbec
+    pet: Úplně
+    karty:
+      - { id: znamka, text: Známka z příští písemky }
+      - { id: povest, text: Co si o tobě myslí třída }
+      - { id: odpoved, text: Jak odpovíš na jízlivou zprávu }
+      - { id: nalada, text: S jakou náladou přijdeš dnes domů }
+  - druh: prsty
+    id: rukou-prsty-podruhe
+    nazev: Známka podruhé
+    otazka: Jak moc ji máš ve svých rukou teď?
+    predtim: rukou-prsty
+    nula: Vůbec
+    pet: Úplně
+    karty:
+      - { id: znamka, text: Známka z příští písemky }
+  - druh: listek
+    id: rukou-listek
+    nazev: Jeden krok
+    otazka: Co uděláš se svou půlkou do večera?
+    minut: 3
+    vety:
+      - Na mně je…
+      - Dnes udělám…
+      - Pustit můžu…
+list:
+  - nazev: Moje starost
+    pokyn: Napiš ji jednou větou. List je tvůj, nikdo ho nevybírá.
+    radku: 2
+  - nazev: Roztrhni ji
+    pokyn: Rozděl starost na dvě půlky. Papír můžeš podél čáry opravdu roztrhnout.
+    radku: 6
+    pulky: [Tohle je na mně, Tohle na mně není]
+  - nazev: Jeden krok
+    pokyn: Co z první půlky zvládneš do večera?
+    radku: 2
+nestihas: >-
+  U prstů dej jen dvě karty, známku a zprávu. Známku podruhé vynech. Trhání papíru nezkracuj, na něm hodina stojí.
+dveHodiny: >-
+  Ve druhé hodině postav vedle sebe otroka Epiktéta a císaře Marca Aurelia. Čtvrtý krok cesty se ptá,
+  jestli stejná rada znamená totéž pro toho, kdo nemá nic, a pro toho, kdo má všechno.
+bezTechniky: >-
+  Hodina techniku skoro nepotřebuje. Prsty počítej na tabuli do šesti sloupců a kresbu nahradí roztržený papír.
+hodnoceni: >-
+  Starosti se neodevzdávají ani nehodnotí. Všímej si, jestli třída umí oddělit půlky u společné karty.
+citliva:
+  - Násilí, šikana ani nemoc nejsou cvičení na klid. Řekni to nahlas a připomeň, že na pomoc dospělých mají právo.
+  - Nikdo nemusí svou starost ukázat ani sousedovi. Na předvádění použij vlastní příklad.
+  - Věta „mám to ve svých rukou“ může znít jako výčitka. Vracej se k tomu, že druhá půlka není vina.
+otazky:
+  - Je láska v mých rukou?
+  - Byl Epiktétos jako otrok svobodný?
+  - Kdy je klid špatná odpověď?
+doma:
+  text: Rozhodni, co uděláš, když někdo ukáže třídě tvou soukromou zprávu. Pak změň jednu věc a sleduj, co se stane.
+  zastaveni: ["k:co-mam-ve-svych-rukou/6"]

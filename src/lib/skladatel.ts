@@ -112,6 +112,14 @@ export function filtrujKatalog(katalog: Zastaveni[], f: Filtr): VysledekFiltru {
 }
 
 const TYPY_BLOKU: Record<string, string> = {
+  // prvky vzorových hodin (src/lib/vzorove-hodiny.ts)
+  TridaHlasovani: 'Hlasování třídy',
+  TridaStopy: 'Stopy',
+  TridaRole: 'Role ve dvojici',
+  TridaPrsty: 'Ukaž na prstech',
+  TridaStoj: 'Kdo ještě stojí?',
+  TridaVyklad: 'Opora výkladu',
+  TridaListek: 'Lístek na odchod',
   Volba: 'Volba s důvodem',
   Uryvek: 'Úryvek s otázkou',
   Clanek: 'Článek',
@@ -176,6 +184,7 @@ export const TYPY_STRANEK: Record<NonNullable<Zastaveni['typStranky']>, string> 
   pokus: 'Myšlenkový pokus',
   nabozenstvi: 'Náboženství',
   pojem: 'Pojem',
+  hodina: 'Vzorová hodina',
 };
 
 /** Přesune položku o jedno místo nahoru (−1) nebo dolů (+1); na kraji vrátí seznam beze změny. */
