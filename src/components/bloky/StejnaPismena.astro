@@ -1,0 +1,15 @@
+---
+// Stejná písmena: z týchž čtyř písmen kost, skot a stok, potom tvar, pořadí a poloha (profil Démokrita).
+// Nic se neukládá a kresba nenabízí Kam dál.
+// Použití v MDX: <StejnaPismena id="stejna-pismena" />
+import Ostrov from '../ostrovy/StejnaPismena.svelte';
+
+interface Props {
+  /** kotva kresby */
+  id?: string;
+  /** barva období (1–8) */
+  obdobi?: number;
+}
+const { id = 'stejna-pismena', obdobi = 1 } = Astro.props;
+---
+<Ostrov client:visible id={id} obdobi={obdobi} />

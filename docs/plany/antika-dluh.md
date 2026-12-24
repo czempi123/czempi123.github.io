@@ -21,8 +21,8 @@ Osm lidí najednou by byla dlouhá větev. Práce jde po třetinách a každá s
 | Krok | Co | Model | Stav |
 | --- | --- | --- | --- |
 | P6a | Tenhle plán; podklady: Zénón z Eleje, Démokritos, Pyrrhón, Achilleus a želva | podklady Sonnet 5.5 · high se skillem `atlas-overeni` | hotovo 24. 12. 2026 |
-| K1 | Kresby: Závod s želvou, Zastav šíp, Stejná písmena, Váhy | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | na řadě |
-| P7a | Tři profily, stránka pokusu Achilleus a želva, hlas Pyrrhóna na otázce 7 | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-cesta` a `atlas-psani` | čeká na K1 |
+| K1 | Kresby: Závod s želvou, Zastav šíp, Stejná písmena, Váhy | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | hotovo 24. 12. 2026 (zatím jen v dílně) |
+| P7a | Tři profily, stránka pokusu Achilleus a želva, hlas Pyrrhóna na otázce 7 | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-cesta` a `atlas-psani` | na řadě |
 | R1 | Revize první třetiny, opravy, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | čeká |
 | P6b | Podklady: Zénón z Kitia, Chrýsippos, Cicero, Karneadova deska | Sonnet 5.5 · high; Karneadés Opus 5.5 · high (sporný pramen) | čeká; může běžet souběžně s K1 |
 | K2, P7b, R2 | Kresby, tři profily, stránka pokusu, revize | jako první třetina | čeká |
@@ -71,7 +71,7 @@ Každý profil má jiný prvek než sousední. Žádný neopakuje hotovou kresbu
 | Plótínos | kresba **Socha** | odsekává z kamene, co na sobě nechce, a vidí, co zbylo | Úryvek s otázkou |
 | Hypatia | kresba **Astroláb** | zaměří hvězdu a odečte výšku | Kde to bylo? |
 
-Zastav šíp a Závod s želvou stojí na dvou různých stránkách, ale obě patří Zénónovi. Kdyby si byly v K1 moc podobné, zůstane závod a šíp se změní na Volbu.
+Zastav šíp a Závod s želvou stojí na dvou různých stránkách, ale obě patří Zénónovi. V K1 vyšly dost jinak, takže zůstaly obě.
 
 ## Hranice
 
@@ -102,24 +102,48 @@ Větev `pruvodce` se slučuje souběžně a `main` se posune. Před K1 a před k
 
 **Pro P6b a P6c, zatím neověřeno:** Cicero, O povinnostech III, 89–90 (deska) a O státě III; Lactantius, Božské instituce V, 16 (Karneadés a trosečník); Cicero, O osudu 41–43 (válec, v datech ano); Plótínos, Enneady I, 6, 9 (socha); Sókratés Scholastikos VII, 15 a Synésiovy dopisy (Hypatia).
 
-## Zadání dalšího kroku: K1
+## Po K1 (24. 12. 2026)
+
+Čtyři kresby stojí v dílně `/dilna/bloky/`. Každá má ostrov v `src/components/ostrovy/`, texty a počty v `src/lib/`, jednotkové testy a společný průchod `tests/e2e/kresby-antika.spec.ts`.
+
+| Kresba | Vložení | Jak dopadla |
+| --- | --- | --- |
+| Závod s želvou | `<ZavodSZelvou id="zavod-s-zelvou" />`, `zavod.ts` | Po každém doběhu se kamera desetkrát přiblíží, takže obrázek vypadá pořád stejně. Doběhů je nejvýš šest. Pustit čas jde od třetího: dvanáct skutečných sekund, zastavit nebo posouvat posuvníkem. |
+| Zastav šíp | `<ZastavSip id="zastav-sip" />`, `sip.ts` | Student vystřelí, zastaví šíp a odpoví, jestli se teď hýbe. Kdo nestihne, má šíp v terči a střílí znovu. Tři okamžiky zůstanou na proužcích a potom je porovná. |
+| Stejná písmena | `<StejnaPismena id="stejna-pismena" />`, `pismena.ts` | Nápovědy ke kosti, skotu a stoku, prohazování klepnutím nebo šipkami. Potom tvar (A, N), pořadí (AN, NA) a poloha (otočené d je p). |
+| Váhy | `<Vahy id="vahy" />`, `vahy.ts` | Kdo vynesl snímek zprávy: váhy se srovnají. Schovávaný batoh: každý zvážený důvod je další den, ten leží na misce Ozvat se, a váhy se nesrovnají. |
+
+**Nad čím jsem váhal**
+
+- **Proč se druhé váhy nesrovnají.** Lehčí důvody na jedné misce by působily jako podvod. Váží proto čas: zatímco student zvažuje, křivda se děje dál. Den váží 0,4 důvodu (`VAHA_DNE`).
+- **Příklad na polohu.** Aristotelův třetí příklad mají rukopisy různě, proto je tu naše d a p. Text ho Aristotelovi nepřipisuje.
+- **Co prozradit dřív.** Závod neřekne, kdy se oba potkají, dokud student nepustí čas. Šíp nejmenuje Aristotela, dokud student okamžiky neporovná.
+
+**Pro P7a**
+
+- Závěr závodu se ptá „Který krok důkazu tedy neplatí?“. Hned za kresbu patří Najdi slabé místo.
+- Text před Vahami nesmí říct, že druhá situace dopadne jinak. Metodu dvou stejně silných důvodů připisuje kresba Pyrrhónovým pokračovatelům; stránka musí taky.
+- Kresby neopakují citáty. Zlomky B125 a B191, prasátko a pes jsou volné pro text.
+- Až budou kresby na stránkách, zkontroluj katalog hodin a `docs/design.md`.
+
+## Zadání dalšího kroku: P7a
 
 ```text
-Pokračuj ve větvi antika-dluh: krok K1, čtyři kresby (Závod s želvou, Zastav šíp, Stejná písmena, Váhy).
-Model a úsilí: Opus 5.5 · high, skilly atlas-komponenta a atlas-psani.
+Pokračuj ve větvi antika-dluh: krok P7a, profily Zénóna z Eleje, Démokrita a Pyrrhóna, stránka pokusu Achilleus a želva a hlas Pyrrhóna na otázce 7.
+Model a úsilí: Opus 5.5 · high, skilly atlas-osobnost, atlas-cesta a atlas-psani (data atlas-data).
 
-Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git a npm přes Desktop Commander, soubory piš přes device_bash. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív převezmi do větve main.
+Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git a npm přes Desktop Commander, soubory piš přes device_bash. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív převezmi do větve main, pokud se posunul.
 
-Čti jen: CLAUDE.md, docs/styl.md, docs/plany/antika-dluh.md, v docs/podklady/antika-dluh.md oddíly b) až d) a tvrzení 3 a 4 z a), docs/svety.md. Vzor: kresba StinPyramidy a její zápis v src/lib/kresby.ts.
+Čti jen: CLAUDE.md, docs/styl.md, docs/plany/antika-dluh.md (hlavně Po K1), docs/podklady/antika-dluh.md. Vzory: src/content/osobnosti/thales.mdx pro profil, jeden soubor ze src/content/pokusy/ pro pokus. Celek je velký: po každé stránce commit.
 
 Udělej:
-1. Závod s želvou: doběh po doběhu podle tabulky v oddílu b), potom spuštěný čas (10 sekund, 100 metrů).
-2. Zastav šíp: student zastavuje letící šíp a zkouší najít okamžik, kdy se hýbe.
-3. Stejná písmena: z týchž čtyř písmen kost, skot a stok; tvar, pořadí a poloha jako u Aristotela.
-4. Váhy: důvody na dvou miskách, jeden případ, který se vyrovná, a jeden, kde někdo ubližuje a vyrovnat se nemá.
-5. Každá kresba: klávesnice, omezený pohyb, 390 a 1440 px, světlý i tmavý režim, záznam v dílně bloků, testy dotčených částí. Snímky přilož.
-6. Kresby zatím stojí jen v dílně. Do stránek je dá P7a.
-7. Zapiš stav a zadání P7a do plánu.
+1. Data: prameny a citáty z podkladů do zdroje.yaml (nejdřív ověř, že tam nejsou pod jiným id). Bekkerova čísla u Fyziky a přesné místo B191 u Stobaia ověř, než je zapíšeš; co ověřit nejde, vynech.
+2. Pokus Achilleus a želva: ZavodSZelvou, hned za ním Najdi slabé místo, potom odpovědi (Diogenova chůze, Aristotelés dvakrát, matematika) a nejsilnější obrana Zénóna. Most k odkládanému úkolu podej jako náš, ne Zénónův.
+3. Profil Zénóna z Eleje: ukradená kniha, ZastavSip, Volba co odpovíš na důkaz, který nesedí; odkaz na pokus. Tyran nejvýš jednou větou, bez mučení.
+4. Profil Démokrita: StejnaPismena, Dialog smyslů s rozumem kolem B125, závist podle B191 (jen s ověřeným místem).
+5. Profil Pyrrhóna: prasátko (Změň jednu věc), pes, Vahy. Srázy jen s Ainésidémovou odpovědí, bez jeho jména v datech. Stránka musí říct, že u křivdy mlčení pomáhá silnějšímu.
+6. Hlas Pyrrhóna na otázku 7. U všech tří smaž příznak medailonek a oprav počty v testech.
+7. Obě šířky, oba režimy, klávesnice, testy dotčených částí, snímky přilož. Zapiš stav a zadání R1 do plánu.
 
 Hranice: commit česky do větve, nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. Nové osoby nepřidávej. Rozhodnutí pokládej jako kartičky.
 ```
