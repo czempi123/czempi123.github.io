@@ -104,7 +104,7 @@ test('strhni masku tažením: málo odtažená se vrátí, víc odtažená dosed
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const kresba = await priprav(page);
-  await kresba.locator('.kresba__platno').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await kresba.locator('.kresba__platno').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const popis = kresba.locator('.kresba__popis');
   const posun = () => kresba.locator('.maska').evaluate((e) => new DOMMatrixReadOnly(getComputedStyle(e).transform).m41);
   const tahni = async (dx: number) => {

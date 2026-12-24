@@ -390,7 +390,7 @@ test('dvě půlky tažením: malý tah kartu jen natrhne a složí se, větší 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const kresba = await priprav(page, PULKY);
-  await kresba.locator('.kresba__platno').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await kresba.locator('.kresba__platno').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const prava = kresba.locator('.pulka-prava');
   await tahni(page, prava.locator('.list'), 40);
   await expect(kresba.getByRole('button')).toHaveText(['Roztrhnout kartu']);
@@ -411,7 +411,7 @@ test('kdy je dost: džbán lije klepnutím i držením; co je navíc, přeteče 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const kresba = await priprav(page, POHAR);
-  await kresba.locator('.kresba__platno').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await kresba.locator('.kresba__platno').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
   // Místo, kde džbán stojí: nakloněný se při lití posune, plocha k chycení ne.
   const b = (await kresba.locator('.dzban .chyt').boundingBox())!;
   const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];

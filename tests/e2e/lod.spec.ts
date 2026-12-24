@@ -204,7 +204,7 @@ test('loď po prknech rukou: klepnutí prkno vyndá, další ho vrátí; posuvn�
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const kresba = await priprav(page);
-  await kresba.locator('.kresba__platno').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await kresba.locator('.kresba__platno').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const posuvnik = kresba.getByRole('slider');
   const stare = kresba.locator('.stare__tvar');
   await expect(kresba.getByRole('button')).toHaveCount(0);
