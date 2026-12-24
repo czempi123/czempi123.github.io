@@ -12,6 +12,7 @@
   zemrel: { rok: -399 }
   obdobi: 1
   hloubka: portret
+  hlavni: true
   otazky: [7, 1]
   linie: [autenticita]
   mista:
@@ -37,6 +38,7 @@
   zemrel: { rok: -347 }
   obdobi: 1
   hloubka: portret
+  hlavni: true
   smery: [akademie]
   otazky: [6, 8, 2, 7]
   linie: [spolecnost]
@@ -64,6 +66,7 @@
   zemrel: { rok: -322 }
   obdobi: 1
   hloubka: portret
+  hlavni: true
   smery: [peripatetici]
   otazky: [1, 4, 6, 10, 7]
   linie: [veda, spolecnost]
@@ -92,6 +95,7 @@
   zemrel: { rok: -546, priblizne: true }
   obdobi: 1
   hloubka: profil
+  hlavni: true
   smery: [miletska-skola]
   otazky: [6]
   linie: [veda]
@@ -136,6 +140,7 @@
   aktivni: { od: -500, priblizne: true }
   obdobi: 1
   hloubka: profil
+  hlavni: true
   otazky: [5, 6]
   mista:
     - { misto: efesos, role: narozeni, zdroj: dl-ix-1 }
@@ -178,6 +183,7 @@
   zemrel: { rok: -370, priblizne: true }
   obdobi: 1
   hloubka: profil
+  hlavni: true
   medailonek: true
   smery: [atomiste]
   otazky: [6]
@@ -584,6 +590,7 @@
   zemrel: { rok: -323 }
   obdobi: 2
   hloubka: profil
+  hlavni: true
   smery: [kynismus]
   otazky: [1]
   linie: [autenticita]
@@ -609,6 +616,7 @@
   zemrel: { rok: -270 }
   obdobi: 2
   hloubka: profil
+  hlavni: true
   smery: [epikureismus]
   otazky: [1, 3, 7, 9]
   mista:
@@ -636,6 +644,7 @@
   zemrel: { rok: 65 }
   obdobi: 2
   hloubka: portret
+  hlavni: true
   smery: [stoicismus]
   otazky: [3, 1]
   linie: [stoicismus]
@@ -662,6 +671,7 @@
   zemrel: { rok: 135, priblizne: true }
   obdobi: 2
   hloubka: portret
+  hlavni: true
   smery: [stoicismus]
   otazky: [4]
   linie: [stoicismus]
@@ -686,6 +696,7 @@
   zemrel: { rok: 180 }
   obdobi: 2
   hloubka: portret
+  hlavni: true
   smery: [stoicismus]
   otazky: [1, 4]
   linie: [stoicismus]
@@ -710,6 +721,7 @@
   zemrel: { rok: -263, priblizne: true }
   obdobi: 2
   hloubka: profil
+  hlavni: true
   medailonek: true
   smery: [stoicismus]
   otazky: [1]
@@ -1028,6 +1040,7 @@
   zemrel: { rok: 430 }
   obdobi: 3
   hloubka: portret
+  hlavni: true
   nabozenstvi: [krestanstvi]
   otazky: [4, 8, 10, 9]
   linie: [vira-a-rozum]
@@ -1117,6 +1130,7 @@
   zemrel: { rok: 1109 }
   obdobi: 3
   hloubka: profil
+  hlavni: true
   nabozenstvi: [krestanstvi]
   smery: [scholastika]
   otazky: [9]
@@ -1145,6 +1159,7 @@
   zemrel: { rok: 1274 }
   obdobi: 3
   hloubka: portret
+  hlavni: true
   obrazek: tomas-met
   nabozenstvi: [krestanstvi]
   smery: [scholastika]
@@ -1179,6 +1194,7 @@
   zemrel: { rok: 1347 }
   obdobi: 3
   hloubka: profil
+  hlavni: true
   nabozenstvi: [krestanstvi]
   smery: [scholastika]
   otazky: [6, 9]
@@ -1211,6 +1227,7 @@
   zemrel: { rok: 1415 }
   obdobi: 3
   hloubka: profil
+  hlavni: true
   obrazek: hus-jensky-kodex
   nabozenstvi: [krestanstvi]
   otazky: [2]
@@ -1313,6 +1330,7 @@
   obdobi: 3
   obrazek: avicenna-kanon-wellcome
   hloubka: profil
+  hlavni: true
   smery: [islamska-filozofie]
   tradice: islamska
   nabozenstvi: [islam]

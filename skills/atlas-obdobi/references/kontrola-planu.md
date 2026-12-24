@@ -6,6 +6,7 @@ Projdi seznam nad hotovým plánem. Každý bod plán buď splňuje, nebo z něj
 
 ### Lidé
 - [ ] Každá osoba z Kostry osobností má hloubku (portrét, profil, medailonek) a celek, ve kterém vznikne její stránka.
+- [ ] Plán navrhl čtyři až sedm hlavních postav období (příznak `hlavni`, `docs/svety.md` › Hlavní postavy) a autor je vybral.
 - [ ] Nové osoby v datech jsou otázkou pro autora (kdo, hloubka, proč, který celek ji nese); krok, který na nich stojí, čeká na odpověď.
 - [ ] Protihlas se v celcích střídá a aspoň jeden přichází z jiné tradice; žádný myslitel nemluví ve většině cest období.
 - [ ] Každá strana Sporu a každý hlas na stránce otázky má v datech aspoň medailonek s atributem.

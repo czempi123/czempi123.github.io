@@ -29,6 +29,7 @@ export async function castiStrankyObdobi(zaznam: CollectionEntry<'obdobi'>) {
   const lideObdobi = data.lide.filter((l) => l.obdobi === o.id);
   const zacatek = (l: (typeof lideObdobi)[number]) => interval(l)?.[0] ?? Number.POSITIVE_INFINITY;
   const sProfilem = lideObdobi.filter((l) => l.hloubka !== 'medailonek' && adresa(l.id)).sort((a, b) => zacatek(a) - zacatek(b));
+  const hlavni = sProfilem.filter((l) => l.hlavni);
   // Na mapě: u každého člověka s profilem nebo portrétem jedno místo (poslední působení, jinak rodiště), nejvýš dvě
   // jména u místa. Medailonky na mapu nejdou: v egejském výřezu by se popisky přes sebe nevešly.
   const sPortretem = new Set((await getCollection('osobnosti')).flatMap((p) => [p.data.osoba, ...(p.data.dalsi ?? [])]));
@@ -49,5 +50,5 @@ export async function castiStrankyObdobi(zaznam: CollectionEntry<'obdobi'>) {
     cesty: cesty.length,
     mapa: mistaMapy.length,
   });
-  return { o, fm, adresa, udalosti, otazkyDoby, cesty, smery, lideObdobi, sProfilem, mistaMapy, oddily };
+  return { o, fm, adresa, udalosti, otazkyDoby, cesty, smery, lideObdobi, sProfilem, hlavni, mistaMapy, oddily };
 }

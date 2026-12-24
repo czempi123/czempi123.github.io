@@ -233,6 +233,9 @@ test('mapa · navazující: Co na mapě ukázat jde klávesnicí, vysvětlení s
   expect(await zakrytePanely(page)).toEqual([]);
 
   // Zesnulý Sókratés se ukáže vybledle.
+  // První přepínač v panelu je Ukázat jen hlavní postavy, stín je druhý.
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('checkbox', { name: 'Ukázat jen hlavní postavy' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(prepinac).toBeFocused();
   await page.keyboard.press('Space');

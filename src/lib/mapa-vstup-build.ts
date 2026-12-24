@@ -18,6 +18,7 @@ export function vstupMapy(adresa: (osoba: string) => string | undefined): VstupM
     aktivni: o.aktivni,
     obdobi: o.obdobi,
     hloubka: o.hloubka,
+    hlavni: o.hlavni,
     tradice: o.tradice,
     mista: o.mista,
     kdo: o.kdo && nezlomitelne(o.kdo),
