@@ -10,6 +10,8 @@
 // <Strana odpoved="A">Jestli jsi řekl, že…</Strana>
 // <Strana odpoved="C D">Odstavec pro dvě odpovědi…</Strana>
 // </Strany>
+// Když oddíl stojí na stejné stránce jako blok (profil Chrýsippa), přidej `cekani="Nejdřív si nahoře vyber…"`: oddíl počká,
+// až student odpoví, a pak se přeskládá rovnou, bez obnovení stránky. Bez JavaScriptu je dál celý.
 // Kódy odpovědí: Volba písmena karet, Spor id osoby strany (bez osoby strana-1 / strana-2) a „uprostred“,
 // Změň jednu věc id možnosti. Neznámý kód nebo blok jiného druhu zastaví sestavení.
 import { getEntry } from 'astro:content';
@@ -18,8 +20,8 @@ import { popisStran, platneKody, kodyStrany, skriptStranPredem, type BlokProStra
 import { TEXT_DENIKU_SKRIPT } from '../../lib/denik';
 import { osoby } from '../../lib/data';
 
-interface Props { blok: string }
-const { blok: id } = Astro.props;
+interface Props { blok: string; cekani?: string }
+const { blok: id, cekani } = Astro.props;
 const blok = (await getEntry('bloky', id))?.data as BlokProStrany | undefined;
 const stranka = Astro.url.pathname;
 if (!blok) throw new Error(`Kdo je na tvé straně na ${stranka}: blok „${id}“ není v src/content/bloky/ (Odkryj zastánce nemá).`);
@@ -33,6 +35,6 @@ if (spatne.length) throw new Error(`Kdo je na tvé straně na ${stranka}: blok �
 const neznami = [...html.matchAll(/data-osoby="([^"]*)"/g)].flatMap((m) => kodyStrany(m[1])).filter((o) => !osoby.has(o));
 if (neznami.length) throw new Error(`Kdo je na tvé straně na ${stranka}: v atributu osoby u bloku „${id}“ není osoba z lide.yaml: ${neznami.join(', ')}.`);
 ---
-<Ostrov client:load blok={id} popis={popis}><Fragment set:html={html} /></Ostrov>
+<Ostrov client:load blok={id} popis={popis} cekani={cekani}><Fragment set:html={html} /></Ostrov>
 {/* Hned za ostrovem, ještě před vykreslením: cizí odpovědi skryje, aby oddíl neproblikl celý (skriptStranPredem). */}
 <script is:inline set:html={skriptStranPredem(id, popis, TEXT_DENIKU_SKRIPT)}></script>

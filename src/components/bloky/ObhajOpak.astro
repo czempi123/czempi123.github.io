@@ -1,0 +1,14 @@
+---
+// Obhaj opak (antika-dluh, K2): student obhajuje stranu, se kterou nesouhlasí. Obsah je v src/content/bloky/<id>.yaml
+// (druh: obhajoba). Jen pro otázky, kde mají obě strany slušné důvody.
+// Použití v MDX: <ObhajOpak id="cicero-telefony" />  (volitelně dal={{ href, text }})
+import Ostrov from '../ostrovy/ObhajOpak.svelte';
+import { nactiBlok, odkazNaBlok, proOstrov, kamDal } from './_kontrola';
+import type { Dal } from '../ostrovy/bloky-typy';
+
+interface Props { id: string; dal?: Dal }
+const { id, dal } = Astro.props;
+const blok = await nactiBlok(id, 'obhajoba', Astro.url.pathname);
+const dalsi = await kamDal(Astro.url.pathname, dal ?? blok.dal);
+---
+<Ostrov client:visible id={id} blok={proOstrov(blok)} odkaz={odkazNaBlok(Astro.url.pathname, id)} dal={dalsi} />

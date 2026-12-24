@@ -15,6 +15,8 @@ export const VYCHOZI_NADTITULKY = {
   KdoZilDriv: 'Kdo žil dřív?',
   SlozArgument: 'Slož argument',
   Porota: 'Porota',
+  PribehVObrazech: 'Příběh v obrazech',
+  ObhajOpak: 'Obhaj opak',
   // Hry herny (herna-v1): rodina aktivit „Hra“, název formátu stojí pod ní (RamAktivity › nazev).
   SeradNaOse: 'Hra',
   KdoToRekl: 'Hra',

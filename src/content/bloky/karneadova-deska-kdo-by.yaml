@@ -1,0 +1,22 @@
+# Kdo by to řekl? na stránce pokusu Karneadova deska (antika-dluh, P7b; frontmatter `hra`). Stojí až pod hlasy, kde
+# student Karneada i Cicerona potkal. Věta je vymyšlená a lehčí než deska. Karneadés by ji jeden den hájil, sám si ji
+# nejspíš nemyslel (Lactantius V, 17, 9), proto „mluvil by za ni“, ne „věřil by jí“.
+druh: kdo-by
+obdobi: 2
+otazka: "Kdo z nich by za tu větu uměl celý den mluvit?"
+veta: Nikdo se to nedozví, tak si vezmi, co můžeš.
+odkud: kamarad
+pokyn: Pod jménem stojí, čím se ten člověk zabýval. Věřit té větě nemusel, stačí, že by ji uměl hájit.
+moznosti: [karneades, chrysippos, epikuros]
+atlas:
+  - osoba: karneades
+    citat: lactantius-v-16-10
+    proc: "Mluvil by za ni, i když den předtím hájil spravedlnost. Vytáhl by na tebe svou otázku:"
+odmitl:
+  - osoba: chrysippos
+    citat: off-iii-42-chrysippos
+    proc: "Namítl by, že brát si všechno, co můžeš, není totéž co vyhrávat:"
+  - osoba: epikuros
+    citat: kd-35
+    proc: "Zarazil by se hned u prvních slov. Jak víš, že se to nikdo nedozví?"
+zdroje: [lactantius-inst-v, cicero-de-officiis-iii, dl-x-139]

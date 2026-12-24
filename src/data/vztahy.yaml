@@ -56,7 +56,7 @@
 - { od: diogenes, k: krates, typ: ucitel, zdroj: dl-vi-85 }
 - { od: krates, k: hipparchia, typ: znali-se, poznamka: "manželé", zdroj: dl-vi-85 }
 - { od: krates, k: zenon-z-kitia, typ: ucitel, zdroj: dl-vii-2 }
-- { od: xenofon, k: zenon-z-kitia, typ: vliv-textem, tradovany: true, poznamka: "Zénón po ztroskotání četl v Athénách Xenofóntovy Vzpomínky na Sókrata", zdroj: dl-vii-2 }
+- { od: xenofon, k: zenon-z-kitia, typ: vliv-textem, tradovany: true, poznamka: "Zénón po ztroskotání poslouchal, jak athénský knihkupec čte Xenofóntovy Vzpomínky na Sókrata", zdroj: dl-vii-2 }
 - { od: zenon-z-kitia, k: kleanthes, typ: ucitel, zdroj: britannica-cleanthes }
 - { od: kleanthes, k: chrysippos, typ: ucitel, zdroj: iep-chrysippus }
 - { od: karneades, k: chrysippos, typ: polemika, poznamka: "je-li všechno dáno předchozími příčinami, není nic v naší moci", zdroj: cicero-de-fato-perseus }
@@ -86,6 +86,8 @@
 - { od: platon, k: plotinos, typ: vliv-textem, poznamka: "Platón je hlavním zdrojem Plótínova myšlení", zdroj: sep-plotinus }
 - { od: platon, k: filon-alexandrijsky, typ: vliv-textem, poznamka: "Timaios stojí za Filónovým výkladem stvoření světa", zdroj: sep-philo }
 - { od: platon, k: cicero, typ: vliv-textem, poznamka: "filozofické dialogy psal podle Platónových a Aristotelových vzorů", zdroj: iep-cicero }
+# Chrýsippos u Cicerona: válec (O osudu) a závod (O povinnostech III, 42).
+- { od: chrysippos, k: cicero, typ: vliv-textem, poznamka: "Cicero ho cituje, když píše o osudu a o povinnostech", zdroj: cicero-de-officiis-iii }
 # Cicero proti epikurejcům: spor na dálku (Epikúros zemřel dvě stě let před Ciceronovým narozením).
 - { od: cicero, k: epikuros, typ: polemika, poznamka: "starají se bohové o lidi?", zdroj: iep-cicero }
 # Hypatia a Plótínos: jediné starověké svědectví (Sókratés Scholastikos, 5. století), proto tradované.

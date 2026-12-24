@@ -72,7 +72,7 @@ export const GET: APIRoute = async () => {
     }))),
     ...smery.filter((z) => s.smery.has(z.id)).map((z) => ({ id: `smer-${z.id}`, typ: 'smer' as const, nazev: z.data.nazev, stranka: `/smer/${z.id}/`, obdobi: z.data.obdobi[0], body: z.body })),
     ...pokusy.map((z) => ({ id: `pokus-${z.id}`, typ: 'pokus' as const, nazev: z.data.nazev, stranka: `/pokus/${z.id}/`, obdobi: z.data.obdobi, body: z.body,
-      zaTextem: z.data.hlasy.length ? [ODDIL_HLASY_POKUSU] : [] })),
+      zaTextem: z.data.hlasy.length ? [{ ...ODDIL_HLASY_POKUSU, ...(z.data.hra ? { hra: hraStranky(z.data.hra) } : {}) }] : [] })),
     // Úvody: Co je filozofie? má vlastní adresu, Co je náboženství? stojí na /nabozenstvi/.
     ...uvody.map((z) => ({ id: z.id, typ: 'uvod' as const, nazev: z.data.nazev, stranka: z.id === 'co-je-nabozenstvi' ? '/nabozenstvi/' : `/${z.id}/`, obdobi: null, body: z.body })),
     ...nabozenstvi.map((z) => ({ id: `nabozenstvi-${z.id}`, typ: 'nabozenstvi' as const, nazev: z.data.nazev, stranka: `/nabozenstvi/${z.id}/`, obdobi: null, body: z.body })),

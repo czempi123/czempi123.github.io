@@ -77,6 +77,8 @@ export const Pokus = z
     pramen: Text,
     perex: Text,
     hlasy: z.array(HlasPokusu).default([]),
+    /** hra herny pod hlasy: id bloku v src/content/bloky (HraStranky.astro) */
+    hra: Id.optional(),
     kamDal: z.array(OdkazKamDal).max(4).default([]),
   })
   .strict();

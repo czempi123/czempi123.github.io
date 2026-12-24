@@ -1,13 +1,14 @@
 ---
 // Stránka myšlenkového pokusu /pokus/<slug>/ (větev antika-doplnky, K1): hlavička → text MDX
 // (src/content/pokusy/<slug>.mdx: úvod, Volba předem, Změň jednu věc nebo kresba) → Co řekli filozofové
-// (hlasy z frontmatteru na časové ose jako u velké otázky) → Kam dál → Prameny.
+// (hlasy z frontmatteru na časové ose jako u velké otázky) → hra herny, když ji pokus má (`hra`) → Kam dál → Prameny.
 // Blok nebo kresba z jiné stránky se vkládá se stejným id: stav bloku a zápis v deníku jsou pak jeden.
 import UchytCitaty from '../../components/ui/UchytCitaty.astro';
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 import Zakladni from '../../layouts/Zakladni.astro';
 import HlavickaStranky from '../../components/stranka/HlavickaStranky.astro';
 import HlasyOsa from '../../components/otazka/HlasyOsa.astro';
+import HraStranky from '../../components/bloky/HraStranky.astro';
 import KamDal from '../../components/osobnost/KamDal.astro';
 import Prameny from '../../components/osobnost/Prameny.astro';
 import { osoba as najdiOsobu, osoby, citatyPodleId, pramenyPodleId } from '../../lib/data';
@@ -31,8 +32,9 @@ const adresa = await adresaStranekOsob();
 const hlasy = seradHlasy(fm.hlasy, osoby).map((h) => ({ ...h, osoba: najdiOsobu(h.osoba) }));
 const otazka = fm.otazka ? (await getCollection('otazky')).find((o) => o.data.cislo === fm.otazka) : undefined;
 if (fm.otazka && !otazka) throw new Error(`Pokus „${slug}“: otázka ${fm.otazka} není v src/content/otazky.`);
+const zdrojeHry = fm.hra ? ((await getEntry('bloky', fm.hra))?.data.zdroje ?? []) : [];
 const prameny = await pramenyZTextu(zaznam.body, {
-  prameny: hlasy.flatMap((h) => h.zdroje),
+  prameny: [...hlasy.flatMap((h) => h.zdroje), ...zdrojeHry],
   citaty: hlasy.flatMap((h) => (h.citat ? [h.citat] : [])),
 });
 const stranka = `/pokus/${slug}/`;
@@ -66,6 +68,8 @@ const stranka = `/pokus/${slug}/`;
         <HlasyOsa hlasy={hlasy} adresa={adresa} />
       </section>
     )}
+
+    {fm.hra && <HraStranky id={fm.hra} />}
 
     {fm.kamDal.length > 0 && <div class="siroky-pas"><KamDal odkazy={fm.kamDal} /></div>}
 

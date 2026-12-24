@@ -1,0 +1,14 @@
+# Seřaď na ose v profilu Zénóna z Kitia (antika-dluh, P7b). Stojí před oddílem Doba a lidé.
+# Cesta jedné knihy: Sókratés → Xenofón (učitel a žák) → Zénón (vliv textem, tradovaný) → Kleanthés → Chrýsippos
+# (učitel a žák). Každá dvojice sousedů má vztah ve vztahy.yaml. Nápovědy říkají, kdo co komu předal, ne roky.
+druh: serad
+obdobi: 2
+otazka: "Od rozhovorů na ulici ke škole ve sloupoví. Kdo stál na začátku a kdo to převzal?"
+karty:
+  - { osoba: sokrates, napoveda: "Sókratés mluvil s lidmi na ulici a sám nic nenapsal." }
+  - { osoba: xenofon, napoveda: "Xenofón Sókrata zažil a sepsal na něj vzpomínky." }
+  - { osoba: zenon-z-kitia, napoveda: "Zénón slyšel z Xenofóntovy knihy až od knihkupce." }
+  - { osoba: kleanthes, napoveda: "Kleanthés převzal školu po Zénónovi." }
+  - { osoba: chrysippos, napoveda: "Chrýsippos se učil u Kleantha a školu vedl jako třetí." }
+vysvetleni: "Zénón Sókrata nikdy nepotkal. Dostal se k němu přes knihu, kterou četl nahlas někdo cizí, a ve sloupoví pak začal učit další. Kleanthés a Chrýsippos vedli školu po něm."
+zdroje: [sep-socrates, dl-vii-2, britannica-cleanthes, iep-chrysippus]

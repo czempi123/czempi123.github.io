@@ -666,3 +666,22 @@ Podklad: přání autora z 24. 12. 2026 (udělat některé interaktivní prvky v
 | V Lodi jde označit hranici „Tady už to není Théseova loď“; nic ji nehodnotí a neukládá se | Otázka nemá jednu správnou odpověď; hranice dá studentovi něco, co musí obhájit |
 | Loď v přístavu stojí nad břehem, ne vedle něj; při promítání má ovládání vedle sebe | Prkna jsou dvakrát větší a dá se do nich na telefonu trefit |
 | Texty kroků, zdroje a bloky, které ukládají, se neměnily | Mění se jen to, jak kresba drží v ruce |
+
+## 24. 12. 2026: Prvky druhé třetiny antiky (`antika-dluh`, K2)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Příběh v obrazech a Obhaj opak jsou bloky s obsahem v YAML, Válec je kresba | Oba formáty se mají použít i u dalších lidí a odpověď studenta patří do deníku; Válec nic neukládá |
+| Otázka v Příběhu v obrazech dál nepustí bez odpovědi | Co udělal Zénón, by jinak odpověď prozradilo |
+| V Obhaj opak vidí student sílu a slabinu důvodů až po výběru a nic se nehodnotí | Má vybírat sám; „nejsilnější“ důvod nemá jedno správné řešení |
+| Rozhovor u Válce je výtka po zápase, ne ubližování | Válec je odpověď tomu, kdo se vymlouvá, ne rada tomu, komu někdo ublížil |
+
+## 24. 12. 2026: Stránky druhé třetiny antiky (`antika-dluh`, P7b)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Kdo je na tvé straně smí stát hned pod svým blokem a čeká na odpověď | Student nejdřív volí sám; jméno zastánce by odpověď napovědělo |
+| Změň jednu věc smí mít čtyři změny místo tří | Karneadova deska je potřebuje: svědek, vlastnictví, dva naráz a viník jsou čtyři různé důvody |
+| Stránka pokusu smí mít hru herny pod hlasy (`hra`) | Kdo by to řekl? zkouší hlasy, které student právě četl |
+| U desky se ptáme „Smíš si desku vzít?“, ne „Co bys udělal?“ | Posuzuje se pravidlo, ne odvaha studenta; nic nechválí sebeobětování |
+| Ciceronovy popravy bez soudu mají vlastní kapitolu | Kdo učí slyšet obě strany, toho je poctivé změřit jeho vlastním pravidlem |

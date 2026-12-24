@@ -1,0 +1,19 @@
+# Volba · profil Chrýsippa, kapitola Závod (antika-dluh, P7b). Příklad s termínem je náš. Zastánce odpovědí ukáže oddíl
+# Kdo je na tvé straně hned pod blokem: spor o obilí na Rhodu (Cicero, O povinnostech III, 50–57).
+druh: volba
+obdobi: 2
+scena: >-
+  Představ si, že chceš na školu, kam berou už jen jednoho. Hlásí se tam i Jonáš z vedlejší třídy. V autobuse mezi řečí
+  zmíní, že přihlášku podá v pátek. Ty víš, že termín je ve čtvrtek.
+otazka: Co uděláš?
+moznosti:
+  - text: "„Pozor, termín je už ve čtvrtek.“"
+    tah: vyhrát jen během
+    zpetna: "Závodíš dál, jen chceš, aby na startu stáli oba. Možná tě to bude stát místo. Řekl bys mu to i den potom, co tě předběhl jinde?"
+  - text: Neřeknu nic. Termín si má hlídat sám.
+    tah: každý odpovídá za sebe
+    zpetna: "Nic jsi neprovedl, chybu udělal on. Víš o ní ale jen ty a máš z ní prospěch. Mění to něco?"
+  - text: Neřeknu nic. Kdyby se zeptal, nezalžu.
+    tah: nelhat, ale nenabízet
+    zpetna: "Držíš hranici mezi mlčením a lží. Jonáš se ale nezeptá, protože neví, že má na co. Komu tedy ta hranice pomáhá?"
+zdroje: [cicero-de-officiis-iii]
