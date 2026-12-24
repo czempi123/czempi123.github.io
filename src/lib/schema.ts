@@ -82,6 +82,12 @@ export const Osoba = z
     /** plánovaná hloubka zpracování (medailonek, profil, portrét); stránku dává až profil v MDX nebo `medailonek: true` */
     hloubka: Hloubka,
     /**
+     * Hlavní postava období: koho má student znát, i když projde jen pár lidí. Čtyři až sedm na období
+     * (tests/data/hlavni-postavy.test.ts); výběr schvaluje autor. Hloubka říká, jak dlouhou má člověk stránku,
+     * tohle, jak je důležitý: řídí Lidi a směry, stránku období i mapu.
+     */
+    hlavni: z.literal(true).optional(),
+    /**
      * Data jsou úplná a ověřená a osoba dostane stránku medailonku /osobnost/<id>/, generovanou jen z dat
      * (src/components/osobnost/StrankaMedailonku.astro). Kritéria hlídá tests/data/medailonky.test.ts;
      * až osoba dostane profil v MDX, příznak se smaže. Postup vyplňování: skill atlas-data.

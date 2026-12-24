@@ -1,7 +1,9 @@
 ---
-// Lidé a směry: lidé podle období a hloubky zpracování, se směry a mincemi atributů.
+// Lidé a směry: v každém období nejdřív hlavní postavy (příznak hlavni v lide.yaml) na poli v barvě doby, pod nimi
+// další lidé té doby: kdo má vlastní příběh, na kartě, ostatní v řádcích.
 import { getCollection } from 'astro:content';
 import Zakladni from '../../layouts/Zakladni.astro';
+import HlavniPostavy from '../../components/osobnost/HlavniPostavy.astro';
 import RazitkoCloveka from '../../components/ui/RazitkoCloveka.astro';
 import { VYSTRIZKY, VYSTRIZKY_OSOB } from '../../lib/svety';
 import { data } from '../../lib/data';
@@ -20,17 +22,14 @@ const cesty = (await getCollection('cesty')).map((c) => ({ slug: c.id, ...c.data
 const obdobi = data.obdobi.filter((o) => data.lide.some((l) => l.obdobi === o.id));
 // Pořadí v seznamu drží i výběr malých her na stránkách osob (sousední se liší): src/lib/herna/aktivity.ts.
 const podleNarozeni = (a: (typeof data.lide)[number], b: (typeof data.lide)[number]) => zacatekVSeznamu(a) - zacatekVSeznamu(b);
-const HLOUBKY = [
-  { id: 'portret', nazev: 'Portréty' },
-  { id: 'profil', nazev: 'Profily' },
-  { id: 'medailonek', nazev: 'Další lidé' },
-] as const;
+const nazvyCest = (id: string) => cestyOsoby(id, cesty).map((c) => c.nazev);
+const HLOUBKY = ['portret', 'profil', 'medailonek'] as const;
 ---
 <Zakladni titulek="Lidé a směry" sekce="lide" drobecky={[{ text: 'Lidé a směry' }]}>
   <div class="stranka">
     <header class="hlavicka-stranky bez-obdobi">
       <div class="titulek"><div class="titulek__list"><h1 class="titulek__jmeno">Lidé a směry.</h1></div></div>
-      <p class="t-perex perex">Filozofové nežili v knihách. Učili se jeden od druhého, přeli se, psali si a někdy se za své myšlenky nechali poslat do vyhnanství. Tady je najdeš podle doby, ve které žili.</p>
+      <p class="t-perex perex">Filozofové nežili v knihách. Učili se jeden od druhého, přeli se, psali si a někdy se za své myšlenky nechali poslat do vyhnanství. Tady je najdeš podle doby, ve které žili. U každé stojí první ti, které se vyplatí poznat nejdřív.</p>
       <p class="vstupy t-ovladani">
         <a href="/co-je-filozofie/">Co je filozofie?</a>
         <a href="/nabozenstvi/">Náboženství světa</a>
@@ -39,6 +38,7 @@ const HLOUBKY = [
 
     {obdobi.map((o) => {
       const lide = data.lide.filter((l) => l.obdobi === o.id).sort(podleNarozeni);
+      const hlavni = lide.filter((l) => l.hlavni);
       const smeryObdobi = smery.filter((s) => s.data.obdobi.includes(o.id));
       return (
         <section class={`obdobi obdobi-${o.id}`} id={`obdobi-${o.id}`} aria-labelledby={`obdobi-${o.id}-nazev`}>
@@ -60,12 +60,13 @@ const HLOUBKY = [
               );
             })}
           </ul>
+          {hlavni.length > 0 && <HlavniPostavy obdobi={o.id} lide={hlavni} adresa={adresa} cesty={nazvyCest} kotvy />}
+          <h3 class="dalsi__nadpis">{hlavni.length > 0 ? 'Další lidé té doby' : 'Lidé té doby'}</h3>
           {HLOUBKY.map((h) => {
-            const skupina = lide.filter((l) => l.hloubka === h.id);
+            const skupina = lide.filter((l) => l.hloubka === h && !l.hlavni);
             if (!skupina.length) return null;
             return (
-              <div class={`skupina skupina--${h.id}`}>
-                <h3 class="t-ovladani-l">{h.nazev}</h3>
+              <div class={`skupina skupina--${h === 'medailonek' ? 'radky' : 'karty'}`}>
                 <ul class="karty">
                   {skupina.map((l) => {
                     const stranka = adresa(l.id);
@@ -76,13 +77,12 @@ const HLOUBKY = [
                         <Tag class:list={['karta', { 'karta--odkaz lezi-odkaz': stranka }]} href={stranka}>
                           {v
                             ? <img class="karta__vystrizek" src={`/${v.soubor}`} alt="" width={v.sirka} height={v.vyska} loading="lazy" />
-                            : <RazitkoCloveka osoba={l} velikost={h.id === 'medailonek' ? 48 : h.id === 'profil' ? 64 : 72} />}
+                            : <RazitkoCloveka osoba={l} velikost={h === 'medailonek' ? 48 : 64} />}
                           <span class="karta__text">
                             <span class="karta__jmeno">{l.jmeno}</span>
                             <span class="t-popisek karta__roky">{zivot(l)}{l.smery.length > 0 && <> · {l.smery.map((s) => nazevSmeru.get(s)).join(', ')}</>}</span>
                             <span class="karta__kdo">{nezlomitelne(l.kdo)}</span>
-                            {h.id === 'portret' && l.atribut && <span class="t-popisek karta__proc">Proč {l.atribut.nazev}? {nezlomitelne(l.atribut.proc)}</span>}
-                            {stranka && cestyOsoby(l.id, cesty).map((c) => <span class="karta__cesta">Cesta: {c.nazev}</span>)}
+                            {stranka && nazvyCest(l.id).map((c) => <span class="karta__cesta">Cesta: {c}</span>)}
                           </span>
                         </Tag>
                       </li>
@@ -132,10 +132,11 @@ const HLOUBKY = [
   .vstupy a { display: inline-flex; align-items: center; min-height: var(--dotyk); padding: 0 var(--s-4); border-radius: var(--r-plne); background: var(--plocha); box-shadow: var(--vyst-m); color: var(--ink); font-weight: 600; text-decoration: none; transition: transform var(--d-stisk) var(--k-stisk); }
   @media (hover: hover) { .vstupy a:hover { box-shadow: var(--zved); transform: translateY(-1px); } }
   .vstupy a:active { box-shadow: var(--vtla-hl); transform: translateY(1px); }
-  .skupina { margin-top: var(--s-6); }
-  .skupina h3 { margin-bottom: var(--s-4); }
+  /* Další lidé: menší písmo i obrázky než hlavní postavy nad nimi. */
+  .dalsi__nadpis { margin: var(--s-7) 0 0; font-size: var(--fs-titulek); color: var(--ink-2); }
+  .skupina { margin-top: var(--s-5); }
   .karty { display: grid; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
-  /* Karta člověka: ležící list s razítkem; portréty a profily vedou na stránku, ostatní jen leží. */
+  /* Karta člověka: ležící list s razítkem; kdo má stránku, vede na ni, ostatní jen leží. */
   .karta {
     display: flex;
     align-items: flex-start;
@@ -153,28 +154,24 @@ const HLOUBKY = [
   .karta--odkaz:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .karta--odkaz .karta__jmeno { text-decoration: none; }
   /* Člověk, který má výstřižek, na kartě ukáže tvář; ostatní mají razítko. */
-  .karta__vystrizek { flex: none; width: 92px; height: 124px; margin: -26px 0 0 -6px; object-fit: contain; object-position: 50% 0; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .25)) drop-shadow(0 6px 7px rgb(0 0 0 / .22)); }
-  .skupina--portret .karta__vystrizek { width: 108px; height: 146px; }
+  .karta__vystrizek { flex: none; width: 68px; height: 92px; margin: -14px 0 0 -4px; object-fit: contain; object-position: 50% 0; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .25)) drop-shadow(0 6px 7px rgb(0 0 0 / .22)); }
   .karta__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 4px; }
   .karta__jmeno { font-size: var(--fs-titulek); line-height: 1.25; }
-  .skupina--portret .karta__jmeno { font-size: var(--fs-h3); }
   .karta__kdo { font-size: var(--fs-maly); line-height: 1.45; color: var(--ink-2); margin-top: var(--s-1); }
-  .karta__proc { margin-top: var(--s-2); }
   .karta__cesta { margin-top: var(--s-2); font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 600; line-height: 1.35; color: var(--p); }
   /* Medailonky: řádky v zápisníku bez listu, oddělené čárkovanou linkou tužkou. */
-  .skupina--medailonek .karty { gap: 0; }
-  .skupina--medailonek .karta { padding: var(--s-3) 0; background: none; box-shadow: none; border-bottom: 1px dashed var(--tuzka); }
-  .skupina--medailonek .karta--odkaz { background: none; }
-  .skupina--medailonek .karta--odkaz::before, .skupina--medailonek .karta--odkaz::after { display: none; }
-  @media (hover: hover) { .skupina--medailonek .karta--odkaz:hover { transform: none; } }
-  .skupina--medailonek .karta__jmeno { font-size: var(--fs-listek); }
-  .skupina--medailonek .karta__kdo { font-size: var(--fs-maly); }
+  .skupina--radky .karty { gap: 0; }
+  .skupina--radky .karta { padding: var(--s-3) 0; background: none; box-shadow: none; border-bottom: 1px dashed var(--tuzka); }
+  .skupina--radky .karta--odkaz { background: none; }
+  .skupina--radky .karta--odkaz::before, .skupina--radky .karta--odkaz::after { display: none; }
+  @media (hover: hover) { .skupina--radky .karta--odkaz:hover { transform: none; } }
+  .skupina--radky .karta__jmeno { font-size: var(--fs-listek); }
+  .skupina--radky .karta__kdo { font-size: var(--fs-maly); }
   @media (min-width: 700px) {
     .karty { grid-template-columns: repeat(2, 1fr); }
-    .skupina--medailonek .karty { column-gap: var(--s-6); }
+    .skupina--radky .karty { column-gap: var(--s-6); }
   }
   @media (min-width: 1100px) {
-    .skupina--portret .karty { grid-template-columns: repeat(3, 1fr); }
-    .skupina--profil .karty, .skupina--medailonek .karty { grid-template-columns: repeat(3, 1fr); }
+    .karty { grid-template-columns: repeat(3, 1fr); }
   }
 </style>

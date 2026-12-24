@@ -12,6 +12,8 @@ export interface OsobaV {
   aktivni?: TOsoba['aktivni'];
   obdobi: number;
   hloubka: TOsoba['hloubka'];
+  /** hlavní postava období */
+  hlavni?: true;
   tradice: TOsoba['tradice'];
   mista: TOsoba['mista'];
   kdo: string;

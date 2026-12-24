@@ -12,6 +12,7 @@ Závazné schéma je v `src/lib/schema.ts` (Zod). Tady je, co znamená každé p
 | `narozen`, `zemrel` | jedno z nich nebo `aktivni` | `{ rok, priblizne?, nejpozdeji?, nejdrive?, rozmezi? }` |
 | `aktivni` | jen když chybí narození i úmrtí | `{ od, do?, priblizne? }`: doba činnosti. |
 | `obdobi` | ano | 1–8 (`src/data/obdobi.yaml`). Neměnit. |
+| `hlavni` | ne | `true` u hlavní postavy období, kterou má student poznat nejdřív (čtyři až sedm na období; pravidla `docs/svety.md` › Hlavní postavy). Výběr schvaluje autor. |
 | `hloubka` | ano | Plán zpracování: `medailonek`, `profil`, `portret`. Neměnit; stránku dává až profil v MDX nebo `medailonek: true`. |
 | `medailonek` | po vyplnění | `true` = data jsou úplná, osoba dostane stránku `/osobnost/<id>/`. |
 | `smery` | když patřil ke škole | Id z `src/content/smery/` (`stoicismus`, `akademie`, `kynismus`…). |

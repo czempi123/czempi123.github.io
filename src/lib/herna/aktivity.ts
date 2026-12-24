@@ -185,10 +185,12 @@ export const HLOUBKY_LIDI = ['portret', 'profil', 'medailonek'] as const;
 export const zacatekVSeznamu = (o: Pick<TOsoba, 'narozen' | 'zemrel' | 'aktivni'>) =>
   interval(o)?.[0] ?? o.narozen?.rok ?? o.aktivni?.od ?? 9999;
 
-/** Lidé v pořadí seznamu Lidé: období, hloubka, narození. */
-export function poradiLidi<T extends Pick<TOsoba, 'obdobi' | 'narozen' | 'zemrel' | 'aktivni'> & { hloubka?: string }>(lide: readonly T[]): T[] {
+/** Lidé v pořadí seznamu Lidé: období, hlavní postavy, hloubka, narození. */
+export function poradiLidi<T extends Pick<TOsoba, 'obdobi' | 'narozen' | 'zemrel' | 'aktivni'> & { hloubka?: string; hlavni?: true }>(lide: readonly T[]): T[] {
   const h = (o: T) => HLOUBKY_LIDI.indexOf((o.hloubka ?? 'medailonek') as (typeof HLOUBKY_LIDI)[number]);
-  return [...lide].sort((a, b) => a.obdobi - b.obdobi || h(a) - h(b) || zacatekVSeznamu(a) - zacatekVSeznamu(b));
+  const vedlejsi = (o: T) => Number(!o.hlavni);
+  // Hlavní postavy stojí v seznamu podle narození, bez ohledu na hloubku.
+  return [...lide].sort((a, b) => a.obdobi - b.obdobi || vedlejsi(a) - vedlejsi(b) || (a.hlavni ? 0 : h(a) - h(b)) || zacatekVSeznamu(a) - zacatekVSeznamu(b));
 }
 
 export interface StrankaVyberu {

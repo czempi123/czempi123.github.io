@@ -8,6 +8,7 @@ import { getCollection, getEntry, render, type CollectionEntry } from 'astro:con
 import Zakladni from '../../layouts/Zakladni.astro';
 import HlavickaStranky from '../../components/stranka/HlavickaStranky.astro';
 import OsaUdalosti from '../../components/stranka/OsaUdalosti.astro';
+import HlavniPostavy from '../../components/osobnost/HlavniPostavy.astro';
 import RazitkoCloveka from '../../components/ui/RazitkoCloveka.astro';
 import OkrajObdobi from '../../components/stranka/OkrajObdobi.astro';
 import CestaKarta from '../../components/cesta/CestaKarta.astro';
@@ -35,8 +36,9 @@ export async function getStaticPaths() {
 interface Props { zaznam: CollectionEntry<'obdobi'> }
 const { zaznam } = Astro.props;
 const { Content } = await render(zaznam);
-const { o, fm, adresa, udalosti, otazkyDoby, cesty, smery, lideObdobi, sProfilem, mistaMapy, oddily } = await castiStrankyObdobi(zaznam);
+const { o, fm, adresa, udalosti, otazkyDoby, cesty, smery, lideObdobi, sProfilem, hlavni, mistaMapy, oddily } = await castiStrankyObdobi(zaznam);
 const odkazy = await adresyStranek();
+const dalsiProfily = sProfilem.filter((l) => !l.hlavni);
 const dalsichLidi = lideObdobi.length - sProfilem.length;
 // Rok v překryvu oken dvou období (410 leží v obdobích 2 i 3): adresa řekne, které období mapa otevře.
 const jineObdobi = obdobiProRok([...obdobiPodleId.values()], fm.mapa.rok) !== o.id;
@@ -134,11 +136,13 @@ const okno = rozpeti(o.okno.od, o.okno.do, o.id === 8);
             })}
           </ul>
         )}
+        {hlavni.length > 0 && <HlavniPostavy obdobi={o.id} lide={hlavni} adresa={adresa} />}
+        {hlavni.length > 0 && dalsiProfily.length > 0 && <h3 class="dalsi-nadpis">Další lidé té doby</h3>}
         <ul class="lide">
-          {sProfilem.map((l) => (
+          {dalsiProfily.map((l) => (
             <li>
               <a class="clovek" href={adresa(l.id)}>
-                <RazitkoCloveka osoba={l} velikost={64} />
+                <RazitkoCloveka osoba={l} velikost={48} />
                 <span class="clovek__text">
                   <span class="clovek__jmeno">{l.jmeno}</span>
                   <span class="t-popisek clovek__roky">{zivot(l)}</span>
@@ -223,10 +227,11 @@ const okno = rozpeti(o.okno.od, o.okno.do, o.id === 8);
   .clovek { display: flex; align-items: flex-start; gap: var(--s-4); height: 100%; color: var(--ink); text-decoration: none; }
   .clovek:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .clovek__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 4px; }
-  .clovek__jmeno { font-size: var(--fs-titulek); line-height: 1.25; }
+  .clovek__jmeno { font-size: var(--fs-listek); font-weight: 500; line-height: 1.25; }
   .clovek:hover .clovek__jmeno { text-decoration: underline; text-decoration-color: var(--tuzka); text-decoration-thickness: 1.5px; text-underline-offset: 0.15em; }
   .clovek__roky { color: var(--ink-2); }
   .clovek__kdo { font-size: var(--fs-maly); line-height: 1.45; color: var(--ink-2); margin-top: var(--s-1); }
+  .dalsi-nadpis { margin: var(--s-7) 0 var(--s-5); font-size: var(--fs-titulek); color: var(--ink-2); }
   .dalsi-lide { margin: var(--s-5) 0 0; }
   .dalsi-lide a, .mapa-odkaz a { display: inline-flex; align-items: center; min-height: var(--dotyk); }
   .mapa-odkaz { margin: var(--s-3) 0 0; }

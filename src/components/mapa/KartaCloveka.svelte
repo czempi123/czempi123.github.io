@@ -130,9 +130,9 @@
   let srovnavany = $derived(srovnat ? podleId.get(srovnat) : undefined);
   let vysledek = $derived(osoba && srovnavany ? vzdalenost(osoba, srovnavany) : null);
   let skupiny = $derived(obdobi.filter((ob) => lide.some((o) => o.obdobi === ob.id)).map((ob) => ({ ob, lide: lide.filter((o) => o.obdobi === ob.id && o.id !== osoba?.id).sort((a, b) => a.jmeno.localeCompare(b.jmeno, 'cs')) })));
-  // Bez vybraného člověka: co se ten rok dělo a všichni žijící (nejdřív portréty, pak abecedně).
+  // Bez vybraného člověka: co se ten rok dělo a všichni žijící (nejdřív hlavní postavy, pak podle hloubky a abecedně).
   const PRIORITA = { portret: 0, profil: 1, medailonek: 2 } as const;
-  let zijiciRazene = $derived([...zijici].sort((a, b) => PRIORITA[a.hloubka] - PRIORITA[b.hloubka] || a.jmeno.localeCompare(b.jmeno, 'cs')));
+  let zijiciRazene = $derived([...zijici].sort((a, b) => Number(!!b.hlavni) - Number(!!a.hlavni) || PRIORITA[a.hloubka] - PRIORITA[b.hloubka] || a.jmeno.localeCompare(b.jmeno, 'cs')));
   let coSeDelo = $derived(udalosti.filter((u) => rok >= u.od && rok <= (u.do ?? u.od)).sort((a, b) => Number(a.druh !== 'kotva') - Number(b.druh !== 'kotva') || a.od - b.od).slice(0, 6));
   // Hledání: člověk z celého atlasu (karta pak sama posune rok do jeho života) nebo místo na mapě; bez diakritiky.
   let hledani = $state('');
@@ -160,7 +160,7 @@
       <RazitkoCloveka razitko={razitkoOsoby(osoba, mista)} obdobi={osoba.obdobi} velikost={78} />
       <div class="karta__titul">
         <h2 id="karta-jmeno" class="karta__jmeno">{osoba.jmeno}</h2>
-        <p class="karta__zivot">{osoba.zivot} · {nazevObdobi}{potkani.has(osoba.id) ? ' · razítko ve sbírce' : ''}</p>
+        <p class="karta__zivot">{osoba.zivot} · {nazevObdobi}{osoba.hlavni ? ' · hlavní postava' : ''}{potkani.has(osoba.id) ? ' · razítko ve sbírce' : ''}</p>
       </div>
       <button type="button" class="zavrit" onclick={onzavrit} aria-label="Zavřít kartu">
         <svg width="20" height="20" aria-hidden="true"><use href="/ikony/ui.svg#zavrit" /></svg>
@@ -356,7 +356,7 @@
               {:else}
                 <span class="zijici__prazdne" aria-hidden="true"></span>
               {/if}
-              <span class="zijici__jmeno">{o.jmeno}</span>
+              <span class="zijici__jmeno" class:zijici__jmeno--hlavni={o.hlavni}>{o.jmeno}</span>
               <span class="zijici__kde">{kdeJe(o) ?? ''}</span>
             </button>
           </li>
@@ -474,6 +474,7 @@
   @media (hover: hover) { .zijici button:hover { background: var(--papir); box-shadow: var(--vtla-mele); } }
   .zijici__prazdne { width: 30px; height: 30px; margin: 3px; border: 1.5px dashed var(--tuzka); border-radius: 50%; }
   .zijici__jmeno { font-family: var(--font-serif); font-size: var(--fs-listek); }
+  .zijici__jmeno--hlavni { font-weight: 600; }
   .zijici__kde { font-size: var(--fs-popisek); color: var(--ink-3); }
   @media (max-width: 899px) {
     .karta { margin: var(--s-4) var(--s-3); padding: var(--s-5) var(--s-4) var(--s-4); rotate: none; }

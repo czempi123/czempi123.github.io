@@ -211,7 +211,7 @@
             {@const zije = rok >= z.od && rok <= z.do}
             {@const l = Math.max(0, podil(z.od))}
             {@const p = Math.min(1, podil(z.do))}
-            <li class="radek obdobi-{o.obdobi}" class:radek--vybrany={o.id === vybrany} class:radek--soucasnik={soucasnik(z, o.id)} class:radek--mimo={!!zivotVybraneho && o.id !== vybrany && !soucasnik(z, o.id)} style:top="{i * radek}px">
+            <li class="radek obdobi-{o.obdobi}" class:radek--hlavni={o.hlavni} class:radek--vybrany={o.id === vybrany} class:radek--soucasnik={soucasnik(z, o.id)} class:radek--mimo={!!zivotVybraneho && o.id !== vybrany && !soucasnik(z, o.id)} style:top="{i * radek}px">
               <span class="radek__jmeno" aria-hidden="true"><span>{o.jmeno}</span><small>{o.zivot}</small></span>
               <div class="radek__cas">
                 <button
@@ -322,7 +322,10 @@
   .radky { margin: 0; padding: 0; list-style: none; }
   .radek { position: absolute; left: calc(-1 * var(--zlab)); right: 0; height: var(--radek); display: grid; grid-template-columns: var(--zlab) 1fr; }
   .radek--vybrany { background: var(--papir); box-shadow: var(--vtla-mele); }
-  .radek--soucasnik .radek__jmeno span { font-weight: 600; color: var(--ink); }
+  /* Hlavní postavy: tučné jméno a plná tloušťka pruhu; ostatní životy jsou tenčí. */
+  .radek--hlavni .radek__jmeno span { font-weight: 600; color: var(--ink); }
+  .radek:not(.radek--hlavni, .radek--vybrany) .pruh::before { height: 4px; margin-top: -2px; border-radius: 2px; }
+  .radek--soucasnik .radek__jmeno span { color: var(--ink); }
   .radek--soucasnik .pruh::before { background: var(--p); opacity: 0.7; }
   .radek--soucasnik .pruh--zije::before { opacity: 1; }
   .radek--mimo .pruh::before { opacity: 0.18; }
@@ -398,7 +401,8 @@
     color: var(--ink-2);
     white-space: nowrap;
   }
-  .reka--telefon .pruh--zije .pruh__jmeno, .reka--telefon .radek--vybrany .pruh__jmeno { color: var(--ink); font-weight: 600; }
+  .reka--telefon .pruh--zije .pruh__jmeno { color: var(--ink); }
+  .reka--telefon :is(.radek--vybrany, .radek--hlavni) .pruh__jmeno { color: var(--ink); font-weight: 600; }
   .reka--telefon .radek--vybrany .pruh::before { bottom: 2px; }
 
   .reka__seznam { overflow-y: auto; padding: var(--s-3) var(--s-4) var(--s-4); }

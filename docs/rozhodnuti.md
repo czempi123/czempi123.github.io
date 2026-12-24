@@ -6,6 +6,16 @@ Starší záznamy (29. 9. – 3. 10. 2026: základ projektu a celky 1 až 3) jso
 
 Záznamy 4. 10. – 11. 11. 2026 (celky 4 až 10, větve mezi nimi a začátek `design-v2`) a čtyři pozdější záznamy z 3. 10. 2026 jsou v `docs/archiv/rozhodnuti-2026-10-04-az-2026-11-11.md`.
 
+## 24. 12. 2026: Hlavní postavy každého období (klicove-osoby)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Každé hotové období má šest hlavních postav: 1) Thalés, Hérakleitos, Démokritos, Sókratés, Platón, Aristotelés; 2) Diogenés, Epikúros, Zénón z Kitia, Seneca, Epiktétos, Marcus Aurelius; 3) Augustin, Avicenna, Anselm, Tomáš Akvinský, Ockham, Hus | Autor 24. 12. 2026: atlas je široký a student má poznat, koho by opravdu znát měl. Výběr schválil na kartě |
+| Nikdo z atlasu nemizí, ostatní stojí v druhé řadě (Další lidé té doby) | Šířka atlasu není na škodu, chyběla přehlednost |
+| Hlavní postavu určuje vlastní příznak `hlavni` v `lide.yaml` (4 až 7 na období), ne délka stránky | Dlouhý profil má i člověk, u kterého student začínat nemusí, a naopak |
+| Mapa umí ukázat jen hlavní postavy; vypnuté je to po každém načtení | Kdo přijde na mapu, má vidět celou dobu a zúžit si ji sám |
+| Stránky otázek a hlavičky profilů hlavní postavy neoznačují | U otázky má každý hlas stejnou váhu |
+
 ## 23. 12. 2026: Průvodce pro toho, kdo je tu poprvé (pruvodce)
 
 | Rozhodnutí | Důvod |
