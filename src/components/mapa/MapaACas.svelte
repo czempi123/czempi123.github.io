@@ -11,22 +11,25 @@
   // U lidí, které student už potkal (deník: stránky a prošlé cesty), je razítko.
   // Výpravy (herna-v1, K4): lístek s otázkou pro období na pásu, ověření na mapě (vybraný člověk v roce výpravy),
   // razítko „sedí“ a odpověď z dat; rozpracovaná a splněné výpravy si pamatuje localStorage (src/lib/herna/vypravy.ts).
-  // Přehrát období (K4): rok projede okno období asi za minutu, Zastavit a Pokračovat; při omezeném pohybu
-  // a v Klidném režimu se nic samo nehýbe a student skáče po desetiletích; po Zastavit ukáže totéž a k tomu Pokračovat.
+  // Přehrát období: vyprávění po zastaveních (src/data/prehravani.yaml, src/lib/prehravani.ts). Mapa letí za člověkem,
+  // rok doběhne do jeho doby a papír vpravo (na telefonu dole) řekne, s čím přišel a na koho navázal. Vlastní zásah
+  // (rok, výběr člověka, řeka) vyprávění odloží a ucho nabídne Pokračovat; posunutá mapa ho jen pozastaví.
+  // Při omezeném pohybu a v Klidném režimu se nic samo nehýbe: student scény obrací sám.
   import { onMount, onDestroy, untrack, tick } from 'svelte';
   import type { PodkladObdobi } from '../../lib/mapa';
   import type { VstupMapy, OsobaV } from '../../lib/mapa-vstup';
   import {
-    zijeVRoce, zivotOsoby, obdobiProRok, oknoReky, zpravaOSmrti, stinOdkazu, naAstro, omezRok, kdeVRoce, vekVRoce, let_,
+    zijeVRoce, zivotOsoby, obdobiProRok, oknoReky, zpravaOSmrti, stinOdkazu, naAstro, zAstro, omezRok, kdeVRoce, vekVRoce, let_,
   } from '../../lib/cas-mapy';
   import { rok as rokText } from '../../lib/casy';
   import { prectiAdresu, zapisAdresu } from '../../lib/adresa-mapy';
   import {
     zastavkyZivota, maZastavky, planPrehravani, rokVCase, rokyMeziSnimky, casProRok, PREHRAVANI, type NastaveniPrehravani,
-    planObdobi, desetiletiDal, desetiletiZpet, zacatekObdobi, PREHRAT_OBDOBI, PREHRAT_OBDOBI_TEXTY as TO,
   } from '../../lib/zivot-na-mape';
   import { vypravyObdobi, dalsiVyprava, splnenaVyprava, platnyStavVyprav, KLIC_VYPRAVY, type VypravaV, type StavVyprav } from '../../lib/herna/vypravy';
+  import { dobaSceny, TEMPO, TEXTY_PRIBEHU as TO, type PribehV } from '../../lib/prehravani';
   import Mapa from './Mapa.svelte';
+  import PribehObdobi from './PribehObdobi.svelte';
   import Posuvnik from './Posuvnik.svelte';
   import Reka from './Reka.svelte';
   import PasObdobi from './PasObdobi.svelte';
@@ -45,8 +48,10 @@
     potkaniMapa?: MapaPotkanych;
     /** výpravy pro období na pásu (src/data/vypravy.yaml, texty hotové) */
     vypravy?: VypravaV[];
+    /** vyprávění období pro Přehrát období (src/data/prehravani.yaml, scény složené z dat) */
+    pribehy?: PribehV[];
   }
-  let { vstup, vychoziRok = -360, potkaniMapa, vypravy = [] }: Props = $props();
+  let { vstup, vychoziRok = -360, potkaniMapa, vypravy = [], pribehy = [] }: Props = $props();
 
   const podleId = new Map(vstup.lide.map((o) => [o.id, o]));
   const mista = new Map(vstup.mista.map((m) => [m.id, m]));
@@ -74,6 +79,7 @@
   let vypravaOtevrena = $state(false);
   let potkani = $state(new Set<string>());
   function prepniReku() {
+    odlozPribeh();
     reka = !reka;
     if (telefon) {
       if (reka) karta = false;
@@ -82,6 +88,7 @@
     try { localStorage.setItem(KLIC_MAPA_VIC, reka ? '1' : '0'); } catch { /* bez úložiště jen pro tuto návštěvu */ }
   }
   async function prepniKartu() {
+    odlozPribeh();
     karta = !karta;
     if (karta && telefon) reka = false;
     if (!karta || telefon || osobaId) return;
@@ -114,7 +121,7 @@
     if (!mereniCeka && typeof requestAnimationFrame !== 'undefined') mereniCeka = requestAnimationFrame(zmer);
   }
   $effect(() => {
-    void [karta, reka, vypravaOtevrena, telefon, ukazVypravu, vyprava, vypravaSplnena, mezitim.length, telefon && (karta || reka), zakryto, prehravaObdobi, obdobiPozastaveno, bezPohybu, zijici.length];
+    void [karta, reka, vypravaOtevrena, telefon, ukazVypravu, vyprava, vypravaSplnena, mezitim.length, telefon && (karta || reka), zakryto, vypravi, bezPohybu, zijici.length];
     zmerBrzy();
   });
 
@@ -129,7 +136,7 @@
   let vypravaSplnena = $derived(!!vyprava && stavVyprav.splnene.includes(vyprava.id));
   // Dokud není vybraný nikdo jiný než člověk výpravy (karta pod ní má přednost).
   // Na telefonu nad otevřeným listem zůstává mapě málo místa: výprava se tam vrátí jen s razítkem „Sedí“.
-  let ukazVypravu = $derived(!!vyprava && (!osobaId || osobaId === vyprava.osoba) && (!(telefon && (karta || reka)) || cerstvaVyprava === vyprava.id));
+  let ukazVypravu = $derived(!!vyprava && !vypravi && (!osobaId || osobaId === vyprava.osoba) && (!(telefon && (karta || reka)) || cerstvaVyprava === vyprava.id));
   function ulozVypravy() {
     try { localStorage.setItem(KLIC_VYPRAVY, JSON.stringify(stavVyprav)); } catch { /* bez úložiště jen pro tuto návštěvu */ }
   }
@@ -214,6 +221,7 @@
   }
   function prectiAdresy() {
     zastavPrehravani(false);
+    pribeh = null;
     const s = prectiAdresu(location.search, {
       rok: vychoziRok,
       rozsah: vstup.rozsah,
@@ -266,7 +274,7 @@
     const o = podleId.get(id);
     if (!o) return;
     if (id !== osobaId) zastavZivot();
-    if (!zijeVRoce(o, rok)) zastavObdobi();
+    odlozPribeh();
     osobaId = id;
     if (srovnatId === id) srovnatId = undefined;
     if (!zijeVRoce(o, rok)) {
@@ -309,7 +317,7 @@
     const ob = vstup.obdobi.find((o) => o.id === id);
     if (!ob || !ob.otevrene || id === obdobi) return;
     zastavPrehravani();
-    obdobiPozastaveno = false;
+    pribeh = null;
     obdobi = id;
     if (rok < ob.okno.od || rok > ob.okno.do) {
       // Rok, ve kterém v období žije nejvíc lidí z atlasu.
@@ -341,7 +349,7 @@
   /** Zastaví jakékoli přehrávání (život i období): každý zásah do času. */
   function zastavPrehravani(zapsat = true) {
     zastavZivot(zapsat);
-    zastavObdobi(zapsat);
+    odlozPribeh();
   }
   function posunPrehravani(r: number, o: OsobaV) {
     rok = r;
@@ -356,7 +364,7 @@
   function prehrat() {
     const o = osoba;
     if (!o || omezitPohyb || !zastavky.length || prehrava) return;
-    zastavObdobi();
+    odlozPribeh();
     // Testy si přehrávání zkrátí: window.atlasPrehravani = { delka: 1000, zastaveni: 100 }.
     const nastaveni: NastaveniPrehravani = { ...PREHRAVANI, ...((globalThis as { atlasPrehravani?: Partial<NastaveniPrehravani> }).atlasPrehravani ?? {}) };
     const plan = planPrehravani(o, zastavky, nastaveni);
@@ -392,97 +400,134 @@
     zastavPrehravani();
     zmenaRoku(r, 'tlacitko');
   }
-  // Omezený pohyb zapnutý během přehrávání ho zastaví; Klidný režim zastaví přehrávání období.
+  // Omezený pohyb zapnutý během přehrávání ho zastaví; vyprávění období zůstane otevřené a student ho obrací sám.
   $effect(() => {
-    if (omezitPohyb) untrack(() => zastavPrehravani());
+    if (omezitPohyb) untrack(() => zastavZivot());
   });
   $effect(() => {
-    if (klidny) untrack(() => zastavObdobi());
+    if (bezPohybu) untrack(pozastavPribeh);
   });
 
-  // ── Přehrát období ─────────────────────────────────────────────────────────
-  let prehravaObdobi = $state(false);
-  /** student přehrávání zastavil: ovládání ukáže skoky po desetiletích a Pokračovat */
-  let obdobiPozastaveno = $state(false);
+  // ── Přehrát období: vyprávění ──────────────────────────────────────────────
   let klidny = $state(false);
   let bezPohybu = $derived(omezitPohyb || klidny);
-  let oknoObdobi = $derived.by((): [number, number] => {
-    const ob = vstup.obdobi.find((o) => o.id === obdobi)!;
-    return [Math.max(ob.okno.od, vstup.rozsah[0]), Math.min(ob.okno.do, vstup.rozsah[1])];
-  });
-  function zastavObdobi(zapsat = true) {
-    if (!prehravaObdobi) return;
-    prehravaObdobi = false;
-    obdobiPozastaveno = true;
-    cancelAnimationFrame(snimek);
-    if (zapsat && !prvniPosun) zapisAdresy('replace');
-    else clearTimeout(odlozenyZapis);
+  /** rozehrané vyprávění: období, scéna a jestli jede samo; `odlozeny` = papír je schovaný, ucho nabízí Pokračovat */
+  let pribeh = $state<{ obdobi: number; i: number; bezi: boolean; odlozeny: boolean } | null>(null);
+  /** jaká část scény už uběhla (0 až 1), pro proužek postupu */
+  let postup = $state(0);
+  /** rok na ose, dokud během letu mapy běží k roku scény */
+  let rokOsy = $state<number | null>(null);
+  let scenyObdobi = $derived(pribehy.find((p) => p.obdobi === (pribeh?.obdobi ?? obdobi))?.sceny);
+  let vypravi = $derived(!!pribeh && !pribeh.odlozeny);
+  let scena = $derived(vypravi ? scenyObdobi![pribeh!.i] : undefined);
+  let dalsiObdobi = $derived(pribeh ? pribehy.map((p) => p.obdobi).find((id) => id > pribeh!.obdobi) : undefined);
+  /** co z vyprávění potřebuje mapa: koho zvýraznit, kam letět a odkud vede čára */
+  let pribehMapy = $derived(vypravi && scena ? {
+    id: `${pribeh!.obdobi}-${scena.id}`,
+    osoby: scena.osoby.map((o) => o.id),
+    misto: scena.misto,
+    // Zastavení bez člověka (Bagdád) má na mapě aspoň svůj název.
+    nazev: scena.misto && !scena.osoby.length ? scena.nazevMista : undefined,
+    odkud: scena.navazuje?.misto && scena.navazuje.misto !== scena.misto ? scena.navazuje.misto : undefined,
+    odkudKdo: scena.navazuje?.kdo,
+    prosle: [...new Set(scenyObdobi!.slice(0, pribeh!.i).flatMap((s) => (s.misto ? [s.misto] : [])))],
+  } : null);
+  let snimekPribehu = 0;
+  function pozastavPribeh() {
+    if (!pribeh?.bezi) return;
+    pribeh.bezi = false;
+    cancelAnimationFrame(snimekPribehu);
+    rokOsy = null;
   }
-  function posunObdobi(r: number, cil: number) {
-    rok = r;
-    // Kamera drží přehrávané období, dokud rok leží v jeho okně (okna se na okrajích překrývají).
-    obdobi = obdobiProRok(vstup.obdobi, r, cil);
-    drzOkno(r);
-    if (osoba && !zijeVRoce(osoba, r)) osobaId = undefined;
-    if (prvniPosun) {
-      prvniPosun = false;
-      zapisAdresy('push');
-    } else zapisAdresy('prehravani');
+  /** Student šel vlastní cestou: papír s vyprávěním se schová, scéna si zůstane pamatovaná. */
+  function odlozPribeh() {
+    if (!pribeh || pribeh.odlozeny) return;
+    pozastavPribeh();
+    pribeh.odlozeny = true;
   }
-  async function prehratObdobi() {
-    if (bezPohybu || prehravaObdobi) return;
-    zastavZivot();
-    // Testy si přehrávání zkrátí: window.atlasPrehravaniObdobi = { delka: 2000 }; historii roků čtou z háčku.
-    const hacek = (globalThis as { atlasPrehravaniObdobi?: { delka?: number; historie?: number[] } }).atlasPrehravaniObdobi;
-    const [od, doRoku] = oknoObdobi;
-    const plan = planObdobi(od, doRoku, hacek?.delka ?? PREHRAT_OBDOBI.delka);
-    const start = zacatekObdobi(rok, od, doRoku);
-    const cil = obdobi;
-    const zacatek = performance.now() - casProRok(plan, start);
-    prehravaObdobi = true;
-    obdobiPozastaveno = false;
-    prvniPosun = true;
-    if (start !== rok) posunObdobi(start, cil);
-    const historie: number[] = [rok];
-    if (hacek) hacek.historie = historie;
-    await tick();
-    document.getElementById('obdobi-prehrat')?.focus();
+  function ukonciPribeh() {
+    pozastavPribeh();
+    pribeh = null;
+    void tick().then(() => document.getElementById('obdobi-prehrat')?.focus());
+  }
+  /** U úvodu a závěru se tlačítka mění: fokus zůstane v ovládání vyprávění. */
+  function drzFokusPribehu() {
+    void tick().then(() => {
+      const a = document.activeElement;
+      if (!a || a === document.body || (a as HTMLButtonElement).disabled) (document.getElementById('pribeh-prehrat') ?? document.getElementById('pribeh-dal'))?.focus();
+    });
+  }
+  /** Ukáže scénu: mapa i lidé skočí rovnou do jejího roku, na ose rok doběhne během letu. */
+  function ukazScenu(i: number, adresa: 'push' | 'replace' = 'replace') {
+    if (!pribeh) return;
+    const s = scenyObdobi![i];
+    const odRoku = rokOsy ?? rok;
+    cancelAnimationFrame(snimekPribehu);
+    pribeh.i = i;
+    postup = 0;
+    osobaId = undefined;
+    rok = s.rok;
+    obdobi = pribeh.obdobi;
+    rokOsy = null;
+    zapisAdresy(adresa);
+    if (!pribeh.bezi) { drzOkno(s.rok); return; }
+    // Testy vyprávění zrychlí: window.atlasPrehravaniObdobi = { tempo: 0.05 }.
+    const tempo = (globalThis as { atlasPrehravaniObdobi?: { tempo?: number } }).atlasPrehravaniObdobi?.tempo ?? 1;
+    const let_ = TEMPO.let * tempo;
+    const celkem = let_ + dobaSceny(s) * tempo;
+    const [a0, a1] = [naAstro(odRoku), naAstro(s.rok)];
+    let t = 0;
+    let predtim = performance.now();
+    if (a0 !== a1) rokOsy = odRoku;
     const krok = (ted: number) => {
-      if (!prehravaObdobi) return;
-      // Čas snímku může být o chvilku starší než klepnutí: rok se nesmí vrátit před začátek.
-      const t = Math.max(casProRok(plan, start), ted - zacatek);
-      const r = rokVCase(plan, t);
-      if (r !== rok) {
-        posunObdobi(r, cil);
-        historie.push(r);
+      if (!pribeh?.bezi) return;
+      // Schovaná karta prohlížeče nebo zadrhnutí vyprávění neposune o víc než desetinu vteřiny.
+      t += Math.min(100, Math.max(0, ted - predtim));
+      predtim = ted;
+      if (rokOsy !== null) {
+        const k = Math.min(1, t / let_);
+        const r = zAstro(Math.round(a0 + (a1 - a0) * (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2)));
+        rokOsy = k === 1 ? null : r;
+        drzOkno(r);
       }
-      if (t >= plan.celkem) {
-        prehravaObdobi = false;
-        obdobiPozastaveno = false;
-        clearTimeout(odlozenyZapis);
-        zapisAdresy('replace');
-        tick().then(() => document.getElementById('obdobi-prehrat')?.focus());
+      postup = Math.min(1, t / celkem);
+      if (t >= celkem) {
+        if (pribeh.i < scenyObdobi!.length - 1) ukazScenu(pribeh.i + 1);
+        else {
+          pozastavPribeh();
+          drzFokusPribehu();
+        }
         return;
       }
-      snimek = requestAnimationFrame(krok);
+      snimekPribehu = requestAnimationFrame(krok);
     };
-    snimek = requestAnimationFrame(krok);
+    snimekPribehu = requestAnimationFrame(krok);
   }
-  /** Skok o desetiletí (bez animace i bez přehrávání): kulatý rok v okně období. */
-  function skokDesetileti(smer: 1 | -1) {
-    zastavPrehravani();
-    const [od, doRoku] = oknoObdobi;
-    const r = smer > 0 ? desetiletiDal(rok, doRoku) : desetiletiZpet(rok, od);
-    if (r === rok) return;
-    const cil = obdobi;
-    rok = r;
-    obdobi = obdobiProRok(vstup.obdobi, r, cil);
-    drzOkno(r);
-    if (osoba && !zijeVRoce(osoba, r)) osobaId = undefined;
-    zapisAdresy('push');
+  async function prehratObdobi(id = obdobi) {
+    const pokracuje = pribeh?.odlozeny && pribeh.obdobi === id;
+    if (!pribehy.some((p) => p.obdobi === id)) return;
+    zastavZivot();
+    karta = false;
+    if (reka) reka = false;
+    pribeh = { obdobi: id, i: pokracuje ? pribeh!.i : 0, bezi: !bezPohybu, odlozeny: false };
+    ukazScenu(pribeh.i, 'push');
+    await tick();
+    document.getElementById(bezPohybu ? 'pribeh-dal' : 'pribeh-prehrat')?.focus();
   }
-  let naZacatku = $derived(naAstro(rok) <= naAstro(oknoObdobi[0]));
-  let naKonci = $derived(naAstro(rok) >= naAstro(oknoObdobi[1]));
+  function prepniPribeh() {
+    if (!pribeh) return;
+    if (pribeh.bezi) return pozastavPribeh();
+    if (bezPohybu) return;
+    pribeh.bezi = true;
+    ukazScenu(pribeh.i);
+  }
+  function krokPribehu(smer: 1 | -1) {
+    if (!pribeh) return;
+    const i = pribeh.i + smer;
+    if (i < 0 || i >= scenyObdobi!.length) return;
+    ukazScenu(i);
+    drzFokusPribehu();
+  }
 
   onMount(() => {
     const mqTelefon = matchMedia('(max-width: 899px)');
@@ -537,6 +582,7 @@
       cancelAnimationFrame(mereniCeka);
       removeEventListener('popstate', zpet);
       cancelAnimationFrame(snimek);
+      cancelAnimationFrame(snimekPribehu);
     };
   });
 
@@ -547,7 +593,7 @@
   };
 </script>
 
-<div class="mac obdobi-{obdobi}" class:mac--reka={reka} class:mac--karta={karta} bind:this={mac}>
+<div class="mac obdobi-{obdobi}" class:mac--reka={reka} class:mac--karta={karta || vypravi} class:mac--pribeh={vypravi} bind:this={mac}>
   <div class="mac__pas">
     <!-- Kartuše jako na staré mapě (redesign-v4): název a rozpětí zvoleného období vytištěné v rámečku na stránce atlasu. -->
     {#if obdobiNyni}<p class="mac__kartuse"><span class="mac__kartuse-nazev">{obdobiNyni.nazev}</span> <span class="mac__kartuse-okno">{obdobiNyni.oknoText}</span></p>{/if}
@@ -555,7 +601,7 @@
     <PasObdobi
       obdobi={vstup.obdobi}
       aktivni={obdobi}
-      {rok}
+      rok={rokOsy ?? rok}
       {okno}
       hustota={vstup.hustota}
       dejiny={vstup.dejiny}
@@ -588,6 +634,8 @@
       {telefon}
       {zprava}
       omezitPohyb={bezPohybu}
+      pribeh={pribehMapy}
+      onrukou={pozastavPribeh}
       {zastavky}
       {zakryto}
       {ovladani}
@@ -598,7 +646,7 @@
         zapisAdresy('push');
       }}
     />
-    {#if mezitim.length && !(telefon && (karta || reka))}
+    {#if mezitim.length && !(telefon && (karta || reka || vypravi))}
       <aside class="mezitim" data-prekazka style:right="{zakryto.vpravo + (telefon ? 10 : 18)}px" style:bottom="{zakryto.dole + (telefon ? 54 : 62)}px" aria-label="Mezitím jinde">
         <p class="mezitim__nadpis">Mezitím {KDE_JINDE[mezitim[0].tradice] ?? 'jinde'}</p>
         <ul>
@@ -640,7 +688,7 @@
     </section>
   {/if}
 
-  {#if !karta}
+  {#if !karta && !vypravi}
     <button type="button" class="mac__kdo" data-prekazka aria-expanded="false" onclick={prepniKartu}>
       <svg width="20" height="20" aria-hidden="true"><use href="/ikony/ui.svg#hledat" /></svg>Najít člověka <span class="mac__kdo-pocet">právě žije {zijici.length}</span>
     </button>
@@ -648,28 +696,11 @@
 
   <!-- Uši nad osou: přehrát období a otevřít řeku. -->
   <div class="mac__usi" data-prekazka>
-    <!-- Přehrát období: při omezeném pohybu a v Klidném režimu jen skoky po desetiletích; po Zastavit totéž a Pokračovat. -->
-    <div class="prehrat-obdobi" role="group" aria-label="Přehrát období">
-      {#if !prehravaObdobi && (bezPohybu || obdobiPozastaveno)}
-        <button type="button" class="po" id="obdobi-zpet" onclick={() => skokDesetileti(-1)} disabled={naZacatku}>
-          <span class="po__pilulka"><span aria-hidden="true">‹</span><span class="po__text">{TO.zpet}</span></span>
-        </button>
-      {/if}
-      {#if prehravaObdobi}
-        <button type="button" class="po po--hlavni" id="obdobi-prehrat" onclick={() => zastavObdobi()}>
-          <span class="po__pilulka"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="2" width="10" height="10" rx="1.5" /></svg><span class="po__text">{TO.zastavit}</span></span>
-        </button>
-      {:else if !bezPohybu}
-        <button type="button" class="po po--hlavni" id="obdobi-prehrat" onclick={prehratObdobi}>
-          <span class="po__pilulka"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z" /></svg><span class="po__text">{obdobiPozastaveno ? TO.pokracovat : TO.prehrat}</span></span>
-        </button>
-      {/if}
-      {#if !prehravaObdobi && (bezPohybu || obdobiPozastaveno)}
-        <button type="button" class="po" id="obdobi-dal" onclick={() => skokDesetileti(1)} disabled={naKonci}>
-          <span class="po__pilulka"><span class="po__text">{TO.dal}</span><span aria-hidden="true">›</span></span>
-        </button>
-      {/if}
-    </div>
+    {#if !vypravi && pribehy.some((p) => p.obdobi === obdobi)}
+      <button type="button" class="po" id="obdobi-prehrat" onclick={() => prehratObdobi()}>
+        <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z" /></svg>{pribeh ? TO.pokracovat : bezPohybu ? TO.projit : TO.prehrat}
+      </button>
+    {/if}
     <button type="button" class="ucho" aria-expanded={reka} aria-controls="panel-reka" onclick={prepniReku}>
       <svg class="ucho__reka" width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3h11M6 8h13M3 13h9" /></svg>Řeka životů
       <svg class="ucho__sip" width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 11l5-5 5 5" /></svg>
@@ -678,7 +709,7 @@
 
   <div class="mac__posuvnik">
     <Posuvnik
-      {rok}
+      rok={rokOsy ?? rok}
       zije={zijici.length}
       {okno}
       rozsah={vstup.rozsah}
@@ -703,6 +734,24 @@
     <div class="mac__reka" id="panel-reka" role={telefon ? 'tabpanel' : undefined} aria-labelledby={telefon ? 'tab-reka' : undefined}>
       <Reka lide={vstup.lide.filter(ukazat)} vztahy={vstup.vztahy} {mista} {rok} {okno} vybrany={osobaId} {telefon} obdobi={vstup.obdobi} onvyber={(id) => vyber(id, 'reka')} />
     </div>
+  {/if}
+
+  {#if vypravi && scena}
+    <PribehObdobi
+      sceny={scenyObdobi!}
+      i={pribeh!.i}
+      obdobi={obdobiNyni!}
+      bezi={pribeh!.bezi}
+      {postup}
+      {bezPohybu}
+      {telefon}
+      dalsi={vstup.obdobi.find((o) => o.id === dalsiObdobi)}
+      onprepni={prepniPribeh}
+      onkrok={krokPribehu}
+      onznovu={() => { pribeh!.bezi = !bezPohybu; ukazScenu(0); }}
+      ondalsi={() => { if (dalsiObdobi) void prehratObdobi(dalsiObdobi); }}
+      onzavrit={ukonciPribeh}
+    />
   {/if}
 
   {#if karta}
@@ -763,7 +812,7 @@
   /* Rok je na obrazovce jednou, velký u posuvníku. Posuvník má stejný pravý okraj jako řeka pod ním: jezdec sedí na čáru roku. */
   .mac__posuvnik { --posuvnik-rok: 30px; grid-row: 3; padding: 0 var(--s-4) 6px var(--s-3); border-top: 1.5px solid var(--ink); }
   .mac__reka { grid-row: 4; height: clamp(200px, 34dvh, 320px); padding: 0 var(--s-4) 0 var(--s-3); border-top: 1px solid var(--linka); }
-  .mac__karta { grid-area: 2 / 2 / -1 / 3; z-index: 4; width: 420px; min-height: 0; overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; padding: 0 var(--s-2) var(--s-4); background: var(--zrno) var(--papir); box-shadow: -1.5px 0 0 var(--ink), -14px 0 26px -18px rgb(0 0 0 / .5); }
+  .mac :global(.mac__karta) { grid-area: 2 / 2 / -1 / 3; z-index: 4; width: 420px; min-height: 0; overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; padding: 0 var(--s-2) var(--s-4); background: var(--zrno) var(--papir); box-shadow: -1.5px 0 0 var(--ink), -14px 0 26px -18px rgb(0 0 0 / .5); }
   @media (prefers-reduced-motion: no-preference) {
     :global(:root:not([data-klidny])) :is(.mac__karta, .mac__reka) { animation: papir-prijede var(--d-listek) var(--k-papir); }
     :global(:root:not([data-klidny])) .mac__reka { --odkud: 0 24px; }
@@ -799,7 +848,6 @@
 
   /* Uši: papírové záložky, které vykukují nad osou. */
   .mac__usi { grid-area: 2 / 1 / 3 / 2; align-self: end; justify-self: end; z-index: 4; display: flex; align-items: flex-end; gap: 6px; margin-right: 18px; }
-  .prehrat-obdobi { display: flex; gap: 6px; }
   .po, .ucho {
     display: flex;
     align-items: center;
@@ -818,16 +866,14 @@
     white-space: nowrap;
     cursor: pointer;
   }
-  .ucho { gap: 9px; }
+  .po, .ucho { gap: 9px; }
+  .po svg { fill: var(--p); }
   .ucho svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .ucho__reka { color: var(--p); }
   .ucho__sip { transition: rotate var(--d-listek) var(--k-papir); }
   .ucho[aria-expanded='true'] .ucho__sip { rotate: 180deg; }
-  .po__pilulka { display: inline-flex; align-items: center; gap: 8px; }
-  .po--hlavni .po__pilulka svg { fill: var(--p); }
-  .po:disabled { color: var(--ink-3); border-style: dashed; cursor: default; }
   .po:focus-visible, .ucho:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  @media (hover: hover) { .po:not(:disabled):hover, .ucho:hover { background: var(--listek); } }
+  @media (hover: hover) { .po:hover, .ucho:hover { background: var(--listek); } }
 
   .mezitim {
     position: absolute;
@@ -888,7 +934,7 @@
 
   @media (max-width: 1240px) and (min-width: 900px) {
     .mac { --zlab: 220px; }
-    .mac__karta { width: 380px; }
+    .mac :global(.mac__karta) { width: 380px; }
     .mac__posuvnik { --posuvnik-rok: 25px; }
     .mac--karta .vyprava { width: 280px; }
   }
@@ -910,13 +956,13 @@
     .mac__zalozky button + button { border-left: 1px solid var(--linka); }
     .mac__zalozky button[aria-selected='true'] { background: var(--ink); color: var(--na-inkoustu); }
     .mac__zalozky button:focus-visible { outline: 2px solid var(--p); outline-offset: -4px; }
-    .mac__reka, .mac__karta { grid-area: 5 / 1; width: auto; height: auto; padding: 0; box-shadow: none; border-top: 0; --odkud: 0 40px; }
+    .mac__reka, .mac :global(.mac__karta) { grid-area: 5 / 1; width: auto; height: auto; padding: 0; box-shadow: none; border-top: 0; --odkud: 0 40px; }
     .mac__usi { margin-right: 10px; }
     /* Nad otevřeným listem je mapa nízká: skoky v čase ustoupí doleva, ať nelezou pod nástroje mapy. */
     .mac--karta .mac__usi, .mac--reka .mac__usi { justify-self: start; margin: 0 0 0 10px; }
-    /* Na telefonu jen značky; název tlačítka zůstává pro čtečku. */
-    .po { padding: 0; }
-    .po__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    /* Vyprávění: list zespodu zabere i místo záložek. */
+    .mac--pribeh { grid-template-rows: 50px minmax(0, 1fr) 76px 0 minmax(0, 52%); }
+    .mac--pribeh .mac__zalozky { display: none; }
     .mezitim { max-width: 200px; padding: 6px 10px; }
     .vyprava { width: calc(100% - 84px); margin: 10px 0 0 10px; padding: 4px 4px 12px 16px; max-height: calc(100% - 60px); }
     .vyprava__otazka { font-size: var(--fs-titulek); }

@@ -16,7 +16,7 @@
   import type { Zastavka } from '../../lib/zivot-na-mape';
   import { rok as rokText } from '../../lib/casy';
   import { rozmistiListky, sirkaListku, coTuBylo, kdoTuKdy, razitkoOsoby, SPENDLIK, type Roh, type Obdelnik as Box } from '../../lib/mapa-listky';
-  import { vychoziPohled, omezKameru, pribliz, dostanDoVolna, pohledNaZivot, rozmistiKraje, rozvinListek, mistoKRozvinuti, type Kamera, type Volno } from '../../lib/mapa-kamera';
+  import { vychoziPohled, omezKameru, pribliz, dostanDoVolna, pohledNaZivot, pohledNaBody, rozmistiKraje, rozvinListek, mistoKRozvinuti, type Kamera, type Volno } from '../../lib/mapa-kamera';
   import RazitkoCloveka from '../ui/RazitkoCloveka.svelte';
 
   interface Props {
@@ -47,13 +47,21 @@
     /** na mapě a v řece jen hlavní postavy */
     jenHlavni: boolean;
     onjenhlavni: (zapnout: boolean) => void;
+    /** scéna vyprávění období: koho zvýraznit, kam letět, odkud vede čára a kde už vyprávění bylo */
+    pribeh?: { id: string; osoby: string[]; misto?: string; nazev?: string; odkud?: string; odkudKdo?: string; prosle: string[] } | null;
+    /** student mapu posunul nebo přiblížil sám */
+    onrukou?: () => void;
   }
   let {
     podklad, lide, vsichni, udalosti, stinLide, mista, rok, vybrany, zastavky = [], stin, potkani, telefon, zprava, omezitPohyb,
-    zakryto, ovladani, onvyber, onvyberroku, onstin, jenHlavni, onjenhlavni,
+    zakryto, ovladani, onvyber, onvyberroku, onstin, jenHlavni, onjenhlavni, pribeh = null, onrukou,
   }: Props = $props();
 
   type Vyrez = { x: number; y: number; w: number; h: number };
+
+  /** Kdo je na mapě v popředí: vybraný člověk, nebo lidé právě vyprávěné scény. */
+  const jeVybrany = (o: OsobaV) => o.id === vybrany || !!pribeh?.osoby.includes(o.id);
+  const maVybraneho = (z: { lide: OsobaV[] }) => z.lide.some(jeVybrany);
 
   let plocha: HTMLDivElement | undefined = $state();
   let sirka = $state(0);
@@ -121,10 +129,25 @@
   }
   /** Pohled po výběru člověka: jeho nahloučený život zblízka, jinak celé období. Celá mapa ho do dalšího výběru vypne. */
   function pohled(p: PodkladObdobi): Kamera {
+    if (pribeh) return pohledPribehu(p);
     const k = vybrany && !cela ? pohledNaZivot([...new Set(zastavky.map((z) => z.misto))].flatMap((m) => (p.mista[m] ? [p.mista[m]] : [])), p, volno, telefon) : undefined;
     const b = bodVybraneho(p);
     return k ? omezKameru(b ? dostanDoVolna(k, b, volno, okrajVyberu()) : k, p, volno, telefon) : domov(p);
   }
+  /** Pohled na scénu vyprávění: její místo zblízka, i s místem, odkud vede čára; bez místa celé období. */
+  function pohledPribehu(p: PodkladObdobi): Kamera {
+    const body = [pribeh?.odkud, pribeh?.misto].flatMap((m) => (m && p.mista[m] ? [p.mista[m]] : []));
+    return body.length ? omezKameru(pohledNaBody(body, p, volno, telefon), p, volno, telefon) : omezKameru(vychoziPohled(p, volno, telefon), p, volno, telefon);
+  }
+  // Nová scéna: mapa letí za ní, i když ji předtím student posunul rukou.
+  $effect(() => {
+    if (!pribeh?.id) return;
+    untrack(() => {
+      rucne = false;
+      otevreny = null;
+      if (zobrazeny && !prechod && sirka) jed(pohled(zobrazeny), 1400);
+    });
+  });
   function celaMapa() {
     if (!zobrazeny) return;
     rucne = false;
@@ -194,7 +217,7 @@
       if (vybrany) {
         const k = pohled(zobrazeny);
         if (k.s > kam.s * 1.02) { rucne = false; jed(k, 560); }
-      } else if (!rucne) jed(domov(zobrazeny));
+      } else if (!rucne) jed(pohled(zobrazeny), pribeh ? 1400 : 420);
     });
   });
   // Karta se otevřela nebo vybraný člověk odešel jinam: mapa se posune, jen když ho není vidět.
@@ -206,6 +229,7 @@
     void [mistoVybraneho, volno.w];
     untrack(() => {
       if (!zobrazeny || prechod || !sirka) return;
+      if (pribeh) { if (!rucne) jed(pohled(zobrazeny), 1400); return; }
       const b = bodVybraneho(zobrazeny);
       if (b) jed(dostanDoVolna(mirim, b, volno, okrajVyberu()));
     });
@@ -218,11 +242,13 @@
   // ── Posun a přiblížení rukou ───────────────────────────────────────────────
   const stred = (): [number, number] => [volno.x + volno.w / 2, volno.y + volno.h / 2];
   function zmenPriblizeni(krat: number) {
+    onrukou?.();
     rucne = true;
     jed(pribliz(kam, krat, ...stred()), 260);
   }
   function rukou(k: Kamera) {
     if (!zobrazeny || prechod) return;
+    onrukou?.();
     cancelAnimationFrame(animace);
     rucne = true;
     hybe = true;
@@ -317,6 +343,8 @@
   // ── Lidé na mapě: jeden lísteček na místo ─────────────────────────────────
   /** Kdo se na štítku jmenuje první a čí místo dostane štítek dřív: hlavní postavy, pak podle hloubky. */
   const priorita = (o: OsobaV) => (o.hlavni ? -1 : { portret: 0, profil: 1, medailonek: 2 }[o.hloubka]);
+  /** Hlavní postavy na jednom místě stojí od nejstarší: žák až za učitelem. */
+  const narozeni = (o: OsobaV) => zivotOsoby(o)?.od ?? 0;
   const maHlavni = (z: { lide: OsobaV[] }) => Number(z.lide.some((o) => o.hlavni));
   /** Místo s lidmi: bod v podkladu a poloha na ploše, když mapa stojí. */
   type Misto = { misto: string; bod: [number, number]; x: number; y: number; lide: OsobaV[]; uvnitr: boolean };
@@ -337,7 +365,7 @@
     return [...podleMista].map(([misto, l]) => {
       const bod = p.mista[misto];
       const [x, y] = px(bod, stoji);
-      l.sort((a, b) => Number(b.id === vybrany) - Number(a.id === vybrany) || priorita(a) - priorita(b) || a.jmeno.localeCompare(b.jmeno, 'cs'));
+      l.sort((a, b) => Number(jeVybrany(b)) - Number(jeVybrany(a)) || (pribeh && jeVybrany(a) ? pribeh.osoby.indexOf(a.id) - pribeh.osoby.indexOf(b.id) : 0) || priorita(a) - priorita(b) || (a.hlavni && b.hlavni ? narozeni(a) - narozeni(b) : 0) || a.jmeno.localeCompare(b.jmeno, 'cs'));
       return { misto, bod, x, y, lide: l, uvnitr: veVolnu(x, y) };
     });
   });
@@ -360,17 +388,34 @@
     return mereni.measureText(text).width;
   }
   /** Kdo na místě je, na druhý řádek lístečku: jedno nebo dvě jména; kolik jich je celkem, říká číslo na barevném poli štítku. */
-  function jmenaMista(l: OsobaV[]): string {
+  function jmenaMista(vsichniTu: OsobaV[], plny = true): string {
+    // Ve vyprávění a u místa s hlavní postavou stojí na štítku jen ti, o které jde; zbytek řekne číslo na poli.
+    const vPopredi = vsichniTu.filter((o) => pribeh?.osoby.includes(o.id));
+    const hlavni = vsichniTu.filter((o) => o.hlavni);
+    const l = vPopredi.length ? vPopredi : hlavni.length ? hlavni : vsichniTu;
+    if (!plny && !vPopredi.length) return l[0].jmeno;
+    if (vPopredi.length) return vPopredi.map((o) => o.jmeno).join(telefon ? ',\n' : ', ');
+    if (l !== vsichniTu) return l.length > 1 && l[0].jmeno.length + l[1].jmeno.length < 22 ? `${l[0].jmeno}, ${l[1].jmeno}` : l[0].jmeno;
     const dve = l.length > 1 && l[0].jmeno.length + l[1].jmeno.length < 22 ? 2 : 1;
     return l.slice(0, dve).map((o) => o.jmeno).join(', ') + (l.length > dve ? '…' : '');
   }
+  /** Štítek, který má být vidět první: hlavní postava, ve vyprávění jen lidé scény. */
+  const vyrazny = (z: Misto) => (pribeh ? maVybraneho(z) : !!maHlavni(z));
   const velky = (z: Misto) => !telefon && z.lide.length >= 4;
   function rozmer(z: Misto, plny: boolean): { w: number; h: number } {
     const nazev = mista.get(z.misto)?.nazev ?? '';
     if (!mereni) return { w: sirkaListku(nazev, z.lide.length, telefon), h: telefon ? 44 : 36 };
     const v = plny && velky(z);
+    if (vyrazny(z)) {
+      // Místo hlavní postavy: její jméno velké, město pod ním drobně.
+      // Dva lidé jedné scény stojí na telefonu pod sebou, vedle sebe by se štítek nevešel.
+      const radky = jmenaMista(z.lide, plny).split('\n');
+      const jmeno = Math.max(...radky.map((t) => sirkaTextu(t, `600 ${telefon ? 17 : 19}px Newsreader, serif`, 9.5)));
+      const mesto = sirkaTextu(nazev, "500 13px 'Instrument Sans', sans-serif", 7);
+      return { w: Math.ceil(Math.max(jmeno, mesto)) + (telefon ? 34 : 40) + 23, h: (telefon ? 44 : 48) + (radky.length - 1) * 19 };
+    }
     const hlava = sirkaTextu(nazev, `500 ${v ? 21 : 17}px Newsreader, serif`, 8.5);
-    const jmena = plny ? sirkaTextu(jmenaMista(z.lide), `${maHlavni(z) ? 600 : 400} 13px 'Instrument Sans', sans-serif`, 7) : 0;
+    const jmena = plny ? sirkaTextu(jmenaMista(z.lide), "400 13px 'Instrument Sans', sans-serif", 7) : 0;
     // Barevné pole 32 px (velké město 40 px) a odsazení textu.
     return { w: Math.ceil(Math.max(hlava, jmena)) + (v ? 40 : 32) + 23, h: plny ? (v ? 56 : 48) : telefon ? 44 : 34 };
   }
@@ -381,7 +426,7 @@
   let levyDolni = $derived<Box>([0, volno.h - (telefon ? 52 : 80), (telefon ? 62 : 96) + sirkaMeritka, volno.h]);
   const textKraje = (l: OsobaV[]) => `${l[0].jmeno}${l.length > 1 ? ` +${l.length - 1}` : ''}`;
   let okraj = $derived.by(() => {
-    const mimo = znacky.filter((z) => !z.uvnitr).sort((a, b) => Number(b.lide.some((o) => o.id === vybrany)) - Number(a.lide.some((o) => o.id === vybrany)) || b.lide.length - a.lide.length);
+    const mimo = znacky.filter((z) => !z.uvnitr).sort((a, b) => Number(maVybraneho(b)) - Number(maVybraneho(a)) || maHlavni(b) - maHlavni(a) || b.lide.length - a.lide.length);
     const kde = rozmistiKraje(
       mimo.map((z) => ({ id: z.misto, x: z.x, y: z.y, w: Math.ceil(sirkaTextu(textKraje(z.lide), "600 14px 'Instrument Sans', sans-serif", 8)) + 54, h: telefon ? 44 : 34 })),
       volno, [...ovladani, levyDolni],
@@ -408,7 +453,7 @@
   let prekazky = $derived.by((): Box[] => [
     ...ovladani,
     levyDolni,
-    ...okraj.map((z) => z.box),
+    ...(pribeh ? [] : okraj.map((z) => z.box)),
     ...stiny.map((s): Box => [s.x - 32 - s.dx * 16, s.y - 32, s.x - 6 - s.dx * 16, s.y - 6]),
   ]);
 
@@ -417,9 +462,10 @@
   let umisteni = $derived.by((): Map<string, Polozeni> => {
     const out = new Map<string, Polozeni>();
     if (!sirka || !vyska) return out;
-    const sVybranym = (z: Misto) => Number(z.lide.some((o) => o.id === vybrany));
+    const sVybranym = (z: Misto) => Number(maVybraneho(z));
     const serazene = [...uvnitr].sort((a, b) => sVybranym(b) - sVybranym(a) || maHlavni(b) - maHlavni(a) || b.lide.length - a.lide.length || priorita(a.lide[0]) - priorita(b.lide[0]));
-    const male = new Set<string>(telefon ? serazene.map((z) => z.misto) : []);
+    // Na telefonu a mimo vyprávěnou scénu zůstává jen název města (hlavní postava své jméno nese vždycky).
+    const male = new Set<string>(serazene.filter((z) => telefon || (pribeh && !maVybraneho(z))).map((z) => z.misto));
     for (let kolo = 0; kolo < 6; kolo++) {
       const rozmery = new Map(serazene.map((z) => [z.misto, rozmer(z, !male.has(z.misto))]));
       const u = rozmistiListky(
@@ -438,6 +484,15 @@
       }
       for (const z of serazene) {
         const m = u.get(z.misto)!;
+        if (pribeh && m.jenSpendlik && maVybraneho(z)) {
+          // Člověk vyprávěné scény svůj štítek dostane vždycky: nejde-li vedle bodu, stojí nad ním nebo pod ním.
+          const r = rozmery.get(z.misto)!;
+          const x = Math.max(8, Math.min(volno.w - r.w - (telefon ? 66 : 80), z.x - r.w / 2));
+          const dolu = z.y + 14 + r.h < volno.h - 6;
+          const y = dolu ? z.y + 14 : z.y - 14 - r.h;
+          out.set(z.misto, { roh: dolu ? 'pd' : 'pn', posun: 0, box: [x, y, x + r.w, y + r.h], dx: x - z.x, dy: y - z.y, ...r, plny: true, jenSpendlik: false });
+          continue;
+        }
         out.set(z.misto, { roh: m.roh, posun: m.posun, box: m.box, dx: m.box[0] - z.x, dy: m.box[1] - z.y, ...rozmery.get(z.misto)!, plny: !male.has(z.misto), jenSpendlik: !!m.jenSpendlik });
       }
       break;
@@ -453,7 +508,7 @@
     return m;
   });
   let ticha = $derived.by(() => {
-    if (!zobrazeny || priblizeno < 1.5) return [];
+    if (!zobrazeny || priblizeno < 1.5 || pribeh) return [];
     const obsazeno: Box[] = [...prekazky];
     for (const z of uvnitr) {
       const u = umisteni.get(z.misto);
@@ -522,6 +577,15 @@
       if (od && kam && p.mista[od] && p.mista[kam]) out.push({ id: o.id, obdobi: o.obdobi, d: oblouk(p.mista[od], p.mista[kam]) });
     }
     return out;
+  });
+  // Vyprávění období: čára od toho, na koho scéna navazuje, a tečky v místech, kde už vyprávění bylo.
+  let caraPribehu = $derived.by(() => {
+    if (!zobrazeny || !pribeh) return null;
+    const p = zobrazeny;
+    const [od, k] = [pribeh.odkud ? p.mista[pribeh.odkud] : undefined, pribeh.misto ? p.mista[pribeh.misto] : undefined];
+    // Jméno stojí na druhé straně bodu, než kde visí štítek místa.
+    const u = pribeh.odkud ? umisteni.get(pribeh.odkud) : undefined;
+    return { id: pribeh.id, nahore: !!u && !u.jenSpendlik && spodni(u.roh), d: od && k ? oblouk(od, k) : undefined, od, tady: pribeh.nazev && k ? { bod: k, nazev: pribeh.nazev } : undefined, kdo: pribeh.odkudKdo, prosle: pribeh.prosle.flatMap((m) => (m !== pribeh!.misto && p.mista[m] ? [p.mista[m]] : [])) };
   });
   let trasa = $derived.by(() => {
     if (!zobrazeny || !vybrany || !zastavky.length) return null;
@@ -714,7 +778,7 @@
       {#each uvnitr as z (z.misto)}
         {@const u = umisteni.get(z.misto)}
         {#if u}
-          {@const sel = z.lide.some((o) => o.id === vybrany)}
+          {@const sel = maVybraneho(z)}
           {@const otevren = otevreny === z.misto}
           {@const nazev = mista.get(z.misto)?.nazev ?? ''}
           {@const drive = otevren ? dalsiZMista(z.misto) : null}
@@ -726,6 +790,8 @@
               type="button"
               class="jen-spendlik svet-{z.lide[0].obdobi}"
               class:jen-spendlik--vybrany={sel}
+              class:jen-spendlik--hlavni={vyrazny(z)}
+              class:jen-spendlik--tlumeny={!!pribeh && !sel}
               data-listek={z.misto}
               style:left="{x}px"
               style:top="{y}px"
@@ -742,7 +808,9 @@
               class="listek obdobi-{z.lide[0].obdobi} svet-{z.lide[0].obdobi}"
               class:listek--vybrany={sel}
               class:listek--otevren={otevren}
-              class:listek--velky={u.plny && velky(z)}
+              class:listek--hlavni={vyrazny(z) && !otevren}
+              class:listek--tlumeny={!!pribeh && !sel && !otevren}
+              class:listek--velky={u.plny && velky(z) && !vyrazny(z)}
               class:listek--vlevo={otevren ? o.doleva : !vpravo(u.roh)}
               class:listek--nahoru={otevren ? o.nahoru : !spodni(u.roh)}
               data-listek={z.misto}
@@ -756,7 +824,7 @@
                 </span>
                 <span class="listek__text">
                   <span class="listek__nazev">{nazev}</span>
-                  {#if u.plny && !otevren}<span class="listek__kdo" class:listek__kdo--hlavni={maHlavni(z)}>{jmenaMista(z.lide)}</span>{/if}
+                  {#if (u.plny || vyrazny(z)) && !otevren}<span class="listek__kdo">{jmenaMista(z.lide, u.plny)}</span>{/if}
                 </span>
               </button>
               {#if otevren}
@@ -828,13 +896,14 @@
         </div>
       {/if}
 
-      {#if !hybe}
+      {#if !hybe && !pribeh}
         {#each okraj as z (z.misto)}
           {@const jeden = z.lide.length === 1 || z.lide.some((o) => o.id === vybrany)}
           <button
             type="button"
             class="okraj svet-{z.lide[0].obdobi}"
-            class:okraj--vybrany={z.lide.some((o) => o.id === vybrany)}
+            class:okraj--vybrany={maVybraneho(z)}
+            class:okraj--hlavni={maHlavni(z)}
             style:left="{z.x}px"
             style:top="{z.y}px"
             aria-label="Mimo výřez: {z.lide.map((o) => o.jmeno).join(', ')} ({mista.get(z.misto)?.nazev})"
@@ -899,6 +968,20 @@
       {#each cesty as c (c.id)}
         <path d={c.d} class="cesta obdobi-{c.obdobi}" />
       {/each}
+      {#if caraPribehu}
+        <g class="pribeh-stopa obdobi-{p.obdobi}">
+          {#each caraPribehu.prosle as b, i (i)}<circle cx={b[0]} cy={b[1]} r={4.5 / kam.s} />{/each}
+          {#if caraPribehu.tady}
+            <circle class="pribeh-stopa__tady" cx={caraPribehu.tady.bod[0]} cy={caraPribehu.tady.bod[1]} r={8 / kam.s} />
+            <text class="pribeh-stopa__nazev" x={caraPribehu.tady.bod[0]} y={caraPribehu.tady.bod[1] - 18 / kam.s} text-anchor="middle">{caraPribehu.tady.nazev}</text>
+          {/if}
+          {#if caraPribehu.d && caraPribehu.od}
+            {#key caraPribehu.id}<path d={caraPribehu.d} pathLength="1" />{/key}
+            <circle class="pribeh-stopa__od" cx={caraPribehu.od[0]} cy={caraPribehu.od[1]} r={6 / kam.s} />
+            <text x={caraPribehu.od[0]} y={caraPribehu.od[1] + (caraPribehu.nahore ? -14 : 24) / kam.s} text-anchor="middle">{caraPribehu.kdo}</text>
+          {/if}
+        </g>
+      {/if}
       {#if trasa}
         <g class="trasa obdobi-{trasa.obdobi}">
           {#each trasa.useky as u, i (i)}<path d={u.d} class="trasa__usek" class:trasa__usek--byl={u.byl} />{/each}
@@ -941,6 +1024,7 @@
   .krajina { font-family: var(--font-sans); font-size: calc(12px * var(--k)); font-weight: 500; letter-spacing: 0.18em; fill: var(--ink-3); paint-order: stroke; stroke: var(--list); stroke-width: calc(4px * var(--k)); stroke-linejoin: round; transition: opacity var(--d-listek); }
   .krajina--more { font-family: var(--font-serif); font-style: italic; font-size: calc(19px * var(--k)); font-weight: 400; letter-spacing: 0.08em; fill: var(--ink-2); stroke: var(--more); }
   .krajina--zakryta { opacity: 0; }
+  :global(:root[data-klidny]) .krajina { transition: none; }
   .krajina__dnes { font-family: var(--font-sans); font-style: normal; font-size: calc(12px * var(--k)); font-weight: 500; letter-spacing: 0.02em; text-transform: none; }
   .cesta { fill: none; stroke: var(--p); stroke-width: calc(2px * var(--k)); stroke-dasharray: calc(1px * var(--k)) calc(5px * var(--k)); stroke-linecap: round; opacity: .75; }
   /* Trasa života vybraného: kudy už šel plně, kam teprve půjde čárkovaně. */
@@ -948,6 +1032,17 @@
   .trasa__usek--byl { stroke-width: calc(3px * var(--k)); stroke-dasharray: none; opacity: 1; }
   .trasa__bod { fill: var(--list); stroke: var(--p); stroke-width: calc(2.5px * var(--k)); }
   .trasa__bod--byl { fill: var(--p); }
+
+  .pribeh-stopa circle { fill: var(--p); opacity: .45; }
+  .pribeh-stopa path { fill: none; stroke: var(--p); stroke-width: calc(3px * var(--k)); stroke-linecap: round; }
+  .pribeh-stopa .pribeh-stopa__od { fill: var(--list); stroke: var(--p); stroke-width: calc(3px * var(--k)); opacity: 1; }
+  .pribeh-stopa text { font-family: var(--font-sans); font-size: calc(14px * var(--k)); font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--list); stroke-width: calc(5px * var(--k)); stroke-linejoin: round; }
+  .pribeh-stopa .pribeh-stopa__tady { fill: var(--pole); stroke: var(--ink); stroke-width: calc(2.5px * var(--k)); opacity: 1; }
+  .pribeh-stopa .pribeh-stopa__nazev { font-family: var(--font-serif); font-size: calc(24px * var(--k)); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(:root:not([data-klidny])) .pribeh-stopa path { stroke-dasharray: 1; animation: cara-pribehu 1100ms 700ms ease-in-out both; }
+  }
+  @keyframes cara-pribehu { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
   .rozek { position: absolute; left: 18px; z-index: 3; display: flex; align-items: flex-end; gap: 14px; color: var(--ink-2); pointer-events: none; }
   .ruzice { width: 52px; height: 52px; }
@@ -961,6 +1056,7 @@
   .nite line { stroke: var(--ink); stroke-width: 1.5; }
   .nite circle { fill: var(--pole); stroke: var(--ink); stroke-width: 1.5; }
 
+  .listek, .okraj, .jen-spendlik { --klidne: color-mix(in srgb, var(--pole) 24%, var(--list)); }
   /* Štítek místa: ústřižek papíru, na straně k místu má pole v barvě doby. Na poli je ikona člověka, nebo kolik lidí
      tu je. Papír i jeho stín kreslí ::after a ::before střihem, aby byla hrana ustřižená a fokus zůstal rovný. */
   .listek, .okraj {
@@ -1018,8 +1114,22 @@
   /* Odsazení nahoře: ořez jinak vezme čárku nad velkým písmenem (Élis, Íos). */
   .listek__nazev { margin-top: -.25em; padding-top: .25em; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-serif); font-weight: 500; font-size: 17px; line-height: 1.15; white-space: nowrap; }
   .listek--velky .listek__nazev { font-size: 21px; }
-  .listek__kdo--hlavni { font-weight: 600; }
   .listek__kdo { overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 1.25; white-space: nowrap; color: var(--ink-2); }
+  /* Hlavní postava období: její jméno velké a tučné, město pod ním, plné pole doby a silnější hrana. Ostatní místa
+     mají pole jen v tónu doby, takže na mapě zůstávají vidět, ale nekřičí. Rozdíl nenese jen barva. */
+  .listek--hlavni { --hrana: var(--ink); --cara: 1.5px; }
+  .listek--hlavni.listek--vybrany { --cara: 3px; }
+  .listek--hlavni .listek__pole { width: 40px; font-size: 22px; }
+  .listek--hlavni .listek__pole svg { width: 26px; height: 26px; }
+  .listek--hlavni .listek__kdo { order: -1; margin-top: -.2em; padding-top: .2em; font-family: var(--font-serif); font-size: 19px; font-weight: 600; line-height: 1.1; color: var(--ink); }
+  .listek--hlavni .listek__nazev { margin: 0; padding: 0; font-family: var(--font-sans); font-size: 13px; line-height: 1.25; color: var(--ink-2); }
+  .listek:not(.listek--hlavni, .listek--otevren) .listek__pole { background: var(--klidne); color: var(--ink); }
+  .listek--tlumeny .listek__nazev { font-size: 15px; color: var(--ink-2); }
+  @media (max-width: 899px) {
+    .listek--hlavni .listek__pole { width: 34px; }
+    .listek--hlavni .listek__pole svg { width: 22px; height: 22px; }
+    .listek--hlavni .listek__kdo { font-size: 17px; white-space: pre; }
+  }
   .listek__hlava:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   /* Rozvinutý: celá hlava je pole doby, pod ní seznam na papíře. */
   .listek--otevren .listek__hlava { flex: none; height: 48px; background: var(--zrno-pole) var(--pole); clip-path: polygon(0 1px, 34% 0, 71% 1.5px, 100% 0, 100% 100%, 0 100%); color: var(--na); }
@@ -1064,6 +1174,8 @@
   /* Jen špendlík: dotykový cíl 44 px přímo na místě, na hlavičce počet lidí. */
   .jen-spendlik { position: absolute; z-index: 1; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
   .mince { position: absolute; left: 10px; top: 10px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--pole); box-shadow: 0 0 0 2px var(--list), 0 0 0 3px var(--ink-3); color: var(--na); font-family: var(--font-serif); font-size: 15px; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums; }
+  .jen-spendlik:not(.jen-spendlik--hlavni) .mince { left: 12px; top: 12px; width: 20px; height: 20px; background: var(--klidne); color: var(--ink); font-size: 13px; }
+  .jen-spendlik--hlavni .mince { left: 8px; top: 8px; width: 28px; height: 28px; box-shadow: 0 0 0 2px var(--list), 0 0 0 4px var(--ink); font-size: 17px; }
   .jen-spendlik--vybrany .mince { box-shadow: 0 0 0 2px var(--list), 0 0 0 5px var(--ink); }
   @media (hover: hover) { .jen-spendlik:hover { z-index: 5; } .jen-spendlik:hover .mince { box-shadow: 0 0 0 2px var(--list), 0 0 0 4px var(--ink); } }
   /* Prvek s fokusem z klávesnice se vytáhne nad otevřený lísteček, aby fokus byl vidět. */
@@ -1085,6 +1197,8 @@
   .okraj__pole { flex: none; display: grid; place-items: center; width: 32px; background: var(--zrno-pole) var(--pole); clip-path: polygon(0 1px, 100% 0, calc(100% - 2px) 100%, 1px calc(100% - 1px)); color: var(--na); }
   .okraj > span:last-child { align-self: center; padding: 0 12px 0 10px; }
   @media (hover: hover) { .okraj:hover { --hrana: var(--ink); --cara: 2px; } }
+  .okraj:not(.okraj--hlavni, .okraj--vybrany) { font-weight: 500; }
+  .okraj:not(.okraj--hlavni, .okraj--vybrany) .okraj__pole { background: var(--klidne); color: var(--ink); }
   .okraj--vybrany { --hrana: var(--ink); --cara: 2.5px; }
 
   .nastroje { position: absolute; top: 18px; z-index: 12; display: flex; flex-direction: column; border-radius: 4px; background: var(--list); box-shadow: 0 0 0 1px var(--tuzka), 2px 3px 0 0 var(--karton); cursor: auto; }

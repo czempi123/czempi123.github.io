@@ -1,12 +1,12 @@
-// Herna K4: malá aktivita na stránkách osob (výběr z dat, sousedé se liší, každá hra má dost dat), Výpravy,
-// Přehrát období a trasy na mini mapě. Výpis výběru pro všechny stránky: npx vite-node scripts/herna-k4-vypis.ts
+// Herna K4: malá aktivita na stránkách osob (výběr z dat, sousedé se liší, každá hra má dost dat), Výpravy
+// a trasy na mini mapě (Přehrát období má prehravani.test.ts). Výpis výběru pro všechny stránky: npx vite-node scripts/herna-k4-vypis.ts
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { nactiData } from '../../src/lib/kontroly';
 import { druziKdoZilDriv } from '../../src/lib/dvojice';
-import { vzdalenost, kdeVRoce, naAstro, LIDSKY_ZIVOT } from '../../src/lib/cas-mapy';
+import { vzdalenost, kdeVRoce, LIDSKY_ZIVOT } from '../../src/lib/cas-mapy';
 import { projekce, radkyPopisku, umisteniPopisku, vyrezMiniMapy, prekryv, type MistoMiniMapy, type Obdelnik } from '../../src/lib/mapa';
 import {
   aktivityStranekOsob, kandidatiAktivit, obsahAktivity, poradiLidi, vyberAktivity, idAktivity, kmMeziMisty, otazkaVKatalogu,
@@ -17,9 +17,7 @@ import { pobytOsoby } from '../../src/lib/herna/mista';
 import {
   Vypravy, chybyVyprav, odpovedVypravy, pokynVypravy, vypravyObdobi, dalsiVyprava, splnenaVyprava, platnyStavVyprav,
 } from '../../src/lib/herna/vypravy';
-import {
-  zastavkyZivota, planObdobi, rokVCase, casProRok, desetiletiDal, desetiletiZpet, zacatekObdobi, PREHRAT_OBDOBI,
-} from '../../src/lib/zivot-na-mape';
+import { zastavkyZivota } from '../../src/lib/zivot-na-mape';
 import { trasyMiniMapy, rokyTrasy, obdelnikRoku } from '../../src/lib/trasy-mapy';
 
 const koren = join(import.meta.dirname, '../..');
@@ -236,39 +234,6 @@ describe('výpravy', () => {
     expect(platnyStavVyprav({ aktualni: { 1: 'pythagoras-520', 9: 'x', 2: 'neni' }, splnene: ['sokrates-424', 'neni', 'sokrates-424'] }, ids))
       .toEqual({ aktualni: { 1: 'pythagoras-520' }, splnene: ['sokrates-424'] });
     expect(platnyStavVyprav('nesmysl', ids)).toEqual({ aktualni: {}, splnene: [] });
-  });
-});
-
-describe('přehrát období', () => {
-  it('rok běží rovnoměrně od začátku do konce okna asi minutu, i přes rok nula', () => {
-    expect(PREHRAT_OBDOBI.delka).toBe(60_000);
-    const p = planObdobi(-350, 550, 1000);
-    expect(rokVCase(p, 0)).toBe(-350);
-    expect(rokVCase(p, 1000)).toBe(550);
-    const roky = Array.from({ length: 101 }, (_, i) => rokVCase(p, i * 10));
-    expect(roky).not.toContain(0);
-    for (let i = 1; i < roky.length; i++) expect(naAstro(roky[i])).toBeGreaterThanOrEqual(naAstro(roky[i - 1]));
-    // Pokračovat: čas pro rok vrátí týž rok.
-    for (const r of [-300, -1, 1, 200]) expect(rokVCase(p, casProRok(p, r))).toBe(r);
-  });
-
-  it('skoky po desetiletích přes přelom letopočtu a v mezích okna', () => {
-    expect(desetiletiDal(-424, 550)).toBe(-420);
-    expect(desetiletiDal(-420, 550)).toBe(-410);
-    expect(desetiletiDal(-10, 550)).toBe(1);
-    expect(desetiletiDal(1, 550)).toBe(10);
-    expect(desetiletiDal(545, 550)).toBe(550);
-    expect(desetiletiZpet(-424, -650)).toBe(-430);
-    expect(desetiletiZpet(10, -650)).toBe(-10);
-    expect(desetiletiZpet(1, -650)).toBe(-10);
-    expect(desetiletiZpet(15, -650)).toBe(10);
-    expect(desetiletiZpet(-645, -650)).toBe(-650);
-  });
-
-  it('přehrávání začne v aktuálním roce, jen když leží v okně a ne na konci', () => {
-    expect(zacatekObdobi(-424, -650, -300)).toBe(-424);
-    expect(zacatekObdobi(-300, -650, -300)).toBe(-650);
-    expect(zacatekObdobi(100, -650, -300)).toBe(-650);
   });
 });
 

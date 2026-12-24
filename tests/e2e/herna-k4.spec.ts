@@ -1,5 +1,5 @@
-// Herna K4 (herna-v1): malá hra z dat na medailoncích (sousedé v seznamu Lidé se liší), Výpravy a Přehrát období
-// v Mapě a čase a trasy na mini mapě. Na 390 a 1440 px ve světlém i tmavém režimu: jen klávesnicí, axe (WCAG 2 AA),
+// Herna K4 (herna-v1): malá hra z dat na medailoncích (sousedé v seznamu Lidé se liší), Výpravy v Mapě a čase
+// (Přehrát období má vlastní prehravani.spec.ts) a trasy na mini mapě. Na 390 a 1440 px ve světlém i tmavém režimu: jen klávesnicí, axe (WCAG 2 AA),
 // snímky, obnovení stránky; dotyk přes CDP (scrollY před koncem dotyku), bez localStorage, plný a omezený pohyb
 // a Klidný režim. Logiku výběru a dat hlídá tests/data/herna-k4.test.ts.
 import { test, expect, type Page, type Locator, type CDPSession } from '@playwright/test';
@@ -42,7 +42,6 @@ async function mapa(page: Page) {
   await page.waitForSelector('.mapa svg.podklad .pevnina', { state: 'attached' });
   await page.waitForTimeout(300);
 }
-const rokAdresy = (page: Page) => Number(new URL(page.url()).searchParams.get('rok'));
 
 // ─── Hra na medailonku ──────────────────────────────────────────────────────
 
@@ -233,76 +232,6 @@ test('výprava zůstane vedle karty svého člověka, jiný člověk ji schová'
   await expect(page.locator('.vyprava')).toHaveCount(0);
 });
 
-// ─── Přehrát období ─────────────────────────────────────────────────────────
-
-test('Přehrát období: rok běží sám, Zastavit, pak skoky po desetiletích a Pokračovat (klávesnicí)', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.addInitScript(() => { (window as unknown as { atlasPrehravaniObdobi: object }).atlasPrehravaniObdobi = { delka: 4000 }; });
-  await page.goto('/mapa/?rok=-500');
-  await mapa(page);
-  const tl = page.locator('#obdobi-prehrat');
-  await expect(tl).toHaveText('Přehrát období');
-  await expect(page.locator('#obdobi-zpet, #obdobi-dal')).toHaveCount(0);
-  await tl.focus();
-  await page.keyboard.press('Enter');
-  await expect(tl).toHaveText('Zastavit');
-  await expect(tl).toBeFocused();
-  await page.waitForTimeout(800);
-  await page.keyboard.press('Enter');
-  const zastaveno = rokAdresy(page);
-  expect(zastaveno).toBeGreaterThan(-500);
-  expect(zastaveno).toBeLessThan(-300);
-  // Po zastavení totéž co při omezeném pohybu (skoky po desetiletích) a k tomu Pokračovat.
-  await expect(tl).toHaveText('Pokračovat');
-  await expect(page.locator('#obdobi-zpet')).toBeVisible();
-  await expect(page.locator('#obdobi-dal')).toBeVisible();
-  await axe(page, '.mac__usi');
-  await snimek(page, page.locator('.mac__usi'), 'herna-k4-obdobi-zastaveno-1440');
-  await page.locator('#obdobi-dal').focus();
-  await page.keyboard.press('Enter');
-  const dal = rokAdresy(page);
-  expect(Math.abs(dal) % 10).toBe(0);
-  expect(dal).toBeGreaterThan(zastaveno);
-  // Pokračovat jede od roku, kde stojí, až na konec okna.
-  await tl.focus();
-  await page.keyboard.press('Enter');
-  const historie = await page.evaluate(() => (window as unknown as { atlasPrehravaniObdobi: { historie: number[] } }).atlasPrehravaniObdobi.historie);
-  expect(historie[0]).toBe(dal);
-  await expect(tl).toHaveText('Přehrát období', { timeout: 6000 });
-  expect(rokAdresy(page)).toBe(-300);
-  const vse = await page.evaluate(() => (window as unknown as { atlasPrehravaniObdobi: { historie: number[] } }).atlasPrehravaniObdobi.historie);
-  for (let i = 1; i < vse.length; i++) expect(vse[i]).toBeGreaterThanOrEqual(vse[i - 1]);
-});
-
-for (const druh of ['omezeny', 'klidny'] as const) {
-  test(`Přehrát období · ${druh}: nic se samo nehýbe, skoky po desetiletích bez animace`, async ({ page }) => {
-    if (druh === 'klidny') await page.addInitScript(() => localStorage.setItem('atlas-klidny', '1'));
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.emulateMedia({ reducedMotion: druh === 'omezeny' ? 'reduce' : 'no-preference' });
-    await page.goto('/mapa/?rok=-424');
-    await mapa(page);
-    await expect(page.locator('#obdobi-prehrat')).toHaveCount(0);
-    await page.locator('#obdobi-dal').click();
-    expect(rokAdresy(page)).toBe(-420);
-    await page.locator('#obdobi-zpet').click();
-    await page.locator('#obdobi-zpet').click();
-    expect(rokAdresy(page)).toBe(-440);
-    // Cíl dotyku 44 px a žádná animace delší než 1 ms v pásu ani v lístku výpravy.
-    for (const id of ['#obdobi-zpet', '#obdobi-dal']) {
-      const b = (await page.locator(id).boundingBox())!;
-      expect(b.width).toBeGreaterThanOrEqual(44);
-      expect(b.height).toBeGreaterThanOrEqual(44);
-    }
-    await page.goto('/mapa/?rok=-424&osoba=sokrates');
-    await mapa(page);
-    const anim = await page.locator('.mac').evaluate((e) => e.getAnimations({ subtree: true }).filter((a) => Number(a.effect?.getTiming().duration) > 1).length);
-    expect(anim).toBe(0);
-    await axe(page, '.mac__usi');
-    await snimek(page, page.locator('.mac__usi'), `herna-k4-obdobi-${druh}-390`);
-  });
-}
-
 async function klepniPrstem(page: Page, cdp: CDPSession, l: Locator): Promise<number> {
   const b = (await l.boundingBox())!;
   const bod = [{ x: Math.round(b.x + b.width / 2), y: Math.round(b.y + b.height / 2), id: 1 }];
@@ -315,15 +244,15 @@ async function klepniPrstem(page: Page, cdp: CDPSession, l: Locator): Promise<nu
 test('dotyk přes CDP: Přehrát období, Další výprava a hra medailonku stránkou nepohnou', async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const page = await ctx.newPage();
-  await page.addInitScript(() => { (window as unknown as { atlasPrehravaniObdobi: object }).atlasPrehravaniObdobi = { delka: 60000 }; });
   await page.goto('/mapa/?rok=-500');
   await mapa(page);
   const cdp = await ctx.newCDPSession(page);
   const y = await klepniPrstem(page, cdp, page.locator('#obdobi-prehrat'));
-  await expect(page.locator('#obdobi-prehrat')).toHaveAccessibleName('Zastavit');
+  await expect(page.locator('#pribeh-prehrat')).toHaveAccessibleName('Zastavit');
   expect(y).toBe(0);
-  await klepniPrstem(page, cdp, page.locator('#obdobi-prehrat'));
-  await expect(page.locator('#obdobi-prehrat')).toHaveAccessibleName('Pokračovat');
+  await klepniPrstem(page, cdp, page.locator('#pribeh-prehrat'));
+  await expect(page.locator('#pribeh-prehrat')).toHaveAccessibleName('Pokračovat');
+  await klepniPrstem(page, cdp, page.getByRole('button', { name: 'Zavřít přehrávání' }));
   await rozbalVypravu(page);
   const dalsi = page.getByRole('button', { name: 'Další výprava' });
   await dalsi.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
@@ -341,7 +270,7 @@ test('dotyk přes CDP: Přehrát období, Další výprava a hra medailonku str�
   await page.goto('/mapa/?rok=-500');
   await mapa(page);
   await rozbalVypravu(page);
-  const male = await page.locator('.prehrat-obdobi, .vyprava').evaluateAll((v) => v.flatMap((e) => [...e.querySelectorAll('button')])
+  const male = await page.locator('.mac__usi, .vyprava').evaluateAll((v) => v.flatMap((e) => [...e.querySelectorAll('button')])
     .filter((x) => { const r = x.getBoundingClientRect(); return r.width > 1 && (r.height < 44 || r.width < 44); })
     .map((x) => x.textContent?.trim()));
   expect(male).toEqual([]);
