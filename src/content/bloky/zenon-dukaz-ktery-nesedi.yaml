@@ -1,0 +1,32 @@
+# Volba · profil Zénóna z Eleje, kapitola Kniha: co odpovíš na důkaz, který nesedí. Příklad se zapomínáním je náš.
+# Podklad: docs/podklady/antika-dluh.md › a), příběh 3 (Parmenidés 128c–d): Zénón domyslel cizí představu.
+# Diogenova chůze (VI, 39) je u pokusu Achilleus a želva; tady ji zpětná vazba nejmenuje.
+druh: volba
+obdobi: 1
+scena: >-
+  Představ si, že ti spolužák před písemkou dokazuje, proč se neučí. „Co se naučím, to zapomenu. Čím víc se učím,
+  tím víc zapomenu. Kdo se neučí, nezapomene nic. Neučit se je tedy nejlepší způsob, jak nezapomínat.“
+otazka: Cítíš, že to nesedí. Co mu odpovíš?
+moznosti:
+  - text: "„To je přece nesmysl.“"
+    tah: odmítnout závěr
+    zpetna: "O závěru máš nejspíš pravdu. Spolužák ale jen pokrčí rameny: tak ukaž, kde je chyba. Která z jeho vět neplatí?"
+  - text: "„Já se učil a písemku jsem dal. Ty ne.“"
+    tah: ukázat, že to v životě chodí jinak
+    zpetna: "Teď je vidět, že závěr nevychází. Pořád ale nevíš, která věta za to může, a příště tě stejným trikem dostane jinde. Kde v něm uhnul?"
+  - text: "„Něco zapomenu, ale něco mi zůstane. Tuhle větu neberu.“"
+    tah: najít krok, který odmítáš
+    zpetna: "Zbytek jeho důkazu necháš stát a sporná je jediná věta. O té se dá mluvit. Co když ji ale spolužák dokáže obhájit?"
+  - text: "„Dobře. Podle tebe je tedy nejlíp tomu, kdo se nikdy nenaučil ani číst.“"
+    tah: domyslet cizí názor do konce
+    zpetna: "Nehádáš se s ním. Bereš jeho pravidlo vážně a ukazuješ, kam vede. Platí to, jen když domýšlíš, co opravdu řekl. Neřekl by ti, že takhle to nemyslel?"
+    jeho: true
+coUdelal:
+  osoba: zenon-z-eleje
+  stejne: >-
+    Zénón podle Platóna udělal totéž. Lidé si mysleli, že na světě je mnoho různých věcí, a Parmenidovi se smáli.
+    Zénón jejich představu přijal a ukázal, že z ní plynou ještě větší nesmysly než z té Parmenidovy.
+  jinak: >-
+    Zénón to podle Platóna vzal za druhý konec. Lidé si mysleli, že na světě je mnoho různých věcí, a Parmenidovi
+    se smáli. Zénón jejich představu přijal a ukázal, že z ní plynou ještě větší nesmysly než z té Parmenidovy.
+zdroje: [platon-parmenides-128]
