@@ -32,12 +32,11 @@ test('Diogenés: Kratés vede na společný profil, Antisthenés na medailonek',
   await expect(page.locator('.navazovali a', { hasText: /^Diogenés$/ })).toHaveCount(0);
 });
 
-test('společný profil: Diogenés vede na svou stránku, Zénón z Kitia a Chrýsippos na medailonky', async ({ page }) => {
+test('společný profil: Diogenés vede na svou stránku, Zénón z Kitia a Chrýsippos na profily', async ({ page }) => {
   await page.goto('/osobnost/krates-a-hipparchia/');
   await expect(jmeno(page, 'Diogenés').locator('a')).toHaveAttribute('href', '/osobnost/diogenes/');
-  // Medailonek (P9): odkaz přibyl sám, jakmile Zénón dostal v datech medailonek: true.
   await expect(jmeno(page, 'Zénón z Kitia').locator('a')).toHaveAttribute('href', '/osobnost/zenon-z-kitia/');
-  // Řetěz Kdo navazoval: Kratés zůstává zvýrazněný bez odkazu, Zénón z Kitia a Kleanthés vedou na medailonky.
+  // Řetěz Kdo navazoval: Kratés zůstává zvýrazněný bez odkazu, Kleanthés vede na medailonek a Chrýsippos na profil.
   await expect(vRetezu(page, 'Kratés').first()).toHaveClass(/\bja\b/);
   await expect(page.locator('.navazovali a', { hasText: /^Kratés$/ })).toHaveCount(0);
   await expect(page.locator('.navazovali a', { hasText: /^Kleanthés$/ }).first()).toHaveAttribute('href', '/osobnost/kleanthes/');

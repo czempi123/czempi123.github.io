@@ -1,4 +1,5 @@
-// Dluh antiky, P7a: pokus Achilles a želva a profily Zénóna z Eleje, Démokrita a Pyrrhóna. Průchod studenta jen klávesnicí,
+// Dluh antiky, P7a: pokus Achilles a želva a profily Zénóna z Eleje, Démokrita a Pyrrhóna. P7b: profily Zénóna z Kitia,
+// Chrýsippa a Cicerona a pokus Karneadova deska. Průchod studenta jen klávesnicí,
 // citát jako odpověď až po vlastním pokusu a hranice Pyrrhónova klidu. Kresby samy hlídá kresby-antika.spec.ts,
 // přístupnost, přesah a snímky celých stránek prohlidka.spec.ts.
 import { test, expect, type Locator, type Page } from '@playwright/test';
@@ -13,6 +14,13 @@ async function stiskni(l: Locator, klavesa = 'Enter') {
   await l.focus();
   await l.press(klavesa);
 }
+
+/** Stojí citát v textu až za blokem? */
+const za = (page: Page, id: string, citat: string) => page.evaluate(([i, c]) => {
+  const b = document.getElementById(i)!;
+  const cit = [...document.querySelectorAll('.citat')].filter((x) => x.textContent!.includes(c));
+  return cit.length > 0 && cit.every((x) => !!(b.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING));
+}, [id, citat]);
 
 for (const sirka of [390, 1440]) {
   test.describe(`${sirka} px`, () => {
@@ -68,6 +76,75 @@ for (const sirka of [390, 1440]) {
       await expect(z).toContainText('Kdo vezme kbelík, pomůže.');
       await expect(page.locator('#vahy-duvodu')).toContainText('Pomáhá tomu, kdo je silnější.');
     });
+
+    test('Zénón z Kitia: citát o ztroskotání až za obrazy, ztráta věci, ne člověka', async ({ page }) => {
+      await page.goto('/osobnost/zenon-z-kitia/');
+      const obrazy = await blok(page, 'zenon-ztroskotani');
+      await expect(obrazy).toBeVisible();
+      expect(await za(page, 'zenon-ztroskotani', 'Teprve když jsem ztroskotal')).toBe(true);
+      await expect(page.locator('#lod')).toContainText('Kdo ztratil blízkého člověka, pro toho tahle věta není.');
+      const plast = await blok(page, 'zenon-za-plast');
+      await expect(plast).not.toContainText('Filozofa je nejlepší chytit za uši');
+      await plast.getByRole('textbox').first().fill('Řekni mi, proč tam nemám chodit.');
+      await stiskni(plast.getByRole('button', { name: 'Porovnat se Zénónem' }));
+      await expect(plast).toContainText('Filozofa je nejlepší chytit za uši');
+    });
+
+    test('Chrýsippos: zastánce se ukáže až po odpovědi a po změně odpovědi se vymění', async ({ page }) => {
+      await page.goto('/osobnost/chrysippos/');
+      const volba = await blok(page, 'chrysippos-termin');
+      const strany = page.locator('[data-strany="chrysippos-termin"]');
+      await expect(page.locator('.strany__cekani')).toContainText('Nejdřív si nahoře vyber.');
+      await expect(strany).toBeHidden();
+      await stiskni(volba.getByRole('radio').nth(1), 'Space');
+      await stiskni(volba.getByRole('button').first());
+      await expect(strany.locator('.strana--tvoje')).toContainText('Za tebou by stál učitel.');
+      await expect(page.locator('.strany__cekani')).toBeEmpty();
+      await expect(strany.locator('.strany__jine > .strana')).toHaveCount(1);
+      await page.reload();
+      await expect(strany.locator('.strana--tvoje')).toContainText('Za tebou by stál učitel.');
+      await page.evaluate(() => {
+        const d = JSON.parse(localStorage.getItem('atlas-denik')!);
+        d.bloky['chrysippos-termin'].vyber = 0;
+        localStorage.setItem('atlas-denik', JSON.stringify(d));
+        dispatchEvent(new CustomEvent('atlas-denik'));
+      });
+      await expect(strany.locator('.strana--tvoje')).toContainText('Za tebou by stál žák.');
+      await expect(strany.locator('.strany__stitek')).toHaveCount(1);
+      await expect(page.locator('#strceni')).toContainText('Za to, co udělal, může on.');
+    });
+
+    test('Cicero: Philův citát až za cizí řečí, chybějící slovo a popravy bez soudu', async ({ page }) => {
+      await page.goto('/osobnost/cicero/');
+      await blok(page, 'cicero-telefony');
+      expect(await za(page, 'cicero-telefony', 'Míváš ve zvyku mluvit pro obě strany')).toBe(true);
+      const doplnit = await blok(page, 'cicero-doplnit-autorita');
+      await expect(doplnit).not.toContainText('Slavné jméno je autorita');
+      const soud = await blok(page, 'cicero-spiklenci');
+      await soud.getByRole('textbox').first().fill('Nechal bych je pod stráží.');
+      await stiskni(soud.getByRole('button', { name: 'Porovnat s Ciceronem' }));
+      await expect(soud).toContainText('před soudem promluvit nesměli');
+    });
+
+    test('Karneadova deska: čtyři změny, pak hlasy a hra, žádná rada, čí život váží míň', async ({ page }) => {
+      await page.goto('/pokus/karneadova-deska/');
+      const deska = await blok(page, 'karneadova-deska');
+      await stiskni(deska.getByRole('radio').first(), 'Space');
+      await stiskni(deska.getByRole('button', { name: 'Rozhodnuto' }));
+      for (const zmena of ['Někdo se dívá', 'Deska je tvoje', 'Doplavali jste k ní oba naráz', 'Drží ji ten, kdo loď potopil']) {
+        await expect(deska.getByRole('radio', { name: zmena })).toBeAttached();
+      }
+      await stiskni(deska.getByRole('radio', { name: 'Doplavali jste k ní oba naráz' }), 'Space');
+      await expect(deska).toContainText('jste stejně silní');
+      await expect(deska).not.toContainText('záleží míň');
+      await expect(page.locator('#hlas-cicero')).toContainText('Jenže kdo by něco takového směl určit?');
+      await expect(page.locator('#hlas-karneades')).toContainText('Ublížit druhému je zlo');
+      const poradi = await page.evaluate(() => {
+        const [h, k] = [document.getElementById('hlas-cicero')!, document.getElementById('karneadova-deska-kdo-by')!];
+        return !!(h.compareDocumentPosition(k) & Node.DOCUMENT_POSITION_FOLLOWING);
+      });
+      expect(poradi).toBe(true);
+    });
   });
 }
 
@@ -76,4 +153,21 @@ test('otázka 7: Pyrrhón má hlas s citátem a odkaz na profil', async ({ page 
   await page.goto('/otazka/jak-poznam-pravdu/');
   await expect(page.locator('#hlas-pyrrhon .citat')).toContainText('Nic není spíš takové než onaké.');
   await expect(page.locator('#hlas-pyrrhon a[href="/osobnost/pyrrhon/"]').first()).toBeAttached();
+});
+
+test('živé stránky: u knihkupce nečte Zénón, ale knihkupec', async ({ page }) => {
+  await page.goto('/smer/stoicismus/');
+  await expect(page.locator('#zalozeni')).toContainText('který zrovna četl nahlas z knihy o Sókratovi');
+  await expect(page.locator('#zalozeni')).not.toContainText('asi třicet');
+  await page.goto('/osobnost/krates-a-hipparchia/');
+  await expect(page.locator('#hrnec-polevky')).toContainText('který zrovna četl nahlas z knihy o Sókratovi');
+});
+
+test('bez JavaScriptu je spor o obilí celý', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto('/osobnost/chrysippos/');
+  await expect(page.locator('[data-strany="chrysippos-termin"] .strana')).toHaveCount(2);
+  for (const s of await page.locator('[data-strany="chrysippos-termin"] .strana').all()) await expect(s).toBeVisible();
+  await ctx.close();
 });

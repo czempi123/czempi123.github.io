@@ -93,8 +93,8 @@ describe('malá aktivita na všech medailoncích', () => {
   const vyber = aktivityStranekOsob(k, profily);
   const poradi = poradiLidi(data.lide.filter((o) => maStranku(o.id)));
 
-  it('medailonků je 38 a každý má aktivitu; profil nemá vybranou (má svou v MDX)', () => {
-    expect(medailonky).toHaveLength(38); // antika-dluh, P7a: Zénón z Eleje, Démokritos a Pyrrhón mají profil
+  it('medailonků je 35 a každý má aktivitu; profil nemá vybranou (má svou v MDX)', () => {
+    expect(medailonky).toHaveLength(35); // antika-dluh, P7b: Zénón z Kitia, Chrýsippos a Cicero mají profil
     for (const id of medailonky) expect(vyber.get(id), id).toBeTruthy();
     for (const id of profily) if (vyber.has(id)) expect(vyber.get(id)).toBeNull();
   });
