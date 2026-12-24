@@ -272,7 +272,7 @@
         </div>
       </div>
       <div class="tah__osa t-popisek t-letopocet" aria-hidden="true">
-        {#each znacky as z (z)}<span class={[pct(z) < 12 && 'u-kraje-l', pct(z) > 88 && 'u-kraje-p']} style={`left:${pct(z)}%`}>{popisZnacky(z)}</span>{/each}
+        {#each znacky as z (z)}<span class={[pct(z) < 12 && 'u-kraje-l', pct(z) > 88 && 'u-kraje-p', pct(z) >= 6 && pct(z) <= 94 && 'dal-od-kraje']} style={`left:${pct(z)}%`}>{popisZnacky(z)}</span>{/each}
         {#if krajniEra}<span class="tah__era">{krajniEra}</span>{/if}
       </div>
     </div>
@@ -375,6 +375,8 @@
   /* Popisek u kraje osy by na telefonu přetekl ven z rámu („00 př. n. l.“): zarovná se ke značce dovnitř. */
   .tah__osa span.u-kraje-l { transform: none; }
   .tah__osa span.u-kraje-p { transform: translateX(-100%); }
+  /* Na širší ose se popisek kousek od kraje vejde na střed; zarovnaný dovnitř by najel na sousední (Cicero a Epikúros). */
+  @media (min-width: 600px) { .tah__osa span.dal-od-kraje { transform: translateX(-50%); } }
   .tah__osa .tah__era { right: 0; left: auto; transform: none; top: 22px; }
   .tah__odhad { margin: var(--s-5) 0 var(--s-4); color: var(--ink-2); }
   @media (max-width: 599px) {

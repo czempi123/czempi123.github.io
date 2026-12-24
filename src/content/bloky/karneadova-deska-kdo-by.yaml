@@ -6,6 +6,7 @@ obdobi: 2
 otazka: "Kdo z nich by za tu větu uměl celý den mluvit?"
 veta: Nikdo se to nedozví, tak si vezmi, co můžeš.
 odkud: kamarad
+pokyn: Pod jménem stojí, čím se ten člověk zabýval. Věřit té větě nemusel, stačí, že by ji uměl hájit.
 moznosti: [karneades, chrysippos, epikuros]
 atlas:
   - osoba: karneades

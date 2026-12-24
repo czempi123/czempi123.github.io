@@ -22,6 +22,8 @@
   let { blok, popis, cekani, children }: Props = $props();
   let obal = $state<HTMLElement>();
   let ceka = $state(false);
+  /** Oddíl se objeví nad touhle větou bez přesunu fokusu; čtečka se to musí dozvědět. */
+  let oznameni = $state('');
 
   /** Přeskládá oddíl podle odpovědi v deníku; vrací, jestli se něco změnilo. */
   function preskladej(): boolean {
@@ -66,13 +68,17 @@
     const koren = obal!.querySelector<HTMLElement>(':scope > astro-slot') ?? obal!;
     const puvodni = [...koren.children] as HTMLElement[];
     let posledni: string | null = null;
+    let poprve = true;
     const podleDeniku = () => {
       const odpoved = odpovedStudenta(popis, stavBloku(blok));
       if (odpoved !== posledni) {
         vratPuvodni(koren, puvodni);
         preskladej();
         posledni = odpoved;
+        // Po načtení stránky mlčí: oddíl si student přečte v pořadí, ohlašuje se jen změna, kterou právě udělal.
+        if (!poprve) oznameni = odpoved === null ? '' : `Pod blokem se ukázalo: ${NA_TVE_STRANE}. ${obal!.querySelector('.strana--tvoje')?.textContent?.trim().split('. ')[0] ?? ''}.`;
       }
+      poprve = false;
       ceka = odpoved === null;
     };
     podleDeniku();
@@ -94,7 +100,10 @@
 </script>
 
 <div class={['strany', ceka && 'strany--ceka']} data-strany={blok} bind:this={obal}>{@render children?.()}</div>
-{#if cekani}<p class="strany__cekani" role="status">{ceka ? cekani : ''}</p>{/if}
+{#if cekani}
+  <p class="strany__cekani">{ceka ? cekani : ''}</p>
+  <p class="vizualne-skryte" role="status">{oznameni}</p>
+{/if}
 
 <style>
   /* Odpověď studenta (K4b): linka v inkoustu období, nad ní štítek „Na tvé straně“ s tečkou jako rodina aktivit v rámu.

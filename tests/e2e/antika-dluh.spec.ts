@@ -100,9 +100,12 @@ for (const sirka of [390, 1440]) {
       await stiskni(volba.getByRole('button').first());
       await expect(strany.locator('.strana--tvoje')).toContainText('Za tebou by stál učitel.');
       await expect(page.locator('.strany__cekani')).toBeEmpty();
+      const ohlas = page.locator('.strany__cekani + [role="status"]');
+      await expect(ohlas).toHaveText('Pod blokem se ukázalo: Na tvé straně. Za tebou by stál učitel.');
       await expect(strany.locator('.strany__jine > .strana')).toHaveCount(1);
       await page.reload();
       await expect(strany.locator('.strana--tvoje')).toContainText('Za tebou by stál učitel.');
+      await expect(ohlas).toBeEmpty();
       await page.evaluate(() => {
         const d = JSON.parse(localStorage.getItem('atlas-denik')!);
         d.bloky['chrysippos-termin'].vyber = 0;
