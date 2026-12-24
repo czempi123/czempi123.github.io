@@ -60,6 +60,10 @@ ZSV má 1, 2, 2 a 1 hodinu týdně. ŠVP 8 platí jen pro nižší stupeň; kvin
 
 Dějiny filozofie mají ve 4. ročníku jednu hodinu týdně, v maturitním roce odhadem 25 až 30 hodin. Deset cest antiky má 266 minut. Celou cestu proto ve škole nestihnete a nemáte: hodina je jedno zastavení, zbytek cesty je domácí práce.
 
+## Hotové hodiny
+
+Na `/hodina/vzory/` jsou hodiny na 45 minut, které stačí převzít: Kdy mám dobrý důvod věřit?, Měl Sókratés utéct?, Co mám ve svých rukou? a Smím neposlechnout? Mají cíl, rozpis minut, body k výkladu, společné úkoly a listy k tisku.
+
 ## Jak z cesty udělat hodinu
 
 ŠVP chce, aby hodina měla cíl a na konci se zhodnotilo, jestli ho třída dosáhla. V Přípravě hodiny (`/hodina/nova/`) to zatím jde takhle:

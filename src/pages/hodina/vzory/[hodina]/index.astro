@@ -1,0 +1,161 @@
+---
+// Plán vzorové hodiny pro učitele: cíl, příprava, krok za krokem s minutami, co říct k výkladu, citlivá místa a RVP.
+// Studentům se neukazuje: odkaz pro ně i promítání vedou jen na zastavení. Obsah je v src/content/hodiny/<slug>.yaml.
+import { getCollection } from 'astro:content';
+import Zakladni from '../../../../layouts/Zakladni.astro';
+import AkceVzoru from '../../../../components/hodina/AkceVzoru.svelte';
+import { odstavce, radek } from '../../../../lib/bloky';
+import { katalogAtlasu } from '../../../../lib/katalog-atlasu';
+import { nazevPodoby } from '../../../../lib/hodiny';
+import { adresaListu, adresaTridy, FORMY, kPrevzeti, rozpis, VYSTUPY_RVP, type ZaznamHodiny } from '../../../../lib/vzorove-hodiny';
+
+export const getStaticPaths = async () => (await getCollection('hodiny')).map((h) => ({ params: { hodina: h.id }, props: { zaznam: { id: h.id, data: h.data } } }));
+interface Props { zaznam: ZaznamHodiny }
+const { id, data: h } = Astro.props.zaznam;
+const katalog = new Map((await katalogAtlasu()).map((z) => [z.id, z]));
+const najdi = (zid: string) => {
+  const z = katalog.get(zid);
+  if (!z) throw new Error(`Vzorová hodina „${id}“: zastavení „${zid}“ v atlasu není.`);
+  return z;
+};
+const casy = rozpis(h.kroky);
+const vyklad = (zid: string) => {
+  const p = h.prvky.find((x) => `b:${x.id}` === zid);
+  return p?.druh === 'vyklad' ? p.body : [];
+};
+const dalsi = [
+  { nazev: 'Když nestíháš', text: h.nestihas },
+  { nazev: 'Když máš dvě hodiny', text: h.dveHodiny },
+  { nazev: 'Bez projektoru a telefonů', text: h.bezTechniky },
+  { nazev: 'Co hodnotit', text: h.hodnoceni },
+];
+---
+<Zakladni titulek={`${h.nazev} Vzorová hodina`} popis={h.perex} drobecky={[{ text: 'Vzorové hodiny', href: '/hodina/vzory/' }, { text: h.nazev }]} hledat={false} svet="tvuj">
+  <div class={`stranka plan obdobi-${h.obdobi}`}>
+    <header class="pole-hlava">
+      <p class="zarazeni">{h.zarazeni} 45 minut.</p>
+      <h1 class="t-h1">{h.nazev}</h1>
+      <p class="t-perex uvod" set:html={radek(h.perex)} />
+    </header>
+    <div class="akce"><AkceVzoru client:load hodina={kPrevzeti(h)} list={adresaListu(id)} /></div>
+
+    <div class="zaklad">
+      <section aria-labelledby="cil">
+        <h2 id="cil">Cíl</h2>
+        <p class="cil" set:html={radek(h.cil)} />
+        <ul>{h.odnesou.map((o) => <li set:html={radek(o)} />)}</ul>
+      </section>
+      <section aria-labelledby="priprava">
+        <h2 id="priprava">Než začneš</h2>
+        <ul>
+          {h.priprava.map((o) => <li set:html={radek(o)} />)}
+          <li>Pro sebe projdi: <a href={h.vychazi.odkaz}>{h.vychazi.text}</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <section aria-labelledby="prubeh">
+      <h2 class="t-h2" id="prubeh">Krok za krokem</h2>
+      <div class="osa" aria-hidden="true">{h.kroky.map((k) => <span class={`f-${k.forma}`} style={`flex: ${k.minut}`}>{k.minut}</span>)}</div>
+      <ol class="kroky">
+        {h.kroky.map((k, i) => (
+          <li>
+            <p class="kdy"><b>{casy[i]}</b> min</p>
+            <div>
+              <h3>{k.nazev} <span class={`forma f-${k.forma}`}>{FORMY[k.forma]}</span></h3>
+              {odstavce(k.ucitel).map((o) => <p set:html={o} />)}
+              {k.zastaveni.flatMap((s) => vyklad(s.id)).length > 0 && (
+                <dl class="vyklad">{k.zastaveni.flatMap((s) => vyklad(s.id)).map((b) => <div><dt set:html={radek(b.text)} /><dd set:html={radek(b.ucitel)} /></div>)}</dl>
+              )}
+              {k.rekni && <blockquote><span>Řekni</span><p set:html={radek(k.rekni)} /></blockquote>}
+              {k.cekej && <p class="cekej"><b>Co čekat.</b> <Fragment set:html={radek(k.cekej)} /></p>}
+            </div>
+            <div class="vpravo">
+              {k.zastaveni.length > 0 && <p class="platno__nadpis">Na plátně</p>}
+              {k.zastaveni.length > 0 && (
+                <ul class="platno">
+                  {k.zastaveni.map((s) => {
+                    const z = najdi(s.id);
+                    return <li><a href={z.adresa}>{z.nazev}</a>{s.podoba && <span> {nazevPodoby(s.podoba, z.typ).toLowerCase()}</span>}</li>;
+                  })}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="citliva" aria-labelledby="citliva">
+      <h2 class="t-h3" id="citliva">Na co dát pozor</h2>
+      <ul>{h.citliva.map((o) => <li set:html={radek(o)} />)}</ul>
+    </section>
+
+    <div class="dalsi">
+      {dalsi.map((d) => <section><h2>{d.nazev}</h2>{odstavce(d.text).map((o) => <p set:html={o} />)}</section>)}
+      <section><h2>Otázky navíc</h2><ul>{h.otazky.map((o) => <li set:html={radek(o)} />)}</ul></section>
+      <section>
+        <h2>Na doma</h2>
+        <p set:html={radek(h.doma.text)} />
+        <ul>{h.doma.zastaveni.map((zid) => { const z = najdi(zid); return <li><a href={z.adresa}>{z.nazev}</a></li>; })}</ul>
+      </section>
+    </div>
+
+    <section class="rvp" aria-labelledby="rvp">
+      <h2 class="t-h3" id="rvp">Do tematického plánu</h2>
+      <p>RVP G, Úvod do filozofie a religionistiky. Student</p>
+      <ul>{h.rvp.map((n) => <li>{VYSTUPY_RVP[n]}</li>)}</ul>
+      <p>Klíčové kompetence: {h.kompetence.join(', ')}.</p>
+      <p class="odkaz-trida"><a href={adresaTridy(id)}>Všechny prvky pro třídu na jedné stránce</a></p>
+    </section>
+  </div>
+</Zakladni>
+
+<style>
+  .zarazeni { margin: 0 0 var(--s-3); font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 600; color: var(--na2); }
+  .uvod { max-width: var(--ctenarsky-sloupec); margin: var(--s-4) 0 0; }
+  .akce { margin: var(--s-6) 0 var(--s-7); }
+  .zaklad, .dalsi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--s-6) var(--s-7); }
+  :is(.zaklad, .dalsi) h2 { margin: 0 0 var(--s-3); font-size: var(--fs-titulek); line-height: 1.2; }
+  .cil { margin: 0 0 var(--s-3); font-size: var(--fs-titulek); line-height: 1.35; }
+  .plan :is(p, li:not(.kroky > li), dd) { max-width: 40em; }
+  ul { margin: 0; padding-left: 1.1em; }
+  li { margin-bottom: var(--s-2); }
+  #prubeh { margin: var(--s-8) 0 var(--s-4); }
+  /* Osa hodiny: šířka pruhu je počet minut, plný pruh výklad, šrafovaný samostatná práce. */
+  .osa { display: flex; gap: 3px; height: 34px; margin-bottom: var(--s-5); }
+  .osa span { display: grid; place-items: center; min-width: 0; background: color-mix(in srgb, var(--pp) 22%, var(--list)); font-family: var(--font-sans); font-size: var(--fs-drobny); font-weight: 700; color: var(--ink); }
+  .f-vyklad { background: var(--ink) !important; color: var(--na-inkoustu) !important; }
+  .kroky { margin: 0; padding: 0; list-style: none; }
+  .kroky > li { display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(200px, 300px); gap: var(--s-5) var(--s-6); max-width: none; margin: 0; padding: var(--s-5) 0; border-top: 1px solid var(--tuzka); }
+  .kdy { margin: 0; font-family: var(--font-sans); font-size: var(--fs-drobny); color: var(--ink-2); }
+  .kdy b { display: block; font-family: var(--font-serif); font-size: var(--fs-h3); font-weight: 500; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kroky h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin: 0 0 var(--s-3); font-size: var(--fs-h3); line-height: 1.15; }
+  .forma { padding: 4px 10px; background: color-mix(in srgb, var(--pp) 22%, var(--list)); font-family: var(--font-sans); font-size: var(--fs-drobny); font-weight: 600; letter-spacing: 0; }
+  .kroky p { margin: 0 0 var(--s-3); }
+  .vyklad { display: grid; gap: var(--s-3); margin: var(--s-4) 0; }
+  .vyklad dt { font-weight: 600; }
+  .vyklad dd { margin: 0; color: var(--ink-2); }
+  blockquote { display: grid; gap: 2px; max-width: 40em; margin: var(--s-4) 0; padding: var(--s-3) var(--s-4); background: var(--listek); border: 0; }
+  blockquote span { font-family: var(--font-sans); font-size: var(--fs-drobny); font-weight: 600; color: var(--ink-2); }
+  blockquote p { margin: 0 !important; font-size: var(--fs-titulek); line-height: 1.35; }
+  .cekej { color: var(--ink-2); }
+  .platno__nadpis { margin: 0 !important; font-family: var(--font-sans); font-size: var(--fs-drobny); font-weight: 600; color: var(--ink-2); }
+  .platno { padding: 0; list-style: none; font-family: var(--font-sans); font-size: var(--fs-ovladani); }
+  .platno li { margin: 0; }
+  .platno a { display: inline-block; padding: 10px 0; font-weight: 600; }
+  .platno span { display: block; margin-top: -8px; color: var(--ink-2); font-size: var(--fs-drobny); }
+  .citliva { margin: var(--s-7) 0; padding: var(--s-5); background: var(--listek); border-top: 6px solid var(--cervena-tuzka); }
+  .citliva h2 { margin: 0 0 var(--s-3); }
+  .rvp { margin: var(--s-7) 0; }
+  .rvp p { margin: var(--s-3) 0; }
+  @media (max-width: 999px) { .kroky > li { grid-template-columns: 90px minmax(0, 1fr); } .vpravo { grid-column: 2; } }
+  @media (max-width: 599px) { .vpravo { grid-column: 1; } .kroky > li { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); } .kdy { display: flex; align-items: baseline; gap: 6px; } }
+  @media print {
+    :global(.hlavicka), :global(.drobecky), :global(.paticka), :global(nav.lista), :global(.preskocit), :global(.hodina-lista), .akce, .osa, .odkaz-trida { display: none !important; }
+    .plan { font-size: 10.5pt; }
+    .plan :is(p, li, dd, dt, blockquote p, .cil) { font-size: 10.5pt; line-height: 1.4; max-width: none; }
+    .kroky > li { grid-template-columns: 22mm 1fr 38mm; padding: 3mm 0; break-inside: avoid; }
+    .citliva { break-inside: avoid; }
+  }
+</style>

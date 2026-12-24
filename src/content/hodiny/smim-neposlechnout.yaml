@@ -1,0 +1,135 @@
+# Vzorová hodina 4 (větev vzorove-hodiny). Hus a Kostnice podle cesty 11; poslední krok prvku Kdo ještě stojí? vychází
+# z Husova prohlášení z 1. 7. 1415 (hus-pred-celym-svetem: odvolá každý omyl). Jídelna je vymyšlená pro hodinu.
+cislo: 4
+nazev: Smím neposlechnout?
+perex: >-
+  Všichni stojí a po každé větě si sedne ten, kdo by už podepsal, že lhal. Pak přijde na řadu Jan Hus v Kostnici
+  a otázka, co dělat, když se může mýlit i svědomí.
+obdobi: 3
+stitek: 4. ročník, středověk
+zarazeni: 4. ročník, Středověká filozofie. Jde i k etice, dějepisu a k tématu občan a stát.
+vychazi: { odkaz: "/cesta/smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi/", text: "Cesta Smím neposlechnout, když mi to zakazuje svědomí?" }
+cil: Vysvětlíš, kdy bys neposlechl, co by tě to smělo stát a co by tě naopak přesvědčilo, že se mýlíš.
+odnesou:
+  - Ustoupit tlaku a ustoupit důvodu není totéž.
+  - Hus byl ochotný odvolat, kdyby mu ukázali omyl. Křivě se přiznat nechtěl.
+  - Svědomí se může mýlit, a proto se má umět ptát.
+rvp: [3, 5, 6]
+kompetence: [občanská, sociální a personální, komunikativní]
+priprava:
+  - Zkontroluj, že se dá u lavic bezpečně stát. Kdo stát nemůže nebo nechce, drží zvednutou tužku.
+  - Projdi si druhý krok cesty, ať umíš Husův příběh vyprávět zpaměti.
+kroky:
+  - nazev: Kdo ještě stojí?
+    minut: 10
+    forma: trida
+    zastaveni: [{ id: "b:neposlechnout-stoj" }]
+    ucitel: >-
+      Přečti situaci a nech všechny vstát. Po každé větě si sedne ten, kdo by teď podepsal. Zapiš, kolik jich ještě stojí,
+      a hned pokračuj. Důvody si nechte na konec.
+
+
+      Poslední věta je jiná než ostatní. Neříkej to předem. Zeptej se až potom, proč si při ní sedli i ti nejvytrvalejší.
+    rekni: Na konci budeš umět říct, kdy bys neposlechl a co by tě přesvědčilo, že se mýlíš.
+    cekej: >-
+      Kdo si sedne hned, nebývá zbabělý. Může myslet na rodinu nebo mu na článku nezáleží. Řekni to dřív, než to řekne třída.
+  - nazev: Kostnice 1415
+    minut: 10
+    forma: vyklad
+    zastaveni: [{ id: "b:neposlechnout-vyklad" }]
+    ucitel: >-
+      Vyprávěj podle bodů. Před posledním se zeptej, jestli by na Husově místě někdo podepsal.
+      Pak se vraťte ke stání: která z vět o jídelně byla jako Husova podmínka?
+  - nazev: Dorty po datu
+    minut: 10
+    forma: dvojice
+    zastaveni: [{ id: "b:cesta11-brigada", podoba: moznosti }]
+    ucitel: >-
+      Přečti situaci z brigády: vedoucí chce, abys na dortech přelepil datum. Jeden z dvojice hraje vedoucího a hledá
+      nejsilnější důvod, druhý se ptá. Po třech minutách si role prohodí.
+
+
+      Pak dvojice řeknou otázku, po které už nebylo o čem pochybovat.
+    cekej: >-
+      Oblíbené je „přelepím, ale nenabídnu“. Zeptej se, komu ta cesta napůl pomůže.
+  - nazev: Může se svědomí mýlit?
+    minut: 10
+    forma: trida
+    zastaveni: [{ id: "b:cesta11-spor", podoba: otevrena }]
+    ucitel: >-
+      Řekni oba názory větou. Abelárd: vinu má jen ten, kdo jde proti svému svědomí. Tomáš: svědomí se musí ptát,
+      kdo neví, co vědět má, za svůj omyl odpovídá.
+
+
+      Dvojice mají tři minuty na příklad, na kterém se ti dva rozejdou. Potom ho rozeberte společně.
+    rekni: Co když si je někdo úplně jistý, a přitom ubližuje?
+  - nazev: Lístek na odchod
+    minut: 5
+    forma: sam
+    zastaveni: [{ id: "b:neposlechnout-listek" }]
+    ucitel: >-
+      Každý dopíše obě věty. Druhá je důležitější: ukazuje, že student rozlišuje svědomí a tvrdohlavost.
+prvky:
+  - druh: vyklad
+    id: neposlechnout-vyklad
+    nazev: Jan Hus
+    otazka: Proč Hus nepodepsal?
+    body:
+      - text: Přijel sám.
+        ucitel: Listopad 1414. Král Zikmund mu slíbil bezpečnou cestu tam i zpátky. Ještě týž měsíc ho zatkli.
+      - text: Koncil chce podpis.
+        ucitel: Církev má tehdy tři papeže a koncil ji chce sjednotit. Husovo učení považuje za nebezpečné, Hus ho má odvolat.
+      - text: Některé věty nikdy neřekl.
+        ucitel: Kdyby je odvolal, přiznal by, že je učil. Křivě se přiznat nechtěl.
+      - text: Odvolám každý omyl. Ukažte mi ho.
+        ucitel: Pět dní před smrtí napsal, že by před celým světem rád odvolal každou nepravdu. Upálili ho v červenci 1415.
+  - druh: stoj
+    id: neposlechnout-stoj
+    nazev: Kdo ještě stojí?
+    otazka: Podepíšeš, že sis to vymyslel?
+    situace: >-
+      Do školního časopisu jsi napsal, že jídelna vyhazuje dobré jídlo. Viděl jsi to. Teď máš podepsat větu:
+      „Vymyslel jsem si to.“
+    kroky:
+      - { id: prosba, text: Slušně tě o to poprosili. Nic ti nehrozí. }
+      - { id: rubrika, text: "Když nepodepíšeš, přijdeš o svou rubriku." }
+      - { id: vylet, text: "Když nepodepíšeš, nepojedeš na výlet." }
+      - { id: kamarad, text: "Když nepodepíšeš, nepojede ani kamarád, který s tím nemá nic společného." }
+      - { id: tajne, text: "Slíbí ti, že se o podpisu nikdo nedozví." }
+      - { id: omyl, text: "Ukážou ti, že ses spletl: to jídlo bylo zkažené." }
+    zaver: Poslední věta nebyla hrozba, ale důvod. Je podpis po ní totéž co podpis po výletu?
+  - druh: listek
+    id: neposlechnout-listek
+    nazev: Než odejdeš
+    otazka: Kdy bys neposlechl?
+    minut: 4
+    vety:
+      - Neposlechl bych, kdyby po mně někdo chtěl…
+      - Že se mýlím, by mě přesvědčilo…
+list:
+  - nazev: Otázka, po které bylo jasno
+    pokyn: Dorty po datu. Co ses zeptal a co ti vedoucí odpověděl?
+    radku: 4
+  - nazev: Příklad, na kterém se rozejdou
+    pokyn: Abelárd by řekl, že ten člověk vinu nemá. Tomáš by řekl, že se měl zeptat.
+    radku: 5
+nestihas: >-
+  Spor Abelárda s Tomášem může počkat na příští hodinu.
+dveHodiny: >-
+  Druhou hodinu dej Porotě z cesty. Polovina třídy sepíše žalobu koncilu, polovina Husovu obhajobu, každá tři nejsilnější důvody.
+  Hlasujte před přednesem a po něm.
+bezTechniky: >-
+  Věty na stání přečti z papíru a počty piš na tabuli pod sebe. Husa vyprávěj, brigádu přečti.
+hodnoceni: >-
+  Nehodnotí se, kdo vydržel stát. Všímej si, jestli student rozliší důvod od nátlaku a umí říct, co by ho opravilo.
+citliva:
+  - Někdo zažil tlak doma, v partě nebo na úřadech. Nenuť nikoho vysvětlovat, proč si sedl.
+  - Hus je pro někoho součást víry, pro někoho dějepis. Koncil nelíč jako bandu zlých, i on chránil, čemu věřil.
+  - Neposlušnost není odvaha sama o sobě. Připomeň, že se dá také zeptat, odmítnout potichu nebo říct si o pomoc.
+otazky:
+  - Podepsal by Hus, kdyby šlo o život někoho jiného?
+  - Čím se liší Hus od Sókrata, který neutekl z vězení?
+  - Kdy je poslušnost ctnost?
+doma:
+  text: Přečti si, co Hus psal z vězení, a rozhodni, který dopis je opravdu jeho.
+  zastaveni: ["k:smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi/6", "k:smim-neposlechnout-kdyz-mi-to-zakazuje-svedomi/2"]

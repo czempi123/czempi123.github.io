@@ -1,0 +1,179 @@
+# Vzorová hodina 1 (větev vzorove-hodiny). Příběh věštby je z cesty 1 (Platón, Obrana Sókrata); zpráva o koncertu,
+# stopy i kapela jsou vymyšlené pro hodinu.
+cislo: 1
+nazev: Kdy mám dobrý důvod věřit?
+perex: >-
+  Po síti běží zpráva o koncertu zadarmo a chce tvoje telefonní číslo. Třída ji prověří tak, jak Sókratés prověřoval
+  delfskou věštbu: hledá, co by ji vyvrátilo.
+obdobi: 1
+stitek: 3. ročník, úvod do filozofie
+zarazeni: 3. ročník, Úvod do filozofie. Jde i do mediální výchovy.
+vychazi: { odkaz: "/cesta/kdy-mam-dobry-duvod-verit/", text: "Cesta Kdy mám dobrý důvod věřit?" }
+cil: Napíšeš vlastní pravidlo, podle kterého poznáš dobrý důvod něčemu věřit, a zkusíš na něm najít chybu.
+odnesou:
+  - Kdo chce tvrzení poctivě prověřit, hledá hlavně to, co by ho vyvrátilo.
+  - Tisíc sdílení může mít jediný zdroj.
+  - Říct „ještě nevím“ je poctivá odpověď, když vím, co mi chybí.
+rvp: [1, 3]
+kompetence: [k učení, k řešení problémů, komunikativní, digitální]
+priprava:
+  - Vyzkoušej si promítání a projdi prvky pro třídu, ať víš, co se pod kterou stopou skrývá.
+  - Vytiskni pracovní list pro každého. Stačí i sešit.
+kroky:
+  - nazev: První hlas
+    minut: 4
+    forma: trida
+    zastaveni: [{ id: "b:koncert-hlas-pred" }]
+    ucitel: >-
+      Promítni zprávu a přečti ji nahlas. Každý si nejdřív potichu rozhodne, pak hlasujte zvednutím ruky a zapiš počty.
+      Nic zatím nehodnoť a neptej se na důvody.
+    rekni: Na konci hodiny budeš mít vlastní pravidlo, podle kterého poznáš, kdy se dá něčemu věřit.
+  - nazev: Jak bys to zjistil?
+    minut: 3
+    forma: dvojice
+    zastaveni: [{ id: "b:cesta1-jak-zjistit", podoba: otevrena }]
+    ucitel: >-
+      Řekni jen zadání: věštírna o Sókratovi tvrdí, že nikdo není moudřejší, a on tomu nevěří. Dvojice mají minutu,
+      pak posbírej nápady na tabuli.
+    cekej: >-
+      Často padne „zeptal bych se znovu“. Zeptej se, co by druhá odpověď ze stejného zdroje dokázala.
+  - nazev: Co udělal Sókratés
+    minut: 8
+    forma: vyklad
+    zastaveni: [{ id: "b:koncert-vyklad" }]
+    ucitel: Vyprávěj a body odkrývej postupně. Vrať se k nápadům na tabuli a ukaž, který byl Sókratovu nejblíž.
+  - nazev: Stopy
+    minut: 12
+    forma: skupina
+    zastaveni: [{ id: "b:koncert-stopy" }]
+    ucitel: >-
+      Rozděl třídu do skupin po čtyřech. Každá vybere tři stopy, které by zprávu mohly vyvrátit, a připraví si proč.
+
+
+      Po čtyřech minutách skupiny navrhují a třída se shodne na třech stopách. Teprve ty otevři. U každé se zeptej,
+      co by dokázala, kdyby dopadla opačně.
+    cekej: >-
+      Skupiny sahají po počtu sdílení. Otevři ho klidně jako první: ukáže, že velké číslo mohlo vzniknout z jednoho místa.
+  - nazev: Druhý hlas
+    minut: 5
+    forma: trida
+    zastaveni: [{ id: "b:koncert-hlas-po" }]
+    ucitel: >-
+      Hlasujte znovu o stejné otázce a pak ukaž první hlas. Dej slovo dvěma lidem, kteří hlas změnili,
+      a jednomu, kdo ho nezměnil.
+    rekni: Která stopa s tebou pohnula nejvíc? A co by ti muselo přijít, abys zprávě uvěřil?
+  - nazev: Moje pravidlo
+    minut: 8
+    forma: dvojice
+    zastaveni: [{ id: "b:cesta1-moje-pravidlo" }]
+    ucitel: >-
+      Tři minuty píše každý sám jednu větu. Pak si dvojice listy vymění a hledají případ, ve kterém by pravidlo
+      toho druhého selhalo. Nakonec každý své pravidlo opraví.
+    cekej: >-
+      Pravidlo „věřím jen tomu, co vidím“ padne rychle. Zeptej se, jak pak víš, kdy ses narodil.
+  - nazev: Lístek na odchod
+    minut: 5
+    forma: sam
+    zastaveni: [{ id: "b:koncert-listek" }]
+    ucitel: >-
+      Každý dopíše dvě věty a lístek odevzdá u dveří bez podpisu. Dva nebo tři přečti na začátku příští hodiny.
+prvky:
+  - druh: vyklad
+    id: koncert-vyklad
+    nazev: Sókratés a věštba
+    otazka: Jak prověřit věštírnu?
+    body:
+      - text: Nikdo není moudřejší.
+        ucitel: To řekla věštírna v Delfách Sókratovu příteli. Sókratés o sobě ví, že moudrý není. Bůh ale přece nelže.
+      - text: Hledá, kdo by věštbu vyvrátil.
+        ucitel: Neptá se lidí, kteří mu dají za pravdu. Tisíc souhlasů věštbu nedokáže, jediný moudřejší člověk ji vyvrátí.
+      - text: Politik, básník, řemeslník.
+        ucitel: Politik jen věří, že ví. Básníci neumějí své verše vysvětlit. Řemeslníci umějí řemeslo, a proto si věří ve všem.
+      - text: Vím, co nevím.
+        ucitel: Nikoho moudřejšího nenašel a teprve teď rozumí, co věštba myslela. Zdůrazni, že k tomu došel prověřováním.
+  - druh: hlasovani
+    id: koncert-hlas-pred
+    nazev: Koncert zadarmo
+    situace: >-
+      Ráno ti přijde zpráva: „Tajný koncert! Dnes v 18:00 na náměstí. Dovnitř jen první stovka.
+      Zadej svoje číslo a pošli to třem lidem.“ Kapelu máš rád.
+    otazka: Zadáš svoje číslo?
+    moznosti:
+      - { id: ano, text: Zadám }
+      - { id: ne, text: Nezadám }
+      - { id: nevim, text: Ještě nevím }
+  - druh: stopy
+    id: koncert-stopy
+    nazev: Tři stopy z pěti
+    otazka: Které stopy by zprávu mohly vyvrátit?
+    zprava: "Tajný koncert! Dnes v 18:00 na náměstí. Dovnitř jen první stovka. Zadej svoje číslo a pošli to třem lidem."
+    kolik: 3
+    stopy:
+      - id: sdileni
+        otazka: Kolik lidí zprávu sdílí?
+        odpoved: Přes noc 240. Všechna sdílení vedou k jednomu příspěvku.
+        vyznam: Je to jeden hlas, který se 240krát opakuje. Kdyby jich bylo tisíc, nic by to nezměnilo.
+      - id: prvni
+        otazka: Kdo ji napsal první?
+        odpoved: Profil založený před třemi dny. Nic jiného na něm není.
+        vyznam: Nevíš, kdo mluví, a nemáš podle čeho soudit, jestli se na něj dá spolehnout. Nepravdu to samo nedokazuje.
+      - id: kapela
+        otazka: Co má dnes v programu kapela?
+        odpoved: V 19:00 hraje v jiném městě. Vyprodáno.
+        vyznam: Tohle je Sókratův protipříklad. Dvě věci najednou platit nemůžou a stačí jediný takový nález.
+      - id: mesto
+        otazka: Co ví o koncertu radnice?
+        odpoved: Nic. Náměstí je na dnešek zadané trhům.
+        vyznam: Radnice s kapelou ani s profilem nemá nic společného. Nezávislý zdroj váží víc než další sdílení.
+      - id: kamaradka
+        otazka: Přihlásil se už někdo, koho znáš?
+        odpoved: Kamarádka. Přišla jí zpráva, ať pošle ještě kód z SMS.
+        vyznam: Kamarádka nelže, jen uvěřila dřív než ty. Její důvěra zprávu nepotvrzuje a další žádost o kód je varování.
+    zaver: Otevřít šlo jen tři. Kterou stopu bys chtěl příště vidět jako první, a proč?
+  - druh: hlasovani
+    id: koncert-hlas-po
+    nazev: Koncert zadarmo podruhé
+    otazka: Zadáš svoje číslo teď?
+    predtim: koncert-hlas-pred
+    moznosti:
+      - { id: ano, text: Zadám }
+      - { id: ne, text: Nezadám }
+      - { id: nevim, text: Ještě nevím }
+  - druh: listek
+    id: koncert-listek
+    nazev: Než odejdeš
+    otazka: Co si odnášíš?
+    minut: 4
+    vety:
+      - Příště, než něčemu uvěřím, zkusím…
+      - Pořád nevím, …
+list:
+  - nazev: Tři stopy, které chci otevřít
+    pokyn: U každé napiš, co by musela ukázat, abys zprávě přestal věřit.
+    radku: 6
+  - nazev: Moje pravidlo
+    pokyn: Mám dobrý důvod něčemu věřit, když…
+    radku: 3
+  - nazev: Případ, ve kterém by pravidlo selhalo
+    pokyn: Píše soused. Potom své pravidlo oprav.
+    radku: 3
+nestihas: >-
+  Z výkladu nech jen druhý bod a přejdi rovnou ke stopám. Pravidlo ať každý napíše doma,
+  hledání protipříkladu bude dobrý začátek příští hodiny.
+dveHodiny: >-
+  Druhou hodinu začni protipříklady k pravidlům. Pak projděte kroky 4 až 6 cesty: Prótagorás tvrdí,
+  že co se komu jeví, je pro něj pravda. Šaty, které každý vidí jinak, jsou na to dobrý pokus.
+bezTechniky: >-
+  Zprávu napiš na tabuli a stopy si vytiskni jako karty. Hlasy počítej čárkami, první a druhý sloupec vedle sebe.
+hodnoceni: >-
+  Nehodnotí se, jestli zprávě někdo uvěřil. Všímej si, jestli student umí říct, co by jeho názor změnilo.
+citliva:
+  - Někdo ve třídě mohl podobné zprávě opravdu naletět. Neptej se komu a nedělej z toho hloupost.
+  - Drž se vymyšleného příkladu. Skutečné politické nebo zdravotní zprávy snadno otočí hodinu ve spor o názory.
+otazky:
+  - Kdy je v pořádku věřit někomu jen proto, že je to odborník?
+  - Čemu věříš, i když sis to nikdy neprověřil? Vadí to?
+  - Kolik lidí by muselo něco tvrdit, aby to byl dobrý důvod?
+doma:
+  text: Projdi krok o šatech, které každý vidí jinak. Pak se podívej, jestli tvoje pravidlo obstojí i tam.
+  zastaveni: ["k:kdy-mam-dobry-duvod-verit/6"]

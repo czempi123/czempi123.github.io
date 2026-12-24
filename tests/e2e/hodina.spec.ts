@@ -251,10 +251,12 @@ test('Moje hodiny v deníku: bez hodin nic, s hodinami upravit, odkaz a smazat s
 test('vstup v patičce, hlavní navigace beze změny, stránka mimo hledání', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const vstup = page.locator('footer').getByRole('link', { name: 'Pro učitele: připravit hodinu' });
-  await expect(vstup).toHaveAttribute('href', '/hodina/nova/');
+  const vstup = page.locator('footer').getByRole('link', { name: 'Pro učitele: vzorové hodiny' });
+  await expect(vstup).toHaveAttribute('href', '/hodina/vzory/');
   await expect(page.getByRole('navigation', { name: 'Hlavní navigace' }).first().getByRole('link')).toHaveText(['Domů', 'Mapa a čas', 'Otázky', 'Lidé a směry']);
   await vstup.click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vzorové hodiny');
+  await page.getByRole('link', { name: 'Složit hodinu po svém' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Připravit hodinu');
   await expect(page.locator('[data-pagefind-body]')).toHaveCount(0);
 });
