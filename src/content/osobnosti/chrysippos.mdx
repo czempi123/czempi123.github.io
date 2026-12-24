@@ -1,0 +1,169 @@
+---
+osoba: chrysippos
+nadtitulek: Třetí hlava stoické školy · Chrýsippův profil
+titulek: Chrýsippos
+pointa: Běžec, který si důkazy hledal sám.
+citat: off-iii-42-chrysippos
+kapitoly:
+  - cislo: "01"
+    kotva: zavod
+    nazev: Závod
+    stav: hotovo
+  - cislo: "02"
+    kotva: strceni
+    nazev: Strčení
+    stav: hotovo
+  - cislo: "03"
+    kotva: pes-na-rozcesti
+    nazev: Pes na rozcestí
+    stav: hotovo
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { KdoZilDriv, Odkryj, Strana, Strany, Valec, Volba } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+Než začal Chrýsippos s filozofií, trénoval prý běh na dlouhou trať. Pak vyměnil dráhu za psaní a napsal přes sedm set knih. Na závod ale nezapomněl. Jak daleko smíš zajít, když chceš vyhrát?
+
+</div>
+
+<div class="ctenarsky"><Citat id="off-iii-42-chrysippos" velky /></div>
+
+<div class="uvod ctenarsky">
+
+Na dráze je to jasné: tam poznáš loket od běhu. O přijímačky, o místo v týmu nebo o něčí pozornost se ale běží bez rozhodčího. Chrýsippos zkoumal, co z toho, co se stane, je opravdu tvoje. Zkoušel to na běžci, na kusu dřeva a na psovi.
+
+</div>
+
+<Kapitola cislo="01" kotva="zavod" nazev="Závod">
+  <Fragment slot="titulek">Kde končí běh <em>a začíná podrážení?</em></Fragment>
+
+Nejdřív závod, ve kterém nikdo do nikoho nestrčí.
+
+<Volba id="chrysippos-termin" />
+
+O skoro stejné věci se později pohádali dva stoikové, učitel a jeho žák. Na ostrově Rhodos je hlad. Připluje obchodník s obilím a jako jediný ví, že za ním plují další plné lodě. Má to lidem říct, než mu zaplatí?
+
+<Strany blok="chrysippos-termin" cekani="Nejdřív si nahoře vyber. Pak se tu ukáže, který z těch dvou by stál za tebou.">
+
+<Strana odpoved="A" osoby="cicero">
+
+Za tebou by stál žák. Kdo prodává, má podle něj kupujícímu říct všechno, co sám ví. Cicero, který ten spor zapsal, mu dal za pravdu: nejde o to, že mlčíš, ale že chceš druhého nechat v nevědomosti, abys na tom vydělal.
+
+</Strana>
+
+<Strana odpoved="B C">
+
+Za tebou by stál učitel. Lhát se podle něj nesmí a na vadu zboží, kterou žádá zákon, se upozornit musí. Říkat všechno, co víš, ale nemusíš: mlčet není totéž co zatajovat. Kdyby bylo, nedalo by se podle něj vůbec nic prodat.
+
+</Strana>
+
+</Strany>
+
+*Vrať se k větě o závodě. Je mlčení o termínu ještě běh, nebo už podražená noha?*
+</Kapitola>
+
+<Kapitola cislo="02" kotva="strceni" nazev="Strčení">
+  <Fragment slot="titulek">„On si začal.“ <em>A co ty?</em></Fragment>
+
+Chrýsippos tvrdil, že všechno má svou příčinu a nic se neděje jen tak. Toho se chytili ti, kdo něco provedli: mohl za to osud, já ne. Chrýsippos jim odpověděl pokusem, který si můžeš udělat na stole.
+
+<Valec id="valec" />
+
+Jestli do tebe někdo nestrčil slovem, ale opravdu ti ublížil, o tobě tenhle pokus není. Za to, co udělal, může on.
+
+Jak svou odpověď Chrýsippos řekl sám a kdo mu odporoval, najdeš u otázky [Jsem svobodný?](/otazka/jsem-svobodny/)
+
+*Na čí „strčení“ odpovídáš pokaždé stejně?*
+</Kapitola>
+
+<Kapitola cislo="03" kotva="pes-na-rozcesti" nazev="Pes na rozcestí">
+  <Fragment slot="titulek">Umí pes <em>logiku?</em></Fragment>
+
+Pes běží po stopě a doběhne na místo, kde se cesta dělí na tři. Očichá první, nic. Očichá druhou, nic. Co udělá teď?
+
+<Odkryj
+  id="chrysippos-klice"
+  otazka="Klíče jsou v batohu, v bundě, nebo doma na stole. V batohu nejsou a v bundě taky ne. Co z toho plyne? A co by ti závěr mohlo zkazit?"
+  tlacitko="Porovnat se psem"
+  filozof="chrysippos"
+  modelove={[
+    { text: 'Jsou na stole. Jinde být nemůžou.', komentar: 'Závěr plyne přesně z toho, co víš, a nemusíš už nic hledat. Jak sis ale jistý, že ta místa byla jen tři?' },
+    { text: 'Asi na stole, ale radši se ještě podívám.', komentar: 'Kontrola nikdy neuškodí. Kdyby ty tři možnosti byly opravdu všechny, co by ti pohled na stůl řekl nového?' },
+    { text: 'Můžou být i ve škole, na to jsem zapomněl.', komentar: 'Našel jsi slabé místo: seznam nebyl celý. Podle čeho poznáš, že už celý je?' },
+  ]}
+  sebekontrola={[
+    'Řekl jsem, co plyne, i co by to mohlo zkazit.',
+    'Vím, která část je jistá a která je můj odhad.',
+  ]}
+>
+
+Pes se po třetí cestě rozběhne a už ani nečichá. Chrýsippos z toho usoudil, že si v duchu musel říct tohle:
+
+<Citat id="sextos-ph-i-69-pes" />
+
+Bylo to pro něj víc než historka o psovi. Kdo zná všechny možnosti a dokáže vyloučit všechny kromě jedné, nemusí tu poslední ověřovat. Tak hledá závadu opravář i vinu detektiv.
+
+Psovi to vyšlo, protože cesty byly opravdu tři. Kdyby zvíře odbočilo do křoví, byl by jeho důkaz stejně pěkný a běžel by špatně.
+
+</Odkryj>
+
+*Kdy jsi naposledy řekl „jinak to být nemůže“? Kolik možností jsi měl na seznamu?*
+</Kapitola>
+
+<div class="ctenarsky"><KdoZilDriv a="chrysippos" b="karneades" druh="poradi" /></div>
+
+<DobaALide osoba={props.osoba}>
+
+Narodil se v Solech, řeckém městě v dnešním Turecku. V Athénách se učil u Kleantha a po něm vedl školu ve sloupoví. Stará žena, která u něj sedávala, tvrdila, že napíše pět set řádků denně. Z těch sedmi set knih nezbyla celá ani jedna, jen věty, které z nich opsali jiní.
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Logika">
+    <Fragment slot="titulek">Závěr si můžeš půjčit, <em>důkaz ne.</em></Fragment>
+
+Chrýsippos prý učiteli Kleanthovi říkal, že mu stačí slyšet poučky. Důkazy si k nim najde sám.
+
+Zní to drze. Zkus to ale s větou, kterou znáš od rodičů nebo od učitelky a věříš jí. Proč platí? Dokud to neumíš říct, je pořád jejich.
+
+*Kleanthés nebyl jen zdroj pouček. Když se s ním Chrýsippos pohádal, prý ho to vždycky mrzelo. Co se od učitele naučíš, i když si důkaz najdeš sám?*
+
+<MojeStanovisko client:visible id="chrysippos-dukaz" otazka="Které větě od dospělých věříš, i když bys neuměl říct proč? Zkus k ní najít důvod." odkaz="/osobnost/chrysippos/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Etika">
+    <Fragment slot="titulek">Když jdou všichni, <em>není to důvod.</em></Fragment>
+
+V Athénách tehdy jeden učitel táhl davy. Někdo Chrýsippovi vyčetl, že k němu nechodí jako ostatní. Odpověděl:
+
+<Citat id="dl-vii-182-chrysippos" />
+
+Neřekl tím, že se většina plete. Jen to, že počet lidí mu nic nevysvětlí.
+
+*Kdo jde proti všem ze zásady, řídí se davem taky, jen obráceně. Jak poznáš, že jsi šel opravdu za svým?*
+
+<MojeStanovisko client:visible id="chrysippos-dav" otazka="Co děláš hlavně proto, že to dělají ostatní? A dělal bys to i sám?" odkaz="/osobnost/chrysippos/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="chrysippos-strceni-a-odpoved" nazev="Strčení a odpověď" odkaz="/osobnost/chrysippos/#zkus-to-zit">
+
+Týden si večer napiš dva řádky o jedné chvíli, kdy tě něco naštvalo. Na první, co do tebe strčilo. Na druhý, co jsi udělal ty. Mezi ty dva řádky nepiš slovo „protože“. Když ti někdo ubližuje, druhý řádek nech prázdný a ten první řekni dospělému, kterému věříš. Který z těch řádků se píše hůř?
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/otazka/jsem-svobodny/', nadtitulek: 'Velká otázka 4', text: 'Jsem svobodný?' },
+  { href: '/osobnost/zenon-z-kitia/', nadtitulek: 'Osobnost', text: 'Zénón z Kitia: kupec, který se zaposlouchal' },
+  { href: '/osobnost/cicero/', nadtitulek: 'Osobnost', text: 'Cicero: kdo zapsal spor o obilí' },
+  { href: '/smer/stoicismus/', nadtitulek: 'Směr', text: 'Stoicismus' },
+]} />
