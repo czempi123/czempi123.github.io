@@ -1,0 +1,15 @@
+# Doplň citát · profil Cicerona, kapitola Váha důvodů (antika-dluh, P7b). O povaze bohů I, 10: kdo se ptá, co si o každé
+# věci myslí on sám, je podle Cicerona zvědavější, než je třeba. Stejný citát má klam v bloku klamy-slabe-video.
+druh: doplnit
+obdobi: 2
+scena: "Cicero jim svůj názor neřekl. Kdo ho chce vědět, je podle něj zvědavější, než je třeba. A vysvětlil, co má čtenář hledat místo toho:"
+otazka: "Které slovo z Ciceronovy věty vypadlo?"
+citat: cicero-nd-i-10
+slovo: autority
+zameny:
+  - slovo: většiny
+    vazba: "I to by dávalo smysl: kolik lidí něco tvrdí, není důvod. Čtenáři se ale neptali, co si myslí většina. Ptali se na jednoho slavného muže."
+  - slovo: citu
+    vazba: "Cit umí v rozpravě převážit taky. Čtenáři ale nechtěli být dojatí. Chtěli vědět, co si myslí Cicero, a pak si to myslet s ním."
+pointa: "Slavné jméno je autorita, ne důvod, a platilo to i pro jméno Cicero."
+zdroje: [cicero-nd-i-10]

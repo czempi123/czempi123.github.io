@@ -1,0 +1,39 @@
+# Příběh v obrazech (antika-dluh, K2) pro profil Zénóna z Kitia.
+# Podklad: docs/podklady/antika-dluh-2.md › a) › Příběhy 1, 2 a 4 (DL VII, 2–5). Nahlas četl knihkupec, ne Zénón.
+# Hrnec polévky vypráví profil Kratéta a Hipparchie, tady je jen odkaz. Zénónův citát o doplutí patří do textu stránky.
+druh: obrazy
+obdobi: 2
+nazev: Loď, která nedoplula
+otazka: "Jsi na jeho místě. Náklad je pryč, stojíš v cizím městě a nikoho tu neznáš. Co uděláš?"
+zdroje: [dl-vii-2, dl-vii-4]
+obrazy:
+  - scena: lod-s-purpurem
+    titulek: Náklad purpuru
+    popis: Obchodní loď s plachtou veze přes moře pytle s purpurem, na palubě stojí Zénón.
+    text: "Vypráví se, že Zénón vezl z Fénicie purpur, barvivo na šaty pro ty nejbohatší. Mířil do Peiraiea, přístavu Athén."
+  - scena: breh
+    titulek: Kousek od přístavu
+    popis: Zénón stojí na břehu. Ve vodě leží rozbitá loď a kolem ní se rozpíjí purpur.
+    text: "Loď ztroskotala. Zénón se dostal na břeh, purpur zůstal v moři. Do Athén došel pěšky a s prázdnýma rukama."
+  - scena: knihkupec
+    titulek: U knihkupce
+    popis: Knihkupec sedí před policí se svitky a čte nahlas, Zénón ho z lavice poslouchá.
+    text: "Posadil se ke knihkupci. Ten zrovna četl nahlas z knihy o Sókratovi a Zénónovi se to zalíbilo tak, že se zeptal, kde se takoví lidé dají najít."
+  - scena: krates-jde-kolem
+    titulek: Kratés jde kolem
+    popis: Knihkupec ukazuje na Kratéta, který prochází kolem s holí a mošnou. Zénón se za ním otáčí.
+    text: "Kolem právě šel Kratés, filozof s holí a mošnou. Knihkupec na něj ukázal: ať jde za ním. Zénón vstal a šel."
+    odkaz: { href: /osobnost/krates-a-hipparchia/, text: Co Kratés provedl Zénónovi s hrncem polévky }
+  - scena: sloupovi
+    titulek: Malované sloupoví
+    popis: Zénón mluví ve sloupoví s malovanou stěnou, kolem něj stojí a sedí posluchači.
+    text: "Učil se dlouho, prý dvacet let. Potom začal učit sám a chodil přitom sem a tam po malovaném sloupoví. Sloupoví se řecky řekne stoa, a jeho lidem se proto začalo říkat stoikové."
+pred: 4
+moznosti:
+  - text: Seženu peníze na novou loď
+    vazba: "Vracíš se k tomu, co umíš, a po takové ráně to dává pevnou půdu pod nohama. Jak poznáš, jestli tu cestu ještě chceš, nebo ti jen vadí, že skončila?"
+  - text: Pojedu domů
+    vazba: "Doma jsou lidé, kteří tě znají, a vrátit se není ostuda. Co by z cizího města stálo za to vzít s sebou, i když máš prázdné ruce?"
+  - text: Půjdu za tím, co mě zaujalo
+    vazba: "Necháváš otevřené, kam to povede, a přitom nemáš nic jistého. Co by ti pomohlo takovou nejistotu chvíli vydržet?"
+zaver: "Přijít o všechno, co vezl, dobré nebylo. Zénón ale ztratil náklad, ne o nikoho blízkého, a místo plánu mu zbyla otázka. Kdy tobě něco nevyšlo a ukázalo se kvůli tomu něco, co by ti jinak uteklo?"

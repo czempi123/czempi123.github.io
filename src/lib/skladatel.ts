@@ -116,6 +116,8 @@ const TYPY_BLOKU: Record<string, string> = {
   Uryvek: 'Úryvek s otázkou',
   Clanek: 'Článek',
   Dialog: 'Dialog',
+  PribehVObrazech: 'Příběh v obrazech',
+  ObhajOpak: 'Obhaj opak',
   Odkryj: 'Odkryj',
   NejdrivSam: 'Odkryj',
   Roztrid: 'Roztřiď',

@@ -1,5 +1,5 @@
 // Knihovna interaktivních bloků Atlasu myšlení. V MDX stačí jeden import:
-// import { Pribeh, Volba, Odkryj, Roztrid, ZmenJednuVec, Spor, KdoZilDriv, SlozArgument, SeradNaOse, KdoToRekl, TipniSi, KdeToBylo, DoplnCitat, Pary, PravyNeboPodvrzeny, NajdiSlabeMisto, KdoByToRekl, Jeskyne, JeskyneVen, Saty, StejnyVitr, DvePulky, KolikJeDost, ZdvojCtverec, KdeJeStred, Zrcadlo, Lod, TretiCara, PresypaciHodiny, Maska, Video, Uryvek, Clanek, Dialog, Retez, Britva, KoloStesteny, Porota, CestaKnihy, Minuta, StinPyramidy, DveKupySena, ZavodSZelvou, ZastavSip, StejnaPismena, Vahy, RozeberVuz } from '../../components/bloky';
+// import { Pribeh, Volba, Odkryj, Roztrid, ZmenJednuVec, Spor, KdoZilDriv, SlozArgument, SeradNaOse, KdoToRekl, TipniSi, KdeToBylo, DoplnCitat, Pary, PravyNeboPodvrzeny, NajdiSlabeMisto, KdoByToRekl, Jeskyne, JeskyneVen, Saty, StejnyVitr, DvePulky, KolikJeDost, ZdvojCtverec, KdeJeStred, Zrcadlo, Lod, TretiCara, PresypaciHodiny, Maska, Video, Uryvek, Clanek, Dialog, Retez, Britva, KoloStesteny, Porota, CestaKnihy, Minuta, StinPyramidy, DveKupySena, ZavodSZelvou, ZastavSip, StejnaPismena, Vahy, RozeberVuz, Valec, PribehVObrazech, ObhajOpak } from '../../components/bloky';
 // Návod a API: docs/design.md › Bloky a aktivity (podrobnosti bloků v docs/archiv/design-2026-11-15.md › Bloky).
 export { default as Pribeh } from './Pribeh.astro';
 export { default as Volba } from './Volba.astro';
@@ -40,6 +40,7 @@ export { default as ZastavSip } from './ZastavSip.astro';
 export { default as StejnaPismena } from './StejnaPismena.astro';
 export { default as Vahy } from './Vahy.astro';
 export { default as RozeberVuz } from './RozeberVuz.astro';
+export { default as Valec } from './Valec.astro';
 export { default as ZdvojCtverec } from './ZdvojCtverec.astro';
 export { default as KdeJeStred } from './KdeJeStred.astro';
 export { default as KoloStesteny } from './KoloStesteny.astro';
@@ -51,5 +52,7 @@ export { default as Maska } from './Maska.astro';
 export { default as Video } from './Video.astro';
 export { default as Retez } from './Retez.astro';
 export { default as Porota } from './Porota.astro';
+export { default as PribehVObrazech } from './PribehVObrazech.astro';
+export { default as ObhajOpak } from './ObhajOpak.astro';
 export { default as CestaKnihy } from './CestaKnihy.astro';
 export { default as Minuta } from './Minuta.astro';

@@ -1,0 +1,14 @@
+---
+// Příběh v obrazech (antika-dluh, K2): obrazy, kterými student listuje, a otázka mezi nimi. Obsah je v
+// src/content/bloky/<id>.yaml (druh: obrazy), scény kreslí ostrovy/ScenaObrazu.svelte.
+// Použití v MDX: <PribehVObrazech id="zenon-ztroskotani" />  (volitelně dal={{ href, text }})
+import Ostrov from '../ostrovy/PribehVObrazech.svelte';
+import { nactiBlok, odkazNaBlok, proOstrov, kamDal } from './_kontrola';
+import type { Dal } from '../ostrovy/bloky-typy';
+
+interface Props { id: string; dal?: Dal }
+const { id, dal } = Astro.props;
+const blok = await nactiBlok(id, 'obrazy', Astro.url.pathname);
+const dalsi = await kamDal(Astro.url.pathname, dal ?? blok.dal);
+---
+<Ostrov client:visible id={id} blok={proOstrov(blok)} odkaz={odkazNaBlok(Astro.url.pathname, id)} dal={dalsi} />

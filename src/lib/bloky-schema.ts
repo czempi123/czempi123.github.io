@@ -6,6 +6,7 @@ import { z } from 'astro/zod';
 import { ID_SKRYTY, ID_ZADNOU } from './argument-id';
 import { CitatPole } from './schema';
 import { ID_VIDEA } from './video';
+import { SCENY_OBRAZU } from './sceny-obrazu';
 
 const idVzor = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const Id = z.string().regex(idVzor, 'id: malá písmena bez diakritiky, číslice a pomlčky');
@@ -107,7 +108,7 @@ export const BlokZmena = z
           .strict(),
       )
       .min(1)
-      .max(3),
+      .max(4),
     /**
      * co udělal skutečný člověk (volitelné, ukáže se po prvním posunu nebo nezměně);
      * `nadpis` nahradí „Co udělal …“ tam, kde text říká, co by lidé nejspíš řekli k vymyšlenému případu
@@ -879,7 +880,75 @@ export const BlokPorota = z
     message: 'Zastánce v Porotě musí stát u jedné z možností (moznost = id možnosti).',
   });
 
-export const Blok = z.union([BlokVolba, BlokUryvek, BlokClanek, BlokDialog, BlokZmena, BlokSpor, BlokRoztrid, BlokArgument, BlokNavrat, BlokSerad, BlokKdoRekl, BlokTipni, BlokKde, BlokDoplnit, BlokPary, BlokPravy, BlokSlabe, BlokKdoBy, BlokVideo, BlokPorota, BlokCestaKnihy]);
+/**
+ * Příběh v obrazech (antika-dluh, K2): tři až šest obrazů, kterými student listuje, a před jedním z nich otázka, co by
+ * na místě hrdiny udělal. Dál se listuje až po odpovědi. Scény kreslí ScenaObrazu.svelte; nový příběh přidá svoje.
+ */
+export const BlokObrazy = z
+  .object({
+    druh: z.literal('obrazy'),
+    ...zaklad,
+    /** název příběhu nad obrazy; `otazka` je otázka na listu mezi nimi */
+    nazev: Text,
+    obrazy: z
+      .array(
+        z
+          .object({
+            /** kresba ze seznamu SCENY_OBRAZU (src/lib/sceny-obrazu.ts) */
+            scena: z.enum(SCENY_OBRAZU),
+            titulek: Text.max(40),
+            /** co je na kresbě, pro čtečku */
+            popis: Text,
+            text: Text,
+            /** odkaz jinam v atlasu pod textem obrazu */
+            odkaz: z.object({ href: z.string().startsWith('/'), text: Text }).strict().optional(),
+          })
+          .strict(),
+      )
+      .min(3)
+      .max(6),
+    /** před kterým obrazem (od 2) stojí otázka */
+    pred: z.number().int().min(2),
+    moznosti: z.array(z.object({ text: Text, vazba: Text }).strict()).min(2).max(4),
+    /** lístek po posledním obrazu */
+    zaver: Text,
+    /** `ukladat: false`: nic do deníku ani stavu bloku */
+    ukladat: z.boolean().default(true),
+  })
+  .strict()
+  .refine((b) => b.pred <= b.obrazy.length, { message: 'Otázka Příběhu v obrazech stojí před některým z obrazů (pred ≤ počet obrazů).' });
+
+/**
+ * Obhaj opak (antika-dluh, K2): student řekne svůj názor, dostane opačnou stranu, z pěti důvodů vybere dva nejsilnější
+ * a dozví se, co který umí a kde má slabinu. Jen pro otázky, kde mají obě strany slušné důvody: nikdy ne pro otázku,
+ * jestli má někdo menší cenu nebo si zaslouží ublížení.
+ */
+const StranaObhajoby = z
+  .object({
+    /** krátce, jak stojí na tlačítku: „Zakázat“ */
+    nazev: Text.max(40),
+    /** postoj jednou větou */
+    postoj: Text,
+    duvody: z.array(z.object({ text: Text, umi: Text, slabina: Text }).strict()).length(5),
+  })
+  .strict();
+
+export const BlokObhajoba = z
+  .object({
+    druh: z.literal('obhajoba'),
+    ...zaklad,
+    strany: z.array(StranaObhajoby).length(2),
+    /** věta nad důvody, když student dostane druhou stranu */
+    vyzva: Text,
+    /** zpětná vazba k odpovědi na otázku, jestli se názor pohnul */
+    moznostiPohybu: z.object({ stejne: Text, trochu: Text, jinak: Text }).strict(),
+    /** `ukladat: false`: nic do deníku ani stavu bloku */
+    ukladat: z.boolean().default(true),
+  })
+  .strict()
+  .refine((b) => b.strany[0]?.nazev !== b.strany[1]?.nazev, { message: 'Strany Obhaj opak se jmenují stejně.' });
+
+export const Blok = z.union([BlokVolba, BlokUryvek, BlokClanek, BlokDialog, BlokZmena, BlokSpor, BlokRoztrid, BlokArgument, BlokNavrat, BlokSerad, BlokKdoRekl, BlokTipni, BlokKde, BlokDoplnit, BlokPary, BlokPravy, BlokSlabe, BlokKdoBy, BlokVideo, BlokPorota, BlokCestaKnihy, BlokObrazy, BlokObhajoba]);
 
 export type TBlokVolba = z.infer<typeof BlokVolba>;
 export type TBlokZmena = z.infer<typeof BlokZmena>;
@@ -905,6 +974,8 @@ export type TBlokSlabe = z.infer<typeof BlokSlabe>;
 export type TBlokKdoBy = z.infer<typeof BlokKdoBy>;
 export type TBlokVideo = z.infer<typeof BlokVideo>;
 export type TBlokPorota = z.infer<typeof BlokPorota>;
+export type TBlokObrazy = z.infer<typeof BlokObrazy>;
+export type TBlokObhajoba = z.infer<typeof BlokObhajoba>;
 export type TBlokCestaKnihy = z.infer<typeof BlokCestaKnihy>;
 export type TZastavkaKnihy = z.infer<typeof ZastavkaKnihy>;
 export type TBlok = z.infer<typeof Blok>;

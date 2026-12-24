@@ -15,10 +15,15 @@
     /** id bloku cesty, k jehož odpovědím text oddílu patří */
     blok: string;
     popis: PopisStran;
+    /** Oddíl na stejné stránce jako blok: věta, která stojí místo něj, dokud student v bloku neodpoví. */
+    cekani?: string;
     children?: Snippet;
   }
-  let { blok, popis, children }: Props = $props();
+  let { blok, popis, cekani, children }: Props = $props();
   let obal = $state<HTMLElement>();
+  let ceka = $state(false);
+  /** Oddíl se objeví nad touhle větou bez přesunu fokusu; čtečka se to musí dozvědět. */
+  let oznameni = $state('');
 
   /** Přeskládá oddíl podle odpovědi v deníku; vrací, jestli se něco změnilo. */
   function preskladej(): boolean {
@@ -50,18 +55,55 @@
     return true;
   }
 
+  /** Vrátí oddíl do pořadí, jak ho napsal autor. */
+  function vratPuvodni(koren: HTMLElement, puvodni: HTMLElement[]): void {
+    koren.append(...puvodni);
+    for (const e of puvodni) e.classList.remove('strana--tvoje');
+    for (const e of [...koren.children]) if (!puvodni.includes(e as HTMLElement)) e.remove();
+    delete obal!.dataset.preskladano;
+  }
+
+  /** Oddíl hned pod blokem: přeskládá se pokaždé, když student odpověď zapíše, změní nebo smaže. */
+  function sledujBlok(): () => void {
+    const koren = obal!.querySelector<HTMLElement>(':scope > astro-slot') ?? obal!;
+    const puvodni = [...koren.children] as HTMLElement[];
+    let posledni: string | null = null;
+    let poprve = true;
+    const podleDeniku = () => {
+      const odpoved = odpovedStudenta(popis, stavBloku(blok));
+      if (odpoved !== posledni) {
+        vratPuvodni(koren, puvodni);
+        preskladej();
+        posledni = odpoved;
+        // Po načtení stránky mlčí: oddíl si student přečte v pořadí, ohlašuje se jen změna, kterou právě udělal.
+        if (!poprve) oznameni = odpoved === null ? '' : `Pod blokem se ukázalo: ${NA_TVE_STRANE}. ${obal!.querySelector('.strana--tvoje')?.textContent?.trim().split('. ')[0] ?? ''}.`;
+      }
+      poprve = false;
+      ceka = odpoved === null;
+    };
+    podleDeniku();
+    addEventListener('atlas-denik', podleDeniku);
+    return () => removeEventListener('atlas-denik', podleDeniku);
+  }
+
   onMount(() => {
-    preskladej();
+    const uklid = cekani ? sledujBlok() : undefined;
+    if (!cekani) preskladej();
     // Skript před vykreslením (Strany.astro) skryl cizí odpovědi atributem hidden; teď už stojí pod „Kdo hájil
     // jiné odpovědi“ (nebo se nic nepřeskládalo), takže se ukážou.
     if (obal?.hasAttribute('data-predem')) {
       for (const e of obal.querySelectorAll<HTMLElement>('[data-odpoved][hidden]')) e.hidden = false;
       delete obal.dataset.predem;
     }
+    return uklid;
   });
 </script>
 
-<div class="strany" data-strany={blok} bind:this={obal}>{@render children?.()}</div>
+<div class={['strany', ceka && 'strany--ceka']} data-strany={blok} bind:this={obal}>{@render children?.()}</div>
+{#if cekani}
+  <p class="strany__cekani">{ceka ? cekani : ''}</p>
+  <p class="vizualne-skryte" role="status">{oznameni}</p>
+{/if}
 
 <style>
   /* Odpověď studenta (K4b): linka v inkoustu období, nad ní štítek „Na tvé straně“ s tečkou jako rodina aktivit v rámu.
@@ -99,5 +141,10 @@
   .strany :global(.strany__jine > .strana) { padding-left: var(--s-4); border-left: 1.5px dashed var(--tuzka); }
   .strany :global(.strany__jine > .strana + .strana) { margin-top: var(--s-4); }
   .strany :global(.strany__jine > .strana > :last-child) { margin-bottom: 0; }
+  /* Oddíl na stránce bloku čeká na odpověď; věta místo něj je poznámka tužkou. V tisku je oddíl vždycky celý. */
+  @media screen { .strany--ceka { display: none; } }
+  .strany__cekani { margin: 0 0 var(--s-5); padding-left: var(--s-4); border-left: 1.5px dashed var(--tuzka); font-family: var(--font-sans); font-size: var(--fs-ovladani); color: var(--ink-2); }
+  .strany__cekani:empty { display: none; }
+  @media print { .strany__cekani { display: none; } }
   /* Bez přeskládání vypadá oddíl jako dřív: obaly odpovědí nemají vlastní okraje. */
 </style>

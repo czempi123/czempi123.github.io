@@ -14,7 +14,7 @@ export async function pramenyZTextu(body: string | undefined, navic: Partial<Pra
   const text = body ?? '';
   const citaty = [...(navic.citaty ?? []), ...[...text.matchAll(/<Citat id="([^"]+)"/g)].map((m) => m[1])];
   // Od kroku T větve herna-v1 i hry herny (Seřaď na ose, Kdo to řekl?, Páry…): jejich prameny jsou v YAML bloku.
-  const bloky = [...text.matchAll(/<(?:Volba|ZmenJednuVec|Spor|Roztrid|SlozArgument|SeradNaOse|KdoToRekl|TipniSi|KdeToBylo|DoplnCitat|Pary|PravyNeboPodvrzeny|NajdiSlabeMisto|KdoByToRekl|Video) id="([^"]+)"/g)].map((m) => m[1]);
+  const bloky = [...text.matchAll(/<(?:Volba|ZmenJednuVec|Spor|Roztrid|SlozArgument|SeradNaOse|KdoToRekl|TipniSi|KdeToBylo|DoplnCitat|Pary|PravyNeboPodvrzeny|NajdiSlabeMisto|KdoByToRekl|PribehVObrazech|ObhajOpak|Video) id="([^"]+)"/g)].map((m) => m[1]);
   const zaznamy = await Promise.all(bloky.map((id) => getEntry('bloky', id)));
   const zdrojeBloku = zaznamy.flatMap((b) => b?.data.zdroje ?? []);
   // Náhledy videa jsou vlastní snímky s licencí (zdroje.yaml › obrazky): patří do Pramenů jako obrazy příběhů.

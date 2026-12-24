@@ -160,9 +160,9 @@ test('dílna bloků: oddíl Kresby ukáže všech dvacet tři kreseb', async ({ 
   const oddil = page.locator('section[aria-labelledby="h-kresby"]');
   await expect(oddil.getByRole('heading', { name: 'Kresby s pohybem' })).toBeVisible();
   const kresby = oddil.locator('figure.kresba');
-  await expect(kresby).toHaveCount(23);
-  await expect(kresby.locator('.kresba__nazev')).toHaveText(['Dva pohledy do jeskyně', 'Cesta ven', 'Stejné šaty, jiné světlo', 'Stejný vítr', 'Roztrhni kartu', 'Kdy je dost?', 'Břitva', 'Zdvoj čtverec', 'Kde je střed?', 'Zrcadlo času', 'Loď po prknech', 'Třetí čára', 'Přesýpací hodiny', 'Strhni masku', 'Řetěz', 'Kolo Štěstěny', 'Stín pyramidy', 'Dvě kupy sena', 'Závod s želvou', 'Zastav šíp', 'Stejná písmena', 'Váhy', 'Rozeber vůz']);
+  await expect(kresby).toHaveCount(24);
+  await expect(kresby.locator('.kresba__nazev')).toHaveText(['Dva pohledy do jeskyně', 'Cesta ven', 'Stejné šaty, jiné světlo', 'Stejný vítr', 'Roztrhni kartu', 'Kdy je dost?', 'Břitva', 'Zdvoj čtverec', 'Kde je střed?', 'Zrcadlo času', 'Loď po prknech', 'Třetí čára', 'Přesýpací hodiny', 'Strhni masku', 'Řetěz', 'Kolo Štěstěny', 'Stín pyramidy', 'Dvě kupy sena', 'Závod s želvou', 'Zastav šíp', 'Stejná písmena', 'Váhy', 'Rozeber vůz', 'Válec']);
   // Břitva a Stejná písmena (visačky a písmena jsou tlačítka) a Stín pyramidy (dvě rozvržení scény) mají plátno z HTML, ostatní SVG.
-  await expect(kresby.locator('svg.kresba__platno')).toHaveCount(20);
+  await expect(kresby.locator('svg.kresba__platno')).toHaveCount(21);
   await expect(kresby.locator('div.kresba__platno')).toHaveCount(3);
 });

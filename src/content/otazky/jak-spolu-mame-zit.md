@@ -90,6 +90,7 @@ hlasy:
 kamDal:
   - { href: /smer/stoicismus/#spor, nadtitulek: Směr, text: Stoicismus }
   - { href: /smer/kynismus/, nadtitulek: Směr, text: Kynismus }
+  - { href: /osobnost/cicero/, nadtitulek: Profil, text: "Cicero: řečník, který chtěl slyšet i druhou stranu" }
   - { href: /osobnost/platon/#syrakusy, nadtitulek: Portrét Platóna, text: Třikrát do Syrákús }
 ---
 

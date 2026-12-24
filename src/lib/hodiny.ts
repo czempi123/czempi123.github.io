@@ -124,7 +124,7 @@ export interface StrankaKatalogu {
 // ─── Značky v MDX ─────────────────────────────────────────────────────────────
 
 /** Bloky, jejichž otázka je v YAML (src/content/bloky/<id>.yaml). */
-const BLOKY_Z_YAML = new Set(['Volba', 'Roztrid', 'ZmenJednuVec', 'Spor', 'SlozArgument', 'SeradNaOse', 'KdoToRekl', 'TipniSi', 'KdeToBylo', 'DoplnCitat', 'Pary', 'PravyNeboPodvrzeny', 'NajdiSlabeMisto', 'KdoByToRekl']);
+const BLOKY_Z_YAML = new Set(['Volba', 'Roztrid', 'ZmenJednuVec', 'Spor', 'SlozArgument', 'SeradNaOse', 'KdoToRekl', 'TipniSi', 'KdeToBylo', 'DoplnCitat', 'Pary', 'PravyNeboPodvrzeny', 'NajdiSlabeMisto', 'KdoByToRekl', 'PribehVObrazech', 'ObhajOpak']);
 /** Bloky, jejichž otázka je atributem v MDX. */
 const BLOKY_S_OTAZKOU = new Set(['Odkryj', 'NejdrivSam', 'ZaverCesty']);
 
@@ -321,8 +321,9 @@ export function katalogZastaveni(v: VstupKatalogu): Zastaveni[] {
       else if (z.jmeno === 'KamDal') rodic = idStranky;
       else {
         // Kdo žil dřív? stojí jako hra z dat za poslední kapitolou a před Dobou a lidmi, kde by roky druhé osoby
-        // prozradily odpověď (sokrates-opravy, bod 1): patří celé stránce, ne poslední kapitole.
-        if (z.jmeno === 'KdoZilDriv') rodic = idStranky;
+        // prozradily odpověď (sokrates-opravy, bod 1): patří celé stránce, ne poslední kapitole. Seřaď na ose v profilu
+        // Zénóna z Kitia stojí na stejném místě.
+        if (z.jmeno === 'KdoZilDriv' || z.jmeno === 'SeradNaOse') rodic = idStranky;
         const cast = castZeZnacky(z, stranka);
         if (cast) vse.push({ ...cast, adresa: adresa(stranka, cast.kotva), rodic, poradi: ++poradi, ...spolecne });
       }

@@ -776,7 +776,6 @@
   obdobi: 2
   hloubka: profil
   hlavni: true
-  medailonek: true
   smery: [stoicismus]
   otazky: [1]
   linie: [stoicismus]
@@ -790,7 +789,7 @@
     nazev: sloupoví
     proc: Učil v malovaném sloupoví, Stoa Poikilé; podle něj mají stoikové jméno.
     zdroj: britannica-zeno-citium
-  zdroje: [britannica-zeno-citium, iep-cynics, sep-stoicism]
+  zdroje: [britannica-zeno-citium, sep-stoicism, dl-vii-2, dl-vii-4, dl-vii-23, cicero-lucullus, iep-cynics]
 
 - id: chrysippos
   jmeno: Chrýsippos
@@ -799,7 +798,6 @@
   zemrel: { rok: -207, priblizne: true }
   obdobi: 2
   hloubka: profil
-  medailonek: true
   smery: [stoicismus]
   otazky: [4]
   linie: [stoicismus]
@@ -813,7 +811,7 @@
     nazev: válec
     proc: "Svobodu vysvětloval na válci: někdo ho postrčí, ale jak se kutálí, záleží na jeho tvaru."
     zdroj: cicero-de-fato
-  zdroje: [iep-chrysippus, sep-stoicism, cicero-de-fato, cicero-de-fato-perseus, gellius-vii-2]
+  zdroje: [iep-chrysippus, sep-stoicism, dl-vii-179, cicero-de-fato, cicero-de-fato-perseus, gellius-vii-2, cicero-de-officiis-iii, sextos-ph-i-69]
 
 - id: pyrrhon
   jmeno: Pyrrhón
@@ -905,10 +903,10 @@
   zemrel: { rok: -43 }
   obdobi: 2
   hloubka: profil
-  medailonek: true
   otazky: [8]
   linie: [spolecnost]
   mista:
+    - { misto: athenes, role: pobyt, zdroj: plutarchos-cicero }
     - { misto: rim, role: pusobeni, zdroj: iep-cicero }
   kdo: Římský řečník a politik, který byl roku 63 př. n. l. konzulem.
   proc: Řeckou filozofii převyprávěl latinsky a zpřístupnil ji Římanům.
@@ -917,7 +915,7 @@
     nazev: řečnická tribuna
     proc: Proslul jako řečník a politik; filozofii psal, když ho násilím vyřadili z politiky.
     zdroj: iep-cicero
-  zdroje: [iep-cicero]
+  zdroje: [iep-cicero, plutarchos-cicero, cicero-tusculanae-ii, cicero-de-re-publica-iii, cicero-ad-atticum-xii]
 
 - id: hypatia
   jmeno: Hypatia
