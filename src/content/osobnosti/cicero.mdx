@@ -1,0 +1,157 @@
+---
+osoba: cicero
+nadtitulek: Řečník a konzul · Ciceronův profil
+titulek: Cicero
+pointa: Řečník, který chtěl slyšet i druhou stranu.
+citat: tusc-ii-5-vyvratit
+kapitoly:
+  - cislo: "01"
+    kotva: cizi-rec
+    nazev: Cizí řeč
+    stav: hotovo
+  - cislo: "02"
+    kotva: vaha-duvodu
+    nazev: Váha důvodů
+    stav: hotovo
+  - cislo: "03"
+    kotva: bez-soudu
+    nazev: Bez soudu
+    stav: hotovo
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { DoplnCitat, KdoZilDriv, ObhajOpak, Odkryj } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+Na Rhodu přednáší mladý Říman řeč v cizím jazyce, řecky. Všichni chválí, jen učitel mlčí. Pak prý řekne, že je mu líto Řecka. Zbyla mu vzdělanost a krásná řeč, a teď si je Cicero odveze do Říma.
+
+Odvezl si ještě něco. Když po letech psal, jak on a jeho přátelé přemýšlejí, vešlo se mu to do jedné věty:
+
+</div>
+
+<div class="ctenarsky"><Citat id="tusc-ii-5-vyvratit" velky /></div>
+
+<div class="uvod ctenarsky">
+
+První půlku té věty umí každý dobrý řečník. Druhou málokdo. Jak se učí člověk, který umí vyhrát skoro každý spor, nechat se přesvědčit? A co se stane, když na to jednou nemá čas?
+
+</div>
+
+<Kapitola cislo="01" kotva="cizi-rec" nazev="Cizí řeč">
+  <Fragment slot="titulek">Umíš mluvit za názor, <em>který není tvůj?</em></Fragment>
+
+Teď se ušpiníš. Zkus si to na něčem, o čem máš jasno.
+
+<ObhajOpak id="cicero-telefony" />
+
+Proč do toho Phila vůbec nutili, když všichni věděli, že nespravedlnosti nevěří? Přítel mu to v knize vysvětlí:
+
+<Citat id="rep-iii-8-obe-strany" />
+
+U telefonů mají obě strany slušné důvody, a proto se to dá zkoušet. U otázky, jestli má někdo menší cenu než ostatní, druhá strana slušné důvody nemá. Tam nikomu advokáta dělat nemusíš, ani ze cviku.
+
+*Za který svůj názor bys nejmíň chtěl slyšet mluvit protistranu?*
+</Kapitola>
+
+<Kapitola cislo="02" kotva="vaha-duvodu" nazev="Váha důvodů">
+  <Fragment slot="titulek">Důležitější je, kdo to řekl, <em>nebo proč?</em></Fragment>
+
+Cicero napsal knihu o tom, jestli jsou bohové a co dělají. Slovo v ní dostanou tři lidé a každý tvrdí něco jiného. Čtenáři chtěli vědět, který názor je Ciceronův.
+
+<DoplnCitat id="cicero-doplnit-autorita" />
+
+Hned potom vypráví o Pýthagorových žácích. Když se jich někdo zeptal, proč něco platí, odpovídali prý, že to řekl on sám. Tím to pro ně skončilo.
+
+Dnes se místo toho říká „viděl jsem to v jednom videu“ nebo „říkal to někdo, kdo tomu rozumí“. Odborníkovi věřit můžeš, často je to rozumné. Jen u něj neskonči: [i on má nějaký důvod](/argumentacni-klamy/).
+
+*Komu věříš tak, že už se ho neptáš proč?*
+</Kapitola>
+
+<Kapitola cislo="03" kotva="bez-soudu" nazev="Bez soudu">
+  <Fragment slot="titulek">Co když druhá strana <em>nedostane slovo?</em></Fragment>
+
+Roku 63 př. n. l. byl Cicero konzulem, nejvyšším úředníkem Říma. Odhalil spiknutí, které chtělo město ovládnout. Několik spiklenců sedělo pod stráží. Jejich vůdce byl venku a sbíral vojsko.
+
+<Odkryj
+  id="cicero-spiklenci"
+  otazka="Rozhoduješ ty. Dáš zajatce hned popravit, aby bylo město v bezpečí, nebo je necháš hájit se před soudem? Čím to obhájíš těm, kdo by volili opačně?"
+  tlacitko="Porovnat s Ciceronem"
+  filozof="cicero"
+  modelove={[
+    { text: 'Popravit hned, ohrožují celé město.', komentar: 'Myslíš na ty, kdo by doplatili na čekání. Co když se za rok bude stejně spěchat s někým, kdo nic neudělal?' },
+    { text: 'Soud, i když je to nebezpečné.', komentar: 'Pravidlo držíš právě ve chvíli, kdy je to drahé. Co bys řekl lidem, kdyby zajatce jejich přátelé osvobodili?' },
+    { text: 'Nechat je pod stráží a počkat.', komentar: 'Získáváš čas a nic nejde vzít zpátky špatně. Podle čeho poznáš, že už se čekat nedá?' },
+  ]}
+  sebekontrola={[
+    'Řekl jsem, co moje volba stojí.',
+    'Odpověděl jsem i tomu, kdo by volil opačně.',
+  ]}
+>
+
+V senátu zazněly dva návrhy: držet zajatce ve vazbě, dokud vzpoura neskončí, nebo je popravit. Cicero prý mluvil kus pro jeden a kus pro druhý. Senátoři nakonec hlasovali pro smrt a on je dal popravit ještě týž den.
+
+Domů šel večer mezi jásajícími lidmi a na dveřích hořely pochodně. Za pět let musel kvůli těm popravám odejít do vyhnanství.
+
+Obě strany tedy vyslechl. Ti, o jejichž život šlo, ale před soudem promluvit nesměli.
+
+</Odkryj>
+
+*Kdy naposledy sis řekl „teď není čas je poslouchat“? Byla to pravda?*
+</Kapitola>
+
+<div class="ctenarsky"><KdoZilDriv a="cicero" b="epikuros" druh="vzdalenost" /></div>
+
+<DobaALide osoba={props.osoba}>
+
+Filozofii studoval v Athénách a na Rhodu. Roku 43 př. n. l. ho dal Marcus Antonius zabít za řeči, které proti němu pronesl. Octavianus, pozdější císař Augustus, tomu nezabránil. O mnoho let později prý přistihl vnuka s Ciceronovou knihou a chlapec ji honem schoval pod plášť. Augustus si ji vzal, dlouho v ní vestoje četl a vrátil mu ji. Byl to učený muž, řekl, a měl rád svou zem.
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Poznání">
+    <Fragment slot="titulek">Než se rozhodneš, <em>nech promluvit obě strany.</em></Fragment>
+
+Cicero se učil u Filóna z Platónovy Akademie. Mluvilo se tam o každé věci pro i proti. Dobré řečníky to vychovalo taky, ale Cicero v tom viděl víc: jistou pravdu možná nenajdeš, takhle ale zjistíš, co je jí nejblíž.
+
+Kamarádka ti vypráví, co jí kdo provedl, a ty už víš, na čí jsi straně. Slyšel jsi zatím jednu řeč ze dvou.
+
+*Kdo pořád poslouchá obě strany, může se tak vyhýbat tomu, aby si jednu vybral. Kdy je poslouchání u konce?*
+
+<MojeStanovisko client:visible id="cicero-obe-strany" otazka="Kdy ses nechal přesvědčit a neštvalo tě to? Co ten druhý udělal dobře?" odkaz="/osobnost/cicero/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Psaní">
+    <Fragment slot="titulek">Kniha, <em>kterou napsal sám sobě.</em></Fragment>
+
+Zemřela mu dcera Tullia. Cicero přečetl všechno, co kdo kdy napsal o zármutku, a nepomohlo to. Udělal tedy něco, co podle něj před ním nikdo nezkusil: napsal útěchu sám pro sebe. Pomohla mu? V dopise příteli Attikovi se nepřetvařoval:
+
+<Citat id="att-xii-14-bolest" />
+
+Psal dál, celé dny. Attikovi přiznal, že se tím nic nespraví. Jen ho to na chvíli pustí.
+
+*K čemu je psát, když to nic nevyřeší?*
+
+<MojeStanovisko client:visible id="cicero-psani-pro-sebe" otazka="Co ti pomáhá aspoň na chvíli, když je něco těžké a spravit se to nedá?" odkaz="/osobnost/cicero/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="cicero-druha-strana" nazev="Nejdřív jeho důvod" odkaz="/osobnost/cicero/#zkus-to-zit">
+
+Až se s někým příště neshodneš, řekni nejdřív jeho nejlepší důvod, a to tak, aby přikývl. Teprve potom řekni svůj. Zkus to za týden třikrát a pokaždé si poznamenej, jestli přikývl. Jedna výjimka: když někdo ubližuje tobě nebo někomu jinému, nehledej za něj důvody a řekni to dospělému, kterému věříš. Změnilo se, jak ty hádky končily?
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/pokus/karneadova-deska/', nadtitulek: 'Pokus', text: 'Karneadova deska: jeden den pro, druhý proti' },
+  { href: '/otazka/jak-spolu-mame-zit/', nadtitulek: 'Velká otázka 8', text: 'Jak spolu máme žít?' },
+  { href: '/argumentacni-klamy/', nadtitulek: 'Přehled', text: 'Argumentační klamy a manipulace' },
+  { href: '/osobnost/augustin/', nadtitulek: 'Portrét', text: 'Augustin: koho Cicero přivedl k filozofii' },
+]} />

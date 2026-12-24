@@ -742,7 +742,6 @@
   zemrel: { rok: -207, priblizne: true }
   obdobi: 2
   hloubka: profil
-  medailonek: true
   smery: [stoicismus]
   otazky: [4]
   linie: [stoicismus]
@@ -826,7 +825,6 @@
   zemrel: { rok: -43 }
   obdobi: 2
   hloubka: profil
-  medailonek: true
   otazky: [8]
   linie: [spolecnost]
   mista:
