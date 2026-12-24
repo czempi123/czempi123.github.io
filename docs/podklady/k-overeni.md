@@ -25,7 +25,7 @@ Odhady let pro Hérakleita, Parmenida, Démokrita, Zénóna z Eleje, Anaximena, 
 | ~~Epiktétos~~ | ~~roky v Římě a v Níkopoli~~ | **Vyřízeno 2. 10. 2026 (celek 3):** Gellius XV, 11 a Suetonius, Domitianus 10, 3 rok neuvádějí; Tacitus, Plinius a Dio spojují vykázání s procesy roku 93; SEP „Epictetus“ a IEP mají 89, Hieronymova kronika 95 („znovu“). | V datech „asi 93“ (`priblizne`), ve studentském textu bez roku (`celek-3-co-mam-v-rukou.md`, Rozpory). Autor může přepsat na 89. |
 | Marcus Aurelius | místo smrti | Britannica: zemřel ve Vindoboně nebo v Sirmiu. **Carnuntum vyřízeno 2. 10. 2026 (celek 3):** údaje „u Kvádů na Granui“ a „v Carnuntu“ přečteny v řeckém textu (Leopold, konec knih I a II); Carnuntum je v datech jako tažení asi 172–174 (Britannica „Carnuntum“). | Místo smrti nechat bez záznamu. |
 | ~~Seneca~~ | ~~pobyt v Egyptě~~ | **Vyřízeno 8. 10. 2026 (celek 6):** Útěcha Helvii 19, 2–6 pobyt neříká; říká, že teta ošetřovala Seneku v dlouhé nemoci, že její muž spravoval šestnáct let Egypt a že Seneca byl svědkem plavby, na které strýc zemřel. IEP: „má se za to“. | Do dat se nepřidává; ve studentském textu nejvýš „nejspíš“. |
-| Cicero | místo narození (Arpinum), studia v Athénách a na Rhodu, vyhnanství, smrt u Formií | IEP stránka nepodala. | Doplnit z Plútarchova Cicerona. |
+| Cicero | místo narození (Arpinum), studia v Athénách a na Rhodu, vyhnanství, smrt u Formií | IEP stránka nepodala. | Doplnit z Plútarchova Cicerona. **24. 12. 2026 (P6b):** studia v Athénách a na Rhodu ověřena (Plútarchos, Cicero 4). Arpinum Plútarchos uvádí jen jako statek (8, 2), rodiště zůstává otevřené. |
 | Plótínos | místo narození | Místo smrti doplněno (Minturnae v Kampánii, Porfyrios, Život Plótínův 2). Lykopolis uvádí až Eunapios, ne Porfyrios. | Doplnit Lykopolis, pokud stačí Eunapios. |
 | Pyrrhón | tažení s Alexandrem | SEP: „údajně“ doprovázel Alexandra do Indie. | V datech jen jako „vypráví se“ v textu, bez místa. |
 
@@ -833,9 +833,9 @@ Podklady: `docs/podklady/antika-doplnky.md`. Číst a použít jen to, co je v t
 | Aëtios III, 3, 1–2 (Anaximandros: hrom z větru uvězněného v mraku) | Nečteno; IEP říká jen o blesku jako záblesku na tmavém mraku | Použít jen IEP, nebo přečíst Aëtia/Diels A 23 |
 | Seneca, Naturales quaestiones II, 18, 1 (Anaximandros: hrom je zvuk mraku, do kterého narazí vítr) | **Ověřeno v R a O** (3. 11. 2026), latinský text The Latin Library | Použito v pokusu Proč hřmí?, zdroj `seneca-nq-ii`; Aëtios netřeba |
 | Plútarchos, Cato Starší 22 (Cato žádá odeslání filozofů) | Nečteno | Nepoužít; kdyby ano, přečíst |
-| Cicero, O státě III (Karneadovy řeči o spravedlnosti) | Nečteno; SEP říká, že všechny prameny o řečích jsou pozdní a pochybné | Jen „Vypráví se, že…“ |
+| Cicero, O státě III (Karneadovy řeči o spravedlnosti) | Nečteno; SEP říká, že všechny prameny o řečích jsou pozdní a pochybné | Jen „Vypráví se, že…“ **Vyřízeno 24. 12. 2026 (P6b):** čteno latinsky, `docs/podklady/antika-dluh-2.md` › d. |
 | Původ slova *filosofia* (Pýthagorás; Diogenés Laertios I, 12; Cicero, Tuskulské hovory V, 8–9) | Nečteno | Nepoužít, dokud se nepřečte |
-| Název Stoy (Diogenés Laertios VII, 5; SEP „Stoicism“) | Nečteno | Ve stránce o stoicismu bez názvu sloupoví, dokud se neověří |
+| Název Stoy (Diogenés Laertios VII, 5; SEP „Stoicism“) | Nečteno | Ve stránce o stoicismu bez názvu sloupoví, dokud se neověří **Vyřízeno 24. 12. 2026 (P6b):** DL VII, 5 čteno řecky, jméno je podle malovaného sloupoví. |
 | Rok založení Akademie (asi 387 př. n. l.) | SEP „Plato“ otevřen, rok nenalezen; Britannica nečtena | Nepoužít, dokud se neověří |
 | Rok zatmění u Halyu (28. 5. 585 př. n. l.), NASA (F. Espenak) | Většinový výklad podle Wikipedie, Summerse a Leloux (Polemos 19/2); NASA neotevřena | V datech `priblizne`, ve studentském textu „asi 585“ |
 | Kleisthenovy reformy, Alexandrijská knihovna, dobytí Řecka Římem (146), zavření athénských škol (529) jako kotvy | Nečteno | Nepřidávat bez ověření (Britannica, Pleiades, Malalas, Agathias) |
@@ -887,7 +887,7 @@ Podklady: `docs/podklady/herna.md`.
 | Jak se hlasovalo na Sókratově procesu (399 př. n. l.) | Athénská ústava 68 (čteno řecky) popisuje bronzové kotoučky soudů 30. a 20. let 4. století, o roce 399 neříká nic | Kotoučky nespojovat se Sókratem; ověřit v odborné literatuře (A. L. Boegehold, The Lawcourts at Athens, 1995), kdy se zavedly |
 | Autorství Athénské ústavy | Obecně známá pochybnost (Aristotelova škola); heslo ani úvod vydání jsem nečetl | Ve studentském textu „spis z Aristotelovy školy“ |
 | Xenofón, Vzpomínky na Sókrata I, 6, 10 (nic nepotřebovat je božské) | Soubor stažen, místo v anglickém textu nenalezeno | Do té doby Sókratés mezi možnostmi u `dl-vi-104` není |
-| Sorités a Chrýsippovo „mlčet“ (Cicero, Lucullus 92–94) | PerseusDL má jen Akademiky I | Ke klamu šikmá plocha nepoužito; použita Ústava VIII, 564a |
+| Sorités a Chrýsippovo „mlčet“ (Cicero, Lucullus 92–94) | PerseusDL má jen Akademiky I | Ke klamu šikmá plocha nepoužito; použita Ústava VIII, 564a **24. 12. 2026 (P6b):** Lucullus v PerseusDL je (`phi0474/phi046`), 92–94 čteno a sedí. |
 | Santayana, „Only the dead have seen the end of war“ (1922) | Jen výtahy z vyhledávače, kniha neotevřena | Jen záloha Pravý, nebo podvržený?; do dat nepřidáno |
 | Doklady, kde věty kolují (TheCollector, Correio Braziliense, Check Your Fact, Pedagogická orientace, WIST, OKDIARIO) | Jen výtah z vyhledávače, stránky jsem neotevřel | Původ všech osmi vět je ověřený jinde; před T stránky otevřít, kdyby se měly ukázat studentovi |
 | Konfuciovy roky 551–479 př. n. l. | Tradiční data, v atlasu přibližná | Tipni si s tolerancí 20 let; číslo 61 let nepsat bez „asi“ |
@@ -957,3 +957,14 @@ Podklady: `docs/podklady/antika-dluh.md`.
 | Simplikios, Komentář k Fyzice 1012.22, 1014.5, 1108.18–28 | Jen přes SEP | Želvu a Diogenovu chůzi podat bez Simplikiova jména |
 | Číše s hrdinou a želvou (Řím, Villa Giulia, inv. 3591) | Jen popis v SEP | Nejvýš s „možná“; obrázek nestahovat |
 | Čísla řádků Fyziky 239b30–33, 263a4–b9 a O vzniku a zániku 315b14–15 | Text čten řecky bez Bekkerova číslování | **Zčásti vyřízeno (P7a):** SEP potvrzuje 239b5–7, 239b14–18, 233a21–31 a začátek 263a4. Ostatní místa jsou v datech bez čísel řádků |
+
+## Dluh antiky, P6b (24. 12. 2026)
+
+Podklady: `docs/podklady/antika-dluh-2.md`.
+
+| Co | Stav | Co dál |
+| --- | --- | --- |
+| Lactantius, Božské instituce V, 16, 10 (deska) | Latina čtena ve strojovém textu na Wikisource, má chyby | P7b porovná citát s vydáním CSEL 19 |
+| Odkud je název „Karneadova deska“ | Nezjištěno | Podat jako dnešní název, Karneadovi ho nepřipisovat |
+| Kolik z Karneada je v řeči proti spravedlnosti | Drecoll (2004), Powell (2013), Ferrary (1977) a Glucker (2001) jen přes SEP | Řeči v Římě jen s „vypráví se“ |
+| Usnesení Athéňanů o Zénónovi (DL VII, 10–12) | Čteno anglicky, pravost neověřena | „Athéňané mu odhlasovali zlatý věnec“ podle Diogena |

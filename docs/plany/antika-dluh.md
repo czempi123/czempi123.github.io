@@ -24,8 +24,8 @@ Osm lidí najednou by byla dlouhá větev. Práce jde po třetinách a každá s
 | K1 | Kresby: Závod s želvou, Zastav šíp, Stejná písmena, Váhy | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | hotovo 24. 12. 2026 (zatím jen v dílně) |
 | P7a | Tři profily, stránka pokusu Achilles a želva, hlas Pyrrhóna na otázce 7 | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-cesta` a `atlas-psani` | hotovo 24. 12. 2026 |
 | R1 | Revize první třetiny, opravy, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | hotovo 24. 12. 2026 (`docs/revize/antika-dluh-r1-2026-12-24.md`); schváleno a sloučeno do hlavní větve 24. 12. 2026 |
-| P6b | Podklady: Zénón z Kitia, Chrýsippos, Cicero, Karneadova deska | Sonnet 5.5 · high; Karneadés Opus 5.5 · high (sporný pramen) | na řadě |
-| K2, P7b, R2 | Kresby, tři profily, stránka pokusu, revize | jako první třetina | čeká |
+| P6b | Podklady: Zénón z Kitia, Chrýsippos, Cicero, Karneadova deska | Sonnet 5.5 · high; Karneadés Opus 5.5 · high (sporný pramen) | hotovo 24. 12. 2026 (`docs/podklady/antika-dluh-2.md`) |
+| K2, P7b, R2 | Kresby, tři profily, stránka pokusu, revize | jako první třetina | K2 na řadě |
 | P6c | Podklady: Plótínos, Hypatia | Sonnet 5.5 · high; Hypatiina smrt Opus 5.5 · high | čeká |
 | K3, P7c, R3 | Kresby, dva profily, revize celé větve | jako první třetina | čeká |
 | Uzavření | Architektura, plán středověku, archiv, poučení do skillů | Opus 5.5 · medium | čeká |
@@ -33,7 +33,7 @@ Osm lidí najednou by byla dlouhá větev. Práce jde po třetinách a každá s
 **Proč v tomhle pořadí**
 
 - **První trojice sdílí otázku** „Dá se věřit tomu, co vidím?“ (otázky 6 a 7). Zénón ukáže rozpor v pohybu, Démokritos dá smyslům i rozumu slovo a Pyrrhón soud zdrží.
-- **Druhá trojice je o jednání:** dva zakladatelé Stoy a Cicero, který jejich myšlenky zachoval. Karneadova deska k nim patří, protože o ní víme přes Cicerona.
+- **Druhá trojice je o jednání:** dva zakladatelé Stoy a Cicero, který jejich myšlenky zachoval. Karneadova deska k nim patří: Cicero má její stoickou obdobu (Hekatón) a samu desku připisuje Karneadovi až Lactantius.
 - **Plótínos a Hypatia nakonec.** Vedou z antiky k Augustinovi a Boëthiovi, kteří už stránku mají.
 - **Kresby před texty,** aby se text psal kolem hotového prvku, jako u Thaléta.
 
@@ -46,13 +46,13 @@ Osm lidí najednou by byla dlouhá větev. Práce jde po třetinách a každá s
 | Démokritos | U koho necháváš myšlenky, tomu závidíš. | hodina na cizích profilech |
 | Pyrrhón | „Zatím nevím“ je poctivá odpověď. Když se ale děje křivda, mlčení pomáhá silnějšímu. | snímek obrazovky ve skupině a všichni už vědí, kdo za to může |
 | Zénón z Kitia | Co ztratíš, nemusí být konec cesty. | nevyšla škola, tým nebo vztah |
-| Chrýsippos | Strčit do tebe může kdokoli, jak se pokutálíš, záleží na tobě. | „on si začal“ |
-| Cicero | Názoru rozumíš, až když umíš obhájit opačný. | hádka, kde druhý „nemá žádné argumenty“ |
+| Chrýsippos | Strčit do tebe může kdokoli. Jak se rozjedeš, ukazuje, jaký jsi. | „on si začal“ |
+| Cicero | Než se rozhodneš, nech promluvit obě strany. I tu, které nevěříš. | hádka, kde druhý „nemá žádné argumenty“ |
 | Karneadova deska | Co je rozumné a co je správné, se může rozejít. | poslední místo, které chcete oba |
 | Plótínos | Na sobě se dá pracovat jako na soše: ubírat, co tam nepatří. | „takový prostě jsem“ |
 | Hypatia | Učit se dá i společně s těmi, kdo věří něčemu jinému. | třída nebo rodina, kde se neshodnete |
 
-Řádky od Zénóna z Kitia dál jsou návrh. P6b a P6c ověří, jestli je prameny unesou.
+Řádky Zénóna z Kitia, Chrýsippa, Cicerona a desky ověřil P6b; u Chrýsippa a Cicerona je znění změněné, protože původní pramen neunesl. Plótína a Hypatii ověří P6c.
 
 ## Interaktivní prvky
 
@@ -157,23 +157,40 @@ Verdikt: připraveno ke schválení; autor 24. 12. 2026 schválil zveřejnění.
 - Co k příběhu vztahujeme my, nesmí text připsat prameni. Prasátko v bouři a zdvojené trápení u Sexta spolu v prameni nestojí.
 - `scripts/kontrola-fokus.mjs` hlásí na 390 px u některých profilů překryv obsahu se spodní lištou (i u Parmenida); na snímku není.
 
-## Zadání dalšího kroku: P6b
+## Po P6b (24. 12. 2026)
+
+Podklady: `docs/podklady/antika-dluh-2.md`.
+
+**Nad čím jsem váhal**
+
+- **Čí je deska.** Stránka si nechá dnešní název, ale řekne, že příběh Karneadovi připisuje až křesťanský spisovatel Lactantius. Hekatónova úloha (dva moudří, jedna deska) na ní bude druhý hlas.
+- **Válec, nebo závod u Chrýsippa.** Hlavní prvek zůstává válec. Hlavní citát je závod (O povinnostech III, 42), protože citát o válci už nese otázka 4.
+- **Smrt.** U Zénóna a Chrýsippa ji podklady doporučují vynechat, u Cicerona stačí jedna věta.
+
+**Co je k zapamatování**
+
+- V prameni je válec a káča, krychle je naše. Válec je odpověď viníkovi, který se vymlouvá na osud, ne rada tomu, komu někdo ublížil.
+- Hekatónovo „ustoupí ten, na jehož životě záleží míň“ se studentovi nepředkládá jako volba.
+- Obhaj opak jen pro otázky, kde mají obě strany slušné důvody.
+- U knihkupce četl knihkupec, ne Zénón. Stránka stoicismu a profil Kratéta a Hipparchie to mají obráceně, opraví P7b. Věk „asi třicet“ na stránce stoicismu nesedí s daty.
+- Lactantius má v latinském vydání desku v V, 16, 10, v anglickém překladu v kapitole 17.
+
+## Zadání dalšího kroku: K2
 
 ```text
-Pokračuj ve větvi antika-dluh: krok P6b, podklady druhé třetiny (Zénón z Kitia, Chrýsippos, Cicero a myšlenkový pokus Karneadova deska).
-Model a úsilí: Sonnet 5.5 · high, Karneadova deska Opus 5.5 · high (sporný pramen); skill atlas-overeni.
+Pokračuj ve větvi antika-dluh: krok K2, prvky druhé třetiny (kresba Válec, formáty Příběh v obrazech a Obhaj opak).
+Model a úsilí: Opus 5.5 · high, skilly atlas-komponenta a atlas-psani.
 
-Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git a npm přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív převezmi do větve main, pokud se posunul.
+Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git a npm přes Desktop Commander, soubory piš přes device_bash. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív převezmi do větve main, pokud se posunul.
 
-Čti jen: CLAUDE.md, docs/styl.md, docs/plany/antika-dluh.md (tabulky a Po R1), z docs/podklady/antika-dluh.md stavbu jako vzor, záznamy tří lidí v src/data/lide.yaml a jejich vztahy, stránku směru stoicismus a profil Kratéta a Hipparchie (scéna s hrncem polévky).
+Čti jen: CLAUDE.md, docs/styl.md, docs/design.md, docs/svety.md, docs/plany/antika-dluh.md (Po K1, Po P6b), docs/podklady/antika-dluh-2.md, jednu hotovou kresbu (Vahy) a blok ZmenJednuVec jako vzor.
 
 Udělej:
-1. Ke každému člověku: příběhy s typem (doložený, tradovaný, sporný) a místem v prameni, tvrzení s doporučenou formulací, dva až čtyři citáty s originálem a vlastním překladem, myšlenky a co si student odnese do života.
-2. Ověř místa, která plán jen předpokládá: Diogenés Laertios VII (Zénón z Kitia, Chrýsippos), Cicero, O osudu 41–43 (válec), O povinnostech III, 89–90 (deska), O státě III, Lactantius, Božské instituce V, 16. Co je Karneadovo, co Hekatónovo a co pozdější, napiš výslovně.
-3. Ověř řádky tabulky Co si student odnese do života pro tyhle čtyři stránky. Co prameny neunesou, navrhni jinak.
-4. Hlídej opakování: stoicismus už nese směr, cesty 5, 33 a 34, Stoický týden a portréty Epiktéta, Marca Aurelia a Seneky.
-5. Citlivá místa: smrt Zénóna, Chrýsippa a Cicerona. Žádná rada smířit se s křivdou; „záleží na tobě, jak se pokutálíš“ nesmí znít jako vina toho, komu někdo ubližuje.
-6. Zapiš podklady do docs/podklady/antika-dluh-2.md, neověřené do docs/podklady/k-overeni.md, stav a rozhodnutí do plánu. Na konec napiš plné zadání kroku K2 (kresba Válec, formáty Příběh v obrazech a Obhaj opak).
+1. Válec (Chrýsippos): student strčí stejnou silou do válce, kužele a krychle a předem tipne, co se stane. Válec se valí rovně, kužel zatáčí, krychle se zastaví. Krychle je naše, v prameni je válec a káča. Potom jedna situace z rozhovoru: totéž strčení, tři různé odpovědi. Na konci námitka: válec si svůj tvar nevybral.
+2. Příběh v obrazech (Zénón z Kitia), znovupoužitelný formát: pět obrazů, listování klepnutím, klávesnicí i tažením. Loď s purpurem; břeh; knihkupec čte nahlas; Kratés jde kolem; sloupoví. Hrnec polévky jen odkazem. Před čtvrtým obrazem otázka, co by udělal student.
+3. Obhaj opak (Cicero), znovupoužitelný formát: student si vybere stranu, dostane opačnou, z pěti důvodů vybere dva nejsilnější a dozví se, co který umí a kde má slabinu. Nakonec řekne, jestli se jeho názor pohnul. Rámec: Philus hájí nespravedlnost, které nevěří. Otázka návrhem: mají být o přestávkách zakázané telefony?
+4. Všechno do dílny /dilna/bloky/, texty a počty v src/lib/, jednotkové testy a průchod v tests/e2e/ podle kresby-antika.spec.ts. Snímky 390 a 1440 px, světlý i tmavý režim, omezený pohyb.
+5. Zapiš do plánu Po K2 a plné zadání P7b (tři profily, stránka pokusu Karneadova deska s blokem Změň jednu věc, opravy hotových stránek z podkladů).
 
-Hranice: commit česky do větve. Bez výslovného souhlasu nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. Nové osoby nepřidávej.
+Hranice: Válec nesmí znít jako vina toho, komu někdo ublížil. Obhaj opak jen pro otázky, kde mají obě strany slušné důvody. Žádná stránka mimo dílnu. Commit česky do větve, bez výslovného souhlasu nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. V Playwrightu nepoužívej filtr antika-dluh.
 ```
