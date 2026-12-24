@@ -1,0 +1,52 @@
+# Změň jednu věc · stránka pokusu Karneadova deska (antika-dluh, P7b). Podklad: docs/podklady/antika-dluh-2.md › d).
+# Odkud jsou změny: svědek od Karneada u Lactantia (V, 16, 10), majitel lodi a dva naráz od Hekatóna (O povinnostech III,
+# 89–90), viník je náš. Zpětné vazby nesmějí chválit sebeobětování ani vážit, čí život má větší cenu. Bez líčení utonutí.
+druh: zmena
+obdobi: 2
+scena: >-
+  Loď ztroskotala a na vodě zůstala jediná deska. Unese jednoho. Drží se jí někdo, kdo je slabší než ty.
+  Široko daleko nikdo není.
+otazka: Smíš si desku vzít?
+moznosti:
+  - { id: ne, text: "Ne, to nesmím." }
+  - { id: ano, text: "Ano, tady smím." }
+  - { id: nevim, text: "Nevím. Na tohle podle mě pravidlo není." }
+podminky:
+  - id: divaji-se
+    prepinac: Někdo se dívá
+    zmena: >-
+      Teď si představ, že je kousek od vás břeh. Stojí na něm rybář a uvidí všechno, co se stane.
+    posun: >-
+      Deska, ty i ten druhý jste stejní jako předtím, přibyl jen pár očí. Co se tím změnilo: jestli to smíš, nebo co tě to
+      bude stát?
+    stejne: >-
+      Rybář tvoji odpověď nepohnul. Pro tebe tedy věc nestojí na tom, jestli se to někdo dozví. Na čem?
+  - id: tvoje
+    prepinac: Deska je tvoje
+    zmena: >-
+      Teď si představ, že loď patřila tobě. I ta deska je tedy tvoje.
+    posun: >-
+      Vlastnictví pro tebe něco váží. Na suchu by ti cizí člověk tvou věc vrátit musel. Platí to i ve chvíli, kdy se jí
+      drží, aby přežil?
+    stejne: >-
+      To, čí deska je, nerozhoduje. Kdy by naopak rozhodovalo? Zkus změnit, co ten druhý ztratí, když ti tvou věc vrátí.
+  - id: naraz
+    prepinac: Doplavali jste k ní oba naráz
+    zmena: >-
+      Teď si představ, že desku ještě nikdo nemá. Doplavali jste k ní ve stejnou chvíli a jste stejně silní.
+    posun: >-
+      Najednou nikdo nikomu nic nebere. Pro tebe tedy záleželo na tom, kdo ji držel první. Jak byste to rozhodli, aby to
+      ani jeden nemohl nazvat křivdou?
+    stejne: >-
+      Že ji druhý držel první, pro tebe nehrálo roli. Teď ji chcete oba a právo máte stejné. Pomohl by los, nebo by to jen
+      znamenalo, že rozhodl někdo jiný?
+  - id: vinik
+    prepinac: Drží ji ten, kdo loď potopil
+    zmena: >-
+      Teď si představ, že se desky drží kormidelník. Loď ztroskotala jeho vinou, protože u kormidla usnul.
+    posun: >-
+      Vina ti odpověď změnila. Usnout u kormidla je zlé. Kdo ale smí rozhodnout, co za to má zaplatit, a smí to být ten, komu
+      se to zrovna hodí?
+    stejne: >-
+      Jeho vina na tom podle tebe nic nemění. Zůstala by odpověď stejná, kdyby loď potopil schválně?
+zdroje: [lactantius-inst-v, cicero-de-officiis-iii]

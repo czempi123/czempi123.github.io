@@ -108,7 +108,7 @@ export const BlokZmena = z
           .strict(),
       )
       .min(1)
-      .max(3),
+      .max(4),
     /**
      * co udělal skutečný člověk (volitelné, ukáže se po prvním posunu nebo nezměně);
      * `nadpis` nahradí „Co udělal …“ tam, kde text říká, co by lidé nejspíš řekli k vymyšlenému případu
