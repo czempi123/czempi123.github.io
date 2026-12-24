@@ -178,7 +178,6 @@
   zemrel: { rok: -370, priblizne: true }
   obdobi: 1
   hloubka: profil
-  medailonek: true
   smery: [atomiste]
   otazky: [6]
   linie: [veda]
@@ -191,7 +190,7 @@
     nazev: zrnka
     proc: Všechno se skládá z drobných nedělitelných částic a prázdna mezi nimi.
     zdroj: sep-democritus
-  zdroje: [sep-democritus, britannica-democritus, dl-ix-34]
+  zdroje: [sep-democritus, britannica-democritus, dl-ix-34, diels-vorsokratiker, sextos-m-vii-135, aristoteles-metafyzika-i-4]
 
 - id: protagoras
   jmeno: Prótagorás
@@ -222,7 +221,6 @@
   zemrel: { rok: -430, priblizne: true }
   obdobi: 1
   hloubka: profil
-  medailonek: true
   smery: [eleate]
   otazky: [6, 7]
   mista:
@@ -234,7 +232,7 @@
     nazev: želva
     proc: Tvrdil, že rychlý Achilleus nikdy nedohoní pomalou želvu.
     zdroj: sep-zeno-elea
-  zdroje: [sep-zeno-elea, britannica-zeno-elea]
+  zdroje: [sep-zeno-elea, britannica-zeno-elea, platon-parmenides-128, dl-ix-25, dl-ix-34, aristoteles-fyzika-vi, plutarchos-perikles-4]
 
 - id: anaximandros
   jmeno: Anaximandros
@@ -756,7 +754,6 @@
   zemrel: { rok: -272, priblizne: true, rozmezi: [-275, -270] }
   obdobi: 2
   hloubka: profil
-  medailonek: true
   smery: [skepticismus]
   otazky: [7]
   mista:
@@ -768,7 +765,7 @@
     nazev: prasátko
     proc: "Vypráví se, že za bouře na lodi ukázal na prasátko, které klidně žralo: takový klid má mít moudrý."
     zdroj: dl-ix-68
-  zdroje: [sep-pyrrho, dl-ix-68, dl-ix-61, dl-ix-67]
+  zdroje: [sep-pyrrho, dl-ix-68, dl-ix-61, dl-ix-67, dl-ix-62, sextos-ph-i, eusebios-pe-xiv-18]
 
 - id: lucretius
   jmeno: Lucretius

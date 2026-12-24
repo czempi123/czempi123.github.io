@@ -1,0 +1,52 @@
+# Změň jednu věc · profil Pyrrhóna, kapitola Bouře. Podklad: docs/podklady/antika-dluh.md › d), příběh 1
+# (Diogenés Laertios IX, 68, podle Poseidónia; tradovaný) a tvrzení 8 (Sextos, Základy I, 29–30, pozdější skeptikové).
+# Podmínky a zpětné vazby jsou naše. Žádná odpověď nedostane pokárání za strach.
+druh: zmena
+obdobi: 2
+scena: >-
+  Vypráví se, že Pyrrhón jednou plul lodí a přišla bouře. Lidé na palubě měli strach. Jen prasátko, které vezli
+  s sebou, dál klidně žralo. Pyrrhón na ně ukázal: takový klid má mít moudrý člověk.
+otazka: Chtěl bys být v té bouři klidný jako prasátko?
+moznosti:
+  - { id: ano, text: "Ano. Vlny jsou stejné, ať se bojím, nebo ne." }
+  - { id: ne, text: "Ne. Strach mi říká, že je opravdu zle." }
+  - { id: jinak, text: "Klidný ano, ale ne jako ono." }
+podminky:
+  - id: tece
+    prepinac: Do lodi teče
+    zmena: >-
+      Teď si představ, že do podpalubí teče voda. Kdo vezme kbelík, pomůže. Prasátko žere dál.
+    posun: >-
+      Rozhodlo, že se dá něco dělat. Dokud můžeš jen čekat, klid nic nestojí. Jakmile je po ruce kbelík, záleží na tom,
+      jestli tě klid nechá sedět, nebo ti uvolní ruce. Který z nich mělo prasátko?
+    stejne: >-
+      Zůstáváš u svého, i když je co dělat. Dá se vylévat voda a přitom být klidný? A dá se vylévat, když tě strach
+      úplně ochromí?
+  - id: vi
+    prepinac: Prasátko ví, co je bouře
+    zmena: >-
+      Teď si představ, že prasátko rozumí všemu, co se děje, stejně dobře jako lidé kolem. A stejně žere.
+    posun: >-
+      Pro tebe je tedy rozdíl mezi klidem toho, kdo nic netuší, a klidem toho, kdo ví. Prasátko z vyprávění patří
+      k těm prvním. Hodí se pak vůbec za vzor?
+    stejne: >-
+      Jestli prasátko bouři chápe, pro tebe nehraje roli. Na čem ti tedy záleží: na tom, co kdo ví, nebo na tom, jak mu je?
+  - id: dite
+    prepinac: Vedle tebe pláče dítě
+    zmena: >-
+      Teď si představ, že se tě v té bouři drží malé dítě a pláče.
+    posun: >-
+      Dítě tvoji odpověď pohnulo. Potřebuje někoho klidného, a potřebuje i někoho, kdo pozná, že má strach.
+      Umělo by to prasátko obojí?
+    stejne: >-
+      Odpověď držíš i s dítětem v náručí. Co by z tvého klidu nebo z tvého strachu mělo ono?
+coUdelal:
+  osoba: pyrrhon
+  nadpis: Proč zrovna prasátko
+  text: >-
+    Pyrrhónovi pokračovatelé to vysvětlovali takhle. Zimu a žízeň cítí i skeptik, tomu se nevyhne. Ostatní lidé k nim
+    ale přidají ještě soud: je to zlé samo od sebe. Trápí se pak dvakrát.
+
+
+    Prasátko cítí houpání lodi, a tím to pro ně končí. Člověk si k vlnám domýšlí celý příběh.
+zdroje: [dl-ix-68, sextos-ph-i]
