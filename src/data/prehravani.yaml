@@ -1,0 +1,357 @@
+# Přehrát období (Mapa a čas): vyprávění po zastaveních. Každé zastavení řekne, co se kdy dělo, kdo s čím přišel
+# a na koho navázal. Pravidla: docs/svety.md › Velká mapa. Schéma a kontroly proti datům: src/lib/prehravani.ts.
+#
+# uvod, zaver: rok, nadpis, text (mapa ukáže celé období)
+# sceny:
+#   id, rok       rok zastavení; roky jdou za sebou a leží v okně období
+#   osoby         první je hlavní; na mapě je zvýrazněná (kdeVRoce v tom roce musí vrátit `misto`)
+#   misto         kam mapa doletí
+#   nadpis        otázka, se kterou člověk přišel
+#   text          2 až 4 krátké věty; u tradice „Vypráví se, že…“
+#   citat         id z zdroje.yaml (celé znění, osoba je jedna z `osoby`)
+#   navazuje      id člověka, na kterého navázal; vztah musí být ve vztahy.yaml (větu složí data)
+#   udalosti      kotvy z udalosti.yaml, které vypráví sám text (jinak je ukáže řádek „Mezitím“)
+#   zdroje        prameny, na kterých text stojí
+
+- obdobi: 1
+  uvod:
+    rok: -620
+    nadpis: Kdo hází blesky?
+    text: Když zahřmělo, Řekové věděli, kdo za to může. Zeus. V přístavech na dnešním tureckém pobřeží se ale objevují lidé, kterým to nestačí. Z čeho je svět? A jak to víš?
+  sceny:
+    - id: thales
+      rok: -585
+      osoby: [thales]
+      misto: miletos
+      nadpis: Z čeho je všechno?
+      text: Vypráví se, že Thalés předpověděl zatmění, při kterém se uprostřed bitvy setmělo. Do dějin se ale zapsal jinak. Hledal jednu látku, ze které je celý svět, a řekl, že je to voda.
+      udalosti: [halys-zatmeni]
+      zdroje: [herodotos-i-74]
+    - id: miletos
+      rok: -548
+      osoby: [anaximandros, anaximenes]
+      misto: miletos
+      nadpis: Co když to voda není?
+      text: Ve stejném městě vznikly hned dvě další odpovědi. Podle Anaximandra bylo na začátku něco neomezeného. Anaximenés sázel na vzduch, který řídne a houstne. Hádat se o to smí každý, kdo má lepší důvod.
+      navazuje: thales
+      zdroje: [iep-thales, iep-anaximenes]
+    - id: pythagoras
+      rok: -525
+      osoby: [pythagoras]
+      misto: kroton
+      nadpis: Kam jde duše po smrti?
+      text: Vypráví se, že Pýthagorás poznal v kňučení bitého štěněte hlas mrtvého přítele. Učil, že duše po smrti přejde do dalšího těla. V Krotónu založil společenství, které podle toho žilo.
+      zdroje: [sep-pythagoras]
+    - id: herakleitos
+      rok: -500
+      osoby: [herakleitos]
+      misto: efesos
+      nadpis: Vrátíš se někdy do stejné řeky?
+      text: Voda, ve které ses koupal loni, je dávno v moři. Hérakleitos viděl svět jako ustavičnou proměnu, a v té proměně hledal řád.
+      citat: herakleitos-b12
+      zdroje: [eusebios-pe-xv-20]
+    - id: parmenides
+      rok: -475
+      osoby: [parmenides]
+      misto: elea
+      nadpis: Může něco vzniknout z ničeho?
+      text: Na druhém konci řeckého světa tvrdí Parmenidés pravý opak. Co opravdu je, to nevzniklo a nezanikne. Změnu ti podle něj ukazují oči, rozum ji nepotvrdí. Celé to napsal jako báseň.
+      zdroje: [platon-parmenides]
+    - id: zenon-z-eleje
+      rok: -455
+      osoby: [zenon-z-eleje]
+      misto: elea
+      nadpis: Dohoní Achilles želvu?
+      text: Než doběhne tam, kde želva byla, želva popoleze o kus dál. A znovu, a znovu. Zénón tím hájil Parmenida. I obyčejný pohyb je záhada, když o něm začneš přemýšlet.
+      navazuje: parmenides
+      zdroje: [sep-zeno-elea]
+    - id: protagoras
+      rok: -440
+      osoby: [protagoras]
+      misto: athenes
+      nadpis: Má každý svou pravdu?
+      text: Fouká vítr. Tebe studí, tvého kamaráda ne. Kdo z vás se mýlí? Podle Prótagory nikdo. Byl to nejslavnější ze sofistů, učitelů, kteří chodili od města k městu.
+      citat: theaitetos-152a
+      zdroje: [platon-theaitetos]
+    - id: demokritos
+      rok: -430
+      osoby: [demokritos]
+      misto: abdera
+      nadpis: Jak malý může být nejmenší kousek?
+      text: Rozkrájej jablko, pak půlku a zase půlku. Démokritos tvrdil, že jednou narazíš na kousek, který rozdělit nejde. Říkal mu atom. Z atomů a prázdna je podle něj všechno, i ty.
+      citat: demokritos-b9
+      zdroje: [sextos-m-vii-135]
+    - id: sokrates
+      rok: -423
+      osoby: [sokrates]
+      misto: athenes
+      nadpis: Víš to, nebo si to jen myslíš?
+      text: Sókratés se vyptává lidí na ulici. Co je odvaha? Co je spravedlnost? Kdo si byl jistý, po pár otázkách jistý není. V divadle si z něj letos Aristofanés dělá legraci.
+      zdroje: [sep-socrates]
+    - id: proces
+      rok: -399
+      osoby: [sokrates]
+      misto: athenes
+      nadpis: Stojí otázky za život?
+      text: Athény Sókrata žalují, že neuznává bohy obce a kazí mládež. Kdyby slíbil, že se přestane vyptávat, možná by ho pustili. Neslíbil, a soud ho poslal na smrt.
+      citat: obrana-38a
+      udalosti: [proces-sokrata]
+      zdroje: [platon-obrana, sep-socrates]
+    - id: platon
+      rok: -380
+      osoby: [platon]
+      misto: athenes
+      nadpis: Je skutečné jen to, co vidíš?
+      text: Krásné věci zestárnou a zmizí. Krása sama podle Platóna zůstává. Za světem, který vidíme, stojí neměnné ideje a poznat je jde jen rozumem. V Athénách kvůli tomu založil školu, Akademii.
+      navazuje: sokrates
+      zdroje: [sep-plato]
+    - id: aristoteles
+      rok: -344
+      osoby: [aristoteles]
+      misto: lesbos
+      nadpis: A co když se stačí pořádně dívat?
+      text: Dvacet let se Aristotelés učil u Platóna, a stejně mu v ideách odporoval. U laguny na Lesbu teď zkoumá ježovky a hvězdice. To podstatné podle něj najdeš ve věcech samých.
+      navazuje: platon
+      zdroje: [sep-aristotle, aristoteles-metafyzika-ideje]
+  zaver:
+    rok: -323
+    nadpis: Otázky zůstaly
+    text: Umírá Alexandr Veliký, kterého Aristotelés kdysi učil. Za necelých tři sta let se Řekové dostali od otázky, z čeho je svět, až k otázce, jak v něm žít. Shodnout se nestihli.
+    udalosti: [alexandrova-tazeni]
+
+- obdobi: 2
+  uvod:
+    rok: -336
+    nadpis: Svět se najednou zvětší
+    text: Makedonským králem je Alexandr a za pár let dovede řečtinu až k Indii. O tvém městě teď rozhoduje někdo daleko. Co máš v rukou ty sám? Na to se začnou ptát skoro všichni.
+  sceny:
+    - id: diogenes
+      rok: -335
+      osoby: [diogenes]
+      misto: athenes
+      nadpis: Kolik toho potřebuješ?
+      text: Diogenés žije na ulici a skoro nic nemá. Vypráví se, že za ním jednou přišel sám Alexandr a zeptal se, co by si přál. Diogenés se zrovna vyhříval.
+      citat: plutarchos-alexandr-14
+      navazuje: antisthenes
+      zdroje: [plutarchos-alexandr]
+    - id: pyrrhon
+      rok: -320
+      osoby: [pyrrhon]
+      misto: elida
+      nadpis: Musíš mít na všechno názor?
+      text: Vypráví se, že Pyrrhón došel s Alexandrem až do Indie. Doma pak učil zdržet se soudu. Jaké věci doopravdy jsou, nevíš, tak to netvrď. Kdo to dokáže, bude mít klid.
+      zdroje: [sep-pyrrho]
+    - id: epikuros
+      rok: -306
+      osoby: [epikuros]
+      misto: athenes
+      nadpis: Proč se bát smrti?
+      text: Epikúros koupil v Athénách zahradu a žije v ní s přáteli. Patří k nim i ženy a otroci. K dobrému životu podle něj stačí málo, jen se musíš přestat bát.
+      citat: menoikeus-125
+      navazuje: demokritos
+      zdroje: [sep-epicurus, dl-x-122]
+    - id: zenon-z-kitia
+      rok: -300
+      osoby: [zenon-z-kitia]
+      misto: athenes
+      nadpis: Jak žít v souladu sám se sebou?
+      text: Vypráví se, že Zénón ztroskotal s lodí plnou purpuru, v athénském knihkupectví začal číst o Sókratovi a už u toho zůstal. Učí v malovaném sloupoví, řecky stoa. Odtud stoikové.
+      navazuje: krates
+      zdroje: [dl-vii-2]
+    - id: chrysippos
+      rok: -215
+      osoby: [chrysippos]
+      misto: athenes
+      nadpis: Když je všechno dané, můžeš za něco?
+      text: Strčíš do válce a on se rozjede. Valí se ale proto, že je kulatý. Podle Chrýsippa je to s tebou stejné. Svět do tebe strčí, a co uděláš, záleží na tom, jaký jsi.
+      citat: de-fato-43
+      navazuje: kleanthes
+      zdroje: [cicero-de-fato-perseus]
+    - id: karneades
+      rok: -155
+      osoby: [karneades]
+      misto: rim
+      nadpis: Dá se obhájit cokoli?
+      text: Athény poslaly do Říma tři filozofy jako vyslance. Vypráví se, že Karneadés jeden den spravedlnost obhájil a druhý den mluvil stejně přesvědčivě proti ní.
+      navazuje: chrysippos
+      udalosti: [karneades-v-rime]
+      zdroje: [sep-carneades]
+    - id: cicero
+      rok: -45
+      osoby: [cicero]
+      misto: rim
+      nadpis: Jak se to řekne latinsky?
+      text: Cicera vyřadili z politiky, a tak píše. Řecké spory o bohy, osud a dobro převypráví latinsky, jako rozhovory, ve kterých smí mluvit každá strana. Díky tomu si je Římané přečtou.
+      navazuje: platon
+      zdroje: [iep-cicero]
+    - id: seneca
+      rok: 55
+      osoby: [seneca]
+      misto: rim
+      nadpis: Kam mizí tvůj čas?
+      text: Seneca radí mladému císaři Neronovi a píše o tom, jak lidé hlídají peníze, ale čas rozdají každému, kdo si řekne. O deset let později mu Nero pošle rozkaz zemřít.
+      citat: brevitate-1-3
+      zdroje: [seneca-brevitate, sep-seneca]
+    - id: epiktetos
+      rok: 100
+      osoby: [epiktetos]
+      misto: nikopolis
+      nadpis: Co je na tobě a co ne?
+      text: Narodil se jako otrok, teď má v Níkopoli vlastní školu. Učí v ní jedno rozlišení. Co si myslíš a co chceš, je na tobě. Co se ti stane a co o tobě říkají druzí, už ne.
+      citat: rukojet-5
+      navazuje: musonius-rufus
+      zdroje: [epiktetos-rukojet, sep-epictetus]
+    - id: marcus-aurelius
+      rok: 173
+      osoby: [marcus-aurelius]
+      misto: carnuntum
+      nadpis: Jak zůstat dobrý, když můžeš všechno?
+      text: Císař je s vojskem u Dunaje a píše si zápisky, jen sám pro sebe. Poslouchá ho celá říše, a on si v nich připomíná, co učil bývalý otrok.
+      citat: hovory-v-1
+      navazuje: epiktetos
+      zdroje: [marcus-hovory, sep-marcus-aurelius]
+    - id: plotinos
+      rok: 250
+      osoby: [plotinos]
+      misto: rim
+      nadpis: Odkud se všechno vzalo?
+      text: Thalétova otázka je zpátky, odpověď je jiná. Všechno podle Plótína vychází z jediného zdroje jako světlo ze slunce. Říká mu Jedno. Duše se k němu může vrátit.
+      navazuje: platon
+      zdroje: [sep-plotinus]
+    - id: hypatia
+      rok: 414
+      osoby: [hypatia]
+      misto: alexandrie
+      nadpis: Komu vadí, že učíš?
+      text: Hypatia učí v Alexandrii matematiku, astronomii a filozofii a stojí v čele své školy. Ve městě se zrovna bojuje o moc. O rok později ji zabije rozzuřený dav.
+      navazuje: plotinos
+      zdroje: [sokrates-scholastikos-vii-15]
+  zaver:
+    rok: 476
+    nadpis: Západní Řím končí
+    text: Poslední císař na západě přišel o trůn. Otázky z téhle doby ho přežily. Kolik toho potřebuješ? Čeho se bojíš? Co je na tobě? Odpovídá se na ně dodnes.
+    udalosti: [konec-zapadorimske-rise]
+
+- obdobi: 3
+  uvod:
+    rok: 410
+    nadpis: Řím padl
+    text: Gótové vyplenili Řím a lidé hledají viníka. O co se opřít, když nevydrží ani takové město? Středověk odpoví vírou. A celých tisíc let se pak bude ptát, co si vedle ní počít s rozumem.
+  sceny:
+    - id: augustin
+      rok: 413
+      osoby: [augustin]
+      misto: hippo
+      nadpis: Proč neudělám, co chci?
+      text: Biskup Augustin píše Boží obec, odpověď na pád Říma. Už předtím se ve Vyznáních přiznal k něčemu osobnímu. Roky přesně věděl, jak chce žít, a nedokázal to.
+      citat: vyznani-viii-9-21
+      navazuje: plotinos
+      udalosti: [vypleneni-rima]
+      zdroje: [augustin-vyznani, sep-augustine]
+    - id: boethius
+      rok: 525
+      osoby: [boethius]
+      misto: pavia
+      nadpis: Co ti zbude, když přijdeš o všechno?
+      text: Boëthius byl ještě nedávno nejvyšším úředníkem krále. Teď čeká ve vězení na popravu a píše knihu, ve které za ním přijde Filozofie jako žena a vyptává se ho, co vlastně ztratil.
+      navazuje: platon
+      zdroje: [boethius-utecha, sep-boethius]
+    - id: bagdad
+      rok: 830
+      osoby: []
+      misto: bagdad
+      nadpis: Kdo zachrání Aristotela?
+      text: Na západě z něj znají jen pár spisů o logice. V Bagdádu ho zatím překládají do arabštiny a platí za to sami chalífové. Do Evropy se část Aristotela vrátí právě odsud.
+      udalosti: [dum-moudrosti]
+      zdroje: [britannica-bayt-al-hikmah, sep-arabic-greek]
+    - id: avicenna
+      rok: 1020
+      osoby: [avicenna]
+      misto: hamadan
+      nadpis: Věděl bys o sobě i bez těla?
+      text: Představ si, že visíš ve vzduchu. Nic nevidíš, nic neslyšíš, necítíš ani vlastní ruce. Víš, že jsi? Avicenna je lékař a zná tělo dobře. Přesto říká, že ano.
+      citat: avicenna-nafs-i1-ja
+      navazuje: al-farabi
+      zdroje: [avicenna-nafs, avicenna-autobiografie]
+    - id: anselm
+      rok: 1077
+      osoby: [anselm]
+      misto: bec
+      nadpis: Dá se Bůh dokázat?
+      text: Mnich v klášteře Bec hledá jediný důkaz, ke kterému by nic dalšího nepotřeboval. Najde ho v samotném slově. Bůh je to, nad co se nic většího nedá myslet. Může to být jen v hlavě?
+      citat: proslogion-1-credo
+      navazuje: augustin
+      zdroje: [anselm-proslogion, iep-anselm]
+    - id: abelard-a-heloisa
+      rok: 1117
+      osoby: [abelard, heloisa]
+      misto: pariz
+      nadpis: Rozhoduje čin, nebo srdce?
+      text: Slavný učitel Abelárd učí Héloïsu. Zamilují se, tajně se vezmou a skončí každý v jiném klášteře. V dopisech se po letech oba ptají, čím se člověk vlastně proviní.
+      zdroje: [abelard-historia, abelard-etika]
+    - id: averroes
+      rok: 1169
+      osoby: [averroes]
+      misto: sevilla
+      nadpis: Může si pravda odporovat?
+      text: Chalífa se ptá, jestli je nebe věčné. Averroes se vyděsí a zapírá, že by filozofii kdy četl. Domů odejde s dary a má vyložit Aristotela. Později napíše, proč se víra filozofie bát nemusí.
+      citat: averroes-fasl-10
+      navazuje: aristoteles
+      zdroje: [marrakusi-mudzib, averroes-fasl]
+    - id: hildegarda
+      rok: 1178
+      osoby: [hildegarda]
+      misto: rupertsberg
+      nadpis: Proč se modlit zpěvem?
+      text: Klášteru na Rupertsbergu zakázali zpívat. Jeho představená Hildegarda, která sama skládá hudbu, píše do Mohuče, že tím umlčeli kus člověka.
+      citat: hildegarda-dopis-221b
+      zdroje: [hildegarda-dopis-mohuc, vatikan-hildegarda]
+    - id: maimonides
+      rok: 1190
+      osoby: [maimonides]
+      misto: fustat
+      nadpis: Co s otázkou bez důkazu?
+      text: Rabín a lékař Maimonides píše pro žáka, který neví, jak spojit víru a filozofii. Má svět počátek? Důkaz podle něj nemá ani jedna strana. A on to řekne rovnou.
+      navazuje: averroes
+      zdroje: [maimonides-pruvodce, sep-maimonides]
+    - id: tomas-akvinsky
+      rok: 1270
+      osoby: [tomas-akvinsky]
+      misto: pariz
+      nadpis: Umíš nejdřív vyslechnout protivníka?
+      text: V Tomášově Summě začíná každá otázka tím, co mluví proti jeho názoru. Teprve pak odpoví. Aristotela, který se do Evropy vrátil i přes arabské knihy, spojuje s křesťanskou vírou.
+      citat: tomas-pravda
+      navazuje: aristoteles
+      zdroje: [sep-aquinas]
+    - id: ockham
+      rok: 1327
+      osoby: [ockham]
+      misto: avignon
+      nadpis: Kolik věcí musí doopravdy být?
+      text: V papežském Avignonu zkoumají, jestli Ockham neučí bludy. On mezitím píše dál. Na světě jsou jen jednotlivé věci, slovo strom je znamení v mysli. Za rok odsud v noci uteče.
+      citat: ockham-sl-i-12
+      navazuje: aristoteles
+      zdroje: [sep-ockham, ockham-summa-logicae]
+    - id: christine-de-pizan
+      rok: 1405
+      osoby: [christine-de-pizan]
+      misto: pariz
+      nadpis: Kdo tvrdí, že to ženy neumějí?
+      text: V pětadvaceti ovdověla se třemi dětmi. V knihách pořád čte, že ženy chápou hůř než muži, a na ženy, které zná, to nesedí. Napíše proti tomu vlastní Knihu o městě dam.
+      citat: christine-mesto-dam-i-27
+      navazuje: boethius
+      zdroje: [christine-cesta]
+    - id: hus
+      rok: 1415
+      osoby: [hus]
+      misto: kostnice
+      nadpis: Odvolal bys, co ti nevyvrátili?
+      text: Kazatel z Prahy je ve vězení v Kostnici. Stačilo by uznat, že učil bludy. Hus chce, aby mu omyl nejdřív ukázali v Písmu. Koncil ho odsoudí a ještě ten den ho upálí.
+      citat: hus-ukazte-z-pisma
+      navazuje: augustin
+      udalosti: [kostnicky-koncil]
+      zdroje: [hus-listy, britannica-hus]
+  zaver:
+    rok: 1450
+    nadpis: Kdo má poslední slovo?
+    text: Tisíc let se hledalo, kam až dojde rozum a kde začíná víra. Hus k tomu přidal ještě jednu otázku. Koho poslechnout, když ti svědomí říká něco jiného než ti nahoře?
