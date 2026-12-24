@@ -1,0 +1,15 @@
+---
+// Válec: totéž strčení do válce, kužele a krychle, potom do rozhovoru, a námitka na konec (profil Chrýsippa).
+// Nic se neukládá a kresba nenabízí Kam dál.
+// Použití v MDX: <Valec id="valec" />
+import Ostrov from '../ostrovy/Valec.svelte';
+
+interface Props {
+  /** kotva kresby */
+  id?: string;
+  /** barva období (1–8) */
+  obdobi?: number;
+}
+const { id = 'valec', obdobi = 2 } = Astro.props;
+---
+<Ostrov client:visible id={id} obdobi={obdobi} />

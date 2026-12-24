@@ -1,0 +1,49 @@
+# Obhaj opak (antika-dluh, K2) pro profil Cicerona. Rámec: O státě III, 8 (docs/podklady/antika-dluh-2.md › c) › Příběhy 1).
+# Otázku navrhl Claude, autor ji může vyměnit. Důvody jsou naše a záměrně se neopírají o žádný výzkum.
+druh: obhajoba
+obdobi: 2
+scena: "V Ciceronově knize má Philus, nejpoctivější z celé společnosti, mluvit pro nespravedlnost. Nevěří jí ani trochu a bojí se, že se ušpiní. Nakonec to vezme: kdo hledá zlato, taky se nebojí umazat, a oni hledají spravedlnost."
+otazka: Mají být ve škole o přestávkách zakázané telefony?
+zdroje: [cicero-de-re-publica-iii]
+vyzva: "Teď jsi v kůži Phila: mluvíš za druhou stranu, i když jí nevěříš. Které dva důvody jsou její nejsilnější?"
+strany:
+  - nazev: Zakázat
+    postoj: Ano, o přestávce ať jsou telefony pryč.
+    duvody:
+      - text: Když ho nemá nikdo, nikomu nic neuteče.
+        umi: "Míří na potíž, kterou jeden člověk nevyřeší: odložit telefon je těžké, dokud ho ostatní drží."
+        slabina: "Platí, jen když zákaz dodrží všichni. Co s těmi, kdo ho obejdou?"
+      - text: Lidi spolu začnou víc mluvit.
+        umi: "Neříká jen, co se ztratí, ale i co se dá získat."
+        slabina: "Slibuje víc, než zákaz umí. Kdo stojí o přestávce sám, toho k ostatním nepřivede."
+      - text: Nikdo tě nebude natáčet, když o tom nevíš.
+        umi: "Chrání ty, kdo se sami těžko brání."
+        slabina: "Tajně natáčet druhé se nemá ani teď. Nestačilo by hlídat právě tohle?"
+      - text: Hlava si odpočine na další hodinu.
+        umi: "Připomíná, k čemu přestávka vlastně je."
+        slabina: "Je to domněnka o všech najednou. Co když si někdo odpočine právě u písničky v telefonu?"
+      - text: Škola má i jiná pravidla, která si nevybíráme.
+        umi: "Ukazuje, že zákaz by nebyl nic neslýchaného."
+        slabina: "Že škola pravidla mít smí, ještě neznamená, že je dobré tohle."
+  - nazev: Nechat
+    postoj: Ne, o přestávce ať o telefonu rozhoduje každý sám.
+    duvody:
+      - text: Přestávka je jediný čas, který je ve škole můj.
+        umi: "Mluví o svobodě tam, kde jí je málo."
+        slabina: "Tvoje volba mění i přestávku ostatních. S kým si má povídat ten, kdo telefon odložil?"
+      - text: Zacházet s telefonem se naučím, jen když ho mám.
+        umi: "Obrací zákaz proti jeho vlastnímu cíli: po škole už nikdo hlídat nebude."
+        slabina: "Kdo se něco učí, potřebuje i někoho, kdo řekne, že to přehání. Kdo by to tady byl?"
+      - text: Potřebuju napsat domů nebo najít spoj.
+        umi: "Je to potřeba, kterou zná každý, i ten, kdo je pro zákaz."
+        slabina: "Dala by se vyřešit výjimkou. Neříká, proč mít telefon v ruce celou přestávku."
+      - text: Zákaz potrestá i ty, kdo nikomu nevadí.
+        umi: "Ptá se na spravedlnost: proč má jeden platit za druhého?"
+        slabina: "Stejně by šlo mluvit proti spoustě pravidel, která ti nevadí. V čem je tohle jiné?"
+      - text: Kdo bude chtít, ten si ho stejně vytáhne.
+        umi: "Nutí druhou stranu říct, jak by zákaz doopravdy fungoval."
+        slabina: "Pravidlo, které někdo obejde, může pořád měnit, jak vypadá přestávka ostatních."
+moznostiPohybu:
+  stejne: "Teď ale víš, co nejsilnějšího proti němu stojí. Který z těch dvou důvodů by ti dal při hádce nejvíc práce?"
+  trochu: "Který důvod to udělal? Zkus ho říct někomu, kdo si myslí totéž co ty na začátku."
+  jinak: "Změnit názor kvůli dobrému důvodu není prohra. Co by na to řekl tvůj názor z doby před chvílí?"

@@ -25,7 +25,9 @@ Osm lidí najednou by byla dlouhá větev. Práce jde po třetinách a každá s
 | P7a | Tři profily, stránka pokusu Achilles a želva, hlas Pyrrhóna na otázce 7 | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-cesta` a `atlas-psani` | hotovo 24. 12. 2026 |
 | R1 | Revize první třetiny, opravy, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | hotovo 24. 12. 2026 (`docs/revize/antika-dluh-r1-2026-12-24.md`); schváleno a sloučeno do hlavní větve 24. 12. 2026 |
 | P6b | Podklady: Zénón z Kitia, Chrýsippos, Cicero, Karneadova deska | Sonnet 5.5 · high; Karneadés Opus 5.5 · high (sporný pramen) | hotovo 24. 12. 2026 (`docs/podklady/antika-dluh-2.md`) |
-| K2, P7b, R2 | Kresby, tři profily, stránka pokusu, revize | jako první třetina | K2 na řadě |
+| K2 | Kresba Válec, formáty Příběh v obrazech a Obhaj opak | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | hotovo 24. 12. 2026 (zatím jen v dílně) |
+| P7b | Tři profily, stránka pokusu Karneadova deska, opravy hotových stránek | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-cesta` a `atlas-psani` | na řadě |
+| R2 | Revize druhé třetiny, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | čeká |
 | P6c | Podklady: Plótínos, Hypatia | Sonnet 5.5 · high; Hypatiina smrt Opus 5.5 · high | čeká |
 | K3, P7c, R3 | Kresby, dva profily, revize celé větve | jako první třetina | čeká |
 | Uzavření | Architektura, plán středověku, archiv, poučení do skillů | Opus 5.5 · medium | čeká |
@@ -175,22 +177,48 @@ Podklady: `docs/podklady/antika-dluh-2.md`.
 - U knihkupce četl knihkupec, ne Zénón. Stránka stoicismu a profil Kratéta a Hipparchie to mají obráceně, opraví P7b. Věk „asi třicet“ na stránce stoicismu nesedí s daty.
 - Lactantius má v latinském vydání desku v V, 16, 10, v anglickém překladu v kapitole 17.
 
-## Zadání dalšího kroku: K2
+## Po K2 (24. 12. 2026)
+
+Tři prvky stojí v dílně `/dilna/bloky/`. Texty a počty jsou v `src/lib/`, obsah bloků v `src/content/bloky/`, společný průchod je `tests/e2e/kresby-antika-2.spec.ts`.
+
+| Prvek | Vložení | Jak dopadl |
+| --- | --- | --- |
+| Válec | `<Valec id="valec" />`, `valec.ts` | Tip tlačítkem nebo klepnutím na šipku, pak strčení tažením ruky nebo tlačítkem. Kužel se valí bez prokluzu kolem špičky. Potom věta „To byla blbá přihrávka.“ a tři odpovědi, výklad a námitka. |
+| Příběh v obrazech | `<PribehVObrazech id="zenon-ztroskotani" />`, `obrazy.ts` | Pět kreslených scén a otázka před čtvrtou. Bez odpovědi se dál nedá. Listuje se tlačítky, čísly, šipkami i tažením. |
+| Obhaj opak | `<ObhajOpak id="cicero-telefony" />`, `obhajoba.ts` | Názor, opačná strana, dva důvody z pěti, co umí a kde mají slabinu, a jestli se názor pohnul. |
+
+**Nad čím jsem váhal**
+
+- **Situace u Válce.** Výtka po zápase je záměrně lehká. Urážka nebo rána by zněla, jako by za odpověď mohl ten, komu někdo ublížil. Kresba to navíc říká výslovně.
+- **Jestli má otázka u Zénóna listování zastavit.** Zastaví ho, jinak by čtvrtý obraz odpověď prozradil.
+- **Důvody pro telefony a proti nim jsou naše** a neopírají se o žádný výzkum. Otázku může autor vyměnit v YAML.
+
+**Pro P7b**
+
+- Text před Válcem nesmí prozradit, co udělá kužel, a text před Příběhem v obrazech nesmí zmínit Kratéta.
+- Příběh v obrazech sám vypráví loď, knihkupce i sloupoví. Stránka je neopakuje, jen na ně naváže.
+- Oba bloky ukládají odpověď do deníku; stejné `id` na dvou stránkách by sdílelo stav.
+- Nová scéna do Příběhu v obrazech: jméno do `src/lib/sceny-obrazu.ts` a kresba do `ScenaObrazu.svelte`.
+
+## Zadání dalšího kroku: P7b
 
 ```text
-Pokračuj ve větvi antika-dluh: krok K2, prvky druhé třetiny (kresba Válec, formáty Příběh v obrazech a Obhaj opak).
-Model a úsilí: Opus 5.5 · high, skilly atlas-komponenta a atlas-psani.
+Pokračuj ve větvi antika-dluh: krok P7b, profily Zénóna z Kitia, Chrýsippa a Cicerona, stránka pokusu Karneadova deska a opravy hotových stránek.
+Model a úsilí: Opus 5.5 · high, skilly atlas-osobnost, atlas-cesta a atlas-psani (data atlas-data).
 
 Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git a npm přes Desktop Commander, soubory piš přes device_bash. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív převezmi do větve main, pokud se posunul.
 
-Čti jen: CLAUDE.md, docs/styl.md, docs/design.md, docs/svety.md, docs/plany/antika-dluh.md (Po K1, Po P6b), docs/podklady/antika-dluh-2.md, jednu hotovou kresbu (Vahy) a blok ZmenJednuVec jako vzor.
+Čti jen: CLAUDE.md, docs/styl.md, docs/plany/antika-dluh.md (Po P6b, Po K2), docs/podklady/antika-dluh-2.md. Vzory: src/content/osobnosti/pyrrhon.mdx pro profil, src/content/pokusy/achilles-a-zelva.mdx pro pokus. Celek je velký: po každé stránce commit.
 
 Udělej:
-1. Válec (Chrýsippos): student strčí stejnou silou do válce, kužele a krychle a předem tipne, co se stane. Válec se valí rovně, kužel zatáčí, krychle se zastaví. Krychle je naše, v prameni je válec a káča. Potom jedna situace z rozhovoru: totéž strčení, tři různé odpovědi. Na konci námitka: válec si svůj tvar nevybral.
-2. Příběh v obrazech (Zénón z Kitia), znovupoužitelný formát: pět obrazů, listování klepnutím, klávesnicí i tažením. Loď s purpurem; břeh; knihkupec čte nahlas; Kratés jde kolem; sloupoví. Hrnec polévky jen odkazem. Před čtvrtým obrazem otázka, co by udělal student.
-3. Obhaj opak (Cicero), znovupoužitelný formát: student si vybere stranu, dostane opačnou, z pěti důvodů vybere dva nejsilnější a dozví se, co který umí a kde má slabinu. Nakonec řekne, jestli se jeho názor pohnul. Rámec: Philus hájí nespravedlnost, které nevěří. Otázka návrhem: mají být o přestávkách zakázané telefony?
-4. Všechno do dílny /dilna/bloky/, texty a počty v src/lib/, jednotkové testy a průchod v tests/e2e/ podle kresby-antika.spec.ts. Snímky 390 a 1440 px, světlý i tmavý režim, omezený pohyb.
-5. Zapiš do plánu Po K2 a plné zadání P7b (tři profily, stránka pokusu Karneadova deska s blokem Změň jednu věc, opravy hotových stránek z podkladů).
+1. Data: prameny a citáty z podkladů do zdroje.yaml. Nejdřív ověř, že tam nejsou pod jiným id; dl-vii-4 a cicero-de-re-publica-iii přidal K2. Větu Lactantia porovnej s vydáním CSEL 19; co ověřit nejde, vynech. Vztah chrysippos → cicero (vliv-textem) přidej, jen když ho unese pramen.
+2. Profil Zénóna z Kitia: PribehVObrazech zenon-ztroskotani, za uši a ne za plášť, poznání jako dlaň a pěst, Seřaď na ose. Citát o ztroskotání dej za obrazy, ne před ně. Hrnec polévky jen odkazem. Věk ani smrt neuváděj. Stránka řekne, že přišel o náklad, ne o blízkého člověka.
+3. Profil Chrýsippa: Valec, závod (vyhrávat ano, podrážet ne; O povinnostech III, 42) jako hlavní citát, Kdo je na tvé straně. Citát o válci nese otázka 4, sem jen odkaz. Krychli mu nepřipisuj, smrt vynech. Stránka musí říct, že komu někdo ublíží, ten za to nemůže.
+4. Profil Cicerona: ObhajOpak cicero-telefony, obě strany podle Lucullu a Tuskulských hovorů, Doplň citát. Smrt jednou větou.
+5. Pokus Karneadova deska: Změň jednu věc se čtyřmi změnami z podkladů (někdo se dívá, deska je tvoje, doplavali jste oba naráz, drží ji ten, kdo loď potopil), potom hlasy (Karneadés podle Lactantia, Hekatón u Cicerona, Lactantiova odpověď) a Kdo by to řekl?. Příběh s deskou připisuje Karneadovi až Lactantius a název je pozdější. Hekatónovo „ustoupí ten, na jehož životě záleží míň“ nesmí být volba ani rada, nanejvýš jeho názor s námitkou: kdo to má určit? Utonutí bez líčení, na konci žádný verdikt. Most k poslednímu místu, které chtějí dva, je náš a lehčí než deska; přiznej to.
+6. Opravy hotových stránek: ve src/content/smery/stoicismus.mdx a v profilu Kratéta a Hipparchie četl knihkupec a Zénón poslouchal; na stránce stoicismu vynech „asi třicet“. Oprav i poznámku u pramene dl-vii-2.
+7. U všech tří smaž příznak medailonek a oprav počty v testech. Hlavní postava zůstává u Zénóna. Zkontroluj katalog hodin a docs/design.md.
+8. Obě šířky, oba režimy, klávesnice, testy dotčených částí, snímky přilož. Zapiš stav a zadání R2 do plánu.
 
-Hranice: Válec nesmí znít jako vina toho, komu někdo ublížil. Obhaj opak jen pro otázky, kde mají obě strany slušné důvody. Žádná stránka mimo dílnu. Commit česky do větve, bez výslovného souhlasu nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. V Playwrightu nepoužívej filtr antika-dluh.
+Hranice: commit česky do větve, nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. Nové osoby nepřidávej (Hekatón, Philus, Laelius a Lactantius se popíšou tím, kým jsou). V Playwrightu piš filtr antika-dluh.spec, ne antika-dluh. Rozhodnutí pokládej jako kartičky.
 ```
