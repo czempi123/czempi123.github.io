@@ -1,0 +1,130 @@
+# Vzorová hodina 6 (větev vzorove-hodiny). Stůl a stolovost podle Platónova portrétu (kapitola 03), jeskyně podle
+# cesty 3 (kroky 1 a 3), Aristotelovy námitky podle Sporu v kroku 5. Popisování stolu je pro hodinu.
+cislo: 6
+nazev: Je to, co vidím, celá skutečnost?
+perex: >-
+  Jeden popisuje divný stůl, druhý ho kreslí a nesmí se podívat. Pak stačí jediné slovo a každý nakreslí stůl jiný.
+  Který je ten pravý? Na to odpovídá Platón a jeho žák Aristotelés s ním nesouhlasí.
+obdobi: 1
+stitek: 4. ročník, antika
+zarazeni: 4. ročník, Antická filozofie (Platón a Aristotelés). Jde i do mediální výchovy.
+vychazi: { odkaz: "/cesta/je-to-co-vidim-cela-skutecnost/", text: "Cesta Je to, co vidím, celá skutečnost?" }
+cil: Vysvětlíš, kde podle Platóna a kde podle Aristotela je to, co mají všechny stoly společné, a řekneš, komu dáš za pravdu.
+odnesou:
+  - Pro Platóna jsou věci, které vidíme, jen obrazy idejí.
+  - Podle Aristotela je to společné ve věcech samých, ne vedle nich.
+  - Většinu světa znám z druhé ruky a vyplatí se vědět, z čí.
+rvp: [1, 2, 3]
+kompetence: [k učení, komunikativní, digitální]
+priprava:
+  - Vytiskni předlohu, jednu do každé lavice. Rozdávej ji rubem nahoru.
+  - Zkus si kresbu jeskyně a přepni oba pohledy.
+kroky:
+  - nazev: Popiš, neukazuj
+    minut: 11
+    forma: dvojice
+    zastaveni: [{ id: "b:skutecnost-popis" }]
+    ucitel: >-
+      V prvním kole vidí předlohu jen jeden z dvojice. Popisuje tvary, ale neřekne, co to je. Druhý kreslí a na nic se neptá.
+
+
+      Pak kreslí všichni. Řekni jediné slovo: stůl. Po minutě zvednou obrázky nad hlavu a teprve teď ukaž předlohu.
+    rekni: Každý z vás nakreslil jiný stůl. Podle čeho všichni víme, že je to stůl?
+    cekej: >-
+      Odpověď „má čtyři nohy a desku“ zkoušej na předloze a na obrázcích třídy. Skoro vždycky se najde stůl, který jí uteče.
+  - nazev: Stoly a stíny
+    minut: 11
+    forma: vyklad
+    zastaveni: [{ id: "b:skutecnost-vyklad" }, { id: "b:jeskyne-pohledy", podoba: kresba }]
+    ucitel: >-
+      Vyprávěj podle bodů. Po třetím promítni kresbu jeskyně: nejdřív, co vidí vězni, pak celou jeskyni.
+      Výstup ven dopověz už u kresby.
+  - nazev: Kde je ten pravý?
+    minut: 10
+    forma: trida
+    zastaveni: [{ id: "b:cesta3-aristoteles-spor", podoba: otevrena }]
+    ucitel: >-
+      Řekni oba názory. Platón: stoly se rozpadnou, to, čím je stůl stolem, ne. Skutečnější je tedy to společné.
+      Aristotelés: nejdřív je tenhle stůl tady a to společné je v něm.
+
+
+      Jedna strana třídy hájí Platóna, druhá Aristotela. Po čtyřech minutách si strany vymění a každá zopakuje
+      nejsilnější důvod té druhé.
+    cekej: >-
+      Platónovi pomůže čtverec: na tabuli je každý křivý, a přesto o čtverci víme přesné věci.
+      Aristotelovi pomůže otázka, kdo podle idejí věci dělá.
+  - nazev: Odkud to vím?
+    minut: 8
+    forma: trida
+    zastaveni: [{ id: "b:cesta3-odkud-to-vim", podoba: moznosti }]
+    ucitel: >-
+      Zařaďte společně čtyři karty: oběd, válku, svět včera a dvakrát dvě. U každé nech třídu ukázat na koš
+      a zeptej se jednoho, kdo ukázal jinam než ostatní.
+    rekni: Vězni si mysleli, že stíny jsou všechno. Kde se díváš na stíny ty a kdo je na stěnu vrhá?
+  - nazev: Lístek na odchod
+    minut: 5
+    forma: sam
+    zastaveni: [{ id: "b:skutecnost-listek" }]
+    ucitel: >-
+      Každý dopíše obě věty. Dva lístky, které si odporují, přečti na začátku příští hodiny.
+prvky:
+  - druh: popis
+    id: skutecnost-popis
+    nazev: Popiš, neukazuj
+    otazka: Nakreslíš věc, kterou vidí jen soused?
+    predloha: stul
+    karta: Popisuj jen tvary a polohu. Neříkej, co to je ani k čemu to slouží. Papír nikomu neukazuj.
+    faze:
+      - { nazev: Popis, minut: 4, co: "Jeden popisuje tvary, druhý kreslí. Co to je, se neříká." }
+      - { nazev: Jedno slovo, minut: 1, co: "Teď kreslí všichni. Stačí jedno slovo, řekne ho učitel." }
+      - { nazev: Porovnání, minut: 2, co: "Zvedněte obrázky. Co mají všechny společné?" }
+  - druh: vyklad
+    id: skutecnost-vyklad
+    nazev: Platón
+    otazka: Čím je stůl stolem?
+    body:
+      - text: Stolů je mnoho a každý se jednou rozpadne.
+        ucitel: Spočítejte stoly ve třídě. Jeden je poškrábaný, druhý se kývá. A přesto všem říkáme stejně.
+      - text: Čím je stůl stolem, je jen jedno.
+        ucitel: Platón tomu říkal idea. Truhlář se na ni podle něj dívá, když stůl dělá, ale sám ji nevyrobil. Diogenés prý namítl, že stůl vidí, stolovost nikde.
+      - text: Vězni vidí jen stíny.
+        ucitel: Lidé v jeskyni jsou od dětství spoutaní a dívají se na stěnu. Za zády jim hoří oheň a někdo nosí sochy a nářadí. Podobní nám, říká Sókratés.
+      - text: Jeden vyjde ven a nic nevidí.
+        ucitel: Slunce ho oslní, musí si zvykat. Když se vrátí, nevyzná se ve tmě a vězni se mu smějí. Sám Sókratés dodá, že bůh ví, jestli je to pravda.
+  - druh: listek
+    id: skutecnost-listek
+    nazev: Než odejdeš
+    otazka: Komu dáš za pravdu?
+    minut: 4
+    vety:
+      - To, co mají všechny stoly společné, je…
+      - Na vlastní oči jsem neviděl, a přesto vím, že…
+list:
+  - nazev: Kresli podle slov
+    pokyn: Soused popisuje, ty kreslíš. Na nic se neptej.
+    radku: 9
+    kresba: true
+  - nazev: Jedno slovo
+    pokyn: Nakresli, co řekne učitel. Máš minutu.
+    radku: 9
+    kresba: true
+nestihas: >-
+  Kresbu jeskyně přeskoč a jeskyni jen dopověz. Z karet Odkud to vím? vezmi válku a dvakrát dvě.
+dveHodiny: >-
+  Druhá hodina patří návratu do jeskyně. Kdo viděl slunce, smí ostatním pro jejich dobro lhát? Otázka i volba jsou
+  v sedmém kroku cesty.
+bezTechniky: >-
+  Stačí vytištěná předloha. Jeskyni nakresli na tabuli jako řez: stěna, vězni, zídka, oheň a cesta ven.
+hodnoceni: >-
+  Nehodnotí se kreslení. Všímej si, jestli student umí říct důvod Platóna i Aristotela a nezamění je.
+citliva:
+  - Při kreslení se někdo ztrapní rád a někdo vůbec. Obrázky zvedají všichni naráz a nikoho nevyvolávej.
+  - Jeskyně svádí k tomu, že vězni jsou ti druzí. Sókratés říká, že jsou podobní nám.
+  - Karta o válce se může někoho týkat osobně. Klidně vezmi jinou.
+otazky:
+  - Existoval by čtverec, kdyby nikdy nikdo žádný nenakreslil?
+  - Má svou ideu i bláto a špína?
+  - Jak poznáš člověka, který byl venku, od člověka, který to jen říká?
+doma:
+  text: Přečti si, jak se Diogenés s Platónem hádali o stůl, a postav se na jednu stranu.
+  zastaveni: ["b:platon-diogenes-skutecnost", "k:je-to-co-vidim-cela-skutecnost/7"]

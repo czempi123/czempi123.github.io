@@ -12,12 +12,12 @@ const hodiny: ZaznamHodiny[] = readdirSync(slozka).filter((f) => f.endsWith('.ya
 describe('vzorové hodiny', () => {
   it('obsah nemá chyby (45 minut, prvky v krocích, krátké věty a body výkladu)', () => expect(chybyHodin(hodiny)).toEqual([]));
 
-  it('každá hodina má místo pro výklad, společný úkol a lístek na odchod', () => {
+  it('každá hodina má místo pro výklad, společný úkol a psaní na konec (lístek nebo dopis)', () => {
     for (const { id, data } of hodiny) {
       const druhy = data.prvky.map((p) => p.druh);
       expect(druhy, id).toContain('vyklad');
-      expect(druhy, id).toContain('listek');
-      expect(druhy.some((d) => !['vyklad', 'listek'].includes(d)), id).toBe(true);
+      expect(druhy.some((d) => ['listek', 'dopis'].includes(d)), id).toBe(true);
+      expect(druhy.some((d) => !['vyklad', 'listek', 'dopis'].includes(d)), id).toBe(true);
     }
   });
 
@@ -30,6 +30,12 @@ describe('vzorové hodiny', () => {
     expect(c).toContain('46 minut');
     expect(c).toContain('není v žádném kroku');
     expect(c).toContain('který před ním není');
+  });
+
+  it('seznam jde podle školního roku: podle čísla vyjdou ročníky a období za sebou', () => {
+    const poradi = [...hodiny].sort((a, b) => a.data.cislo - b.data.cislo).map((h) => h.data.stitek);
+    expect(poradi).toEqual([...poradi].sort((a, b) => a.localeCompare(b, 'cs')));
+    expect(poradi[0]).toContain('3. ročník');
   });
 
   it('rozpis minut navazuje', () => expect(rozpis([{ minut: 4 }, { minut: 9 }, { minut: 32 }])).toEqual(['0–4', '4–13', '13–45']));

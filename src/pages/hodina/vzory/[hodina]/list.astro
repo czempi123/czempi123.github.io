@@ -1,9 +1,10 @@
 ---
-// Listy pro studenty k vytištění: pracovní list, karty rolí, karty stop a lístky na odchod. Karty se skládají z prvků hodiny,
+// Listy pro studenty k vytištění: pracovní list, karty rolí, karty stop, předloha k popisu, dopis a lístky na odchod. Karty se skládají z prvků hodiny,
 // takže text na papíru a na plátně je vždycky stejný. Bez pokynů pro učitele.
 import { getCollection } from 'astro:content';
 import Zakladni from '../../../../layouts/Zakladni.astro';
 import { radek } from '../../../../lib/bloky';
+import { predloha } from '../../../../lib/predlohy';
 import { adresaVzoru, type PrvekDruhu, type ZaznamHodiny } from '../../../../lib/vzorove-hodiny';
 
 export const getStaticPaths = async () => (await getCollection('hodiny')).map((h) => ({ params: { hodina: h.id }, props: { zaznam: { id: h.id, data: h.data } } }));
@@ -11,6 +12,8 @@ interface Props { zaznam: ZaznamHodiny }
 const { id, data: h } = Astro.props.zaznam;
 const role = h.prvky.find((p): p is PrvekDruhu<'role'> => p.druh === 'role');
 const stopy = h.prvky.find((p): p is PrvekDruhu<'stopy'> => p.druh === 'stopy');
+const popis = h.prvky.find((p): p is PrvekDruhu<'popis'> => p.druh === 'popis');
+const dopis = h.prvky.find((p): p is PrvekDruhu<'dopis'> => p.druh === 'dopis');
 const listek = h.prvky.find((p): p is PrvekDruhu<'listek'> => p.druh === 'listek');
 ---
 <Zakladni titulek={`${h.nazev} Listy pro studenty`} popis="Pracovní list a karty k vytištění." drobecky={[{ text: 'Vzorové hodiny', href: '/hodina/vzory/' }, { text: h.nazev, href: adresaVzoru(id) }, { text: 'Listy' }]} hledat={false} svet="tvuj">
@@ -27,7 +30,7 @@ const listek = h.prvky.find((p): p is PrvekDruhu<'listek'> => p.druh === 'listek
           <div class="pole">
             <h3>{p.nazev}</h3>
             <p set:html={radek(p.pokyn)} />
-            {p.pulky
+            {p.kresba ? <div class="ramecek" style={`height: ${p.radku * 34}px`} /> : p.pulky
               ? <div class="pulky">{p.pulky.map((x) => <div><b>{x}</b>{Array.from({ length: p.radku }, () => <i />)}</div>)}</div>
               : Array.from({ length: p.radku }, () => <i />)}
           </div>
@@ -49,6 +52,25 @@ const listek = h.prvky.find((p): p is PrvekDruhu<'listek'> => p.druh === 'listek
         <div class="karty">
           {stopy.stopy.map((s) => <div class="karta-tisk"><h2 class="mala" set:html={radek(s.otazka)} /><p set:html={radek(s.odpoved)} /></div>)}
         </div>
+      </section>
+    )}
+    {popis && (
+      <section class="papir" aria-label="Předloha k popisu">
+        <div class="karty">
+          {Array.from({ length: 2 }, () => (
+            <div class="karta-tisk predloha">
+              <p set:html={radek(popis.karta)} />
+              <svg viewBox={predloha(popis.predloha).viewBox} role="img" aria-label={predloha(popis.predloha).popis} set:html={predloha(popis.predloha).kresba} />
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+    {dopis && (
+      <section class="papir dopis" aria-label="Dopis sám sobě">
+        <p class="otevrit" set:html={radek(dopis.otevrit)} />
+        <h2 set:html={radek(dopis.osloveni)} />
+        {dopis.vety.map((v) => <div class="veta"><b set:html={radek(v)} />{Array.from({ length: 4 }, () => <i />)}</div>)}
       </section>
     )}
     {listek && (
@@ -82,6 +104,10 @@ const listek = h.prvky.find((p): p is PrvekDruhu<'listek'> => p.druh === 'listek
   .karta-tisk ul { margin: 0; padding-left: 1.1em; }
   .veta { margin-bottom: var(--s-4); }
   .zprava { margin: 0 0 var(--s-5); padding: var(--s-4) var(--s-5); border-radius: 18px 18px 18px 3px; background: var(--listek); font-family: var(--font-sans); }
+  .ramecek { margin-top: var(--s-3); border: 1px solid var(--tuzka); }
+  .predloha svg { display: block; width: 100%; max-height: 300px; color: var(--ink); }
+  .otevrit { margin: 0 0 var(--s-5); font-family: var(--font-sans); font-weight: 600; }
+  .dopis .veta { margin-bottom: var(--s-6); }
   @media print {
     :global(.hlavicka), :global(.drobecky), :global(.paticka), :global(nav.lista), :global(.preskocit), :global(.hodina-lista), .neTisk { display: none !important; }
     .papir { max-width: none; margin: 0; padding: 0; box-shadow: none; break-after: page; }

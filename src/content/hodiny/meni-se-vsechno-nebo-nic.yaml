@@ -1,0 +1,151 @@
+# Vzorová hodina 4 (větev vzorove-hodiny). Loď, řeka a Aristotelés podle cesty 2 (kroky 1 až 4), banán podle
+# Parmenidova profilu (kapitola Změna pod lupou). Karty na čáru jsou pro hodinu.
+cislo: 4
+nazev: Mění se všechno, nebo nic?
+perex: >-
+  Třída se staví na čáru mezi „pořád totéž“ a „už něco jiného“. Nejdřív kvůli staré lodi, pak kvůli řece
+  a nakonec kvůli sobě za pět let. Mezitím do toho mluví Hérakleitos, Parmenidés a Aristotelés.
+obdobi: 1
+stitek: 4. ročník, antika
+zarazeni: 4. ročník, Antická filozofie (první filozofové). Jde i k tématu osobnost a její vývoj.
+vychazi: { odkaz: "/cesta/jsem-porad-tentyz-kdyz-se-menim/", text: "Cesta Jsem pořád tentýž, když se měním?" }
+cil: Řekneš, co musí zůstat, aby věc byla pořád táž, a zkusíš to i na sobě.
+odnesou:
+  - Hérakleitova řeka je táž, i když v ní teče pořád jiná voda.
+  - Parmenidés se ptá, jak může začít být něco, co předtím nebylo.
+  - Podle Aristotela při změně něco odejde a něco zůstane.
+rvp: [1, 2, 3]
+kompetence: [k učení, k řešení problémů, komunikativní]
+priprava:
+  - Uvolni v místnosti pruh od zdi ke zdi. Kdo stát nemůže nebo nechce, ukáže místo rukou.
+  - Zkus si kresbu lodi a přepni ji na druhou loď.
+kroky:
+  - nazev: Čára v místnosti
+    minut: 10
+    forma: trida
+    zastaveni: [{ id: "b:zmena-cara" }]
+    ucitel: >-
+      Řekni dvě věty o lodi: Athéňané uchovávali loď, na které se prý Théseus vrátil z Kréty.
+      Když některé prkno zpuchřelo, vsadili místo něj nové.
+
+
+      U každé karty si třída stoupne na čáru a ty zapíšeš počty. Zeptej se jednoho člověka z každého kraje a jednoho zprostředka.
+    rekni: Na konci budeš umět říct, co na tobě musí zůstat, abys to byl pořád ty.
+    cekej: >-
+      Mezi první a druhou kartou se třída obvykle pohne. Zeptej se, u kterého prkna se to stalo.
+  - nazev: Řeka a banán
+    minut: 10
+    forma: vyklad
+    zastaveni: [{ id: "b:zmena-vyklad" }]
+    ucitel: >-
+      Vyprávěj podle bodů. U banánu nech třídu odpovědět a každou odpověď vezmi vážně: odkud se žlutá vzala?
+    cekej: >-
+      Zazní, že žlutá v banánu už nějak byla. To je dobrý tah. Odlož ho, za chvíli ho udělá Aristotelés.
+  - nazev: Která je Théseova?
+    minut: 10
+    forma: dvojice
+    zastaveni: [{ id: "b:lod-po-prknech", podoba: kresba }, { id: "b:cesta2-ktera-je-theseova", podoba: moznosti }]
+    ucitel: >-
+      Vyměňuj na plátně prkna a nech třídu zavolat stop, až to podle ní přestane být Théseova loď.
+      Pak přepni na druhou loď: ze starých prken ji někdo složil znovu.
+
+
+      Dvojice mají tři minuty. Jeden hájí loď v přístavu, druhý loď ze starých prken. Potom společně vyberte odpověď,
+      proti které se našla nejtěžší námitka.
+  - nazev: Co zůstává
+    minut: 4
+    forma: vyklad
+    zastaveni: [{ id: "b:zmena-vyklad-zustava" }]
+    ucitel: Vrať se k banánu a k tomu, co o něm třída řekla. Teprve pak přidej město.
+  - nazev: Ty za pět let
+    minut: 6
+    forma: trida
+    zastaveni: [{ id: "b:zmena-cara-podruhe" }]
+    ucitel: >-
+      Postavte se na čáru ještě jednou, jen kvůli poslední kartě. Pak ukaž první kolo.
+      Kdo se posunul, řekne jednou větou, která věc z hodiny s ním pohnula.
+  - nazev: Lístek na odchod
+    minut: 5
+    forma: sam
+    zastaveni: [{ id: "b:zmena-listek" }]
+    ucitel: >-
+      Každý dopíše obě věty. Lístek si nechá, nevybírej ho.
+prvky:
+  - druh: cara
+    id: zmena-cara
+    nazev: Čára v místnosti
+    otazka: Je to pořád totéž?
+    vlevo: Pořád totéž
+    vpravo: Už něco jiného
+    karty:
+      - { id: prkno, text: Loď s jedním novým prknem }
+      - { id: lod, text: Loď se všemi prkny novými }
+      - { id: reka, text: "Řeka, ve které teče jiná voda než včera" }
+      - { id: ty, text: Ty za pět let }
+  - druh: vyklad
+    id: zmena-vyklad
+    nazev: Hérakleitos a Parmenidés
+    otazka: Jak se může něco změnit?
+    body:
+      - text: Tytéž řeky, jiné a zase jiné vody.
+        ucitel: Hérakleitos z Efesu, kolem roku 500 př. n. l. Řeka je táž a voda jiná. Kdyby v ní voda stála, řeka by to nebyla.
+      - text: „Dvakrát do téže řeky nevstoupíš.“
+        ucitel: Tak ho podává až Platón, o sto let později. Zeptej se, v čem se ty dvě věty liší. V první řeka zůstává.
+      - text: Kam zmizel zelený banán?
+        ucitel: Parmenidés z Eleje píše báseň, ve které mluví bohyně. Zkus její otázku na banánu. Žlutý tu včera nebyl, tak odkud se vzal?
+      - text: Z ničeho nic nevznikne.
+        ucitel: Co není, o tom se podle bohyně nedá ani mluvit. Vznikat a zanikat jsou prý jen jména, která si lidé ustanovili.
+  - druh: vyklad
+    id: zmena-vyklad-zustava
+    nazev: Aristotelés
+    otazka: Co při změně zůstává?
+    body:
+      - text: Banán zůstal, zelená odešla.
+        ucitel: Aristotelés to ukazuje na člověku, který se stal vzdělaným. Člověk zůstal, nevzdělanost ne. Z ničeho tu nevzniklo nic.
+      - text: Je město totéž, když se vystřídají lidé?
+        ucitel: Podle Aristotela rozhoduje, jak je město uspořádané, ne kdo v něm zrovna žije. Zeptej se, jestli to platí i o vaší třídě.
+  - druh: cara
+    id: zmena-cara-podruhe
+    nazev: Čára podruhé
+    otazka: Budeš to pořád ty?
+    vlevo: Pořád totéž
+    vpravo: Už něco jiného
+    predtim: zmena-cara
+    karty:
+      - { id: ty, text: Ty za pět let }
+  - druh: listek
+    id: zmena-listek
+    nazev: Než odejdeš
+    otazka: Co na tobě zůstane?
+    minut: 4
+    vety:
+      - Změnit se na mně může…
+      - Abych to byl pořád já, musí zůstat…
+list:
+  - nazev: Loď v přístavu, nebo ze starých prken?
+    pokyn: Zapiš nejsilnější důvod pro svou loď a námitku, kterou řekl soused.
+    radku: 5
+    pulky: [Můj důvod, Jeho námitka]
+  - nazev: Co zůstává
+    pokyn: Vyber věc, která se změnila, a přesto jí říkáš stejně. Co odešlo a co zůstalo?
+    radku: 4
+    pulky: [Odešlo, Zůstalo]
+nestihas: >-
+  Na čáře vynech řeku, přijde ve výkladu. Druhou loď jen ukaž a hlasujte o ní rukama.
+dveHodiny: >-
+  Ve druhé hodině postav proti sobě Seneku a Plútarcha. Četli stejnou řeku a každý z ní pro člověka vyvodil něco jiného.
+  Spor je v šestém kroku cesty.
+bezTechniky: >-
+  Čára potřebuje jen místo na podlaze. Loď nakresli na tabuli a stará prkna přikresluj vedle.
+hodnoceni: >-
+  Nehodnotí se, kde kdo stál. Všímej si, jestli student řekne, podle čeho rozhoduje, a drží se toho i u další karty.
+citliva:
+  - Kdo prošel nemocí, stěhováním nebo rozpadem rodiny, o sobě mluvit nemusí. Stačí, že si na čáru stoupne.
+  - Změnit se není selhání a zůstat stejný taky ne. Ani jeden kraj čáry nechval.
+otazky:
+  - Smí se slib, který jsi dal v deseti letech, brát vážně i dnes?
+  - Je to pořád táž kapela, když v ní nezůstal nikdo z původních členů?
+  - Co kdyby Hérakleitos a Parmenidés měli pravdu oba?
+doma:
+  text: Rozhodni u šesti vět, jestli mluví o jedné věci, nebo o dvou stejných. Pak najdi vlastní větu, kde se to plete.
+  zastaveni: ["b:cesta2-tentyz-stejny", "b:cesta2-seneca-plutarchos"]
