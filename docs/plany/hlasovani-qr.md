@@ -36,4 +36,5 @@ Větev vychází z `main` (feb7dac), worktree `.claude/worktrees/hlasovani-qr`.
 | --- | --- |
 | Web, služba a testy na počítači | hotovo 26. 12. 2026 (30 telefonů naráz proti místní službě) |
 | Účet a nasazení na Cloudflare, adresa do `SLUZBA` | hotovo 26. 12. 2026: `https://agora-hlasy.atlas-agora.workers.dev` |
-| Zkouška s opravdovými telefony, schválení, sloučení | zbývá |
+| Celé testy po převzetí `main` (a2dbdf6) | hotovo 26. 12. 2026 v cloudu: 1 379 z 1 381; dva snímky (`denik-kapitoly-390-noc`, `hra-serad-390-den`) se tam o 1 až 2 px liší i na čistém `main`, který na GitHubu prošel |
+| Schválení, sloučení, zkouška s opravdovými telefony | zbývá |
