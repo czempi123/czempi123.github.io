@@ -2,8 +2,8 @@
 // (telefon zhasne, wifi vypadne). Pravidla místnosti jsou v src/lib/hlasovani.ts, služba v sluzba/.
 import { ctiKod, KONEC, NENI, type OdKlienta, type OdSluzby } from './hlasovani';
 
-/** Adresa služby; prázdná = hlasování telefonem se nikde neukáže. Pro testy a zkoušku PUBLIC_HLASY při sestavení. */
-export const SLUZBA: string = import.meta.env.PUBLIC_HLASY ?? '';
+/** Adresa služby (nasazení: sluzba/README.md). PUBLIC_HLASY při sestavení ji přepíše; prázdná hlasování telefonem schová. */
+export const SLUZBA: string = import.meta.env.PUBLIC_HLASY ?? 'https://agora-hlasy.atlas-agora.workers.dev';
 
 export type StavSpojeni = 'pripojuju' | 'pripojeno' | 'konec' | 'neni';
 export interface Spojeni { posli(z: OdKlienta): void; zavri(): void }

@@ -35,5 +35,5 @@ Větev vychází z `main` (feb7dac), worktree `.claude/worktrees/hlasovani-qr`.
 | Krok | Stav |
 | --- | --- |
 | Web, služba a testy na počítači | hotovo 26. 12. 2026 (30 telefonů naráz proti místní službě) |
-| Účet a nasazení na Cloudflare, adresa do `SLUZBA` | čeká na účet autora |
+| Účet a nasazení na Cloudflare, adresa do `SLUZBA` | hotovo 26. 12. 2026: `https://agora-hlasy.atlas-agora.workers.dev` |
 | Zkouška s opravdovými telefony, schválení, sloučení | zbývá |
