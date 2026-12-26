@@ -1,0 +1,152 @@
+# Vzorová hodina 9 (větev vzorove-hodiny). Hrušky, řetěz a zahrada podle cesty 10 a Augustinova portrétu (Vyznání II a VIII).
+# Situace u benzinky je z cesty 10 (blok cesta10-parta); hlasování s očima otevřenýma a zavřenýma je pro hodinu.
+cislo: 9
+nazev: Proč dělám, co nechci?
+perex: >-
+  Třída hlasuje dvakrát o tomtéž: jednou se všichni vidí, podruhé mají zavřené oči. Rozdíl vysvětluje Augustin,
+  který v šestnácti šel s partou na hrušky, i když je nechtěl. Na konci si každý napíše dopis.
+obdobi: 3
+stitek: 4. ročník, středověk
+zarazeni: 4. ročník, Středověká filozofie. Jde i k psychologii, etice a prevenci.
+vychazi: { odkaz: "/cesta/proc-delam-co-nechci/", text: "Cesta Proč dělám, co nechci?" }
+cil: Poznáš, co tě v partě táhne a co drží zvyk, a připravíš si větu, se kterou se dá odejít.
+odnesou:
+  - Augustin by na hrušky sám nešel. Styděl se zůstat slušný.
+  - Vědět, co je lepší, nestačí. Zvyk drží, i když ho nikdo nehlídá.
+  - Kdo první řekne „já ne“, může pomoct i ostatním.
+rvp: [2, 3, 5]
+kompetence: [sociální a personální, občanská, komunikativní]
+priprava:
+  - Vytiskni dopis pro každého a připrav obálky, nebo list na závěr přeložte a zalepte.
+  - Zapiš si do kalendáře den, kdy dopisy vrátíš.
+kroky:
+  - nazev: Dvakrát totéž
+    minut: 8
+    forma: trida
+    zastaveni: [{ id: "b:nechci-hlas-oci" }, { id: "b:nechci-hlas-poslepu" }]
+    ucitel: >-
+      Přečti situaci u benzinky a nech hlasovat zvednutím ruky. Všichni se vidí. Zapiš počty.
+
+
+      Pak si všichni položí hlavu na lavici a zavřou oči. Hlasujte o tomtéž. Zapiš počty a teprve potom ukaž obě hlasování.
+    rekni: Otázka byla stejná. Co se změnilo?
+    cekej: >-
+      Když vyjdou počty stejně, je to taky výsledek. Zeptej se, jestli by to tak dopadlo i u té benzinky.
+  - nazev: Hrušky v noci
+    minut: 10
+    forma: vyklad
+    zastaveni: [{ id: "b:nechci-vyklad-hrusky" }]
+    ucitel: >-
+      Vyprávěj podle bodů. U druhého se zastav a sbírej důvody na tabuli. Augustin jich zkusil několik,
+      než našel ten svůj.
+  - nazev: Co by tě táhlo?
+    minut: 8
+    forma: dvojice
+    zastaveni: [{ id: "b:cesta10-parta", podoba: moznosti }]
+    ucitel: >-
+      Zpátky k benzince. Dvojice seřadí čtyři důvody od nejsilnějšího a dostane za úkol vymyslet větu,
+      kterou by se dalo odejít a neztratit tvář.
+
+
+      Věty řekněte nahlas. Napiš na tabuli tři, které by třída opravdu použila.
+    cekej: >-
+      Vtipné věty bývají nejlepší. Neopravuj je, jen se zeptej, jestli by fungovaly i venku.
+  - nazev: Řetěz
+    minut: 8
+    forma: vyklad
+    zastaveni: [{ id: "b:nechci-vyklad-retez" }, { id: "b:retez", podoba: kresba }]
+    ucitel: >-
+      Tentokrát nejde o partu, ale o odkládání. Po druhém bodu promítni kresbu a přidávej články.
+      U každého ať třída řekne příklad ze dne s telefonem.
+  - nazev: Dopis sám sobě
+    minut: 11
+    forma: sam
+    zastaveni: [{ id: "b:nechci-dopis" }]
+    ucitel: >-
+      Každý píše sám a potichu. Pak dopis zalepí a na obálku napíše jen jméno.
+
+
+      Dopisy vyber a za měsíc je vrať zavřené. Řekni předem, že je číst nebudeš, a dodrž to.
+    rekni: Píšeš člověku, který tě zná nejlíp. Nikdo jiný to číst nebude.
+prvky:
+  - druh: hlasovani
+    id: nechci-hlas-oci
+    nazev: U benzinky
+    situace: >-
+      Pátek večer, jdete v pěti z tréninku. „Kdo si troufne? Jedno pití, nikdo si toho nevšimne.“
+      Peníze máš a pít se ti nechce. Všichni se dívají na tebe.
+    otazka: Co uděláš?
+    moznosti:
+      - { id: vezmu, text: Vezmu ho }
+      - { id: zustanu, text: "Nevezmu, ale zůstanu s nimi" }
+      - { id: odejdu, text: Odejdu }
+  - druh: hlasovani
+    id: nechci-hlas-poslepu
+    nazev: U benzinky poslepu
+    otazka: "Zavři oči: co opravdu uděláš?"
+    predtim: nechci-hlas-oci
+    moznosti:
+      - { id: vezmu, text: Vezmu ho }
+      - { id: zustanu, text: "Nevezmu, ale zůstanu s nimi" }
+      - { id: odejdu, text: Odejdu }
+  - druh: vyklad
+    id: nechci-vyklad-hrusky
+    nazev: Augustin a hrušky
+    otazka: Proč ukradl hrušky, které nechtěl?
+    body:
+      - text: Hrušky nebyly ani hezké, ani dobré.
+        ucitel: Severní Afrika, kolem roku 370. Augustinovi je šestnáct. V noci s partou otřese cizí hrušeň, doma má přitom lepší hrušky.
+      - text: Proč to udělali?
+        ucitel: Pár hrušek snědli a zbytek hodili prasatům. Hlad to nebyl. Smáli se, ale smát se dá i o samotě. Lákal je zákaz?
+      - text: „Pojďme, udělejme to!“
+        ucitel: Po třiceti letech, už jako biskup, dopsal, že když se tohle řekne, stydíme se nebýt nestoudní. Sám by to neudělal.
+  - druh: vyklad
+    id: nechci-vyklad-retez
+    nazev: Řetěz
+    otazka: Proč odkládám, co sám chci?
+    body:
+      - text: „Hned. Už hned. Ještě chvilku.“
+        ucitel: Milán, rok 386. Augustinovi je jednatřicet, ví, jak chce žít, a pořád to odkládá. Tak zněly jeho výmluvy.
+      - text: Chtění, touha, zvyk, nutnost.
+        ucitel: Nikdo cizí ho nespoutal. Každý článek přidal sám. Kdo touze slouží, má z ní zvyk, a zvyk bez odporu se změní v nutnost.
+      - text: S kým to vlastně zápasí?
+        ucitel: Dřív věřil, že zlo v něm dělá něco cizího. V zahradě v Miláně poznal, že zápasí sám se sebou. Pak se místa řečníka vzdal.
+  - druh: dopis
+    id: nechci-dopis
+    nazev: Dopis sám sobě
+    otazka: Co si potřebuješ připomenout?
+    minut: 8
+    osloveni: Ahoj, tady já před měsícem.
+    vety:
+      - Vím, že chceš…
+      - Nejspíš to pořád odkládáš, protože…
+      - Až někdo řekne „Pojďme!“ a ty nebudeš chtít, řekni…
+    otevrit: Otevřu ho za měsíc.
+list:
+  - nazev: Věta na odchod
+    pokyn: Jak odejít a neztratit tvář? Napište ji tak, jak byste ji opravdu řekli.
+    radku: 3
+  - nazev: Můj řetěz
+    pokyn: Vyber jeden zvyk. Čím začal a co ho dnes drží? List je tvůj, nikdo ho nevybírá.
+    radku: 5
+nestihas: >-
+  Důvody u benzinky jen přečti a jdi rovnou k větám na odchod. Kresbu řetězu vynech. Dopis nezkracuj, patří mu závěr.
+dveHodiny: >-
+  Druhá hodina může patřit sporu, jestli je vůle v naší moci. Epiktétos říká, že ano, Augustin popsal, jak chtěl, a nemohl.
+  Spor je v pátém kroku cesty.
+bezTechniky: >-
+  Počty z obou hlasování piš na tabuli vedle sebe. Řetěz nakresli jako čtyři kroužky a k dopisu stačí obyčejný papír.
+hodnoceni: >-
+  Dopisy ani hlasy se nehodnotí. Všímej si, jestli třída umí rozlišit, co člověk chce, k čemu ho táhne parta a co drží zvyk.
+citliva:
+  - Neptej se, kdo co ukradl nebo zkusil. Mluví se o benzince a o Augustinovi, vlastní zážitky zůstanou v dopise.
+  - Zvyk může být závislost. Řekni nahlas, že na tu vůle sama často nestačí a že říct si o pomoc není slabost.
+  - Když mají ostatní oči zavřené, vidíš hlasy jen ty. Nikdy o nich nemluv s jménem, ani později.
+  - Augustin hledal pomoc u Boha. Řekni to tak, jak to on psal, a nikoho nenuť s tím souhlasit.
+otazky:
+  - Je v partě odvážnější ten, kdo jde, nebo ten, kdo nejde?
+  - Můžu za zvyk, který jsem si udělal jako dítě?
+  - Kdy je dobře nechat se partou strhnout?
+doma:
+  text: Rozhodni, co uděláš, když má celá třída naráz upustit propisku. Pak měň vždycky jen jednu věc.
+  zastaveni: ["k:proc-delam-co-nechci/7", "o:augustin/zahrada"]

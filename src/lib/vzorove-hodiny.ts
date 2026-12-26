@@ -1,9 +1,10 @@
 // Vzorové hodiny (větev vzorove-hodiny, docs/plany/vzorove-hodiny.md): hotové hodiny na 45 minut, které učitel převezme.
 // Obsah je v src/content/hodiny/<slug>.yaml. Hodina skládá zastavení, která v atlasu už jsou, a prvky pro třídu,
-// které jinde nejsou (hlasování, stopy, role, prsty, kdo ještě stojí, lístek na odchod); ty stojí na stránce
+// které jinde nejsou (hlasování, stopy, role, prsty, kdo ještě stojí, žebřík, čára, popis, dopis, lístek na odchod); ty stojí na stránce
 // /hodina/vzory/<slug>/trida/ a katalog hodin je zná jako bloky. Čisté funkce bez Astra (tests/data/vzorove-hodiny.test.ts).
 import { z } from 'astro/zod';
 import { adresaHodiny, ID_ZASTAVENI, type StrankaKatalogu } from './hodiny';
+import { PREDLOHY } from './predlohy';
 
 const Text = z.string().trim().min(1);
 const Id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -74,6 +75,51 @@ const Listek = z.object({
   vety: z.array(Text).min(1).max(3),
 }).strict();
 
+/** Žebřík: pod jednou větou přibývají „A proč?“, dokud má třída odpověď; pak si vybere, kde se zastavila. */
+const Zebrik = z.object({
+  ...zaklad,
+  druh: z.literal('zebrik'),
+  /** věty, od kterých se začíná; každá má vlastní žebřík */
+  zacatky: z.array(z.object({ id: Id, text: Text }).strict()).min(1).max(4),
+  nejvic: z.number().int().min(3).max(8),
+  /** kde se třída mohla zastavit */
+  konce: z.array(z.object({ id: Id, text: Text }).strict()).min(2).max(5),
+  zaver: Text,
+}).strict();
+
+/** Čára v místnosti: třída se postaví mezi dva kraje, učitel zapíše, kolik lidí stojí na kterém z pěti míst. */
+const Cara = z.object({
+  ...zaklad,
+  druh: z.literal('cara'),
+  vlevo: Text,
+  vpravo: Text,
+  karty: z.array(z.object({ id: Id, text: Text }).strict()).min(1).max(6),
+  /** druhé kolo: id první čáry; porovná karty se stejným id */
+  predtim: Id.optional(),
+}).strict();
+
+/** Popiš, neukazuj: předlohu má jen jeden z dvojice na papíře, na plátně se ukáže až nakonec. */
+const Popis = z.object({
+  ...zaklad,
+  druh: z.literal('popis'),
+  /** kresba v src/lib/predlohy.ts */
+  predloha: z.enum(PREDLOHY),
+  /** co má na kartě ten, kdo popisuje */
+  karta: Text,
+  faze: z.array(z.object({ nazev: Text, minut: z.number().int().min(1).max(15), co: Text }).strict()).min(2).max(4),
+}).strict();
+
+/** Dopis sám sobě: začátky vět na plátně, celý list na papíře. Učitel ho nečte, jen ho po čase vrátí. */
+const Dopis = z.object({
+  ...zaklad,
+  druh: z.literal('dopis'),
+  minut: z.number().int().min(1).max(15),
+  osloveni: Text,
+  vety: z.array(Text).min(2).max(4),
+  /** kdy se dopis otevře („Otevřu ho za měsíc.“) */
+  otevrit: Text,
+}).strict();
+
 /** Opora výkladu: na plátně jen krátké body, co k nim říct, má učitel v plánu hodiny. */
 const Vyklad = z.object({
   ...zaklad,
@@ -81,7 +127,7 @@ const Vyklad = z.object({
   body: z.array(z.object({ text: Text, ucitel: Text }).strict()).min(2).max(5),
 }).strict();
 
-export const PrvekTridy = z.discriminatedUnion('druh', [Hlasovani, Stopy, Role, Prsty, Stoj, Listek, Vyklad]);
+export const PrvekTridy = z.discriminatedUnion('druh', [Hlasovani, Stopy, Role, Prsty, Stoj, Listek, Vyklad, Zebrik, Cara, Popis, Dopis]);
 export type TPrvekTridy = z.infer<typeof PrvekTridy>;
 export type PrvekDruhu<D extends TPrvekTridy['druh']> = Extract<TPrvekTridy, { druh: D }>;
 
@@ -98,10 +144,15 @@ export const NADTITULKY_PRVKU: Record<TPrvekTridy['druh'], string> = {
   stoj: 'Celá třída na nohou',
   listek: 'Lístek na odchod',
   vyklad: 'Výklad',
+  zebrik: 'Ptá se celá třída',
+  cara: 'Postav se na čáru',
+  popis: 'Popiš, neukazuj',
+  dopis: 'Dopis sám sobě',
 };
 /** Typ zastavení v katalogu hodin (Zastaveni.typ). */
 export const TYPY_PRVKU: Record<TPrvekTridy['druh'], string> = {
   hlasovani: 'TridaHlasovani', stopy: 'TridaStopy', role: 'TridaRole', prsty: 'TridaPrsty', stoj: 'TridaStoj', listek: 'TridaListek', vyklad: 'TridaVyklad',
+  zebrik: 'TridaZebrik', cara: 'TridaCara', popis: 'TridaPopis', dopis: 'TridaDopis',
 };
 
 // ─── Hodina ───────────────────────────────────────────────────────────────────
@@ -132,6 +183,7 @@ const Krok = z.object({
 }).strict();
 
 export const VzorovaHodina = z.object({
+  /** místo mezi dvanácti hodinami plánu, tedy pořadí školního roku; podle něj jde seznam */
   cislo: z.number().int().min(1),
   nazev: Text,
   /** o čem hodina je a co se v ní stane (dvě až tři věty) */
@@ -157,8 +209,8 @@ export const VzorovaHodina = z.object({
   otazky: z.array(Text).min(2).max(5),
   doma: z.object({ text: Text, zastaveni: z.array(z.string().regex(ID_ZASTAVENI)).min(1).max(3) }).strict(),
   prvky: z.array(PrvekTridy).min(2),
-  /** pole na psaní do pracovního listu (nad to, co list vezme z prvků) */
-  list: z.array(z.object({ nazev: Text, pokyn: Text, radku: z.number().int().min(1).max(10), pulky: z.tuple([Text, Text]).optional() }).strict()).default([]),
+  /** pole na psaní do pracovního listu (nad to, co list vezme z prvků); `kresba` je prázdný rám vysoký jako `radku` řádků */
+  list: z.array(z.object({ nazev: Text, pokyn: Text, radku: z.number().int().min(1).max(10), pulky: z.tuple([Text, Text]).optional(), kresba: z.boolean().optional() }).strict()).default([]),
 }).strict();
 export type TVzorovaHodina = z.infer<typeof VzorovaHodina>;
 
