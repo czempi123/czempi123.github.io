@@ -3,7 +3,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const SLUGY = ['kdy-mam-dobry-duvod-verit', 'mel-sokrates-utect', 'co-mam-ve-svych-rukou', 'smim-neposlechnout'];
+const SLUGY = ['kdy-mam-dobry-duvod-verit', 'mel-sokrates-utect', 'co-mam-ve-svych-rukou', 'smim-neposlechnout', 'proc-se-ptat', 'meni-se-vsechno-nebo-nic', 'je-to-co-vidim-cela-skutecnost', 'proc-delam-co-nechci'];
 const trida = (s: string) => `/hodina/vzory/${s}/trida/`;
 
 async function axe(page: Page) {
@@ -19,7 +19,7 @@ const blok = (page: Page, id: string) => page.locator(`#${id}`);
 for (const sirka of [390, 1440]) {
   for (const rezim of ['light', 'dark'] as const) {
     test(`stránky hodin: ${sirka} px, ${rezim}`, async ({ page }) => {
-      test.setTimeout(150_000);
+      test.setTimeout(300_000);
       await page.setViewportSize({ width: sirka, height: 900 });
       await page.emulateMedia({ colorScheme: rezim, reducedMotion: 'reduce' });
       for (const cesta of ['/hodina/vzory/', ...SLUGY.flatMap((s) => [`/hodina/vzory/${s}/`, trida(s), `/hodina/vzory/${s}/list/`])]) {
@@ -154,6 +154,97 @@ test('role: fáze s časomírou, která doběhne', async ({ page }) => {
   await expect(b.getByRole('timer')).toHaveText('2:59');
   await page.clock.runFor(180_000);
   await expect(b.getByText('Čas vypršel.')).toBeVisible();
+});
+
+test('žebřík: příčka za každé proč, konec až po druhé odpovědi a vydrží znovunačtení', async ({ page }) => {
+  await page.goto(trida('proc-se-ptat'));
+  await pripravit(page);
+  const b = blok(page, 'ptat-zebrik');
+  await expect(b.getByRole('button', { name: 'Dál už to nejde' })).toHaveCount(0);
+  await b.getByRole('button', { name: 'A proč?' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(b.getByRole('textbox', { name: 'Odpověď na 1. proč' })).toBeFocused();
+  await page.keyboard.type('Slunce svítí na druhou stranu.');
+  await b.getByRole('button', { name: 'A proč?' }).click();
+  await b.getByRole('button', { name: 'Dál už to nejde' }).click();
+  await expect(b).not.toContainText('Přesvědčila by');
+  await b.getByRole('button', { name: 'Tohle jde změřit nebo dohledat.' }).click();
+  await expect(b.getByText('Přesvědčila by')).toBeVisible();
+  if (process.env.VZ_SNIMKY) await b.screenshot({ path: `${process.env.VZ_SNIMKY}/zebrik.png` });
+  await b.getByRole('button', { name: 'Kamarádům nelžu.' }).click();
+  await expect(b.getByRole('textbox')).toHaveCount(0);
+  await page.reload();
+  await pripravit(page);
+  await expect(b.getByRole('textbox', { name: 'Odpověď na 1. proč' })).toHaveValue('Slunce svítí na druhou stranu.');
+});
+
+test('čára: řady zůstávají pod sebou a druhé kolo se porovná u stejné karty', async ({ page }) => {
+  await page.goto(trida('meni-se-vsechno-nebo-nic'));
+  await pripravit(page);
+  const zapis = async (id: string, pocty: number[]) => {
+    const pole = blok(page, id).getByRole('list', { name: 'Kolik lidí kde stojí' }).getByRole('textbox');
+    for (const [i, n] of pocty.entries()) {
+      await pole.nth(i).fill(String(n));
+      await pole.nth(i).press('Tab');
+    }
+  };
+  const b = blok(page, 'zmena-cara');
+  await expect(b).not.toContainText('Ty za pět let');
+  for (const pocty of [[21, 5, 2, 0, 0], [6, 4, 5, 4, 9], [18, 4, 3, 2, 1]]) {
+    await zapis('zmena-cara', pocty);
+    await b.getByRole('button', { name: 'Další karta' }).click();
+  }
+  await zapis('zmena-cara', [5, 9, 7, 4, 3]);
+  await expect(b.getByRole('list', { name: 'Předchozí karty' }).getByRole('listitem')).toHaveCount(3);
+  await expect(b.getByRole('button', { name: 'Další karta' })).toHaveCount(0);
+  if (process.env.VZ_SNIMKY) await b.screenshot({ path: `${process.env.VZ_SNIMKY}/cara.png` });
+  await page.reload();
+  await pripravit(page);
+  await expect(b.getByRole('list', { name: 'Předchozí karty' }).getByRole('listitem')).toHaveCount(3);
+  const po = blok(page, 'zmena-cara-podruhe');
+  await zapis('zmena-cara-podruhe', [9, 10, 5, 3, 1]);
+  await po.getByRole('button', { name: 'Ukázat první kolo' }).click();
+  await expect(po.getByRole('img', { name: /Poprvé stálo.*Uprostřed 7/ })).toBeVisible();
+  if (process.env.VZ_SNIMKY) await po.screenshot({ path: `${process.env.VZ_SNIMKY}/cara-podruhe.png` });
+});
+
+test('popiš, neukazuj: předloha je na plátně až na požádání a na papíře', async ({ page }) => {
+  await page.goto(trida('je-to-co-vidim-cela-skutecnost'));
+  await pripravit(page);
+  const b = blok(page, 'skutecnost-popis');
+  await expect(b.getByRole('timer')).toHaveText('4:00');
+  await expect(b.getByRole('img', { name: /Kulatý stůl/ })).toHaveCount(0);
+  await b.getByRole('button', { name: 'Jedno slovo' }).click();
+  await expect(b.getByRole('timer')).toHaveText('1:00');
+  await b.getByRole('button', { name: 'Ukázat předlohu' }).click();
+  await expect(b.getByRole('img', { name: /Kulatý stůl/ })).toBeVisible();
+  if (process.env.VZ_SNIMKY) await b.screenshot({ path: `${process.env.VZ_SNIMKY}/popis.png` });
+  await page.goto('/hodina/vzory/je-to-co-vidim-cela-skutecnost/list/');
+  await expect(page.getByRole('img', { name: /Kulatý stůl/ })).toHaveCount(2);
+});
+
+test('promítání: kresba uvnitř Příběhu má celou šířku plátna', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/hodina/vzory/je-to-co-vidim-cela-skutecnost/');
+  await pripravit(page);
+  await page.getByRole('button', { name: 'Promítat' }).click();
+  await expect(page).toHaveURL(/#skutecnost-popis/);
+  await pripravit(page);
+  await page.keyboard.press('ArrowRight');
+  await expect(blok(page, 'skutecnost-vyklad')).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(page).toHaveURL(/#jeskyne-pohledy/);
+  const kresba = blok(page, 'jeskyne-pohledy').locator('[data-cast="platno"]');
+  await expect(kresba).toBeVisible();
+  expect((await kresba.boundingBox())!.width).toBeGreaterThan(500);
+});
+
+test('dopis: začátky vět na plátně a celý list k tisku', async ({ page }) => {
+  await page.goto(trida('proc-delam-co-nechci'));
+  await pripravit(page);
+  await expect(blok(page, 'nechci-dopis')).toContainText('Ahoj, tady já před měsícem.');
+  await page.goto('/hodina/vzory/proc-delam-co-nechci/list/');
+  await expect(page.getByRole('region', { name: 'Dopis sám sobě' })).toContainText('Otevřu ho za měsíc.');
 });
 
 test('stránka pro třídu neprozradí pokyny učitele', async ({ page }) => {
