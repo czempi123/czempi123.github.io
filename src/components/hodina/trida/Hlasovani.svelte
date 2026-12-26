@@ -86,11 +86,11 @@
       <ul class="volby">{#each prvek.moznosti as m (m.id)}<li>{@html radek(m.text)}</li>{/each}</ul>
       <p class="kod"><span>{adresa.replace(/^https?:\/\//, '')}</span> <strong>{napisKod(platno.kod)}</strong></p>
       <p class="soucet" role="status">{platno.stav === 'pripojeno' ? kolikHlasovalo(platno.trida.hlasovalo, platno.trida.pripojeno) : 'Spojení vypadlo, připojuju se zpátky…'}</p>
+      <div class="blok__akce">
+        <button type="button" class="blok__tl blok__tl--hlavni" disabled={!platno.trida.hlasovalo || platno.stav !== 'pripojeno'} onclick={vysledek}>Ukázat výsledek</button>
+        <button type="button" class="blok__tl blok__tl--tiche" disabled={platno.stav !== 'pripojeno'} onclick={zavriHlasovani}>Zpátky na ruce</button>
+      </div>
     </div>
-  </div>
-  <div class="blok__akce">
-    <button type="button" class="blok__tl blok__tl--hlavni" disabled={!platno.trida.hlasovalo || platno.stav !== 'pripojeno'} onclick={vysledek}>Ukázat výsledek</button>
-    <button type="button" class="blok__tl blok__tl--tiche" disabled={platno.stav !== 'pripojeno'} onclick={zavriHlasovani}>Zpátky na ruce</button>
   </div>
 {:else}
   <ul class="moznosti">
@@ -129,11 +129,11 @@
   .soucet { margin: var(--s-3) 0 0; font-family: var(--font-sans); font-size: var(--fs-ovladani); color: var(--ink-2); }
   .telefon { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); align-items: center; gap: var(--s-6); }
   /* Bílé pole i v noci: kód čte fotoaparát z konce třídy. */
-  .qr { margin: 0; padding: 10px; width: calc(var(--meritko) * 260px); aspect-ratio: 1; background: #fff; box-shadow: 0 0 0 1px var(--tuzka), var(--lezi); }
+  .qr { margin: 0; width: calc(var(--meritko) * 215px); aspect-ratio: 1; background: #fff; box-shadow: 0 0 0 1px var(--tuzka), var(--lezi); }
   .qr svg { display: block; width: 100%; height: 100%; }
   .qr path { fill: #1d1b18; }
-  .volby { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; font-size: var(--fs-titulek); line-height: 1.25; }
-  .kod { display: grid; gap: var(--s-1); margin: var(--s-5) 0 0; font-family: var(--font-sans); font-size: var(--fs-ovladani-l); overflow-wrap: anywhere; }
+  .volby { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); margin: 0; padding: 0; list-style: none; font-size: var(--fs-titulek); line-height: 1.25; }
+  .kod { display: grid; gap: var(--s-1); margin: var(--s-4) 0 0; font-family: var(--font-sans); font-size: var(--fs-ovladani-l); overflow-wrap: anywhere; }
   .kod strong { font-size: var(--fs-h2); line-height: 1.1; letter-spacing: .08em; }
   @media (max-width: 640px) { .telefon { grid-template-columns: minmax(0, 1fr); } .qr { width: min(100%, 260px); box-sizing: border-box; } }
 </style>

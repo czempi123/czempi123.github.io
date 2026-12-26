@@ -34,6 +34,6 @@ Větev vychází z `main` (feb7dac), worktree `.claude/worktrees/hlasovani-qr`.
 
 | Krok | Stav |
 | --- | --- |
-| Web, služba a testy na počítači | rozpracováno |
+| Web, služba a testy na počítači | hotovo 26. 12. 2026 (30 telefonů naráz proti místní službě) |
 | Účet a nasazení na Cloudflare, adresa do `SLUZBA` | čeká na účet autora |
 | Zkouška s opravdovými telefony, schválení, sloučení | zbývá |

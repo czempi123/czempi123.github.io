@@ -56,6 +56,14 @@ async function telefon(browser: Browser, s: Sluzba, adresa: string, rezim: 'ligh
   await pripravit(page);
   return page;
 }
+/** Služba pro stránku, kterou už otevřel beforeEach: náhrada WebSocketu platí až od dalšího načtení. */
+async function sluzbaProPlatno(page: Page) {
+  const s = new Sluzba();
+  await s.nasad(page.context());
+  await page.reload();
+  await pripravit(page);
+  return s;
+}
 const snimek = async (page: Page, jmeno: string) => { if (process.env.VZ_SNIMKY) await page.screenshot({ path: `${process.env.VZ_SNIMKY}/${jmeno}.png` }); };
 
 /** Pustí hlasování na plátně a vrátí adresu z kódu. */
@@ -72,9 +80,8 @@ test.beforeEach(async ({ page }) => {
   test.skip(await page.getByRole('button', { name: 'Hlasovat telefonem' }).count() === 0, 'sestaveno bez služby');
 });
 
-test('třída hlasuje z telefonů, výsledek přijde až po zavření a druhý hlas jde do stejných telefonů', async ({ page, context, browser }) => {
-  const s = new Sluzba();
-  await s.nasad(context);
+test('třída hlasuje z telefonů, výsledek přijde až po zavření a druhý hlas jde do stejných telefonů', async ({ page, browser }) => {
+  const s = await sluzbaProPlatno(page);
   const b = blok(page, 'utect-hlas-pred');
   const kod = await pust(page, 'utect-hlas-pred');
   await expect(b.getByRole('status')).toHaveText('Zatím se nikdo nepřipojil.');
@@ -98,6 +105,7 @@ test('třída hlasuje z telefonů, výsledek přijde až po zavření a druhý h
   await expect(t[2].getByRole('button', { name: 'Uteču' })).toHaveAttribute('aria-pressed', 'true');
   await expect(b.getByRole('status')).toHaveText('Hlasů: 3, telefonů: 3.');
 
+  await axe(page);
   // Plátno vydrží znovunačtení.
   await page.reload();
   await pripravit(page);
@@ -126,9 +134,8 @@ test('třída hlasuje z telefonů, výsledek přijde až po zavření a druhý h
   for (const p of t) await p.context().close();
 });
 
-test('kód jde napsat a špatný kód to řekne', async ({ page, context, browser }) => {
-  const s = new Sluzba();
-  await s.nasad(context);
+test('kód jde napsat a špatný kód to řekne', async ({ page, browser }) => {
+  const s = await sluzbaProPlatno(page);
   const kod = await pust(page, 'utect-hlas-pred');
   const p = await telefon(browser, s, '/hlas/');
   await p.getByLabel('Kód z plátna').fill('abc');
@@ -145,8 +152,8 @@ test('kód jde napsat a špatný kód to řekne', async ({ page, context, browse
   await p.context().close();
 });
 
-test('zpátky na ruce nechá zapsané počty', async ({ page, context }) => {
-  await new Sluzba().nasad(context);
+test('zpátky na ruce nechá zapsané počty', async ({ page }) => {
+  await sluzbaProPlatno(page);
   const b = blok(page, 'utect-hlas-pred');
   await b.getByRole('button', { name: 'Přidat: Zůstanu' }).click();
   await pust(page, 'utect-hlas-pred');
@@ -174,4 +181,5 @@ test('plátno: kód a možnosti se vejdou na jednu obrazovku', async ({ page, co
   const qr = (await blok(page, 'utect-hlas-pred').locator('.qr').boundingBox())!;
   expect(qr.width).toBeGreaterThan(300);
   expect(qr.y + qr.height).toBeLessThanOrEqual(720);
+  await expect(blok(page, 'utect-hlas-pred').getByRole('button', { name: 'Ukázat výsledek' })).toBeInViewport({ ratio: 1 });
 });

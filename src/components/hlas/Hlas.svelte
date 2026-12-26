@@ -117,7 +117,7 @@
   .chyba { margin: 0; }
   .moznosti { display: grid; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
   .moznost { width: 100%; min-height: 72px; padding: var(--s-4) var(--s-5); border: 0; background: var(--list); box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); font: 600 22px/1.25 var(--font-sans); text-align: left; cursor: pointer; }
-  @media (hover: hover) { .moznost:not(:disabled):hover { background: color-mix(in srgb, var(--pp) 12%, var(--list)); } }
+  @media (hover: hover) { .moznost:not(:disabled, [aria-pressed="true"]):hover { background: color-mix(in srgb, var(--pp) 12%, var(--list)); } }
   .moznost[aria-pressed="true"] { background: var(--pp); color: var(--na-pp); box-shadow: inset 0 0 0 3px var(--ink); }
   .moznost[aria-pressed="true"]::after { content: ' ✓'; }
   .moznost:disabled { cursor: not-allowed; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
