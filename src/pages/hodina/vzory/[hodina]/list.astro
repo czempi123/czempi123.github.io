@@ -1,0 +1,92 @@
+---
+// Listy pro studenty k vytištění: pracovní list, karty rolí, karty stop a lístky na odchod. Karty se skládají z prvků hodiny,
+// takže text na papíru a na plátně je vždycky stejný. Bez pokynů pro učitele.
+import { getCollection } from 'astro:content';
+import Zakladni from '../../../../layouts/Zakladni.astro';
+import { radek } from '../../../../lib/bloky';
+import { adresaVzoru, type PrvekDruhu, type ZaznamHodiny } from '../../../../lib/vzorove-hodiny';
+
+export const getStaticPaths = async () => (await getCollection('hodiny')).map((h) => ({ params: { hodina: h.id }, props: { zaznam: { id: h.id, data: h.data } } }));
+interface Props { zaznam: ZaznamHodiny }
+const { id, data: h } = Astro.props.zaznam;
+const role = h.prvky.find((p): p is PrvekDruhu<'role'> => p.druh === 'role');
+const stopy = h.prvky.find((p): p is PrvekDruhu<'stopy'> => p.druh === 'stopy');
+const listek = h.prvky.find((p): p is PrvekDruhu<'listek'> => p.druh === 'listek');
+---
+<Zakladni titulek={`${h.nazev} Listy pro studenty`} popis="Pracovní list a karty k vytištění." drobecky={[{ text: 'Vzorové hodiny', href: '/hodina/vzory/' }, { text: h.nazev, href: adresaVzoru(id) }, { text: 'Listy' }]} hledat={false} svet="tvuj">
+  <div class={`stranka listy obdobi-${h.obdobi}`}>
+    <header class="pole-hlava neTisk">
+      <h1 class="t-h1">Listy pro studenty</h1>
+      <p class="t-perex">Každý list se vytiskne na vlastní stránku.</p>
+      <p><button type="button" class="blok__tl blok__tl--vedlejsi" id="tisk">Vytisknout</button></p>
+    </header>
+    {h.list.length > 0 && (
+      <section class="papir" aria-labelledby="list">
+        <h2 id="list">{h.nazev}</h2>
+        {h.list.map((p) => (
+          <div class="pole">
+            <h3>{p.nazev}</h3>
+            <p set:html={radek(p.pokyn)} />
+            {p.pulky
+              ? <div class="pulky">{p.pulky.map((x) => <div><b>{x}</b>{Array.from({ length: p.radku }, () => <i />)}</div>)}</div>
+              : Array.from({ length: p.radku }, () => <i />)}
+          </div>
+        ))}
+      </section>
+    )}
+    {role && (
+      <section class="papir" aria-label="Karty rolí">
+        <div class="karty">
+          {role.strany.map((s) => (
+            <div class="karta-tisk"><h2>{s.jmeno}</h2><p set:html={radek(s.veta)} /><ul>{s.duvody.map((d) => <li set:html={radek(d)} />)}</ul></div>
+          ))}
+        </div>
+      </section>
+    )}
+    {stopy && (
+      <section class="papir" aria-label="Karty stop">
+        <p class="zprava" set:html={radek(stopy.zprava)} />
+        <div class="karty">
+          {stopy.stopy.map((s) => <div class="karta-tisk"><h2 class="mala" set:html={radek(s.otazka)} /><p set:html={radek(s.odpoved)} /></div>)}
+        </div>
+      </section>
+    )}
+    {listek && (
+      <section class="papir" aria-label="Lístky na odchod">
+        <div class="karty">
+          {Array.from({ length: 4 }, () => <div class="karta-tisk">{listek.vety.map((v) => <div class="veta"><b set:html={radek(v)} /><i /><i /></div>)}</div>)}
+        </div>
+      </section>
+    )}
+  </div>
+</Zakladni>
+<script>
+  document.getElementById('tisk')?.addEventListener('click', () => print());
+</script>
+
+<style>
+  .papir { max-width: 794px; margin: var(--s-6) auto; padding: clamp(20px, 6vw, 56px); background: var(--list); box-shadow: 0 0 0 1px var(--linka), var(--lezi); }
+  .papir h2 { margin: 0 0 var(--s-5); font-size: var(--fs-h2); line-height: 1.05; }
+  .pole { margin-bottom: var(--s-6); }
+  .pole h3 { margin: 0 0 var(--s-1); font-size: var(--fs-titulek); }
+  .pole p { margin: 0; color: var(--ink-2); }
+  i { display: block; height: 34px; border-bottom: 1px solid var(--tuzka); }
+  .pulky { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--s-4); }
+  .pulky > div + div { padding-left: var(--s-4); border-left: 2px dashed var(--tuzka); }
+  .pulky > div:first-child { padding-right: var(--s-4); }
+  .karty { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .karta-tisk { padding: var(--s-5); outline: 1px dashed var(--tuzka); break-inside: avoid; }
+  .karta-tisk h2 { margin: 0 0 var(--s-3); font-size: var(--fs-h3); }
+  .karta-tisk .mala { font-size: var(--fs-titulek); }
+  .karta-tisk p { margin: 0 0 var(--s-3); }
+  .karta-tisk ul { margin: 0; padding-left: 1.1em; }
+  .veta { margin-bottom: var(--s-4); }
+  .zprava { margin: 0 0 var(--s-5); padding: var(--s-4) var(--s-5); border-radius: 18px 18px 18px 3px; background: var(--listek); font-family: var(--font-sans); }
+  @media print {
+    :global(.hlavicka), :global(.drobecky), :global(.paticka), :global(nav.lista), :global(.preskocit), :global(.hodina-lista), .neTisk { display: none !important; }
+    .papir { max-width: none; margin: 0; padding: 0; box-shadow: none; break-after: page; }
+    .papir:last-child { break-after: auto; }
+    .papir :is(p, li, b) { font-size: 11.5pt; line-height: 1.4; }
+    .karty { grid-template-columns: 1fr 1fr; }
+  }
+</style>

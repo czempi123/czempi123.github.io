@@ -704,3 +704,13 @@ Podklad: přání autora z 24. 12. 2026 (udělat některé interaktivní prvky v
 | Kde to bylo? smí ukázat místo, kde osoba nebyla, s vlastní větou (`veta`) a pramenem | Otázka „odkud k ní jezdili“ říká o učitelce víc než její jediné město |
 | Smrt Hypatie: „dav křesťanů“, hned za tím odsudek křesťana, bez podrobností a bez bloku | Přesné, a přitom to nevyzní jako spor víry s vědou |
 | Citát o soše stojí jako Úryvek s otázkou, ne jako citát | Student sám najde, co kresba neukazuje: narovnat a rozjasnit |
+
+## 24. 12. 2026: Vzorové hodiny (`vzorove-hodiny`)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Plány hodin pro učitele jsou na webu (`/hodina/vzory/`), odděleně od stránek pro studenty | Autor chce, aby je mohl kterýkoli učitel převzít; `ucitel/` zůstává podkladem v repozitáři |
+| Na plátně je co nejméně textu, k výkladu jen krátké body | Autor 24. 12. 2026: textu nebude moc a v hodině bude i výklad |
+| Prvky pro třídu ukládají počty jen do karty prohlížeče, ne do deníku | Je to výsledek třídy, ne odpověď studenta |
+| Nic se neboduje a neurčuje se vítěz hlasování | Hodnotí se důvody, ne názory |
+| Odkaz v patičce a v průvodci vede na vzorové hodiny, odtud na skládání vlastní | Učitel, který přijde poprvé, spíš hledá hotovou hodinu |

@@ -1,0 +1,54 @@
+---
+// Vzorové hodiny (větev vzorove-hodiny): seznam hotových hodin na 45 minut a jejich místo ve školním roce.
+// Hodiny jsou v src/content/hodiny/, pravidla v src/lib/vzorove-hodiny.ts, plán dalších v docs/plany/vzorove-hodiny.md.
+import { getCollection } from 'astro:content';
+import Zakladni from '../../../layouts/Zakladni.astro';
+import { radek } from '../../../lib/bloky';
+import { adresaVzoru, NADTITULKY_PRVKU } from '../../../lib/vzorove-hodiny';
+
+const hodiny = (await getCollection('hodiny')).sort((a, b) => a.data.cislo - b.data.cislo);
+---
+<Zakladni titulek="Vzorové hodiny" popis="Hotové hodiny filozofie na 45 minut, které učitel převezme a upraví." drobecky={[{ text: 'Pro učitele', href: '/hodina/nova/' }, { text: 'Vzorové hodiny' }]} hledat={false} svet="tvuj">
+  <div class="stranka">
+    <header class="pole-hlava">
+      <h1 class="t-h1">Vzorové hodiny</h1>
+      <p class="t-perex uvod">Každá má 45 minut, jednu otázku a místo pro tvůj výklad. Převezmi ji celou, nebo si ji uprav.</p>
+    </header>
+    <ul class="hodiny">
+      {hodiny.map(({ id, data: h }) => (
+        <li>
+          <a class={`hodina obdobi-${h.obdobi}`} href={adresaVzoru(id)}>
+            <span class="pruh">{h.stitek}</span>
+            <span class="telo">
+              <strong>{h.nazev}</strong>
+              <span class="perex" set:html={radek(h.perex)} />
+              <span class="prvky">{[...new Set(h.prvky.filter((p) => !['vyklad', 'listek'].includes(p.druh)).map((p) => NADTITULKY_PRVKU[p.druh]))].map((n) => <span>{n}</span>)}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <section class="rok" aria-labelledby="rok">
+      <h2 class="t-h2" id="rok">Kolik hodin na co</h2>
+      <p>Dějiny filozofie mívají ve čtvrtém ročníku hodinu týdně, tedy zhruba 25 až 30 hodin na všechna období. Na antiku vyjdou tři až čtyři, na středověk dvě.</p>
+      <p>Proto každá hodina stojí na jedné otázce, ne na přehledu jmen. Co se do ní nevejde, najdou studenti v atlasu doma.</p>
+      <p><a class="cin" href="/hodina/nova/">Složit hodinu po svém</a></p>
+    </section>
+  </div>
+</Zakladni>
+
+<style>
+  .uvod { max-width: var(--ctenarsky-sloupec); margin: var(--s-4) 0 0; }
+  .hodiny { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: var(--s-6); margin: var(--s-7) 0 0; padding: 0; list-style: none; }
+  .hodiny li { display: grid; }
+  .hodina { display: flex; flex-direction: column; background: var(--list); box-shadow: 0 0 0 1px var(--tuzka), var(--lezi); color: var(--ink); text-decoration: none; }
+  .pruh { padding: var(--s-3) var(--s-5); background: var(--pp); color: var(--na-pp); font-family: var(--font-sans); font-size: var(--fs-ovladani); font-weight: 600; }
+  .telo { display: flex; flex-direction: column; flex: 1; gap: var(--s-3); padding: var(--s-5); }
+  .hodina strong { font-family: var(--font-titul); font-size: var(--fs-h2); font-weight: 500; line-height: 1.05; }
+  .perex { font-size: var(--fs-listek); line-height: 1.5; color: var(--ink-2); }
+  .prvky { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: auto; padding-top: var(--s-2); }
+  .prvky span { padding: 4px 10px; background: color-mix(in srgb, var(--pp) 14%, var(--list)); font-family: var(--font-sans); font-size: var(--fs-drobny); font-weight: 600; }
+  @media (hover: hover) { .hodina:hover { box-shadow: 0 0 0 2px var(--ink), var(--lezi-zved); } .hodina:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; } }
+  .hodina:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .rok { max-width: var(--ctenarsky-sloupec); margin: var(--s-8) 0; }
+</style>
