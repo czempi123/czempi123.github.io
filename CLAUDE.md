@@ -51,7 +51,7 @@ Každé čtení stojí tokeny. Čti jen to, co potřebuješ ke kroku, na kterém
 
 - Astro se statickým výstupem, TypeScript, interaktivní ostrovy ve Svelte, obsah v MDX, data v YAML se schématy.
 - `npm run dev` spustí atlas lokálně, `npm run build` sestaví, `npm test` spustí kontrolu typů, kontroly dat a testy v Playwrightu.
-- Písma a ikony lokálně, žádné externí závislosti za běhu. Výjimka: vlastní video na YouTube (`youtube-nocookie.com`) až po klepnutí studenta (blok Video, film-0 K3); do té doby stránka nic na YouTube ani Google neposílá. Postup studenta a deník v localStorage s exportem.
+- Písma a ikony lokálně, žádné externí závislosti za běhu. Výjimka: vlastní video na YouTube (`youtube-nocookie.com`) až po klepnutí studenta (blok Video, film-0 K3); do té doby stránka nic na YouTube ani Google neposílá. Druhá výjimka: hlasování třídy telefonem (`sluzba/`, Cloudflare), jen když ho učitel pustí nebo student otevře `/hlas/` s kódem. Postup studenta a deník v localStorage s exportem.
 - Každou změnu UI ověř v prohlížeči na šířce 390 a 1440 px, ve světlém i tmavém režimu, a ovládáním klávesnicí.
 - Web je zveřejněný na GitHub Pages (`https://czempi123.github.io/`): po každém pushi do `main` ho sestaví a nasadí `.github/workflows/pages.yml`. Do konce zkoušky se studenty má každá stránka `noindex` (`src/layouts/Zakladni.astro`), aby atlas nebyl ve vyhledávačích.
 

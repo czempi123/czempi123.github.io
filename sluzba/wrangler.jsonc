@@ -1,0 +1,12 @@
+{
+  // Služba pro hlasování telefonem. Zkouška na počítači a nasazení: sluzba/README.md.
+  "name": "agora-hlasy",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // Bez záznamů: služba nemá co uchovávat o tom, kdo se připojil.
+  "observability": { "enabled": false },
+  "vars": { "WEBY": "https://czempi123.github.io" },
+  "durable_objects": { "bindings": [{ "name": "MISTNOSTI", "class_name": "MistnostTridy" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MistnostTridy"] }]
+}

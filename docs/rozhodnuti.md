@@ -714,3 +714,13 @@ Podklad: přání autora z 24. 12. 2026 (udělat některé interaktivní prvky v
 | Prvky pro třídu ukládají počty jen do karty prohlížeče, ne do deníku | Je to výsledek třídy, ne odpověď studenta |
 | Nic se neboduje a neurčuje se vítěz hlasování | Hodnotí se důvody, ne názory |
 | Odkaz v patičce a v průvodci vede na vzorové hodiny, odtud na skládání vlastní | Učitel, který přijde poprvé, spíš hledá hotovou hodinu |
+
+## 26. 12. 2026: Hlasování telefonem (`hlasovani-qr`)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Hlasy z telefonů sbírá vlastní malá služba na Cloudflare (`sluzba/`); je to druhá výjimka z pravidla „žádné externí závislosti za běhu“ | Autor 26. 12. 2026 ji vybral z karty; web je statický a hlasy přijmout neumí |
+| Stránka se ke službě připojí, až když učitel pustí hlasování nebo student otevře `/hlas/` s kódem | Kdo nehlasuje, od toho nic neodchází |
+| Služba nezná jméno, účet ani text; hlasy drží jen u běžící otázky a místnost po čtyřech hodinách maže | Hlasují studenti od patnácti let |
+| Plátno ukazuje výsledek až po zavření hlasování | Průběžný výsledek by napovídal |
+| Hlasování rukama zůstává a počty jsou společné | Hodina musí jít i bez telefonů a bez signálu |
