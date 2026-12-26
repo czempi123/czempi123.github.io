@@ -313,7 +313,9 @@ test('dražba a proužek se na projektor 1280 × 720 vejdou i na konci', async (
   await d.getByRole('button', { name: 'Konec dražby' }).click();
   await d.getByRole('button', { name: 'Co jste koupili' }).click();
   for (let i = 0; i < 5; i++) await d.getByRole('button', { name: 'Odkrýt další' }).click();
+  await expect(d.getByRole('listitem').first()).toBeInViewport({ ratio: 1 });
   await expect(d.getByRole('listitem').last()).toBeInViewport({ ratio: 1 });
+  await expect(d.getByRole('status')).toBeInViewport({ ratio: 1 });
   if (process.env.VZ_SNIMKY) await page.screenshot({ path: `${process.env.VZ_SNIMKY}/platno-drazba-konec.png` });
   await promitat('kam-mi-mizi-cas', 2);
   const b = blok(page, 'cas-prouzek');

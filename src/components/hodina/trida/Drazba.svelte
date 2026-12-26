@@ -43,7 +43,9 @@
     await tick();
     const li = seznam?.children[odkryto - 1] as HTMLElement | undefined;
     li?.focus({ preventScroll: true });
-    li?.scrollIntoView({ block: 'nearest' });
+    // na plátně musí být vidět všechny důvody najednou, jinak se nedá říct, za který padlo nejvíc
+    if (document.documentElement.classList.contains('promitani')) seznam?.scrollIntoView({ block: 'start' });
+    else li?.scrollIntoView({ block: 'nearest' });
   }
   function znovu() {
     ceny = {};
@@ -67,7 +69,7 @@
         <p>{@html radek(d.text)}</p>
         <b class="kolik">{ceny[d.id] ?? 0}<span class="vizualne-skryte"> mincí</span></b>
         <span class="pruh" aria-hidden="true"><span style:width={`${((ceny[d.id] ?? 0) / nejvic) * 100}%`}></span></span>
-        {#if i < odkryto}<p class="zac"><strong>{d.odhaleni}</strong>{#if i === odkryto - 1}{' '}<span>{@html radek(d.vyznam)}</span>{/if}</p>{/if}
+        {#if i < odkryto}<strong class="zac">{d.odhaleni}</strong>{#if i === odkryto - 1}<p class="vyznam">{@html radek(d.vyznam)}</p>{/if}{/if}
       </li>
     {/each}
   </ol>
@@ -95,10 +97,17 @@
   .kolik { grid-column: 3; grid-row: 1; text-align: right; font-family: var(--font-sans); font-size: var(--fs-ovladani-l); font-variant-numeric: tabular-nums; }
   .pruh { grid-column: 2; grid-row: 1; height: calc(var(--meritko) * 12px); box-shadow: inset 0 0 0 1px var(--linka); }
   .pruh > span { display: block; height: 100%; background: var(--pp); transition: width var(--d-odkryti, 300ms) ease-out; }
-  .zac { grid-column: 1 / -1; }
-  .zac strong { font-family: var(--font-sans); font-size: var(--fs-ovladani); }
-  .zac span { color: var(--ink-2); }
+  .zac, .vyznam { grid-column: 1 / -1; }
+  .zac { font-family: var(--font-sans); font-size: var(--fs-ovladani); }
+  .vyznam { color: var(--ink-2); }
   .nova { padding-inline: var(--s-3); background: var(--listek); }
   .zaver { margin: var(--s-4) 0 0; font-size: var(--fs-titulek); line-height: 1.35; }
+  /* na široké desce stojí jméno v řádku s větou, aby se šest důvodů vešlo na projektor */
+  @container (min-width: 820px) {
+    .koupeno--konec li { grid-template-columns: minmax(0, 1fr) 10em minmax(90px, 20%) 2.5ch; }
+    .koupeno--konec .zac { grid-column: 2; grid-row: 1; }
+    .koupeno--konec .pruh { grid-column: 3; }
+    .koupeno--konec .kolik { grid-column: 4; }
+  }
   @container (max-width: 480px) { li { grid-template-columns: minmax(0, 1fr) 2.5ch; } .kolik { grid-column: 2; } .pruh { grid-column: 1 / -1; grid-row: 2; } }
 </style>
