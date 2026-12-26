@@ -1,0 +1,12 @@
+---
+// Hlasování telefonem (větev hlasovani-qr): stránka, kterou otevře kód QR z plátna (/hlas/#K7M2PQ). Kód jde i napsat.
+import Zakladni from '../../layouts/Zakladni.astro';
+import Hlas from '../../components/hlas/Hlas.svelte';
+---
+<Zakladni titulek="Hlasování" popis="Hlasování třídy z telefonu při hodině filozofie." hledat={false} svet="tvuj">
+  <div class="stranka ctenarsky hlas-stranka"><Hlas client:load /></div>
+</Zakladni>
+
+<style>
+  .hlas-stranka { padding-block: var(--s-5) var(--s-6); min-height: 60vh; }
+</style>
