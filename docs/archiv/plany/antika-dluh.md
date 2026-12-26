@@ -23,14 +23,16 @@ Osm lidí najednou by byla dlouhá větev. Práce jde po třetinách a každá s
 | P6a | Tenhle plán; podklady: Zénón z Eleje, Démokritos, Pyrrhón, Achilles a želva | podklady Sonnet 5.5 · high se skillem `atlas-overeni` | hotovo 24. 12. 2026 |
 | K1 | Kresby: Závod s želvou, Zastav šíp, Stejná písmena, Váhy | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | hotovo 24. 12. 2026 (zatím jen v dílně) |
 | P7a | Tři profily, stránka pokusu Achilles a želva, hlas Pyrrhóna na otázce 7 | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-cesta` a `atlas-psani` | hotovo 24. 12. 2026 |
-| R1 | Revize první třetiny, opravy, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | hotovo 24. 12. 2026 (`docs/revize/antika-dluh-r1-2026-12-24.md`); schváleno a sloučeno do hlavní větve 24. 12. 2026 |
+| R1 | Revize první třetiny, opravy, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | hotovo 24. 12. 2026 (`docs/archiv/revize/antika-dluh-r1-2026-12-24.md`); schváleno a sloučeno do hlavní větve 24. 12. 2026 |
 | P6b | Podklady: Zénón z Kitia, Chrýsippos, Cicero, Karneadova deska | Sonnet 5.5 · high; Karneadés Opus 5.5 · high (sporný pramen) | hotovo 24. 12. 2026 (`docs/podklady/antika-dluh-2.md`) |
 | K2 | Kresba Válec, formáty Příběh v obrazech a Obhaj opak | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | hotovo 24. 12. 2026 (zatím jen v dílně) |
 | P7b | Tři profily, stránka pokusu Karneadova deska, opravy hotových stránek | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-cesta` a `atlas-psani` | hotovo 24. 12. 2026 |
-| R2 | Revize druhé třetiny, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | hotovo 24. 12. 2026 (`docs/revize/antika-dluh-r2-2026-12-24.md`); schváleno a sloučeno do hlavní větve 24. 12. 2026 |
-| P6c | Podklady: Plótínos, Hypatia | Sonnet 5.5 · high; Hypatiina smrt Opus 5.5 · high | na řadě |
-| K3, P7c, R3 | Kresby, dva profily, revize celé větve | jako první třetina | čeká |
-| Uzavření | Architektura, plán středověku, archiv, poučení do skillů | Opus 5.5 · medium | čeká |
+| R2 | Revize druhé třetiny, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | hotovo 24. 12. 2026 (`docs/archiv/revize/antika-dluh-r2-2026-12-24.md`); schváleno a sloučeno do hlavní větve 24. 12. 2026 |
+| P6c | Podklady: Plótínos, Hypatia | Sonnet 5.5 · high; Hypatiina smrt Opus 5.5 · high | hotovo 24. 12. 2026 (`docs/podklady/antika-dluh-3.md`) |
+| K3 | Kresby Socha a Astroláb | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | hotovo 24. 12. 2026 (zatím jen v dílně) |
+| P7c | Profily Plótína a Hypatie, opravy hotových míst | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-data` a `atlas-psani` | hotovo 24. 12. 2026 |
+| R3 | Revize třetí třetiny, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | hotovo 26. 12. 2026 (`docs/archiv/revize/antika-dluh-r3-2026-12-26.md`); schváleno a sloučeno do hlavní větve 26. 12. 2026 |
+| Uzavření | Architektura, plán středověku, archiv, poučení do skillů | Opus 5.5 · medium | hotovo 26. 12. 2026 |
 
 **Proč v tomhle pořadí**
 
@@ -51,10 +53,10 @@ Osm lidí najednou by byla dlouhá větev. Práce jde po třetinách a každá s
 | Chrýsippos | Strčit do tebe může kdokoli. Jak se rozjedeš, ukazuje, jaký jsi. | „on si začal“ |
 | Cicero | Než se rozhodneš, nech promluvit obě strany. I tu, které nevěříš. | hádka, kde druhý „nemá žádné argumenty“ |
 | Karneadova deska | Co je rozumné a co je správné, se může rozejít. | poslední místo, které chcete oba |
-| Plótínos | Na sobě se dá pracovat jako na soše: ubírat, co tam nepatří. | „takový prostě jsem“ |
+| Plótínos | Na sobě se dá pracovat jako na soše: ubírat, co se na tebe jen nalepilo. | „takový prostě jsem“ |
 | Hypatia | Učit se dá i společně s těmi, kdo věří něčemu jinému. | třída nebo rodina, kde se neshodnete |
 
-Řádky Zénóna z Kitia, Chrýsippa, Cicerona a desky ověřil P6b; u Chrýsippa a Cicerona je znění změněné, protože původní pramen neunesl. Plótína a Hypatii ověří P6c.
+Řádky Zénóna z Kitia, Chrýsippa, Cicerona a desky ověřil P6b; u Chrýsippa a Cicerona je znění změněné, protože původní pramen neunesl. Plótína a Hypatii ověřil P6c; u Plótína je znění změněné.
 
 ## Interaktivní prvky
 
@@ -70,8 +72,8 @@ Každý profil má jiný prvek než sousední. Žádný neopakuje hotovou kresbu
 | Chrýsippos | kresba **Válec** | strká do válce, kužele a krychle a hádá, co se rozkutálí | Kdo je na tvé straně |
 | Cicero | **Obhaj opak** (nový formát z katalogu) | dostane stranu, se kterou nesouhlasí, a vybere její dva nejsilnější důvody | Doplň citát |
 | Karneadova deska (pokus) | **Změň jednu věc** | mění, kdo na desce drží a kdo připlaval | Kdo by to řekl? |
-| Plótínos | kresba **Socha** | odsekává z kamene, co na sobě nechce, a vidí, co zbylo | Úryvek s otázkou |
-| Hypatia | kresba **Astroláb** | zaměří hvězdu a odečte výšku | Kde to bylo? |
+| Plótínos | kresba **Socha** | u hotových cedulek rozhoduje, co je nános, a odsekává ho; někde se dláto zastaví | Úryvek s otázkou |
+| Hypatia | kresba **Astroláb** | zaměří hvězdu, odečte výšku a o chvíli později pozná, jestli stoupá | Kde to bylo? |
 
 Zastav šíp a Závod s želvou stojí na dvou různých stránkách, ale obě patří Zénónovi. V K1 vyšly dost jinak, takže zůstaly obě.
 
@@ -151,7 +153,7 @@ Hotové stránky: `/osobnost/zenon-z-eleje/`, `/osobnost/demokritos/`, `/osobnos
 
 ## Po R1 (24. 12. 2026)
 
-Verdikt: připraveno ke schválení; autor 24. 12. 2026 schválil zveřejnění. Záznam `docs/revize/antika-dluh-r1-2026-12-24.md`.
+Verdikt: připraveno ke schválení; autor 24. 12. 2026 schválil zveřejnění. Záznam `docs/archiv/revize/antika-dluh-r1-2026-12-24.md`.
 
 **Co je k zapamatování**
 
@@ -223,7 +225,7 @@ Hotové stránky: `/osobnost/zenon-z-kitia/`, `/osobnost/chrysippos/`, `/osobnos
 
 ## Po R2 (24. 12. 2026)
 
-Verdikt: připraveno ke schválení; autor 24. 12. 2026 schválil zveřejnění. Záznam `docs/revize/antika-dluh-r2-2026-12-24.md`.
+Verdikt: připraveno ke schválení; autor 24. 12. 2026 schválil zveřejnění. Záznam `docs/archiv/revize/antika-dluh-r2-2026-12-24.md`.
 
 **Co je k zapamatování**
 
@@ -232,25 +234,94 @@ Verdikt: připraveno ke schválení; autor 24. 12. 2026 schválil zveřejnění.
 - Oddíl Kdo je na tvé straně na stránce bloku ohlašuje zastánce čtečce. Bere první větu odstavce, proto má být krátká a dávat smysl sama.
 - Chrýsippova hlava (Met, CC0) by šla dát i na profil; viz záznam revize.
 
-## Zadání dalšího kroku: P6c
+## Po P6c (24. 12. 2026)
 
-```text
-Pokračuj ve větvi antika-dluh: krok P6c, podklady pro třetí třetinu (Plótínos a Hypatia).
-Model a úsilí: Sonnet 5.5 · high se skillem atlas-overeni; Hypatiina smrt Opus 5.5 · high (sporné prameny, citlivé).
+Podklady: `docs/podklady/antika-dluh-3.md`.
 
-Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git, npm i zápis souborů přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív převezmi do větve main, pokud se posunul.
+**Nad čím jsem váhal**
 
-Čti jen: CLAUDE.md, docs/styl.md, docs/plany/antika-dluh.md (tabulky a Po R2), jako vzor docs/podklady/antika-dluh-2.md, v src/data/lide.yaml a vztahy.yaml záznamy plotinos a hypatia a v src/content/osobnosti/augustin.mdx místa, kde se o Plótínovi mluví.
+- **Co se ze sochy odsekává.** Ne „co na sobě nechce“, jak měl plán. Plótínos myslí závist, zbabělost a nespravedlnost. Tělo, povaha a smutek zůstávají a kresba to říká.
+- **Jestli napsat, že Hypatii zabili křesťané.** Ano, „dav křesťanů“, a hned vedle, že křesťan byl i místodržící, její žák i ten, kdo vraždu odsoudil.
+- **Astroláb.** Měření výšky popisuje až Filoponos, sto let po Hypatii. Kresba nesmí říct, že takhle měřila ona.
+- **Porfyriovy myšlenky na smrt** podklady doporučují vynechat, i když jde o silný příběh.
 
-Udělej:
-1. Plótínos: Porfyrios, Život Plótína (podobizna, kterou prý nechtěl, sirotci v domě, plán města filozofů), a Enneady I, 6, 9 (socha). Otevři řecky nebo v dostupném překladu a zapiš, co jsi četl a co ne.
-2. Ověř jeho řádek „na sobě se dá pracovat jako na soše“. Zjisti, co přesně se má ubírat, a navrhni větu, kterou stránka musí říct studentovi, který se nemá rád.
-3. Hypatia: Sókratés Scholastikos VII, 15, Synésiovy dopisy a jeho spis o astrolábu, Damaskios. Rozliš, co je doložené, co tradované a co přidala pozdější doba.
-4. Hypatiina smrt: co prameny opravdu říkají o příčinách a o Kyrillovi. Jedna až dvě věty bez podrobností; nesmí z toho vyjít „křesťané proti vědě“.
-5. Ověř její řádek „učit se dá i společně s těmi, kdo věří něčemu jinému“ (kdo byli její žáci). Žádný spis ani výrok jí nepřipisuj jako jistý, pokud to pramen neunese.
-6. Co smí tvrdit kresby Socha a Astroláb: co je v prameni, co je naše, jak astroláb funguje a co přesně na něm student odečte.
-7. Citáty s originálem, vlastním převodem a místem; návrh dat, vztahů a míst. Co se překrývá s Augustinem, Boëthiem a velkými otázkami, vypiš.
-8. Zapiš docs/podklady/antika-dluh-3.md, nejistoty do docs/podklady/k-overeni.md, stav a plné zadání K3 (kresby Socha a Astroláb) do plánu.
+**Co je k zapamatování**
 
-Hranice: commit česky do větve. Nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. Nové osoby nepřidávej (Synésios, Porfyrios a Damaskios se v textu popíšou tím, kým jsou). Rozhodnutí pokládej jako kartičky.
-```
+- Řádek Plótína nově: „Na sobě se dá pracovat jako na soše: ubírat, co se na tebe jen nalepilo.“ Řádek Hypatie platí.
+- „Socha už v kameni je“ Plótínos neříká (V, 8, 1 tvrdí opak).
+- Z Hypatie se nedochovala ani věta. Citáty na její stránce jsou o ní.
+- Guthrieho překlad Porfyria má v kapitole 3 chybu: do Říma přišel ve čtyřiceti, ne v padesáti.
+- P7c opraví větu `proc` u Hypatie a nadpis její scény v Přehrát období.
+
+## Po K3 (24. 12. 2026)
+
+Dvě kresby stojí v dílně `/dilna/bloky/`. Texty a počty jsou v `src/lib/`, společný průchod je `tests/e2e/kresby-antika-3.spec.ts`.
+
+| Kresba | Vložení | Jak dopadla |
+| --- | --- | --- |
+| Socha | `<Socha id="socha" />`, `socha.ts` | Šest vět po jedné. Závist, výmluva a zbabělost odpadnou na zem a pod nimi je zlato. U ticha, smutku a jiné řeči se dláto zastaví a ukáže jen vryp zlata. Nechat být jde všechno. Na konci otázka, kdo určí, co je nános. |
+| Astroláb | `<Astrolab id="astrolab" />`, `astrolab.ts` | Kotouč se po puštění srovná vlastní vahou. Student zaměří Arktúros, zapíše 38 stupňů, počká půl hodiny, zaměří znovu a ze dvou čísel pozná, že stoupá. |
+
+**Nad čím jsem váhal**
+
+- **Šest cedulek místo sedmi.** Vypadl smích vtipu, který mi vtipný nepřijde: podklad k němu nemá Plótínovo slovo a sedm kol už bylo dlouhých.
+- **Strach.** Odpadá zbabělost, ne strach. Kresba to říká výslovně, aby si bojácný student nemyslel, že má na sobě nános.
+- **Smutek** nemá otázku na konec, jen radu říct o něm někomu, komu věří.
+- **Kdo nechá nános být,** není vedle. Uslyší, co by řekl Plótínos, a dláto může použít dodatečně.
+- **Hvězda je na nebi vidět celou dobu.** Úloha není ji najít, ale trefit ji oběma dírkami; výřez vpravo ukazuje, o kolik je pravítko vedle.
+- **Maják** v pozadí je jen naznačení Alexandrie, text o něm nemluví.
+
+**Pro P7c**
+
+- Socha sama říká „zlato, na kterém je hlína“ i to, že dláto nepatří na tělo, smutek a ticho. Text před ní nesmí prozradit, kde se dláto zastaví, a za ní nesmí tytéž věty opakovat.
+- Kresba neříká, že Plótínos chce i narovnat křivé a rozjasnit tmavé. To má říct text, nebo Úryvek s otázkou.
+- Citáty kresby neopakují, `enn-i-6-9-socha` a `enn-i-6-5-zlato` jsou volné.
+- Text u Astrolábu nesmí říct, že takhle měřila Hypatia. Že s její pomocí Synésios astroláb navrhl, kresba neříká, musí to stát před ní.
+- Obě kresby mají náhradu bez JavaScriptu (`BEZ_SKRIPTU` v `src/lib/`): po změně textů ji srovnej.
+- Až budou kresby na stránkách, zkontroluj katalog hodin a řádky v `docs/design.md` (Patří do profilu → Stojí v profilu).
+- Port pro Playwright si před během ověř (`lsof -nP -iTCP:<port>`): na 4377 mezitím vlákno `jinde-asie` pustilo náhled a testy šly tiše proti cizímu webu.
+
+## Po P7c (24. 12. 2026)
+
+Hotové stránky: `/osobnost/plotinos/` a `/osobnost/hypatia/`. Osm profilů a dva pokusy z tabulky dluhu tím stojí. Průchod klávesnicí hlídá `tests/e2e/antika-dluh.spec.ts`.
+
+**Nad čím jsem váhal**
+
+- **Citáty u Hypatie nemají v datech osobu Hypatia,** ale `bezOsoby: true`: řekli je Sókratés Scholastikos a Synésios. Jinak by hry a sbírka připsaly jejich slova jí.
+- **Kde to bylo? umí místo, kde osoba sama nebyla** (pole `veta`). Hypatia má v datech jediné město, proto se blok ptá, odkud přijel Synésios. Synésios do dat nepřibyl.
+- **Listy 81 a vztah k moci** stojí ve velké myšlence, ne v kapitole o společném učení: kapitola by měla tři dopisy za sebou.
+- **Vražda nemá blok.** Dvě věty z podkladů, citát křesťana a otázka, co s pomluvou. Úkol na tom místě by byl nevhodný.
+- **Druhá myšlenka Hypatie** (Chybu najde ten druhý) je náš závěr z nadpisu, ve kterém otec uvedl, že text po něm přečetla. Text jí ji nepřipisuje.
+- **Plótínův stud za tělo** text zmíní a hned řekne, že z jeho otázky neplyne.
+
+**Co je k zapamatování**
+
+- Citáty z Plótína jsem znovu porovnal s řeckým textem (First1KGreek), sedí. Z V, 1, 6 přibyl oheň, sníh a vonné věci.
+- `enn-i-6-9-socha` a `enn-i-6-5-zlato` jsou v datech, ale na stránce nestojí: celé místo o soše nese Úryvek s otázkou a zlato kresba.
+- Že slunce ztrácí hmotu, je dnešní fyzika, ne podklad z P6c.
+- Podvržené výroky Hypatie do `pripsani` nepřibyly: podklady chtějí nejdřív otevřít Hubbardovu knihu (1908).
+- Prošly jednotkové testy (2253) a dotčené testy v prohlížeči (194). Celá sada čeká na R3.
+
+## Po R3 (26. 12. 2026)
+
+Záznam: `docs/archiv/revize/antika-dluh-r3-2026-12-26.md`. Verdikt: připraveno ke schválení. Větev má v sobě hlavní větev feb7dac (vzorové hodiny, druhá čtveřice).
+
+**Nad čím jsem váhal**
+
+- **Synésios.** V Listu 105 slibuje, že své přesvědčení skrývat nebude, a zároveň chce venku vyprávět příběhy. Text teď říká obojí a nehodnotí to.
+- **Věty, kterými se student shazuje,** do sbírky „já jsem prostě…“ nepatří. Druhá možnost byla nechat je a změnit otázku, výzva by pak ale měla dva úkoly.
+- **Úvod Pyrrhóna a Zénóna z Kitia** jsem rozdělil taky, i když jsou schválené: slova se nezměnila, jen se citát na telefonu neodřízne od uvozovací věty.
+
+**Co je k zapamatování**
+
+- První odstavec úvodu profilu nesmí končit dvojtečkou: na telefonu za něj jde popisek „Proč …?“ a lišta Obsah. Hlídá `tests/data/uvod-profilu.test.ts`.
+- Popisek atributu stojí na telefonu mezi prvním odstavcem a citátem, proto nesmí citát předem říct.
+- Zůstává: hlas Plótína na otázce 6 (revize obsahu) a trojí hlášení her pro čtečku (až po zkoušce s VoiceOverem).
+
+## Po Uzavření (26. 12. 2026)
+
+Větev je hotová: osm profilů, dva pokusy a osm kreseb a formátů stojí na webu. Plán a záznamy revizí jsou v archivu, podklady zůstávají v `docs/podklady/`. Provedené zadání: `docs/archiv/zadani/antika-dluh.md`.
+
+- **Architektura.** Při srovnání s daty vyšlo najevo, že z medailonků období 2 v datech chybí Hieroklés a Sextus Empiricus. Do větve nepatřili a nové osoby se tu nepřidávaly; je to zapsané v `docs/architektura.md` a `docs/navraty.md`.
+- **Poučení** z R1 až R3 jsou v referencích skillů `atlas-osobnost`, `atlas-revize`, `atlas-komponenta` a `atlas-cesta` a v `docs/pouceni/`. Žádný `SKILL.md` se nezměnil.
+- **Zbylé drobnosti** jsou v `docs/navraty.md`.

@@ -166,7 +166,8 @@ describe('nové hry v src/content/bloky', () => {
       } else if (d.druh === 'kde') {
         const b = BlokKde.parse(d);
         expect(mista.some((m) => m.id === b.misto)).toBe(true);
-        expect(pobytOsoby(osoba(b.osoba), b.misto, b.role)).not.toBeNull();
+        // Buď pobyt z dat, nebo vlastní věta o místě, kde osoba nebyla (hypatia-odkud-jezdili).
+        expect(pobytOsoby(osoba(b.osoba), b.misto, b.role) === null).toBe(!!b.veta);
       } else if (d.druh === 'doplnit') {
         const b = BlokDoplnit.parse(d);
         expect(chybyDoplnit(b, citaty)).toEqual([]);

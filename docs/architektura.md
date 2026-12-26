@@ -86,6 +86,8 @@ Celkem 27 portrétů, 62 profilů a asi 100 medailonků. Nefilozofové s přesah
 
 **Hlavní postavy** (příznak `hlavni` v `lide.yaml`, od prosince 2026) jsou čtyři až sedm lidí na období, které má student znát, i kdyby jinak nikoho nepotkal. Řecko: Thalés, Hérakleitos, Démokritos, Sókratés, Platón, Aristotelés. Helenismus a Řím: Diogenés, Epikúros, Zénón z Kitia, Seneca, Epiktétos, Marcus Aurelius. Středověk: Augustin, Avicenna, Anselm, Tomáš Akvinský, Ockham, Hus. Renesance (vybral autor 24. 12. 2026, do dat přijdou se svými celky): Machiavelli, Montaigne, Francis Bacon, Descartes, Komenský, Spinoza. Další období je vybere ve svém plánu; výběr schvaluje autor.
 
+**Stav období 1 a 2** (26. 12. 2026): portréty a profily odpovídají návrhu. Osm posledních profilů (Zénón z Eleje, Démokritos, Pyrrhón, Zénón z Kitia, Chrýsippos, Cicero, Plótínos, Hypatia) přidala větev `antika-dluh`. Vědomé výjimky: Pýthagorás a Lucretius zůstávají bez stránky, dokud pramen nedá Pýthagorovi vztah a Lucretiovi místo (rozhodnutí 17. 10. 2026); Diogenés a Epikúros mají profil místo portrétu. Z medailonků v datech zatím chybí Hieroklés a Sextus Empiricus. Okno do Asie (Konfucius, Lao-c’, Buddha, Čuang-c’) dodá větev `jinde-asie`.
+
 ## Katalog cest
 
 Cesta je 14–35 minut vedeného průchodu (v antice průměrně 27): příběh, vlastní pokus, setkání s filozofem, silná námitka, nový případ a pozdější návrat. Každá má jednu hlavní velkou otázku (sloupec Q). Cesty 1, 5 a 6 existují v prototypu a přepíšou se podle nového stylu; cesty 33–35 přibyly po schválení, cesta 36 s plánem středověku (29. 11. 2026).
@@ -150,7 +152,7 @@ Cesta je 14–35 minut vedeného průchodu (v antice průměrně 27): příběh,
 
 ### Myšlenkové pokusy (samostatné stránky)
 
-- **Období 1–2:** Gygův prsten neviditelnosti, Achilles a želva, Karneadova deska (dva trosečníci, jedno prkno), Lucretiův argument zrcadla času.
+- **Období 1–2:** Gygův prsten neviditelnosti, Achilles a želva, Karneadova deska (dva trosečníci, jedno prkno), Lucretiův argument zrcadla času. Všechny čtyři jsou hotové (Achilles a želva a Karneadova deska od 24. 12. 2026, větev `antika-dluh`).
 - **Období 3–4:** Avicennův létající člověk, Buridanův osel, Pascalova sázka, Leibnizův mlýn.
 - **Období 5–6:** Molyneuxův problém, Hume a slunce, které zítra vyjde, Millův spokojený hlupák a nespokojený Sókratés, Benthamův panoptikon.
 - **Období 7–8:** Wittgensteinův brouk v krabičce, Duchampova Fontána (je tohle umění?), stroj na zážitky, tonoucí dítě, Mary v černobílém pokoji, jaké je být netopýrem, simulace.

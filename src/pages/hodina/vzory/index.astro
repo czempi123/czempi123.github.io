@@ -4,6 +4,7 @@
 import { getCollection } from 'astro:content';
 import Zakladni from '../../../layouts/Zakladni.astro';
 import { radek } from '../../../lib/bloky';
+import { SLUZBA } from '../../../lib/hlasy-spojeni';
 import { adresaVzoru, NADTITULKY_PRVKU } from '../../../lib/vzorove-hodiny';
 
 const hodiny = (await getCollection('hodiny')).sort((a, b) => a.data.cislo - b.data.cislo);
@@ -28,6 +29,13 @@ const hodiny = (await getCollection('hodiny')).sort((a, b) => a.data.cislo - b.d
         </li>
       ))}
     </ul>
+    {SLUZBA && (
+      <section class="rok" aria-labelledby="telefony">
+        <h2 class="t-h2" id="telefony">Hlasování z telefonu</h2>
+        <p>U otázky, o které třída hlasuje, klepni na Hlasovat telefonem. Studenti načtou kód z plátna a zvolí odpověď.</p>
+        <p>Výsledek uvidíte, až hlasování zavřeš. Nikdo se nepřihlašuje a ani ty nezjistíš, kdo jak hlasoval. Bez telefonů spočítej ruce.</p>
+      </section>
+    )}
     <section class="rok" aria-labelledby="rok">
       <h2 class="t-h2" id="rok">Kolik hodin na co</h2>
       <p>Dějiny filozofie mívají ve čtvrtém ročníku hodinu týdně, tedy zhruba 25 až 30 hodin na všechna období. Na antiku vyjdou tři až čtyři, na středověk dvě.</p>

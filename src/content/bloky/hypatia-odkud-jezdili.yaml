@@ -1,0 +1,12 @@
+# Kde to bylo? · profil Hypatie, kapitola Společná třída (antika-dluh, P7c). Hypatia má v datech jediné město, Alexandrii,
+# proto se blok ptá, odkud k ní jezdili: místo je Kyréné, kde sama nebyla, a po odhalení stojí `veta` místo pobytu z dat.
+# Synésios v lide.yaml není (docs/podklady/antika-dluh-3.md › Návrh dat). Vzdálenost je vzdušnou čarou z mista.yaml.
+druh: kde
+obdobi: 2
+otazka: "Odkud přijel do Alexandrie Hypatiin nejznámější žák Synésios?"
+osoba: hypatia
+misto: kyrene
+kde: "v Kyréně"
+veta: "Synésios přijel z Kyrény, řeckého města v dnešní Libyi."
+vysvetleni: "Do Alexandrie to měl vzdušnou čarou skoro osm set kilometrů."
+zdroje: [synesios-listy, synesius-astrolab]

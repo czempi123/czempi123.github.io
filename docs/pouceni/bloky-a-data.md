@@ -129,3 +129,7 @@ Co se nepovedlo v blocích knihovny (Volba, Odkryj, Roztřiď, Spor, hry, Video)
 - Otázka s možnostmi potřebuje i možnost „nedá se to zjistit“, když ji někdo z hlasů v datech drží (otázka 9, Xenofanés; → `skills/atlas-cesta/references/stranky.md`).
 - Kvíz vysvětlí hlas důvodem z myšlenky, citát je doplněk; kde k sobě nejdou, patří `uvod` do `VYSVETLENI_HLASU` (celek 15, O; → `skills/atlas-komponenta/references/pasti-ostrovu.md`).
 - Věta `kdo` stojí na první obrazovce profilu: přesně kdo co udělal a citlivý konec života ne (celek 15, R; → `skills/atlas-data/references/kdo-a-proc.md`).
+- První odstavec úvodu profilu nekončí dvojtečkou a popisek atributu neříká citát předem: na telefonu stojí mezi uvozovací větou a citátem (antika-dluh, R3).
+  → `skills/atlas-osobnost/references/sablona-mdx.md`
+- Kde to bylo? na místě, kde osoba sama nebyla, dostane vlastní větu (`veta`) a prameny; pobyt se kvůli hře do dat nepřidává (antika-dluh, P7c).
+  → `skills/atlas-komponenta/references/stranky-z-dat.md`

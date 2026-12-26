@@ -926,20 +926,19 @@
   zemrel: { rok: 415 }
   obdobi: 2
   hloubka: profil
-  medailonek: true
   smery: [novoplatonismus]
   linie: [veda]
   mista:
     - { misto: alexandrie, role: pusobeni, zdroj: bea-hypatia }
     - { misto: alexandrie, role: smrt, rok: 415, zdroj: bea-hypatia }
   kdo: Matematička, astronomka a filozofka z Alexandrie, dcera matematika Theóna.
-  proc: Stála v čele alexandrijské novoplatonské školy a roku 415 n. l. ji zabil rozzuřený dav.
+  proc: Vedla v Alexandrii školu, kam za ní přicházeli žáci odevšad, a roku 415 n. l. ji zabil rozzuřený dav.
   atribut:
     ikona: astrolabe
     nazev: astroláb
     proc: Učila astronomii a matematiku; její žák Synésios s její pomocí navrhl astroláb.
     zdroj: synesius-astrolab
-  zdroje: [bea-hypatia, synesius-astrolab, sokrates-scholastikos-vii-15]
+  zdroje: [bea-hypatia, synesius-astrolab, sokrates-scholastikos-vii-15, synesios-listy, suda-hypatia, acerbi-hypatia, bmcr-watts-hypatia, filoponos-astrolab]
 
 - id: plotinos
   jmeno: Plótínos
@@ -948,21 +947,20 @@
   zemrel: { rok: 270 }
   obdobi: 2
   hloubka: profil
-  medailonek: true
   smery: [novoplatonismus]
   otazky: [6, 9]
   mista:
     - { misto: alexandrie, role: studium, od: 232, do: 243, priblizne: true, zdroj: sep-plotinus }
     - { misto: rim, role: pusobeni, od: 244, do: 269, zdroj: sep-plotinus }
     - { misto: minturnae, role: smrt, rok: 270, zdroj: porfyrios-plotinos }
-  kdo: Filozof z Egypta, který přes pětadvacet let učil v Římě.
+  kdo: Filozof, který přišel z Egypta a přes pětadvacet let učil v Římě.
   proc: Učil, že všechno vychází z jediného zdroje, Jednoho, a duše se k němu může vrátit.
   atribut:
     ikona: frame
     nazev: prázdný rám
-    proc: "Odmítl se nechat portrétovat: nestačí prý, že musí nosit obraz, do kterého ho uzavřela příroda?"
+    proc: "Nechtěl se dát namalovat. Portrét je podle něj jen obraz obrazu."
     zdroj: porfyrios-plotinos
-  zdroje: [sep-plotinus, porfyrios-plotinos]
+  zdroje: [sep-plotinus, porfyrios-plotinos, plotinos-enneady-i-6, plotinos-enneady-i-4, plotinos-enneady-v-1, plotinos-enneady-vi-9]
 
 - id: krates
   jmeno: Kratés

@@ -3,7 +3,8 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const SLUGY = ['kdy-mam-dobry-duvod-verit', 'mel-sokrates-utect', 'co-mam-ve-svych-rukou', 'smim-neposlechnout', 'proc-se-ptat', 'meni-se-vsechno-nebo-nic', 'je-to-co-vidim-cela-skutecnost', 'proc-delam-co-nechci'];
+const SLUGY = ['kdy-mam-dobry-duvod-verit', 'mel-sokrates-utect', 'co-mam-ve-svych-rukou', 'smim-neposlechnout', 'proc-se-ptat', 'meni-se-vsechno-nebo-nic', 'je-to-co-vidim-cela-skutecnost', 'proc-delam-co-nechci',
+  'kterou-vetu-skrtas', 'staci-vedet-co-je-spravne', 'muze-rozum-dokazat-boha', 'kam-mi-mizi-cas'];
 const trida = (s: string) => `/hodina/vzory/${s}/trida/`;
 
 async function axe(page: Page) {
@@ -246,6 +247,106 @@ test('dopis: začátky vět na plátně a celý list k tisku', async ({ page }) 
   await page.goto('/hodina/vzory/proc-delam-co-nechci/list/');
   await expect(page.getByRole('region', { name: 'Dopis sám sobě' })).toContainText('Otevřu ho za měsíc.');
 });
+
+test('dražba: co skupiny koupily, se odkrývá po jednom až po posledním prodeji a vydrží znovunačtení', async ({ page }) => {
+  await page.goto(trida('kterou-vetu-skrtas'));
+  await pripravit(page);
+  const b = blok(page, 'klamy-drazba');
+  for (const [i, cena] of [32, 18, 5, 9, 27, 21].entries()) {
+    const pole = b.getByRole('textbox', { name: `Počet: Cena důvodu ${i + 1}` });
+    await pole.fill(String(cena));
+    await pole.press('Tab');
+    await expect(b).not.toContainText('Důraz na autoritu');
+    await b.getByRole('button', { name: i === 5 ? 'Konec dražby' : 'Další důvod' }).click();
+  }
+  await b.getByRole('button', { name: 'Co jste koupili' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(b).toContainText('Důraz na autoritu');
+  await expect(b).not.toContainText('Útok na osobu');
+  if (process.env.VZ_SNIMKY) await b.screenshot({ path: `${process.env.VZ_SNIMKY}/drazba.png` });
+  await page.reload();
+  await pripravit(page);
+  await expect(b).toContainText('Důraz na autoritu');
+  for (let i = 0; i < 5; i++) await b.getByRole('button', { name: 'Odkrýt další' }).click();
+  await expect(b.getByRole('status')).toContainText('Přesvědčil by');
+  await b.getByRole('button', { name: 'Začít znovu' }).click();
+  await expect(b.getByRole('list')).toHaveCount(0);
+});
+
+test('proužek: trhá se po krocích, zbytek zůstane a na listech je osm proužků', async ({ page }) => {
+  await page.goto(trida('kam-mi-mizi-cas'));
+  await pripravit(page);
+  const b = blok(page, 'cas-prouzek');
+  for (const co of ['Spánek', 'Škola a rodina', 'Někdo, něco', 'Protekla']) await b.getByRole('button', { name: `Odtrhnout: ${co}` }).click();
+  await expect(b.getByRole('img', { name: /V ruce zůstává 3 hodiny/ })).toBeVisible();
+  await expect(b.getByRole('status')).toContainText('rozdal podle sebe');
+  if (process.env.VZ_SNIMKY) { await page.waitForTimeout(500); await b.screenshot({ path: `${process.env.VZ_SNIMKY}/prouzek.png` }); }
+  await page.goto('/hodina/vzory/kam-mi-mizi-cas/list/');
+  await expect(page.getByRole('region', { name: 'Proužky dne' }).locator('.prouzek')).toHaveCount(8);
+});
+
+test('karty argumentu na papíře: čtyři věty z bloku a prázdná karta, chybějící věta v nich není', async ({ page }) => {
+  await page.goto('/hodina/vzory/muze-rozum-dokazat-boha/list/');
+  const karty = page.getByRole('region', { name: 'Karty argumentu' });
+  await expect(karty.locator('.karta-tisk')).toHaveCount(5);
+  await expect(karty).toContainText('Bůh je i ve skutečnosti.');
+  await expect(karty).not.toContainText('dalo by se myslet něco většího');
+});
+
+test('dražba a proužek se na projektor 1280 × 720 vejdou i na konci', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  const promitat = async (s: string, dal: number) => {
+    await page.goto(`/hodina/vzory/${s}/`);
+    await pripravit(page);
+    await page.getByRole('button', { name: 'Promítat' }).click();
+    for (let i = 0; i < dal; i++) {
+      const pred = page.url();
+      await expect(page.locator('html.promitani-pripraveno')).toHaveCount(1);
+      await page.getByRole('button', { name: 'Další', exact: true }).or(page.getByRole('link', { name: 'Další', exact: true })).first().click();
+      await page.waitForURL((u) => u.href !== pred);
+    }
+    await pripravit(page);
+  };
+  await promitat('kterou-vetu-skrtas', 0);
+  const d = blok(page, 'klamy-drazba');
+  for (let i = 0; i < 5; i++) await d.getByRole('button', { name: 'Další důvod' }).click();
+  await d.getByRole('button', { name: 'Konec dražby' }).click();
+  await d.getByRole('button', { name: 'Co jste koupili' }).click();
+  for (let i = 0; i < 5; i++) await d.getByRole('button', { name: 'Odkrýt další' }).click();
+  await expect(d.getByRole('listitem').first()).toBeInViewport({ ratio: 1 });
+  await expect(d.getByRole('listitem').last()).toBeInViewport({ ratio: 1 });
+  await expect(d.getByRole('status')).toBeInViewport({ ratio: 1 });
+  if (process.env.VZ_SNIMKY) await page.screenshot({ path: `${process.env.VZ_SNIMKY}/platno-drazba-konec.png` });
+  await promitat('kam-mi-mizi-cas', 2);
+  const b = blok(page, 'cas-prouzek');
+  for (let i = 0; i < 4; i++) await b.getByRole('button', { name: /^Odtrhnout/ }).click();
+  await expect(b.getByRole('status')).toBeInViewport({ ratio: 1 });
+  if (process.env.VZ_SNIMKY) { await page.waitForTimeout(500); await page.screenshot({ path: `${process.env.VZ_SNIMKY}/platno-prouzek-konec.png` }); }
+});
+
+for (const s of SLUGY.slice(-4)) {
+  test(`promítání na projektoru 1280 × 720: ${s}`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto(`/hodina/vzory/${s}/`);
+    await pripravit(page);
+    const celkem = await page.locator('.platno li').count();
+    await page.getByRole('button', { name: 'Promítat' }).click();
+    for (let i = 1; i <= celkem; i++) {
+      await expect(page.locator('html.promitani-pripraveno')).toHaveCount(1);
+      await expect(page.locator('[data-promitane] astro-island[ssr], astro-island[ssr]:has([data-promitane])')).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), page.url()).toBeLessThanOrEqual(0);
+      if (process.env.VZ_SNIMKY) { await page.waitForTimeout(900); await page.screenshot({ path: `${process.env.VZ_SNIMKY}/p-${s}-${i}.png` }); }
+      if (i === celkem) break;
+      // Lišta hodiny poslouchá šipky až po načtení skriptu, proto se stisk opakuje, dokud se plátno nepohne.
+      const pred = page.url();
+      await expect(async () => {
+        if (page.url() === pred) await page.keyboard.press('ArrowRight');
+        await page.waitForURL((u) => u.href !== pred, { timeout: 1500 });
+      }).toPass({ timeout: 20_000 });
+    }
+  });
+}
 
 test('stránka pro třídu neprozradí pokyny učitele', async ({ page }) => {
   const r = await page.goto(trida('mel-sokrates-utect'));

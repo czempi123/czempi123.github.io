@@ -968,3 +968,19 @@ Podklady: `docs/podklady/antika-dluh-2.md`.
 | Odkud je název „Karneadova deska“ | Nezjištěno | Podat jako dnešní název, Karneadovi ho nepřipisovat. Tak je na stránce pokusu (P7b); původ dál otevřený. |
 | Kolik z Karneada je v řeči proti spravedlnosti | Drecoll (2004), Powell (2013), Ferrary (1977) a Glucker (2001) jen přes SEP | Řeči v Římě jen s „vypráví se“ |
 | Usnesení Athéňanů o Zénónovi (DL VII, 10–12) | Čteno anglicky, pravost neověřena | „Athéňané mu odhlasovali zlatý věnec“ podle Diogena |
+
+## Dluh antiky, P6c (24. 12. 2026)
+
+Podklady: `docs/podklady/antika-dluh-3.md`.
+
+| Co | Stav | Co dál |
+| --- | --- | --- |
+| Synésios, O daru astrolábu, řecky | Jen anglicky (Fitzgerald, Livius.org) | Větu o učitelce nedávat jako citát, dokud se neotevře řečtina |
+| Měřil Synésiův přístroj výšku hvězd? | Ve spisu (1–26, anglicky) o tom nic není | Měření popisovat podle Filopona, ne jako Hypatiino |
+| Většina Hypatiiných žáků byli křesťané | Watts (2017) jen přes recenzi v BMCR | V textu stačí Synésios, „pozdější biskup“ |
+| Byl Synésios křesťan už jako student? | Sporné | „pozdější biskup“ |
+| Filostorgios a Malalas o vraždě | Jen přes poznámky (Suda On Line, Church History) | Ve studentském textu nejmenovat |
+| Báseň v Řecké antologii IX, 400 | Autor nejistý, o které Hypatii mluví, neověřeno | Nepoužít |
+| Výrok „Braň si své právo myslet…“ u Hubbarda (1908) | Hubbardova kniha neotevřena, jen přes Wikipedii | Před blokem Pravý, nebo podvržený otevřít knihu |
+| Theónův nadpis k 3. knize výkladu Almagestu | Jen anglicky u Acerbiho | Na stránce Hypatie bez slova „zkontrolovala“, jen že text po něm přečetla (P7c). Řecké znění otevřít při R3, půjde-li to |
+| Synésios, Listy 105 a 154 | Řecky jen výňatek z listu 154, jinak anglicky (Fitzgerald) | Na stránce jen převyprávěné (P7c) |

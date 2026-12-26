@@ -1,6 +1,6 @@
 # Provedená zadání: antika-dluh
 
-Plán větve: `docs/plany/antika-dluh.md`.
+Plán větve: `docs/archiv/plany/antika-dluh.md`. Zadání níž jsou doslova, cesty v nich platily v době kroku.
 
 ## K1 (provedeno 24. 12. 2026)
 
@@ -90,4 +90,47 @@ Udělej:
 8. Zapiš revizi do docs/revize/, stav do plánu a plné zadání P6c. Potom polož kartičku, jestli druhou třetinu sloučit do main a zveřejnit.
 
 Hranice: commit česky do větve. Bez výslovného souhlasu nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu. Nové osoby nepřidávej. V Playwrightu piš filtr antika-dluh.spec, ne antika-dluh.
+```
+
+## P7c (provedeno 24. 12. 2026)
+
+```text
+Pokračuj ve větvi antika-dluh: krok P7c, profily Plótína a Hypatie a opravy hotových míst.
+Model a úsilí: Opus 5.5 · high se skilly atlas-osobnost, atlas-data a atlas-psani.
+
+Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git, npm i zápis souborů přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív ověř, že v něm nepracuje jiné vlákno, a převezmi do větve main, pokud se posunul.
+
+Čti jen: CLAUDE.md, docs/styl.md, docs/plany/antika-dluh.md (tabulky, Po P6c, Po K3), docs/podklady/antika-dluh-3.md, jako vzor src/content/osobnosti/chrysippos.mdx, v src/data záznamy plotinos a hypatia a v src/content/osobnosti/augustin.mdx místo o knihách platoniků.
+
+Udělej:
+1. Data podle oddílu Návrh dat: nové prameny a citáty s originálem, zpřesněná poznámka u vztahu Plótínos a Hypatia. Příznak medailonek u obou smaž, až vznikne MDX.
+2. Profil Plótína: úvodní scéna s malířem, který kreslil zpaměti (Porfyrios 1). Kapitola o práci na sobě s kresbou <Socha id="socha" /> a Úryvkem s otázkou (enn-i-6-9-socha), kapitola o Jednom a světle ze slunce, protiváha s domem plným dětí (Porfyrios 9). Na Augustina naváže jednou větou a odkazem.
+3. Profil Hypatie: úvodní scéna učitelka, za kterou se jezdilo. Kapitola o učení s těmi, kdo věří něčemu jinému (Synésiovy listy 16, 81 a 154), kresba <Astrolab id="astrolab" /> uvedená tím, že s její pomocí Synésios astroláb navrhl, a blok Kde to bylo? postavený na otázce, odkud k ní jezdili. Stránka řekne, že její vlastní slova se nedochovala.
+4. Hypatiina smrt přesně podle doporučeného znění v podkladech, dvě věty a hned protihlas křesťana. Nic z oddílu Do textu nesmí.
+5. Opravy z oddílu Opravy hotových míst: proc u Hypatie v lide.yaml, nadpis její scény v prehravani.yaml („Komu věří celé město?“), poznámka o Guthrieho chybě v zdroje.yaml. Znění, která hlídají testy, uprav v tomtéž commitu.
+6. Zkus to žít u obou: Plótínos „takový prostě jsem“, Hypatia třída nebo rodina, kde se neshodnete.
+7. Průchod klávesnicí v tests/e2e/antika-dluh.spec.ts, stránky do STRANKY v prohlidka.spec.ts, počty medailonků a profilů v testech, katalog hodin, docs/design.md. Spusť jednotkové testy a dotčené testy v prohlížeči; celá sada čeká na R3.
+8. Snímky obou stránek (390 a 1440 px, světlý i tmavý režim) do souborů projektu antika-dluh/p7c-snimky/. Do plánu zapiš Po P7c a plné zadání R3.
+
+Hranice: commit česky do větve. Bez výslovného souhlasu nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu, zaručená podoba Plótína ani Hypatie není. Nové osoby nepřidávej (Synésios, Porfyrios a Ammónios se popíšou tím, kým jsou). Porfyriovy myšlenky na smrt a Plótínovo odříkání v jídle a spánku vynech. Rozhodnutí pokládej jako kartičky. V Playwrightu piš filtr antika-dluh.spec, ne antika-dluh.
+```
+
+## Uzavření (provedeno 26. 12. 2026)
+
+```text
+Uzavři větev antika-dluh. Model a úsilí: Opus 5.5 · medium.
+
+Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git, npm i zápis souborů přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív ověř, že třetí třetinu autor schválil a že je v hlavní větvi; když ne, zeptej se kartičkou a nic neslučuj. Pak do větve převezmi main.
+
+Čti jen: CLAUDE.md, docs/plany/antika-dluh.md (Kroky a oddíly „Po …“), tři záznamy docs/revize/antika-dluh-r*.md a řádky o větvi v docs/plan-vetve.md, docs/plany/stredovek.md a docs/architektura.md.
+
+Udělej:
+1. docs/architektura.md: období 1 a 2 odpovídají návrhu až na vědomé výjimky (Pýthagorás a Lucretius bez stránky). Dopiš pokusy Achilles a želva a Karneadova deska.
+2. docs/plan-vetve.md a docs/plany/stredovek.md: řádek antika-dluh jako hotový se třemi záznamy revizí; na řadě jsou jinde-asie a revize-stredoveku.
+3. Přesuň plán do docs/archiv/plany/antika-dluh.md a záznamy revizí do docs/archiv/revize/, oprav odkazy na ně (grep -rn "antika-dluh" docs skills CLAUDE.md). Podklady zůstávají v docs/podklady/.
+4. Poučení z R1 až R3 zapiš do referencí skillů, které je uplatní, a jednou větou se značkou domova do docs/pouceni/: první odstavec úvodu nekončí dvojtečkou a popisek atributu neříká citát předem (atlas-osobnost); slova a „opravdové“ ublížení se nestaví proti sobě, „slyšet obě strany“ se neučí na kamarádovi, který se svěřil, a výzva, která sbírá věty o sobě, vynechá ty, kterými se student shazuje (atlas-revize, atlas-osobnost); vlastní věta u Kde to bylo? (atlas-komponenta). Nejdřív ověř, co z toho tam už je. SKILL.md drž pod 8 000 B.
+5. Zbylé drobné nálezy z R1 až R3 (hlava Chrýsippa na profilu, pokyn „Kdo by tu větu podepsal?“, hlas Plótína na otázce 6, trojí hlášení her) zapiš do docs/navraty.md.
+6. Spusť npx vitest run --testTimeout=30000 (hlídá skilly a odkazy) a npm run build. Playwright jen tehdy, když se změnil web.
+
+Hranice: commit česky do větve. Sloučení a poslání na GitHub až po souhlasu autora na kartičce. Worktree ani větev nemaž bez souhlasu. Změny SKILL.md navrhne do účtu koordinátor projektu.
 ```
