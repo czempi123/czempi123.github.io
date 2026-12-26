@@ -291,7 +291,7 @@ Hotovo 26. 12. 2026. Záznam s deseti nálezy: `docs/revize/jinde-asie-2026-12-2
 
 **Čeká na autora:**
 
-1. Kartička: nechat na stránce Hinduismus větu, že zrození mezi opovrhované vysvětluje sama upanišada? Teď tam je. Když autor řekne ne, vypadnou v oddílu Kdo se smí učit tři věty od „Stejná upanišada“ po „zaslouží.“.
+1. Kartička o kastách: **rozhodnuto 26. 12., text zůstává** (tři věty od „Stejná upanišada“ po „zaslouží.“ v oddílu Kdo se smí učit).
 2. Autor ještě nečetl texty stránek, oken ani medailonků (T1 až T3).
 3. Návrh: jeden odstavec o živém buddhismu a jeden o živém hinduismu (nález 9). Napřed podklady, může počkat po sloučení.
 
