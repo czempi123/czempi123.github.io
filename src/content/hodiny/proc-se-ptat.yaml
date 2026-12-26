@@ -1,0 +1,168 @@
+# Vzorová hodina 1 (větev vzorove-hodiny). Thalés a pět odpovědí na hrom podle stránky Co je filozofie? a Thalétova
+# profilu (kapitola Voda). Věty na žebřík jsou pro hodinu.
+cislo: 1
+nazev: Proč se ptát?
+perex: >-
+  Třída se u obyčejné věty ptá „A proč?“, dokud má odpověď. Pak hledá, čím se liší otázka na hrom
+  od otázky, na kterou nestačí měřit ani hledat na internetu.
+obdobi: 1
+stitek: 3. ročník, úvod do filozofie
+zarazeni: 3. ročník, Úvod do filozofie. Hodí se jako úplně první hodina.
+vychazi: { odkaz: "/co-je-filozofie/", text: "Co je filozofie?" }
+cil: Poznáš otázku, na kterou nestačí měřit ani vyhledávat, a jednu takovou si odneseš.
+odnesou:
+  - Filozofie odpovídá důvodem a s důvodem se dá nesouhlasit.
+  - Mýtus, náboženství, věda a umění odpovídají každé jinak a žádné nenahradí ostatní.
+  - Otázka, na které se odpovědi zastaví, stojí za zapamatování.
+rvp: [1, 3]
+kompetence: [k učení, k řešení problémů, komunikativní]
+priprava:
+  - Zkus si žebřík sám u věty Kamarádům nelžu, ať víš, kde se zastavíš.
+  - Přečti si pět odpovědí na hrom. Budeš je číst nahlas.
+kroky:
+  - nazev: A proč?
+    minut: 10
+    forma: dvojice
+    zastaveni: [{ id: "b:ptat-zebrik" }]
+    ucitel: >-
+      Začněte společně větou V noci je tma. Ptej se „A proč?“ a na plátno piš odpovědi pár slovy.
+
+
+      Potom si dvojice vezmou větu Kamarádům nelžu. Jeden se tři minuty ptá, druhý odpovídá.
+      Nakonec postavte společný žebřík i k ní a porovnejte, kde se který zastavil.
+    rekni: Na konci hodiny si odneseš jednu otázku, na kterou ti internet neodpoví.
+    cekej: >-
+      U tmy odpovědi končí u toho, co jde dohledat. U lhaní často zazní „prostě se to nedělá“. Zeptej se, komu by to nestačilo.
+  - nazev: Muž, který spadl do studny
+    minut: 8
+    forma: vyklad
+    zastaveni: [{ id: "b:ptat-vyklad" }]
+    ucitel: Vyprávěj podle bodů. U druhého nech třídu odpovědět za Thaléta dřív, než řekneš, co udělal.
+  - nazev: Proč hřmí?
+    minut: 10
+    forma: skupina
+    zastaveni: [{ id: "b:ptat-hrom" }]
+    ucitel: >-
+      Odkryj pět odpovědí na hrom, každou dopověz a zatím neříkej, odkud je. Každá skupina dostane jednu.
+      Za tři minuty řekne, na čem ta odpověď stojí a jestli se s ní dá přít.
+
+
+      Teprve potom odpovědi pojmenuj. První je mýtus, druhá modlitba, třetí filozofie, čtvrtá věda a pátá umění.
+    cekej: >-
+      Někdo seřadí odpovědi od hloupé k chytré. Zeptej se, která z nich ti řekne, za co po bouři děkovat.
+  - nazev: Kde nestačí hledat
+    minut: 6
+    forma: trida
+    zastaveni: [{ id: "b:ptat-prsty" }]
+    ucitel: >-
+      U každé otázky počítej do tří a všichni naráz ukážou prsty. Zapiš počty. Kde se třída nejvíc rozejde,
+      tam si nech říct důvod z obou krajů.
+  - nazev: Moje otázka
+    minut: 7
+    forma: dvojice
+    zastaveni: [{ id: "s:co-je-filozofie/deset-otazek" }]
+    ucitel: >-
+      Každý si dvě minuty píše otázku, která mu nedá pokoj. Soused se jednou zeptá: proč zrovna tahle?
+
+
+      Pak promítni deset velkých otázek a každý najde tu, ke které má jeho otázka nejblíž.
+    cekej: >-
+      Kdo nic nemá, může si vzít některou z deseti a napsat, proč ho zajímá.
+  - nazev: Lístek na odchod
+    minut: 4
+    forma: sam
+    zastaveni: [{ id: "b:ptat-listek" }]
+    ucitel: >-
+      Lístky vyber bez podpisu a otázky si schovej. V průběhu roku se k nim můžete vracet, až přijde filozof, který si ji položil taky.
+prvky:
+  - druh: zebrik
+    id: ptat-zebrik
+    nazev: Žebřík otázek
+    otazka: Kolikrát se dá zeptat „A proč?“
+    zacatky:
+      - { id: tma, text: V noci je tma. }
+      - { id: lez, text: Kamarádům nelžu. }
+      - { id: skola, text: Chodím do školy. }
+    nejvic: 6
+    konce:
+      - { id: zjistit, text: Tohle jde změřit nebo dohledat. }
+      - { id: zvyk, text: Prostě se to tak dělá. }
+      - { id: dobre, text: "Záleží na tom, co je dobré." }
+      - { id: nevime, text: Dál už nikdo z nás neví. }
+    zaver: Přesvědčila by vaše poslední odpověď i někoho, kdo s vámi nesouhlasí?
+  - druh: vyklad
+    id: ptat-vyklad
+    nazev: Thalés
+    otazka: K čemu je člověk, který se ptá?
+    body:
+      - text: Díval se na hvězdy a spadl do studny.
+        ucitel: Tak se to vypráví o Thalétovi z Milétu. Služebná se mu smála, že chce vědět, co je na nebi, a nevidí si pod nohy.
+      - text: Když jsi tak chytrý, proč jsi chudý?
+        ucitel: Z hvězd prý poznal, že bude úroda oliv. V zimě si levně zamluvil lisy a pak je draze pronajímal. O peníze mu ale nešlo.
+      - text: Z čeho je všechno?
+        ucitel: 'Thalés řekl, že z vody. Aristotelés hádá proč: všechno živé potřebuje vlhko. Nové bylo, že se pro odpověď hledal důvod.'
+      - text: Jeho krajané nesouhlasili.
+        ucitel: Anaximandros řekl neomezené, Anaximenés vzduch. Tři odpovědi v jednom městě a žádná neskončila slovy „protože to řekl Thalés“.
+  - druh: vyklad
+    id: ptat-hrom
+    nazev: Proč hřmí?
+    otazka: Pět odpovědí na hrom. Čím se liší?
+    body:
+      - text: Hrom vyrobili kyklopové.
+        ucitel: Obři s jediným okem ho dali Diovi, i s bleskem. Je to z Hésiodovy básně o tom, jak vznikli bohové.
+      - text: Hrom je Boží hlas.
+        ucitel: Žalm zpívá o Hospodinově hlasu, který burácí nad vodami. Je to modlitba lidí, kteří žijí ve vztahu k posvátnému.
+      - text: Vítr narazil do mraku.
+        ucitel: Proč nezní každý hrom stejně? Ani náraz není pokaždé stejný. Tak to vyložil Anaximandros, Thalétův krajan. Neměřil, ale dal důvod.
+      - text: Blesk prudce ohřál vzduch.
+        ucitel: Až na 27 800 °C. Vzduch se roztáhne a zase smrští, a to slyšíme. Meteorologové to měří a kdokoli to může zopakovat.
+      - text: Bouře zní celým orchestrem.
+        ucitel: Nejdřív pár kapek, pak hrom a nakonec pastýřská píseň díků. Beethovenova Pastorální symfonie ukáže, jaké to je.
+  - druh: prsty
+    id: ptat-prsty
+    nazev: Kde nestačí hledat
+    otazka: Stačí odpověď vyhledat, nebo se musí promyslet?
+    nula: Stačí vyhledat
+    pet: Musí se promyslet
+    karty:
+      - { id: blesk, text: Jak daleko udeřil blesk? }
+      - { id: slib, text: Proč bych měl dodržet slib? }
+      - { id: tentyz, text: "Jsem pořád tentýž, když se měním?" }
+      - { id: pravda, text: Co je pravda? }
+  - druh: listek
+    id: ptat-listek
+    nazev: Než odejdeš
+    otazka: Kterou otázku si odnášíš?
+    minut: 3
+    vety:
+      - Nedá mi pokoj, proč…
+      - Vyhledat to nestačí, protože…
+list:
+  - nazev: Kamarádům nelžu
+    pokyn: Piš jen odpovědi. Po každé se soused zeptá „A proč?“
+    radku: 6
+  - nazev: Pět odpovědí na hrom
+    pokyn: Ke každé připiš, na čem stojí a jestli se s ní dá přít.
+    radku: 5
+  - nazev: Moje otázka
+    pokyn: Která otázka ti nedá pokoj? Vyhledat odpověď by na ni nemělo stačit.
+    radku: 2
+nestihas: >-
+  Žebřík postavte jen k větě Kamarádům nelžu. Z prstů vezmi blesk a slib.
+dveHodiny: >-
+  Druhou hodinu začni lístky. Vyber tři otázky, o kterých se dá přít, a každá skupina připraví dvě různé odpovědi s důvodem.
+bezTechniky: >-
+  Žebřík kresli na tabuli, příčku za každou odpověď. Pět odpovědí na hrom přečti a deset velkých otázek napiš na tabuli.
+hodnoceni: >-
+  Otázky se neznámkují. Všímej si, jestli student pozná odpověď s důvodem od odpovědi ze zvyku.
+citliva:
+  - Dvě z pěti odpovědí patří k víře. Nejsou tu jako omyl, který věda opravila, a nikdo nemusí říkat, čemu věří.
+  - Někdo napíše otázku, za kterou je trápení. Nečti ji nahlas a najdi si na toho člověka chvíli.
+  - „A proč?“ se dá použít i jako rýpání. Ptá se ten, kdo chce odpověď slyšet, a kdo nechce, řekne dost.
+otazky:
+  - Může být odpověď správná, i když pro ni nikdo nezná důvod?
+  - Je otázka, kterou by se člověk ptát neměl?
+  - Co by musel někdo Thalétovi ukázat, aby si o vodě přestal být jistý?
+doma:
+  text: Vyber si jednu látku, ze které by mohlo být všechno, a najdi věc, která se do tvé odpovědi nevejde. K hromu se můžeš vrátit na druhém odkazu.
+  zastaveni: ["o:thales/voda", "s:co-je-filozofie/proc-hrmi"]

@@ -77,6 +77,8 @@ html.promitani [data-podoba="kresba"] {
   height: calc(100dvh - var(--hodina) - var(--s-3) - var(--s-4));
 }
 html.promitani [data-podoba="kresba"] > * { flex: none; }
+/* Kresba uvnitř Příběhu: skrytý obrázek vedle ní nechá prázdný sloupec a kresba by se do něj zmáčkla. */
+html.promitani .pribeh__mrizka[data-promitane-predek] { grid-template-columns: minmax(0, 1fr) !important; }
 /* Na plátně kresba nemá list (K7b): plocha patří plátnu kresby, ovládání zůstává v drážce. */
 html.promitani [data-podoba="kresba"].kresba { padding: 0; background: none; box-shadow: none; }
 html.promitani [data-podoba="kresba"] [data-cast="hlava"] { align-self: stretch; margin-bottom: 0; }
