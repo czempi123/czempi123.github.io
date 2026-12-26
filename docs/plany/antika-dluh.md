@@ -31,7 +31,7 @@ Osm lidí najednou by byla dlouhá větev. Práce jde po třetinách a každá s
 | P6c | Podklady: Plótínos, Hypatia | Sonnet 5.5 · high; Hypatiina smrt Opus 5.5 · high | hotovo 24. 12. 2026 (`docs/podklady/antika-dluh-3.md`) |
 | K3 | Kresby Socha a Astroláb | Opus 5.5 · high se skilly `atlas-komponenta` a `atlas-psani` | hotovo 24. 12. 2026 (zatím jen v dílně) |
 | P7c | Profily Plótína a Hypatie, opravy hotových míst | Opus 5.5 · high se skilly `atlas-osobnost`, `atlas-data` a `atlas-psani` | hotovo 24. 12. 2026 |
-| R3 | Revize třetí třetiny, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | hotovo 26. 12. 2026 (`docs/revize/antika-dluh-r3-2026-12-26.md`); čeká na schválení |
+| R3 | Revize třetí třetiny, celé `npm test`; schválení a sloučení | Opus 5.5 · high se skillem `atlas-revize` | hotovo 26. 12. 2026 (`docs/revize/antika-dluh-r3-2026-12-26.md`); schváleno a sloučeno do hlavní větve 26. 12. 2026 |
 | Uzavření | Architektura, plán středověku, archiv, poučení do skillů | Opus 5.5 · medium | čeká |
 
 **Proč v tomhle pořadí**
