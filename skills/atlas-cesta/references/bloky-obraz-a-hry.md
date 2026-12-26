@@ -15,7 +15,7 @@ Jak psát studii s grafem, kresbu s pohybem, Kdo žil dřív? a hry herny.
   - *Seřaď na ose* (`serad`): pět lidí, kteří na sebe navazovali; napověda karty říká, kdo komu co předal, ne rok. `<SeradNaOse id="obdobi1-serad" />`
   - *Tipni si* (`tipni`): kolik lidských životů dělí dva lidi, kteří mají vztah v datech; scéna nenese letopočet. `<TipniSi id="obdobi2-tipni" />`
   - *Kdo to řekl?* (`kdo-rekl`): věta, která se pozná podle myšlenky; citát, který stránka už ukázala, na kartu nejde. `<KdoToRekl id="stoicismus-kdo-rekl" />`
-  - *Kde to bylo?* (`kde`): pobyt s časem a důvodem z dat. `<KdeToBylo id="dilna-kde-seneca" />`
+  - *Kde to bylo?* (`kde`): pobyt s časem a důvodem z dat; místo, kde osoba sama nebyla, má vlastní `veta` a `zdroje` (`skills/atlas-komponenta/references/stranky-z-dat.md`). `<KdeToBylo id="dilna-kde-seneca" />`
   - *Doplň citát* (`doplnit`): slovo, na kterém věta stojí; každá záměna řekne, co by věta s ní tvrdila. Citát, který stojí o obrazovku výš, ne. `<DoplnCitat id="sokrates-doplnit-sochy" />`
   - *Páry* (`pary`): pojem a situace ze dne šestnáctiletého, aspoň jedna past stejného slova. `<Pary id="epikureismus-pary" />`
   - *Pravý, nebo podvržený?* (`pravy`): věty se záznamem `pripsani` v `zdroje.yaml`, aspoň jedna „řekl to“; dobře sedí jako poslední nový případ před Závěrem cesty o důvěře. `<PravyNeboPodvrzeny id="cesta1-pravy" />`

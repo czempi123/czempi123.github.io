@@ -1,6 +1,6 @@
 # Podklady: antika-dluh, první třetina (P6a)
 
-Ověřeno 24. 12. 2026. Lidé: Zénón z Eleje, Démokritos, Pyrrhón. Pokus: Achilles a želva. Plán: `docs/plany/antika-dluh.md`. Zbylých pět lidí a Karneadova deska přijdou v krocích P6b a P6c.
+Ověřeno 24. 12. 2026. Lidé: Zénón z Eleje, Démokritos, Pyrrhón. Pokus: Achilles a želva. Plán: `docs/archiv/plany/antika-dluh.md`. Zbylých pět lidí a Karneadova deska přijdou v krocích P6b a P6c.
 
 ## Co jsem četl sám a co ne
 

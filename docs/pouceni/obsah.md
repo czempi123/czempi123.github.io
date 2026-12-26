@@ -161,3 +161,7 @@ Co se v textu pro studenty nepovedlo: shrnutí pramenů a formulace, stavba celk
   → `skills/atlas-cesta/references/citlive-tema.md`
 - Stránku o náboženství čti očima věřícího každé tradice: otázka „kdybys chtěl rozumět kamarádovi, který chodí do kostela? A kdybys tam chodil sám?“ počítá se čtenářem zvenku. Ptej se na spolužáka, který chodí „do kostela, do synagogy nebo do mešity“, a na čtenáře, „kdyby ses ptal sám na sebe“. Výklad posvátného textu, o který se tradice přou (jednotné „ty“ v Dt 30,19), dej jako otázku, ne jako fakt (antika-doplnky, R).
   → `skills/atlas-obdobi/references/obsah-obdobi.md`
+- Slova se nestaví proti „opravdovému“ ublížení a „slyšet obě strany“ se neučí na kamarádovi, který se svěřil s křivdou (antika-dluh, R2).
+  → `skills/atlas-osobnost/references/pribeh.md`
+- Výzva, která sbírá věty o sobě, vynechá ty, kterými se student jen shazuje (antika-dluh, R3).
+  → `skills/atlas-osobnost/references/velke-myslenky.md`
