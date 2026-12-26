@@ -4,7 +4,7 @@
 
 Předmět: profily Plótína a Hypatie, kresby Socha a Astroláb a blok Kde to bylo? s vlastní větou.
 
-**Verdikt: připraveno ke schválení.** Blokující nález žádný. Tři důležité nálezy jsou opravené, dva drobné zůstávají zapsané níž. Výsledek testů: TESTY.
+**Verdikt: připraveno ke schválení.** Blokující nález žádný. Tři důležité nálezy jsou opravené, dva drobné zůstávají zapsané níž. Výsledek testů: kontrola typů bez chyb, 2 292 jednotkových testů a 1 368 testů v prohlížeči prošlo (26. 12. 2026). Dva z nich (Minuta a Aristotelés) spadly při zátěži Macu na časový limit a samostatně prošly. Hlavní větev feb7dac přibyla během běhu: 225 testů v prohlížeči proběhlo těsně před ní, ostatní po ní.
 
 ## Co bylo ověřeno
 

@@ -304,7 +304,7 @@ Hotové stránky: `/osobnost/plotinos/` a `/osobnost/hypatia/`. Osm profilů a d
 
 ## Po R3 (26. 12. 2026)
 
-Záznam: `docs/revize/antika-dluh-r3-2026-12-26.md`. Verdikt: připraveno ke schválení. Větev má v sobě hlavní větev e474f42 (vzorové hodiny).
+Záznam: `docs/revize/antika-dluh-r3-2026-12-26.md`. Verdikt: připraveno ke schválení. Větev má v sobě hlavní větev feb7dac (vzorové hodiny, druhá čtveřice).
 
 **Nad čím jsem váhal**
 
