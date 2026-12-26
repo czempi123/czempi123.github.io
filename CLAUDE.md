@@ -44,7 +44,7 @@ Každé čtení stojí tokeny. Čti jen to, co potřebuješ ke kroku, na kterém
 - Historická tvrzení, citáty a vztahy mezi lidmi pocházejí z ověřených podkladů (skill `atlas-overeni`). Každý citát má v datech dílo, místo a překlad.
 - Přímou řeč skutečných osob používáme jen jako citát z pramene. Scény můžeme vyprávět živě, ale bez vymyšlených výroků a myšlenek historických lidí.
 - Vztah mezi lidmi má vždy typ: učitel a žák, osobně se znali, vliv přes texty, polemika.
-- Učitelské a redakční podklady patří do `ucitel/` a `docs/`, nikdy do studentského obsahu.
+- Učitelské a redakční podklady patří do `ucitel/` a `docs/`, nikdy do studentského obsahu. Výjimka: plány vzorových hodin (`src/content/hodiny/`, `/hodina/vzory/`); na stránku `trida/` a do odkazu pro studenty z nich pokyny nejdou.
 - Obrázky jen s ověřenou licencí, zapsanou u obrázku.
 
 ## Technika (od fáze F1)

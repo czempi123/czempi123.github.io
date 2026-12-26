@@ -1,0 +1,28 @@
+---
+// Prvky vzorové hodiny pro třídu: hlasování, opora výkladu, stopy, role, prsty, kdo ještě stojí a lístek na odchod.
+// Tuhle stránku promítá hodina (po jednom prvku) a dostane ji student v odkazu, proto tu nejsou pokyny pro učitele.
+import { getCollection } from 'astro:content';
+import Zakladni from '../../../../layouts/Zakladni.astro';
+import PrvekTridy from '../../../../components/hodina/trida/PrvekTridy.svelte';
+import { proTridu, type ZaznamHodiny } from '../../../../lib/vzorove-hodiny';
+
+export const getStaticPaths = async () => (await getCollection('hodiny')).map((h) => ({ params: { hodina: h.id }, props: { zaznam: { id: h.id, data: h.data } } }));
+interface Props { zaznam: ZaznamHodiny }
+const { data: h } = Astro.props.zaznam;
+/** Prvky v pořadí, ve kterém v hodině přijdou. */
+const poradi = h.kroky.flatMap((k) => k.zastaveni.map((s) => s.id.slice(2)));
+const prvky = [...h.prvky].sort((a, b) => poradi.indexOf(a.id) - poradi.indexOf(b.id)).map(proTridu);
+---
+<Zakladni titulek={`${h.nazev} Pro třídu`} popis={`Hlasování, role a další společné úkoly k hodině ${h.nazev}`} drobecky={[{ text: 'Hodina' }, { text: h.nazev }]} hledat={false} svet="tvuj">
+  <div class="stranka">
+    <header class="pole-hlava"><h1 class="t-h1">{h.nazev}</h1></header>
+    <div class="prvky">{prvky.map((p) => <PrvekTridy client:load prvek={p} obdobi={h.obdobi} />)}</div>
+  </div>
+</Zakladni>
+
+<style>
+  .prvky { max-width: 820px; margin: 0 auto var(--s-8); }
+  /* Na plátně jen to nutné: název prvku vynechá, otázka zůstane. */
+  :global(html.promitani) .prvky :global(.blok__nazev) { display: none; }
+  :global(html.promitani) .prvky { max-width: var(--ctenarsky-sloupec); }
+</style>

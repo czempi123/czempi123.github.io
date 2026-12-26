@@ -25,8 +25,8 @@ import { chybyDoHodiny, idDoHodiny, NADTITULEK_DO_HODINY, type TDoHodiny } from 
  */
 export type DruhZastaveni = 'cesta' | 'krok' | 'profil' | 'kapitola' | 'oddil' | 'otazka' | 'hlas' | 'blok' | 'pribeh' | 'tyden' | 'stranka';
 
-/** Typ stránky druhu `stranka`: období, směr, myšlenkový pokus, úvod oddílu (Co je filozofie?, Co je náboženství?), tradice. */
-export type TypStranky = 'obdobi' | 'smer' | 'pokus' | 'uvod' | 'nabozenstvi' | 'pojem';
+/** Typ stránky druhu `stranka`: období, směr, myšlenkový pokus, úvod oddílu (Co je filozofie?, Co je náboženství?), tradice, vzorová hodina (stránka prvků pro třídu). */
+export type TypStranky = 'obdobi' | 'smer' | 'pokus' | 'uvod' | 'nabozenstvi' | 'pojem' | 'hodina';
 
 export interface Zastaveni {
   id: string;
@@ -119,6 +119,8 @@ export interface StrankaKatalogu {
   predTextem?: { kotva: string; nazev: string }[];
   /** oddíly šablony za textem; `hra` = hra herny na konci oddílu (frontmatter `hra`, HraStranky.astro) */
   zaTextem?: { kotva: string; nazev: string; hra?: { jmeno: string; id: string } }[];
+  /** prvky vzorové hodiny (src/lib/vzorove-hodiny.ts); na stránce jsou bloky s kotvou `id` */
+  prvky?: { id: string; nazev: string; typ: string; nadtitulek: string }[];
 }
 
 // ─── Značky v MDX ─────────────────────────────────────────────────────────────
@@ -368,7 +370,7 @@ export function katalogZastaveni(v: VstupKatalogu): Zastaveni[] {
   // Stránky období, směrů, pokusů, úvodů a tradic: celá stránka, oddíly šablony a z MDX, bloky, kresby a příběhy.
   // Blok nebo kresba, které už stojí jinde (Gýgův prsten u Platóna, Zrcadlo v cestě 8), zastavením znovu nejsou:
   // mají jedno id a jeden stav v deníku, v hodině je zastavení tam, kde stojí poprvé.
-  const POR_TYPU: TypStranky[] = ['uvod', 'obdobi', 'smer', 'pokus', 'nabozenstvi', 'pojem'];
+  const POR_TYPU: TypStranky[] = ['uvod', 'obdobi', 'smer', 'pokus', 'nabozenstvi', 'pojem', 'hodina'];
   const uzMa = new Set(vse.map((z) => z.id));
   for (const st of [...(v.stranky ?? [])].sort((a, b) => POR_TYPU.indexOf(a.typ) - POR_TYPU.indexOf(b.typ) || (a.obdobi ?? 0) - (b.obdobi ?? 0) || a.id.localeCompare(b.id))) {
     const idStranky = `s:${st.id}`;
@@ -399,6 +401,9 @@ export function katalogZastaveni(v: VstupKatalogu): Zastaveni[] {
         const cast = castZeZnacky(z, st.stranka);
         if (cast && !uzMa.has(cast.id)) vse.push({ ...cast, adresa: adresa(st.stranka, cast.kotva), rodic, poradi: ++poradi, ...spolecne });
       }
+    }
+    for (const p of st.prvky ?? []) {
+      vse.push({ id: `b:${p.id}`, druh: 'blok', nazev: cisty(p.nazev), kotva: p.id, typ: p.typ, nadtitulek: p.nadtitulek, adresa: adresa(st.stranka, p.id), rodic: idStranky, poradi: ++poradi, ...spolecne });
     }
     for (const o of st.zaTextem ?? []) {
       oddil(o.kotva, o.nazev);

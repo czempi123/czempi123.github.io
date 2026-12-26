@@ -715,3 +715,13 @@ Podklad: přání autora z 24. 12. 2026 (udělat některé interaktivní prvky v
 | U karmy stojí věta „je to jeho čin, ne tvůj“ | Karma se dá použít proti tomu, komu někdo ubližuje |
 | Ke Gítě stojí, že Krišna přemlouvá k válce | Bez toho by z citátu byla rada na dobrou náladu |
 | Kasty nesou příběh Satjakámy, Šankarův zákaz a dnešní čísla | Student vidí střet uvnitř tradice, ne soud zvenčí |
+
+## 24. 12. 2026: Vzorové hodiny (`vzorove-hodiny`)
+
+| Rozhodnutí | Důvod |
+| --- | --- |
+| Plány hodin pro učitele jsou na webu (`/hodina/vzory/`), odděleně od stránek pro studenty | Autor chce, aby je mohl kterýkoli učitel převzít; `ucitel/` zůstává podkladem v repozitáři |
+| Na plátně je co nejméně textu, k výkladu jen krátké body | Autor 24. 12. 2026: textu nebude moc a v hodině bude i výklad |
+| Prvky pro třídu ukládají počty jen do karty prohlížeče, ne do deníku | Je to výsledek třídy, ne odpověď studenta |
+| Nic se neboduje a neurčuje se vítěz hlasování | Hodnotí se důvody, ne názory |
+| Odkaz v patičce a v průvodci vede na vzorové hodiny, odtud na skládání vlastní | Učitel, který přijde poprvé, spíš hledá hotovou hodinu |

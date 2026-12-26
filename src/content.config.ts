@@ -7,6 +7,7 @@ import { z } from 'astro/zod';
 import { Blok } from './lib/bloky-schema';
 import { Tyden } from './lib/tydny-schema';
 import { DoHodiny } from './lib/do-hodiny';
+import { VzorovaHodina } from './lib/vzorove-hodiny';
 import { ObdobiStranka, OknoJinde, Smer, Pokus, Uvod, Nabozenstvi, OdkazKamDal } from './lib/stranky-schema';
 import { Pojem } from './lib/pojmy';
 import { Osobnost } from './lib/osobnost-schema';
@@ -169,4 +170,10 @@ const doHodiny = defineCollection({
   schema: DoHodiny,
 });
 
-export const collections = { osobnosti, smery, obdobi: obdobiTexty, okna, otazky, cesty, pokusy, uvody, pojmy, pribehy, nabozenstvi, bloky, kroky, tydny, doHodiny };
+/** Vzorové hodiny pro učitele (src/lib/vzorove-hodiny.ts): /hodina/vzory/<slug>/. */
+const hodiny = defineCollection({
+  loader: glob({ pattern: '[^_]*.yaml', base: './src/content/hodiny' }),
+  schema: VzorovaHodina,
+});
+
+export const collections = { osobnosti, smery, obdobi: obdobiTexty, okna, otazky, cesty, pokusy, uvody, pojmy, pribehy, nabozenstvi, bloky, kroky, tydny, doHodiny, hodiny };
