@@ -35,15 +35,15 @@ Obsah hodiny je jeden soubor `src/content/hodiny/<slug>.yaml`; schéma a pravidl
 
 | Kam | Hodina | Nový prvek | Stav |
 | --- | --- | --- | --- |
-| 3. ročník, úvod | Proč se ptát? | žebřík otázek „a proč?“ | napsáno, čeká na autora |
+| 3. ročník, úvod | Proč se ptát? | žebřík otázek „a proč?“ | schváleno, na webu |
 | 3. ročník, úvod | Kdy mám dobrý důvod věřit? | Stopy | hotovo |
 | 3. ročník, úvod | Kterou větu škrtáš? (klamy) | dražba důvodů | navrženo |
-| 4. ročník, antika | Mění se všechno, nebo nic? (Hérakleitos, Parmenidés, loď) | čára v místnosti | napsáno, čeká na autora |
+| 4. ročník, antika | Mění se všechno, nebo nic? (Hérakleitos, Parmenidés, loď) | čára v místnosti | schváleno, na webu |
 | 4. ročník, antika | Měl Sókratés utéct? | Role | hotovo |
-| 4. ročník, antika | Je to, co vidím, celá skutečnost? (Platón, Aristotelés) | popis věci, kterou vidí jen jeden | napsáno, čeká na autora |
+| 4. ročník, antika | Je to, co vidím, celá skutečnost? (Platón, Aristotelés) | popis věci, kterou vidí jen jeden | schváleno, na webu |
 | 4. ročník, antika | Stačí vědět, co je správné? | Hlasování s důvodem | navrženo |
 | 4. ročník, antika | Co mám ve svých rukou? | Prsty | hotovo |
-| 4. ročník, středověk | Proč dělám, co nechci? (Augustin) | dopis sám sobě | napsáno, čeká na autora |
+| 4. ročník, středověk | Proč dělám, co nechci? (Augustin) | dopis sám sobě | schváleno, na webu |
 | 4. ročník, středověk | Může rozum dokázat Boha? | stavba argumentu z karet | navrženo |
 | 4. ročník, středověk | Smím neposlechnout? | Kdo ještě stojí? | hotovo |
 | suplování | Kam mi mizí čas? (Seneca) | den na proužku papíru | navrženo |
@@ -63,7 +63,7 @@ Náboženství mají jen dvě hodiny středověku. Až bude `jinde-asie` v hlavn
 
 ## Další krok
 
-Druhá čtveřice (Proč se ptát?, Mění se všechno, nebo nic?, Je to, co vidím, celá skutečnost?, Proč dělám, co nechci?) je napsaná na větvi a čeká na autora; do hlavní větve půjde po schválení. Pak zbývá poslední čtveřice. Doporučený model Opus, úsilí střední, v Claude Code.
+Druhá čtveřice (Proč se ptát?, Mění se všechno, nebo nic?, Je to, co vidím, celá skutečnost?, Proč dělám, co nechci?) je schválená a od 26. 12. 2026 na webu. Zbývá poslední čtveřice. Doporučený model Opus, úsilí střední, v Claude Code.
 
 ```
 Pracuj ve worktree .claude/worktrees/vzorove-hodiny (větev vzorove-hodiny), nejdřív do ní převezmi main.
