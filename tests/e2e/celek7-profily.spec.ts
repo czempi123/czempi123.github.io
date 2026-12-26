@@ -234,7 +234,7 @@ test('Parmenidés: text drží pravidla celku (mluví bohyně, dvojí čtení, �
   expect(cela).not.toMatch(/Hérakleit\S* (mu )?(odpověděl|reagoval|namítl)|odpověděl Hérakleit|proti Hérakleit|Thése|dlužník/i);
   await expect(page.locator('.doba__vztahy')).not.toContainText('Hérakleitos');
   await expect(skupina(page, 'Učitelé')).toContainText('Xenofanés');
-  await expect(skupina(page, 'Znali se a přeli se')).toContainText('Platón líčí jejich setkání v Athénách');
+  await expect(skupina(page, 'Vypráví se, že se potkali')).toContainText('Platón líčí jejich setkání v Athénách');
   await expect(skupina(page, 'Četli ho a navázali')).toContainText('Platón');
 
   await expect(page.locator('.myslenka__nad')).toHaveText([/1 · Poznání/, /2 · Metafyzika/]);

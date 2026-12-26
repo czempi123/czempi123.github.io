@@ -37,7 +37,7 @@ describe('text pod kresbou', () => {
   });
   it('výklad pramene přijde až po poslední odpovědi', () => {
     const tri = projdi(vuz, [['kola', true], ['oj', false], ['korba', false]]);
-    for (const s of [PRAZDNY, tri, odeber(vuz, tri, 'naprava')]) expect(popisVozu(vuz, s)).not.toContain('Nágasény');
+    for (const s of [PRAZDNY, tri, odeber(vuz, tri, 'naprava')]) expect(popisVozu(vuz, s)).not.toContain('Král s mnichem');
     const konec = odpovez(odeber(vuz, tri, 'naprava'), false);
     expect(jeHotovo(vuz, konec)).toBe(true);
     expect(popisVozu(vuz, konec)).toMatch(/^Podle tebe to přestal být vůz bez kol a bez oje\./);

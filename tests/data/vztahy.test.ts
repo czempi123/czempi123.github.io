@@ -35,6 +35,16 @@ describe('skupinyVztahu', () => {
   });
 });
 
+it('setkání, které jen vypráví tradice, nestojí pod „Znali se a přeli se“ (jinde-asie, R)', () => {
+  for (const id of ['lao-c', 'konfucius', 'parmenides']) {
+    const nazvy = skupinyVztahu(vztahyOsoby(id)).map((x) => x.nazev);
+    expect(nazvy, id).toContain('Vypráví se, že se potkali');
+    expect(nazvy, id).not.toContain('Znali se a přeli se');
+  }
+  // Kdo má i doložené známé, zůstává pod společným nadpisem; „vypráví se“ říká řádek sám.
+  expect(skupinyVztahu(vztahyOsoby('sokrates')).map((x) => x.nazev)).toContain('Znali se a přeli se');
+});
+
 describe('spor na dálku', () => {
   const zil = (od: number, do_: number) => ({ narozen: { rok: od }, zemrel: { rok: do_ } });
   it('osobně se mohli přít jen ti, kdo žili zároveň a oběma bylo aspoň patnáct', () => {

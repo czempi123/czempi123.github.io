@@ -47,7 +47,7 @@ export const POHLEDY: Pohled[] = [
       { id: 'oj', koho: 'Oj', bez: 'oje', stalo: 'Oj leží na zemi a koně nemají za co táhnout.', namitka: 'Vozem ho tedy dělala oj? Samotná oj ale vůz není.' },
       { id: 'korba', koho: 'Korbu', bez: 'korby', stalo: 'Korba leží na zemi a král nemá kde stát.', namitka: 'Vozem ho tedy dělala korba? Samotná korba ale vůz není.' },
     ],
-    zaver: 'Nic se neztratilo, všechny čtyři kusy leží na zemi. Podle mnicha Nágasény je „vůz“ jméno, které používáme, když jsou kusy pohromadě.',
+    zaver: 'Nic se neztratilo, všechny čtyři kusy leží na zemi. Král s mnichem se shodli, že „vůz“ je jméno, které používáme, když jsou kusy pohromadě.',
   },
   {
     id: 'ja',

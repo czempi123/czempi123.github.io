@@ -83,10 +83,13 @@ export function roleVztahu(v: Pick<TVztah, 'typ'>, smer: Smer, naDalku = false, 
 export function skupinyVztahu<T, V extends VztahOsoby<T> = VztahOsoby<T>>(vztahy: V[], zena = false): { nazev: string; lide: V[] }[] {
   const typ = (x: V) => x.vztah.typ;
   const t = (muz: string, z: string) => (zena ? z : muz);
+  // Když setkání jen vypráví tradice (Lao-c’ a Konfucius, Parmenidés a Sókratés), nadpis netvrdí, že se znali.
+  const znali = vztahy.filter((x) => typ(x) === 'znali-se' || (typ(x) === 'polemika' && !x.naDalku));
+  const jenVypravi = znali.every((x) => typ(x) === 'znali-se' && x.vztah.tradovany);
   return [
     { nazev: 'Učitelé', lide: vztahy.filter((x) => typ(x) === 'ucitel' && x.smer === 'k') },
     { nazev: 'Žáci', lide: vztahy.filter((x) => typ(x) === 'ucitel' && x.smer === 'od') },
-    { nazev: 'Znali se a přeli se', lide: vztahy.filter((x) => typ(x) === 'znali-se' || (typ(x) === 'polemika' && !x.naDalku)) },
+    { nazev: jenVypravi ? 'Vypráví se, že se potkali' : 'Znali se a přeli se', lide: znali },
     { nazev: `S kým se ${t('přel', 'přela')} na dálku`, lide: vztahy.filter((x) => typ(x) === 'polemika' && x.naDalku && x.smer === 'od') },
     { nazev: `Kdo se s ${t('ním', 'ní')} přel později`, lide: vztahy.filter((x) => typ(x) === 'polemika' && x.naDalku && x.smer === 'k') },
     { nazev: `Četli ${t('ho', 'ji')} a navázali`, lide: vztahy.filter((x) => typ(x) === 'vliv-textem' && x.smer === 'od') },

@@ -32,7 +32,7 @@ const STRANKY = [
   // Jinde-asie, T2: čínská tradice (scéna stáje, Spor o ovci, Změň jednu věc, Dialog o rybách); lidé z pole `nabozenstvi`.
   { adresa: '/nabozenstvi/cinska-tradice/', h1: 'Čínská tradice.', oddily: ['Jedno slovo na celý život', 'Otec a ovce', 'Starý mistr a prázdno v nádobě', 'Motýl', 'Radost ryb', 'Je to náboženství?', 'Lidé v atlasu', 'Kde a kdy'] },
   // Jinde-asie, T3: hinduismus (scéna soli, Odkryj, Volba o hadovi); Šankara z pole `nabozenstvi`.
-  { adresa: '/nabozenstvi/hinduismus/', h1: 'Hinduismus.', oddily: ['Sůl ve vodě', 'Otázka, na kterou nezná odpověď ani bůh', 'Karma je čin', 'Provaz a had', 'Kdo se smí učit', 'Hinduismus dnes', 'Lidé v atlasu', 'Kde a kdy'] },
+  { adresa: '/nabozenstvi/hinduismus/', h1: 'Hinduismus.', oddily: ['Sůl ve vodě', 'Otázka, na kterou možná nezná odpověď ani bůh', 'Karma je čin', 'Provaz a had', 'Kdo se smí učit', 'Hinduismus dnes', 'Lidé v atlasu', 'Kde a kdy'] },
   // Pojmy (design-v2, krok P): stránka pojmu se všemi oddíly a seznam pojmů bez Pramenů (prameny má každý pojem).
   { adresa: '/pojem/ctnost/', h1: 'Ctnost.', oddily: ['Odkud je slovo', 'U koho co', 'Ze života', 'Kde v atlasu stojí'] },
   { adresa: '/pojmy/', h1: 'Slova, která unesou víc.', oddily: [], bezPramenu: true },
