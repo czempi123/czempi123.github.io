@@ -1,9 +1,10 @@
 // Vzorové hodiny (větev vzorove-hodiny, docs/plany/vzorove-hodiny.md): hotové hodiny na 45 minut, které učitel převezme.
 // Obsah je v src/content/hodiny/<slug>.yaml. Hodina skládá zastavení, která v atlasu už jsou, a prvky pro třídu,
-// které jinde nejsou (hlasování, stopy, role, prsty, kdo ještě stojí, žebřík, čára, popis, dopis, lístek na odchod); ty stojí na stránce
+// které jinde nejsou (hlasování, stopy, role, prsty, kdo ještě stojí, žebřík, čára, popis, dopis, dražba, proužek, lístek na odchod); ty stojí na stránce
 // /hodina/vzory/<slug>/trida/ a katalog hodin je zná jako bloky. Čisté funkce bez Astra (tests/data/vzorove-hodiny.test.ts).
 import { z } from 'astro/zod';
 import { adresaHodiny, ID_ZASTAVENI, type StrankaKatalogu } from './hodiny';
+import { HODIN } from './presypaci';
 import { PREDLOHY } from './predlohy';
 
 const Text = z.string().trim().min(1);
@@ -120,6 +121,26 @@ const Dopis = z.object({
   otevrit: Text,
 }).strict();
 
+/** Dražba důvodů: skupiny přihazují mince na důvody po jednom; co byl který zač, se odkryje až po prodeji všech. */
+const Drazba = z.object({
+  ...zaklad,
+  druh: z.literal('drazba'),
+  situace: Text,
+  duvody: z.array(z.object({ id: Id, text: Text, /** jméno triku, nebo „Důvod“ */ odhaleni: Text, vyznam: Text }).strict()).min(3).max(8),
+  zaver: Text,
+}).strict();
+
+/** Den na proužku: každý trhá proužek 24 okének na papíře, na plátně se trhá vymyšlený den (`hodin`). */
+const Prouzek = z.object({
+  ...zaklad,
+  druh: z.literal('prouzek'),
+  situace: Text,
+  casti: z.array(z.object({ id: Id, nazev: Text, co: Text, hodin: z.number().int().min(1).max(12) }).strict()).min(2).max(5),
+  /** jméno toho, co zůstane v ruce */
+  zustane: Text,
+  zaver: Text,
+}).strict();
+
 /** Opora výkladu: na plátně jen krátké body, co k nim říct, má učitel v plánu hodiny. */
 const Vyklad = z.object({
   ...zaklad,
@@ -127,7 +148,7 @@ const Vyklad = z.object({
   body: z.array(z.object({ text: Text, ucitel: Text }).strict()).min(2).max(5),
 }).strict();
 
-export const PrvekTridy = z.discriminatedUnion('druh', [Hlasovani, Stopy, Role, Prsty, Stoj, Listek, Vyklad, Zebrik, Cara, Popis, Dopis]);
+export const PrvekTridy = z.discriminatedUnion('druh', [Hlasovani, Stopy, Role, Prsty, Stoj, Listek, Vyklad, Zebrik, Cara, Popis, Dopis, Drazba, Prouzek]);
 export type TPrvekTridy = z.infer<typeof PrvekTridy>;
 export type PrvekDruhu<D extends TPrvekTridy['druh']> = Extract<TPrvekTridy, { druh: D }>;
 
@@ -148,11 +169,13 @@ export const NADTITULKY_PRVKU: Record<TPrvekTridy['druh'], string> = {
   cara: 'Postav se na čáru',
   popis: 'Popiš, neukazuj',
   dopis: 'Dopis sám sobě',
+  drazba: 'Draží celá třída',
+  prouzek: 'Každý s proužkem papíru',
 };
 /** Typ zastavení v katalogu hodin (Zastaveni.typ). */
 export const TYPY_PRVKU: Record<TPrvekTridy['druh'], string> = {
   hlasovani: 'TridaHlasovani', stopy: 'TridaStopy', role: 'TridaRole', prsty: 'TridaPrsty', stoj: 'TridaStoj', listek: 'TridaListek', vyklad: 'TridaVyklad',
-  zebrik: 'TridaZebrik', cara: 'TridaCara', popis: 'TridaPopis', dopis: 'TridaDopis',
+  zebrik: 'TridaZebrik', cara: 'TridaCara', popis: 'TridaPopis', dopis: 'TridaDopis', drazba: 'TridaDrazba', prouzek: 'TridaProuzek',
 };
 
 // ─── Hodina ───────────────────────────────────────────────────────────────────
@@ -209,6 +232,8 @@ export const VzorovaHodina = z.object({
   otazky: z.array(Text).min(2).max(5),
   doma: z.object({ text: Text, zastaveni: z.array(z.string().regex(ID_ZASTAVENI)).min(1).max(3) }).strict(),
   prvky: z.array(PrvekTridy).min(2),
+  /** bloky Slož argument, jejichž karty se vytisknou k vystřižení, s prázdnou kartou na chybějící větu */
+  karty: z.array(Id).max(2).default([]),
   /** pole na psaní do pracovního listu (nad to, co list vezme z prvků); `kresba` je prázdný rám vysoký jako `radku` řádků */
   list: z.array(z.object({ nazev: Text, pokyn: Text, radku: z.number().int().min(1).max(10), pulky: z.tuple([Text, Text]).optional(), kresba: z.boolean().optional() }).strict()).default([]),
 }).strict();
@@ -293,6 +318,8 @@ export function chybyHodin(hodiny: ZaznamHodiny[]): string[] {
         if (prvni?.druh !== p.druh) chyby.push(`${kde}: prvek „${p.id}“ se porovnává s „${p.predtim}“, který před ním není.`);
       }
       if (p.druh === 'vyklad') for (const b of p.body) if (b.text.split(/\s+/).length > 9) chyby.push(`${kde}: bod výkladu „${b.text}“ má víc než devět slov.`);
+      if (p.druh === 'drazba' && p.duvody.some((d) => ['kde', 'odkryto'].includes(d.id))) chyby.push(`${kde}: důvod v dražbě „${p.id}“ má vyhrazené id.`);
+      if (p.druh === 'prouzek' && p.casti.reduce((s, c) => s + c.hodin, 0) >= HODIN) chyby.push(`${kde}: na proužku „${p.id}“ musí aspoň hodina zůstat.`);
       if (p.druh === 'stopy' && p.kolik >= p.stopy.length) chyby.push(`${kde}: u „${p.id}“ musí být stop víc, než kolik jich třída otevře.`);
     });
     for (const v of texty(h).flatMap((t) => t.split(/(?<=[.!?:])\s+/))) {

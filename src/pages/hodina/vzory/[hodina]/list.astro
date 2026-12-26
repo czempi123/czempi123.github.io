@@ -1,9 +1,10 @@
 ---
-// Listy pro studenty k vytištění: pracovní list, karty rolí, karty stop, předloha k popisu, dopis a lístky na odchod. Karty se skládají z prvků hodiny,
+// Listy pro studenty k vytištění: pracovní list, karty rolí, karty argumentu, proužky dne, karty stop, předloha k popisu, dopis a lístky na odchod. Karty se skládají z prvků hodiny,
 // takže text na papíru a na plátně je vždycky stejný. Bez pokynů pro učitele.
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Zakladni from '../../../../layouts/Zakladni.astro';
 import { radek } from '../../../../lib/bloky';
+import { HODIN } from '../../../../lib/presypaci';
 import { predloha } from '../../../../lib/predlohy';
 import { adresaVzoru, type PrvekDruhu, type ZaznamHodiny } from '../../../../lib/vzorove-hodiny';
 
@@ -14,6 +15,13 @@ const role = h.prvky.find((p): p is PrvekDruhu<'role'> => p.druh === 'role');
 const stopy = h.prvky.find((p): p is PrvekDruhu<'stopy'> => p.druh === 'stopy');
 const popis = h.prvky.find((p): p is PrvekDruhu<'popis'> => p.druh === 'popis');
 const dopis = h.prvky.find((p): p is PrvekDruhu<'dopis'> => p.druh === 'dopis');
+const prouzek = h.prvky.find((p): p is PrvekDruhu<'prouzek'> => p.druh === 'prouzek');
+/** Karty bloku Slož argument v pořadí z YAML, které pořadí argumentu neprozradí. */
+const argumenty = await Promise.all((h.karty ?? []).map(async (bid) => {
+  const b = (await getEntry('bloky', bid))?.data;
+  if (b?.druh !== 'argument') throw new Error(`Vzorová hodina „${id}“: karty „${bid}“ nejsou blok Slož argument.`);
+  return b.karty.map((k) => k.text);
+}));
 const listek = h.prvky.find((p): p is PrvekDruhu<'listek'> => p.druh === 'listek');
 ---
 <Zakladni titulek={`${h.nazev} Listy pro studenty`} popis="Pracovní list a karty k vytištění." drobecky={[{ text: 'Vzorové hodiny', href: '/hodina/vzory/' }, { text: h.nazev, href: adresaVzoru(id) }, { text: 'Listy' }]} hledat={false} svet="tvuj">
@@ -44,6 +52,20 @@ const listek = h.prvky.find((p): p is PrvekDruhu<'listek'> => p.druh === 'listek
             <div class="karta-tisk"><h2>{s.jmeno}</h2><p set:html={radek(s.veta)} /><ul>{s.duvody.map((d) => <li set:html={radek(d)} />)}</ul></div>
           ))}
         </div>
+      </section>
+    )}
+    {argumenty.map((karty) => (
+      <section class="papir" aria-label="Karty argumentu">
+        <div class="karty">
+          {karty.map((t) => <div class="karta-tisk"><p class="velka" set:html={radek(t)} /></div>)}
+          <div class="karta-tisk"><b>Která věta chybí?</b><i /><i /><i /></div>
+        </div>
+      </section>
+    ))}
+    {prouzek && (
+      <section class="papir" aria-label="Proužky dne">
+        {Array.from({ length: 8 }, () => <div class="prouzek" aria-hidden="true">{Array.from({ length: HODIN }, () => <span />)}</div>)}
+        <p class="navod">Osm proužků. Každý má 24 okének, jedno za hodinu včerejška.</p>
       </section>
     )}
     {stopy && (
@@ -103,6 +125,11 @@ const listek = h.prvky.find((p): p is PrvekDruhu<'listek'> => p.druh === 'listek
   .karta-tisk p { margin: 0 0 var(--s-3); }
   .karta-tisk ul { margin: 0; padding-left: 1.1em; }
   .veta { margin-bottom: var(--s-4); }
+  .velka { font-size: var(--fs-titulek); line-height: 1.35; }
+  .prouzek { display: flex; height: 60px; margin-bottom: var(--s-5); border: 1.5px solid var(--ink); break-inside: avoid; }
+  .prouzek span { flex: 1; }
+  .prouzek span + span { border-left: 1px dashed var(--tuzka); }
+  .navod { margin: 0; color: var(--ink-2); }
   .zprava { margin: 0 0 var(--s-5); padding: var(--s-4) var(--s-5); border-radius: 18px 18px 18px 3px; background: var(--listek); font-family: var(--font-sans); }
   .ramecek { margin-top: var(--s-3); border: 1px solid var(--tuzka); }
   .predloha svg { display: block; width: 100%; max-height: 300px; color: var(--ink); }

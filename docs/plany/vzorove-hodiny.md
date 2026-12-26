@@ -28,6 +28,8 @@ Větev vychází z `main` (dc62767), worktree `.claude/worktrees/vzorove-hodiny`
 | Čára v místnosti | pět míst mezi dvěma kraji, řada teček ke každé kartě, druhé kolo |
 | Popiš, neukazuj | kola s časem, předloha na papíře a na plátně až na požádání (`src/lib/predlohy.ts`) |
 | Dopis sám sobě | začátky vět a čas na plátně, celý list k tisku |
+| Dražba důvodů | ceny důvodů po jednom, co skupiny koupily se odkryje až po prodeji posledního |
+| Den na proužku | 24 okének na papíře, na plátně se trhá vymyšlený den |
 
 Obsah hodiny je jeden soubor `src/content/hodiny/<slug>.yaml`; schéma a pravidla (45 minut, věty do 25 slov) hlídá `src/lib/vzorove-hodiny.ts`. Stránky: `/hodina/vzory/`, plán, `trida/` a `list/`. Nová hodina nepotřebuje kód, pokud jí stačí tyhle prvky.
 
@@ -37,16 +39,16 @@ Obsah hodiny je jeden soubor `src/content/hodiny/<slug>.yaml`; schéma a pravidl
 | --- | --- | --- | --- |
 | 3. ročník, úvod | Proč se ptát? | žebřík otázek „a proč?“ | schváleno, na webu |
 | 3. ročník, úvod | Kdy mám dobrý důvod věřit? | Stopy | hotovo |
-| 3. ročník, úvod | Kterou větu škrtáš? (klamy) | dražba důvodů | navrženo |
+| 3. ročník, úvod | Kterou větu škrtáš? (klamy) | dražba důvodů | napsáno, čeká na autora |
 | 4. ročník, antika | Mění se všechno, nebo nic? (Hérakleitos, Parmenidés, loď) | čára v místnosti | schváleno, na webu |
 | 4. ročník, antika | Měl Sókratés utéct? | Role | hotovo |
 | 4. ročník, antika | Je to, co vidím, celá skutečnost? (Platón, Aristotelés) | popis věci, kterou vidí jen jeden | schváleno, na webu |
-| 4. ročník, antika | Stačí vědět, co je správné? | Hlasování s důvodem | navrženo |
+| 4. ročník, antika | Stačí vědět, co je správné? | žádný (Hlasování a Role) | napsáno, čeká na autora |
 | 4. ročník, antika | Co mám ve svých rukou? | Prsty | hotovo |
 | 4. ročník, středověk | Proč dělám, co nechci? (Augustin) | dopis sám sobě | schváleno, na webu |
-| 4. ročník, středověk | Může rozum dokázat Boha? | stavba argumentu z karet | navrženo |
+| 4. ročník, středověk | Může rozum dokázat Boha? | karty argumentu na papíře | napsáno, čeká na autora |
 | 4. ročník, středověk | Smím neposlechnout? | Kdo ještě stojí? | hotovo |
-| suplování | Kam mi mizí čas? (Seneca) | den na proužku papíru | navrženo |
+| suplování | Kam mi mizí čas? (Seneca) | den na proužku papíru | napsáno, čeká na autora |
 
 Náboženství mají jen dvě hodiny středověku. Až bude `jinde-asie` v hlavní větvi, stojí za úvahu třináctá hodina k religionistice.
 
@@ -59,18 +61,15 @@ Náboženství mají jen dvě hodiny středověku. Až bude `jinde-asie` v hlavn
 - **Počty třídy zůstávají v kartě prohlížeče** (`src/lib/trida-stav.ts`), do deníku nejdou.
 - **Druhá čtveřice (25. 12. 2026):** `cislo` je teď místo mezi dvanácti hodinami, seznam jde podle školního roku. Hlasování s otevřenýma a zavřenýma očima (Augustin) používá stávající Hlasování. Pět odpovědí na hrom je na plátně jako krátké body, celý oddíl stránky byl na projektor moc dlouhý.
 - **Oprava při promítání:** kresba uvnitř Příběhu (jeskyně) se mačkala do sloupce po skrytém obrázku (`src/styles/promitani.css`).
+- **Třetí čtveřice (26. 12. 2026):** nové prvky jsou dva, Dražba důvodů a Den na proužku. V dražbě se zapisuje jen cena, ne kupec, takže nikdo nevyhrává. Na proužku se na plátně trhá vymyšlený den; počty třídy se nesbírají, protože někomu zbude hodina a jinému žádná.
+- **Karty argumentu** jsou jen na papíře (pole `karty`, id bloku Slož argument). Text se bere z bloku, takže sedí s plátnem, a prázdná karta čeká na chybějící větu.
+- **Stačí vědět** nový prvek nemá: třída dvakrát hlasuje o tomtéž mlčení a spor Sókrata s Aristotelem hraje ve dvojici s kartami rolí.
 - **Hodiny nebyly vyzkoušené ve třídě.** Minuty jsou odhad.
 
 ## Další krok
 
-Druhá čtveřice (Proč se ptát?, Mění se všechno, nebo nic?, Je to, co vidím, celá skutečnost?, Proč dělám, co nechci?) je schválená a od 26. 12. 2026 na webu. Zbývá poslední čtveřice. Doporučený model Opus, úsilí střední, v Claude Code.
+Prvních osm hodin je na webu. Poslední čtveřice (Kterou větu škrtáš?, Stačí vědět, co je správné?, Může rozum dokázat Boha?, Kam mi mizí čas?) je hotová ve větvi a čeká na schválení autorem. Potom převzít `main`, sloučit a poslat na GitHub.
 
-```
-Pracuj ve worktree .claude/worktrees/vzorove-hodiny (větev vzorove-hodiny), nejdřív do ní převezmi main.
-Přečti docs/plany/vzorove-hodiny.md, src/lib/vzorove-hodiny.ts a jako vzor src/content/hodiny/meni-se-vsechno-nebo-nic.yaml.
-Použij skilly atlas-psani a atlas-komponenta. Napiš hodiny Kterou větu škrtáš? (cislo 3), Stačí vědět, co je správné? (7),
-Může rozum dokázat Boha? (10) a Kam mi mizí čas? (12). Fakta ber jen z hotových stránek atlasu.
-Na plátně co nejméně textu, příběh patří výkladu. Nový prvek přidej jen tam, kde stávající nestačí.
-Spusť npx vitest run tests/data/vzorove-hodiny.test.ts, sestavení a tests/e2e/vzorove-hodiny.spec.ts (přidej nové slugy),
-prohlédni snímky i promítání na 1280 × 720, zapiš stav do plánu a commitni česky. Na GitHub ani do main nic neposílej.
-```
+Hlasování přes QR kód staví větev `hlasovani-qr` a sahá na stejné soubory (`src/lib/vzorove-hodiny.ts`, `PrvekTridy.svelte`). Kdo slučuje druhý, spojí seznamy prvků a znovu pustí `tests/data/vzorove-hodiny.test.ts` a `tests/e2e/vzorove-hodiny.spec.ts`.
+
+Pak stojí za to vyzkoušet jednu hodinu ve skutečné třídě a opravit minuty podle ní.

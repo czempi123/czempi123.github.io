@@ -1,0 +1,178 @@
+# Vzorová hodina 7 (větev vzorove-hodiny). Alexandr a Kleitos, Sókratés z Prótagory, Aristotelova etika a studie o návycích
+# podle cesty 4 (kroky 1, 3 až 5 a 7); důvody na kartách rolí jsou zkrácený Spor cesta4-vedel-to. Situace u tabule je z bloku
+# cesta4-kdy-je-to-jeho, tady z pohledu toho, kdo mlčí.
+cislo: 7
+nazev: Stačí vědět, co je správné?
+perex: >-
+  Alexandr zabil přítele a hned věděl, že udělal hroznou věc. Věděl to i o chvíli dřív? Dvojice zkusí obě odpovědi,
+  Sókratovu i Aristotelovu, a třída dvakrát hlasuje o jednom obyčejném mlčení.
+obdobi: 1
+stitek: 4. ročník, antika
+zarazeni: 4. ročník, Antická filozofie (Sókratés, Aristotelés). Jde i k etice a k psychologii učení.
+vychazi: { odkaz: "/cesta/staci-vedet-co-je-spravne/", text: "Cesta Stačí vědět, co je správné?" }
+cil: Vysvětlíš, co podle Sókrata a co podle Aristotela chybí tomu, kdo ví, co je správné, a neudělá to.
+odnesou:
+  - Podle Sókrata se ten, kdo sáhl po horším, spletl. Pomůže mu líp vidět.
+  - Podle Aristotela se dobrým člověk stává tím, že dobře jedná.
+  - Dobrý čin ještě neznamená dobrého člověka.
+rvp: [2, 3, 5]
+kompetence: [komunikativní, sociální a personální, k učení]
+priprava:
+  - Vytiskni karty rolí, jednu dvojici karet do každé lavice.
+  - Přečti si první krok cesty, ať můžeš hostinu vyprávět zpaměti.
+kroky:
+  - nazev: Mlčel jsi
+    minut: 5
+    forma: trida
+    zastaveni: [{ id: "b:vedet-hlas-pred" }]
+    ucitel: >-
+      Přečti situaci a nech hlasovat. Zapiš počty. Pak si od každé odpovědi vyslechni jeden důvod a nech ho být.
+    rekni: Na konci budeš umět říct, co člověku chybí, když ví, co má udělat, a neudělá to.
+  - nazev: Hostina
+    minut: 8
+    forma: vyklad
+    zastaveni: [{ id: "b:vedet-vyklad-hostina" }]
+    ucitel: >-
+      Vyprávěj podle bodů. Po druhém se odmlč a zeptej se: věděl to i ve chvíli, kdy sahal po kopí?
+      Aristotela zatím nech stranou, jeho odpověď mají studenti na kartách.
+  - nazev: Věděl, nebo nevěděl?
+    minut: 12
+    forma: dvojice
+    zastaveni: [{ id: "b:vedet-role" }]
+    ucitel: >-
+      Rozdej karty a pusť časomíru. Mluví se o Alexandrovi, ne o sobě. Po první rozmluvě si dvojice karty vymění.
+    cekej: >-
+      Sókratova odpověď zní nejdřív jako výmluva. Pomoz stromem u cesty: co je blízko, zdá se větší.
+  - nazev: Statečný, nebo jen napůl?
+    minut: 7
+    forma: trida
+    zastaveni: [{ id: "b:cesta4-kdy-je-to-jeho" }]
+    ucitel: >-
+      Situace u tabule podruhé, tentokrát se někdo ozval. Třída se shodne na odpovědi a ty pak měníš vždycky jen jednu věc.
+      Aristotelovu odpověď odkryj až po poslední změně.
+  - nazev: Stavitelem se stáváš stavěním
+    minut: 5
+    forma: vyklad
+    zastaveni: [{ id: "b:vedet-vyklad-cvik" }]
+    ucitel: U posledního bodu nech třídu nejdřív hádat, kolik dní to trvalo.
+  - nazev: Druhý hlas
+    minut: 4
+    forma: trida
+    zastaveni: [{ id: "b:vedet-hlas-po" }]
+    ucitel: >-
+      Hlasujte o téže situaci a ukaž první hlas. Kdo se posunul, řekne, který důvod to způsobil. Kdo zůstal, taky.
+  - nazev: Lístek na odchod
+    minut: 4
+    forma: sam
+    zastaveni: [{ id: "b:vedet-listek" }]
+    ucitel: >-
+      Každý dopíše obě věty. Lístek si nechá, nevybírej ho.
+prvky:
+  - druh: hlasovani
+    id: vedet-hlas-pred
+    nazev: Mlčel jsi
+    situace: Půlka třídy se směje spolužákovi, který se spletl u tabule. Říkáš si, že je to špatně. A mlčíš.
+    otazka: Věděl jsi opravdu, co je správné?
+    moznosti:
+      - { id: vedel, text: Věděl }
+      - { id: napul, text: Jen napůl }
+      - { id: nevedel, text: Nevěděl }
+  - druh: vyklad
+    id: vedet-vyklad-hostina
+    nazev: Alexandr a Sókratés
+    otazka: Věděl to, když sahal po kopí?
+    body:
+      - text: Žákovi je 13, učiteli 41.
+        ucitel: Makedonie, 343 př. n. l. Aristotelés učí Alexandra v háji u města Mieza. Podle Plútarcha kluka nešlo donutit, jen přesvědčit.
+      - text: O patnáct let později zabil přítele.
+        ucitel: Hostina ve Střední Asii. Kleitos mu kdysi zachránil život. Pohádají se, oba opilí. Alexandr vytrhne strážci kopí. Pak tři dny nejí.
+      - text: „Kdo opravdu ví, udělá to.“
+        ucitel: Tak se dá shrnout, co Platón nechává říkat Sókrata. Zemřel dřív, než se Alexandr narodil. Zeptej se, co by řekl o té hostině.
+      - text: Strom u cesty vypadá vyšší než hora.
+        ucitel: Co je blízko, zdá se větší. Kdo sáhl po horším, podle Sókrata ničemu nepodlehl. Špatně změřil.
+  - druh: role
+    id: vedet-role
+    nazev: Sókratés a Aristotelés
+    otazka: Věděl Alexandr, co dělá?
+    situace: Nikdy se nepotkali. Aristotelés ale na Sókratovu odpověď ve svých přednáškách odpovídá.
+    strany:
+      - id: sokrates
+        jmeno: Sókratés
+        veta: Nevěděl. Kdo opravdu ví, co je správné, udělá to.
+        duvody:
+          - Nikdo si nevybere horší, když vidí lepší.
+          - Hádka byla blízko a zdála se obrovská. Přítel byl v tu chvíli daleko a malý.
+          - Znal to jako větu. Kdyby to viděl tak jasně, jako vidíš oheň, ruku by do něj nestrčil.
+          - Víc se přemáhat mu nepomůže. Pomůže mu líp vidět.
+      - id: aristoteles
+        jmeno: Aristotelés
+        veta: Věděl. Jen to s ním ještě nesrostlo.
+        duvody:
+          - Tohle se děje denně. Lidé vědí, že ubližují, a dělají to dál.
+          - Kdo se něco právě naučil, umí to říct. Ještě to neumí udělat.
+          - Hned potom litoval. Kdo by to nevěděl, neměl by čeho litovat.
+          - Další výklad mu nepomůže. Pomůže mu, když to bude dělat, dokud to s ním nesroste.
+    faze:
+      - { nazev: Příprava, minut: 2, co: "Přečti si svou kartu. Vyber dva důvody a řekni je vlastními slovy." }
+      - { nazev: První rozmluva, minut: 4, co: "Začíná Sókratés. Než odpovíš, zopakuj, co druhý právě řekl." }
+      - { nazev: Výměna, minut: 4, co: "Vyměňte si karty. Najdi důvod, který před chvílí nezazněl." }
+      - { nazev: Dohoda, minut: 2, co: "Na čem se ti dva shodnou? Napište jednu větu." }
+  - druh: vyklad
+    id: vedet-vyklad-cvik
+    nazev: Aristotelés
+    otazka: Co je potřeba navíc?
+    body:
+      - text: Stavitelem se stáváš stavěním.
+        ucitel: A statečným tím, že jednáš statečně. Kdo staví špatně, stane se podle Aristotela špatným stavitelem. Proto potřebuje někoho, kdo mu ukáže jak.
+      - text: Nový zvyk. Za kolik dní?
+        ucitel: Studie z roku 2010. Každý si vybral drobnost, třeba láhev vody k obědu. Nejrychlejšímu to trvalo 18 dní, nejpomalejšímu vycházelo 254.
+      - text: Láhev vody není odvaha.
+        ucitel: Studie měřila, jak samozřejmě lidem jdou drobnosti. Zeptej se, jestli by to u odvahy bylo jiné.
+  - druh: hlasovani
+    id: vedet-hlas-po
+    nazev: Mlčel jsi, podruhé
+    otazka: "Kdo mlčel: věděl opravdu, co je správné?"
+    predtim: vedet-hlas-pred
+    moznosti:
+      - { id: vedel, text: Věděl }
+      - { id: napul, text: Jen napůl }
+      - { id: nevedel, text: Nevěděl }
+  - druh: listek
+    id: vedet-listek
+    nazev: Než odejdeš
+    otazka: Co je potřeba navíc?
+    minut: 3
+    vety:
+      - Když vím, co je správné, a neudělám to, chybí mi…
+      - Naučit se to můžu tak, že…
+list:
+  - nazev: Nejsilnější důvody
+    pokyn: Vyber na každé straně jeden a napiš ho vlastními slovy.
+    radku: 4
+    pulky: [Sókratés, Aristotelés]
+  - nazev: Na čem se shodnou
+    pokyn: Oba by Alexandrovi něco poradili. V čem by jejich rada byla stejná?
+    radku: 3
+  - nazev: Statečný, nebo jen napůl?
+    pokyn: Která změna u tabule změnila tvou odpověď a proč?
+    radku: 3
+nestihas: >-
+  Výměnu karet vynech a jdi rovnou k dohodě. U tabule změň jen jednu věc, učitele ve dveřích.
+dveHodiny: >-
+  Druhou hodinu dej středu. Kresba v šestém kroku cesty se ptá, co je odvaha pro člověka na břehu, když někdo volá o pomoc.
+bezTechniky: >-
+  Hostinu vyprávěj a situaci u tabule přečti. Hlasy piš na tabuli do dvou sloupců, první a druhý vedle sebe.
+hodnoceni: >-
+  Nehodnotí se, komu dal student za pravdu. Všímej si, jestli umí říct důvod, se kterým sám nesouhlasí.
+citliva:
+  - Neptej se, kdo kdy mlčel. Každý si takovou chvíli vybaví sám a stačí to.
+  - Ve třídě může sedět ten, komu se smějí. Kdyby se někdo začal dívat jeho směrem, přejdi k Alexandrovi.
+  - Alexandr byl opilý a zabil. Nevyprávěj to jako historku a neomlouvej to pitím.
+  - Co je z nemoci, to podle Aristotela selhání povahy není. Řekni to, když přijde řeč na závislost nebo úzkost.
+otazky:
+  - Je lepší ten, komu dobré věci jdou samy, nebo ten, kdo se musí přemáhat?
+  - Dá se odvaha naučit z knihy?
+  - Koho bys napodoboval, kdybys chtěl být spravedlivý, a podle čeho bys ho vybral?
+doma:
+  text: Přečti si, jak se ti dva přou celými větami, a rozhodni, komu dáš za pravdu. Pak zkus kresbu s člověkem na břehu.
+  zastaveni: ["b:cesta4-vedel-to", "b:kde-je-stred"]
