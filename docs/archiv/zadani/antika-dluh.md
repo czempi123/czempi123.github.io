@@ -1,6 +1,6 @@
 # Provedená zadání: antika-dluh
 
-Plán větve: `docs/plany/antika-dluh.md`.
+Plán větve: `docs/archiv/plany/antika-dluh.md`. Zadání níž jsou doslova, cesty v nich platily v době kroku.
 
 ## K1 (provedeno 24. 12. 2026)
 
@@ -113,4 +113,24 @@ Udělej:
 8. Snímky obou stránek (390 a 1440 px, světlý i tmavý režim) do souborů projektu antika-dluh/p7c-snimky/. Do plánu zapiš Po P7c a plné zadání R3.
 
 Hranice: commit česky do větve. Bez výslovného souhlasu nic neslučuj ani neposílej na GitHub. Obrázky nestahuj bez souhlasu, zaručená podoba Plótína ani Hypatie není. Nové osoby nepřidávej (Synésios, Porfyrios a Ammónios se popíšou tím, kým jsou). Porfyriovy myšlenky na smrt a Plótínovo odříkání v jídle a spánku vynech. Rozhodnutí pokládej jako kartičky. V Playwrightu piš filtr antika-dluh.spec, ne antika-dluh.
+```
+
+## Uzavření (provedeno 26. 12. 2026)
+
+```text
+Uzavři větev antika-dluh. Model a úsilí: Opus 5.5 · medium.
+
+Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/antika-dluh. Git, npm i zápis souborů přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj. Nejdřív ověř, že třetí třetinu autor schválil a že je v hlavní větvi; když ne, zeptej se kartičkou a nic neslučuj. Pak do větve převezmi main.
+
+Čti jen: CLAUDE.md, docs/plany/antika-dluh.md (Kroky a oddíly „Po …“), tři záznamy docs/revize/antika-dluh-r*.md a řádky o větvi v docs/plan-vetve.md, docs/plany/stredovek.md a docs/architektura.md.
+
+Udělej:
+1. docs/architektura.md: období 1 a 2 odpovídají návrhu až na vědomé výjimky (Pýthagorás a Lucretius bez stránky). Dopiš pokusy Achilles a želva a Karneadova deska.
+2. docs/plan-vetve.md a docs/plany/stredovek.md: řádek antika-dluh jako hotový se třemi záznamy revizí; na řadě jsou jinde-asie a revize-stredoveku.
+3. Přesuň plán do docs/archiv/plany/antika-dluh.md a záznamy revizí do docs/archiv/revize/, oprav odkazy na ně (grep -rn "antika-dluh" docs skills CLAUDE.md). Podklady zůstávají v docs/podklady/.
+4. Poučení z R1 až R3 zapiš do referencí skillů, které je uplatní, a jednou větou se značkou domova do docs/pouceni/: první odstavec úvodu nekončí dvojtečkou a popisek atributu neříká citát předem (atlas-osobnost); slova a „opravdové“ ublížení se nestaví proti sobě, „slyšet obě strany“ se neučí na kamarádovi, který se svěřil, a výzva, která sbírá věty o sobě, vynechá ty, kterými se student shazuje (atlas-revize, atlas-osobnost); vlastní věta u Kde to bylo? (atlas-komponenta). Nejdřív ověř, co z toho tam už je. SKILL.md drž pod 8 000 B.
+5. Zbylé drobné nálezy z R1 až R3 (hlava Chrýsippa na profilu, pokyn „Kdo by tu větu podepsal?“, hlas Plótína na otázce 6, trojí hlášení her) zapiš do docs/navraty.md.
+6. Spusť npx vitest run --testTimeout=30000 (hlídá skilly a odkazy) a npm run build. Playwright jen tehdy, když se změnil web.
+
+Hranice: commit česky do větve. Sloučení a poslání na GitHub až po souhlasu autora na kartičce. Worktree ani větev nemaž bez souhlasu. Změny SKILL.md navrhne do účtu koordinátor projektu.
 ```

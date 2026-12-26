@@ -43,11 +43,13 @@ Sedm perspektiv. U každé otázky hledej konkrétní místo, kde odpověď zní
 - Dává každá možnost smysl v každé podmínce? Vidí zpětná vazba, co jsem skutečně zvolil?
 - Nemám pocit, že mě někdo hodnotí za názor nebo tlačí k „správnému“ životnímu postoji?
 - Projdu celkem, i když mi někdo ubližuje, aniž bych četl, že se mám smířit? Hledej v úvodech kroků, ve výzvě Zkus to žít (nemíří cvičení na člověka, který ubližuje?), ve zpětné vazbě vlastní karty („co je tvoje dílo“ zní jako vina), ve scéně, kde silnější odmítne pomoct, a ve slovech, která křivdu zlehčují („trapas“).
+- Nestaví věta slova proti „opravdovému“ ublížení? Neučí se „slyšet obě strany“ na kamarádovi, který se svěřil s křivdou? Nesbírá výzva i věty, kterými se student shazuje (antika-dluh, R2 a R3)?
 - Je ve studentském textu jediná věta, která mluví o práci autorů místo o filozofii? (Má zmizet.)
 - Najdu v posledním kroku svou odpověď podle mezititulku, nebo čtu zastánce všech odpovědí za sebou? Má krok s víc než asi 450 slovy mezititulky?
 - Nečtu v portrétu znovu scénu nebo citát z cesty, kterou jsem prošel?
 - Vydržím do konce? Kde bych to zavřel? Neříká srovnání na konci kroku totéž, čím začíná další krok?
 - Přijde v úvodu profilu první myšlenka dřív než výčet míst a dat? Nenapovídá výzva Zkus to žít, jak má dopadnout?
+- Drží na telefonu citát v úvodu u věty, která ho uvozuje (první odstavec nekončí dvojtečkou), a neprozradí ho popisek atributu?
 
 ## 4. Učitel
 

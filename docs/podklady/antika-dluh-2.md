@@ -1,6 +1,6 @@
 # Podklady: antika-dluh, druhá třetina (P6b)
 
-Ověřeno 24. 12. 2026. Lidé: Zénón z Kitia, Chrýsippos, Cicero. Pokus: Karneadova deska. Plán: `docs/plany/antika-dluh.md`. První třetina: `docs/podklady/antika-dluh.md`.
+Ověřeno 24. 12. 2026. Lidé: Zénón z Kitia, Chrýsippos, Cicero. Pokus: Karneadova deska. Plán: `docs/archiv/plany/antika-dluh.md`. První třetina: `docs/podklady/antika-dluh.md`.
 
 ## Co jsem četl sám a co ne
 

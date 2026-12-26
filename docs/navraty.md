@@ -25,6 +25,10 @@ Zdroje: **A** = `docs/revize/audit-2026-11-12.md`, **R** = `docs/revize/recenze-
 | celky 1 až 4, 9 a 10 | list pro učitele | Otázky do hodiny mají jen listy celků 5 až 8 a Stoický týden; ostatní celky list v `ucitel/` nemají. | K |
 | období 1 a 2 | jádro | Deset cest má 266 minut a škola na antiku tři až čtyři hodiny; chybí vyznačené jádro a rozšíření (autor je schválil 14. 11. 2026). | K |
 | příprava hodiny | cíl hodiny | Skladatel má název a poznámku pro učitele, ne cíl hodiny a jeho zhodnocení na konci, které chce ŠVP. | K |
+| Kdo by to řekl? (všechny bloky) | výchozí pokyn | „Kdo by tu větu podepsal?“ sedí, jen když by ji filozof opravdu podepsal; projít bloky a jinde napsat vlastní `pokyn` v YAML. | antika-dluh, R2 |
+| hry v rámu aktivity (Kde to bylo? a další) | trojí hlášení | Čtečka řekne výsledek víckrát (vlastní hlášení, živá oblast vazby a fokus na ní); nechat jedno, až po zkoušce s VoiceOverem. | antika-dluh, R3 |
+| blok Dialog v katalogu hodin | nejde přidat samostatně | Učitel přidá jen celou kapitolu (Démokritos, cesta 12); rozhodnout pro všechny Dialogy najednou. | antika-dluh, R1 |
+| data období 2 | chybějí dva lidé | Hieroklés a Sextus Empiricus jsou v architektuře mezi medailonky, v `lide.yaml` nejsou; přidat, nebo z návrhu vyřadit. | antika-dluh, Uzavření |
 
 ## Cesty
 
@@ -60,6 +64,7 @@ Zdroje: **A** = `docs/revize/audit-2026-11-12.md`, **R** = `docs/revize/recenze-
 | profily a portréty (11) | pořád Kdo žil dřív? | T dal hru z dat (`HraOsoby`) jen Aristotelovi, Parmenidovi a Epiktétovi. Ostatní mají Kdo žil dřív? dál, protože data jim dávají hru, která se k stránce nehodí: Platón Kde to bylo? se Syrákúsami z kapitoly výš, Seneca hru hned za kapitolou o smrti, Prótagorás Thurioi, které profil nezmiňuje, Hérakleitos, Diogenés a Epikúros větu cizího člověka bez vazby na jejich myšlenku (Aristotelův kámen, Kratétův ženich, Plútarchova věta o změně), Sókratés má Doplň citát. Při revizi obsahu vybrat hru ručně, nebo doplnit data. | herna-v1, K4 a T |
 | Platón, Prótagorás, Epiktétos | otázka Kde to bylo? z dat | Hra z dat se u pobytu s rolí `pobyt` ptá „Kam se X vydal?“; u Epiktéta, který byl v Římě otrokem, by to byla nepravda (proto `bez="kde"`). Projít role pobytů a otázku pro nedobrovolný pobyt. | herna-v1, T |
 | Thalés | jediná možná hra | Data mu nedávají vztah s citátem, cestu ani dlouhý život, takže má Kdo žil dřív? jako Hérakleitos vedle něj; doplnit vztah se zdrojem (Anaximandros, Aristotelés o Thalétovi), až se budou data rozšiřovat. | herna-v1, K4 |
+| Chrýsippos | razítko místo hlavy | Atlas jeho hlavu má (`chrysippos-met`, CC0, na stránce stoicismu); dát ji i na profil (`obrazek` v `lide.yaml`, výstřižek podle `docs/svety.md`) a zkontrolovat mapu a karty. | antika-dluh, R2 |
 
 ## Ostatní stránky
 
@@ -72,3 +77,5 @@ Zdroje: **A** = `docs/revize/audit-2026-11-12.md`, **R** = `docs/revize/recenze-
 | pokusy (2) | nejsou vidět | Gýgův prsten a Zrcadlo jsou nejlepší vstup na pět minut; mají být vidět z Domů (K6) a má jich přibývat. | R |
 | medailonky (34) | totéž na každém | Kdo, proč, Doba a lidé, Kdo žil dřív? na všech; střídat malou aktivitu podle člověka (`herna-v1`). | R |
 | Dva životy (celý atlas) | přesný rozdíl z přibližných let | „Dělí je asi 183 let“ vypadá jako doložený údaj; když je některý rok přibližný, zaokrouhlit na desítky („asi 180 let“). | medailonky-stredovek, R |
+| otázka 6, Co je skutečné? | chybí hlas Plótína | Plótínův profil na ni posílá, ale nic o něm tam není; přidat hlas s citátem a odkazem jako Pyrrhónovi na otázce 7. | antika-dluh, R3 |
+| pojem atom | opakuje profil | Příklad s krájením chleba a jablka je skoro stejný jako začátek kapitoly Písmena u Démokrita; cesta Proč se bát smrti? ho ale potřebuje. | antika-dluh, R1 |

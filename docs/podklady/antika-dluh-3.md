@@ -1,6 +1,6 @@
 # Podklady: antika-dluh, třetí třetina (P6c)
 
-Ověřeno 24. 12. 2026. Lidé: Plótínos, Hypatia. Plán: `docs/plany/antika-dluh.md`. Předchozí třetiny: `docs/podklady/antika-dluh.md`, `antika-dluh-2.md`.
+Ověřeno 24. 12. 2026. Lidé: Plótínos, Hypatia. Plán: `docs/archiv/plany/antika-dluh.md`. Předchozí třetiny: `docs/podklady/antika-dluh.md`, `antika-dluh-2.md`.
 
 ## Co jsem četl sám a co ne
 
