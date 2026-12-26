@@ -180,7 +180,7 @@
     </svg>
     {#if tip && vysledek?.sedi}<span class={['herni-otisk', 'slepa__otisk', cerstve && 'otisk']} aria-hidden="true">sedí</span>{/if}
   </div>
-  <p class="vizualne-skryte" id={`${id}-klavesy`}>Šipkami posuneš kříž po mapě, se Shiftem o větší kus. Enter položí špendlík.</p>
+  {#if !tip}<p class="vizualne-skryte" id={`${id}-klavesy`}>Šipkami posuneš kříž po mapě, se Shiftem o větší kus. Enter položí špendlík.</p>{/if}
   <p class="slepa__podklad t-popisek">Podklad: Natural Earth.</p>
   <p class="vizualne-skryte" aria-live="polite">{hlaseni}</p>
 </RamAktivity>

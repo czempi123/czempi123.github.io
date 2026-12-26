@@ -404,10 +404,16 @@ export const BlokKde = z
     role: z.enum(['narozeni', 'studium', 'pusobeni', 'pobyt', 'exil', 'tazeni', 'smrt']).optional(),
     /** místo v 6. pádu pro větu z dat („na Korsice“) */
     kde: Text,
+    /**
+     * věta po odhalení místo věty z pobytu: pro místo, kde osoba sama nebyla (odkud k Hypatii jezdili žáci).
+     * Místo se pak přidá do výřezu mapy a osoba na něm pobyt mít nesmí.
+     */
+    veta: Text.optional(),
     /** po odhalení navíc: proč tam byl, jedna věta z ověřených podkladů */
     vysvetleni: Text.optional(),
   })
-  .strict();
+  .strict()
+  .refine((b) => !b.veta || (!b.role && b.zdroje.length > 0), { message: 'Kde to bylo? s vlastní větou nemá roli pobytu a potřebuje pramen (zdroje).' });
 
 /**
  * Cesta knihy (celek 14, K1): student táhne knihu po mapě ze zastávky na zastávku. Na každé zastávce rok, kdo

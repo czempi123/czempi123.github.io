@@ -1,0 +1,145 @@
+---
+osoba: hypatia
+nadtitulek: Učitelka v Alexandrii · Hypatiin profil
+titulek: Hypatia
+pointa: Učitelka, za kterou jezdili odevšad.
+citat: sokrates-vii-15-chteli
+kapitoly:
+  - cislo: "01"
+    kotva: spolecna-trida
+    nazev: Společná třída
+    stav: hotovo
+  - cislo: "02"
+    kotva: hvezda
+    nazev: Hvězda
+    stav: hotovo
+  - cislo: "03"
+    kotva: co-se-rozneslo
+    nazev: Co se rozneslo
+    stav: hotovo
+---
+import Kapitola from '../../components/osobnost/Kapitola.astro';
+import Citat from '../../components/ui/Citat.astro';
+import DobaALide from '../../components/osobnost/DobaALide.astro';
+import Myslenky from '../../components/osobnost/Myslenky.astro';
+import Myslenka from '../../components/osobnost/Myslenka.astro';
+import MojeStanovisko from '../../components/ostrovy/MojeStanovisko.svelte';
+import ZkusToZitKarta from '../../components/osobnost/ZkusToZitKarta.astro';
+import KamDal from '../../components/osobnost/KamDal.astro';
+import { Astrolab, KdeToBylo, KdoZilDriv, Volba } from '../../components/bloky';
+
+<div class="uvod ctenarsky">
+
+Alexandrie, kolem roku 400. U jedné učitelky filozofie se potkávají mladí lidé z různých měst. Přijeli jako cizí a přátelé z nich zůstanou, i když se zase rozjedou. Čím je k sobě přitáhla?
+
+Historik, který tehdy žil, napsal:
+
+</div>
+
+<div class="ctenarsky"><Citat id="sokrates-vii-15-chteli" velky /></div>
+
+<div class="uvod ctenarsky">
+
+Jmenovala se Hypatia. Její vlastní slova se nedochovala, ani jediná věta. Známe ji od těch, kdo se u ní učili nebo o ní psali.
+
+Jak se spolu dá učit, když se neshodnete v tom nejdůležitějším? U Hypatie to šlo. V ulicích za jejími dveřmi to přestávalo jít.
+
+</div>
+
+<Kapitola cislo="01" kotva="spolecna-trida" nazev="Společná třída">
+  <Fragment slot="titulek">Vedle toho, kdo věří <em>něčemu jinému</em></Fragment>
+
+Jak daleko byl člověk ochotný jet za dobrou učitelkou?
+
+<KdeToBylo id="hypatia-odkud-jezdili" />
+
+Hypatia křesťanka nebyla. Synésios se stal křesťanským biskupem. Jak spolu vyšli? Nejdřív to zkus sám.
+
+<Volba id="hypatia-spoluzacka" />
+
+Než Synésia udělali biskupem, veřejně napsal, s čím z víry lidí kolem sebe nesouhlasí a že to skrývat nebude. S filozofií chtěl pokračovat doma a venku vyprávět lidem příběhy.
+
+S Hypatií si psal dál. Poslal jí novou knihu a rozhodnutí nechal na ní: když řekne, že za nic nestojí, nikdo o ní už neuslyší. A když jako biskup ležel nemocný a truchlil po svých dětech, diktoval dopis jí. Jak se oslovuje někdo takový?
+
+<Citat id="synesios-16-ucitelko" />
+
+Pozdravoval v něm i její další žáky. Kdo je milý jí, napsal, je milý i jemu.
+
+*Komu bys dal přečíst něco svého, i když se na svět dívá úplně jinak než ty?*
+</Kapitola>
+
+<Kapitola cislo="02" kotva="hvezda" nazev="Hvězda">
+  <Fragment slot="titulek">Stačí jedno <em>měření?</em></Fragment>
+
+U Hypatie se probírala i matematika a hvězdy. Synésios s její pomocí navrhl astroláb, přístroj s mapou nebe na plochém kotouči. Dal ho vyrobit ze stříbra a poslal ho jako dar. Co se s takovým kotoučem dá v noci zjistit?
+
+<Astrolab id="astrolab" />
+
+*Z jednoho čísla se nepoznalo, kam hvězda míří. O kom ve třídě soudíš podle jediného měření?*
+</Kapitola>
+
+<Kapitola cislo="03" kotva="co-se-rozneslo" nazev="Co se rozneslo">
+  <Fragment slot="titulek">Městem jde <em>jedna věta</em></Fragment>
+
+Hypatia mluvila přímo i s úřady a lidé si jí vážili. Stýkala se i s místodržícím, který město spravoval.
+
+V Alexandrii se tehdy přeli o moc biskup a místodržící, oba křesťané, a rozneslo se, že smíru brání Hypatia. V březnu 415 ji cestou domů přepadl a zabil dav křesťanů.
+
+Odsoudil to i křesťan, který o tom psal:
+
+<Citat id="sokrates-vii-15-cizi" />
+
+Hana podle něj padla i na biskupa a na celou alexandrijskou církev. Kdo z toho dnes dělá příběh víry proti vědě, musí vynechat tři lidi: místodržícího, žáka, který jí říkal učitelko, i toho, kdo vraždu odsoudil. Všichni tři byli křesťané.
+
+*Dřív než dav vyšla do ulic jedna věta. Co s takovou větou můžeš udělat, když dojde k tobě?*
+</Kapitola>
+
+<div class="ctenarsky"><KdoZilDriv a="hypatia" b="plotinos" druh="vzdalenost" /></div>
+
+<DobaALide osoba={props.osoba}>
+
+Její otec Theón byl matematik a vykládal knihy o hvězdách. Vypráví se, že chodila městem v plášti filozofů a komu chtěl, vyložila Platóna nebo Aristotela. Psala prý i výklady k matematickým knihám, žádný z nich se ale nedochoval. V Alexandrii se filozofie učila dál i po její smrti.
+
+</DobaALide>
+
+<Myslenky>
+  <Myslenka cislo={1} disciplina="Politika">
+    <Fragment slot="titulek">Koho lidé poslouchají, <em>ten má moc.</em></Fragment>
+
+Dva mladíci z jedné rodiny chtěli zpátky svůj majetek. Synésios za ně poprosil Hypatii, ať se jich zastane u přátel i u úřadů. Proč zrovna ji? V dopise jí to vysvětlil:
+
+<Citat id="synesios-81-moc" />
+
+Hypatia městu nevládla. Stačilo, že když promluvila, lidé poslouchali. Takovou moc má i spolužák, na kterého ostatní dají.
+
+*Na takovou moc nikdo nedohlíží. Podle čeho poznáš, že ji někdo zneužil?*
+
+<MojeStanovisko client:visible id="hypatia-moc" otazka="Kdo dá na tvoje slovo? Kdy jsi ho naposledy použil pro někoho jiného?" odkaz="/osobnost/hypatia/#myslenky" />
+
+  </Myslenka>
+  <Myslenka cislo={2} disciplina="Poznání">
+    <Fragment slot="titulek">Chybu najde <em>ten druhý.</em></Fragment>
+
+Hypatiin otec napsal výklad k velké knize o hvězdách. U jedné části v nadpisu přiznal, že ji po něm přečetla jeho dcera, filozofka Hypatia.
+
+Mohl si to nechat pro sebe. Dal ale všem vědět, že text prošel ještě jinýma očima. Vlastní chybu totiž přehlédneš právě proto, že víš, co jsi chtěl napsat.
+
+*Kdo si nechá zkontrolovat všechno, může se přestat snažit sám. Co bys z ruky nedal, dokud si nejsi jistý?*
+
+<MojeStanovisko client:visible id="hypatia-druhe-oci" otazka="Od koho si necháš říct, že máš něco špatně? A proč zrovna od něj?" odkaz="/osobnost/hypatia/#myslenky" />
+
+  </Myslenka>
+</Myslenky>
+
+<ZkusToZitKarta id="hypatia-vedle-sebe" nazev="Vedle sebe" odkaz="/osobnost/hypatia/#zkus-to-zit">
+
+Vyber si ze třídy nebo z rodiny někoho, s kým se v něčem důležitém neshodneš. Během týdne ho nauč jednu věc a jednu se nauč od něj, třeba recept, trik na kole nebo příklad z matematiky. Když přijde řeč na to, v čem se neshodnete, řekni, co si myslíš, a vraťte se k práci. Koho se bojíš nebo kdo ti ubližuje, toho si nevybírej. Na konci si napiš, co o tom člověku víš nového. Změnilo to něco na vašem sporu?
+
+</ZkusToZitKarta>
+
+<KamDal odkazy={[
+  { href: '/otazka/jak-spolu-mame-zit/', nadtitulek: 'Velká otázka 8', text: 'Jak spolu máme žít?' },
+  { href: '/osobnost/plotinos/', nadtitulek: 'Osobnost', text: 'Plótínos: k němu se její škola prý hlásila' },
+  { href: '/osobnost/augustin/', nadtitulek: 'Portrét', text: 'Augustin: biskup, který žil ve stejné době' },
+  { href: '/osobnost/platon/', nadtitulek: 'Portrét', text: 'Platón: koho vykládala' },
+]} />

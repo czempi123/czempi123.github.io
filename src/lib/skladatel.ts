@@ -124,6 +124,8 @@ const TYPY_BLOKU: Record<string, string> = {
   TridaCara: 'Čára v místnosti',
   TridaPopis: 'Popiš, neukazuj',
   TridaDopis: 'Dopis sám sobě',
+  TridaDrazba: 'Dražba důvodů',
+  TridaProuzek: 'Den na proužku',
   Volba: 'Volba s důvodem',
   Uryvek: 'Úryvek s otázkou',
   Clanek: 'Článek',

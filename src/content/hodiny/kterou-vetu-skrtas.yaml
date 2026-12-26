@@ -1,0 +1,163 @@
+# Vzorová hodina 3 (větev vzorove-hodiny). Euthydémos a názvy klamů podle stránky Argumentační klamy a manipulace;
+# škrtání je její blok klamy-slabe-video. Telefony o přestávce a důvody v dražbě jsou vymyšlené pro hodinu.
+cislo: 3
+nazev: Kterou větu škrtáš?
+perex: >-
+  Skupiny draží důvody pro spor o telefony a teprve potom zjistí, co si koupily. Pak přijdou dva bratři z Athén,
+  u kterých prohrál každý, kdo odpověděl, a video, ve kterém jde aspoň jedna věta škrtnout.
+obdobi: 1
+stitek: 3. ročník, úvod do filozofie
+zarazeni: 3. ročník, Úvod do filozofie. Jde i do mediální výchovy a k psychologii.
+vychazi: { odkaz: "/argumentacni-klamy/", text: "Argumentační klamy a manipulace" }
+cil: Poznáš větu, která důvod jen předstírá, a odpovíš na ni otázkou.
+odnesou:
+  - Důvod se dá ověřit a dá se s ním nesouhlasit. Trik místo něj nabídne jméno, počet nebo strach.
+  - Spletitá otázka se dá vrátit tomu, kdo ji položil.
+  - I člověk, který použil trik, může mít pravdu.
+rvp: [1, 3]
+kompetence: [k učení, k řešení problémů, komunikativní]
+priprava:
+  - Projdi si dražbu na stránce pro třídu, ať víš, co se pod kterým důvodem skrývá.
+  - Rozmysli, kdo bude dražbu vyvolávat. Může to být i student.
+kroky:
+  - nazev: Dražba důvodů
+    minut: 13
+    forma: skupina
+    zastaveni: [{ id: "b:klamy-drazba" }]
+    ucitel: >-
+      Rozděl třídu do čtyř až šesti skupin. Každá má 50 mincí a píše si, kolik jí zbývá. Kupují důvody,
+      se kterými by chtěly přesvědčit někoho, kdo nesouhlasí.
+
+
+      U každého důvodu přihazujte nejvýš minutu a zapiš, za kolik se prodal. Teprve po posledním odkrývej, co skupiny koupily.
+    rekni: Kupujte důvody, které by přesvědčily i toho, kdo si myslí opak.
+    cekej: >-
+      Doktor a rodiče bývají drazí. Zeptej se kupce, co by řekl, kdyby se ho někdo zeptal proč.
+  - nazev: Otázka, na kterou nešlo odpovědět
+    minut: 8
+    forma: vyklad
+    zastaveni: [{ id: "b:klamy-vyklad" }]
+    ucitel: >-
+      Vyprávěj podle bodů. První otázku polož opravdu třídě a každou odpověď vyvrať, než řekneš, kdo to udělal před tebou.
+  - nazev: Vitamín a milion lidí
+    minut: 10
+    forma: dvojice
+    zastaveni: [{ id: "b:klamy-slabe-video" }]
+    ucitel: >-
+      Přečti argument nahlas. Dvojice mají dvě minuty na to, aby jednu větu škrtly a řekly proč.
+      Hlasujte rukama a škrtněte na plátně tu, pro kterou se zvedlo víc rukou.
+    cekej: >-
+      Někdo škrtne závěr. Zeptej se, která věta ho k němu dovedla. Kdo neškrtne nic, má na své straně Kritóna.
+  - nazev: Vrať to otázkou
+    minut: 9
+    forma: dvojice
+    zastaveni: [{ id: "b:klamy-odpovedi" }]
+    ucitel: >-
+      Odkryj větu a dej dvojicím půl minuty. Jeden ji řekne co nejpřesvědčivěji, druhý odpoví jedinou otázkou.
+      Dvě otázky vyslechněte a jméno triku řekni až po nich.
+
+
+      Nakonec si každý do listu napíše vlastní trik a soused k němu otázku.
+  - nazev: Lístek na odchod
+    minut: 5
+    forma: sam
+    zastaveni: [{ id: "b:klamy-listek" }]
+    ucitel: >-
+      Každý dopíše obě věty a lístek si nechá. Kdo chce, půjčí ti svůj trik z listu a příští hodinu začnete tím, že ho třída odhalí.
+prvky:
+  - druh: drazba
+    id: klamy-drazba
+    nazev: Dražba důvodů
+    situace: Navrhujete, aby telefony zůstaly o přestávkách v tašce. Každá skupina má 50 mincí.
+    otazka: Který důvod si koupíte?
+    duvody:
+      - id: doktor
+        text: „Říkal to doktor v podcastu.“
+        odhaleni: Důraz na autoritu
+        vyznam: Máte jméno, ale ne důvod. Co ten doktor říkal a proč?
+      - id: povidani
+        text: „Lidé v lavicích si spíš začnou povídat.“
+        odhaleni: Důvod
+        vyznam: Dá se ověřit a dá se s ním nesouhlasit. Platilo by to i u vás?
+      - id: zavislak
+        text: „Kdo je proti, je na telefonu závislý.“
+        odhaleni: Útok na osobu
+        vyznam: Míří na člověka, ne na to, co řekl.
+      - id: propadnes
+        text: „Dneska mobil o přestávce, za rok propadneš.“
+        odhaleni: Šikmá plocha
+        vyznam: Každý krok je možný, jistý není žádný.
+      - id: rodice
+        text: „Chtějí to skoro všichni rodiče.“
+        odhaleni: Důraz na většinu
+        vyznam: Víte, kolik lidí to chce. Proč, to nevíte.
+      - id: zpravy
+        text: „Zprávy hodinu počkají. V nouzi zavolá škola.“
+        odhaleni: Důvod
+        vyznam: Odpovídá na obavu toho, kdo je proti. Ten teď musí říct, co s ním není v pořádku.
+    zaver: Za který důvod padlo nejvíc mincí? Přesvědčil by i toho, kdo je proti?
+  - druh: vyklad
+    id: klamy-vyklad
+    nazev: Dva bratři a chlapec
+    otazka: Jak může prohrát každý, kdo odpoví?
+    body:
+      - text: Kdo se učí? Moudří, nebo hloupí?
+        ucitel: Athénské cvičiště Lykeion. Bratři Euthydémos a Dionýsodóros se chlubí, že vyvrátí cokoli. Ptají se mladého Kleinia, ten zrudne.
+      - text: Moudří? Špatně. Hloupí? Taky špatně.
+        ucitel: Kleinias řekl, že moudří, a prohrál. Bratr hned dokázal opak. Dionýsodóros předtím Sókratovi pošeptal, že chlapec bude vyvrácen tak i tak.
+      - text: Chyba byla v otázce.
+        ucitel: Sókratés ji rozpletl. Učí se ten, kdo něco teprve poznává, a „učí se“ i ten, kdo už něco ví, a proto rozumí.
+      - text: Proč? „Protože on sám to řekl.“
+        ucitel: Tak prý odpovídali žáci Pýthagorovi. Cicero je za to nechválí. Trik se pozná podle toho, že na „proč“ nedá důvod.
+  - druh: vyklad
+    id: klamy-odpovedi
+    nazev: Vrať to otázkou
+    otazka: Jakou otázkou odpovíš?
+    body:
+      - text: „Co ty víš, je ti patnáct.“
+        ucitel: 'Útok na osobu. Věk neříká nic o tom, kdo má pravdu. Pomůže: A co je špatně na tom, co říkám?'
+      - text: „Takže chceš zakázat internet.“
+        ucitel: Slaměný panák. Napadá větu, kterou nikdo neřekl. Stačí klidně zopakovat, co jsi doopravdy chtěl.
+      - text: „Buď jsi s námi, nebo proti nám.“
+        ucitel: Falešné dilema, stejný trik jako u bratrů. Zeptej se, jestli jsou to opravdu jediné dvě možnosti.
+      - text: „Nelže, protože říká pravdu.“
+        ucitel: Logický kruh. Druhá půlka je první půlka jinými slovy. Popros o důvod, ve kterém to tvrzení ještě není.
+  - druh: listek
+    id: klamy-listek
+    nazev: Než odejdeš
+    otazka: Na který trik si dáš pozor?
+    minut: 4
+    vety:
+      - Nejsnáz mě dostane…
+      - Příště se zeptám…
+list:
+  - nazev: Kolik nám zbývá
+    pokyn: Skupina má 50 mincí. Zapište, co jste koupili, za kolik a proč.
+    radku: 4
+  - nazev: Kterou větu škrtám
+    pokyn: Vitamín C a milion sledujících. Napiš větu a důvod, proč neobstojí.
+    radku: 3
+  - nazev: Trik a otázka
+    pokyn: Vlevo napiš větu, která důvod jen předstírá. Vpravo na ni soused odpoví otázkou.
+    radku: 4
+    pulky: [Můj trik, Jeho otázka]
+nestihas: >-
+  U posledních dvou důvodů nepřihazujte, za deset mincí je dostane, kdo se přihlásí první. Z vět na otázku nech první dvě.
+dveHodiny: >-
+  Ve druhé hodině si zahrajte na bratry z Lykeia. Každá skupina připraví otázku, na kterou nejde dobře odpovědět,
+  a ostatní hledají, které slovo v ní má dva významy.
+bezTechniky: >-
+  Důvody do dražby napiš na lístky a ceny na tabuli. Argument o vitamínu napiš pod sebe a věty škrtej křídou.
+hodnoceni: >-
+  Všímej si, jestli student řekne, proč věta neobstojí. Správné jméno triku je navíc.
+citliva:
+  - Kdo koupil trik, není hlupák. Triky fungují na každého, proto se používají.
+  - Drž se telefonů a vitamínu. Skutečná politická videa snadno otočí hodinu ve spor o názory.
+  - Hledat klam všude je taky chyba. Připomeň, že odborník mívá dobré důvody a že se na ně dá zeptat.
+otazky:
+  - Kdy je v pořádku někoho rozesmát nebo dojmout, když ho chci přesvědčit?
+  - Může mít špatný argument pravdivý závěr?
+  - Je férové použít trik, když vím, že mám pravdu?
+doma:
+  text: Rozhodni u čtyř vět, jestli je řekl ten, pod jehož jménem kolují. Pak projdi pět triků s myšlenkou.
+  zastaveni: ["b:klamy-pravy", "s:argumentacni-klamy/triky-s-myslenkou"]

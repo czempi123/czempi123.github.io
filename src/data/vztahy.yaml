@@ -91,7 +91,7 @@
 # Cicero proti epikurejcům: spor na dálku (Epikúros zemřel dvě stě let před Ciceronovým narozením).
 - { od: cicero, k: epikuros, typ: polemika, poznamka: "starají se bohové o lidi?", zdroj: iep-cicero }
 # Hypatia a Plótínos: jediné starověké svědectví (Sókratés Scholastikos, 5. století), proto tradované.
-- { od: plotinos, k: hypatia, typ: vliv-textem, tradovany: true, poznamka: "vedla školu, která se odvozovala od Platóna a Plótína", zdroj: sokrates-scholastikos-vii-15 }
+- { od: plotinos, k: hypatia, typ: vliv-textem, tradovany: true, poznamka: "vedla platónskou školu, která se odvozovala od Plótína", zdroj: sokrates-scholastikos-vii-15 }
 # Pyrrhón: Démokrita měl nejraději podle přítele Fílóna z Athén (Diogenés Laertios IX, 67).
 - { od: demokritos, k: pyrrhon, typ: vliv-textem, tradovany: true, poznamka: "podle Diogena Laertia ho měl Pyrrhón nejraději", zdroj: dl-ix-67 }
 

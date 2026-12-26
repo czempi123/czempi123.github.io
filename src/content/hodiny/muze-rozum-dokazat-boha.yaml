@@ -1,0 +1,154 @@
+# Vzorová hodina 10 (větev vzorove-hodiny). Anselm, Gaunilo a Tomáš podle cesty 9 (kroky 1 až 5). Karty na papíře se tisknou
+# z bloku cesta9-buh (pole karty), takže text na lavici a na plátně je stejný. Otázka hodiny je o důkazu, ne o víře.
+cislo: 10
+nazev: Může rozum dokázat Boha?
+perex: >-
+  Skupiny skládají z papírových karet důkaz, kvůli kterému prý převor Anselm přestal spát. Jedna věta v něm chybí.
+  Pak do něj mnich Gaunilo místo Boha dosadí ostrov a třída hledá, kde to vázne.
+obdobi: 3
+stitek: 4. ročník, středověk
+zarazeni: 4. ročník, Středověká filozofie. Jde i k religionistice a k logice.
+vychazi: { odkaz: "/cesta/muze-rozum-dokazat-boha/", text: "Cesta Může rozum dokázat Boha?" }
+cil: Složíš Anselmův důkaz a ukážeš na větu, ve které je podle tebe nejslabší.
+odnesou:
+  - Argument může být dobře složený, a přesto nemusí nic dokazovat.
+  - Když stejná stavba dokáže i ostrov, stojí za to hledat chybu ve stavbě.
+  - Že důkaz nedrží, ještě neříká, že Bůh není.
+rvp: [2, 3, 6]
+kompetence: [k řešení problémů, komunikativní, občanská]
+priprava:
+  - Vytiskni karty argumentu, jednu sadu pro každou skupinu, a rozstříhej je.
+  - Slož si důkaz sám, ať víš, která věta v něm chybí.
+kroky:
+  - nazev: Aniž vstaneš ze židle
+    minut: 5
+    forma: trida
+    zastaveni: [{ id: "b:buh-hlas-pred" }]
+    ucitel: >-
+      Že dvakrát dva jsou čtyři, víš i bez jablek. Jestli prší, musíš se podívat z okna. Pak přečti otázku a nech hlasovat.
+      O Bohu zatím nemluv.
+    rekni: Dnes nepůjde o to, kdo čemu věří. Půjde o to, co se dá dokázat přemýšlením.
+  - nazev: Převor, který nespal
+    minut: 7
+    forma: vyklad
+    zastaveni: [{ id: "b:buh-vyklad-anselm" }]
+    ucitel: Vyprávěj podle bodů. Poslední řekni pomalu a dvakrát, stojí na ní celý důkaz.
+  - nazev: Důkaz z karet
+    minut: 11
+    forma: skupina
+    zastaveni: [{ id: "b:cesta9-buh", podoba: moznosti }]
+    ucitel: >-
+      Každá skupina dostane sadu karet a skládá na lavici: tři důvody pod sebe, závěr dolů. Plátno nech zatím nesložené.
+
+
+      Kdo má hotovo, přečte důkaz nahlas a hledá, která věta v něm chybí. Napíše ji na prázdnou kartu.
+      Pak důkaz složte společně na plátně a chybějící větu odkryj.
+    cekej: >-
+      Pořadí prvních dvou karet skupiny často prohodí. Nech je vysvětlit proč, důkaz tím nespadne.
+  - nazev: Ztracený ostrov
+    minut: 8
+    forma: vyklad
+    zastaveni: [{ id: "b:buh-vyklad-ostrov" }, { id: "b:cesta9-ostrov", podoba: moznosti }]
+    ucitel: >-
+      Po druhém bodu nech skupiny vyměnit na kartách slovo Bůh za ostrov a důkaz znovu přečíst nahlas.
+      Na plátně máš tytéž karty s ostrovem. Nakonec řekni, co odpověděl Anselm a co Tomáš.
+  - nazev: Kde to vázne?
+    minut: 5
+    forma: trida
+    zastaveni: [{ id: "b:cesta9-slabe" }]
+    ucitel: >-
+      Kdo by škrtl první větu, jde k oknu, kdo druhou, ke dveřím. Kdo nechá důkaz stát, zůstane uprostřed.
+      Z každého místa jeden důvod. Pak teprve ukaž, kdo by škrtal s nimi.
+  - nazev: Druhý hlas
+    minut: 4
+    forma: trida
+    zastaveni: [{ id: "b:buh-hlas-po" }]
+    ucitel: >-
+      Hlasujte o stejné otázce jako na začátku a ukaž první hlas. Vyslechni jednoho, kdo se posunul, a jednoho, kdo ne.
+  - nazev: Lístek na odchod
+    minut: 5
+    forma: sam
+    zastaveni: [{ id: "b:buh-listek" }]
+    ucitel: >-
+      Každý dopíše obě věty. Lístky vyber bez podpisu a otázky z nich si nech na hodinu o Tomášovi a Ockhamovi.
+prvky:
+  - druh: hlasovani
+    id: buh-hlas-pred
+    nazev: Aniž vstaneš ze židle
+    otazka: Dá se jen přemýšlením zjistit, že něco opravdu je?
+    moznosti:
+      - { id: ano, text: "Ano, u některých věcí" }
+      - { id: cisla, text: "U čísel ano, u věcí venku ne" }
+      - { id: ne, text: "Ne, musím se podívat ven" }
+  - druh: vyklad
+    id: buh-vyklad-anselm
+    nazev: Anselm
+    otazka: Stačí jediný argument?
+    body:
+      - text: Převor, který přestal jíst a spát.
+        ucitel: Klášter Bec v Normandii, kolem roku 1077. Anselm hledá jediný argument, který k důkazu nepotřebuje nic dalšího. Tak se to o něm vypráví.
+      - text: „Bůh není,“ říká si blázen.
+        ucitel: Ta věta je ze žalmu. Anselm v Boha věří. Hledá ale důvod, který by musel uznat i ten, kdo nevěří.
+      - text: Obraz v hlavě. Obraz na zdi.
+        ucitel: Malíř má v hlavě obraz, který ještě nenamaloval, a ví, že ještě není. Až ho namaluje, je v hlavě i na zdi.
+      - text: To, nad co nelze myslet nic většího.
+        ucitel: Tak Anselm rozumí slovu Bůh. Nech třídu chvíli zkoušet, jestli nad to jde něco větší vymyslet.
+  - druh: vyklad
+    id: buh-vyklad-ostrov
+    nazev: Gaunilo a Tomáš
+    otazka: Co ještě by šlo takhle dokázat?
+    body:
+      - text: Ostrov, který nikdo nenašel.
+        ucitel: Mnich Gaunilo v Boha věřil, a přesto odpověděl za blázna. Kdesi v oceánu je prý ostrov krásnější než všechny země.
+      - text: Tak ho dokažte.
+        ucitel: Gaunilo se nepřel větu po větě, jen vyměnil Boha za ostrov. Kdo by takový důkaz uznal, je podle něj hlupák.
+      - text: „Jen na jedinou věc to sedí.“
+        ucitel: Tak se dá shrnout Anselmova odpověď. Ostrov si vždycky dokážeš myslet jako neexistující. Námitku pak nechal opisovat spolu s knihou.
+      - text: Od slova ke skutečnosti most nevede.
+        ucitel: Tomáš Akvinský, asi o dvě stě let později. I on v Boha věří. K Bohu ale podle něj rozum dojde od světa, ne od slova.
+  - druh: hlasovani
+    id: buh-hlas-po
+    nazev: Aniž vstaneš ze židle, podruhé
+    otazka: Dá se jen přemýšlením zjistit, že něco opravdu je?
+    predtim: buh-hlas-pred
+    moznosti:
+      - { id: ano, text: "Ano, u některých věcí" }
+      - { id: cisla, text: "U čísel ano, u věcí venku ne" }
+      - { id: ne, text: "Ne, musím se podívat ven" }
+  - druh: listek
+    id: buh-listek
+    nazev: Než odejdeš
+    otazka: Kde to vázne?
+    minut: 4
+    vety:
+      - Z Anselmova důkazu bych škrtl větu…, protože…
+      - Pořád nevím, …
+karty: [cesta9-buh]
+list:
+  - nazev: Věta, která chybí
+    pokyn: Přečti důkaz nahlas. Co musí platit, aby závěr opravdu plynul?
+    radku: 2
+  - nazev: Můj ostrov
+    pokyn: Vyměň v důkazu Boha za něco, co neexistuje. Soused hledá, proč to na Boha nesedí stejně.
+    radku: 4
+    pulky: [Můj ostrov, Proč to nesedí stejně]
+nestihas: >-
+  Důkaz s ostrovem jen přečti z plátna, karty nevyměňujte. Druhý hlas spoj se škrtáním.
+dveHodiny: >-
+  Druhá hodina patří Tomášovi a Ockhamovi. Tomáš hledá cestu k Bohu od světa a Ockham škrtá, co v teorii není potřeba.
+  Začni Článkem ve čtvrtém kroku cesty a skonči Břitvou v šestém.
+bezTechniky: >-
+  Čtyři karty napiš na velké papíry a dej je čtyřem lidem. Třída je u tabule řadí a pátý drží prázdný papír na chybějící větu.
+hodnoceni: >-
+  Nehodnotí se, jestli student důkaz přijal, ani jestli věří. Všímej si, jestli umí ukázat na větu a říct proč.
+citliva:
+  - Neptej se, kdo v Boha věří. Kdo to řekne sám, má stejné místo jako kdo mlčí.
+  - Námitky tu mají věřící lidé, Gaunilo i Tomáš. Řekni to nahlas, ať hodina nevypadá jako spor víry s nevěrou.
+  - Slovo blázen je ze žalmu. Není to jméno pro spolužáka, který nevěří.
+otazky:
+  - Je skutečná věc větší než vymyšlená, nebo jen jiná?
+  - Proč by věřící člověk vyvracel důkaz, že Bůh je?
+  - Co by se změnilo, kdyby důkaz držel?
+doma:
+  text: Pod videem někdo dokazuje, že dokonalý partner existuje. Rozhodni, co mu napíšeš. Pak si projdi, jak Tomáš odpovídá na Anselmovu námitku.
+  zastaveni: ["b:cesta9-partner", "k:muze-rozum-dokazat-boha/4"]

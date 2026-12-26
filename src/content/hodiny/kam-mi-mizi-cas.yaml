@@ -1,0 +1,160 @@
+# Vzorová hodina 12 (větev vzorove-hodiny), na suplování. Paulinus, stoletý muž, starý správce a Marcus Aurelius podle cesty 34
+# (kroky 1 až 6). Části dne na proužku jsou z kresby Přesýpací hodiny (src/lib/presypaci.ts), čísla na plátně jsou její
+# výchozí den. Spánek, škola ani rodina se nikde nepočítají jako ztráta.
+cislo: 12
+nazev: Kam mi mizí čas?
+perex: >-
+  Každý dostane proužek papíru, na kterém je celý včerejšek. Hodinu po hodině z něj odtrhává, co patřilo spánku, škole
+  a ostatním, a nakonec drží v ruce jen to, o čem rozhodl sám. Radí u toho Seneca.
+obdobi: 2
+stitek: Suplování, kterýkoli ročník
+zarazeni: Suplování nebo třídnická hodina. Jde i k psychologii a ke stoikům ve 4. ročníku.
+vychazi: { odkaz: "/cesta/kam-mi-mizi-cas/", text: "Cesta Kam mi mizí čas?" }
+cil: Spočítáš, kolik hodin ze včerejška bylo opravdu tvých, a řekneš, podle čeho to poznáš.
+odnesou:
+  - Seneca se neptá, kolik hodin uběhlo. Ptá se, čí byly.
+  - Čas pro druhé není ztracený, když víš, komu a proč ho dáváš.
+  - Když odejít nejde, dá se podle Marca Aurelia vzít si volno i uprostřed povinností.
+rvp: [2, 5]
+kompetence: [k učení, sociální a personální, komunikativní]
+priprava:
+  - Vytiskni proužky, pro každého jeden, a rozstříhej je. Nouzově stačí 24 čtverečků ze sešitu.
+  - Nic dalšího netřeba. Příběh k bodům výkladu máš celý v plánu.
+kroky:
+  - nazev: Jen odhad
+    minut: 4
+    forma: trida
+    zastaveni: [{ id: "b:cas-prsty" }]
+    ucitel: >-
+      Každý si vybaví včerejší odpoledne a večer. Na tři všichni naráz ukážou prsty. Zapiš počty a na důvody se neptej.
+  - nazev: Muž, na kterém závisel chléb
+    minut: 8
+    forma: vyklad
+    zastaveni: [{ id: "b:cas-vyklad-seneca" }]
+    ucitel: >-
+      Vyprávěj podle bodů. U druhého se zeptej, komu by půjčili telefon, a pak, komu včera dali večer.
+  - nazev: Den na proužku
+    minut: 13
+    forma: sam
+    zastaveni: [{ id: "b:cas-prouzek" }]
+    ucitel: >-
+      Rozdej proužky. Každé okénko je jedna hodina včerejška. Postupuj po krocích na plátně, na každý dej dvě minuty.
+      Odtržené kousky si každý nechá před sebou.
+
+
+      Čísla na plátně patří vymyšlenému dni. Řekni to, ať se s nimi nikdo neporovnává.
+      Potom si dvojice řeknou jen to, co je překvapilo.
+    rekni: Seneca nechal stoletého muže odečítat léta. Vy odečtete jeden den.
+    cekej: >-
+      Často se někdo zeptá, kam patří trénink nebo hlídání sourozence. Vrať mu otázku: kdo o té hodině rozhodl?
+  - nazev: Čí byly ty dvě hodiny?
+    minut: 7
+    forma: trida
+    zastaveni: [{ id: "b:cesta34-cija-hodina" }]
+    ucitel: >-
+      Přečti situaci s telefonem. Třída se shodne na odpovědi a ty pak měníš vždycky jen jednu věc.
+      Kdo změnil názor, řekne, co ho pohnulo.
+  - nazev: Když odejít nejde
+    minut: 5
+    forma: vyklad
+    zastaveni: [{ id: "b:cas-vyklad-marcus" }]
+    ucitel: U posledního bodu chtěj od třídy tři způsoby, jak si vzít čas zpátky, i když odejít nejde.
+  - nazev: Prsty podruhé
+    minut: 4
+    forma: trida
+    zastaveni: [{ id: "b:cas-prsty-podruhe" }]
+    ucitel: >-
+      Tatáž otázka o tomtéž včerejšku. Potom ukaž první kolo. Zeptej se, jestli se změnil včerejšek, nebo jen to, jak ho počítají.
+  - nazev: Lístek na odchod
+    minut: 4
+    forma: sam
+    zastaveni: [{ id: "b:cas-listek" }]
+    ucitel: >-
+      Každý dopíše obě věty. Lístek i proužek si nechá, nic nevybírej.
+prvky:
+  - druh: prsty
+    id: cas-prsty
+    nazev: Jen odhad
+    otazka: Kolik z toho času bylo opravdu tvých?
+    nula: Nic
+    pet: Všechno
+    karty:
+      - { id: vcera, text: Včera od konce školy do spaní }
+  - druh: vyklad
+    id: cas-vyklad-seneca
+    nazev: Seneca
+    otazka: Je život krátký?
+    body:
+      - text: Obilí na sedm dní.
+        ucitel: Tolik prý v Římě zbývalo, když zemřel Caligula, možná na osm. Paulinus hlídá, aby město mělo co jíst. Na sebe čas nemá. Seneca mu píše.
+      - text: Pozemek si hlídáme. Čas rozdáme.
+        ucitel: Kvůli kousku meze se sousedé perou. Do vlastního života lidé pustí kohokoli, a ještě ho pozvou. Tak to vidí Seneca.
+      - text: Sto let. Kolik z nich bylo tvých?
+        ucitel: Seneca v duchu zastaví starého muže a nechá ho odečítat, kolik let mu vzali druzí a co leželo ladem. Vyjde míň let, než čekal.
+  - druh: prouzek
+    id: cas-prouzek
+    nazev: Den na proužku
+    otazka: Kolik ti zůstane v ruce?
+    situace: Držíš celý včerejšek. Jedno okénko je jedna hodina.
+    casti:
+      - { id: spanek, nazev: Spánek, co: "Odtrhni tolik okének, kolik hodin jsi spal.", hodin: 8 }
+      - { id: skola, nazev: Škola a rodina, co: "Odtrhni školu, cestu, úkoly a co bylo potřeba doma.", hodin: 8 }
+      - { id: jiny, nazev: "Někdo, něco", co: "Odtrhni hodiny, o kterých rozhodl někdo nebo něco jiného.", hodin: 2 }
+      - { id: protekla, nazev: Protekla, co: "Odtrhni hodiny, o kterých nevíš, kam se poděly.", hodin: 3 }
+    zustane: Tvoje volba
+    zaver: To, co držíš, jsi rozdal podle sebe. Kterou z odtržených hodin bys chtěl zpátky?
+  - druh: vyklad
+    id: cas-vyklad-marcus
+    nazev: Odejít, nebo zůstat
+    otazka: Co když odejít nejde?
+    body:
+      - text: Dostal volno a nechal se oplakávat.
+        ucitel: Starý správce obilí pracoval ještě po devadesátce. Když mu dali volno, lehl si a dům musel truchlit, dokud mu práci nevrátili.
+      - text: „Odejdi,“ radí Seneca Paulinovi.
+        ucitel: Přesní a pracovití lidé se na úřad najdou. Volno nemá být lenošení, čeká v něm větší práce než všechny dosavadní.
+      - text: Císař odejít nemůže.
+        ucitel: Marcus Aurelius trávil velkou část vlády na taženích u Dunaje. Volno si bral uvnitř práce. Dělal jednu věc a ostatní nechal být.
+  - druh: prsty
+    id: cas-prsty-podruhe
+    nazev: Prsty podruhé
+    otazka: Kolik z toho času bylo opravdu tvých?
+    nula: Nic
+    pet: Všechno
+    predtim: cas-prsty
+    karty:
+      - { id: vcera, text: Včera od konce školy do spaní }
+  - druh: listek
+    id: cas-listek
+    nazev: Než odejdeš
+    otazka: Kdy je tvůj čas tvůj?
+    minut: 3
+    vety:
+      - Hodina je moje, když…
+      - Zítra si vezmu zpátky…
+list:
+  - nazev: Co jsem odtrhl
+    pokyn: Zapiš hodiny. List je tvůj, nikdo ho nevybírá.
+    radku: 4
+    pulky: [Kdo nebo co, Kolik hodin]
+  - nazev: Tři způsoby
+    pokyn: Jak si vzít čas zpátky, když odejít nejde?
+    radku: 3
+nestihas: >-
+  Vynech druhé prsty a z posledního výkladu nech jen císaře. Proužek nezkracuj, kvůli němu hodina je.
+dveHodiny: >-
+  Ve druhé hodině projděte spor Seneky s Marcem Aureliem v šestém kroku cesty.
+bezTechniky: >-
+  Hodina projektor nepotřebuje. Na tabuli nakresli dlouhý pruh a po každém kroku z něj kus smaž.
+hodnoceni: >-
+  Nehodnotí se nic, ani počet hodin. Všímej si, jestli třída rozlišuje, kolik času uběhlo a kdo o něm rozhodl.
+citliva:
+  - Někdo se stará o sourozence nebo o nemocného rodiče a zbude mu jedna hodina, nebo žádná. Proužky proto neukazujte a neporovnávejte.
+  - Čas pro rodinu ani pro kamarády není ztracený. Řekni to dřív, než se začne trhat.
+  - Nedělej z hodiny kázání o telefonech. Hodina s kamarádkou na telefonu může být nejlepší hodina dne.
+otazky:
+  - Je nuda ztracený čas?
+  - Patří ti hodina, kterou ti někdo zaplatil?
+  - Seneca byl velmi bohatý. Může radit někomu, kdo na volno nemá peníze?
+doma:
+  text: Rozděl jeden obyčejný den v přesýpacích hodinách. Kdo chce, zkusí druhý den i sedm hodin z obyčejného týdne.
+  zastaveni: ["b:presypaci-hodiny", "b:cesta34-kdo-ji-vzal"]
