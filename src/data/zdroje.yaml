@@ -96,7 +96,7 @@ prameny:
   - { id: cicero-de-fato, druh: pramen, nazev: "O osudu 42–43", autor: Cicero, dilo: "De fato, lat. a angl. H. Rackham (Logic Museum)", url: "https://www.logicmuseum.com/wiki/Authors/cicero/defato", overeno: 2026-09-30, poznamka: "Chrýsippův válec a káča." }
   - { id: lucretius-iii, druh: pramen, nazev: "O přírodě III, 972–977", autor: Lucretius, dilo: "De rerum natura, angl. W. E. Leonard (MIT Internet Classics Archive)", url: "http://classics.mit.edu/Carus/nature_things.3.iii.html", overeno: 2026-09-30, poznamka: "Příroda nám drží zrcadlo času po naší smrti." }
   - { id: synesius-astrolab, druh: pramen, nazev: "O daru astrolábu 3", autor: Synésios z Kyrény, dilo: "De dono astrolabii (Livius.org)", url: "https://www.livius.org/sources/content/synesius/synesius-on-an-astrolabe/synesius-on-an-astrolabe-3/", overeno: 2026-09-30, poznamka: "Astroláb podle vlastního návrhu s přispěním „mé nejctihodnější učitelky“." }
-  - { id: porfyrios-plotinos, druh: pramen, nazev: "Život Plótínův 1–2", autor: Porfyrios, dilo: "Vita Plotini, angl. K. S. Guthrie (Project Gutenberg 42930)", url: "https://gutenberg.org/cache/epub/42930/pg42930-images.html", overeno: 2026-09-30, poznamka: "Odmítl portrét (Amelios, malíř Kartérios); zemřel v Kampánii na statku přítele Zétha u Minturn." }
+  - { id: porfyrios-plotinos, druh: pramen, nazev: "Život Plótínův 1–14", autor: Porfyrios, dilo: "Vita Plotini, angl. K. S. Guthrie (Project Gutenberg 42930)", url: "https://gutenberg.org/cache/epub/42930/pg42930-images.html", overeno: 2026-09-30, poznamka: "Odmítl portrét (Amelios, malíř Kartérios); zemřel v Kampánii na statku přítele Zétha u Minturn. 24. 12. 2026 (antika-dluh, P6c), kapitoly 1–3 a 9–13 čteny i řecky (R. Volkmann, řecká Wikisource), 1–14 anglicky: Ammónios, tažení proti Persii a Řím (3); být zároveň sám se sebou i s druhými (8); svěřené děti a jejich účty, posluchačky (9). Pozor: Guthrie má v kapitole 3 chybně, že do Říma přišel v padesáti letech; řecky i u MacKenny je to ve čtyřiceti." }
   - { id: vitruvius-vi, druh: pramen, nazev: "O architektuře VI, předmluva 1", autor: Vitruvius, dilo: "De architectura (LacusCurtius, angl. překlad)", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/6*.html", overeno: 2026-09-29, poznamka: "Aristippos ztroskotá u Rhodu a v písku uvidí geometrické obrazce." }
   - { id: gellius-x-12, druh: pramen, nazev: "Attické noci X, 12", autor: Aulus Gellius, dilo: "Noctes Atticae (LacusCurtius, angl. J. C. Rolfe)", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Gellius/10*.html", overeno: 2026-09-29, poznamka: "Archytova dřevěná holubice podle Favorina." }
   # Celek 1 (docs/podklady/celek-1-pravda.md): řecký text a překlady z PerseusDL (canonical-greekLit, TEI se Stephanovým číslováním).
@@ -379,7 +379,7 @@ prameny:
   - { id: dl-ix-67, druh: pramen, nazev: "Životy filozofů IX, 67 (Pyrrhón)", autor: Diogenés Laertios, dilo: "Lives of Eminent Philosophers, angl. R. D. Hicks (LacusCurtius)", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diogenes_Laertius/Lives_of_the_Eminent_Philosophers/9/Pyrrho*.html", overeno: 2026-10-17, poznamka: "IX, 67: Fílón z Athén, Pyrrhónův přítel, říkal, že Pyrrhón měl nejraději Démokrita a potom Homéra. IX, 61–64: Pyrrhón byl nejdřív malíř, pak chodil s Anaxarchem, i k indickým gymnosofistům." }
   - { id: platon-menexenos, druh: pramen, nazev: "Menexenos 235e–236b", autor: Platón, dilo: "Menexenus, angl. B. Jowett (Project Gutenberg 1682)", url: "https://www.gutenberg.org/cache/epub/1682/pg1682.txt", overeno: 2026-10-17, poznamka: "Sókratés říká, že má vynikající učitelku řečnictví, Aspasii, která vychovala mnoho řečníků včetně Perikla, že ho učila a hrozila, že ho uhodí, když zapomínal. Je to ironie a řeč je smyšlená (Jowett: satira na řečníky)." }
   - { id: xenofon-vzpominky, druh: pramen, nazev: "Vzpomínky na Sókrata II, 6, 36 a Hospodář III, 14", autor: Xenofón, dilo: "Memorabilia a Oeconomicus, angl. H. G. Dakyns (Project Gutenberg 1177 a 1173)", url: "https://www.gutenberg.org/cache/epub/1177/pg1177.txt", overeno: 2026-10-17, poznamka: "Vzpomínky II, 6, 36: Sókratés se odvolává na Aspasii a říká, že to má z jejích vlastních úst (o dobrých dohazovačích). Hospodář III, 14: Sókratés radí Kritobúlovi, aby se u Aspasie poučil o vedení domácnosti." }
-  - { id: sokrates-scholastikos-vii-15, druh: pramen, nazev: "Církevní dějiny VII, 15 (Hypatia)", autor: Sókratés Scholastikos, dilo: "Historia ecclesiastica, angl. (Nicene and Post-Nicene Fathers, New Advent)", url: "https://www.newadvent.org/fathers/26017.htm", overeno: 2026-10-17, poznamka: "Hypatia, dcera filozofa Theóna, převzala školu Platónovu a Plótínovu a vykládala zásady filozofie posluchačům, z nichž mnozí přicházeli zdaleka. Jediné starověké svědectví, na kterém stojí vztah k Plótínovi; text z 5. století." }
+  - { id: sokrates-scholastikos-vii-15, druh: pramen, nazev: "Církevní dějiny VII, 15 (Hypatia)", autor: Sókratés Scholastikos, dilo: "Historia ecclesiastica, angl. (Nicene and Post-Nicene Fathers, New Advent)", url: "https://www.newadvent.org/fathers/26017.htm", overeno: 2026-10-17, poznamka: "Hypatia, dcera filozofa Theóna, převzala školu Platónovu a Plótínovu a vykládala zásady filozofie posluchačům, z nichž mnozí přicházeli zdaleka. Jediné starověké svědectví, na kterém stojí vztah k Plótínovi; text z 5. století. 24. 12. 2026 (antika-dluh, P6c) čteno řecky (PG 67): škola se odvozuje od Plótína („Platóna a Plótína“ je až v anglickém překladu); spor biskupa s místodržícím, pomluva, vražda v postní době roku 415, hana na Kyrilla i církev." }
 
   # Celek 9 „Kam mi mizí čas?“ (docs/podklady/celek-9.md, P6 18. 10. 2026; zapsáno v P8 23. 10. 2026).
   - { id: seneca-ep-1, druh: pramen, nazev: "Dopisy Luciliovi 1 a 17", autor: Seneca, dilo: "Epistulae morales, lat. R. M. Gummere (PerseusDL)", url: "https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi1017/phi015/phi1017.phi015.perseus-lat2.xml", overeno: 2026-10-18, poznamka: "Vezmi si sebe zpátky, čas nám berou, kradou a protéká (1, 1); dělat něco jiného (1, 1); obejmi každou hodinu, zatímco se odkládá, život uteče (1, 2); jen čas je náš (1, 3); co ztrácím, proč a jak (1, 4). Bohatství mnohým zabránilo filozofovat, chudoba je volná; k filozofii se dá dojít i bez zásob na cestu (17, 3–8; 17, 9 o odchodu ze života do studentského textu ne)." }
@@ -622,6 +622,16 @@ prameny:
   - { id: cicero-ad-atticum-xii, druh: pramen, nazev: "Listy Attikovi XII, 14, 3", autor: "Cicero", dilo: "Epistulae ad Atticum (The Latin Library)", url: "https://www.thelatinlibrary.com/cicero/att12.shtml", overeno: 2026-12-24, poznamka: "Po smrti dcery četl všechno, co kdo napsal o zmírnění zármutku, a napsal útěchu sám sobě; bolest každou útěchu přemůže; píše celé dny, ne že by to pomáhalo, ale na chvíli ho to pustí." }
   - { id: plutarchos-cicero, druh: pramen, nazev: "Životopisy, Cicero 3–4, 16, 20–23 a 47–49", autor: "Plútarchos", dilo: "Vitae parallelae, řecky a angl. B. Perrin (PerseusDL)", url: "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0007/tlg055/tlg0007.tlg055.perseus-grc2.xml", overeno: 2026-12-24, poznamka: "Učitel Filón (3); Athény a Rhodos, mlčení učitele po řecké řeči (4); Catilina odchází k vojsku (16); v senátu návrh vazby a návrh smrti, Cicero mluvil kus pro jeden a kus pro druhý (21); poprava spiklenců a návrat domů mezi jásajícími lidmi (22); přísaha, že zachránil vlast (23); smrt (47–48); Augustus a vnuk s Ciceronovou knihou (49)." }
   - { id: lactantius-inst-v, druh: pramen, nazev: "Božské instituce V, 14, 16 a 17", autor: "Lactantius", dilo: "Divinae institutiones, lat. S. Brandt (CSEL 19)", url: "https://archive.org/details/CorpusScriptorumEcclesiasticorumLatinorum19", overeno: 2026-12-24, poznamka: "Karneadés v Římě mluvil jeden den pro spravedlnost, druhý proti ní (14, 3–5); trosečník a deska (16, 9–11, s. 451); Karneadés prý spravedlivého za hlupáka nepovažoval (17, 9); Lactantiova odpověď: neubližuje, protože ubližovat je zlo (17, 29)." }
+  # Dluh antiky, třetí třetina: Plótínos, Hypatia (docs/podklady/antika-dluh-3.md)
+  - { id: plotinos-enneady-i-6, druh: pramen, nazev: "Enneady I, 6, 3–9 (O kráse)", autor: "Plótínos", dilo: "Enneades, řecky R. Volkmann (Teubner 1883–1884, First1KGreek)", url: "https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/tlg2000/tlg001/tlg2000.tlg001.1st1K-grc1.xml", overeno: 2026-12-24, poznamka: "Ošklivost duše je nános: nestřídmost, nespravedlnost, strach ze zbabělosti, závist z malosti; zlato plné hlíny (5). Sochař: uber, narovnej, rozjasni, nepřestávej tesat (9)." }
+  - { id: plotinos-enneady-i-4, druh: pramen, nazev: "Enneady I, 4, 10 (O štěstí)", autor: "Plótínos", dilo: "Enneades, řecky R. Volkmann (Teubner 1883–1884, First1KGreek)", url: "https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/tlg2000/tlg001/tlg2000.tlg001.1st1K-grc1.xml", overeno: 2026-12-24, poznamka: "Čtenář si nemusí uvědomovat, že čte, ani statečný, že je statečný; sledování činnost oslabuje." }
+  - { id: plotinos-enneady-v-1, druh: pramen, nazev: "Enneady V, 1, 6", autor: "Plótínos", dilo: "Enneades, řecky R. Volkmann (Teubner 1883–1884, First1KGreek)", url: "https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/tlg2000/tlg001/tlg2000.tlg001.1st1K-grc1.xml", overeno: 2026-12-24, poznamka: "Z Jednoho vychází všechno jako světlo kolem slunce, které zůstává, čím je; oheň dává teplo, sníh chlad, vonné věci vůni. Jedno přitom nic nechce ani se nehýbe. Nejdřív mysl, z ní duše." }
+  - { id: plotinos-enneady-vi-9, druh: pramen, nazev: "Enneady VI, 9, 8–9", autor: "Plótínos", dilo: "Enneades, řecky R. Volkmann (Teubner 1883–1884, First1KGreek)", url: "https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/tlg2000/tlg001/tlg2000.tlg001.1st1K-grc1.xml", overeno: 2026-12-24, poznamka: "Sbor a sbormistr: jsme kolem Jednoho pořád, ale nedíváme se na ně vždycky (8). Počátek zůstává celý a nezmenšuje se (9)." }
+  - { id: synesios-listy, druh: pramen, nazev: "Listy 10, 15, 16, 33, 81, 105, 124, 137 a 154", autor: "Synésios z Kyrény", dilo: "Epistulae, řecky R. Hercher (výbor Univerzity v Patrasu), angl. A. Fitzgerald (Livius.org)", url: "https://www.livius.org/sources/content/synesius/synesius-letter-016/", overeno: 2026-12-24, poznamka: "Matko, sestro, učitelko; psáno z postele po smrti dětí, pozdravuje další žáky (16). Prosba za dva mladé příbuzné a její moc (81). Před přijetím biskupství píše, s čím z lidové víry nesouhlasí (105). Cizí mladíci se u ní spřátelili (137). Posílá novou knihu, ať rozhodne (154). Řecky čteny listy 10, 16, 81, 124 a 137, ostatní anglicky." }
+  - { id: filoponos-astrolab, druh: pramen, nazev: "O užívání astrolábu, části 1, 2 a 8", autor: "Jan Filoponos", dilo: "De usu astrolabii, angl. H. W. Greene (1932, tertullian.org)", url: "https://www.tertullian.org/fathers/john_philoponus_astrolabe_02_text.htm", overeno: 2026-12-24, poznamka: "Jak se v Alexandrii asi sto let po Hypatii měřila výška hvězdy: nechat viset, zaměřit oběma dírkami, odečíst stupeň; z výšky hodina v noci. Hypatii ani Synésiovi se nepřipisuje." }
+  - { id: suda-hypatia, druh: pramen, nazev: "Hypatia (υ 166)", autor: "Suda", dilo: "lexikon z 10. století, řecky a angl. (Suda On Line)", url: "https://www.cs.uky.edu/~raphael/sol/sol-entries/upsilon/166", overeno: 2026-12-24, poznamka: "Komentáře k matematikům (nedochovaly se); plášť filozofů a výklad Platóna i Aristotela podle Damaskia. Že byla ženou Isidóra, je omyl." }
+  - { id: acerbi-hypatia, druh: encyklopedie, nazev: "Hypatia", autor: "Fabio Acerbi", dilo: "Complete Dictionary of Scientific Biography (encyclopedia.com)", url: "https://www.encyclopedia.com/people/philosophy-and-religion/philosophy-biographies/hypatia", overeno: 2026-12-24, poznamka: "V čele alexandrijské novoplatonské školy podle Acerbiho nikdy nebyla. Theónův nadpis k 3. knize výkladu Almagestu: text přečetla jeho dcera, filozofka Hypatia." }
+  - { id: bmcr-watts-hypatia, druh: data, nazev: "Recenze: E. J. Watts, Hypatia (2017)", autor: "Aistė Čelkytė", dilo: "Bryn Mawr Classical Review 2017.10.07", url: "https://bmcr.brynmawr.edu/2017/2017.10.07/", overeno: 2026-12-24, poznamka: "Podle Wattse byla většina jejích žáků křesťané a dav ji nejspíš zabít neplánoval. Kniha sama neotevřena." }
 
 citaty:
   - id: obrana-38a
@@ -6711,6 +6721,106 @@ citaty:
       druh: vlastni
       podle: "latinský text (S. Brandt, CSEL 19, s. 451); Lactantius to podává jako Karneadovu otázku"
     zdroj: lactantius-inst-v
+  # Dluh antiky, třetí třetina (docs/podklady/antika-dluh-3.md). Hypatiina slova se nedochovala: citáty u ní jsou o ní nebo jí.
+  - id: porfyrios-plotinos-1
+    osoba: plotinos
+    autor: Porfyrios
+    dilo: Život Plótínův
+    misto: "1"
+    cesky: "Nestačí nosit obraz, do kterého nás oblékla příroda?"
+    original: "οὐ γὰρ ἀρκεῖ φέρειν, ὃ ἡ φύσις εἴδωλον ἡμῖν περιτέθεικεν;"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (R. Volkmann) a anglické překlady K. S. Guthrieho a S. MacKenny; Porfyrios cituje Plótína"
+    zdroj: porfyrios-plotinos
+  - id: enn-i-6-9-socha
+    osoba: plotinos
+    autor: Plótínos
+    dilo: Enneady
+    misto: "I, 6, 9"
+    cesky: "Vrať se k sobě a dívej se. A když se ještě krásný nevidíš, dělej to co sochař: něco ubere, něco oškrábe, tady uhladí, tam očistí, až se na soše ukáže krásná tvář. I ty uber, co přebývá, a narovnej, co je křivé."
+    original: "ἄναγε ἐπὶ σαυτὸν καὶ ἰδέ· κἂν μήπω σαυτὸν ἴδῃς καλόν, οἷα ποιητὴς ἀγάλματος, ὃ δεῖ καλὸν γενέσθαι, τὸ μὲν ἀφαιρεῖ, τὸ δὲ ἀπέξεσε, τὸ δὲ λεῖον, τὸ δὲ καθαρὸν ἐποίησεν, ἕως ἔδειξε καλὸν ἐπὶ τῷ ἀγάλματι πρόσωπον, οὕτω καὶ σὺ ἀφαίρει ὅσα περιττὰ καὶ ἀπεύθυνε ὅσα σκολιά"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (R. Volkmann, First1KGreek)"
+    zdroj: plotinos-enneady-i-6
+  - id: enn-i-6-5-zlato
+    osoba: plotinos
+    autor: Plótínos
+    dilo: Enneady
+    misto: "I, 6, 5"
+    cesky: "Jako když je zlato plné hlíny. Kdo ji odstraní, tomu zůstane zlato, a to je krásné."
+    original: "ὥσπερ χρυσῷ ἀναπεπλῆσθαι τοῦ γεώδους, ὃ εἴ τις ἀφέλοι, καταλέλειπται χρυσὸς καὶ ἔστι καλός"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (R. Volkmann, First1KGreek); Plótínos mluví o duši, konec věty zkrácen"
+    zdroj: plotinos-enneady-i-6
+  - id: enn-vi-9-8-sbor
+    osoba: plotinos
+    autor: Plótínos
+    dilo: Enneady
+    misto: "VI, 9, 8"
+    cesky: "Jako sbor, který zpívá kolem sbormistra, ale někdy se otočí ven. Když se obrátí zpátky k němu, zpívá krásně."
+    original: "οἷον χορὸς ἐξᾴδων καίπερ ἔχων περὶ τὸν κορυφαῖον τραπείη ἂν εἰς τὸ ἔξω τῆς θέας, ὅταν δὲ ἐπιστρέψῃ, ᾅδει τε καλῶς"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (R. Volkmann, First1KGreek); „sbormistr“ je dnešní slovo pro vedoucího sboru"
+    zdroj: plotinos-enneady-vi-9
+  - id: enn-i-4-10-cteni
+    osoba: plotinos
+    autor: Plótínos
+    dilo: Enneady
+    misto: "I, 4, 10"
+    cesky: "Kdo čte, nemusí si uvědomovat, že čte, a nejmíň tehdy, když čte naplno."
+    original: "οὐ γὰρ τὸν ἀναγινώσκοντα ἀνάγκη παρακολουθεῖν ὅτι ἀναγινώσκει καὶ τότε μάλιστα, ὅτε μετὰ τοῦ συντόνου ἀναγινώσκει"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (R. Volkmann, First1KGreek)"
+    zdroj: plotinos-enneady-i-4
+  - id: sokrates-vii-15-chteli
+    bezOsoby: true
+    autor: Sókratés Scholastikos
+    dilo: Církevní dějiny
+    misto: "VII, 15"
+    cesky: "Vykládala filozofii každému, kdo chtěl. Proto k ní odevšad přicházeli ti, kdo se jí chtěli věnovat."
+    original: "πάντα τὰ φιλόσοφα μαθήματα τοῖς βουλομένοις ἐκτίθεσθαι· διὸ καὶ οἱ πανταχόθεν φιλοσοφεῖν βουλόμενοι κατέτρεχον παρ’ αὐτήν"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (PG 67); slova o Hypatii, ne její"
+    zdroj: sokrates-scholastikos-vii-15
+  - id: sokrates-vii-15-cizi
+    bezOsoby: true
+    autor: Sókratés Scholastikos
+    dilo: Církevní dějiny
+    misto: "VII, 15"
+    cesky: "Lidem, kdo smýšlejí po Kristu, jsou vraždy a boje úplně cizí."
+    original: "ἀλλότριον γὰρ παντελῶς τῶν φρονούντων τὰ Χριστοῦ φόνοι καὶ μάχαι καὶ τὰ τούτοις παραπλήσια"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (PG 67); konec věty zkrácen, slova o vraždě Hypatie"
+    zdroj: sokrates-scholastikos-vii-15
+  - id: synesios-16-ucitelko
+    bezOsoby: true
+    autor: Synésios
+    dilo: Listy
+    misto: "16"
+    cesky: "Matko, sestro, učitelko."
+    original: "μῆτερ καὶ ἀδελφὴ καὶ διδάσκαλε"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (R. Hercher); Synésios píše Hypatii, konec oslovení zkrácen"
+    zdroj: synesios-listy
+  - id: synesios-81-moc
+    bezOsoby: true
+    autor: Synésios
+    dilo: Listy
+    misto: "81"
+    cesky: "Ty máš vždycky moc. Kéž ji máš i dál a používáš ji co nejlíp."
+    original: "σὺ μὲν οὖν ἀεὶ καὶ δύνῃ καὶ δύναιο κάλλιστα χρωμένη τῷ δύνασθαι"
+    preklad:
+      druh: vlastni
+      podle: "řecký text (R. Hercher); Synésios píše Hypatii"
+    zdroj: synesios-listy
 
 obrazky:
   # Medailonky středověku, krok D (22. 12. 2026): autor schválil právě tenhle jeden obrázek (Co rozhodnout, bod 2). Licence

@@ -23,8 +23,12 @@ if (!o) throw new Error(`Blok „${id}“: osoba „${blok.osoba}“ není v lid
 const misto = mistaPodleId.get(blok.misto);
 if (!misto) throw new Error(`Blok „${id}“: místo „${blok.misto}“ není v mista.yaml.`);
 const pobyt = pobytOsoby(o, blok.misto, blok.role);
-if (!pobyt) throw new Error(`Blok „${id}“: „${o.id}“ nemá v lide.yaml pobyt na místě „${blok.misto}“${blok.role ? ` s rolí ${blok.role}` : ''}.`);
-const vyrez = vyrezMiniMapy([...mistaMiniMapy([o]).values()]);
+if (!pobyt && !blok.veta) throw new Error(`Blok „${id}“: „${o.id}“ nemá v lide.yaml pobyt na místě „${blok.misto}“${blok.role ? ` s rolí ${blok.role}` : ''}.`);
+if (pobyt && blok.veta) throw new Error(`Blok „${id}“: „${o.id}“ má na místě „${blok.misto}“ pobyt, větu skládají data (pole veta smaž).`);
+// Místo, kde osoba nebyla (odkud k ní jezdili), rozšíří výřez její mapy.
+const mistaVyrezu = [...mistaMiniMapy([o]).values()];
+if (!pobyt) mistaVyrezu.push({ nazev: misto.nazev, souradnice: misto.souradnice as [number, number], radky: [] });
+const vyrez = vyrezMiniMapy(mistaVyrezu);
 const p = podklad(vyrez);
 const klic = klicVyrezu(vyrez);
 const voda = vodstvoVyrezu(vyrez);
@@ -49,7 +53,7 @@ const proOstrov = {
   meritko: p.meritko,
   misto: { nazev: misto.nazev, xy },
   // Věta z dat o tom, co ho tam přivedlo: „Na Korsice žil Seneca ve vyhnanství v letech 41–49 n. l.“
-  veta: vetaPobytu(o, pobyt, blok.kde),
+  veta: pobyt ? vetaPobytu(o, pobyt, blok.kde) : blok.veta!,
   vysvetleni: blok.vysvetleni,
 };
 ---

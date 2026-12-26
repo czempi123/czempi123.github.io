@@ -1,0 +1,22 @@
+# Volba · profil Hypatie, kapitola Společná třída (antika-dluh, P7c). Situace je naše. Co udělal Synésios, stojí v textu
+# hned za blokem (v lide.yaml není, proto tu chybí coUdelal). Víra se nejmenuje a žádná odpověď ji nehodnotí.
+druh: volba
+obdobi: 2
+scena: >-
+  Představ si, že se s Klárou celý rok učíte na biologii a jde vám to spolu skvěle. Pak zjistíš, že v jedné věci, na
+  které ti opravdu záleží, věří pravému opaku než ty.
+otazka: Co uděláš?
+moznosti:
+  - text: Učíme se dál a já o tom mlčím.
+    tah: nechat spor stranou
+    zpetna: "Biologii to nevadí a máte klid. Klára ale neví, že kolem něčeho chodíš po špičkách. Jak dlouho se to dá vydržet?"
+  - text: Řeknu jí, že to vidím jinak, a učíme se dál.
+    tah: říct to a zůstat
+    zpetna: "Klára ví, na čem je, a nic nepředstíráš. Co když bude chtít slyšet proč a tobě dojdou důvody?"
+  - text: Zeptám se jí, jak na to přišla.
+    tah: zeptat se
+    zpetna: "Dozvíš se něco, co sis neuměl představit. Klára se ale může zeptat na totéž tebe. Co jí řekneš?"
+  - text: Najdu si na učení někoho jiného.
+    tah: odejít
+    zpetna: "Hádka nebude. Když její přesvědčení někomu ubližuje, je odchod na místě. Když ne, o co přijdete oba?"
+zdroje: [synesios-listy]

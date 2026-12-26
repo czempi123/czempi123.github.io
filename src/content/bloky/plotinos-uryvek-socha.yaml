@@ -1,0 +1,43 @@
+# Úryvek s otázkou · profil Plótína, kapitola Dláto (antika-dluh, P7c). Enneady I, 6, 9, celé znění i s koncem věty,
+# který citát enn-i-6-9-socha vynechává. Čteno řecky (Volkmann, First1KGreek). Odpovídají věty, které kresba Socha
+# neukazuje: narovnat křivé a rozjasnit tmavé. Rozpis podkladů: docs/podklady/antika-dluh-3.md › Socha.
+druh: uryvek
+obdobi: 2
+uvod: Píše Plótínos v pojednání o kráse. Právě se zeptal, jak by se dalo uvidět, že je něčí duše krásná.
+dilo: Plótínos, Enneady I, 6, 9
+otazka: Sochař z kamene ubírá. Ve kterých větách má člověk udělat ještě něco jiného?
+vety:
+  - text: Vrať se k sobě a dívej se.
+    misto: I, 6, 9
+    original: ἄναγε ἐπὶ σαυτὸν καὶ ἰδέ
+    zpetna: Tady práce ještě nezačala. Plótínos jen říká, kam se podívat. Co má přijít potom?
+  - text: A když se ještě krásný nevidíš, dělej to co sochař, když má socha být krásná.
+    misto: I, 6, 9
+    original: κἂν μήπω σαυτὸν ἴδῃς καλόν, οἷα ποιητὴς ἀγάλματος, ὃ δεῖ καλὸν γενέσθαι
+    zpetna: Tohle je teprve přirovnání. Slovo „ještě“ ale něco prozrazuje. Co by se změnilo, kdyby tam nebylo?
+  - text: Něco ubere, něco oškrábe, tady uhladí, tam očistí, až se na soše ukáže krásná tvář.
+    misto: I, 6, 9
+    original: τὸ μὲν ἀφαιρεῖ, τὸ δὲ ἀπέξεσε, τὸ δὲ λεῖον, τὸ δὲ καθαρὸν ἐποίησεν, ἕως ἔδειξε καλὸν ἐπὶ τῷ ἀγάλματι πρόσωπον
+    zpetna: Tohle dělá sochař s kamenem a pokaždé něco zmizí. Kde začne Plótínos mluvit o tobě?
+  - text: I ty uber, co přebývá, a narovnej, co je křivé.
+    misto: I, 6, 9
+    odpovida: true
+    original: οὕτω καὶ σὺ ἀφαίρει ὅσα περιττὰ καὶ ἀπεύθυνε ὅσα σκολιά
+    zpetna: "Ano. Ubírat umí i dláto, ale narovnat křivé znamená, že ta věc zůstane, jen jinak. Co na sobě bys spíš narovnal než odsekl?"
+  - text: Co je tmavé, čisti, až bude zářit.
+    misto: I, 6, 9
+    odpovida: true
+    original: ὅσα σκοτεινὰ καθαίρων ἐργάζου εἶναι λαμπρά
+    zpetna: "Ano. Tmavé se tu nevyhazuje, má se rozjasnit. Jak dlouho podle Plótína taková práce trvá?"
+  - text: A nepřestávej tesat svou sochu, dokud ti nezazáří božský lesk ctnosti.
+    misto: I, 6, 9
+    original: καὶ μὴ παύσῃ τεκταίνων τὸ σὸν ἄγαλμα, ἕως ἂν ἐκλάμψῃ σοι τῆς ἀρετῆς ἡ θεοειδὴς ἀγλαία
+    zpetna: Tady je cíl celé práce. Není to hezčí vzhled ani potlesk, ale ctnost. Kde řekl, čím se k ní dojde?
+duvody:
+  - Něco se nevyhodí, jen se to změní.
+  - Mluví o mně, ne o kameni.
+coPlyne: >-
+  Ubrat nestačí. Něco z toho, co na sobě máš, chce Plótínos narovnat nebo rozjasnit, a tedy nechat. Poznat, co patří
+  kam, za tebe sochař neudělá.
+preklad: Vlastní převod z řečtiny (R. Volkmann, 1883–1884).
+zdroje: [plotinos-enneady-i-6]
