@@ -874,12 +874,12 @@
     - { misto: alexandrie, role: studium, od: 232, do: 243, priblizne: true, zdroj: sep-plotinus }
     - { misto: rim, role: pusobeni, od: 244, do: 269, zdroj: sep-plotinus }
     - { misto: minturnae, role: smrt, rok: 270, zdroj: porfyrios-plotinos }
-  kdo: Filozof z Egypta, který přes pětadvacet let učil v Římě.
+  kdo: Filozof, který přišel z Egypta a přes pětadvacet let učil v Římě.
   proc: Učil, že všechno vychází z jediného zdroje, Jednoho, a duše se k němu může vrátit.
   atribut:
     ikona: frame
     nazev: prázdný rám
-    proc: "Odmítl se nechat portrétovat: nestačí prý, že musí nosit obraz, do kterého ho uzavřela příroda?"
+    proc: "Nechtěl se dát namalovat. Portrét je podle něj jen obraz obrazu."
     zdroj: porfyrios-plotinos
   zdroje: [sep-plotinus, porfyrios-plotinos, plotinos-enneady-i-6, plotinos-enneady-i-4, plotinos-enneady-v-1, plotinos-enneady-vi-9]
 

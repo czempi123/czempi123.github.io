@@ -190,8 +190,10 @@ for (const sirka of [390, 1440]) {
       await expect(page.locator('main')).toContainText('Její vlastní slova se nedochovala');
       const kde = await blok(page, 'hypatia-odkud-jezdili');
       await expect(kde).not.toContainText('Kyrén');
+      await expect(kde).toContainText('Šipkami posuneš kříž');
       await stiskni(kde.locator('.slepa'));
       await expect(kde).toContainText('Synésios přijel z Kyrény');
+      await expect(kde).not.toContainText('Šipkami posuneš kříž');
       await expect(kde).not.toContainText('Hypatia v');
 
       const volba = await blok(page, 'hypatia-spoluzacka');

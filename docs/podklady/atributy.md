@@ -20,7 +20,7 @@ Každý návrh je jedna věc z příběhu, kterou lze nakreslit jednou čarou a 
 | Plútarchos (doplněno 9. 10. 2026 na pokyn autora) | trojnožka | Byl knězem v Delfách, kde věštkyně věštila z trojnožky. | SEP Plutarch (kněz Apollónův v Delfách); Diodóros XVI, 26, 4–5 (trojnožka) | tripod |
 | Cicero | řečnická tribuna | Proslul jako řečník a politik; filozofii psal, když ho násilím vyřadili z politiky. | IEP Cicero | podium |
 | Hypatia | astroláb | Učila astronomii a matematiku; její žák Synésios s její pomocí navrhl astroláb. | BEA Hypatia; Synésios, O daru astrolábu 3 | astrolabe |
-| Plótínos | prázdný rám | Odmítl se nechat portrétovat: nestačí prý, že musí nosit obraz, do kterého ho uzavřela příroda? | Porfyrios, Život Plótínův 1 | frame |
+| Plótínos | prázdný rám | Nechtěl se dát namalovat. Portrét je podle něj jen obraz obrazu. | Porfyrios, Život Plótínův 1 | frame |
 
 ## Poznámky
 
