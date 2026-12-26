@@ -79,3 +79,6 @@ Zdroje: **A** = `docs/revize/audit-2026-11-12.md`, **R** = `docs/revize/recenze-
 | Dva životy (celý atlas) | přesný rozdíl z přibližných let | „Dělí je asi 183 let“ vypadá jako doložený údaj; když je některý rok přibližný, zaokrouhlit na desítky („asi 180 let“). | medailonky-stredovek, R |
 | otázka 6, Co je skutečné? | chybí hlas Plótína | Plótínův profil na ni posílá, ale nic o něm tam není; přidat hlas s citátem a odkazem jako Pyrrhónovi na otázce 7. | antika-dluh, R3 |
 | pojem atom | opakuje profil | Příklad s krájením chleba a jablka je skoro stejný jako začátek kapitoly Písmena u Démokrita; cesta Proč se bát smrti? ho ale potřebuje. | antika-dluh, R1 |
+| Buddhismus, Hinduismus | chybí dnešek zevnitř | Stránky vyprávějí hlavně staré texty; přidat po odstavci o tom, jak tradice žije dnes, ať se v ní věřící student pozná. Napřed podklady. | jinde-asie, R |
+| stáj Konfucia | vypráví se třikrát | Hořící stáj stojí v okně období 1, na začátku Čínské tradice i v medailonku; v okně nechat jen „Konfucius se po požáru zeptal nejdřív na lidi“. | jinde-asie, R |
+| medailonek Buddha | srovnává s Aspasií | Dva životy vybírají podle středu života; Buddhovi dát ručně Sókrata (`druhy="sokrates"`). | jinde-asie, R |

@@ -10,3 +10,5 @@ Jak shrnutí pramene, dialogu nebo studie a spojovací věta drží to, co prame
 - Prosba o pomoc není předání rozhodnutí: rodiče, kteří Kratéta prosili, ať jí to rozmluví, mu rozhodnutí „nesvěřili“. Spojovací věta, která to tvrdí, dělá z rodičů ty, kdo rozhodují přes hlavu dítěte.
 - Výtka proti předvádění („kdo dělá opak toho, co se čeká, řídí se pořád tím, co se čeká“) zasáhne i toho, kdo se od rodiny liší tím, kým je: zužuj ji na to, kvůli čemu výtka padla („jen proto, aby se vymezil“).
 - Spojovací věta k námitce nesmí filozofovi upřít to, co opravdu chtěl: Epiktétos klid chtěl a odmítal jen necitelnost sochy, „chtěl něco jiného“ z námitky dělá slovní hříčku (stoicky-tyden, R).
+- Obraz z pramene patří k otázce, na kterou v prameni odpovídá: svíčka zapálená od svíčky mluví o zrození, ne o tom, jestli jsi tentýž člověk jako včera (jinde-asie, R).
+- „O tisíc let později“ počítej od člověka, kterého text jmenoval naposledy, ne od začátku stránky (jinde-asie, R).

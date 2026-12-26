@@ -1,6 +1,6 @@
 # Podklady: okno do Asie
 
-Ověřeno 24. 12. 2026 v kroku P6N větve `jinde-asie`. Stránky: buddhismus, čínská tradice, hinduismus; lidé: Konfucius, Buddha, Čuang-c’, Lao-c’, Šankara; oddíl Mezitím jinde na stránkách období 1 až 3. Plán: `docs/plany/jinde-asie.md`.
+Ověřeno 24. 12. 2026 v kroku P6N větve `jinde-asie`. Stránky: buddhismus, čínská tradice, hinduismus; lidé: Konfucius, Buddha, Čuang-c’, Lao-c’, Šankara; oddíl Mezitím jinde na stránkách období 1 až 3. Plán: `docs/archiv/plany/jinde-asie.md`.
 
 ## Co jsem četl sám a co ne
 

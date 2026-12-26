@@ -165,3 +165,7 @@ Co se v textu pro studenty nepovedlo: shrnutí pramenů a formulace, stavba celk
   → `skills/atlas-osobnost/references/pribeh.md`
 - Výzva, která sbírá věty o sobě, vynechá ty, kterými se student jen shazuje (antika-dluh, R3).
   → `skills/atlas-osobnost/references/velke-myslenky.md`
+- Karma ani rada promluvit nesmí vyznít jako výčitka tomu, komu se ubližuje; vedle stojí, že chyba není v něm a komu to říct (jinde-asie, R).
+  → `skills/atlas-cesta/references/citlive-tema.md`
+- Obraz z pramene patří k otázce, na kterou v prameni odpovídá, a „o tisíc let později“ se počítá od posledního jmenovaného člověka (jinde-asie, R).
+  → `skills/atlas-psani/references/prameny.md`

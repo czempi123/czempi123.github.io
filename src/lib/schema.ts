@@ -90,7 +90,7 @@ export const Osoba = z
     /**
      * Koho z okna Mezitím jinde má student opravdu znát: v okně a na stránce tradice dostane velkou kartu, ostatní
      * menší (src/components/osobnost/LideOkna.astro). Není to `hlavni`: ta patří období, má strop sedm lidí a nesmí být
-     * medailonek. Výběr schvaluje autor (docs/plany/jinde-asie.md); hlídá ho tests/data/okno-jinde.test.ts.
+     * medailonek. Výběr schvaluje autor (docs/archiv/plany/jinde-asie.md); hlídá ho tests/data/okno-jinde.test.ts.
      */
     okno: z.literal('hlavni').optional(),
     /**
