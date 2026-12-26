@@ -48,7 +48,7 @@ Autor to 24. 12. 2026 potvrdil. Příznak `hlavni` se pro ně použít nedá: te
 | --- | --- | --- | --- | --- |
 | **Buddhismus** (období 1) | Princ se třemi paláci si uvědomí, že taky zestárne | Dva šípy; Čtyři pravdy jako u lékaře; Kdo je Nágaséna?; Král, který litoval; Kudy se to šířilo | kresba **Rozeber vůz** (nová) a Roztřiď „první, nebo druhý šíp?“ | Bolest a to, co k ní přidám, jsou dvě věci. |
 | **Čínská tradice** (období 1 a 2) | Hoří stáj a Mistr se ptá na lidi | Co je ohled; Otec a ovce; Starý mistr a prázdno v nádobě; Motýl; Radost ryb | **Spor** Konfucius × Euthyfrón se **Změň jednu věc**, Dialog na mostě (hotový blok) | Věrnost a poctivost se můžou srazit a musíš vědět, kde je hranice. |
-| **Hinduismus** (období 3) | Sůl ve vodě | Védy a otázka, na kterou nezná odpověď ani bůh; Karma je čin; Já a svět; Kasty; Hinduismus dnes | Odkryj: pokus se solí po krocích, dá se udělat doma | Že něco nevidíš, neznamená, že to tam není. |
+| **Hinduismus** (období 3) | Sůl ve vodě | Védy a otázka, na kterou možná nezná odpověď ani bůh; Karma je čin; Já a svět; Kasty; Hinduismus dnes | Odkryj: pokus se solí po krocích, dá se udělat doma | Že něco nevidíš, neznamená, že to tam není. |
 
 **Vedle toho:** hlas Buddhy na otázce 5 (Kdo vlastně jsem?), jen když bude v datech; medailonky Konfucia, Šankary a schválených lidí; odkaz z cesty 2 (Théseova loď) na Rozeber vůz.
 
@@ -64,9 +64,9 @@ Každá třetina se dá schválit a sloučit sama.
 | K1 | Vložená mapka, oddíl Mezitím jinde, příznak `okno`, kresba Rozeber vůz (zatím v dílně) | Opus 5.5 · high se skillem `atlas-komponenta` | hotovo 24. 12. 2026 |
 | T1 | Buddhismus, okno období 1 a 2, data, hlas na otázce 5, revize | Opus 5.5 · high se skilly `atlas-psani`, `atlas-data`, `atlas-cesta` | hotovo 24. 12. 2026 |
 | T2 | Čínská tradice, medailonky Konfucia, Čuang-c’a a Lao-c’, revize | Opus 5.6 · high, v Claude Code | hotovo 24. 12. 2026 |
-| T3 | Hinduismus, medailonky Šankary a Buddhy, okno období 3, revize | Opus 5.6 · high, v Claude Code | **na řadě** |
-| R | Revize celé větve očima věřícího i nevěřícího, celé `npm test` | Opus 5.5 · high se skillem `atlas-revize` | čeká |
-| Uzavření | Architektura, plány, archiv, poučení do skillů; sloučení jen po souhlasu | Opus 5.5 · medium | čeká |
+| T3 | Hinduismus, medailonky Šankary a Buddhy, okno období 3, revize | Opus 5.6 · high, v Claude Code | hotovo 24. 12. 2026 |
+| R | Revize celé větve očima věřícího i nevěřícího, celé `npm test` | Opus 5.6 · high se skilly `atlas-revize` a `atlas-psani` | hotovo 26. 12. 2026, čeká na schválení autorem |
+| Uzavření | Architektura, plány, archiv, poučení do skillů; sloučení jen po souhlasu | Opus 5.6 · medium | **na řadě** (Zadání Uzavření) |
 
 **Proč v tomhle pořadí.** Mapka a kresba jdou před texty, aby se psalo kolem hotové věci. Buddhismus je první, protože má nejsilnější příběhy a nejvíc vazeb na hotový atlas (Sókratés, stoikové, Théseova loď). Hinduismus je poslední, protože patří ke středověku a má nejcitlivější místa.
 
@@ -279,4 +279,42 @@ Udělej:
 7. Do plánu dopiš Po R: co je opravené, co čeká na autora, a zadání sloučení do main (pořadí, konflikty, referenční snímky pro Linux).
 
 Hranice: atlas o pravdivosti náboženství nerozhoduje. Citáty jen z podkladů. Obrázky nestahuj, filmy ne. Commit česky do větve, do main nic neslučuj ani neposílej na GitHub. Rozhodnutí pokládej jako kartičky.
+```
+
+## Po R
+
+Hotovo 26. 12. 2026. Záznam s deseti nálezy: `docs/revize/jinde-asie-2026-12-26.md`. Verdikt: připraveno ke schválení.
+
+**Opravené.** Nadpis o Rgvédu a věta u soli už nerozhodují za studenta. Karma nemluví za všechny hinduisty a svíčka stojí u zrození, kam v prameni patří. U ran v Čínské tradici zmizela výčitka tomu, kdo mlčí. Osm oddílů nekončí otázkou. Tradované setkání má nadpis „Vypráví se, že se potkali“ (Lao-c’, Konfucius, Parmenidés).
+
+**Ověření (26. 12.).** `astro check` bez chyb, vitest 2 290 z 2 290. V prohlížeči prošlo z 1 379 testů napoprvé 1 366. Ze třinácti zbylých čtyři čekaly staré znění věty o voze (test opravený) a sedm nestihlo časový limit nebo čekání na prvek; těch jedenáct napodruhé prošlo. Dva testy Minuty ve vzduchu (`minuta.spec.ts:45` a `:106`) jsou pod zátěží nestálé: samostatně prošly každý jednou ze tří pokusů, jinak jim utekla asi sekunda skutečného času. Větev Minutu nemění. Při Uzavření je pusť na klidném počítači. Přístupnost (axe) na jedenácti stránkách v obou šířkách a režimech bez nálezu.
+
+**Čeká na autora:**
+
+1. Kartička: nechat na stránce Hinduismus větu, že zrození mezi opovrhované vysvětluje sama upanišada? Teď tam je. Když autor řekne ne, vypadnou v oddílu Kdo se smí učit tři věty od „Stejná upanišada“ po „zaslouží.“.
+2. Autor ještě nečetl texty stránek, oken ani medailonků (T1 až T3).
+3. Návrh: jeden odstavec o živém buddhismu a jeden o živém hinduismu (nález 9). Napřed podklady, může počkat po sloučení.
+
+## Zadání Uzavření
+
+Model a úsilí: Opus 5.6 · medium, v Claude Code (nové vlákno projektu).
+
+```text
+Uzavři větev jinde-asie a po mém souhlasu ji sluč do main.
+
+Kde: worktree /Users/vojtechczempka/Atlas/.claude/worktrees/jinde-asie. Git a npm přes Desktop Commander. Jiné worktree neměň, git worktree prune nespouštěj.
+
+Čti jen: CLAUDE.md, docs/plany/jinde-asie.md (Hranice, Po R), docs/revize/jinde-asie-2026-12-26.md.
+
+Udělej:
+1. Zjisti, jestli jsem texty schválil a jak jsem odpověděl na kartičku o kastách. Bez schválení neslučuj a polož to jako kartičku.
+2. Převezmi main do větve. Jestli se chystá sloučit i antika-dluh, jde první ta větev, která je schválená dřív; druhá pak převezme main. Čekej konflikty v docs/rozhodnuti.md a src/content.config.ts (nech obě strany), dál v lide.yaml, vztahy.yaml, zdroje.yaml, src/lib/kresby.ts, v dílně bloků a v počtech v testech (hlasy na otázkách 5 a 8, medailonky, místa).
+3. Po medailoncích pusť npx tsx scripts/herna-k4-vypis.ts: hry u jiných lidí se mohly posunout.
+4. Celé npm test po částech s vlastním PW_PORT a vitest s --testTimeout=60000.
+5. Referenční snímky pro Linux: pošli větev snimky-linux-jinde-asie, převezmi commit bota a snímky si prohlédni. Hlídej hlavně obdobi-1440-den a hra-serad-1440-noc, protože okno je na stránce období 1. Když se nezměnil žádný, větev jen smaž.
+6. Architektura, docs/plany/stredovek.md (řádek jinde-asie) a docs/plan-vetve.md: stav hotovo. Zadání kroků přesuň do docs/archiv/zadani/.
+7. Poučení do skillů: karma a výčitka tomu, komu se ubližuje; obraz z pramene patří k otázce, na kterou v prameni odpovídá; „o tisíc let později“ počítej od posledního jmenovaného člověka.
+8. Slouč do main s --no-ff, pošli na GitHub, počkej na nasazení a otevři na webu tři stránky náboženství a tři okna.
+
+Hranice: na GitHub až po mém souhlasu. Rozhodnutí pokládej jako kartičky.
 ```

@@ -227,6 +227,14 @@ Všechno níž jsem 24. 12. 2026 četl přímo v uvedeném vydání (archive.org
 
 Vlastní převody citátů: `chandogja-6-13-sul`, `chandogja-6-13-ty`, `rgved-10-129-kdo`, `gita-2-47-cin`, `sankara-pamet`. Všechny jdou přes angličtinu, sanskrt jsem nečetl.
 
+## Doplněno v kroku R (26. 12. 2026)
+
+- **Zrození a stav.** Čhándógja V, 10, 7 podle IEP Upaniṣads: příjemné jednání vede ke zrození mezi bráhmany, kšatriji a vaišji, zlé ke zrození psem, prasetem nebo mezi lidmi mimo stavy. Učí to král Praváhana, ne otec Švétakétua. Upanišada je táž.
+- **Jiní učitelé védánty.** Podle Madhvy (13. století) jsou lidé od Boha odlišní (IEP Hindu Philosophy).
+- **Lampa od lampy** (Milindovy otázky III, 5, 5) vysvětluje, že se rodíme znovu, a přece nic nepřechází. O paměti tam řeč není.
+- **Tao te ťing:** SEP Laozi překládá název „Classic of the Way and Virtue“, proto „kniha o cestě a ctnosti“.
+- **Aplikace na sledování dechu:** kurz mindfulness (MBSR) má podle Wikipedie kořeny i v buddhistické meditaci. Jen Wikipedie, text proto říká „možná“.
+
 ## Rozpory a rozhodnutí
 
 - **Buddhova data.** Beru novější dataci podle SEP (smrt kolem 405) a v textu jen „v 5. století př. n. l.“. Architektura ho řadila k Parmenidovi, vychází ale vedle Sókrata. Věta na stránce období 1 („v téže době“) platí dál.

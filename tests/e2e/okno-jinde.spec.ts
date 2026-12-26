@@ -88,7 +88,7 @@ for (const { sirka, vyska } of SIRKY) {
         await odeber(k, co).click();
         await k.getByRole('button', { name: 'Ne, už ne' }).click();
       }
-      await expect(popis(k)).toContainText('„vůz“ jméno');
+      await expect(popis(k)).toContainText('„vůz“ je jméno');
       await expect(k.locator('.rozhovor')).toContainText('Milindovy otázky II, 1, 1');
       await expect(k.locator('[data-cast="jmeno"]')).toBeVisible();
       await bezNalezu(page, '#rozeber-vuz-okno');
